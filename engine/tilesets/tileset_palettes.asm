@@ -358,6 +358,8 @@ LoadMapPals::
 	jr z, .finish
 	cp TILESET_FOREST ; covers map_id YELLOW_FOREST
 	jr z, .finish
+	cp TILESET_GEN1_FOREST ; slot PAL_BG_ROOF holds Yellow's forest tree colors
+	jr z, .finish
 	cp TILESET_FARAWAY_ISLAND ; covers map_id FARAWAY_ISLAND_SOUTH
 	jr z, .finish
 

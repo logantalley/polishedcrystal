@@ -116,6 +116,7 @@ SpecialBGPalettes:
 	special_bg_pal tileset,  TILESET_RUINS_OF_ALPH,            SINGLE,      WATER,  3, RuinsOfAlphPalette
 	special_bg_pal tileset,  TILESET_SNOWTOP_MOUNTAIN,         TIMEOFDAY,   GRAY,   7, SnowtopMountainPalette
 	special_bg_pal tileset,  TILESET_HIDDEN_GROTTO,            SPECIAL,     GRAY,   7, HiddenGrottoSpecialCase ; *
+INCLUDE "data/maps/gen1_special_bg_pals.asm"
 	special_bg_pal overcast,                                   TIMEOFDAY,   GRAY,   8, OvercastBGPalette
 	db 0 ; end
 
@@ -1105,3 +1106,5 @@ endc
 
 OvercastBGPalette:
 INCLUDE "gfx/tilesets/bg_tiles_overcast.pal"
+
+INCLUDE "data/maps/gen1_palettes.asm"
