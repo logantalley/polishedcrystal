@@ -24,7 +24,6 @@ LoadCGBLayout::
 	dw _CGB_BuyMenu
 	dw _CGB_PackPals
 	dw _CGB_TrainerCard
-	dw _CGB_TrainerCard2
 	dw _CGB_TrainerCard3
 	dw _CGB_BillsPC
 	dw _CGB_GameFreakLogo
@@ -886,83 +885,6 @@ _CGB_TrainerCard:
 
 	jmp _CGB_FinishLayout
 
-_CGB_TrainerCard2:
-	call LoadFirstTwoTrainerCardPals
-
-	ld hl, TrainerPalettes + (FALKNER - 1) * 2 colors
-	call LoadPalette_White_Col1_Col2_Black
-
-	ld hl, TrainerPalettes + (BUGSY - 1) * 2 colors
-	call LoadPalette_White_Col1_Col2_Black
-
-	ld hl, TrainerPalettes + (WHITNEY - 1) * 2 colors
-	call LoadPalette_White_Col1_Col2_Black
-
-	ld hl, TrainerPalettes + (MORTY - 1) * 2 colors
-	call LoadPalette_White_Col1_Col2_Black
-
-	ld hl, TrainerPalettes + (JASMINE - 1) * 2 colors ; also CHUCK
-	call LoadPalette_White_Col1_Col2_Black
-
-	ld hl, TrainerPalettes + (CLAIR - 1) * 2 colors ; also PRYCE
-	call LoadPalette_White_Col1_Col2_Black
-
-	; Badges
-	ld hl, JohtoBadgePalettes
-	ld de, wOBPals1
-	ld c, 8 palettes
-	call LoadPalettes
-
-	; Falkner
-	hlcoord 3, 10, wAttrmap
-	lb bc, 3, 3
-	ld a, $2
-	call FillBoxWithByte
-
-	; Bugsy
-	hlcoord 7, 10, wAttrmap
-	lb bc, 3, 3
-	ld a, $3
-	call FillBoxWithByte
-
-	; Whitney
-	hlcoord 11, 10, wAttrmap
-	lb bc, 3, 3
-	ld a, $4
-	call FillBoxWithByte
-
-	; Morty
-	hlcoord 15, 10, wAttrmap
-	lb bc, 3, 3
-	ld a, $5
-	call FillBoxWithByte
-
-	; Chuck
-	hlcoord 3, 13, wAttrmap
-	lb bc, 3, 3
-	ld a, $6
-	call FillBoxWithByte
-
-	; Jasmine
-	hlcoord 7, 13, wAttrmap
-	lb bc, 3, 3
-	ld a, $6
-	call FillBoxWithByte
-
-	; Pryce
-	hlcoord 11, 13, wAttrmap
-	lb bc, 3, 3
-	ld a, $7
-	call FillBoxWithByte
-
-	; Clair
-	hlcoord 15, 13, wAttrmap
-	lb bc, 3, 3
-	ld a, $7
-	call FillBoxWithByte
-
-	jmp _CGB_FinishLayout
-
 _CGB_TrainerCard3:
 	call LoadFirstTwoTrainerCardPals
 
@@ -1082,9 +1004,6 @@ LoadFirstTwoTrainerCardPals:
 
 TrainerCardPals:
 INCLUDE "gfx/trainer_card/trainer_card.pal"
-
-JohtoBadgePalettes:
-INCLUDE "gfx/trainer_card/johto_badges.pal"
 
 KantoBadgePalettes:
 INCLUDE "gfx/trainer_card/kanto_badges.pal"

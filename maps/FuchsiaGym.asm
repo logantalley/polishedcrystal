@@ -29,7 +29,7 @@ FuchsiaGym_MapScriptHeader:
 	const FUCHSIAGYM_FUCHSIA_GYM_4
 
 FuchsiaGymJanineScript:
-	checkflag ENGINE_MARSHBADGE
+	checkflag ENGINE_SOULBADGE
 	iftruefwd .FightDone
 	applymovement FUCHSIAGYM_JANINE, Movement_NinjaSpin
 	showtextfaceplayer JanineText_DisappointYou
@@ -48,7 +48,7 @@ FuchsiaGymJanineScript:
 	variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_SCHOOLBOY
 	special RefreshSprites
 	opentext
-	givebadge MARSHBADGE, KANTO_REGION
+	givebadge SOULBADGE
 	sjumpfwd .AfterBattle
 .FightDone:
 	faceplayer
@@ -191,7 +191,7 @@ FuchsiaGymGuyScript:
 
 FuchsiaGymStatue:
 	gettrainername JANINE, 1, STRING_BUFFER_4
-	checkflag ENGINE_MARSHBADGE
+	checkflag ENGINE_SOULBADGE
 	iftruefwd .Beaten
 	jumpstd gymstatue1
 .Beaten:

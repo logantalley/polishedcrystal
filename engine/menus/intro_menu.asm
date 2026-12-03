@@ -223,7 +223,6 @@ endr
 	xor a
 	ld [wMonType], a
 
-	ld [wJohtoBadges], a
 	ld [wKantoBadges], a
 
 	ld [wCoins], a

@@ -54,7 +54,7 @@ Route23SouthZephyrBadgeTriggerScript:
 	opentext
 	writetext Route23OfficerNeedBadgeText
 	waitbutton
-	checkflag ENGINE_ZEPHYRBADGE
+	checkflag ENGINE_BOULDERBADGE
 	iffalse Route23OfficerNoBadgeScript
 	checkscene
 	ifgreater $0, Route23OfficerHaveBadgeScript
@@ -62,7 +62,7 @@ Route23SouthZephyrBadgeTriggerScript:
 	sjump Route23OfficerHaveBadgeScript
 
 .ZephyrBadgeText:
-	db "Zephyr Badge@"
+	db "Boulder Badge@"
 
 Route23SouthHiveBadgeOfficerScript:
 Route23SouthHiveBadgeTriggerScript:
@@ -72,7 +72,7 @@ Route23SouthHiveBadgeTriggerScript:
 	opentext
 	writetext Route23OfficerNeedBadgeText
 	waitbutton
-	checkflag ENGINE_HIVEBADGE
+	checkflag ENGINE_CASCADEBADGE
 	iffalse Route23OfficerNoBadgeScript
 	checkscene
 	ifgreater $1, Route23OfficerHaveBadgeScript
@@ -80,7 +80,7 @@ Route23SouthHiveBadgeTriggerScript:
 	sjump Route23OfficerHaveBadgeScript
 
 .HiveBadgeText:
-	db "Hive Badge@"
+	db "Cascade Badge@"
 
 Route23SouthPlainBadgeOfficerScript:
 Route23SouthPlainBadgeTriggerScript:
@@ -90,7 +90,7 @@ Route23SouthPlainBadgeTriggerScript:
 	opentext
 	writetext Route23OfficerNeedBadgeText
 	waitbutton
-	checkflag ENGINE_PLAINBADGE
+	checkflag ENGINE_THUNDERBADGE
 	iffalse Route23OfficerNoBadgeScript
 	checkscene
 	ifgreater $2, Route23OfficerHaveBadgeScript
@@ -98,7 +98,7 @@ Route23SouthPlainBadgeTriggerScript:
 	sjump Route23OfficerHaveBadgeScript
 
 .PlainBadgeText:
-	db "Plain Badge@"
+	db "Thunder Badge@"
 
 Route23SouthFogBadgeOfficerScript:
 Route23SouthFogBadgeTriggerScript:
@@ -108,7 +108,7 @@ Route23SouthFogBadgeTriggerScript:
 	opentext
 	writetext Route23OfficerNeedBadgeText
 	waitbutton
-	checkflag ENGINE_FOGBADGE
+	checkflag ENGINE_RAINBOWBADGE
 	iffalse Route23OfficerNoBadgeScript
 	checkscene
 	ifgreater $3, Route23OfficerHaveBadgeScript
@@ -116,7 +116,7 @@ Route23SouthFogBadgeTriggerScript:
 	sjump Route23OfficerHaveBadgeScript
 
 .FogBadgeText:
-	db "Fog Badge@"
+	db "Rainbow Badge@"
 
 Route23SouthStormBadgeOfficerScript:
 Route23SouthStormBadgeTriggerScript:
@@ -126,7 +126,7 @@ Route23SouthStormBadgeTriggerScript:
 	opentext
 	writetext Route23OfficerNeedBadgeText
 	waitbutton
-	checkflag ENGINE_STORMBADGE
+	checkflag ENGINE_SOULBADGE
 	iffalse Route23OfficerNoBadgeScript
 	checkscene
 	ifgreater $4, Route23OfficerHaveBadgeScript
@@ -134,4 +134,4 @@ Route23SouthStormBadgeTriggerScript:
 	sjump Route23OfficerHaveBadgeScript
 
 .StormBadgeText:
-	db "Storm Badge@"
+	db "Soul Badge@"

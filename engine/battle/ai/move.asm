@@ -218,13 +218,14 @@ endc
 	jr .badge_loop
 
 .BadgeAILayers:
+	; thresholds are Kanto badge counts (8 max); Battle Tower passes 16
 	db 0, AI_BASIC_F ; Avoid redundant actions; paralyzing a paralyzed foe/etc.
-	db 2, AI_TYPES_F ; We've mastered type matchups. Hop would be proud.
-	db 4, AI_STATUS_F ; Hypnosis vs Insomnia, etc.
-	db 6, AI_SETUP_F ; Use stat change moves intelligently.
-	db 8, AI_AGGRESSIVE_F ; Use most damaging move.
-	db 8, AI_RISKY_F ; Use moves that KO the target.
-	db 16, AI_SMART_F ; "Advanced" AI
+	db 1, AI_TYPES_F ; We've mastered type matchups. Hop would be proud.
+	db 2, AI_STATUS_F ; Hypnosis vs Insomnia, etc.
+	db 3, AI_SETUP_F ; Use stat change moves intelligently.
+	db 4, AI_AGGRESSIVE_F ; Use most damaging move.
+	db 4, AI_RISKY_F ; Use moves that KO the target.
+	db 8, AI_SMART_F ; "Advanced" AI
 	db -1
 
 ; Decrement the scores of all moves one by one until one reaches 0.

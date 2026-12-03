@@ -82,7 +82,7 @@ Route23NorthMineralBadgeTriggerScript:
 	opentext
 	writetext Route23OfficerNeedBadgeText
 	waitbutton
-	checkflag ENGINE_MINERALBADGE
+	checkflag ENGINE_MARSHBADGE
 	iffalsefwd Route23OfficerNoBadgeScript
 	checkscene
 	ifgreater $5, Route23OfficerHaveBadgeScript
@@ -90,7 +90,7 @@ Route23NorthMineralBadgeTriggerScript:
 	sjumpfwd Route23OfficerHaveBadgeScript
 
 .MineralBadgeText:
-	db "Mineral Badge@"
+	db "Marsh Badge@"
 
 Route23NorthGlacierBadgeOfficerScript:
 Route23NorthGlacierBadgeTriggerScript:
@@ -100,7 +100,7 @@ Route23NorthGlacierBadgeTriggerScript:
 	opentext
 	writetext Route23OfficerNeedBadgeText
 	waitbutton
-	checkflag ENGINE_GLACIERBADGE
+	checkflag ENGINE_VOLCANOBADGE
 	iffalsefwd Route23OfficerNoBadgeScript
 	checkscene
 	ifgreater $6, Route23OfficerHaveBadgeScript
@@ -108,7 +108,7 @@ Route23NorthGlacierBadgeTriggerScript:
 	sjumpfwd Route23OfficerHaveBadgeScript
 
 .GlacierBadgeText:
-	db "Glacier Badge@"
+	db "Volcano Badge@"
 
 Route23NorthRisingBadgeOfficerScript:
 Route23NorthRisingBadgeTriggerScript:
@@ -118,7 +118,7 @@ Route23NorthRisingBadgeTriggerScript:
 	opentext
 	writetext Route23OfficerNeedBadgeText
 	waitbutton
-	checkflag ENGINE_RISINGBADGE
+	checkflag ENGINE_EARTHBADGE
 	iffalsefwd Route23OfficerNoBadgeScript
 	checkscene
 	ifgreater $7, Route23OfficerHaveBadgeScript
@@ -126,7 +126,7 @@ Route23NorthRisingBadgeTriggerScript:
 	sjumpfwd Route23OfficerHaveBadgeScript
 
 .RisingBadgeText:
-	db "Rising Badge@"
+	db "Earth Badge@"
 
 Route23OfficerNoBadgeScript:
 	writetext .NoBadgeText

@@ -801,32 +801,28 @@ BattleCommand_checkobedience:
 	ret z
 
 .obeylevel
-	; The maximum obedience level is constrained by owned badges:
-	ld hl, wJohtoBadges
+	; The maximum obedience level is constrained by owned badges
+	; (Gen 1 Yellow caps):
+	ld hl, wKantoBadges
 
-	; risingbadge
-	bit RISINGBADGE, [hl]
+	; earthbadge
+	bit EARTHBADGE, [hl]
 	ld a, MAX_LEVEL + 1
 	jr nz, .getlevel
 
-	; mineralbadge
-	bit MINERALBADGE, [hl]
+	; marshbadge
+	bit MARSHBADGE, [hl]
 	ld a, 70
 	jr nz, .getlevel
 
-	; fogbadge
-	bit FOGBADGE, [hl]
+	; rainbowbadge
+	bit RAINBOWBADGE, [hl]
 	ld a, 50
 	jr nz, .getlevel
 
-	; hivebadge
-	bit HIVEBADGE, [hl]
+	; cascadebadge
+	bit CASCADEBADGE, [hl]
 	ld a, 30
-	jr nz, .getlevel
-
-	; zephyrbadge
-	bit ZEPHYRBADGE, [hl]
-	ld a, 20
 	jr nz, .getlevel
 
 	; no badges

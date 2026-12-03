@@ -1377,7 +1377,7 @@ ENDM
 	const givebadge_command
 MACRO givebadge
 	db givebadge_command
-	dn \2, \1 ; region, badge
+	db \1 ; badge
 ENDM
 
 	const setquantity_command

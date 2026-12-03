@@ -41,7 +41,7 @@ CeladonGymErikaScript:
 	setevent EVENT_BEAT_AROMA_LADY_DAHLIA
 	setevent EVENT_BEAT_TWINS_JO_AND_ZOE
 	opentext
-	givebadge RAINBOWBADGE, KANTO_REGION
+	givebadge RAINBOWBADGE
 .FightDone:
 	checkevent EVENT_GOT_TM19_GIGA_DRAIN
 	iftrue_jumpopenedtext ErikaAfterBattleText

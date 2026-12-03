@@ -41,7 +41,7 @@ ViridianGymBlueScript:
 	setevent EVENT_BEAT_COOLTRAINERF_BONITA
 	setevent EVENT_BEAT_ACE_DUO_ELAN_AND_IDA
 	opentext
-	givebadge EARTHBADGE, KANTO_REGION
+	givebadge EARTHBADGE
 	setevent EVENT_FINAL_BATTLE_WITH_LYRA
 .FightDone:
 	checkevent EVENT_GOT_TM71_STONE_EDGE

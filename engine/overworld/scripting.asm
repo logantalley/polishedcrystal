@@ -2604,12 +2604,6 @@ GiveSpecialItemScript:
 
 Script_givebadge:
 	call GetScriptByte
-	assert JOHTO_REGION == KANTO_REGION - 1
-	cp KANTO_REGION << 4 ; region is in high nybble
-	assert JOHTO_REGION == 0 && NUM_JOHTO_BADGES == 8
-	jr c, .got_region
-	xor KANTO_REGION << 4 | NUM_JOHTO_BADGES
-.got_region
 	ld [wNamedObjectIndex], a
 	ld [wCurBadge], a
 	assert ENGINE_BADGES + NUM_BADGES < $100
@@ -2638,15 +2632,8 @@ GiveBadgeScript:
 
 ShowBadgeIcon:
 	ld a, [wCurBadge]
-	assert JOHTO_REGION == 0 && KANTO_REGION == 1
-	cp NUM_JOHTO_BADGES
-	ld b, BANK(BadgeGFX)
-	ld hl, BadgeGFX
-	jr c, .got_region
-	sub NUM_JOHTO_BADGES
 	ld b, BANK(BadgeGFX2)
 	ld hl, BadgeGFX2
-.got_region
 	push af
 	call FarDecompressWRA6InB
 	pop af
