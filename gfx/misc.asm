@@ -23,7 +23,6 @@ SECTION "Overworld Effect Graphics", ROMX
 
 OverworldEffectGFX:: INCBIN "gfx/overworld/overworld.2bpp.lzp"
 HeadbuttTreeGFX::    INCBIN "gfx/overworld/headbutt_tree.2bpp.lzp"
-HeadbuttTree2GFX::   INCBIN "gfx/overworld/headbutt_tree_2.2bpp.lzp"
 
 
 SECTION "Overworld Weather Graphics", ROMX
@@ -313,10 +312,7 @@ DexTilemap_Bio::         INCBIN "gfx/pokedex/bio.bin.lzp"
 DexTilemap_Stats::       INCBIN "gfx/pokedex/stats.bin.lzp"
 DexTilemap_Search::      INCBIN "gfx/pokedex/search.bin.lzp"
 DexTilemap_Mode::        INCBIN "gfx/pokedex/mode.bin.lzp"
-DexTilemap_Unown::       INCBIN "gfx/pokedex/unown.bin.lzp"
 DexTilemap_Kanto::       INCBIN "gfx/pokedex/kanto.bin.lzp"
-DexTilemap_Johto::       INCBIN "gfx/pokedex/johto.bin.lzp"
-DexTilemap_Orange::      INCBIN "gfx/pokedex/orange.bin.lzp"
 
 
 SECTION "SGB Border Graphics", ROMX

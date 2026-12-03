@@ -217,24 +217,11 @@ rept ((NUM_TMS + NUM_HMS) + 7) / 8 - 1
 endr
 	ld [hl], a
 
-	ld [wRoamMon1Species], a
-	ld [wRoamMon2Species], a
-	ld [wRoamMon3Species], a
-	dec a ; -1
-	ld [wRoamMon1MapGroup], a
-	ld [wRoamMon2MapGroup], a
-	ld [wRoamMon3MapGroup], a
-	ld [wRoamMon1MapNumber], a
-	ld [wRoamMon2MapNumber], a
-	ld [wRoamMon3MapNumber], a
-
-	call LoadOrRegenerateLuckyIDNumber
 	call InitializeMagikarpHouse
 
 	xor a
 	ld [wMonType], a
 
-	ld [wJohtoBadges], a
 	ld [wKantoBadges], a
 
 	ld [wCoins], a
@@ -312,32 +299,6 @@ InitializeWorld:
 	farcall InitializeStartDay
 	farjp InitializeEvents
 
-LoadOrRegenerateLuckyIDNumber:
-	ld a, BANK(sLuckyIDNumber)
-	call GetSRAMBank
-	ld a, [wCurDay]
-	inc a
-	ld b, a
-	ld a, [sLuckyNumberDay]
-	cp b
-	ld a, [sLuckyIDNumber + 1]
-	ld c, a
-	ld a, [sLuckyIDNumber]
-	jr z, .skip
-	ld a, b
-	ld [sLuckyNumberDay], a
-	call Random
-	ld c, a
-	call Random
-
-.skip
-	ld [wLuckyIDNumber], a
-	ld [sLuckyIDNumber], a
-	ld a, c
-	ld [wLuckyIDNumber + 1], a
-	ld [sLuckyIDNumber + 1], a
-	jmp CloseSRAM
-
 Continue:
 	farcall TryLoadSaveFile
 	ret c
@@ -365,7 +326,6 @@ Continue:
 	call ClearTileMap
 	farcall ClearSavedObjPals
 	farcall FixPlayerEVsAndStats
-	farcall JumpRoamMons
 	farcall ClockContinue ; time-related
 	jmp FinishContinueFunction
 
@@ -403,7 +363,7 @@ Continue:
 	ret
 
 .SpawnAfterE4:
-	ld a, SPAWN_NEW_BARK
+	ld a, SPAWN_PALLET
 	ld [wDefaultSpawnpoint], a
 	jr PostCreditsSpawn
 
@@ -677,7 +637,7 @@ ProfElmSpeech:
 
 	xor a
 	ld [wCurPartySpecies], a
-	ld a, PROF_ELM
+	ld a, PROF_OAK
 	ld [wTrainerClass], a
 	call Intro_PrepTrainerPic
 
@@ -724,7 +684,7 @@ if !DEF(DEBUG)
 
 	xor a
 	ld [wCurPartySpecies], a
-	ld a, PROF_ELM
+	ld a, PROF_OAK
 	ld [wTrainerClass], a
 	call Intro_PrepTrainerPic
 

@@ -4,8 +4,8 @@ PokemonMansion1F_MapScriptHeader:
 	def_callbacks
 
 	def_warp_events
-	warp_event  5, 27, CINNABAR_ISLAND, 3
-	warp_event  6, 27, CINNABAR_ISLAND, 3
+	warp_event  5, 27, CINNABAR_ISLAND, 2
+	warp_event  6, 27, CINNABAR_ISLAND, 2
 	warp_event 21, 23, POKEMON_MANSION_B1F, 1
 
 	def_coord_events

@@ -4,7 +4,7 @@ DiglettsCave_MapScriptHeader:
 	def_callbacks
 
 	def_warp_events
-	warp_event 37, 15, VERMILION_CITY, 10
+	warp_event 37, 15, VERMILION_CITY, 8
 	warp_event 39, 13, DIGLETTS_CAVE, 5
 	warp_event 37,  5, ROUTE_2_NORTH, 4
 	warp_event 39,  3, DIGLETTS_CAVE, 6

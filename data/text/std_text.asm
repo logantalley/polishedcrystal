@@ -24,47 +24,6 @@ NurseNiteText:
 	line "#mon Center."
 	done
 
-PokeComNurseMornText:
-	text "Good morning!"
-
-	para "This is the #-"
-	line "mon Communication"
-
-	para "Center--or the"
-	line "#Com Center."
-	done
-
-PokeComNurseDayText:
-	text "Hello!"
-
-	para "This is the #-"
-	line "mon Communication"
-
-	para "Center--or the"
-	line "#Com Center."
-	done
-
-PokeComNurseEveText:
-	text "Good evening!"
-
-	para "This is the #-"
-	line "mon Communication"
-
-	para "Center--or the"
-	line "#Com Center."
-	done
-
-PokeComNurseNiteText:
-	text "Good to see you"
-	line "working so late."
-
-	para "This is the #-"
-	line "mon Communication"
-
-	para "Center--or the"
-	line "#Com Center."
-	done
-
 NurseAskHealText:
 	text "We can heal your"
 	line "#mon to perfect"
@@ -140,21 +99,6 @@ NursePokerusText:
 	line "Center."
 	done
 
-PokeComNursePokerusText:
-	text "Your #mon"
-	line "appear to be"
-
-	para "infected by tiny"
-	line "life forms."
-
-	para "Your #mon are"
-	line "healthy and seem"
-	cont "to be fine."
-
-	para "But we can't tell"
-	line "you anything more."
-	done
-
 DifficultBookshelfText:
 	text "It's full of"
 	line "difficult books."
@@ -219,11 +163,6 @@ WrongSideText:
 	text "Oops, wrong side."
 	done
 
-RadioOffAirText:
-	text "The radio is just"
-	line "playing static…"
-	done
-
 RefrigeratorText:
 	text "It's a fridge."
 	done
@@ -251,63 +190,6 @@ MartSignText:
 	line "#mon Needs"
 
 	para "#mon Mart"
-	done
-
-ContestResults_ReadyToJudgeText:
-	text "We will now judge"
-	line "the #mon you've"
-	cont "caught."
-
-	para "……"
-	line "……"
-
-	para "We have chosen the"
-	line "winners!"
-
-	para "Are you ready for"
-	line "this?"
-	done
-
-ContestResults_PlayerWonAPrizeText:
-	text "<PLAYER>, the No."
-	text_ram wStringBuffer3
-	line "finisher, wins"
-	cont ""
-	text_ram wStringBuffer4
-	text "!"
-	done
-
-ContestResults_JoinUsNextTimeText:
-	text "Please join us for"
-	line "the next Contest!"
-	done
-
-ContestResults_ConsolationPrizeText:
-	text "Everyone else gets"
-	line "a "
-	text_ram wStringBuffer4
-	text " as a"
-	cont "consolation prize!"
-	done
-
-ContestResults_DidNotWinText:
-	text "We hope you do"
-	line "better next time."
-	done
-
-ContestResults_ReturnPartyText:
-	text "We'll return the"
-	line "#mon we kept"
-
-	para "for you."
-	line "Here you go!"
-	done
-
-ContestResults_PartyFullText:
-	text "Your party's full,"
-	line "so the #mon was"
-
-	cont "sent to Bill's PC."
 	done
 
 GymStatue_CityGymText:
@@ -384,17 +266,6 @@ CoinVendor_CancelText:
 	line "Come again!"
 	done
 
-BugContestPrizeNoRoomText:
-	text "Oh? Your Bag is"
-	line "full."
-
-	para "We'll keep this"
-	line "for you today, so"
-
-	para "come back when you"
-	line "make room for it."
-	done
-
 HappinessText3:
 	text "Wow! You and your"
 	line "#mon are really"
@@ -415,20 +286,6 @@ HappinessText1:
 
 	para "If you aren't"
 	line "nice, it'll pout."
-	done
-
-RegisteredNumber1Text:
-	text "<PLAYER> registered"
-	line ""
-	text_ram wStringBuffer3
-	text "'s number."
-	done
-
-RegisteredNumber2Text:
-	text "<PLAYER> registered"
-	line ""
-	text_ram wStringBuffer3
-	text "'s number."
 	done
 
 VendingMachineText:
@@ -459,12 +316,4 @@ VendingMachineNoMoneyText:
 VendingMachineNoSpaceText:
 	text "There's no more"
 	line "room for stuff…"
-	done
-
-HiddenGrottoText:
-	text "Look! You've found"
-	line "a narrow path!"
-
-	para "Will you follow"
-	line "it?"
 	done

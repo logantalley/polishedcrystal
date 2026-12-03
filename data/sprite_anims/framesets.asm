@@ -25,7 +25,6 @@ SpriteAnimFrameData:
 	dw .Frameset_TrademonIcon
 	dw .Frameset_TrademonBubble
 	dw .Frameset_EvolutionBallOfLight
-	dw .Frameset_RadioTuningKnob
 	dw .Frameset_MagnetTrain
 	dw .Frameset_Leaf
 	dw .Frameset_CutTree
@@ -47,8 +46,6 @@ SpriteAnimFrameData:
 	dw .Frameset_IntroUnownF2
 	dw .Frameset_IntroSuicuneAway
 	dw .Frameset_IntroUnownF
-	dw .Frameset_CelebiLeft
-	dw .Frameset_CelebiRight
 	dw .Frameset_MaxStatSparkle
 	dw .Frameset_HyperTrainedStat
 	dw .Frameset_PcCursor
@@ -228,10 +225,6 @@ SpriteAnimFrameData:
 	oamframe SPRITE_ANIM_OAMSET_EVOLUTION_BALL_OF_LIGHT_2,  2
 	oamend
 
-.Frameset_RadioTuningKnob:
-	oamframe SPRITE_ANIM_OAMSET_RADIO_TUNING_KNOB, 32
-	oamend
-
 .Frameset_MagnetTrain:
 	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_1,  8
 	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_2,  8
@@ -339,16 +332,6 @@ SpriteAnimFrameData:
 
 .Frameset_IntroUnownF:
 	oamwait 0
-	oamend
-
-.Frameset_CelebiLeft:
-	oamframe SPRITE_ANIM_OAMSET_CELEBI_1,  8
-	oamframe SPRITE_ANIM_OAMSET_CELEBI_2,  8
-	oamend
-
-.Frameset_CelebiRight:
-	oamframe SPRITE_ANIM_OAMSET_CELEBI_1,  8, B_OAM_XFLIP
-	oamframe SPRITE_ANIM_OAMSET_CELEBI_2,  8, B_OAM_XFLIP
 	oamend
 
 .Frameset_MaxStatSparkle:

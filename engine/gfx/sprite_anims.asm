@@ -22,7 +22,6 @@ DoAnimFrame:
 	dw AnimSeq_TradeTubeBulge     ; SPRITE_ANIM_SEQ_TRADE_TUBE_BULGE
 	dw AnimSeq_TrademonInTube     ; SPRITE_ANIM_SEQ_TRADEMON_IN_TUBE
 	dw AnimSeq_RevealNewMon       ; SPRITE_ANIM_SEQ_REVEAL_NEW_MON
-	dw AnimSeq_RadioTuningKnob    ; SPRITE_ANIM_SEQ_RADIO_TUNING_KNOB
 	dw AnimSeq_CutLeaves          ; SPRITE_ANIM_SEQ_CUT_GRASS_LEAVES
 	dw AnimSeq_FlyFrom            ; SPRITE_ANIM_SEQ_FLY_FROM
 	dw AnimSeq_FlyLeaf            ; SPRITE_ANIM_SEQ_FLY_LEAF
@@ -32,7 +31,6 @@ DoAnimFrame:
 	dw AnimSeq_IntroUnown         ; SPRITE_ANIM_SEQ_UNOWN
 	dw AnimSeq_IntroUnownF        ; SPRITE_ANIM_SEQ_UNOWN_F
 	dw AnimSeq_IntroSuicuneAway   ; SPRITE_ANIM_SEQ_SUICUNE_AWAY
-	dw AnimSeq_Celebi             ; SPRITE_ANIM_SEQ_CELEBI
 	dw AnimSeq_MaxStatSparkle     ; SPRITE_ANIM_SEQ_MAX_STAT_SPARKLE
 	dw AnimSeq_PcCursor           ; SPRITE_ANIM_SEQ_PC_CURSOR
 	dw AnimSeq_PcQuick            ; SPRITE_ANIM_SEQ_PC_QUICK
@@ -345,9 +343,6 @@ AnimSeq_RevealNewMon:
 .finish_EggShell
 	jmp DeinitializeSprite
 
-AnimSeq_RadioTuningKnob:
-	farjp AnimateTuningKnob
-
 AnimSeq_CutLeaves:
 	ld hl, SPRITEANIMSTRUCT_VAR2
 	add hl, bc
@@ -569,9 +564,6 @@ AnimSeq_IntroSuicuneAway:
 	add 16
 	ld [hl], a
 	ret
-
-AnimSeq_Celebi:
-	farjp UpdateCelebiPosition
 
 AnimSeq_MaxStatSparkle:
 	ldh a, [hVBlankCounter]

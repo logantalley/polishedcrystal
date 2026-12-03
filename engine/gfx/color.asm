@@ -796,16 +796,10 @@ LoadPaintingPalette:
 LoadSingleBadgePalette:
 	; a = badge
 	ld a, [wCurBadge]
-	assert JOHTO_REGION == 0 && KANTO_REGION == 1
-	cp NUM_JOHTO_BADGES
 	; hl = palette
-	ld hl, JohtoBadgePalettes
-	jr c, .got_region
 	ld hl, KantoBadgePalettes
-	sub NUM_JOHTO_BADGES
 	cp RAINBOWBADGE
 	call z, .RainbowBadge
-.got_region
 	ld bc, 1 palettes
 	push bc
 	rst AddNTimes

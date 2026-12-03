@@ -57,7 +57,7 @@ SaffronGym_MapScriptHeader:
 SaffronGymSabrinaScript:
 	faceplayer
 	opentext
-	checkflag ENGINE_SOULBADGE
+	checkflag ENGINE_MARSHBADGE
 	iftruefwd .FightDone
 	writetext SabrinaIntroText
 	waitbutton
@@ -75,8 +75,7 @@ SaffronGymSabrinaScript:
 	setevent EVENT_BEAT_PSYCHIC_FRANKLIN
 	setevent EVENT_BEAT_MEDIUM_REBECCA
 	opentext
-	givebadge SOULBADGE, KANTO_REGION
-	callstd kantopostgymevents
+	givebadge MARSHBADGE
 .FightDone:
 	checkevent EVENT_GOT_TM29_PSYCHIC
 	iftrue_jumpopenedtext SabrinaFightDoneText
@@ -181,7 +180,7 @@ SaffronGymGuyScript:
 
 SaffronGymStatue:
 	gettrainername SABRINA, 1, STRING_BUFFER_4
-	checkflag ENGINE_SOULBADGE
+	checkflag ENGINE_MARSHBADGE
 	iftruefwd .Beaten
 	jumpstd gymstatue1
 .Beaten:

@@ -78,8 +78,7 @@ CeruleanGymMistyScript:
 	setevent EVENT_BEAT_SAILOR_PARKER
 	setevent EVENT_BEAT_SAILOR_EDDIE
 	opentext
-	givebadge CASCADEBADGE, KANTO_REGION
-	callstd kantopostgymevents
+	givebadge CASCADEBADGE
 .FightDone:
 	checkevent EVENT_GOT_TM63_WATER_PULSE
 	iftrue_jumpopenedtext MistyFightDoneText

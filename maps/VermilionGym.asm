@@ -77,8 +77,7 @@ VermilionGymSurgeScript:
 	setevent EVENT_BEAT_JUGGLER_HORTON
 	setevent EVENT_BEAT_GUITARISTF_JANET
 	opentext
-	givebadge THUNDERBADGE, KANTO_REGION
-	callstd kantopostgymevents
+	givebadge THUNDERBADGE
 .FightDone:
 	checkevent EVENT_GOT_TM57_WILD_CHARGE
 	iftrue_jumpopenedtext LtSurgeFightDoneText

@@ -108,22 +108,14 @@ PlayBattleMusic:
 	call .loadfromarray
 	jr c, .done
 
-	ld e, MUSIC_TRAINER_BATTLE_BW
-	ld a, [wInBattleTowerBattle]
-	and a
-	jr nz, .done
 
 	ld e, MUSIC_KANTO_GYM_LEADER_BATTLE
 	farcall IsKantoGymLeader
 	jr c, .done
 
-	ld e, MUSIC_JOHTO_GYM_LEADER_BATTLE
-	farcall IsJohtoGymLeader
-	jr c, .done
-
 	ld a, [wLinkMode]
 	and a
-	ld e, MUSIC_JOHTO_TRAINER_BATTLE
+	ld e, MUSIC_KANTO_TRAINER_BATTLE
 	jr nz, .done
 
 	ld hl, BattleMusic_RegionalTrainers
@@ -154,16 +146,12 @@ PlayBattleMusic:
 	ret
 
 .getregionmusicfromarray
-	push hl
-	call RegionCheck
-	pop hl
 	ld a, [wTimeOfDay]
 	cp NITE
-	; a = carry ? 0 : NUM_REGIONS
+	; a = carry ? 0 : 1
 	ccf
 	sbc a
-	and NUM_REGIONS
-	add e
+	and 1
 	add a
 	ld e, a
 	ld d, 0

@@ -6,8 +6,7 @@ sWritingBackup:: db ; 1 if we're saving, anything else if not.
 
 sRTCStatusFlags:: ds 8
 
-sLuckyNumberDay:: db
-sLuckyIDNumber:: dw
+	ds 3 ; unused (was the lucky number)
 
 
 SECTION "Save", SRAM
@@ -24,7 +23,7 @@ sGameDataEnd::
 
 sOptions3:: db
 
-	ds 387 ; unused
+	ds $ad0c - $a007 - (@ - sCheckValue1) ; unused (pads sChecksum to $ad0d)
 
 sSRAMAccessCount:: db
 
@@ -53,7 +52,7 @@ sBackupGameDataEnd::
 
 sBackupOptions3:: db
 
-	ds 388 ; unused
+	ds $bf0d - $b200 - (@ - sBackupOptions) ; unused (pads sBackupChecksum to $bf0d)
 
 sBackupChecksum:: dw
 	assert sBackupChecksum == $bf0d, "Backup checksum has shifted."

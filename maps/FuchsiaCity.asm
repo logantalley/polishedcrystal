@@ -17,8 +17,6 @@ FuchsiaCity_MapScriptHeader:
 	warp_event  7, 33, ROUTE_19_FUCHSIA_GATE, 1
 	warp_event  8, 33, ROUTE_19_FUCHSIA_GATE, 2
 	warp_event 15, 27, FUCHSIA_SAFARI_BALL_HOUSE, 1
-	warp_event 22, 13, FUCHSIA_AQUARIUM_1F, 1
-	warp_event 23, 13, FUCHSIA_AQUARIUM_1F, 2
 	warp_event 31, 27, FUCHSIA_FISHING_SPEECH_HOUSE, 1
 	warp_event 31, 24, FUCHSIA_FISHING_SPEECH_HOUSE, 3
 	warp_event 32, 24, FUCHSIA_FISHING_SPEECH_HOUSE, 3

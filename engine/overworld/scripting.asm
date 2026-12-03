@@ -98,9 +98,6 @@ RunScriptCommand:
 	dw Script_givecoins                  ; 27
 	dw Script_takecoins                  ; 28
 	dw Script_checkcoins                 ; 29
-	dw Script_addcellnum                 ; 2a
-	dw Script_delcellnum                 ; 2b
-	dw Script_checkcellnum               ; 2c
 	dw Script_checktime                  ; 2d
 	dw Script_checkpoke                  ; 2e
 	dw Script_givepoke                   ; 2f
@@ -205,15 +202,10 @@ RunScriptCommand:
 	dw Script_pokemart                   ; 92
 	dw Script_elevator                   ; 93
 	dw Script_trade                      ; 94
-	dw Script_askforphonenumber          ; 95
-	dw Script_hangup                     ; 96
 	dw Script_describedecoration         ; 97
 	dw Script_fruittree                  ; 98
-	dw Script_specialphonecall           ; 99
-	dw Script_checkphonecall             ; 9a
 	dw Script_verbosegiveitem            ; 9b
 	dw Script_verbosegiveitemvar         ; 9c
-	dw Script_swarm                      ; 9d
 	dw Script_halloffame                 ; 9e
 	dw Script_credits                    ; 9f
 	dw Script_warpfacing                 ; a0
@@ -252,7 +244,6 @@ RunScriptCommand:
 	dw Script_waitendtext                ; c1
 	dw Script_iftrue_endtext             ; c2
 	dw Script_iffalse_endtext            ; c3
-	dw Script_loadgrottomon              ; c4
 	dw Script_giveapricorn               ; c5
 	dw Script_paintingpic                ; c6
 	dw Script_checkegg                   ; c7
@@ -724,28 +715,6 @@ Script_trade:
 	farcall NPCTrade
 	jmp Script_waitendtext
 
-Script_hangup:
-	farjp HangUp
-
-Script_askforphonenumber:
-	call YesNoBox
-	jr c, .refused
-	call GetScriptByte
-	ld c, a
-	farcall AddPhoneNumber
-	jr c, .phonefull
-	xor a
-	jr .done
-.phonefull
-	ld a, 1
-	jr .done
-.refused
-	call GetScriptByte
-	ld a, 2
-.done
-	ldh [hScriptVar], a
-	ret
-
 Script_describedecoration:
 	call GetScriptByte
 	ld b, a
@@ -762,15 +731,6 @@ Script_fruittree:
 	ld b, BANK(FruitTreeScript)
 	ld hl, FruitTreeScript
 	jmp ScriptJump
-
-Script_swarm:
-	call GetScriptByte
-	ld c, a
-	call GetScriptByte
-	ld d, a
-	call GetScriptByte
-	ld e, a
-	farjp StoreSwarmMapIndices
 
 Script_trainertext:
 	call GetScriptByte
@@ -1278,7 +1238,6 @@ Script_reloadmapafterbattle:
 .notblackedout
 	bit 0, d
 	jr z, .was_wild
-	farcall MomTriesToBuySomething
 	farcall RunPostBattleAbilities
 	jr .done
 
@@ -1288,12 +1247,6 @@ Script_reloadmapafterbattle:
 	jr nz, .skip_pickup
 	farcall RunPostBattleAbilities
 .skip_pickup
-	ld a, [wBattleResult]
-	bit BATTLERESULT_BOX_FULL_F, a
-	jr z, .done
-	ld b, BANK(Script_SpecialBillCall)
-	ld de, Script_SpecialBillCall
-	call LoadMemScript
 .done
 	; fallthrough
 
@@ -1912,11 +1865,8 @@ CompareMoneyAction:
 	ret
 
 GetMoneyAccount:
-	call GetScriptByte
-	and a
+	call GetScriptByte ; YOUR_MONEY (Mom's account was removed)
 	ld de, wMoney
-	ret z
-	ld de, wMomsMoney
 	ret
 
 LoadMoneyAmountToMem:
@@ -2012,55 +1962,6 @@ Script_checkegg:
 	jr nz, .loop
 	pop af
 	ld [wCurPartyMon], a
-	ret
-
-Script_addcellnum:
-	xor a
-	ldh [hScriptVar], a
-	call GetScriptByte
-	ld c, a
-	farcall AddPhoneNumber
-	ret nc
-	ld a, TRUE
-	ldh [hScriptVar], a
-	ret
-
-Script_delcellnum:
-	xor a
-	ldh [hScriptVar], a
-	call GetScriptByte
-	ld c, a
-	farcall DelCellNum
-	ret nc
-	ld a, TRUE
-	ldh [hScriptVar], a
-	ret
-
-Script_checkcellnum:
-; returns false if the cell number is not in your phone
-	xor a
-	ldh [hScriptVar], a
-	call GetScriptByte
-	ld c, a
-	farcall CheckCellNum
-	ret nc
-	ld a, TRUE
-	ldh [hScriptVar], a
-	ret
-
-Script_specialphonecall:
-	call GetScriptByte
-	ld [wSpecialPhoneCallID], a
-	ret
-
-Script_checkphonecall:
-; returns false if no special phone call is stored
-	ld a, [wSpecialPhoneCallID]
-	and a
-	jr z, .ok
-	ld a, TRUE
-.ok
-	ldh [hScriptVar], a
 	ret
 
 Script_givepoke:
@@ -2614,22 +2515,6 @@ Script_showcrytext:
 	call Script_waitbutton
 	jmp Script_closetext
 
-Script_loadgrottomon:
-	farcall GetHiddenGrottoContents
-	ld a, c
-	ld [wTempWildMonSpecies], a
-	ld a, b
-	ld [wWildMonForm], a
-	ld [wCurForm], a
-	call PlayMonCry
-	ld a, (1 << 7)
-	ld [wBattleScriptFlags], a
-	farcall SetBadgeBaseLevel
-	farcall GetCurHiddenGrottoLevel
-	farcall AdjustLevelForBadges
-	ld [wCurPartyLevel], a
-	ret
-
 Script_giveapricorn:
 	call GetScriptByte
 	cp ITEM_FROM_MEM
@@ -2716,12 +2601,6 @@ GiveSpecialItemScript:
 
 Script_givebadge:
 	call GetScriptByte
-	assert JOHTO_REGION == KANTO_REGION - 1
-	cp KANTO_REGION << 4 ; region is in high nybble
-	assert JOHTO_REGION == 0 && NUM_JOHTO_BADGES == 8
-	jr c, .got_region
-	xor KANTO_REGION << 4 | NUM_JOHTO_BADGES
-.got_region
 	ld [wNamedObjectIndex], a
 	ld [wCurBadge], a
 	assert ENGINE_BADGES + NUM_BADGES < $100
@@ -2750,15 +2629,8 @@ GiveBadgeScript:
 
 ShowBadgeIcon:
 	ld a, [wCurBadge]
-	assert JOHTO_REGION == 0 && KANTO_REGION == 1
-	cp NUM_JOHTO_BADGES
-	ld b, BANK(BadgeGFX)
-	ld hl, BadgeGFX
-	jr c, .got_region
-	sub NUM_JOHTO_BADGES
 	ld b, BANK(BadgeGFX2)
 	ld hl, BadgeGFX2
-.got_region
 	push af
 	call FarDecompressWRA6InB
 	pop af

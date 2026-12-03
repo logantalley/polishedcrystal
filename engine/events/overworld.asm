@@ -47,7 +47,7 @@ CheckEngineFlag:
 	ret
 
 CheckBadge:
-; Check engine flag a (ENGINE_ZEPHYRBADGE thru ENGINE_EARTHBADGE)
+; Check engine flag a (ENGINE_BOULDERBADGE thru ENGINE_EARTHBADGE)
 ; Display "Badge required" text and return carry if the badge is not owned
 	call CheckEngineFlag
 	ret nc
@@ -192,7 +192,7 @@ CutFunction:
 	dw .FailCut
 
 .CheckAble:
-	ld de, ENGINE_HIVEBADGE
+	ld de, ENGINE_CASCADEBADGE
 	call CheckBadge
 	jr c, .nohivebadge
 	call CheckMapForSomethingToCut
@@ -390,6 +390,9 @@ TryFlashOW::
 	ld a, [wTimeOfDayPalset]
 	cp DARKNESS_PALSET
 	jr nz, .quit
+	ld de, ENGINE_BOULDERBADGE
+	call CheckEngineFlag
+	jr c, .quit
 	lb de, FLASH, TM_FLASH
 	call CheckPartyMove
 	jr c, .quit
@@ -419,10 +422,12 @@ OWFlash:
 
 .CheckUseFlash:
 ; Flash
-	push hl
-	farcall SpecialAerodactylChamber
-	pop hl
-	jr c, .useflash
+	ld de, ENGINE_BOULDERBADGE
+	call CheckBadge
+	jr nc, .has_boulderbadge
+	ld a, $80
+	ret
+.has_boulderbadge
 	ld a, [wTimeOfDayPalset]
 	cp DARKNESS_PALSET
 	jr nz, .notadarkcave
@@ -477,7 +482,7 @@ SurfFunction:
 	dw .AlreadySurfing
 
 .TrySurf:
-	ld de, ENGINE_FOGBADGE
+	ld de, ENGINE_SOULBADGE
 	call CheckBadge
 	jr c, .nofogbadge
 	ld hl, wOWState
@@ -627,7 +632,7 @@ TrySurfOW::
 	call CheckDirection
 	jr c, .quit
 
-	ld de, ENGINE_FOGBADGE
+	ld de, ENGINE_SOULBADGE
 	call CheckEngineFlag
 	jr c, .quit
 
@@ -665,14 +670,6 @@ AskSurfScript:
 
 CheckFlyAllowedOnMap:
 ; returns z is fly is allowed
-	call RegionCheck
-	ld a, e
-	cp ORANGE_REGION
-	jr nz, .not_orange
-	ld a, [wVisitedSpawns + SPAWN_SHAMOUTI / 8]
-	bit SPAWN_SHAMOUTI % 8, a
-	jr z, .no_fly
-.not_orange
 	call GetMapEnvironment
 	cp LAST_OUTDOOR_ENV + 1
 	jr c, .yes_fly
@@ -716,7 +713,7 @@ FlyFunction:
 
 .TryFly:
 ; Fly
-	ld de, ENGINE_STORMBADGE
+	ld de, ENGINE_THUNDERBADGE
 	call CheckBadge
 	jr c, .nostormbadge
 	call CheckFlyAllowedOnMap
@@ -774,7 +771,6 @@ FlyFunction:
 	scall FieldMovePokepicScript
 	callasm .SetWeatherFlyFlag
 	callasm FlyFromAnim
-	farscall Script_AbortBugContest
 	special WarpToSpawnPoint
 	callasm SkipUpdateMapSprites
 	loadvar VAR_MOVEMENT, PLAYER_NORMAL
@@ -826,7 +822,7 @@ WaterfallFunction:
 
 .TryWaterfall:
 ; Waterfall
-	ld de, ENGINE_RISINGBADGE
+	ld de, ENGINE_EARTHBADGE
 	call CheckBadge
 	ld a, $80
 	ret c
@@ -897,7 +893,7 @@ TryWaterfallOW::
 	lb de, WATERFALL, HM_WATERFALL
 	call CheckPartyMove
 	jr c, .failed
-	ld de, ENGINE_RISINGBADGE
+	ld de, ENGINE_EARTHBADGE
 	call CheckEngineFlag
 	jr c, .failed
 	call CheckMapCanWaterfall
@@ -987,7 +983,6 @@ EscapeRopeOrDig:
 	ret
 
 .escaperope
-	farcall SpecialKabutoChamber
 	ld hl, .UsedEscapeRopeScript
 	call QueueScript
 	ld a, $81
@@ -1029,7 +1024,6 @@ EscapeRopeOrDig:
 .UsedDigOrEscapeRopeScript:
 	playsound SFX_WARP_TO
 	applymovement PLAYER, .DigOut
-	farscall Script_AbortBugContest
 	special WarpToSpawnPoint
 	loadvar VAR_MOVEMENT, PLAYER_NORMAL
 	newloadmap MAPSETUP_DOOR
@@ -1101,7 +1095,6 @@ TeleportFunction:
 	special UpdateTimePals
 	playsound SFX_WARP_TO
 	applymovement PLAYER, .TeleportFrom
-	farscall Script_AbortBugContest
 	special WarpToSpawnPoint
 	loadvar VAR_MOVEMENT, PLAYER_NORMAL
 	newloadmap MAPSETUP_TELEPORT
@@ -1125,7 +1118,7 @@ StrengthFunction:
 
 .TryStrength:
 ; Strength
-	ld de, ENGINE_PLAINBADGE
+	ld de, ENGINE_RAINBOWBADGE
 	call CheckBadge
 	jr nc, .UseStrength
 
@@ -1190,7 +1183,7 @@ TryStrengthOW:
 	call CheckPartyMove
 	jr c, .nope
 
-	ld de, ENGINE_PLAINBADGE
+	ld de, ENGINE_RAINBOWBADGE
 	call CheckEngineFlag
 	jr c, .nope
 
@@ -1229,7 +1222,7 @@ Jumptable_cdae:
 	dw .FailWhirlpool
 
 .TryWhirlpool:
-	ld de, ENGINE_GLACIERBADGE
+	ld de, ENGINE_VOLCANOBADGE
 	call CheckBadge
 	jr c, .noglacierbadge
 	call TryWhirlpoolMenu
@@ -1339,7 +1332,7 @@ TryWhirlpoolOW::
 	lb de, WHIRLPOOL, HM_WHIRLPOOL
 	call CheckPartyMove
 	jr c, .failed
-	ld de, ENGINE_GLACIERBADGE
+	ld de, ENGINE_VOLCANOBADGE
 	call CheckEngineFlag
 	jr c, .failed
 	call TryWhirlpoolMenu
@@ -1970,7 +1963,7 @@ HasCutAvailable::
 	call CheckPartyMove
 	jr c, .no
 
-	ld de, ENGINE_HIVEBADGE
+	ld de, ENGINE_CASCADEBADGE
 	call CheckEngineFlag
 	jr c, .no
 

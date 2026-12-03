@@ -18,18 +18,11 @@ VarActionTable:
 	dw Var_DayOfWeek ; execute
 	dw wMapGroup in_stringbuffer2
 	dw wMapNumber in_stringbuffer2
-	dw Var_UnownCaught ; execute
 	dw wEnvironment in_stringbuffer2
 	dw Var_BoxFreeSpace ; execute
-	dw wBugContestMinsRemaining in_stringbuffer2
 	dw wXCoord in_stringbuffer2
 	dw wYCoord in_stringbuffer2
-	dw wSpecialPhoneCallID in_stringbuffer2
-	dw wKurtApricornQuantity in_stringbuffer2
-	dw wCurCaller ; in de
 	dw wBlueCardBalance ; in de
-	dw wBuenasPassword ; in de
-	dw wKenjiBreakTimer in_stringbuffer2
 	dw Var_CountPokemonJournals ; execute
 	dw Var_CountTrainerStars ; execute
 	dw Var_Landmark ; execute
@@ -72,31 +65,6 @@ Var_PlayerFacing:
 
 Var_DayOfWeek:
 	call GetWeekday
-	jr _Var_loadstringbuffer2
-
-Var_UnownCaught:
-	push hl
-	push de
-	push bc
-
-	assert !HIGH(UNOWN)
-	lb bc, NUM_UNOWN, UNOWN
-	ld d, 0
-.loop
-	push de
-	push bc
-	call CheckCaughtMon
-	pop bc
-	pop de
-	jr z, .not_captured
-	inc d
-.not_captured
-	dec b
-	jr nz, .loop
-	ld a, d
-	pop bc
-	pop de
-	pop hl
 	jr _Var_loadstringbuffer2
 
 Var_BoxFreeSpace:

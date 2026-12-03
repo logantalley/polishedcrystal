@@ -13,7 +13,6 @@ Route18West_MapScriptHeader:
 	coord_event 12,  0, SCENE_ROUTE18WEST_BICYCLE_CHECK, Route18WestBikeCheckScript
 
 	def_bg_events
-	bg_event -1,  5, BGEVENT_JUMPTEXT, UragaChannelSignText
 
 	def_object_events
 	object_event  6,  3, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerBikerCharles, -1

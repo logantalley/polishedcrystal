@@ -14,9 +14,6 @@ CeruleanCity_MapScriptHeader:
 	warp_event 25, 23, CERULEAN_MART, 2
 	warp_event  2,  7, CERULEAN_CAVE_1F, 1
 	warp_event 13, 23, CERULEAN_BIKE_SHOP, 1
-	warp_event 14,  9, CERULEAN_BERRY_POWDER_HOUSE, 1
-	warp_event 19, 23, CERULEAN_COUPLE_HOUSE, 1
-	warp_event 31,  9, CERULEAN_WATER_SHOW_SPEECH_HOUSE, 1
 
 	def_coord_events
 	coord_event  4,  2, SCENE_ROUTE24_BRIDGE_UNDERFOOT, CeruleanCityPrepareRoute24BridgeOverhead

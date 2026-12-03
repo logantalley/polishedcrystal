@@ -17,9 +17,6 @@ InitMapNameSign::
 	ld c, a
 	call GetWorldMapLocation
 	ld [wCurLandmark], a
-	call .CheckExcludedMap
-	jr z, .excluded_map
-
 	call GetMapEnvironment
 	cp GATE
 	jr nz, .not_gate
@@ -41,13 +38,6 @@ InitMapNameSign::
 
 	call .CheckSpecialLandmark
 	jr z, .dont_do_map_sign
-
-	ld a, [wCurLandmark]
-	cp LUCKY_ISLAND
-	jr nz, .not_lucky_island
-	eventflagcheck EVENT_LUCKY_ISLAND_CIVILIANS
-	jr nz, .dont_do_map_sign
-.not_lucky_island
 
 ; Vermilion City runs a scene_script by default
 	ld a, [wCurLandmark]
@@ -119,15 +109,9 @@ InitMapNameSign::
 	ret z
 	and a ; cp SPECIAL_MAP
 	ret z
-	cp RADIO_TOWER
-	ret z
-	cp LAV_RADIO_TOWER
-	ret z
 	cp UNDERGROUND_PATH
 	ret z
 	cp POWER_PLANT
-	ret z
-	cp SOUL_HOUSE
 	ret z
 	cp CINNABAR_LAB
 	ret z
@@ -135,31 +119,6 @@ InitMapNameSign::
 	and a
 	ret
 
-.CheckExcludedMap:
-	ld a, [wMapGroup]
-	assert GROUP_ROUTE_35_NATIONAL_PARK_GATE == GROUP_ROUTE_36_NATIONAL_PARK_GATE
-	cp GROUP_ROUTE_35_NATIONAL_PARK_GATE
-	jr nz, .not_national_park_gate
-	ld a, [wMapNumber]
-	cp MAP_ROUTE_35_NATIONAL_PARK_GATE
-	ret z
-	cp MAP_ROUTE_36_NATIONAL_PARK_GATE
-	ret
-.not_national_park_gate
-	assert GROUP_OLIVINE_PORT == GROUP_VERMILION_PORT
-	cp GROUP_OLIVINE_PORT
-	jr nz, .not_port
-	ld a, [wMapNumber]
-	cp MAP_OLIVINE_PORT
-	ret z
-	cp MAP_VERMILION_PORT
-	ret
-.not_port
-	cp GROUP_CHERRYGROVE_TRAIN_TRACK
-	ret nz
-	ld a, [wMapNumber]
-	cp MAP_CHERRYGROVE_TRAIN_TRACK
-	ret
 
 PlaceMapNameSign::
 	; Sign is slightly delayed to move it away from the map connection setup

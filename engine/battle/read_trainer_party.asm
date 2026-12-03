@@ -1,7 +1,4 @@
 ReadTrainerParty:
-	ld a, [wInBattleTowerBattle]
-	and a
-	ret nz
 
 	ld a, [wLinkMode]
 	and a
@@ -304,29 +301,12 @@ SetDynamicForm:
 	cp LOW(ARBOK)
 	ret nz
 
-	push bc
-	call RegionCheck
-	ld a, e
-	pop bc
-
-	and a
-	assert ARBOK_JOHTO_FORM == ARBOK_KANTO_FORM - 1
 	ld a, ARBOK_KANTO_FORM
-	jr nz, .got_arbok_form
-	dec a
-.got_arbok_form
 	or b
 	ld b, a
 	ret
 
 Battle_GetTrainerName::
-	ld a, [wInBattleTowerBattle]
-	and a
-	ld hl, wOTPlayerName
-	ld a, BANK(Battle_GetTrainerName) ; make FarCopyBytes act like CopyBytes
-	ld [wTrainerGroupBank], a
-	jr nz, CopyTrainerName
-
 	ld a, [wOtherTrainerID]
 	ld b, a
 	ld a, [wOtherTrainerClass]
@@ -377,9 +357,6 @@ SetTrainerBattleLevel:
 	ld a, 255
 	ld [wCurPartyLevel], a
 
-	ld a, [wInBattleTowerBattle]
-	and a
-	ret nz
 
 	ld a, [wLinkMode]
 	and a

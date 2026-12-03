@@ -6,7 +6,6 @@ SeafoamIslands1F_MapScriptHeader:
 
 	def_warp_events
 	warp_event  5, 17, ROUTE_20, 1
-	warp_event  5, 15, SEAFOAM_GYM, 1
 	warp_event  2, 12, SEAFOAM_ISLANDS_B1F, 1
 	warp_event  5,  5, ROUTE_20, 2
 	warp_event  5,  3, SEAFOAM_ISLANDS_B1F, 2

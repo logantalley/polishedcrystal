@@ -356,21 +356,6 @@ TiedAgainstText:
 	line "<ENEMY>!"
 	prompt
 
-SentSomeToMomText:
-	text "<PLAYER> got ¥"
-	text_decimal wBattleReward, 3, 6
-	line "for winning!"
-	cont "Sent some to Mom!"
-	prompt
-
-SentHalfToMomText:
-	text "Sent half to Mom!"
-	prompt
-
-SentAllToMomText:
-	text "Sent all to Mom!"
-	prompt
-
 BattleText_PkmnFainted:
 	text_ram wBattleMonNickname
 	line "fainted!"

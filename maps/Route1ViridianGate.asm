@@ -4,8 +4,8 @@ Route1ViridianGate_MapScriptHeader:
 	def_callbacks
 
 	def_warp_events
-	warp_event  4,  0, VIRIDIAN_CITY, 6
-	warp_event  5,  0, VIRIDIAN_CITY, 7
+	warp_event  4,  0, VIRIDIAN_CITY, 5
+	warp_event  5,  0, VIRIDIAN_CITY, 6
 	warp_event  4,  7, ROUTE_1, 1
 	warp_event  5,  7, ROUTE_1, 1
 
