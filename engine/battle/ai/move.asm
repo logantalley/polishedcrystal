@@ -101,30 +101,6 @@ _AIChooseMove:
 .ApplyLayers:
 	ld hl, TrainerClassAttributes + TRNATTR_AI_MOVE_WEIGHTS
 
-	; Battle Tower sets the AI flags differently.
-	ld a, [wInBattleTowerBattle]
-	and a
-	jr z, .not_battle_tower
-
-	; Battle Tower always use max AI strength.
-	farcall BT_InRentalMode
-	ld a, 16
-	jr nz, .got_bt_level
-
-	; Early Battle Factory runs are easier.
-	farcall BT_GetCurStreakAddr
-	ld a, [hli]
-	and a
-	ld a, 16
-	jr nz, .got_bt_level
-	ld a, [hl]
-	add 7
-	rra
-.got_bt_level
-	call .AddBattleTowerFlags
-	jr .battle_tower_done
-
-.not_battle_tower
 	ld a, [wTrainerClass]
 	dec a
 	ld bc, NUM_TRAINER_ATTRIBUTES
@@ -138,7 +114,6 @@ _AIChooseMove:
 	; Add badge flags
 	call .AddBadgeFlags
 
-.battle_tower_done
 	; Aggressive overrides type matchups
 	ld hl, wAIFlags
 	lb bc, CHECK_FLAG, AI_AGGRESSIVE_F

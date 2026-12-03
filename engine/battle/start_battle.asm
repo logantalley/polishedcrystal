@@ -108,10 +108,6 @@ PlayBattleMusic:
 	call .loadfromarray
 	jr c, .done
 
-	ld e, MUSIC_TRAINER_BATTLE_BW
-	ld a, [wInBattleTowerBattle]
-	and a
-	jr nz, .done
 
 	ld e, MUSIC_KANTO_GYM_LEADER_BATTLE
 	farcall IsKantoGymLeader

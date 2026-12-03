@@ -819,13 +819,8 @@ ResolveFaints:
 	; In-game draws count as losses. Sorry.
 	ld a, [wLinkMode]
 	and a
-	jr nz, .draw2
-
-	ld a, [wInBattleTowerBattle]
-	and a
 	jr z, .lost
 
-.draw2
 	ld a, [wWhichMonFaintedFirst]
 	dec a
 	jr z, .lost
@@ -1374,9 +1369,6 @@ endr
 	ld [wEnemyHPAtTimeOfPlayerSwitch + 1], a
 
 	ld a, [wLinkMode]
-	and a
-	jr nz, .enemy_extras_done
-	ld a, [wInBattleTowerBattle]
 	and a
 	jr nz, .enemy_extras_done
 
@@ -2291,24 +2283,6 @@ WinTrainerBattle:
 	ld c, 40
 	call DelayFrames
 
-	ld a, [wInBattleTowerBattle]
-	and a
-	jr z, .not_battle_tower
-
-	call EmptyBattleTextbox
-	ld c, $3
-	farcall BattleTowerText
-	call WaitPressAorB_BlinkCursor
-	ld hl, wPayDayMoney
-	ld a, [hli]
-	or [hl]
-	inc hl
-	or [hl]
-	ret nz
-	call ClearTileMap
-	jmp ClearBGPalettes
-
-.not_battle_tower
 	ld a, [wBattleType]
 	cp BATTLETYPE_CANLOSE
 	jr nz, .skip_heal
@@ -2565,10 +2539,6 @@ LostBattle:
 	ld a, 1
 	ld [wBattleEnded], a
 
-	ld a, [wInBattleTowerBattle]
-	and a
-	jr nz, .battle_tower
-
 	ld hl, wLossTextPointer
 	ld a, [hli]
 	ld h, [hl]
@@ -2597,23 +2567,6 @@ LostBattle:
 	cp BATTLETYPE_CANLOSE
 	ret z
 	jr .no_loss_text
-
-.battle_tower
-; Remove the enemy from the screen.
-	hlcoord 0, 0
-	lb bc, 8, 21
-	call ClearBox
-	call BattleWinSlideInEnemyTrainerFrontpic
-
-	ld c, 40
-	call DelayFrames
-
-	call EmptyBattleTextbox
-	ld c, 2
-	farcall BattleTowerText
-	call WaitPressAorB_BlinkCursor
-	call ClearTileMap
-	jmp ClearBGPalettes
 
 .no_loss_text
 	ld a, [wLinkMode]
@@ -4372,9 +4325,6 @@ BattleMenu_SafariBall:
 	and a
 	jr nz, .ItemsCantBeUsed
 
-	ld a, [wInBattleTowerBattle]
-	and a
-	jr nz, .ItemsCantBeUsed
 
 	call LoadStandardMenuHeader
 
@@ -6382,9 +6332,6 @@ GiveExperiencePoints:
 	and a
 	ret nz
 
-	ld a, [wInBattleTowerBattle]
-	and a
-	ret nz
 
 	xor a
 	ld [wCurPartyMon], a
@@ -8101,11 +8048,7 @@ CheckPayDay:
 	call AddBattleMoneyToAccount
 	ld hl, BattleText_PlayerPickedUpPayDayMoney
 	call StdBattleTextbox
-	ld a, [wInBattleTowerBattle]
-	and a
-	ret z
-	call ClearTileMap
-	jmp ClearBGPalettes
+	ret
 
 ShowLinkBattleParticipantsAfterEnd:
 	ld a, [wCurOTMon]
@@ -8724,9 +8667,6 @@ CheckPluralTrainer:
 
 AutomaticBattleWeather:
 	ld a, [wLinkMode]
-	and a
-	ret nz
-	ld a, [wInBattleTowerBattle]
 	and a
 	ret nz
 

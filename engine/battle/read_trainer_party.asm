@@ -1,7 +1,4 @@
 ReadTrainerParty:
-	ld a, [wInBattleTowerBattle]
-	and a
-	ret nz
 
 	ld a, [wLinkMode]
 	and a
@@ -310,13 +307,6 @@ SetDynamicForm:
 	ret
 
 Battle_GetTrainerName::
-	ld a, [wInBattleTowerBattle]
-	and a
-	ld hl, wOTPlayerName
-	ld a, BANK(Battle_GetTrainerName) ; make FarCopyBytes act like CopyBytes
-	ld [wTrainerGroupBank], a
-	jr nz, CopyTrainerName
-
 	ld a, [wOtherTrainerID]
 	ld b, a
 	ld a, [wOtherTrainerClass]
@@ -367,9 +357,6 @@ SetTrainerBattleLevel:
 	ld a, 255
 	ld [wCurPartyLevel], a
 
-	ld a, [wInBattleTowerBattle]
-	and a
-	ret nz
 
 	ld a, [wLinkMode]
 	and a
