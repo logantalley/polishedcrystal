@@ -1,4 +1,4 @@
-; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
+; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 PokemonMansionB1F_MapScriptHeader:
 	def_scene_scripts
 
@@ -22,8 +22,7 @@ PokemonMansionB1F_MapScriptHeader:
 	tmhmball_event 19, 25, TM_BLIZZARD, EVENT_POKEMON_MANSION_B1F_TM_BLIZZARD
 	tmhmball_event  5,  4, TM_SOLAR_BEAM, EVENT_POKEMON_MANSION_B1F_TM_SOLAR_BEAM
 	object_event 16, 20, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, PokemonMansionB1FDiaryText, -1
-	; TODO(yellow): SECRET_KEY has no PC item; define YELLOW_ITEM_SECRET_KEY or script it
-	keyitemball_event  5, 13, YELLOW_ITEM_SECRET_KEY, EVENT_POKEMON_MANSION_B1F_SECRET_KEY
+	keyitemball_event  5, 13, SECRET_KEY, EVENT_POKEMON_MANSION_B1F_SECRET_KEY
 
 	object_const_def
 	const POKEMONMANSIONB1F_BURGLAR

@@ -1,4 +1,3 @@
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 SafariZoneWest_MapScriptHeader:
 	def_scene_scripts
 
@@ -27,8 +26,7 @@ SafariZoneWest_MapScriptHeader:
 	itemball_event  8, 20, MAX_POTION, 1, EVENT_SAFARI_ZONE_WEST_MAX_POTION
 	tmhmball_event  9,  7, TM_DOUBLE_TEAM, EVENT_SAFARI_ZONE_WEST_TM_DOUBLE_TEAM
 	itemball_event 18, 18, MAX_REVIVE, 1, EVENT_SAFARI_ZONE_WEST_MAX_REVIVE
-	; TODO(yellow): GOLD_TEETH has no PC item; define YELLOW_ITEM_GOLD_TEETH or script it
-	keyitemball_event 19,  7, YELLOW_ITEM_GOLD_TEETH, EVENT_SAFARI_ZONE_WEST_GOLD_TEETH
+	keyitemball_event 19,  7, GOLD_TEETH, EVENT_SAFARI_ZONE_WEST_GOLD_TEETH
 
 	object_const_def
 	const SAFARIZONEWEST_MAX_POTION

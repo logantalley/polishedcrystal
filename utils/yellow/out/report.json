@@ -35,7 +35,6 @@
   "todo_elevator": 3,
   "todo_hidden_event": 132,
   "todo_map_script": 59,
-  "todo_missing_item": 2,
   "todo_npc_script": 185,
   "todo_spinner": 3,
   "todo_trainer_script": 75,
@@ -59,12 +58,7 @@
   "item_map.json": true,
   "out/trainer_index.json": true
  },
- "unmapped": {
-  "items_missing_in_pc": [
-   "GOLD_TEETH",
-   "SECRET_KEY"
-  ]
- },
+ "unmapped": {},
  "charmap_issues": {},
  "skipped_maps": [
   [
@@ -1642,11 +1636,6 @@
   ],
   "PokemonMansionB1F": [
    [
-    "missing_item",
-    "POKEMONMANSIONB1F_SECRET_KEY",
-    "item ball SECRET_KEY: PC lacks this key item"
-   ],
-   [
     "hidden_event",
     "hidden (20,3)",
     "Mansion4Script_Switches SPRITE_FACING_UP"
@@ -2552,13 +2541,6 @@
     "npc_script",
     "SAFARIZONESECRETHOUSE_FISHING_GURU",
     "SafariZoneSecretHouseFishingGuruText: checks EVENT_GOT_HM03; text .YouHaveWonText; gives HM_SURF, 1; text .ReceivedHM03Text; sets EVENT_GOT_HM03; text .HM03NoRoomText; text .HM03ExplanationText; text _SafariZoneSecretHouseFishingGuruYouHaveWonText; text _Sa…"
-   ]
-  ],
-  "SafariZoneWest": [
-   [
-    "missing_item",
-    "SAFARIZONEWEST_GOLD_TEETH",
-    "item ball GOLD_TEETH: PC lacks this key item"
    ]
   ],
   "SaffronCity": [

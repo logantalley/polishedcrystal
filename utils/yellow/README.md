@@ -194,7 +194,6 @@ Parcel and Poké Flute are also missing in PC but are only given by scripts
 | todo_elevator | 3 |
 | todo_hidden_event | 132 |
 | todo_map_script | 59 |
-| todo_missing_item | 2 |
 | todo_npc_script | 185 |
 | todo_spinner | 3 |
 | todo_trainer_script | 75 |
@@ -219,7 +218,6 @@ Parcel and Poké Flute are also missing in PC but are only given by scripts
 | `elevator` | 3 |
 | `hidden_event` | 132 |
 | `map_script` | 59 |
-| `missing_item` | 2 |
 | `npc_script` | 185 |
 | `spinner` | 3 |
 | `trainer_script` | 75 |
@@ -227,7 +225,6 @@ Parcel and Poké Flute are also missing in PC but are only given by scripts
 
 ### Unmapped names (need entries in the mapping files)
 
-- **items_missing_in_pc** (2): GOLD_TEETH, SECRET_KEY
 
 ### Work queue by map
 
@@ -581,7 +578,6 @@ what the Yellow routine does (events checked/set, items given, texts).
   - `map_script` 1 script states: DEFAULT
   - `coord_trigger` 3 coords: (16,14) (17,14) (19,14)
 - **PokemonMansionB1F**
-  - `missing_item` POKEMONMANSIONB1F_SECRET_KEY: item ball SECRET_KEY: PC lacks this key item
   - `hidden_event` hidden (20,3): Mansion4Script_Switches SPRITE_FACING_UP
   - `hidden_event` hidden (18,25): Mansion4Script_Switches SPRITE_FACING_UP
 - **PokemonTower2F**
@@ -800,8 +796,6 @@ what the Yellow routine does (events checked/set, items given, texts).
   - `coord_trigger` 2 coords: (3,2) (4,2)
 - **SafariZoneSecretHouse**
   - `npc_script` SAFARIZONESECRETHOUSE_FISHING_GURU: SafariZoneSecretHouseFishingGuruText: checks EVENT_GOT_HM03; text .YouHaveWonText; gives HM_SURF, 1; text .ReceivedHM03Text; sets EVENT_GOT_HM03; text .HM03NoRoomText; text .HM03ExplanationText; text _SafariZoneSecretHouseFishingGuruYouHaveWonText; text _Sa…
-- **SafariZoneWest**
-  - `missing_item` SAFARIZONEWEST_GOLD_TEETH: item ball GOLD_TEETH: PC lacks this key item
 - **SaffronCity**
   - `cut_tree` 4 block(s): candidate cut-tree blocks (Yellow CutTreeBlockSwaps ids; most are scenery) at block coords (3,2) (4,2) (6,5) (7,5); PC needs cuttree_event objects + cut block variants
 - **SaffronGym**
