@@ -152,4 +152,11 @@ TrainerGroups:
 	dba LawrenceGroup
 	dba ReiGroup
 	dba FirebreatherGroup
+	dba JrTrainerMGroup
+	dba JrTrainerFGroup
+	dba ChannelerGroup
+	dba GamblerGroup
+	dba BlueRival1Group
+	dba BlueRival2Group
+	dba BlueChampionGroup
 	assert_table_length NUM_TRAINER_CLASSES

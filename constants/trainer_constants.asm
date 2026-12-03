@@ -1138,6 +1138,22 @@ DEF BETA EQU __trainer_class__
 
 	trainerclass FIREBREATHER_ASHES
 
+; Yellow classes
+
+	trainerclass JR_TRAINER_M
+
+	trainerclass JR_TRAINER_F
+
+	trainerclass CHANNELER
+
+	trainerclass GAMBLER
+
+	trainerclass BLUE_RIVAL1
+
+	trainerclass BLUE_RIVAL2
+
+	trainerclass BLUE_CHAMPION
+
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1
 
 	trainerclass OMASTAR_FOSSIL
