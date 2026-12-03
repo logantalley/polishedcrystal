@@ -113,5 +113,12 @@ FinalText_SinglePhrases:
 	dw LawrenceFinalPkmnText
 	dw ReiFinalPkmnText
 	dw NULL ; Firebreather ashes
+	dw NULL ; JR_TRAINER_M
+	dw NULL ; JR_TRAINER_F
+	dw NULL ; CHANNELER
+	dw NULL ; GAMBLER
+	dw NULL ; BLUE_RIVAL1
+	dw NULL ; BLUE_RIVAL2
+	dw NULL ; BLUE_CHAMPION
 	; all trainers between LEAF and PROF_OAK are omitted
 	assert_table_length NUM_TRAINER_CLASSES - (PROF_OAK - LEAF - 1)

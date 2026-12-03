@@ -150,6 +150,13 @@ TrainerPicPointers::
 	dba LawrencePic
 	dba ReiPic
 	dba FirebreatherAshesPic
+	dba JrTrainerMPic
+	dba JrTrainerFPic
+	dba ChannelerPic
+	dba GamblerPic
+	dba BlueRival1Pic
+	dba BlueRival2Pic
+	dba BlueChampionPic
 	assert_table_length NUM_TRAINER_CLASSES
 	dba OmastarFossilPic
 	dba KabutopsFossilPic

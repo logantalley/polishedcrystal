@@ -1,0 +1,767 @@
+{
+ "NO_ITEM": {
+  "pc": "NO_ITEM",
+  "kind": "item",
+  "note": ""
+ },
+ "MASTER_BALL": {
+  "pc": "MASTER_BALL",
+  "kind": "item",
+  "note": ""
+ },
+ "ULTRA_BALL": {
+  "pc": "ULTRA_BALL",
+  "kind": "item",
+  "note": ""
+ },
+ "GREAT_BALL": {
+  "pc": "GREAT_BALL",
+  "kind": "item",
+  "note": ""
+ },
+ "POKE_BALL": {
+  "pc": "POKE_BALL",
+  "kind": "item",
+  "note": ""
+ },
+ "TOWN_MAP": {
+  "pc": "MAP_CARD",
+  "kind": "special",
+  "note": "PC has the Pokégear Map Card, not a Town Map item"
+ },
+ "BICYCLE": {
+  "pc": "BICYCLE",
+  "kind": "key_item",
+  "note": ""
+ },
+ "SURFBOARD": {
+  "pc": null,
+  "kind": "none",
+  "note": "unused in Yellow"
+ },
+ "SAFARI_BALL": {
+  "pc": "SAFARI_BALL",
+  "kind": "item",
+  "note": ""
+ },
+ "POKEDEX": {
+  "pc": "POKEDEX",
+  "kind": "special",
+  "note": ""
+ },
+ "MOON_STONE": {
+  "pc": "MOON_STONE",
+  "kind": "item",
+  "note": ""
+ },
+ "ANTIDOTE": {
+  "pc": "ANTIDOTE",
+  "kind": "item",
+  "note": ""
+ },
+ "BURN_HEAL": {
+  "pc": "BURN_HEAL",
+  "kind": "item",
+  "note": ""
+ },
+ "ICE_HEAL": {
+  "pc": "ICE_HEAL",
+  "kind": "item",
+  "note": ""
+ },
+ "AWAKENING": {
+  "pc": "AWAKENING",
+  "kind": "item",
+  "note": ""
+ },
+ "PARLYZ_HEAL": {
+  "pc": "PARALYZEHEAL",
+  "kind": "item",
+  "note": ""
+ },
+ "FULL_RESTORE": {
+  "pc": "FULL_RESTORE",
+  "kind": "item",
+  "note": ""
+ },
+ "MAX_POTION": {
+  "pc": "MAX_POTION",
+  "kind": "item",
+  "note": ""
+ },
+ "HYPER_POTION": {
+  "pc": "HYPER_POTION",
+  "kind": "item",
+  "note": ""
+ },
+ "SUPER_POTION": {
+  "pc": "SUPER_POTION",
+  "kind": "item",
+  "note": ""
+ },
+ "POTION": {
+  "pc": "POTION",
+  "kind": "item",
+  "note": ""
+ },
+ "BOULDERBADGE": {
+  "pc": "ENGINE_BOULDERBADGE",
+  "kind": "badge",
+  "note": ""
+ },
+ "CASCADEBADGE": {
+  "pc": "ENGINE_CASCADEBADGE",
+  "kind": "badge",
+  "note": ""
+ },
+ "THUNDERBADGE": {
+  "pc": "ENGINE_THUNDERBADGE",
+  "kind": "badge",
+  "note": ""
+ },
+ "RAINBOWBADGE": {
+  "pc": "ENGINE_RAINBOWBADGE",
+  "kind": "badge",
+  "note": ""
+ },
+ "SOULBADGE": {
+  "pc": "ENGINE_SOULBADGE",
+  "kind": "badge",
+  "note": ""
+ },
+ "MARSHBADGE": {
+  "pc": "ENGINE_MARSHBADGE",
+  "kind": "badge",
+  "note": ""
+ },
+ "VOLCANOBADGE": {
+  "pc": "ENGINE_VOLCANOBADGE",
+  "kind": "badge",
+  "note": ""
+ },
+ "EARTHBADGE": {
+  "pc": "ENGINE_EARTHBADGE",
+  "kind": "badge",
+  "note": ""
+ },
+ "ESCAPE_ROPE": {
+  "pc": "ESCAPE_ROPE",
+  "kind": "item",
+  "note": ""
+ },
+ "REPEL": {
+  "pc": "REPEL",
+  "kind": "item",
+  "note": ""
+ },
+ "OLD_AMBER": {
+  "pc": "OLD_AMBER",
+  "kind": "item",
+  "note": "regular item in PC (not a key item)"
+ },
+ "FIRE_STONE": {
+  "pc": "FIRE_STONE",
+  "kind": "item",
+  "note": ""
+ },
+ "THUNDER_STONE": {
+  "pc": "THUNDERSTONE",
+  "kind": "item",
+  "note": ""
+ },
+ "WATER_STONE": {
+  "pc": "WATER_STONE",
+  "kind": "item",
+  "note": ""
+ },
+ "HP_UP": {
+  "pc": "HP_UP",
+  "kind": "item",
+  "note": ""
+ },
+ "PROTEIN": {
+  "pc": "PROTEIN",
+  "kind": "item",
+  "note": ""
+ },
+ "IRON": {
+  "pc": "IRON",
+  "kind": "item",
+  "note": ""
+ },
+ "CARBOS": {
+  "pc": "CARBOS",
+  "kind": "item",
+  "note": ""
+ },
+ "CALCIUM": {
+  "pc": "CALCIUM",
+  "kind": "item",
+  "note": ""
+ },
+ "RARE_CANDY": {
+  "pc": "RARE_CANDY",
+  "kind": "item",
+  "note": ""
+ },
+ "DOME_FOSSIL": {
+  "pc": "DOME_FOSSIL",
+  "kind": "item",
+  "note": "regular item in PC"
+ },
+ "HELIX_FOSSIL": {
+  "pc": "HELIX_FOSSIL",
+  "kind": "item",
+  "note": "regular item in PC"
+ },
+ "SECRET_KEY": {
+  "pc": null,
+  "kind": "missing",
+  "note": "PC lacks a Secret Key key item (Cinnabar Gym); add one or use an event flag"
+ },
+ "ITEM_2C": {
+  "pc": null,
+  "kind": "none",
+  "note": "unused slot"
+ },
+ "BIKE_VOUCHER": {
+  "pc": null,
+  "kind": "missing",
+  "note": "PC lacks a Bike Voucher key item; add one or use an event flag"
+ },
+ "X_ACCURACY": {
+  "pc": "X_ACCURACY",
+  "kind": "item",
+  "note": ""
+ },
+ "LEAF_STONE": {
+  "pc": "LEAF_STONE",
+  "kind": "item",
+  "note": ""
+ },
+ "CARD_KEY": {
+  "pc": "CARD_KEY",
+  "kind": "key_item",
+  "note": ""
+ },
+ "NUGGET": {
+  "pc": "NUGGET",
+  "kind": "item",
+  "note": ""
+ },
+ "ITEM_32": {
+  "pc": null,
+  "kind": "none",
+  "note": "unused slot (Yellow PP_UP duplicate)"
+ },
+ "POKE_DOLL": {
+  "pc": "POKE_DOLL",
+  "kind": "item",
+  "note": ""
+ },
+ "FULL_HEAL": {
+  "pc": "FULL_HEAL",
+  "kind": "item",
+  "note": ""
+ },
+ "REVIVE": {
+  "pc": "REVIVE",
+  "kind": "item",
+  "note": ""
+ },
+ "MAX_REVIVE": {
+  "pc": "MAX_REVIVE",
+  "kind": "item",
+  "note": ""
+ },
+ "GUARD_SPEC": {
+  "pc": "GUARD_SPEC",
+  "kind": "item",
+  "note": ""
+ },
+ "SUPER_REPEL": {
+  "pc": "SUPER_REPEL",
+  "kind": "item",
+  "note": ""
+ },
+ "MAX_REPEL": {
+  "pc": "MAX_REPEL",
+  "kind": "item",
+  "note": ""
+ },
+ "DIRE_HIT": {
+  "pc": "DIRE_HIT",
+  "kind": "item",
+  "note": ""
+ },
+ "COIN": {
+  "pc": null,
+  "kind": "none",
+  "note": "Game Corner coins: PC coin counter (givecoins), not an item"
+ },
+ "FRESH_WATER": {
+  "pc": "FRESH_WATER",
+  "kind": "item",
+  "note": ""
+ },
+ "SODA_POP": {
+  "pc": "SODA_POP",
+  "kind": "item",
+  "note": ""
+ },
+ "LEMONADE": {
+  "pc": "LEMONADE",
+  "kind": "item",
+  "note": ""
+ },
+ "S_S_TICKET": {
+  "pc": "S_S_TICKET",
+  "kind": "key_item",
+  "note": ""
+ },
+ "GOLD_TEETH": {
+  "pc": null,
+  "kind": "missing",
+  "note": "PC lacks Gold Teeth (Safari Warden quest); add a key item or use an event flag"
+ },
+ "X_ATTACK": {
+  "pc": "X_ATTACK",
+  "kind": "item",
+  "note": ""
+ },
+ "X_DEFEND": {
+  "pc": "X_DEFEND",
+  "kind": "item",
+  "note": ""
+ },
+ "X_SPEED": {
+  "pc": "X_SPEED",
+  "kind": "item",
+  "note": ""
+ },
+ "X_SPECIAL": {
+  "pc": "X_SP_ATK",
+  "kind": "item",
+  "note": "Gen 1 Special -> Sp. Atk"
+ },
+ "COIN_CASE": {
+  "pc": "COIN_CASE",
+  "kind": "key_item",
+  "note": ""
+ },
+ "OAKS_PARCEL": {
+  "pc": null,
+  "kind": "missing",
+  "note": "PC lacks Oak's Parcel; add a key item or use an event flag"
+ },
+ "ITEMFINDER": {
+  "pc": "ITEMFINDER",
+  "kind": "key_item",
+  "note": ""
+ },
+ "SILPH_SCOPE": {
+  "pc": "SILPHSCOPE2",
+  "kind": "key_item",
+  "note": "PC key item named \"SilphScope2\"; rename to Silph Scope"
+ },
+ "POKE_FLUTE": {
+  "pc": null,
+  "kind": "missing",
+  "note": "PC has no Poké Flute item (it is a radio channel there); add a key item"
+ },
+ "LIFT_KEY": {
+  "pc": "LIFT_KEY",
+  "kind": "key_item",
+  "note": ""
+ },
+ "EXP_ALL": {
+  "pc": "EXP_SHARE",
+  "kind": "item",
+  "note": "PC has no Exp. All; Exp. Share is a held item"
+ },
+ "OLD_ROD": {
+  "pc": "OLD_ROD",
+  "kind": "key_item",
+  "note": ""
+ },
+ "GOOD_ROD": {
+  "pc": "GOOD_ROD",
+  "kind": "key_item",
+  "note": ""
+ },
+ "SUPER_ROD": {
+  "pc": "SUPER_ROD",
+  "kind": "key_item",
+  "note": ""
+ },
+ "PP_UP": {
+  "pc": "PP_UP",
+  "kind": "item",
+  "note": ""
+ },
+ "ETHER": {
+  "pc": "ETHER",
+  "kind": "item",
+  "note": ""
+ },
+ "MAX_ETHER": {
+  "pc": "MAX_ETHER",
+  "kind": "item",
+  "note": ""
+ },
+ "ELIXER": {
+  "pc": "ELIXIR",
+  "kind": "item",
+  "note": ""
+ },
+ "MAX_ELIXER": {
+  "pc": "MAX_ELIXIR",
+  "kind": "item",
+  "note": ""
+ },
+ "FLOOR_B2F": {
+  "pc": null,
+  "kind": "none",
+  "note": "elevator floor name, not an item: use PC elevator floor consts"
+ },
+ "FLOOR_B1F": {
+  "pc": null,
+  "kind": "none",
+  "note": "elevator floor name, not an item: use PC elevator floor consts"
+ },
+ "FLOOR_1F": {
+  "pc": null,
+  "kind": "none",
+  "note": "elevator floor name, not an item: use PC elevator floor consts"
+ },
+ "FLOOR_2F": {
+  "pc": null,
+  "kind": "none",
+  "note": "elevator floor name, not an item: use PC elevator floor consts"
+ },
+ "FLOOR_3F": {
+  "pc": null,
+  "kind": "none",
+  "note": "elevator floor name, not an item: use PC elevator floor consts"
+ },
+ "FLOOR_4F": {
+  "pc": null,
+  "kind": "none",
+  "note": "elevator floor name, not an item: use PC elevator floor consts"
+ },
+ "FLOOR_5F": {
+  "pc": null,
+  "kind": "none",
+  "note": "elevator floor name, not an item: use PC elevator floor consts"
+ },
+ "FLOOR_6F": {
+  "pc": null,
+  "kind": "none",
+  "note": "elevator floor name, not an item: use PC elevator floor consts"
+ },
+ "FLOOR_7F": {
+  "pc": null,
+  "kind": "none",
+  "note": "elevator floor name, not an item: use PC elevator floor consts"
+ },
+ "FLOOR_8F": {
+  "pc": null,
+  "kind": "none",
+  "note": "elevator floor name, not an item: use PC elevator floor consts"
+ },
+ "FLOOR_9F": {
+  "pc": null,
+  "kind": "none",
+  "note": "elevator floor name, not an item: use PC elevator floor consts"
+ },
+ "FLOOR_10F": {
+  "pc": null,
+  "kind": "none",
+  "note": "elevator floor name, not an item: use PC elevator floor consts"
+ },
+ "FLOOR_11F": {
+  "pc": null,
+  "kind": "none",
+  "note": "elevator floor name, not an item: use PC elevator floor consts"
+ },
+ "FLOOR_B4F": {
+  "pc": null,
+  "kind": "none",
+  "note": "elevator floor name, not an item: use PC elevator floor consts"
+ },
+ "HM_CUT": {
+  "pc": "HM_CUT",
+  "kind": "tmhm",
+  "note": "HM01 CUT"
+ },
+ "HM_FLY": {
+  "pc": "HM_FLY",
+  "kind": "tmhm",
+  "note": "HM02 FLY"
+ },
+ "HM_SURF": {
+  "pc": "HM_SURF",
+  "kind": "tmhm",
+  "note": "HM03 SURF"
+ },
+ "HM_STRENGTH": {
+  "pc": "HM_STRENGTH",
+  "kind": "tmhm",
+  "note": "HM04 STRENGTH"
+ },
+ "HM_FLASH": {
+  "pc": "TM_FLASH",
+  "kind": "tmhm",
+  "note": "HM05 FLASH"
+ },
+ "TM_MEGA_PUNCH": {
+  "pc": "TM_DYNAMICPUNCH",
+  "kind": "tmhm",
+  "note": "TM01 MEGA_PUNCH: no Mega Punch in PC; strong punch TM"
+ },
+ "TM_RAZOR_WIND": {
+  "pc": "TM_AERIAL_ACE",
+  "kind": "tmhm",
+  "note": "TM02 RAZOR_WIND: no Razor Wind; Flying TM"
+ },
+ "TM_SWORDS_DANCE": {
+  "pc": "TM_SWORDS_DANCE",
+  "kind": "tmhm",
+  "note": "TM03 SWORDS_DANCE"
+ },
+ "TM_WHIRLWIND": {
+  "pc": "TM_ROAR",
+  "kind": "tmhm",
+  "note": "TM04 WHIRLWIND: no Whirlwind; same effect"
+ },
+ "TM_MEGA_KICK": {
+  "pc": "TM_FOCUS_BLAST",
+  "kind": "tmhm",
+  "note": "TM05 MEGA_KICK: no Mega Kick; strong Fighting TM"
+ },
+ "TM_TOXIC": {
+  "pc": "TM_TOXIC",
+  "kind": "tmhm",
+  "note": "TM06 TOXIC"
+ },
+ "TM_HORN_DRILL": {
+  "pc": "TM_IRON_TAIL",
+  "kind": "tmhm",
+  "note": "TM07 HORN_DRILL: no Horn Drill; leftover physical TM"
+ },
+ "TM_BODY_SLAM": {
+  "pc": "TM_RETURN",
+  "kind": "tmhm",
+  "note": "TM08 BODY_SLAM: Body Slam is a tutor move in PC"
+ },
+ "TM_TAKE_DOWN": {
+  "pc": "TM_FACADE",
+  "kind": "tmhm",
+  "note": "TM09 TAKE_DOWN: Take Down not a TM; Normal physical TM"
+ },
+ "TM_DOUBLE_EDGE": {
+  "pc": "TM_GIGA_IMPACT",
+  "kind": "tmhm",
+  "note": "TM10 DOUBLE_EDGE: Double-Edge is a tutor move; strongest Normal physical TM"
+ },
+ "TM_BUBBLEBEAM": {
+  "pc": "TM_WATER_PULSE",
+  "kind": "tmhm",
+  "note": "TM11 BUBBLEBEAM: no Bubble Beam TM; Water special TM"
+ },
+ "TM_WATER_GUN": {
+  "pc": "TM_SCALD",
+  "kind": "tmhm",
+  "note": "TM12 WATER_GUN: Water TM"
+ },
+ "TM_ICE_BEAM": {
+  "pc": "TM_ICE_BEAM",
+  "kind": "tmhm",
+  "note": "TM13 ICE_BEAM"
+ },
+ "TM_BLIZZARD": {
+  "pc": "TM_BLIZZARD",
+  "kind": "tmhm",
+  "note": "TM14 BLIZZARD"
+ },
+ "TM_HYPER_BEAM": {
+  "pc": "TM_HYPER_BEAM",
+  "kind": "tmhm",
+  "note": "TM15 HYPER_BEAM"
+ },
+ "TM_PAY_DAY": {
+  "pc": "TM_THIEF",
+  "kind": "tmhm",
+  "note": "TM16 PAY_DAY: money/item themed"
+ },
+ "TM_SUBMISSION": {
+  "pc": "TM_ROCK_SMASH",
+  "kind": "tmhm",
+  "note": "TM17 SUBMISSION: Rock Smash is Brick Break outside FAITHFUL"
+ },
+ "TM_COUNTER": {
+  "pc": "TM_BULK_UP",
+  "kind": "tmhm",
+  "note": "TM18 COUNTER: Counter is a tutor move; leftover TM"
+ },
+ "TM_SEISMIC_TOSS": {
+  "pc": "TM_DRAIN_PUNCH",
+  "kind": "tmhm",
+  "note": "TM19 SEISMIC_TOSS: no Seismic Toss TM; Fighting TM"
+ },
+ "TM_RAGE": {
+  "pc": "TM_HIDDEN_POWER",
+  "kind": "tmhm",
+  "note": "TM20 RAGE: no Rage TM; leftover TM"
+ },
+ "TM_MEGA_DRAIN": {
+  "pc": "TM_GIGA_DRAIN",
+  "kind": "tmhm",
+  "note": "TM21 MEGA_DRAIN: upgraded drain move"
+ },
+ "TM_SOLARBEAM": {
+  "pc": "TM_SOLAR_BEAM",
+  "kind": "tmhm",
+  "note": "TM22 SOLARBEAM"
+ },
+ "TM_DRAGON_RAGE": {
+  "pc": "TM_DRAGON_PULSE",
+  "kind": "tmhm",
+  "note": "TM23 DRAGON_RAGE: Dragon TM"
+ },
+ "TM_THUNDERBOLT": {
+  "pc": "TM_THUNDERBOLT",
+  "kind": "tmhm",
+  "note": "TM24 THUNDERBOLT"
+ },
+ "TM_THUNDER": {
+  "pc": "TM_THUNDER",
+  "kind": "tmhm",
+  "note": "TM25 THUNDER"
+ },
+ "TM_EARTHQUAKE": {
+  "pc": "TM_EARTHQUAKE",
+  "kind": "tmhm",
+  "note": "TM26 EARTHQUAKE"
+ },
+ "TM_FISSURE": {
+  "pc": "TM_BULLDOZE",
+  "kind": "tmhm",
+  "note": "TM27 FISSURE: no OHKO moves; Ground TM"
+ },
+ "TM_DIG": {
+  "pc": "TM_DIG",
+  "kind": "tmhm",
+  "note": "TM28 DIG"
+ },
+ "TM_PSYCHIC_M": {
+  "pc": "TM_PSYCHIC",
+  "kind": "tmhm",
+  "note": "TM29 PSYCHIC_M"
+ },
+ "TM_TELEPORT": {
+  "pc": "TM_CALM_MIND",
+  "kind": "tmhm",
+  "note": "TM30 TELEPORT: Teleport not a TM; Psychic-user TM"
+ },
+ "TM_MIMIC": {
+  "pc": "TM_PROTECT",
+  "kind": "tmhm",
+  "note": "TM31 MIMIC: no Mimic TM; leftover status TM"
+ },
+ "TM_DOUBLE_TEAM": {
+  "pc": "TM_DOUBLE_TEAM",
+  "kind": "tmhm",
+  "note": "TM32 DOUBLE_TEAM"
+ },
+ "TM_REFLECT": {
+  "pc": "TM_REFLECT",
+  "kind": "tmhm",
+  "note": "TM33 REFLECT"
+ },
+ "TM_BIDE": {
+  "pc": "TM_LIGHT_SCREEN",
+  "kind": "tmhm",
+  "note": "TM34 BIDE: no Bide; leftover status TM"
+ },
+ "TM_METRONOME": {
+  "pc": "TM_SAFEGUARD",
+  "kind": "tmhm",
+  "note": "TM35 METRONOME: Metronome not a TM; leftover status TM"
+ },
+ "TM_SELFDESTRUCT": {
+  "pc": "TM_VOLT_SWITCH",
+  "kind": "tmhm",
+  "note": "TM36 SELFDESTRUCT: Explosion is its own TM; leftover TM"
+ },
+ "TM_EGG_BOMB": {
+  "pc": "TM_ENERGY_BALL",
+  "kind": "tmhm",
+  "note": "TM37 EGG_BOMB: no Egg Bomb; Grass TM (Exeggcute line)"
+ },
+ "TM_FIRE_BLAST": {
+  "pc": "TM_FIRE_BLAST",
+  "kind": "tmhm",
+  "note": "TM38 FIRE_BLAST"
+ },
+ "TM_SWIFT": {
+  "pc": "TM_SWIFT",
+  "kind": "tmhm",
+  "note": "TM39 SWIFT"
+ },
+ "TM_SKULL_BASH": {
+  "pc": "TM_STONE_EDGE",
+  "kind": "tmhm",
+  "note": "TM40 SKULL_BASH: no Skull Bash; leftover physical TM"
+ },
+ "TM_SOFTBOILED": {
+  "pc": "TM_ROOST",
+  "kind": "tmhm",
+  "note": "TM41 SOFTBOILED: recovery TM"
+ },
+ "TM_DREAM_EATER": {
+  "pc": "TM_SHADOW_BALL",
+  "kind": "tmhm",
+  "note": "TM42 DREAM_EATER: Dream Eater is a tutor move; Ghost special TM"
+ },
+ "TM_SKY_ATTACK": {
+  "pc": "TM_ACROBATICS",
+  "kind": "tmhm",
+  "note": "TM43 SKY_ATTACK: no Sky Attack TM; Flying TM"
+ },
+ "TM_REST": {
+  "pc": "TM_REST",
+  "kind": "tmhm",
+  "note": "TM44 REST"
+ },
+ "TM_THUNDER_WAVE": {
+  "pc": "TM_THUNDER_WAVE",
+  "kind": "tmhm",
+  "note": "TM45 THUNDER_WAVE"
+ },
+ "TM_PSYWAVE": {
+  "pc": "TM_DAZZLINGLEAM",
+  "kind": "tmhm",
+  "note": "TM46 PSYWAVE: no Psywave; leftover special TM"
+ },
+ "TM_EXPLOSION": {
+  "pc": "TM_EXPLOSION",
+  "kind": "tmhm",
+  "note": "TM47 EXPLOSION"
+ },
+ "TM_ROCK_SLIDE": {
+  "pc": "TM_ROCK_SLIDE",
+  "kind": "tmhm",
+  "note": "TM48 ROCK_SLIDE"
+ },
+ "TM_TRI_ATTACK": {
+  "pc": "TM_ATTRACT",
+  "kind": "tmhm",
+  "note": "TM49 TRI_ATTACK: Tri Attack not a TM; leftover TM"
+ },
+ "TM_SUBSTITUTE": {
+  "pc": "TM_SUBSTITUTE",
+  "kind": "tmhm",
+  "note": "TM50 SUBSTITUTE"
+ }
+}

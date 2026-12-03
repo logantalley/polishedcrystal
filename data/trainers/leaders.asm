@@ -28,6 +28,8 @@ BossTrainers:
 	db LARRY
 	db YELLOW
 	db WALKER
+	db BLUE_RIVAL2
+	db BLUE_CHAMPION
 	db LAWRENCE
 	db REI
 JohtoGymLeaders:

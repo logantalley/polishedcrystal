@@ -446,6 +446,27 @@ ReiPic: INCBIN "gfx/trainers/rei.2bpp.lzp"
 SECTION "FirebreatherAshesPic", ROMX
 FirebreatherAshesPic: INCBIN "gfx/trainers/firebreather_ashes.2bpp.lzp"
 
+SECTION "JrTrainerMPic", ROMX
+JrTrainerMPic: INCBIN "gfx/trainers/jr_trainer_m.2bpp.lzp"
+
+SECTION "JrTrainerFPic", ROMX
+JrTrainerFPic: INCBIN "gfx/trainers/jr_trainer_f.2bpp.lzp"
+
+SECTION "ChannelerPic", ROMX
+ChannelerPic: INCBIN "gfx/trainers/channeler.2bpp.lzp"
+
+SECTION "GamblerPic", ROMX
+GamblerPic: INCBIN "gfx/trainers/gambler.2bpp.lzp"
+
+SECTION "BlueRival1Pic", ROMX
+BlueRival1Pic: INCBIN "gfx/trainers/blue_rival1.2bpp.lzp"
+
+SECTION "BlueRival2Pic", ROMX
+BlueRival2Pic: INCBIN "gfx/trainers/blue_rival2.2bpp.lzp"
+
+SECTION "BlueChampionPic", ROMX
+BlueChampionPic: INCBIN "gfx/trainers/blue_champion.2bpp.lzp"
+
 SECTION "OmastarFossilPic", ROMX
 OmastarFossilPic: INCBIN "gfx/trainers/omastar_fossil.2bpp.lzp"
 
