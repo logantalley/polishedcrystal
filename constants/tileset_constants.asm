@@ -54,6 +54,7 @@ DEF NO_ROOF_TILESETS EQU const_value
 	const TILESET_PEAKS                ; 33
 	const TILESET_HIDEOUT              ; 34
 	const TILESET_KANTO_GYM            ; 35
+INCLUDE "constants/gen1_tileset_constants.asm"
 DEF NUM_TILESETS EQU const_value - 1
 
 ; wTileset struct size

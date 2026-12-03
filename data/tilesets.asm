@@ -63,6 +63,7 @@ Tilesets::
 	tileset TilesetPeaks
 	tileset TilesetHideout
 	tileset TilesetKantoGym
+INCLUDE "data/tilesets/gen1/tileset_table.asm"
 	assert_table_length NUM_TILESETS
 
 
@@ -991,3 +992,6 @@ TilesetPeaksGFX2::
 TilesetHideoutGFX2::
 TilesetKantoGymGFX2::
 	db $ff ; Compressed data is terminated with $ff.
+
+
+INCLUDE "data/tilesets/gen1/tilesets.asm"
