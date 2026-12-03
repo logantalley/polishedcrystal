@@ -808,6 +808,21 @@ HarshLureIcon::
 PotentLureIcon::
 MalignLureIcon:: INCBIN "gfx/items/lure.2bpp.lzp"
 
+SECTION "SecretKeyIcon", ROMX
+SecretKeyIcon:: INCBIN "gfx/items/secret_key.2bpp.lzp"
+
+SECTION "BikeVoucherIcon", ROMX
+BikeVoucherIcon:: INCBIN "gfx/items/bike_voucher.2bpp.lzp"
+
+SECTION "GoldTeethIcon", ROMX
+GoldTeethIcon:: INCBIN "gfx/items/gold_teeth.2bpp.lzp"
+
+SECTION "OaksParcelIcon", ROMX
+OaksParcelIcon:: INCBIN "gfx/items/oaks_parcel.2bpp.lzp"
+
+SECTION "PokeFluteIcon", ROMX
+PokeFluteIcon:: INCBIN "gfx/items/poke_flute.2bpp.lzp"
+
 SECTION "ExpCandyXSIcon", ROMX
 ExpCandyXSIcon:: INCBIN "gfx/items/exp_candy_xs.2bpp.lzp"
 

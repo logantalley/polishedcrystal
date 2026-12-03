@@ -77,6 +77,7 @@ DoKeyItemEffect::
 	dw SquirtBottle       ; KEYITEMEFFECT_SQUIRTBOTTLE
 	dw CardKey            ; KEYITEMEFFECT_CARD_KEY
 	dw BasementKey        ; KEYITEMEFFECT_BASEMENT_KEY
+	dw PokeFlute          ; KEYITEMEFFECT_POKE_FLUTE
 	assert_table_length NUM_KEY_ITEM_EFFECTS
 
 PokeBallEffect:
@@ -2648,6 +2649,87 @@ CardKey:
 
 BasementKey:
 	farjp _BasementKey
+
+PokeFlute:
+; Outside of battle, see engine/events/poke_flute.asm.
+; In battle, wake up every sleeping Pokémon, like Yellow: the player's party,
+; the enemy party in a trainer battle, and both active Pokémon.
+	ld a, [wBattleMode]
+	and a
+	jr nz, .battle
+	farjp _PokeFluteField
+
+.battle
+	ld c, FALSE ; were any Pokémon asleep?
+	ld hl, wPartyMon1Status
+	ld a, [wPartyCount]
+	call .WakeParty
+	ld a, [wBattleMode]
+	cp TRAINER_BATTLE
+	jr nz, .not_trainer
+	ld hl, wOTPartyMon1Status
+	ld a, [wOTPartyCount]
+	call .WakeParty
+.not_trainer
+	ld hl, wBattleMonStatus
+	call .WakeMon
+	ld hl, wEnemyMonStatus
+	call .WakeMon
+
+	push bc
+	ld hl, .PlayedPokeFluteText
+	call PrintText
+	ld de, SFX_POKEFLUTE
+	call WaitPlaySFX
+	call WaitSFX
+	pop bc
+	ld a, c
+	and a
+	ld hl, .CatchyTuneText
+	jmp z, ItemWasntUsedMessage
+	ld hl, .FluteWokeUpText
+	jmp PrintText
+
+.WakeParty:
+; hl = status of the first party mon, a = party count
+	and a
+	ret z
+	ld b, a
+.party_loop
+	push hl
+	call .WakeMon
+	pop hl
+	ld de, PARTYMON_STRUCT_LENGTH
+	add hl, de
+	dec b
+	jr nz, .party_loop
+	ret
+
+.WakeMon:
+; Wake up the mon whose status is at hl; c = TRUE if it was asleep.
+	ld a, [hl]
+	and SLP_MASK
+	ret z
+	ld a, [hl]
+	and ~SLP_MASK
+	ld [hl], a
+	ld c, TRUE
+	ret
+
+.PlayedPokeFluteText:
+	text "<PLAYER> played the"
+	line "# Flute."
+	done
+
+.CatchyTuneText:
+	text "Now, that's a"
+	line "catchy tune!"
+	prompt
+
+.FluteWokeUpText:
+	text "All sleeping"
+	line "#mon woke up."
+	prompt
 
 SweetHoney:
 	farcall _SweetHoney

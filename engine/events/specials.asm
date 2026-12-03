@@ -258,10 +258,19 @@ Special_ResetLuckyNumberShowFlag:
 	farjp LoadOrRegenerateLuckyIDNumber
 
 SpecialSnorlaxAwake:
-; Check if the Poké Flute channel is playing.
+; Check if the Poké Flute was just played at this object
+; (see engine/events/poke_flute.asm), or if the Poké Flute channel is playing.
 
 ; outputs:
 ; hScriptVar is 1 if the conditions are met, otherwise 0.
+
+; check (and clear) the Poké Flute item flag
+	ld hl, wPokeFluteUsed
+	ld a, [hl]
+	ld [hl], FALSE
+	and a
+	ld a, TRUE
+	jr nz, .done
 
 ; check background music
 	ld a, [wMapMusic]

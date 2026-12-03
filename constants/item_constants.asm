@@ -670,11 +670,17 @@ DEF NUM_CANDIES EQU const_value - 1
 	const HARSH_LURE   ; 21
 	const POTENT_LURE  ; 22
 	const MALIGN_LURE  ; 23
+	; Yellow key items
+	const SECRET_KEY   ; 24
+	const BIKE_VOUCHER ; 25
+	const GOLD_TEETH   ; 26
+	const OAKS_PARCEL  ; 27
+	const POKE_FLUTE   ; 28
 DEF CHARMS_START EQU const_value
 	; Only charms below this point!
-	const SHINY_CHARM  ; 24
-	const OVAL_CHARM   ; 25
-	const CATCH_CHARM  ; 26
+	const SHINY_CHARM  ; 29
+	const OVAL_CHARM   ; 2a
+	const CATCH_CHARM  ; 2b
 DEF NUM_KEY_ITEMS EQU const_value - 1
 
 ; Alphabetical order (see data/items/name_order.asm)
@@ -682,6 +688,7 @@ DEF NUM_KEY_ITEMS EQU const_value - 1
 	const NAM_APRICORN_BOX
 	const NAM_BASEMENT_KEY
 	const NAM_BICYCLE
+	const NAM_BIKE_VOUCHER
 	const NAM_BLUE_CARD
 	const NAM_CANDY_JAR
 	const NAM_CARD_KEY
@@ -690,6 +697,7 @@ DEF NUM_KEY_ITEMS EQU const_value - 1
 	const NAM_COIN_CASE
 	const NAM_GBC_SOUNDS
 	const NAM_GO_GOGGLES
+	const NAM_GOLD_TEETH
 	const NAM_GOOD_ROD
 	const NAM_GS_BALL
 	const NAM_HARSH_LURE
@@ -700,15 +708,18 @@ DEF NUM_KEY_ITEMS EQU const_value - 1
 	const NAM_MALIGN_LURE
 	const NAM_MYSTERY_EGG
 	const NAM_MYSTICTICKET
+	const NAM_OAKS_PARCEL
 	const NAM_OLD_ROD
 	const NAM_OLD_SEA_MAP
 	const NAM_ORANGETICKET
 	const NAM_OVAL_CHARM
 	const NAM_PASS
+	const NAM_POKE_FLUTE
 	const NAM_POTENT_LURE
 	const NAM_RAINBOW_WING
 	const NAM_RED_SCALE
 	const NAM_S_S_TICKET
+	const NAM_SECRET_KEY
 	const NAM_SECRETPOTION
 	const NAM_SHINY_CHARM
 	const NAM_SILPHSCOPE2
