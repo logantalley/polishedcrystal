@@ -3150,7 +3150,7 @@ if !DEF(DEBUG)
 	para "Welcome to the"
 	line "world of #mon!"
 
-	para "My name is Elm."
+	para "My name is Oak."
 
 	para "People call me the"
 	line "#mon Prof."
