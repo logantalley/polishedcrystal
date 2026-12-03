@@ -1,0 +1,360 @@
+{
+ "_comment": "Yellow SPRITE_* -> nearest existing PC sprite. Owner: importer. 'pal' is the object_event palette (0 = sprite default). 'note' explains approximations; wave 4 replaces approximations with real sprites.",
+ "sprites": {
+  "SPRITE_RED": {
+   "pc": "SPRITE_RED",
+   "pal": 0
+  },
+  "SPRITE_BLUE": {
+   "pc": "SPRITE_BLUE",
+   "pal": 0
+  },
+  "SPRITE_OAK": {
+   "pc": "SPRITE_OAK",
+   "pal": 0
+  },
+  "SPRITE_YOUNGSTER": {
+   "pc": "SPRITE_YOUNGSTER",
+   "pal": 0
+  },
+  "SPRITE_MONSTER": {
+   "pc": "SPRITE_MON_ICON",
+   "pal": 0,
+   "note": "Pokemon (species from object name, else NIDORINO)"
+  },
+  "SPRITE_COOLTRAINER_F": {
+   "pc": "SPRITE_LASS",
+   "pal": 0,
+   "note": "Gen 1 uses it for lasses/Jr. Trainer F/Cooltrainer F"
+  },
+  "SPRITE_COOLTRAINER_M": {
+   "pc": "SPRITE_ACE_TRAINER_M",
+   "pal": 0
+  },
+  "SPRITE_LITTLE_GIRL": {
+   "pc": "SPRITE_TWIN",
+   "pal": 0
+  },
+  "SPRITE_BIRD": {
+   "pc": "SPRITE_MON_ICON",
+   "pal": 0,
+   "note": "Pokemon (species from object name, else PIDGEY)"
+  },
+  "SPRITE_MIDDLE_AGED_MAN": {
+   "pc": "SPRITE_POKEFAN_M",
+   "pal": 0
+  },
+  "SPRITE_GAMBLER": {
+   "pc": "SPRITE_GENTLEMAN",
+   "pal": 0,
+   "note": "Gen 1 old man with hat"
+  },
+  "SPRITE_SUPER_NERD": {
+   "pc": "SPRITE_SUPER_NERD",
+   "pal": 0
+  },
+  "SPRITE_GIRL": {
+   "pc": "SPRITE_LASS",
+   "pal": 0
+  },
+  "SPRITE_HIKER": {
+   "pc": "SPRITE_HIKER",
+   "pal": 0
+  },
+  "SPRITE_BEAUTY": {
+   "pc": "SPRITE_BEAUTY",
+   "pal": 0
+  },
+  "SPRITE_GENTLEMAN": {
+   "pc": "SPRITE_GENTLEMAN",
+   "pal": 0
+  },
+  "SPRITE_DAISY": {
+   "pc": "SPRITE_DAISY",
+   "pal": 0
+  },
+  "SPRITE_BIKER": {
+   "pc": "SPRITE_BIKER",
+   "pal": 0
+  },
+  "SPRITE_SAILOR": {
+   "pc": "SPRITE_SAILOR",
+   "pal": 0
+  },
+  "SPRITE_COOK": {
+   "pc": "SPRITE_BAKER",
+   "pal": 0,
+   "note": "chef"
+  },
+  "SPRITE_BIKE_SHOP_CLERK": {
+   "pc": "SPRITE_CLERK",
+   "pal": 0
+  },
+  "SPRITE_MR_FUJI": {
+   "pc": "SPRITE_ELDER",
+   "pal": 0
+  },
+  "SPRITE_GIOVANNI": {
+   "pc": "SPRITE_GIOVANNI",
+   "pal": 0
+  },
+  "SPRITE_ROCKET": {
+   "pc": "SPRITE_ROCKET",
+   "pal": 0
+  },
+  "SPRITE_CHANNELER": {
+   "pc": "SPRITE_HEX_MANIAC",
+   "pal": 0
+  },
+  "SPRITE_WAITER": {
+   "pc": "SPRITE_GENTLEMAN",
+   "pal": 0,
+   "note": "no male waiter in PC"
+  },
+  "SPRITE_SILPH_WORKER_F": {
+   "pc": "SPRITE_TEACHER",
+   "pal": 0,
+   "note": "office worker"
+  },
+  "SPRITE_MIDDLE_AGED_WOMAN": {
+   "pc": "SPRITE_MATRON",
+   "pal": 0
+  },
+  "SPRITE_BRUNETTE_GIRL": {
+   "pc": "SPRITE_PICNICKER",
+   "pal": 0
+  },
+  "SPRITE_LANCE": {
+   "pc": "SPRITE_LANCE",
+   "pal": 0
+  },
+  "SPRITE_UNUSED_RED_1": {
+   "pc": "SPRITE_RED",
+   "pal": 0,
+   "note": "unused"
+  },
+  "SPRITE_SCIENTIST": {
+   "pc": "SPRITE_SCIENTIST",
+   "pal": 0
+  },
+  "SPRITE_ROCKER": {
+   "pc": "SPRITE_ROCKER",
+   "pal": 0
+  },
+  "SPRITE_SWIMMER": {
+   "pc": "SPRITE_SWIMMER_GUY",
+   "pal": 0
+  },
+  "SPRITE_SAFARI_ZONE_WORKER": {
+   "pc": "SPRITE_SAFARI_OFFICER",
+   "pal": 0
+  },
+  "SPRITE_GYM_GUIDE": {
+   "pc": "SPRITE_GYM_GUY",
+   "pal": 0
+  },
+  "SPRITE_GRAMPS": {
+   "pc": "SPRITE_GRAMPS",
+   "pal": 0
+  },
+  "SPRITE_CLERK": {
+   "pc": "SPRITE_CLERK",
+   "pal": 0
+  },
+  "SPRITE_FISHING_GURU": {
+   "pc": "SPRITE_FISHING_GURU",
+   "pal": 0
+  },
+  "SPRITE_GRANNY": {
+   "pc": "SPRITE_GRANNY",
+   "pal": 0
+  },
+  "SPRITE_NURSE": {
+   "pc": "SPRITE_NURSE",
+   "pal": 0
+  },
+  "SPRITE_LINK_RECEPTIONIST": {
+   "pc": "SPRITE_LINK_RECEPTIONIST",
+   "pal": 0
+  },
+  "SPRITE_SILPH_PRESIDENT": {
+   "pc": "SPRITE_GENTLEMAN",
+   "pal": 0,
+   "note": "no Silph president sprite in PC"
+  },
+  "SPRITE_SILPH_WORKER_M": {
+   "pc": "SPRITE_SILPH_EMPLOYEE",
+   "pal": 0
+  },
+  "SPRITE_WARDEN": {
+   "pc": "SPRITE_GRAMPS",
+   "pal": 0,
+   "note": "Safari warden"
+  },
+  "SPRITE_CAPTAIN": {
+   "pc": "SPRITE_CAPTAIN",
+   "pal": 0
+  },
+  "SPRITE_FISHER": {
+   "pc": "SPRITE_FISHER",
+   "pal": 0
+  },
+  "SPRITE_KOGA": {
+   "pc": "SPRITE_KOGA",
+   "pal": 0
+  },
+  "SPRITE_GUARD": {
+   "pc": "SPRITE_OFFICER",
+   "pal": 0
+  },
+  "SPRITE_UNUSED_RED_2": {
+   "pc": "SPRITE_RED",
+   "pal": 0,
+   "note": "unused"
+  },
+  "SPRITE_MOM": {
+   "pc": "SPRITE_REDS_MOM",
+   "pal": 0
+  },
+  "SPRITE_BALDING_GUY": {
+   "pc": "SPRITE_POKEFAN_M",
+   "pal": 0
+  },
+  "SPRITE_LITTLE_BOY": {
+   "pc": "SPRITE_CHILD",
+   "pal": 0
+  },
+  "SPRITE_UNUSED_RED_3": {
+   "pc": "SPRITE_RED",
+   "pal": 0,
+   "note": "unused"
+  },
+  "SPRITE_GAMEBOY_KID": {
+   "pc": "SPRITE_GAMEBOY_KID",
+   "pal": 0
+  },
+  "SPRITE_FAIRY": {
+   "pc": "SPRITE_MON_ICON",
+   "pal": 0,
+   "note": "Pokemon (CLEFAIRY)"
+  },
+  "SPRITE_AGATHA": {
+   "pc": "SPRITE_AGATHA",
+   "pal": 0
+  },
+  "SPRITE_BRUNO": {
+   "pc": "SPRITE_BRUNO",
+   "pal": 0
+  },
+  "SPRITE_LORELEI": {
+   "pc": "SPRITE_LORELEI",
+   "pal": 0
+  },
+  "SPRITE_SEEL": {
+   "pc": "SPRITE_MON_ICON",
+   "pal": 0,
+   "note": "Pokemon (SEEL)"
+  },
+  "SPRITE_PIKACHU": {
+   "pc": "SPRITE_MON_ICON",
+   "pal": 0,
+   "note": "Pokemon (PIKACHU); follower is a later phase"
+  },
+  "SPRITE_OFFICER_JENNY": {
+   "pc": "SPRITE_OFFICER_F",
+   "pal": 0
+  },
+  "SPRITE_SANDSHREW": {
+   "pc": "SPRITE_MON_ICON",
+   "pal": 0,
+   "note": "Pokemon"
+  },
+  "SPRITE_ODDISH": {
+   "pc": "SPRITE_MON_ICON",
+   "pal": 0,
+   "note": "Pokemon"
+  },
+  "SPRITE_BULBASAUR": {
+   "pc": "SPRITE_MON_ICON",
+   "pal": 0,
+   "note": "Pokemon"
+  },
+  "SPRITE_JIGGLYPUFF": {
+   "pc": "SPRITE_MON_ICON",
+   "pal": 0,
+   "note": "Pokemon"
+  },
+  "SPRITE_CLEFAIRY": {
+   "pc": "SPRITE_MON_ICON",
+   "pal": 0,
+   "note": "Pokemon"
+  },
+  "SPRITE_CHANSEY": {
+   "pc": "SPRITE_MON_ICON",
+   "pal": 0,
+   "note": "Pokemon"
+  },
+  "SPRITE_JESSIE": {
+   "pc": "SPRITE_JESSIE",
+   "pal": 0
+  },
+  "SPRITE_JAMES": {
+   "pc": "SPRITE_JAMES",
+   "pal": 0
+  },
+  "SPRITE_POKE_BALL": {
+   "pc": "SPRITE_BALL_CUT_TREE",
+   "pal": "PAL_NPC_ENV_RED"
+  },
+  "SPRITE_FOSSIL": {
+   "pc": "SPRITE_ICE_BOULDER_FOSSILS",
+   "pal": 0,
+   "note": "check frame for fossil"
+  },
+  "SPRITE_BOULDER": {
+   "pc": "SPRITE_BOULDER_ROCK",
+   "pal": "0"
+  },
+  "SPRITE_PAPER": {
+   "pc": "SPRITE_BOOK_PAPER_POKEDEX",
+   "pal": 0
+  },
+  "SPRITE_POKEDEX": {
+   "pc": "SPRITE_BOOK_PAPER_POKEDEX",
+   "pal": 0
+  },
+  "SPRITE_CLIPBOARD": {
+   "pc": "SPRITE_BOOK_PAPER_POKEDEX",
+   "pal": 0
+  },
+  "SPRITE_SNORLAX": {
+   "pc": "SPRITE_BIG_SNORLAX",
+   "pal": 0
+  },
+  "SPRITE_UNUSED_OLD_AMBER": {
+   "pc": "SPRITE_ICE_BOULDER_FOSSILS",
+   "pal": 0,
+   "note": "unused"
+  },
+  "SPRITE_OLD_AMBER": {
+   "pc": "SPRITE_ICE_BOULDER_FOSSILS",
+   "pal": 0,
+   "note": "check frame for amber"
+  },
+  "SPRITE_UNUSED_GAMBLER_ASLEEP_1": {
+   "pc": "SPRITE_GRAMPS",
+   "pal": 0,
+   "note": "unused"
+  },
+  "SPRITE_UNUSED_GAMBLER_ASLEEP_2": {
+   "pc": "SPRITE_GRAMPS",
+   "pal": 0,
+   "note": "unused"
+  },
+  "SPRITE_GAMBLER_ASLEEP": {
+   "pc": "SPRITE_GRAMPS",
+   "pal": 0,
+   "note": "TODO: lying-down old man has no PC sprite"
+  }
+ }
+}
