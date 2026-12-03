@@ -312,7 +312,6 @@ DexTilemap_Bio::         INCBIN "gfx/pokedex/bio.bin.lzp"
 DexTilemap_Stats::       INCBIN "gfx/pokedex/stats.bin.lzp"
 DexTilemap_Search::      INCBIN "gfx/pokedex/search.bin.lzp"
 DexTilemap_Mode::        INCBIN "gfx/pokedex/mode.bin.lzp"
-DexTilemap_Unown::       INCBIN "gfx/pokedex/unown.bin.lzp"
 DexTilemap_Kanto::       INCBIN "gfx/pokedex/kanto.bin.lzp"
 
 

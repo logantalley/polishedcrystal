@@ -55,13 +55,6 @@ ENDU
 wTownMapCanShowFly:: db
 
 NEXTU
-; phone call data
-
-NEXTU
-; radio data
-wRadioText:: ds 2 * SCREEN_WIDTH
-
-NEXTU
 ; movement buffer data
 wMovementBufferCount:: db
 wMovementBufferObject:: db

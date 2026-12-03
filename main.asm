@@ -180,7 +180,7 @@ INCLUDE "engine/battle/read_trainer_party.asm"
 
 SECTION "Psychic Inver", ROMX
 
-INCLUDE "engine/battle/pick_psychic_inver_party.asm"
+INCLUDE "engine/math/shuffle_range.asm"
 
 
 SECTION "Battle Core", ROMX

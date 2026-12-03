@@ -236,7 +236,6 @@ rept 7
 endr
 endc
 
-
 PokeCenterPalette:
 if !DEF(MONOCHROME)
 INCLUDE "gfx/tilesets/pokecenter.pal"
@@ -268,32 +267,6 @@ endr
 ; eve
 rept 6
 	MONOCHROME_RGB_FOUR
-endr
-	RGB_MONOCHROME LIGHT, WHITE, DARK, BLACK
-endc
-
-FarawayIslandSouthPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/FarawayIslandSouth.pal"
-else
-; morn
-rept 6
-	MONOCHROME_RGB_FOUR
-endr
-	RGB_MONOCHROME LIGHT, WHITE, DARK, BLACK
-; day
-rept 6
-	MONOCHROME_RGB_FOUR
-endr
-	RGB_MONOCHROME LIGHT, WHITE, DARK, BLACK
-; nite
-rept 6
-	MONOCHROME_RGB_FOUR_NIGHT
-endr
-	RGB_MONOCHROME DARK, LIGHT, DARK, BLACK
-; eve
-rept 6
-	MONOCHROME_RGB_FOUR_EVE
 endr
 	RGB_MONOCHROME LIGHT, WHITE, DARK, BLACK
 endc
@@ -342,23 +315,6 @@ else
 rept 4
 	MONOCHROME_RGB_FOUR
 endr
-endc
-
-HauntedRadioTowerPalette:
-if !DEF(MONOCHROME)
-INCLUDE "gfx/tilesets/haunted_radio_tower.pal"
-else
-	RGB_MONOCHROME DARK, DARK, DARK, BLACK ; green
-	MONOCHROME_RGB_FOUR_NIGHT ; water
-	MONOCHROME_RGB_FOUR_NIGHT ; yellow
-endc
-
-HauntedPokemonTowerPalette:
-if !DEF(MONOCHROME)
-INCLUDE "gfx/tilesets/haunted_pokemon_tower.pal"
-else
-	MONOCHROME_RGB_FOUR_NIGHT ; green
-	MONOCHROME_RGB_FOUR_NIGHT ; water
 endc
 
 WillsRoomPalette:
@@ -487,100 +443,6 @@ else
 	MONOCHROME_RGB_FOUR ; green
 endc
 
-DragonShrinePalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/DragonShrine.pal"
-else
-	MONOCHROME_RGB_FOUR ; red
-	MONOCHROME_RGB_FOUR ; green
-	MONOCHROME_RGB_FOUR ; water
-endc
-
-LightningIslandPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/LightningIsland.pal"
-else
-	MONOCHROME_RGB_FOUR_NIGHT ; gray
-	MONOCHROME_RGB_FOUR_NIGHT ; red
-	RGB_MONOCHROME DARK, DARK, BLACK, BLACK ; green
-	MONOCHROME_RGB_FOUR ; water
-	MONOCHROME_RGB_FOUR ; yellow
-	MONOCHROME_RGB_FOUR ; brown
-endc
-
-MagnetTunnelPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/MagnetTunnelInside.pal"
-else
-	RGB_MONOCHROME WHITE, DARK, DARK, BLACK ; red
-	RGB_MONOCHROME WHITE, DARK, DARK, BLACK ; green
-	MONOCHROME_RGB_FOUR_NIGHT ; water
-	RGB_MONOCHROME WHITE, DARK, DARK, BLACK ; yellow
-endc
-
-MystriStagePalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/MystriStage.pal"
-else
-rept 5
-	MONOCHROME_RGB_FOUR_NIGHT
-endr
-endc
-
-EmbeddedTowerPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/EmbeddedTower.pal"
-else
-	MONOCHROME_RGB_FOUR_NIGHT ; green
-	MONOCHROME_RGB_FOUR_NIGHT ; water
-endc
-
-SproutTowerPalette:
-if !DEF(MONOCHROME)
-INCLUDE "gfx/tilesets/sprout_tower.pal"
-else
-	MONOCHROME_RGB_FOUR ; green
-	MONOCHROME_RGB_FOUR ; water
-	MONOCHROME_RGB_FOUR ; yellow
-endc
-
-TinTowerRoofPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/TinTowerRoof.pal"
-INCLUDE "maps/TinTowerRoof_overcast.pal"
-else
-rept 2
-	; morn
-	RGB_MONOCHROME WHITE, LIGHT, DARK, DARK ; red
-	RGB_MONOCHROME LIGHT, DARK, DARK, BLACK ; green
-	MONOCHROME_RGB_FOUR ; water
-	MONOCHROME_RGB_FOUR ; yellow
-	MONOCHROME_RGB_FOUR ; brown
-	MONOCHROME_RGB_FOUR ; roof
-	; day
-	RGB_MONOCHROME WHITE, LIGHT, DARK, DARK ; red
-	RGB_MONOCHROME LIGHT, DARK, DARK, BLACK ; green
-	MONOCHROME_RGB_FOUR ; water
-	MONOCHROME_RGB_FOUR ; yellow
-	MONOCHROME_RGB_FOUR ; brown
-	MONOCHROME_RGB_FOUR ; roof
-	; nite
-	RGB_MONOCHROME LIGHT, DARK, DARK, DARK ; red
-	RGB_MONOCHROME DARK, DARK, DARK, BLACK ; green
-	MONOCHROME_RGB_FOUR_NIGHT ; water
-	MONOCHROME_RGB_FOUR_NIGHT ; yellow
-	MONOCHROME_RGB_FOUR_NIGHT ; brown
-	MONOCHROME_RGB_FOUR_NIGHT ; roof
-	; eve
-	RGB_MONOCHROME WHITE, LIGHT, DARK, DARK ; red
-	RGB_MONOCHROME LIGHT, DARK, DARK, BLACK ; green
-	MONOCHROME_RGB_FOUR ; water
-	MONOCHROME_RGB_FOUR ; yellow
-	MONOCHROME_RGB_FOUR ; brown
-	MONOCHROME_RGB_FOUR ; roof
-endr
-endc
-
 IndigoPlateauPalette:
 INCLUDE "maps/IndigoPlateau.pal"
 INCLUDE "maps/IndigoPlateau_overcast.pal"
@@ -590,33 +452,6 @@ if !DEF(MONOCHROME)
 INCLUDE "maps/CinnabarLab.pal"
 else
 	MONOCHROME_RGB_FOUR ; green
-endc
-
-GoldenrodMuseumPalette:
-if !DEF(MONOCHROME)
-INCLUDE "gfx/tilesets/goldenrod_museum.pal"
-else
-	MONOCHROME_RGB_FOUR ; yellow
-endc
-
-FuchsiaAquariumPalette:
-if !DEF(MONOCHROME)
-INCLUDE "gfx/tilesets/fuchsia_aquarium.pal"
-else
-	MONOCHROME_RGB_FOUR_NIGHT ; green
-	MONOCHROME_RGB_FOUR_NIGHT ; water
-	RGB_MONOCHROME WHITE, LIGHT, LIGHT, DARK ; yellow
-	MONOCHROME_RGB_FOUR_NIGHT ; brown
-	MONOCHROME_RGB_FOUR_NIGHT ; roof
-endc
-
-CableCarGatePalette:
-if !DEF(MONOCHROME)
-INCLUDE "gfx/tilesets/cable_car_gate.pal"
-else
-	MONOCHROME_RGB_FOUR ; water
-	MONOCHROME_RGB_FOUR ; yellow
-	MONOCHROME_RGB_FOUR ; brown
 endc
 
 CeladonMansionRoofPalette:
@@ -666,196 +501,6 @@ else
 	MONOCHROME_RGB_FOUR ; green
 endc
 
-GoldenrodDeptStoreRoofPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/GoldenrodDeptStoreRoof.pal"
-INCLUDE "maps/GoldenrodDeptStoreRoof_overcast.pal"
-else
-rept 2
-	; morn
-rept 6
-	MONOCHROME_RGB_FOUR
-endr
-	RGB_MONOCHROME WHITE, WHITE, LIGHT, BLACK
-	; day
-rept 6
-	MONOCHROME_RGB_FOUR
-endr
-	RGB_MONOCHROME WHITE, WHITE, LIGHT, BLACK
-	; nite
-rept 4
-	MONOCHROME_RGB_FOUR_NIGHT
-endr
-	RGB_MONOCHROME WHITE, DARK, DARK, BLACK
-	MONOCHROME_RGB_FOUR_NIGHT
-	MONOCHROME_RGB_FOUR_NIGHT
-	; eve
-rept 7
-	MONOCHROME_RGB_FOUR
-endr
-endr
-endc
-
-CeladonHomeDecorStore4FPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/CeladonHomeDecorStore4F.pal"
-else
-	RGB_MONOCHROME DARK, WHITE, LIGHT, BLACK ; yellow
-endc
-
-RuggedRoadSouthPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/RuggedRoadSouth.pal"
-else
-	MONOCHROME_RGB_FOUR
-	MONOCHROME_RGB_FOUR
-	MONOCHROME_RGB_FOUR_NIGHT
-	MONOCHROME_RGB_FOUR_EVE
-endc
-
-RuggedRoadNorthPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/RuggedRoadNorth.pal"
-else
-	; TODO
-endc
-
-SnowtopMountainInsidePalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/SnowtopMountainInside.pal"
-else
-	MONOCHROME_RGB_FOUR
-	MONOCHROME_RGB_FOUR
-	MONOCHROME_RGB_FOUR_NIGHT
-	MONOCHROME_RGB_FOUR_EVE
-endc
-
-SinjohRuinsPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/SinjohRuins.pal"
-INCLUDE "maps/SinjohRuins_overcast.pal"
-else
-rept 2
-rept 4
-	MONOCHROME_RGB_FOUR
-endr
-rept 4
-	MONOCHROME_RGB_FOUR
-endr
-rept 4
-	MONOCHROME_RGB_FOUR_NIGHT
-endr
-rept 4
-	MONOCHROME_RGB_FOUR_EVE
-endr
-endr
-endc
-
-VioletEcruteakPalette:
-if !DEF(MONOCHROME)
-INCLUDE "gfx/tilesets/violet_ecruteak.pal"
-INCLUDE "gfx/tilesets/violet_ecruteak_overcast.pal"
-else
-rept 2
-; morn/day
-rept 3
-	MONOCHROME_RGB_FOUR ; red
-	MONOCHROME_RGB_FOUR ; green
-	MONOCHROME_RGB_FOUR ; water
-endr
-; nite
-	MONOCHROME_RGB_FOUR_NIGHT ; red
-	MONOCHROME_RGB_FOUR_NIGHT ; green
-	MONOCHROME_RGB_FOUR_NIGHT ; water
-; eve
-	MONOCHROME_RGB_FOUR ; red
-	MONOCHROME_RGB_FOUR ; green
-	MONOCHROME_RGB_FOUR ; water
-endr
-endc
-
-VioletGymPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/VioletGym.pal"
-else
-	MONOCHROME_RGB_FOUR ; green
-endc
-
-EcruteakGymPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/EcruteakGym.pal"
-else
-	RGB_MONOCHROME WHITE, DARK, DARK, BLACK ; yellow
-endc
-
-MahoganyGymPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/MahoganyGym.pal"
-else
-	MONOCHROME_RGB_FOUR ; gray
-	MONOCHROME_RGB_FOUR ; red
-	MONOCHROME_RGB_FOUR ; green
-	MONOCHROME_RGB_FOUR ; water
-endc
-
-BlackthornGymPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/BlackthornGym1F.pal"
-else
-rept 7
-	MONOCHROME_RGB_FOUR
-endr
-endc
-
-Route39Palette:
-INCLUDE "maps/Route39.pal"
-INCLUDE "maps/Route39_overcast.pal"
-
-BellchimeTrailPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/BellchimeTrail.pal"
-INCLUDE "maps/BellchimeTrail_overcast.pal"
-else
-rept 2
-rept 6
-	MONOCHROME_RGB_FOUR
-endr
-rept 6
-	MONOCHROME_RGB_FOUR
-endr
-rept 3
-	MONOCHROME_RGB_FOUR_NIGHT
-endr
-	RGB_MONOCHROME WHITE, DARK, DARK, BLACK
-	MONOCHROME_RGB_FOUR_NIGHT
-	MONOCHROME_RGB_FOUR_NIGHT
-rept 6
-	MONOCHROME_RGB_FOUR
-endr
-endr
-endc
-
-YellowForestPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/YellowForest.pal"
-INCLUDE "maps/YellowForest_overcast.pal"
-else
-rept 2
-rept 7
-	MONOCHROME_RGB_FOUR
-endr
-rept 7
-	MONOCHROME_RGB_FOUR
-endr
-rept 7
-	MONOCHROME_RGB_FOUR_NIGHT
-endr
-rept 7
-	MONOCHROME_RGB_FOUR_EVE
-endr
-endr
-endc
-
 ViridianForestPalette:
 if !DEF(MONOCHROME)
 INCLUDE "maps/ViridianForest.pal"
@@ -865,48 +510,6 @@ else
 	RGB_MONOCHROME WHITE, WHITE, LIGHT, LIGHT ; water
 	MONOCHROME_RGB_FOUR_NIGHT ; yellow
 	MONOCHROME_RGB_FOUR_NIGHT ; brown
-endc
-
-MurkySwampPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/MurkySwamp.pal"
-else
-rept 7
-	MONOCHROME_RGB_FOUR_NIGHT
-endr
-endc
-
-DimCavePalette:
-if !DEF(MONOCHROME)
-INCLUDE "gfx/tilesets/dim_cave.pal"
-else
-rept 4
-	MONOCHROME_RGB_FOUR_NIGHT
-endr
-	RGB_MONOCHROME WHITE, DARK, DARK, BLACK
-	MONOCHROME_RGB_FOUR_NIGHT
-endc
-
-WhirlIslandsPalette:
-if !DEF(MONOCHROME)
-INCLUDE "gfx/tilesets/whirl_islands.pal"
-else
-rept 4
-	MONOCHROME_RGB_FOUR_NIGHT
-endr
-	RGB_MONOCHROME WHITE, DARK, DARK, BLACK
-	MONOCHROME_RGB_FOUR_NIGHT
-endc
-
-ScaryCavePalette:
-if !DEF(MONOCHROME)
-INCLUDE "gfx/tilesets/scary_cave.pal"
-else
-rept 4
-	MONOCHROME_RGB_FOUR_NIGHT
-endr
-	RGB_MONOCHROME WHITE, DARK, DARK, BLACK
-	MONOCHROME_RGB_FOUR_NIGHT
 endc
 
 VolcanoPalette:
@@ -931,89 +534,6 @@ endr
 	RGB_MONOCHROME WHITE, DARK, DARK, BLACK
 	MONOCHROME_RGB_FOUR_NIGHT
 	MONOCHROME_RGB_FOUR_NIGHT
-endc
-
-SilverCavePalette:
-if !DEF(MONOCHROME)
-INCLUDE "gfx/tilesets/silver_cave.pal"
-else
-	RGB_MONOCHROME WHITE, DARK, DARK, BLACK ; yellow
-	MONOCHROME_RGB_FOUR_NIGHT ; brown
-endc
-
-MountSilverPeakPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/SilverCaveRoom3.pal"
-else
-	; morn/day
-rept 2
-	RGB_MONOCHROME DARK, LIGHT, DARK, BLACK ; gray
-	RGB_MONOCHROME LIGHT, WHITE, LIGHT, BLACK ; red
-	MONOCHROME_RGB_FOUR ; green
-	MONOCHROME_RGB_FOUR ; water
-	RGB_MONOCHROME LIGHT, LIGHT, DARK, BLACK ; yellow
-	MONOCHROME_RGB_FOUR ; brown
-	MONOCHROME_RGB_FOUR ; roof
-endr
-	; nite
-	RGB_MONOCHROME DARK, DARK, DARK, BLACK ; gray
-	RGB_MONOCHROME DARK, LIGHT, DARK, BLACK ; red
-	MONOCHROME_RGB_FOUR_NIGHT ; green
-	MONOCHROME_RGB_FOUR_NIGHT ; water
-	RGB_MONOCHROME DARK, DARK, DARK, BLACK ; yellow
-	MONOCHROME_RGB_FOUR_NIGHT ; brown
-	RGB_MONOCHROME WHITE, DARK, DARK, BLACK ; roof
-	; eve
-	RGB_MONOCHROME DARK, LIGHT, DARK, BLACK ; gray
-	RGB_MONOCHROME LIGHT, LIGHT, LIGHT, BLACK ; red
-	MONOCHROME_RGB_FOUR_EVE ; green
-	MONOCHROME_RGB_FOUR_EVE ; water
-	RGB_MONOCHROME LIGHT, LIGHT, DARK, BLACK ; yellow
-	MONOCHROME_RGB_FOUR_EVE ; brown
-	RGB_MONOCHROME WHITE, LIGHT, DARK, BLACK ; roof
-endc
-
-DarkCavePalette:
-if !DEF(MONOCHROME)
-INCLUDE "gfx/tilesets/dark_cave.pal"
-else
-rept 4
-	RGB_MONOCHROME LIGHT, DARK, BLACK, BLACK
-endr
-	RGB_MONOCHROME WHITE, DARK, BLACK, BLACK
-	RGB_MONOCHROME LIGHT, DARK, BLACK, BLACK
-endc
-
-NavelRockPalette:
-if !DEF(MONOCHROME)
-INCLUDE "gfx/tilesets/navel_rock.pal"
-else
-; morn/day
-rept 2
-	MONOCHROME_RGB_FOUR ; gray
-	RGB_MONOCHROME DARK, LIGHT, DARK, BLACK ; red
-	RGB_MONOCHROME LIGHT, LIGHT, DARK, BLACK ; green
-	RGB_MONOCHROME WHITE, LIGHT, LIGHT, BLACK ; water
-	MONOCHROME_RGB_FOUR ; yellow
-	MONOCHROME_RGB_FOUR ; brown
-	MONOCHROME_RGB_FOUR ; roof
-endr
-; nite
-	MONOCHROME_RGB_FOUR_NIGHT ; gray
-	RGB_MONOCHROME DARK, DARK, DARK, BLACK ; red
-	RGB_MONOCHROME DARK, DARK, DARK, BLACK ; green
-	RGB_MONOCHROME WHITE, LIGHT, DARK, BLACK ; water
-	MONOCHROME_RGB_FOUR_NIGHT ; yellow
-	MONOCHROME_RGB_FOUR_NIGHT ; brown
-	MONOCHROME_RGB_FOUR_NIGHT ; roof
-; eve
-	MONOCHROME_RGB_FOUR_EVE ; gray
-	RGB_MONOCHROME DARK, LIGHT, DARK, BLACK ; red
-	RGB_MONOCHROME LIGHT, LIGHT, DARK, BLACK ; green
-	RGB_MONOCHROME WHITE, LIGHT, LIGHT, BLACK ; water
-	MONOCHROME_RGB_FOUR_EVE ; yellow
-	MONOCHROME_RGB_FOUR_EVE ; brown
-	MONOCHROME_RGB_FOUR_EVE ; roof
 endc
 
 DarknessBGPalette:

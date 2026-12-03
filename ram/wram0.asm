@@ -711,22 +711,10 @@ SECTION UNION "Misc 404", WRAM0
 ; pokegear
 	ds 132
 
-wRadioCompressedText:: ds 2 * SCREEN_WIDTH
-
-wPokegearPhoneLoadNameBuffer:: db
-wPokegearPhoneCursorPosition:: db
-wPokegearPhoneScrollPosition:: db
-wPokegearPhoneSelectedPerson:: db
-wPokegearPhoneSubmenuCursor:: db
 wPokegearMapCursorObjectPointer:: dw
 wPokegearMapCursorLandmark:: db
 wPokegearMapPlayerIconLandmark:: db
-wPokegearRadioChannelBank:: db
-wPokegearRadioChannelAddr:: dw
-wPokegearRadioMusicPlaying:: db
-wPokegearNumberBuffer:: db
 wPokegearMapCursorSpawnpoint:: db
-wPokegearPhoneMaxContact:: db
 
 
 SECTION UNION "Misc 404", WRAM0

@@ -1853,12 +1853,6 @@ GetMapTimeOfDay::
 	and $f
 	ret
 
-GetMapPhoneService::
-	call GetPhoneServiceTimeOfDayByte
-	and $f0
-	swap a
-	ret
-
 GetPhoneServiceTimeOfDayByte::
 	push hl
 	push bc

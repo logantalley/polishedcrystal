@@ -1,17 +1,5 @@
-Special_OlderHaircutBrother:
-	ld hl, Data_OlderHaircutBrother
-	jr MassageOrHaircut
-
-Special_YoungerHaircutBrother:
-	ld hl, Data_YoungerHaircutBrother
-	jr MassageOrHaircut
-
 Special_DaisyMassage:
 	ld hl, Data_DaisyMassage
-	jr MassageOrHaircut
-
-Special_CianwoodPhotograph:
-	ld hl, Data_CianwoodPhotograph
 	jr MassageOrHaircut
 
 Special_ReiBlessing:
