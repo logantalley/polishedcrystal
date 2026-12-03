@@ -2734,61 +2734,6 @@ BillsPC_CanReleaseMon:
 	dec a
 	ret
 
-RemoveStorageBoxMon_MaybeRespawn:
-; Respawns a roaming beast if you're releasing your own beast.
-	push hl
-	push de
-	push bc
-	; Check if we are in fact the OT. Doesn't care for the "treat as OT" option
-	; because that would be a bit silly in this particular case.
-	ld hl, wTempMonID
-	ld a, [wPlayerID]
-	cp [hl]
-	jr nz, .done
-	inc hl
-	ld a, [wPlayerID + 1]
-	cp [hl]
-	jr nz, .done
-
-	ld hl, wTempMonOT
-	ld de, wPlayerName
-.loop
-	ld a, [de]
-	cp [hl]
-	inc de
-	inc hl
-	jr nz, .done
-	cp '@'
-	jr nz, .loop
-
-	; This is ours. Check which, if any, beast we should respawn.
-	; All the beasts have 8-bit species, so a single extspecies check covers all.
-	assert HIGH(RAIKOU) == 0
-	assert HIGH(ENTEI) == 0
-	assert HIGH(SUICUNE) == 0
-	ld a, [wTempMonForm]
-	and EXTSPECIES_MASK
-	jr z, .done
-	ld a, [wTempMonSpecies]
-	cp RAIKOU
-	jr nz, .not_raikou
-	farcall RespawnRoamingRaikou
-	jr .done
-.not_raikou
-	cp ENTEI
-	jr nz, .not_entei
-	farcall RespawnRoamingEntei
-	jr .done
-.not_entei
-	cp SUICUNE
-	jr nz, .done
-	farcall RespawnRoamingSuicune
-.done
-	pop bc
-	pop de
-	pop hl
-	jmp RemoveStorageBoxMon
-
 BillsPC_ReleaseAll:
 	call BillsPC_HideModeIcon
 
@@ -2820,7 +2765,7 @@ BillsPC_ReleaseAll:
 	jr nc, .failed_release
 	inc d
 	push de
-	call RemoveStorageBoxMon_MaybeRespawn
+	call RemoveStorageBoxMon
 	lb de, -1, -1
 	push bc
 	call BillsPC_MoveIconData
@@ -2927,7 +2872,7 @@ BillsPC_Release:
 	pop af
 	push bc
 	push af
-	call RemoveStorageBoxMon_MaybeRespawn
+	call RemoveStorageBoxMon
 
 	; Print message and reload current cursor mon.
 	pop af

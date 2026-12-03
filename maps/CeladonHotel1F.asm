@@ -6,8 +6,6 @@ CeladonHotel1F_MapScriptHeader:
 	def_warp_events
 	warp_event  3,  7, CELADON_CITY, 11
 	warp_event  4,  7, CELADON_CITY, 11
-	warp_event 16,  0, CELADON_HOTEL_2F, 1
-	warp_event 12,  0, CELADON_HOTEL_POOL, 1
 
 	def_coord_events
 

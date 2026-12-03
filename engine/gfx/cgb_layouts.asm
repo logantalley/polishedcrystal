@@ -27,7 +27,6 @@ LoadCGBLayout::
 	dw _CGB_TrainerCard2
 	dw _CGB_TrainerCard3
 	dw _CGB_BillsPC
-	dw _CGB_UnownPuzzle
 	dw _CGB_GameFreakLogo
 	dw _CGB_TradePic
 	dw _CGB_TradeTube
@@ -1177,43 +1176,6 @@ GetBillsPCThemePalette:
 	table_width COLOR_SIZE * 4
 INCLUDE "gfx/pc/themes.pal"
 	assert_table_length NUM_BILLS_PC_THEMES
-
-_CGB_UnownPuzzle:
-	ld de, wBGPals1
-	ld hl, .UnownPuzzlePalette
-	call LoadOnePalette
-
-	ld de, wOBPals1
-	ld hl, .UnownPuzzlePalette
-	call LoadOnePalette
-
-	ldh a, [rWBK]
-	push af
-	ld a, $5
-	ldh [rWBK], a
-	ld hl, wOBPals1
-if DEF(NOIR)
-	ld a, LOW(palred 9 + palgreen 9 + palblue 9)
-	ld [hli], a
-	ld [hl], HIGH(palred 9 + palgreen 9 + palblue 9)
-elif !DEF(MONOCHROME)
-; RGB 31, 00, 00
-	ld a, LOW(palred 31 + palgreen 0 + palblue 0)
-	ld [hli], a
-	ld [hl], HIGH(palred 31 + palgreen 0 + palblue 0)
-else
-	ld a, LOW(PAL_MONOCHROME_WHITE)
-	ld [hli], a
-	ld [hl], HIGH(PAL_MONOCHROME_WHITE)
-endc
-	pop af
-	ldh [rWBK], a
-
-	call WipeAttrMap
-	jmp ApplyAttrMap
-
-.UnownPuzzlePalette:
-INCLUDE "gfx/unown_puzzle/unown_puzzle.pal"
 
 _CGB_GameFreakLogo:
 	ld de, wBGPals1

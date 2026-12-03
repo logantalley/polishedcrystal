@@ -6,7 +6,6 @@ Route3_MapScriptHeader:
 
 	def_warp_events
 	warp_event 68,  5, MOUNT_MOON_1F, 1
-	warp_event 59,  5, ROUTE_3_CABLE_CAR_GATE, 1
 
 	def_coord_events
 

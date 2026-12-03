@@ -217,17 +217,6 @@ rept ((NUM_TMS + NUM_HMS) + 7) / 8 - 1
 endr
 	ld [hl], a
 
-	ld [wRoamMon1Species], a
-	ld [wRoamMon2Species], a
-	ld [wRoamMon3Species], a
-	dec a ; -1
-	ld [wRoamMon1MapGroup], a
-	ld [wRoamMon2MapGroup], a
-	ld [wRoamMon3MapGroup], a
-	ld [wRoamMon1MapNumber], a
-	ld [wRoamMon2MapNumber], a
-	ld [wRoamMon3MapNumber], a
-
 	call LoadOrRegenerateLuckyIDNumber
 	call InitializeMagikarpHouse
 
@@ -365,7 +354,6 @@ Continue:
 	call ClearTileMap
 	farcall ClearSavedObjPals
 	farcall FixPlayerEVsAndStats
-	farcall JumpRoamMons
 	farcall ClockContinue ; time-related
 	jmp FinishContinueFunction
 
@@ -403,7 +391,7 @@ Continue:
 	ret
 
 .SpawnAfterE4:
-	ld a, SPAWN_NEW_BARK
+	ld a, SPAWN_PALLET
 	ld [wDefaultSpawnpoint], a
 	jr PostCreditsSpawn
 

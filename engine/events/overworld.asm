@@ -419,10 +419,6 @@ OWFlash:
 
 .CheckUseFlash:
 ; Flash
-	push hl
-	farcall SpecialAerodactylChamber
-	pop hl
-	jr c, .useflash
 	ld a, [wTimeOfDayPalset]
 	cp DARKNESS_PALSET
 	jr nz, .notadarkcave
@@ -665,14 +661,6 @@ AskSurfScript:
 
 CheckFlyAllowedOnMap:
 ; returns z is fly is allowed
-	call RegionCheck
-	ld a, e
-	cp ORANGE_REGION
-	jr nz, .not_orange
-	ld a, [wVisitedSpawns + SPAWN_SHAMOUTI / 8]
-	bit SPAWN_SHAMOUTI % 8, a
-	jr z, .no_fly
-.not_orange
 	call GetMapEnvironment
 	cp LAST_OUTDOOR_ENV + 1
 	jr c, .yes_fly
@@ -774,7 +762,6 @@ FlyFunction:
 	scall FieldMovePokepicScript
 	callasm .SetWeatherFlyFlag
 	callasm FlyFromAnim
-	farscall Script_AbortBugContest
 	special WarpToSpawnPoint
 	callasm SkipUpdateMapSprites
 	loadvar VAR_MOVEMENT, PLAYER_NORMAL
@@ -987,7 +974,6 @@ EscapeRopeOrDig:
 	ret
 
 .escaperope
-	farcall SpecialKabutoChamber
 	ld hl, .UsedEscapeRopeScript
 	call QueueScript
 	ld a, $81
@@ -1029,7 +1015,6 @@ EscapeRopeOrDig:
 .UsedDigOrEscapeRopeScript:
 	playsound SFX_WARP_TO
 	applymovement PLAYER, .DigOut
-	farscall Script_AbortBugContest
 	special WarpToSpawnPoint
 	loadvar VAR_MOVEMENT, PLAYER_NORMAL
 	newloadmap MAPSETUP_DOOR
@@ -1101,7 +1086,6 @@ TeleportFunction:
 	special UpdateTimePals
 	playsound SFX_WARP_TO
 	applymovement PLAYER, .TeleportFrom
-	farscall Script_AbortBugContest
 	special WarpToSpawnPoint
 	loadvar VAR_MOVEMENT, PLAYER_NORMAL
 	newloadmap MAPSETUP_TELEPORT

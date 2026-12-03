@@ -76,7 +76,6 @@ SaffronGymSabrinaScript:
 	setevent EVENT_BEAT_MEDIUM_REBECCA
 	opentext
 	givebadge SOULBADGE, KANTO_REGION
-	callstd kantopostgymevents
 .FightDone:
 	checkevent EVENT_GOT_TM29_PSYCHIC
 	iftrue_jumpopenedtext SabrinaFightDoneText

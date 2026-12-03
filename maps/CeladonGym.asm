@@ -42,7 +42,6 @@ CeladonGymErikaScript:
 	setevent EVENT_BEAT_TWINS_JO_AND_ZOE
 	opentext
 	givebadge RAINBOWBADGE, KANTO_REGION
-	callstd kantopostgymevents
 .FightDone:
 	checkevent EVENT_GOT_TM19_GIGA_DRAIN
 	iftrue_jumpopenedtext ErikaAfterBattleText

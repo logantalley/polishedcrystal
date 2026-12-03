@@ -36,7 +36,6 @@ PewterGymBrockScript:
 	setevent EVENT_BEAT_HIKER_EDWIN
 	opentext
 	givebadge BOULDERBADGE, KANTO_REGION
-	callstd kantopostgymevents
 .FightDone:
 	checkevent EVENT_GOT_TM48_ROCK_SLIDE
 	iftrue_jumpopenedtext BrockFightDoneText

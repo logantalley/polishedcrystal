@@ -553,54 +553,10 @@ Pokedex_GetMonLocations:
 	jr z, .headbutt
 	dec a ; cp DEXAREA_ROCK_SMASH
 	jr z, .rock_smash
-	dec a
-	jr z, .contest
-
-	; Roamers.
-	ld hl, wRoamMon1Species
-	ld a, d ; region
-	ld e, 3 ; iterator
-	scf ; Mark as unknown unless otherwise specified later.
-.loop
-	push de
-	push af
-	ld a, BANK(wRoamMon1)
-	ldh [rWBK], a
-	ld a, [hl]
-	ld de, wRoamMon1Form - wRoamMon1Species
-	add hl, de
-	cp c
-	jr nz, .next
-	ld a, [hl]
-	call DexCompareWildForm
-	jr nz, .next
-	push hl
-	ld de, wRoamMon1MapGroup - wRoamMon1Form
-	add hl, de
-	ld a, [hli]
-	ld e, [hl]
-	ld d, a
-	pop hl
-	inc a
-	jr z, .next
-	ld a, BANK(wDexAreaMons)
-	ldh [rWBK], a
-	pop af
-	call Pokedex_SetWildLandmark_MaintainNoCarry
-	push af
-
-.next
-	ld de, wRoamMon2Species - wRoamMon1Form
-.next_add
-	add hl, de
-	pop af
-	pop de
-	dec e
-	jr nz, .loop
+	; Contest and roamers (none in Kanto).
+	scf
 	ret
 
-.contest
-	farjp GetContestLocations
 .wild
 	farjp GetWildLocations
 .fish

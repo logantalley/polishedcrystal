@@ -206,9 +206,8 @@ CinnabarLabCelebiEventScript:
 	special FadeOutPalettes
 	pause 30
 	waitsfx
-	clearevent EVENT_ILEX_FOREST_LYRA
-	setmapscene ILEX_FOREST, SCENE_ILEXFOREST_CUT_SCENE
-	warp ILEX_FOREST, 10, 26
+	; TODO (wave 2): Celebi time travel to Ilex Forest removed
+	special FadeInPalettes
 	end
 
 CinnabarLabHidePlayer:

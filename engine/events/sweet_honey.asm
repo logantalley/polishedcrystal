@@ -6,9 +6,6 @@ _SweetHoney:
 	jr z, .no_battle
 	ld hl, wStatusFlags2
 	set STATUSFLAGS2_USING_SWEET_HONEY_F, [hl]
-	; Items can't be used during the Bug-Catching Contest anyway
-	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
-	jr nz, .no_battle
 
 	farcall ChooseWildEncounter
 	jr nz, .no_battle
@@ -42,15 +39,10 @@ SweetHoneyScript:
 	waitbutton
 	; [hScriptVar] was set by _SweetHoney
 	iffalse_jumpopenedtext SweetHoneyNothingText
-	checkflag ENGINE_BUG_CONTEST_TIMER
-	iftruefwd .BugCatchingContest
 	randomwildmon
 	startbattle
 	reloadmapafterbattle
 	end
-
-.BugCatchingContest:
-	farsjump BugCatchingContestBattleScript
 
 UseSweetHoneyText:
 	text_farend _UseSweetHoneyText

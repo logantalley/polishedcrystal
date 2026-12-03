@@ -4,8 +4,8 @@ SeafoamIslandsB1F_MapScriptHeader:
 	def_callbacks
 
 	def_warp_events
-	warp_event 35, 15, SEAFOAM_ISLANDS_1F, 3
-	warp_event  3,  3, SEAFOAM_ISLANDS_1F, 5
+	warp_event 35, 15, SEAFOAM_ISLANDS_1F, 2
+	warp_event  3,  3, SEAFOAM_ISLANDS_1F, 4
 	warp_event 27, 15, SEAFOAM_ISLANDS_B2F, 1
 	warp_event 18,  5, SEAFOAM_ISLANDS_B2F, 2
 	warp_event 15, 11, SEAFOAM_ISLANDS_B2F, 3

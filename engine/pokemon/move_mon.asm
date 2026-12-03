@@ -48,15 +48,6 @@ TryAddMonToParty:
 	ld bc, MON_NAME_LENGTH
 	rst CopyBytes
 
-	ld a, [wBattleType]
-	cp BATTLETYPE_ROAMING
-	jr nz, .not_roaming_form
-	ld a, wRoamMon1Form - wRoamMon1
-	farcall DoGetRoamMonData
-	ld a, [hl]
-	and SPECIESFORM_MASK
-	ld [wCurForm], a
-.not_roaming_form
 
 	ld a, [wCurPartySpecies]
 	ld [wCurSpecies], a
@@ -171,28 +162,6 @@ endr
 	jr .random_dvs
 
 .wildmon
-	ld a, [wBattleType]
-	cp BATTLETYPE_ROAMING
-	jr nz, .random_dvs
-	push bc
-	ld a, wRoamMon1DVs - wRoamMon1
-	farcall DoGetRoamMonData
-	push hl
-	farcall GetRoamMonHP
-	ld a, [hl]
-	pop hl
-	and a
-	pop bc
-	jr z, .random_dvs
-	push bc
-	push de
-	ld de, wDVAndPersonalityBuffer
-	ld bc, 5
-	rst CopyBytes
-	pop de
-	pop bc
-	jmp .initializetrainermonstats
-
 .random_dvs
 ; Random DVs
 	call Random

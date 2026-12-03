@@ -9,12 +9,8 @@ PokemonLeagueGate_MapScriptHeader:
 	def_warp_events
 	warp_event 21,  6, ROUTE_22, 1
 	warp_event 21,  7, ROUTE_22, 2
-	warp_event 10, 17, ROUTE_26, 1
-	warp_event 11, 17, ROUTE_26, 2
 	warp_event 10,  0, ROUTE_23_SOUTH, 1
 	warp_event 11,  0, ROUTE_23_SOUTH, 2
-	warp_event  0,  6, ROUTE_28, 2
-	warp_event  0,  7, ROUTE_28, 3
 
 	def_coord_events
 	coord_event 10, 10, SCENE_POKEMONLEAGUEGATE_BADGE_CHECK, PokemonLeagueGateXYTriggerScript1
@@ -28,7 +24,6 @@ PokemonLeagueGate_MapScriptHeader:
 	object_event 14,  5, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VictoryRoadGateRightBlackBeltText, EVENT_FOUGHT_SNORLAX
 
 PokemonLeagueGateFlyPoint:
-	setflag ENGINE_FLYPOINT_POKEMON_LEAGUE
 	endcallback
 
 PokemonLeagueGateXYTriggerScript2:

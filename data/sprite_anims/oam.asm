@@ -34,7 +34,6 @@ SpriteAnimOAMData:
 	spriteanimoam $10, .OAMData_TradePoofBubble        ; SPRITE_ANIM_OAMSET_TRADEMON_BUBBLE
 	spriteanimoam $00, .OAMData_MagnetTrain            ; SPRITE_ANIM_OAMSET_EVOLUTION_BALL_OF_LIGHT_1
 	spriteanimoam $04, .OAMData_1x1_Palette0           ; SPRITE_ANIM_OAMSET_EVOLUTION_BALL_OF_LIGHT_2
-	spriteanimoam $00, .OAMData_RadioTuningKnob        ; SPRITE_ANIM_OAMSET_RADIO_TUNING_KNOB
 	spriteanimoam $00, .OAMData_PartyMonWithItem1      ; SPRITE_ANIM_OAMSET_PARTY_MON_WITH_ITEM_1
 	spriteanimoam $00, .OAMData_PartyMonWithItem2      ; SPRITE_ANIM_OAMSET_PARTY_MON_WITH_ITEM_2
 	spriteanimoam $00, .OAMData_PartyMonWithInertItem1 ; SPRITE_ANIM_OAMSET_PARTY_MON_WITH_INERT_ITEM_1
@@ -73,8 +72,6 @@ SpriteAnimOAMData:
 	spriteanimoam $08, .OAMData_IntroUnownF2_4_5       ; SPRITE_ANIM_OAMSET_INTRO_UNOWN_F_2_4
 	spriteanimoam $1c, .OAMData_IntroUnownF2_4_5       ; SPRITE_ANIM_OAMSET_INTRO_UNOWN_F_2_5
 	spriteanimoam $80, .OAMData_IntroSuicuneAway       ; SPRITE_ANIM_OAMSET_INTRO_SUICUNE_AWAY
-	spriteanimoam $00, .OAMData_Celebi                 ; SPRITE_ANIM_OAMSET_CELEBI_1
-	spriteanimoam $04, .OAMData_Celebi                 ; SPRITE_ANIM_OAMSET_CELEBI_2
 	spriteanimoam $d0, .OAMData_GameFreakLogo1_3       ; SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_1
 	spriteanimoam $d3, .OAMData_GameFreakLogo1_3       ; SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_2
 	spriteanimoam $d6, .OAMData_GameFreakLogo1_3       ; SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_3
@@ -372,12 +369,6 @@ SpriteAnimOAMData:
 	dsprite  0,  4, -2,  4, $24, $6
 	dsprite  0,  4, -1,  4, $26, $6
 	dsprite  0,  4,  0,  4, $28, $6
-
-.OAMData_RadioTuningKnob:
-	db 3
-	dsprite -2,  4, -1,  4, $00, $0
-	dsprite -1,  4, -1,  4, $00, $0
-	dsprite  0,  4, -1,  4, $00, $0
 
 .OAMData_CutTree2:
 	db 4
@@ -682,13 +673,6 @@ SpriteAnimOAMData:
 	dsprite  1,  0, -14,  0, $00, $1 | OAM_PRIO
 	dsprite  2,  0, -13,  0, $00, $1 | OAM_PRIO
 	dsprite  3,  0, -12,  0, $00, $1 | OAM_PRIO
-
-.OAMData_Celebi:
-	db 4
-	dsprite -1,  0, -1,  0, $00, $7
-	dsprite -1,  0,  0,  0, $01, $7
-	dsprite  0,  0, -1,  0, $02, $7
-	dsprite  0,  0,  0,  0, $03, $7
 
 .OAMData_GameFreakLogo1_3:
 	db 9

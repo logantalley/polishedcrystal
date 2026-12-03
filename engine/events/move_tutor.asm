@@ -115,3 +115,11 @@ CheckCanLearnMoveTutorMove:
 .MenuDataHeader:
 	db MENU_BACKUP_TILES
 	menu_coords 0, 12, 19, 17
+
+MoveReminderNoMovesText:
+	text "Sorry… There isn't"
+	line "any move I can"
+
+	para "make that #mon"
+	line "remember."
+	prompt

@@ -16,14 +16,7 @@ VermilionCity_MapScriptHeader:
 	warp_event 21, 13, VERMILION_MART, 2
 	warp_event 21, 17, VERMILION_HOUSE_DIGLETTS_CAVE_SPEECH_HOUSE, 1
 	warp_event  8, 19, VERMILION_GYM, 1
-	warp_event 18, 31, VERMILION_PORT, 1
-	warp_event 19, 31, VERMILION_PORT, 3
 	warp_event 38, 13, DIGLETTS_CAVE, 1
-	warp_event 28, 31, SEAGALLOP_FERRY_VERMILION_GATE, 1
-	warp_event 29, 31, SEAGALLOP_FERRY_VERMILION_GATE, 1
-	warp_event 13,  3, VERMILION_POLLUTION_SPEECH_HOUSE, 1
-	warp_event 19,  3, VERMILION_S_S_ANNE_SPEECH_HOUSE, 1
-	warp_event 28,  7, BATTLE_FACTORY_1F, 1
 
 	def_coord_events
 

@@ -6061,41 +6061,6 @@ endc
 	xor a
 	ld [hli], a
 
-	; Set roam mon HP
-	ld a, [wBattleType]
-	cp BATTLETYPE_ROAMING
-	jr nz, .Moves
-
-	; Grab HP
-	call GetRoamMonHP
-	ld a, [hl]
-	; Check if it's been initialized again
-	and a
-	jr z, .InitRoamHP
-	; Update from the struct if it has
-	ld a, [hl]
-	ld [wOTPartyMon1HP + 1], a
-	call GetRoamMonStatus
-	ld a, [hl]
-	ld hl, wOTPartyMon1Status
-	ld [hli], a
-	jr .Moves
-
-.InitRoamHP:
-	; HP only uses the lo byte in the RoamMon struct since
-	; Raikou/Entei/Suicune will have < 256 hp at level 40
-	ld a, [wOTPartyMon1HP + 1]
-	ld [hl], a
-	call GetRoamMonStatus
-	xor a
-	ld [hl], a
-	call GetRoamMonDVs
-	ld d, h
-	ld e, l
-	ld hl, wOTPartyMon1DVs
-	ld bc, 5
-	rst CopyBytes
-
 .Moves:
 	farcall CheckUniqueWildMove
 
@@ -6247,23 +6212,6 @@ CheckValidMagikarpLength:
 	jr nc, .redo
 
 .CheckMagikarpArea:
-	ld a, [wMapGroup]
-	cp GROUP_LAKE_OF_RAGE
-	jr nz, .okay
-	ld a, [wMapNumber]
-	cp MAP_LAKE_OF_RAGE
-	jr nz, .okay
-.LakeOfRageMagikarp
-; 40% chance of not flooring
-	ld a, 5
-	call RandomRange
-	cp 2
-	jr c, .okay
-; Try again if length < 1024 mm (i.e. if HIGH(length) < 3 feet)
-	ld a, [wMagikarpLengthMmHi]
-	cp HIGH(1024)
-	jr c, .redo
-
 .okay:
 	and a
 	ret
@@ -8139,7 +8087,6 @@ InitEnemy:
 ExitBattle:
 	call PostBattleTasks
 	call .HandleEndOfBattle
-	call BattleEnd_HandleRoamMons
 	xor a
 	ld [wLowHealthAlarm], a
 	ld [wBattleMode], a
@@ -8421,78 +8368,6 @@ ReadAndPrintLinkBattleRecord:
 .Total:
 	text "Total  Win Lose Draw"
 	done
-
-BattleEnd_HandleRoamMons:
-	ld a, [wBattleType]
-	cp BATTLETYPE_ROAMING
-	jr nz, .not_roaming
-	ld a, [wBattleResult]
-	and $f
-	jr z, .caught_or_defeated_roam_mon
-	call GetRoamMonHP
-	ld a, [wEnemyMonHP + 1]
-	ld [hl], a
-
-	; copy status, but preserve bad poison as regular poison
-	call GetRoamMonStatus
-	ld a, [wEnemyMonStatus]
-	res TOX, a
-	ld [hl], a
-	jr .update_roam_mons
-
-.caught_or_defeated_roam_mon
-	call GetRoamMonHP
-	ld [hl], $0
-	ld a, wRoamMon1MapGroup - wRoamMon1
-	call DoGetRoamMonData
-	ld [hl], $ff
-	ld a, wRoamMon1MapNumber - wRoamMon1
-	call DoGetRoamMonData
-	ld [hl], $ff
-	xor a ; ld a, wRoamMon1Species - wRoamMon1
-	call DoGetRoamMonData
-	ld [hl], $0
-	ret
-
-.not_roaming
-	call BattleRandom
-	and $f
-	ret nz
-
-.update_roam_mons
-	farjp UpdateRoamMons
-
-GetRoamMonHP:
-; output: hl = wRoamMon#HP
-	ld a, wRoamMon1HP - wRoamMon1
-	jr DoGetRoamMonData
-
-GetRoamMonStatus:
-; output: hl = wRoamMon#Status
-	ld a, wRoamMon1Status - wRoamMon1
-	jr DoGetRoamMonData
-
-GetRoamMonDVs:
-	ld a, wRoamMon1DVs - wRoamMon1
-	; fallthrough
-
-DoGetRoamMonData:
-; output: hl = wRoamMon# + a
-	push de
-	ld d, 0
-	ld e, a
-	ld a, [wTempEnemyMonSpecies]
-	ld hl, wRoamMon1Species
-	cp [hl]
-	jr z, .get_data
-	ld hl, wRoamMon2Species
-	cp [hl]
-	jr z, .get_data
-	ld hl, wRoamMon3Species
-.get_data
-	add hl, de
-	pop de
-	ret
 
 AddLastBattleToLinkRecord:
 	ld hl, wOTPlayerID
@@ -8915,30 +8790,6 @@ AutomaticBattleWeather:
 	and a
 	ret nz
 
-	ld a, [wMapGroup]
-	cp GROUP_SNOWTOP_MOUNTAIN_INSIDE ; aka GROUP_RUGGED_ROAD_SOUTH
-	jr nz, .not_rugged_road_or_snowtop_mountain
-	ld a, [wMapNumber]
-	; Automatic sandstorm on Rugged Road
-	cp MAP_RUGGED_ROAD_SOUTH
-	lb de, WEATHER_SANDSTORM, SANDSTORM
-	ld hl, SandstormBrewedText
-	jr z, .got_weather
-	; Automatic hail on Snowtop Mountain
-	cp MAP_SNOWTOP_MOUNTAIN_INSIDE
-	jr .maybe_hail
-.not_rugged_road_or_snowtop_mountain
-	; Automatic hail on Mt. Silver peak
-	ld a, [wMapGroup]
-	cp GROUP_SILVER_CAVE_ROOM_3
-	jr nz, .not_mt_silver_peak
-	ld a, [wMapNumber]
-	cp MAP_SILVER_CAVE_ROOM_3
-.maybe_hail
-	lb de, WEATHER_HAIL, HAIL
-	ld hl, HailStartedText
-	jr z, .got_weather
-.not_mt_silver_peak
 	; Automatic rain when raining
 	; first check if its overcast conditions
 	farcall GetOvercastIndex

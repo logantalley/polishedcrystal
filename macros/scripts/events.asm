@@ -309,24 +309,6 @@ MACRO checkcoins
 	dw \1 ; coins
 ENDM
 
-	const addcellnum_command
-MACRO addcellnum
-	db addcellnum_command
-	db \1 ; person
-ENDM
-
-	const delcellnum_command
-MACRO delcellnum
-	db delcellnum_command
-	db \1 ; person
-ENDM
-
-	const checkcellnum_command
-MACRO checkcellnum
-	db checkcellnum_command
-	db \1 ; person
-ENDM
-
 	const checktime_command
 MACRO checktime
 	db checktime_command
@@ -991,17 +973,6 @@ MACRO trade
 	db \1 ; trade_id
 ENDM
 
-	const askforphonenumber_command
-MACRO askforphonenumber
-	db askforphonenumber_command
-	db \1 ; number
-ENDM
-
-	const hangup_command
-MACRO hangup
-	db hangup_command
-ENDM
-
 	const describedecoration_command
 MACRO describedecoration
 	db describedecoration_command
@@ -1013,17 +984,6 @@ MACRO fruittree
 	db fruittree_command
 	db \1 ; tree_id
 	db \2 ; fruit_id
-ENDM
-
-	const specialphonecall_command
-MACRO specialphonecall
-	db specialphonecall_command
-	db \1 ; call_id
-ENDM
-
-	const checkphonecall_command
-MACRO checkphonecall
-	db checkphonecall_command
 ENDM
 
 	const verbosegiveitem_command
@@ -1062,13 +1022,6 @@ MACRO verbosegiveitemvar
 	shift 2
 	assert STRLEN("\#"), "`verbosegiveitemvar` fail-safe handler is empty"
 	\#
-ENDM
-
-	const swarm_command
-MACRO swarm
-	db swarm_command
-	db \1 ; flag
-	map_id \2 ; map
 ENDM
 
 	const halloffame_command
@@ -1289,11 +1242,6 @@ ENDM
 	const iffalse_endtext_command
 MACRO iffalse_endtext
 	db iffalse_endtext_command
-ENDM
-
-	const loadgrottomon_command
-MACRO loadgrottomon
-	db loadgrottomon_command
 ENDM
 
 	const giveapricorn_command

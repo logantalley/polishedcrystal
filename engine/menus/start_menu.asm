@@ -8,7 +8,6 @@
 	const STARTMENUITEM_OPTION   ; 5
 	const STARTMENUITEM_EXIT     ; 6
 	const STARTMENUITEM_POKEGEAR ; 7
-	const STARTMENUITEM_QUIT     ; 8
 
 StartMenu::
 
@@ -21,23 +20,16 @@ StartMenu::
 
 	farcall ReanchorBGMap_NoOAMUpdate
 
-	ld hl, wStatusFlags2
-	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
 	ld hl, .MenuDataHeader
-	jr z, .GotMenuData
-	ld hl, .ContestMenuDataHeader
-.GotMenuData:
 
 	call LoadMenuHeader
 	call .SetUpMenuItems
 	ld a, [wBattleMenuCursorBuffer]
 	ld [wMenuCursorBuffer], a
 	call DrawVariableLengthMenuBox
-	call .DrawBugContestStatusBox
 	call SafeUpdateSprites
 	call BGMapAnchorTopLeft
 	farcall LoadFonts_NoOAMUpdate
-	call .DrawBugContestStatus
 	call UpdateTimePals
 	jr .Select
 
@@ -136,7 +128,6 @@ StartMenu::
 	call ExitMenu
 	call ReloadTilesetAndPalettes
 	call DrawVariableLengthMenuBox
-	call .DrawBugContestStatus
 	call UpdateSprites
 	call FinishExitMenu
 	jmp .Reopen
@@ -144,12 +135,6 @@ StartMenu::
 .MenuDataHeader:
 	db MENU_BACKUP_TILES
 	menu_coords 10, 0, 19, 17
-	dw .MenuData
-	db 1 ; default selection
-
-.ContestMenuDataHeader:
-	db MENU_BACKUP_TILES
-	menu_coords 10, 2, 19, 17
 	dw .MenuData
 	db 1 ; default selection
 
@@ -169,7 +154,6 @@ StartMenu::
 	dw StartMenu_Option,   .OptionString
 	dw StartMenu_Exit,     .ExitString
 	dw StartMenu_Pokegear, .PokegearString
-	dw StartMenu_Quit,     .QuitString
 
 .PokedexString:  db "#dex@"
 .PartyString:    db "#mon@"
@@ -179,7 +163,6 @@ StartMenu::
 .OptionString:   db "Options@"
 .ExitString:     db "Exit@"
 .PokegearString: db "<PO><KE>gear@"
-.QuitString:     db "Quit@"
 
 .OpenMenu:
 	ld a, [wMenuSelection]
@@ -233,9 +216,6 @@ endr
 	ld a, [wLinkMode]
 	and a
 	jr nz, .no_pack
-	ld hl, wStatusFlags2
-	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
-	jr nz, .no_pack
 	ld a, STARTMENUITEM_PACK
 	call .AppendMenuList
 .no_pack
@@ -253,12 +233,7 @@ endr
 	ld a, [wLinkMode]
 	and a
 	jr nz, .no_save
-	ld hl, wStatusFlags2
-	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
-	ld a, STARTMENUITEM_QUIT
-	jr nz, .write
 	ld a, STARTMENUITEM_SAVE
-.write
 	call .AppendMenuList
 .no_save
 
@@ -287,38 +262,10 @@ endr
 	inc c
 	ret
 
-.DrawBugContestStatusBox:
-	ld hl, wStatusFlags2
-	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
-	ret z
-	farjp StartMenu_DrawBugContestStatusBox
-
-.DrawBugContestStatus:
-	ld hl, wStatusFlags2
-	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
-	ret z
-	farjp StartMenu_PrintBugContestStatus
-
 StartMenu_Exit:
 	ld a, 1
 	ret
 
-StartMenu_Quit:
-	ld hl, .EndTheContestText
-	call StartMenuYesNo
-	jr c, .DontEndContest
-	ld a, BANK(BugCatchingContestReturnToGateScript)
-	ld hl, BugCatchingContestReturnToGateScript
-	call FarQueueScript
-	ld a, 4
-	ret
-
-.DontEndContest:
-	xor a
-	ret
-
-.EndTheContestText:
-	text_farend _StartMenuContestEndText
 StartMenu_Save:
 	call ClearSprites
 	call BufferScreen

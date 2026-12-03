@@ -74,9 +74,9 @@ DoKeyItemEffect::
 	dw TypeChart          ; KEYITEMEFFECT_TYPE_CHART
 	dw GBCSounds          ; KEYITEMEFFECT_GBC_SOUNDS
 	dw BlueCard           ; KEYITEMEFFECT_BLUE_CARD
-	dw SquirtBottle       ; KEYITEMEFFECT_SQUIRTBOTTLE
-	dw CardKey            ; KEYITEMEFFECT_CARD_KEY
-	dw BasementKey        ; KEYITEMEFFECT_BASEMENT_KEY
+	dw IsntTheTimeMessage ; KEYITEMEFFECT_SQUIRTBOTTLE
+	dw IsntTheTimeMessage ; KEYITEMEFFECT_CARD_KEY
+	dw IsntTheTimeMessage ; KEYITEMEFFECT_BASEMENT_KEY
 	assert_table_length NUM_KEY_ITEM_EFFECTS
 
 PokeBallEffect:
@@ -247,10 +247,6 @@ PokeBallEffect:
 	farcall NewPokedexEntry
 
 .skip_pokedex
-	ld a, [wBattleType]
-	cp BATTLETYPE_CONTEST
-	jmp z, .catch_bug_contest_mon
-
 	ld hl, wBattleResult
 	set BATTLERESULT_CAUGHT_POKEMON_F, [hl]
 
@@ -434,10 +430,6 @@ PokeBallEffect:
 	call FadeToWhite
 
 	call LoadStandardFont
-	jr .return_from_capture
-
-.catch_bug_contest_mon
-	call BugContest_SetCaughtContestMon
 	jr .return_from_capture
 
 .FinishTutorial:
@@ -2640,15 +2632,6 @@ PPsMaximizedText:
 PPRestoredText:
 	; PP was restored.
 	text_farend _PPRestoredText
-SquirtBottle:
-	farjp _Squirtbottle
-
-CardKey:
-	farjp _CardKey
-
-BasementKey:
-	farjp _BasementKey
-
 SweetHoney:
 	farcall _SweetHoney
 	jr _UseDisposableItemIfEffectSucceeded

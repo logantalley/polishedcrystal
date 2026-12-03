@@ -1329,10 +1329,10 @@ wEmotePal:: db
 wOvercastRandomDay:: db
 wOvercastCurIntensity:: db
 wOvercastRandomMaps::
-	overcast_random_map Johto1
-	overcast_random_map Johto2
-	overcast_random_map Kanto1
-	overcast_random_map Kanto2
+	overcast_random_map 1
+	overcast_random_map 2
+	overcast_random_map 3
+	overcast_random_map 4
 
 wNeededMonPalLight:: db ; for SPRITE_MON_ICON two-nybble palettes, stores the light color palette index
 wNeededPalType:: db ; 0 = normal palette, non-zero = mon two-nybble palette

@@ -4,8 +4,8 @@ SaffronBookSpeechHouse_MapScriptHeader:
 	def_callbacks
 
 	def_warp_events
-	warp_event  2,  7, SAFFRON_CITY, 18
-	warp_event  3,  7, SAFFRON_CITY, 18
+	warp_event  2,  7, SAFFRON_CITY, 15
+	warp_event  3,  7, SAFFRON_CITY, 15
 
 	def_coord_events
 

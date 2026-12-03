@@ -10,8 +10,8 @@ Route23South_MapScriptHeader:
 	def_callbacks
 
 	def_warp_events
-	warp_event  9, 59, POKEMON_LEAGUE_GATE, 5
-	warp_event 10, 59, POKEMON_LEAGUE_GATE, 6
+	warp_event  9, 59, POKEMON_LEAGUE_GATE, 3
+	warp_event 10, 59, POKEMON_LEAGUE_GATE, 4
 
 	def_coord_events
 	coord_event 16, 55, SCENE_ROUTE23SOUTH_BADGE_CHECK_0, Route23SouthZephyrBadgeTriggerScript

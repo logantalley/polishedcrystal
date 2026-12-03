@@ -4,9 +4,9 @@ FuchsiaFishingSpeechHouse_MapScriptHeader:
 	def_callbacks
 
 	def_warp_events
-	warp_event  2,  7, FUCHSIA_CITY, 14
-	warp_event  3,  7, FUCHSIA_CITY, 14
-	warp_event  3,  0, FUCHSIA_CITY, 15
+	warp_event  2,  7, FUCHSIA_CITY, 12
+	warp_event  3,  7, FUCHSIA_CITY, 12
+	warp_event  3,  0, FUCHSIA_CITY, 13
 
 	def_coord_events
 

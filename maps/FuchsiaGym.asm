@@ -49,7 +49,6 @@ FuchsiaGymJanineScript:
 	special RefreshSprites
 	opentext
 	givebadge MARSHBADGE, KANTO_REGION
-	callstd kantopostgymevents
 	sjumpfwd .AfterBattle
 .FightDone:
 	faceplayer
