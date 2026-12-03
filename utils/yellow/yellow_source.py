@@ -43,6 +43,7 @@ def split_args(s):
 
 
 LABEL_RE = re.compile(r'^(\.?[A-Za-z_][\w.]*)(::?)(.*)$')
+LOCAL_NOCOLON_RE = re.compile(r'^(\.[A-Za-z_]\w*)$')
 
 
 def parse_asm_blocks(text):
@@ -60,7 +61,7 @@ def parse_asm_blocks(text):
         if not line.strip():
             continue
         if not line[0].isspace():
-            m = LABEL_RE.match(line.strip())
+            m = LABEL_RE.match(line.strip()) or LOCAL_NOCOLON_RE.match(line.strip())
             if m:
                 name = m.group(1)
                 if name.startswith('.'):
@@ -69,7 +70,7 @@ def parse_asm_blocks(text):
                     cur_global = name
                 cur = blocks.setdefault(name, [])
                 order.append(name)
-                rest = m.group(3).strip()
+                rest = m.group(3).strip() if m.lastindex and m.lastindex >= 3 else ''
                 if rest:
                     parts = rest.split(None, 1)
                     cur.append((parts[0], parts[1] if len(parts) > 1 else ''))
@@ -271,7 +272,8 @@ class Yellow:
         for p in paths:
             text = p.read_text(encoding='utf-8')
             name = p.stem
-            self.script_text[name] = text
+            base = re.sub(r'_\d+$', '', name)
+            self.script_text[base] = self.script_text.get(base, '') + text
             blocks, order = parse_asm_blocks(text)
             for lab in blocks:
                 self.script_label_file[lab] = name
@@ -378,7 +380,8 @@ class Yellow:
     def read_wild(self):
         self.wild_pointers = {}
         text = self.read('data/wild/grass_water.asm')
-        for lab, mc in re.findall(r'dw (\w+)\s*; (\w+)', text):
+        labs = re.findall(r'^\s*dw (\w+)', text.split('WildDataPointers:')[1], re.M)
+        for (mc, w, h), lab in zip(self.map_consts, labs):
             self.wild_pointers[mc] = lab
         self.wild_tables = {}
         for p in sorted(self.path('data/wild/maps').glob('*.asm')):

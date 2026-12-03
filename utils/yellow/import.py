@@ -168,6 +168,12 @@ MON_SPRITES = {
     'SPRITE_CHANSEY': 'CHANSEY',
 }
 
+MON_PAL = {'PIKACHU': 'YELLOW', 'CLEFAIRY': 'PINK', 'JIGGLYPUFF': 'PINK', 'CHANSEY': 'PINK',
+           'SEEL': 'BLUE', 'BULBASAUR': 'GREEN', 'ODDISH': 'BLUE', 'SANDSHREW': 'BROWN',
+           'PIDGEY': 'BROWN', 'SPEAROW': 'BROWN', 'FEAROW': 'BROWN', 'DODUO': 'BROWN',
+           'NIDORINO': 'PURPLE', 'SLOWPOKE': 'PINK', 'PSYDUCK': 'YELLOW', 'MEOWTH': 'YELLOW',
+           'CUBONE': 'BROWN', 'MACHOP': 'GRAY', 'KANGASKHAN': 'BROWN', 'LAPRAS': 'BLUE'}
+
 THING_SPRITES = {'SPRITE_POKE_BALL', 'SPRITE_FOSSIL', 'SPRITE_PAPER', 'SPRITE_POKEDEX',
                  'SPRITE_CLIPBOARD', 'SPRITE_OLD_AMBER', 'SPRITE_UNUSED_OLD_AMBER', 'SPRITE_BOULDER'}
 
@@ -212,6 +218,7 @@ class Importer:
         self.class_map = load_json(self.maps_dir / 'trainer_class_map.json')
         self.species_map = load_json(self.maps_dir / 'species_map.json')
         self.item_map = load_json(self.maps_dir / 'item_map.json')
+        self.trainer_index = load_json(self.maps_dir / 'out' / 'trainer_index.json')
         self.mapping_status = {
             'tileset_map.json': self.tileset_map is not None,
             'sprite_map.json': self.sprite_map is not None,
@@ -219,6 +226,7 @@ class Importer:
             'trainer_class_map.json': self.class_map is not None,
             'species_map.json': self.species_map is not None,
             'item_map.json': self.item_map is not None,
+            'out/trainer_index.json': self.trainer_index is not None,
         }
 
     @staticmethod
@@ -247,27 +255,35 @@ class Importer:
             self.unmapped['species'].add(s)
         return v
 
-    def item(self, it):
-        v = self._lookup(self.item_map, it)
-        if v:
-            return v
+    def item_kind(self, it):
+        """(PC item const, kind) with kind in item/key_item/tmhm/missing."""
+        e = (self.item_map or {}).get(it)
+        if isinstance(e, dict):
+            if e.get('pc'):
+                return e['pc'], e.get('kind', 'item')
+            self.unmapped['items_missing_in_pc'].add(it)
+            return f'YELLOW_ITEM_{it}', 'missing'
+        if isinstance(e, str):
+            return e, 'item'
         v = DEFAULT_ITEM_FALLBACK.get(it, it)
         if v not in self.pc.items:
             self.unmapped['items'].add(it)
-        return v
+        kind = 'tmhm' if it.startswith(('TM_', 'HM_')) else 'key_item' if it in self.y.key_items else 'item'
+        return v, kind
+
+    def item(self, it):
+        return self.item_kind(it)[0]
 
     def trainer(self, opp, n):
         ycls = opp[len('OPP_'):] if opp.startswith('OPP_') else opp
+        e = self.trainer_index.get(f'{ycls},{n}') if self.trainer_index else None
+        if e and e.get('pc_class'):
+            return e['pc_class'], e.get('pc_id') or e.get('pc_index', n)
         if self.class_map:
             v = self.class_map.get(opp) or self.class_map.get(ycls)
             if isinstance(v, str):
+                self.unmapped['trainer_parties'].add(f'{ycls},{n}')
                 return v, n
-            if isinstance(v, dict):
-                cls = v.get('pc_class') or v.get('class') or v.get('pc')
-                parties = v.get('parties') or v.get('ids') or {}
-                pid = parties.get(str(n), n) if isinstance(parties, dict) else n
-                if cls:
-                    return cls, pid
         self.unmapped['trainer_classes'].add(ycls)
         return f'YELLOW_CLASS_{ycls}', n
 
@@ -351,6 +367,10 @@ class Importer:
             sm = self.y.maps[s]
             if len(sm.warps) >= n and sm.warps[n - 1].dest == ym.const:
                 cands.append((s, sm.warps[n - 1].dest_warp))
+        if len(cands) > 1:
+            outdoor = [(s, k) for s, k in cands if self.y.maps[s].tileset in ('OVERWORLD', 'PLATEAU')]
+            if outdoor:
+                cands = outdoor
         if len(cands) > 1:
             same_row = [(s, k) for s, k in cands
                         if 0 < k <= len(ym.warps) and ym.warps[k - 1].y == w.y]
@@ -490,7 +510,11 @@ class Importer:
                 hdr = hl[0].split(',', 1)[1].strip()
                 if hdr in self.y.trainer_headers and len(body) <= 4:
                     return {'kind': 'trainer', 'header': hdr, 'body': body}
-            return {'kind': 'scripted', 'body': body}
+            pbody = self.print_only(label)
+            if pbody is not None:
+                body = pbody
+            else:
+                return {'kind': 'scripted', 'body': body}
         try:
             res = tc.tokenize(body, self.resolve_far)
         except tc.NotPlainText as e:
@@ -499,15 +523,48 @@ class Importer:
         single = fars[0] if len(fars) == 1 and all(c in ('text_far', 'text_end') for c, _ in body) else None
         return {'kind': 'text', 'res': res, 'body': body, 'far': single}
 
-    def describe_script(self, label, limit=220):
-        """One-line summary of a Yellow text_asm/script routine."""
+    def code_of(self, label):
+        """Commands of a routine, excluding a leading text_asm."""
         body = self.body_of(label) or []
-        # include local sub-labels of the same routine
-        more = []
+        return [(c, a.strip()) for c, a in body if c != 'text_asm']
+
+    def local(self, label, t):
+        return label.split('.')[0] + t if t.startswith('.') else t
+
+    def print_only(self, label, depth=0):
+        """If routine `label` only prints one text (directly or via a
+        farcall to a helper that does), return that text's body."""
+        code = self.code_of(label)
+        ends = {('jp', 'TextScriptEnd'), ('ret', ''), ('jp', 'TextScriptEnd ; unnecessary')}
+        if code and code[-1] in ends:
+            code = code[:-1]
+        if len(code) == 1 and code[0][0] in ('farcall', 'callfar', 'call', 'jp', 'farjp') and depth < 2:
+            return self.print_only(code[0][1].split(',')[-1].strip(), depth + 1)
+        if len(code) == 2 and code[0][0] == 'ld' and code[0][1].startswith('hl,') and code[1] == ('call', 'PrintText'):
+            t = self.local(label, code[0][1][3:].strip())
+            return self.body_of(t) or self.resolve_far(t)
+        return None
+
+    def expand_calls(self, label):
+        """Routine body plus bodies of farcalled helpers (one level)."""
+        body = list(self.body_of(label) or [])
         for k, v in self.y.script_blocks.items():
             if k.startswith(label + '.'):
-                more += v
-        body = body + more
+                body += v
+        extra = []
+        for c, a in body:
+            if c in ('farcall', 'callfar', 'farjp'):
+                t = a.split(',')[-1].strip()
+                if t in self.y.script_blocks:
+                    extra += self.y.script_blocks[t]
+                    for k, v in self.y.script_blocks.items():
+                        if k.startswith(t + '.'):
+                            extra += v
+        return body + extra
+
+    def describe_script(self, label, limit=220):
+        """One-line summary of a Yellow text_asm/script routine."""
+        body = self.expand_calls(label)
         parts = []
         seen = set()
 
@@ -560,22 +617,10 @@ class Importer:
         return s
 
     def first_text_of(self, label):
-        body = (self.body_of(label) or [])[:]
-        for k, v in self.y.script_blocks.items():
-            if k.startswith(label + '.'):
-                body += v
+        body = self.expand_calls(label)
         for cmd, args in body:
             if cmd == 'text_far':
                 return args.strip()
-            if cmd == 'ld' and args.startswith('hl,'):
-                t = args[3:].strip()
-                if t.startswith('.'):
-                    t = label + t
-                b = self.body_of(t)
-                if b:
-                    for c2, a2 in b:
-                        if c2 == 'text_far':
-                            return a2.strip()
         return None
 
 
@@ -728,7 +773,10 @@ class MapGen:
 
     def stub_script(self, ylabel, desc, kind='script'):
         """A script stub that shows the routine's first text, for wave 3."""
-        lab = self.label_for(ylabel + '_Script', prefer=ylabel.replace('Text', '') + 'Script')
+        key = ylabel + '_Script'
+        if key in self.local_labels:
+            return self.local_labels[key]
+        lab = self.label_for(key, prefer=ylabel.replace('Text', '') + 'Script')
         first = self.imp.first_text_of(ylabel)
         tlab = self.emit_yellow_text(first) if first else None
         lines = [f'{lab}:', f'; TODO(yellow): scripted in Yellow ({ylabel}): {desc}']
@@ -757,7 +805,7 @@ class MapGen:
                 out.append(f'\tbg_event {xy}, BGEVENT_JUMPSTD, trashcan')
             else:
                 ycount[func] += 1
-                base = f'{self.name}Hidden{func}{ycount[func] if ycount[func] > 1 else ""}'
+                base = f'{self.name}Hidden{func}{"_" + str(ycount[func]) if ycount[func] > 1 else ""}'
                 lab = self.label_for(base, prefer=base + 'Script')
                 text_lab = None
                 desc = f'{func} {arg}'
@@ -826,14 +874,17 @@ class MapGen:
             spr, pal = self.imp.sprite(o.sprite)
             if len(extra) == 1:
                 yitem = extra[0]
-                item = self.imp.item(yitem)
+                item, kind = self.imp.item_kind(yitem)
                 t = self.toggle(o)
-                flag = self.new_flag(f'EVENT_{self.ym.const}_{item}',
+                flag = self.new_flag(f'EVENT_{self.ym.const}_{item.replace("YELLOW_ITEM_", "")}',
                                      f'{self.name} item ball {yitem}' + (f' (Yellow {t[0]})' if t else ''))
                 self.imp.counts['item_balls'] += 1
-                if yitem.startswith(('TM_', 'HM_')):
+                if kind == 'missing':
+                    out.append(f'\t; TODO(yellow): {yitem} has no PC item; define {item} or script it')
+                    self.add_todo('missing_item', o.const_name, f'item ball {yitem}: PC lacks this key item')
+                if kind == 'tmhm':
                     out.append(f'\ttmhmball_event {xy}, {item}, {flag}')
-                elif yitem in self.y.key_items:
+                elif kind in ('key_item', 'missing'):
                     out.append(f'\tkeyitemball_event {xy}, {item}, {flag}')
                 else:
                     out.append(f'\titemball_event {xy}, {item}, 1, {flag}')
@@ -874,7 +925,8 @@ class MapGen:
                 self.add_todo('npc_script', o.const_name or f'object {o.index}', f'{plabel}: {desc}')
             if is_mon:
                 species = self.imp.species(self.mon_species_for(o, MON_SPRITES[o.sprite]))
-                out.append(f'\tpokemon_event {xy}, {species}, SPRITEMOVEDATA_POKEMON, -1, PAL_NPC_RED, {lab}, {flag}')
+                mpal = MON_PAL.get(species, 'RED')
+                out.append(f'\tpokemon_event {xy}, {species}, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_{mpal}, {lab}, {flag}')
                 self.imp.counts['mon_npcs'] += 1
             else:
                 out.append(f'\tobject_event {xy}, {spr}, {mvt}, {ry}, {rx}, -1, {pal}, OBJECTTYPE_COMMAND, {cmd}, {lab}, {flag}')
@@ -1023,7 +1075,14 @@ def run(args):
     y = imp.y
     out = imp.out
     if out.exists() and args.clean:
-        shutil.rmtree(out)
+        # only remove what this importer writes: out/ also holds the
+        # trainers agent's files (trainer_index.json, parties.asm, ...)
+        for d in ('maps', 'constants', 'data'):
+            if (out / d).exists():
+                shutil.rmtree(out / d)
+        for f in ('report.json', 'TODO.md'):
+            if (out / f).exists():
+                (out / f).unlink()
     (out / 'maps').mkdir(parents=True, exist_ok=True)
     for d in ('constants', 'data/maps', 'data/wild', 'data/events', 'data/items'):
         (out / d).mkdir(parents=True, exist_ok=True)

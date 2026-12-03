@@ -1,0 +1,17 @@
+; Kanto fly points (generated)
+Flypoints:
+	; landmark, spawn point
+	db PALLET_TOWN,         SPAWN_PALLET
+	db VIRIDIAN_CITY,       SPAWN_VIRIDIAN
+	db PEWTER_CITY,         SPAWN_PEWTER
+	db CERULEAN_CITY,       SPAWN_CERULEAN
+	db LAVENDER_TOWN,       SPAWN_LAVENDER
+	db VERMILION_CITY,      SPAWN_VERMILION
+	db CELADON_CITY,        SPAWN_CELADON
+	db FUCHSIA_CITY,        SPAWN_FUCHSIA
+	db CINNABAR_ISLAND,     SPAWN_CINNABAR
+	db INDIGO_PLATEAU,      SPAWN_INDIGO
+	db SAFFRON_CITY,        SPAWN_SAFFRON
+	db ROUTE_4,             SPAWN_MT_MOON
+	db ROUTE_10,            SPAWN_ROCK_TUNNEL
+	db -1

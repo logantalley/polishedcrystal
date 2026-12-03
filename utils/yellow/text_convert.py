@@ -186,7 +186,10 @@ def tokenize(body, resolve_far, res=None, depth=0):
 def finish(res, want_end='done'):
     """Make sure the token stream ends in a terminator."""
     toks = res.tokens
-    # drop terminators followed by more text? keep as-is; just ensure an end
+    # text_far bodies end in done/prompt and the caller adds text_end:
+    # collapse a run of trailing terminators to the first one
+    while len(toks) >= 2 and toks[-1][0] in TERMINATORS and toks[-2][0] in TERMINATORS:
+        toks.pop()
     if not toks or toks[-1][0] not in TERMINATORS:
         toks.append([want_end, ''])
     return res
