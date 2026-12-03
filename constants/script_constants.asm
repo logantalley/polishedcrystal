@@ -22,7 +22,6 @@ DEF STRING_BUFFER_LENGTH EQU 19
 ; checkmoney/takemoney accounts
 	const_def
 	const YOUR_MONEY ; 0
-	const MOMS_MONEY ; 1
 
 ; checkmoney/checkcoins return values
 	const_def

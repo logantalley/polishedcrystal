@@ -2321,26 +2321,7 @@ WinTrainerBattle:
 	ld a, [wAmuletCoin]
 	and a
 	call nz, .DoubleReward
-	call .CheckMaxedOutMomMoney
-	push af
-	lb bc, 0, $4
-	jr nc, .loop
-	ld a, [wMomSavingMoney]
-	and $7
-	cp $3
-	ld b, a
-	jr nz, .loop
-	inc b
-
-.loop
-	ld a, b
-	and a
-	jr z, .loop2
-	call .SendMoneyToMom
-	dec c
-	dec b
-	jr .loop
-
+	ld c, $4
 .loop2
 	ld a, c
 	and a
@@ -2352,33 +2333,8 @@ WinTrainerBattle:
 .done
 	call .DoubleReward
 	call .DoubleReward
-	pop af
-	jr nc, .KeepItAll
-	ld a, [wMomSavingMoney]
-	and MOM_SAVING_MONEY_MASK
-	jr z, .KeepItAll
-	ld hl, SentToMomTexts
-	dec a
-	ld c, a
-	ld b, 0
-	add hl, bc
-	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	jmp StdBattleTextbox
-
-.KeepItAll:
 	ld hl, GotMoneyForWinningText
 	jmp StdBattleTextbox
-
-.SendMoneyToMom:
-	push bc
-	ld hl, wBattleReward + 2
-	ld de, wMomsMoney + 2
-	call AddBattleMoneyToAccount
-	pop bc
-	ret
 
 .AddMoneyToWallet:
 	push bc
@@ -2401,22 +2357,6 @@ WinTrainerBattle:
 	ld [hli], a
 	ld [hl], a
 	ret
-
-.CheckMaxedOutMomMoney:
-	ld hl, wMomsMoney + 2
-	ld a, [hld]
-	cp LOW(9999999)
-	ld a, [hld]
-	sbc LOW(9999999 / $100)
-	ld a, [hl]
-	sbc LOW(9999999 / $10000)
-	ret
-
-SentToMomTexts:
-	farbank BattleText
-	fardw SentSomeToMomText
-	fardw SentHalfToMomText
-	fardw SentAllToMomText
 
 AddBattleMoneyToAccount:
 	ld c, $3

@@ -1865,11 +1865,8 @@ CompareMoneyAction:
 	ret
 
 GetMoneyAccount:
-	call GetScriptByte
-	and a
+	call GetScriptByte ; YOUR_MONEY (Mom's account was removed)
 	ld de, wMoney
-	ret z
-	ld de, wMomsMoney
 	ret
 
 LoadMoneyAmountToMem:

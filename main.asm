@@ -102,7 +102,6 @@ INCLUDE "engine/events/pokecenter_pc.asm"
 INCLUDE "engine/items/mart.asm"
 INCLUDE "engine/events/money.asm"
 INCLUDE "data/items/marts.asm"
-INCLUDE "engine/events/mom.asm"
 INCLUDE "engine/events/daycare.asm"
 INCLUDE "engine/pokemon/breeding.asm"
 
@@ -205,7 +204,6 @@ SECTION "Pokedex", ROMX
 INCLUDE "engine/pokedex/area.asm"
 INCLUDE "engine/pokedex/lcd.asm"
 INCLUDE "engine/pokedex/pokedex.asm"
-INCLUDE "engine/pokedex/unown_dex.asm"
 
 
 SECTION "Pokédex Footprints", ROMX
