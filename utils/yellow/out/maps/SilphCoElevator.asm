@@ -1,12 +1,12 @@
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
+; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 SilphCoElevator_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  1,  3, UNUSED_MAP_ED, 1
-	warp_event  2,  3, UNUSED_MAP_ED, 1
+	warp_event  1,  3, SILPH_CO_ELEVATOR, 1
+	warp_event  2,  3, SILPH_CO_ELEVATOR, 2
 
 	def_coord_events
 

@@ -1,4 +1,4 @@
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
+; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 CeladonCity_MapScriptHeader:
 	def_scene_scripts
 

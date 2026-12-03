@@ -1,4 +1,4 @@
-; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
+; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 PalletTown_MapScriptHeader:
 	def_scene_scripts
 

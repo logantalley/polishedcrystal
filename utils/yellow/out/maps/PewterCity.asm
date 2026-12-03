@@ -1,4 +1,4 @@
-; TODO(yellow): scripted — 5 item(s); see utils/yellow/README.md
+; TODO(yellow): scripted — 6 item(s); see utils/yellow/README.md
 PewterCity_MapScriptHeader:
 	def_scene_scripts
 

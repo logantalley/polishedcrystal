@@ -1,3 +1,4 @@
+; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route13_MapScriptHeader:
 	def_scene_scripts
 

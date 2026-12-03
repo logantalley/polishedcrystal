@@ -150,7 +150,6 @@ RedsHouse1F_BlockData:
 
 SECTION "RedsHouse2F_BlockData", ROMX
 RedsHouse2F_BlockData:
-CopycatsHouse2F_BlockData:
 	INCBIN "maps/RedsHouse2F.ablk.lzp"
 
 SECTION "BluesHouse_BlockData", ROMX
@@ -200,9 +199,12 @@ DiglettsCaveRoute11_BlockData:
 
 SECTION "ViridianForestNorthGate_BlockData", ROMX
 ViridianForestNorthGate_BlockData:
-Route2Gate_BlockData:
 ViridianForestSouthGate_BlockData:
 	INCBIN "maps/ViridianForestNorthGate.ablk.lzp"
+
+SECTION "Route2Gate_BlockData", ROMX
+Route2Gate_BlockData:
+	INCBIN "maps/Route2Gate.ablk.lzp"
 
 SECTION "ViridianForest_BlockData", ROMX
 ViridianForest_BlockData:
@@ -381,8 +383,11 @@ SSAnne1FRooms_BlockData:
 
 SECTION "SSAnne2FRooms_BlockData", ROMX
 SSAnne2FRooms_BlockData:
-SSAnneB1FRooms_BlockData:
 	INCBIN "maps/SSAnne2FRooms.ablk.lzp"
+
+SECTION "SSAnneB1FRooms_BlockData", ROMX
+SSAnneB1FRooms_BlockData:
+	INCBIN "maps/SSAnneB1FRooms.ablk.lzp"
 
 SECTION "VictoryRoad1F_BlockData", ROMX
 VictoryRoad1F_BlockData:
@@ -584,6 +589,10 @@ IndigoPlateauLobby_BlockData:
 SECTION "CopycatsHouse1F_BlockData", ROMX
 CopycatsHouse1F_BlockData:
 	INCBIN "maps/CopycatsHouse1F.ablk.lzp"
+
+SECTION "CopycatsHouse2F_BlockData", ROMX
+CopycatsHouse2F_BlockData:
+	INCBIN "maps/CopycatsHouse2F.ablk.lzp"
 
 SECTION "FightingDojo_BlockData", ROMX
 FightingDojo_BlockData:

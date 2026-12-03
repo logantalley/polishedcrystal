@@ -1,4 +1,4 @@
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
+; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 Route16_MapScriptHeader:
 	def_scene_scripts
 

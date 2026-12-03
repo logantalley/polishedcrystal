@@ -1,4 +1,4 @@
-; TODO(yellow): scripted — 5 item(s); see utils/yellow/README.md
+; TODO(yellow): scripted — 7 item(s); see utils/yellow/README.md
 ViridianGym_MapScriptHeader:
 	def_scene_scripts
 

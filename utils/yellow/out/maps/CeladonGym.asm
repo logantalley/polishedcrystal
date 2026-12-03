@@ -1,4 +1,4 @@
-; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
+; TODO(yellow): scripted — 5 item(s); see utils/yellow/README.md
 CeladonGym_MapScriptHeader:
 	def_scene_scripts
 
