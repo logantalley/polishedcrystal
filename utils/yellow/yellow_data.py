@@ -83,14 +83,15 @@ def yellow_parties():
     assert len(labels) == len(classes)
     label_class = dict(zip(labels, classes))
     parties, cur, loc, idx = [], None, None, 0
+    section = None
     for line in text.split('assert_table_length NUM_TRAINERS', 1)[1].splitlines():
         m = re.match(r'^(\w+):', line)
         if m:
-            cur, loc, idx = label_class[m.group(1)], None, 0
+            cur, loc, idx, section = label_class[m.group(1)], None, 0, None
             continue
         m = re.match(r'^; (.*)', line)
         if m and cur:
-            loc = m.group(1).strip()
+            loc = section = m.group(1).strip()
             continue
         m = re.match(r'^\tdb ([^;]*?)(?:\s*;\s*(.*))?$', line)
         if not m or not cur:
@@ -103,7 +104,8 @@ def yellow_parties():
         else:
             mons = [(int(vals[0]), s) for s in vals[1:]]
         idx += 1
-        parties.append({'class': cur, 'index': idx, 'location': m.group(2) or loc or '', 'mons': mons})
+        parties.append({'class': cur, 'index': idx, 'location': m.group(2) or loc or '',
+                        'section': section or '', 'mons': mons})
     return parties
 
 
@@ -131,9 +133,6 @@ def yellow_special_moves():
 def yellow_base_moves_and_types():
     """{species: ([level-1 moves], (type1, type2))} from base_stats/*.asm"""
     out = {}
-    dex = {}
-    for name in (YELLOW / 'constants/pokedex_constants.asm').read_text().split('\n'):
-        pass
     for f in sorted((YELLOW / 'data/pokemon/base_stats').glob('*.asm')):
         t = f.read_text()
         d = re.search(r'db DEX_(\w+)', t).group(1)

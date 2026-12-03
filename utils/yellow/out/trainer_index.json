@@ -1,0 +1,5803 @@
+{
+ "YOUNGSTER,1": {
+  "yellow_class": "YOUNGSTER",
+  "yellow_index": 1,
+  "pc_class": "YOUNGSTER",
+  "pc_id": "REGIS",
+  "pc_index": 1,
+  "name": "Regis",
+  "name_source": "pc",
+  "location": "Route 3",
+  "unused": false,
+  "maps": [
+   "Route3"
+  ],
+  "tr_moves": false
+ },
+ "YOUNGSTER,2": {
+  "yellow_class": "YOUNGSTER",
+  "yellow_index": 2,
+  "pc_class": "YOUNGSTER",
+  "pc_id": "JIMMY",
+  "pc_index": 2,
+  "name": "Jimmy",
+  "name_source": "pc",
+  "location": "Route 3",
+  "unused": false,
+  "maps": [
+   "Route3"
+  ],
+  "tr_moves": false
+ },
+ "YOUNGSTER,3": {
+  "yellow_class": "YOUNGSTER",
+  "yellow_index": 3,
+  "pc_class": "YOUNGSTER",
+  "pc_id": "YOUNGSTER_ROBBY",
+  "pc_index": 3,
+  "name": "Robby",
+  "name_source": "generated",
+  "location": "Mt. Moon 1F",
+  "unused": false,
+  "maps": [
+   "MtMoon1F"
+  ],
+  "tr_moves": false
+ },
+ "YOUNGSTER,4": {
+  "yellow_class": "YOUNGSTER",
+  "yellow_index": 4,
+  "pc_class": "YOUNGSTER",
+  "pc_id": "GENE",
+  "pc_index": 4,
+  "name": "Gene",
+  "name_source": "generated",
+  "location": "Route 24",
+  "unused": false,
+  "maps": [
+   "Route24"
+  ],
+  "tr_moves": false
+ },
+ "YOUNGSTER,5": {
+  "yellow_class": "YOUNGSTER",
+  "yellow_index": 5,
+  "pc_class": "YOUNGSTER",
+  "pc_id": "ANDY",
+  "pc_index": 5,
+  "name": "Andy",
+  "name_source": "generated",
+  "location": "Route 25",
+  "unused": false,
+  "maps": [
+   "Route25"
+  ],
+  "tr_moves": false
+ },
+ "YOUNGSTER,6": {
+  "yellow_class": "YOUNGSTER",
+  "yellow_index": 6,
+  "pc_class": "YOUNGSTER",
+  "pc_id": "BRENT",
+  "pc_index": 6,
+  "name": "Brent",
+  "name_source": "generated",
+  "location": "Route 25",
+  "unused": false,
+  "maps": [
+   "Route25"
+  ],
+  "tr_moves": false
+ },
+ "YOUNGSTER,7": {
+  "yellow_class": "YOUNGSTER",
+  "yellow_index": 7,
+  "pc_class": "YOUNGSTER",
+  "pc_id": "CHAD",
+  "pc_index": 7,
+  "name": "Chad",
+  "name_source": "generated",
+  "location": "Route 25",
+  "unused": false,
+  "maps": [
+   "Route25"
+  ],
+  "tr_moves": false
+ },
+ "YOUNGSTER,8": {
+  "yellow_class": "YOUNGSTER",
+  "yellow_index": 8,
+  "pc_class": "YOUNGSTER",
+  "pc_id": "COREY",
+  "pc_index": 8,
+  "name": "Corey",
+  "name_source": "generated",
+  "location": "SS Anne 1F Rooms",
+  "unused": false,
+  "maps": [
+   "SSAnne1FRooms"
+  ],
+  "tr_moves": false
+ },
+ "YOUNGSTER,9": {
+  "yellow_class": "YOUNGSTER",
+  "yellow_index": 9,
+  "pc_class": "YOUNGSTER",
+  "pc_id": "OWEN",
+  "pc_index": 9,
+  "name": "Owen",
+  "name_source": "pc",
+  "location": "Route 11",
+  "unused": false,
+  "maps": [
+   "Route11"
+  ],
+  "tr_moves": false
+ },
+ "YOUNGSTER,10": {
+  "yellow_class": "YOUNGSTER",
+  "yellow_index": 10,
+  "pc_class": "YOUNGSTER",
+  "pc_id": "JASON",
+  "pc_index": 10,
+  "name": "Jason",
+  "name_source": "pc",
+  "location": "Route 11",
+  "unused": false,
+  "maps": [
+   "Route11"
+  ],
+  "tr_moves": false
+ },
+ "YOUNGSTER,11": {
+  "yellow_class": "YOUNGSTER",
+  "yellow_index": 11,
+  "pc_class": "YOUNGSTER",
+  "pc_id": "ALFIE",
+  "pc_index": 11,
+  "name": "Alfie",
+  "name_source": "pc",
+  "location": "Route 11",
+  "unused": false,
+  "maps": [
+   "Route11"
+  ],
+  "tr_moves": false
+ },
+ "YOUNGSTER,12": {
+  "yellow_class": "YOUNGSTER",
+  "yellow_index": 12,
+  "pc_class": "YOUNGSTER",
+  "pc_id": "DALE",
+  "pc_index": 12,
+  "name": "Dale",
+  "name_source": "generated",
+  "location": "Route 11",
+  "unused": false,
+  "maps": [
+   "Route11"
+  ],
+  "tr_moves": false
+ },
+ "YOUNGSTER,13": {
+  "yellow_class": "YOUNGSTER",
+  "yellow_index": 13,
+  "pc_class": "YOUNGSTER",
+  "pc_id": "DEREK",
+  "pc_index": 13,
+  "name": "Derek",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "YOUNGSTER,14": {
+  "yellow_class": "YOUNGSTER",
+  "yellow_index": 14,
+  "pc_class": "YOUNGSTER",
+  "pc_id": "DREW",
+  "pc_index": 14,
+  "name": "Drew",
+  "name_source": "generated",
+  "location": "Route 9",
+  "unused": false,
+  "maps": [
+   "Route9"
+  ],
+  "tr_moves": true
+ },
+ "BUG_CATCHER,1": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 1,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "BUG_CATCHER_TROY",
+  "pc_index": 1,
+  "name": "Troy",
+  "name_source": "generated",
+  "location": "Viridian Forest",
+  "unused": false,
+  "maps": [
+   "ViridianForest"
+  ],
+  "tr_moves": false
+ },
+ "BUG_CATCHER,2": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 2,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "VERN",
+  "pc_index": 2,
+  "name": "Vern",
+  "name_source": "generated",
+  "location": "Viridian Forest",
+  "unused": false,
+  "maps": [
+   "ViridianForest"
+  ],
+  "tr_moves": false
+ },
+ "BUG_CATCHER,3": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 3,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "WYATT",
+  "pc_index": 3,
+  "name": "Wyatt",
+  "name_source": "generated",
+  "location": "Viridian Forest",
+  "unused": false,
+  "maps": [
+   "ViridianForest"
+  ],
+  "tr_moves": false
+ },
+ "BUG_CATCHER,4": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 4,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "BEN",
+  "pc_index": 4,
+  "name": "Ben",
+  "name_source": "generated",
+  "location": "Route 3",
+  "unused": false,
+  "maps": [
+   "Route3"
+  ],
+  "tr_moves": false
+ },
+ "BUG_CATCHER,5": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 5,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "CALVIN",
+  "pc_index": 5,
+  "name": "Calvin",
+  "name_source": "generated",
+  "location": "Route 3",
+  "unused": false,
+  "maps": [
+   "Route3"
+  ],
+  "tr_moves": false
+ },
+ "BUG_CATCHER,6": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 6,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "DAN",
+  "pc_index": 6,
+  "name": "Dan",
+  "name_source": "generated",
+  "location": "Route 3",
+  "unused": false,
+  "maps": [
+   "Route3"
+  ],
+  "tr_moves": false
+ },
+ "BUG_CATCHER,7": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 7,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "JOEY",
+  "pc_index": 7,
+  "name": "Joey",
+  "name_source": "generated",
+  "location": "Mt. Moon 1F",
+  "unused": false,
+  "maps": [
+   "MtMoon1F"
+  ],
+  "tr_moves": false
+ },
+ "BUG_CATCHER,8": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 8,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "DILLON",
+  "pc_index": 8,
+  "name": "Dillon",
+  "name_source": "generated",
+  "location": "Mt. Moon 1F",
+  "unused": false,
+  "maps": [
+   "MtMoon1F"
+  ],
+  "tr_moves": false
+ },
+ "BUG_CATCHER,9": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 9,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "EDDIE",
+  "pc_index": 9,
+  "name": "Eddie",
+  "name_source": "generated",
+  "location": "Route 24",
+  "unused": false,
+  "maps": [
+   "Route24"
+  ],
+  "tr_moves": false
+ },
+ "BUG_CATCHER,10": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 10,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "GREG",
+  "pc_index": 10,
+  "name": "Greg",
+  "name_source": "generated",
+  "location": "Route 6",
+  "unused": false,
+  "maps": [
+   "Route6"
+  ],
+  "tr_moves": false
+ },
+ "BUG_CATCHER,11": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 11,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "JOSH",
+  "pc_index": 11,
+  "name": "Josh",
+  "name_source": "generated",
+  "location": "Route 6",
+  "unused": false,
+  "maps": [
+   "Route6"
+  ],
+  "tr_moves": false
+ },
+ "BUG_CATCHER,12": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 12,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "KENT",
+  "pc_index": 12,
+  "name": "Kent",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "BUG_CATCHER,13": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 13,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "RICK",
+  "pc_index": 13,
+  "name": "Rick",
+  "name_source": "generated",
+  "location": "Route 9",
+  "unused": false,
+  "maps": [
+   "Route9"
+  ],
+  "tr_moves": false
+ },
+ "BUG_CATCHER,14": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 14,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "BUG_CATCHER_DOUG",
+  "pc_index": 14,
+  "name": "Doug",
+  "name_source": "generated",
+  "location": "Route 9",
+  "unused": false,
+  "maps": [
+   "Route9"
+  ],
+  "tr_moves": false
+ },
+ "BUG_CATCHER,15": {
+  "yellow_class": "BUG_CATCHER",
+  "yellow_index": 15,
+  "pc_class": "BUG_CATCHER",
+  "pc_id": "SAMMY",
+  "pc_index": 15,
+  "name": "Sammy",
+  "name_source": "generated",
+  "location": "Viridian Forest",
+  "unused": false,
+  "maps": [
+   "ViridianForest"
+  ],
+  "tr_moves": true
+ },
+ "LASS,1": {
+  "yellow_class": "LASS",
+  "yellow_index": 1,
+  "pc_class": "LASS",
+  "pc_id": "FERN",
+  "pc_index": 1,
+  "name": "Fern",
+  "name_source": "generated",
+  "location": "Route 3",
+  "unused": false,
+  "maps": [
+   "Route3"
+  ],
+  "tr_moves": false
+ },
+ "LASS,2": {
+  "yellow_class": "LASS",
+  "yellow_index": 2,
+  "pc_class": "LASS",
+  "pc_id": "GWEN",
+  "pc_index": 2,
+  "name": "Gwen",
+  "name_source": "generated",
+  "location": "Route 3",
+  "unused": false,
+  "maps": [
+   "Route3"
+  ],
+  "tr_moves": false
+ },
+ "LASS,3": {
+  "yellow_class": "LASS",
+  "yellow_index": 3,
+  "pc_class": "LASS",
+  "pc_id": "LASS_HOLLY",
+  "pc_index": 3,
+  "name": "Holly",
+  "name_source": "generated",
+  "location": "Route 3",
+  "unused": false,
+  "maps": [
+   "Route3"
+  ],
+  "tr_moves": false
+ },
+ "LASS,4": {
+  "yellow_class": "LASS",
+  "yellow_index": 4,
+  "pc_class": "LASS",
+  "pc_id": "JENNIFER",
+  "pc_index": 4,
+  "name": "Jennifer",
+  "name_source": "pc",
+  "location": "Route 4",
+  "unused": false,
+  "maps": [
+   "Route4"
+  ],
+  "tr_moves": false
+ },
+ "LASS,5": {
+  "yellow_class": "LASS",
+  "yellow_index": 5,
+  "pc_class": "LASS",
+  "pc_id": "MIRIAM",
+  "pc_index": 5,
+  "name": "Miriam",
+  "name_source": "pc",
+  "location": "Mt. Moon 1F",
+  "unused": false,
+  "maps": [
+   "MtMoon1F"
+  ],
+  "tr_moves": false
+ },
+ "LASS,6": {
+  "yellow_class": "LASS",
+  "yellow_index": 6,
+  "pc_class": "LASS",
+  "pc_id": "IRIS",
+  "pc_index": 6,
+  "name": "Iris",
+  "name_source": "pc",
+  "location": "Mt. Moon 1F",
+  "unused": false,
+  "maps": [
+   "MtMoon1F"
+  ],
+  "tr_moves": false
+ },
+ "LASS,7": {
+  "yellow_class": "LASS",
+  "yellow_index": 7,
+  "pc_class": "LASS",
+  "pc_id": "IDA",
+  "pc_index": 7,
+  "name": "Ida",
+  "name_source": "generated",
+  "location": "Route 24",
+  "unused": false,
+  "maps": [
+   "Route24"
+  ],
+  "tr_moves": false
+ },
+ "LASS,8": {
+  "yellow_class": "LASS",
+  "yellow_index": 8,
+  "pc_class": "LASS",
+  "pc_id": "LASS_JOY",
+  "pc_index": 8,
+  "name": "Joy",
+  "name_source": "generated",
+  "location": "Route 24",
+  "unused": false,
+  "maps": [
+   "Route24"
+  ],
+  "tr_moves": false
+ },
+ "LASS,9": {
+  "yellow_class": "LASS",
+  "yellow_index": 9,
+  "pc_class": "LASS",
+  "pc_id": "ELLEN",
+  "pc_index": 9,
+  "name": "Ellen",
+  "name_source": "pc",
+  "location": "Route 25",
+  "unused": false,
+  "maps": [
+   "Route25"
+  ],
+  "tr_moves": false
+ },
+ "LASS,10": {
+  "yellow_class": "LASS",
+  "yellow_index": 10,
+  "pc_class": "LASS",
+  "pc_id": "LAURA",
+  "pc_index": 10,
+  "name": "Laura",
+  "name_source": "pc",
+  "location": "Route 25",
+  "unused": false,
+  "maps": [
+   "Route25"
+  ],
+  "tr_moves": false
+ },
+ "LASS,11": {
+  "yellow_class": "LASS",
+  "yellow_index": 11,
+  "pc_class": "LASS",
+  "pc_id": "KATE",
+  "pc_index": 11,
+  "name": "Kate",
+  "name_source": "generated",
+  "location": "SS Anne 1F Rooms",
+  "unused": false,
+  "maps": [
+   "SSAnne1FRooms"
+  ],
+  "tr_moves": false
+ },
+ "LASS,12": {
+  "yellow_class": "LASS",
+  "yellow_index": 12,
+  "pc_class": "LASS",
+  "pc_id": "LASS_LILY",
+  "pc_index": 12,
+  "name": "Lily",
+  "name_source": "generated",
+  "location": "SS Anne 2F Rooms",
+  "unused": false,
+  "maps": [
+   "SSAnne2FRooms"
+  ],
+  "tr_moves": false
+ },
+ "LASS,13": {
+  "yellow_class": "LASS",
+  "yellow_index": 13,
+  "pc_class": "LASS",
+  "pc_id": "MEADOW",
+  "pc_index": 13,
+  "name": "Meadow",
+  "name_source": "pc",
+  "location": "Route 8",
+  "unused": false,
+  "maps": [
+   "Route8"
+  ],
+  "tr_moves": false
+ },
+ "LASS,14": {
+  "yellow_class": "LASS",
+  "yellow_index": 14,
+  "pc_class": "LASS",
+  "pc_id": "MONA",
+  "pc_index": 14,
+  "name": "Mona",
+  "name_source": "generated",
+  "location": "Route 8",
+  "unused": false,
+  "maps": [
+   "Route8"
+  ],
+  "tr_moves": false
+ },
+ "LASS,15": {
+  "yellow_class": "LASS",
+  "yellow_index": 15,
+  "pc_class": "LASS",
+  "pc_id": "NORA",
+  "pc_index": 15,
+  "name": "Nora",
+  "name_source": "generated",
+  "location": "Route 8",
+  "unused": false,
+  "maps": [
+   "Route8"
+  ],
+  "tr_moves": false
+ },
+ "LASS,16": {
+  "yellow_class": "LASS",
+  "yellow_index": 16,
+  "pc_class": "LASS",
+  "pc_id": "ORA",
+  "pc_index": 16,
+  "name": "Ora",
+  "name_source": "generated",
+  "location": "Route 8",
+  "unused": false,
+  "maps": [
+   "Route8"
+  ],
+  "tr_moves": false
+ },
+ "LASS,17": {
+  "yellow_class": "LASS",
+  "yellow_index": 17,
+  "pc_class": "LASS",
+  "pc_id": "MICHELLE",
+  "pc_index": 17,
+  "name": "Michelle",
+  "name_source": "pc",
+  "location": "Celadon Gym",
+  "unused": false,
+  "maps": [
+   "CeladonGym"
+  ],
+  "tr_moves": false
+ },
+ "LASS,18": {
+  "yellow_class": "LASS",
+  "yellow_index": 18,
+  "pc_class": "LASS",
+  "pc_id": "PIA",
+  "pc_index": 18,
+  "name": "Pia",
+  "name_source": "generated",
+  "location": "Celadon Gym",
+  "unused": false,
+  "maps": [
+   "CeladonGym"
+  ],
+  "tr_moves": false
+ },
+ "LASS,19": {
+  "yellow_class": "LASS",
+  "yellow_index": 19,
+  "pc_class": "LASS",
+  "pc_id": "ROSE",
+  "pc_index": 19,
+  "name": "Rose",
+  "name_source": "generated",
+  "location": "Viridian Forest",
+  "unused": false,
+  "maps": [
+   "ViridianForest"
+  ],
+  "tr_moves": false
+ },
+ "SAILOR,1": {
+  "yellow_class": "SAILOR",
+  "yellow_index": 1,
+  "pc_class": "SAILOR",
+  "pc_id": "HUGO",
+  "pc_index": 1,
+  "name": "Hugo",
+  "name_source": "generated",
+  "location": "SS Anne Stern",
+  "unused": false,
+  "maps": [
+   "SSAnneBow"
+  ],
+  "tr_moves": false
+ },
+ "SAILOR,2": {
+  "yellow_class": "SAILOR",
+  "yellow_index": 2,
+  "pc_class": "SAILOR",
+  "pc_id": "IKE",
+  "pc_index": 2,
+  "name": "Ike",
+  "name_source": "generated",
+  "location": "SS Anne Stern",
+  "unused": false,
+  "maps": [
+   "SSAnneBow"
+  ],
+  "tr_moves": false
+ },
+ "SAILOR,3": {
+  "yellow_class": "SAILOR",
+  "yellow_index": 3,
+  "pc_class": "SAILOR",
+  "pc_id": "JUDE",
+  "pc_index": 3,
+  "name": "Jude",
+  "name_source": "generated",
+  "location": "SS Anne B1F Rooms",
+  "unused": false,
+  "maps": [
+   "SSAnneB1FRooms"
+  ],
+  "tr_moves": false
+ },
+ "SAILOR,4": {
+  "yellow_class": "SAILOR",
+  "yellow_index": 4,
+  "pc_class": "SAILOR",
+  "pc_id": "SAILOR_KYLE",
+  "pc_index": 4,
+  "name": "Kyle",
+  "name_source": "generated",
+  "location": "SS Anne B1F Rooms",
+  "unused": false,
+  "maps": [
+   "SSAnneB1FRooms"
+  ],
+  "tr_moves": false
+ },
+ "SAILOR,5": {
+  "yellow_class": "SAILOR",
+  "yellow_index": 5,
+  "pc_class": "SAILOR",
+  "pc_id": "SAILOR_LLOYD",
+  "pc_index": 5,
+  "name": "Lloyd",
+  "name_source": "generated",
+  "location": "SS Anne B1F Rooms",
+  "unused": false,
+  "maps": [
+   "SSAnneB1FRooms"
+  ],
+  "tr_moves": false
+ },
+ "SAILOR,6": {
+  "yellow_class": "SAILOR",
+  "yellow_index": 6,
+  "pc_class": "SAILOR",
+  "pc_id": "SAILOR_MAX",
+  "pc_index": 6,
+  "name": "Max",
+  "name_source": "generated",
+  "location": "SS Anne B1F Rooms",
+  "unused": false,
+  "maps": [
+   "SSAnneB1FRooms"
+  ],
+  "tr_moves": false
+ },
+ "SAILOR,7": {
+  "yellow_class": "SAILOR",
+  "yellow_index": 7,
+  "pc_class": "SAILOR",
+  "pc_id": "NOEL",
+  "pc_index": 7,
+  "name": "Noel",
+  "name_source": "generated",
+  "location": "SS Anne B1F Rooms",
+  "unused": false,
+  "maps": [
+   "SSAnneB1FRooms"
+  ],
+  "tr_moves": false
+ },
+ "SAILOR,8": {
+  "yellow_class": "SAILOR",
+  "yellow_index": 8,
+  "pc_class": "SAILOR",
+  "pc_id": "SAILOR_OWEN",
+  "pc_index": 8,
+  "name": "Owen",
+  "name_source": "generated",
+  "location": "Vermilion Gym",
+  "unused": false,
+  "maps": [
+   "VermilionGym"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_M,1": {
+  "yellow_class": "JR_TRAINER_M",
+  "yellow_index": 1,
+  "pc_class": "JR_TRAINER_M",
+  "pc_id": "JR_TRAINER_M_ROBBY",
+  "pc_index": 1,
+  "name": "Robby",
+  "name_source": "generated",
+  "location": "Pewter Gym",
+  "unused": false,
+  "maps": [
+   "PewterGym"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_M,2": {
+  "yellow_class": "JR_TRAINER_M",
+  "yellow_index": 2,
+  "pc_class": "JR_TRAINER_M",
+  "pc_id": "JR_TRAINER_M_GENE",
+  "pc_index": 2,
+  "name": "Gene",
+  "name_source": "generated",
+  "location": "Route 24/Route 25",
+  "unused": false,
+  "maps": [
+   "Route24",
+   "Route25"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_M,3": {
+  "yellow_class": "JR_TRAINER_M",
+  "yellow_index": 3,
+  "pc_class": "JR_TRAINER_M",
+  "pc_id": "JR_TRAINER_M_ANDY",
+  "pc_index": 3,
+  "name": "Andy",
+  "name_source": "generated",
+  "location": "Route 24",
+  "unused": false,
+  "maps": [
+   "Route24"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_M,4": {
+  "yellow_class": "JR_TRAINER_M",
+  "yellow_index": 4,
+  "pc_class": "JR_TRAINER_M",
+  "pc_id": "JR_TRAINER_M_BRENT",
+  "pc_index": 4,
+  "name": "Brent",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "JR_TRAINER_M,5": {
+  "yellow_class": "JR_TRAINER_M",
+  "yellow_index": 5,
+  "pc_class": "JR_TRAINER_M",
+  "pc_id": "JR_TRAINER_M_CHAD",
+  "pc_index": 5,
+  "name": "Chad",
+  "name_source": "generated",
+  "location": "Route 6",
+  "unused": false,
+  "maps": [
+   "Route6"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_M,6": {
+  "yellow_class": "JR_TRAINER_M",
+  "yellow_index": 6,
+  "pc_class": "JR_TRAINER_M",
+  "pc_id": "JR_TRAINER_M_COREY",
+  "pc_index": 6,
+  "name": "Corey",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "JR_TRAINER_M,7": {
+  "yellow_class": "JR_TRAINER_M",
+  "yellow_index": 7,
+  "pc_class": "JR_TRAINER_M",
+  "pc_id": "JR_TRAINER_M_DALE",
+  "pc_index": 7,
+  "name": "Dale",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "JR_TRAINER_M,8": {
+  "yellow_class": "JR_TRAINER_M",
+  "yellow_index": 8,
+  "pc_class": "JR_TRAINER_M",
+  "pc_id": "JR_TRAINER_M_DEREK",
+  "pc_index": 8,
+  "name": "Derek",
+  "name_source": "generated",
+  "location": "Route 9",
+  "unused": false,
+  "maps": [
+   "Route9"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_M,9": {
+  "yellow_class": "JR_TRAINER_M",
+  "yellow_index": 9,
+  "pc_class": "JR_TRAINER_M",
+  "pc_id": "JR_TRAINER_M_DREW",
+  "pc_index": 9,
+  "name": "Drew",
+  "name_source": "generated",
+  "location": "Route 12",
+  "unused": false,
+  "maps": [
+   "Route12"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_M,10": {
+  "yellow_class": "JR_TRAINER_M",
+  "yellow_index": 10,
+  "pc_class": "JR_TRAINER_M",
+  "pc_id": "JR_TRAINER_M_EARL",
+  "pc_index": 10,
+  "name": "Earl",
+  "name_source": "generated",
+  "location": "Route 6",
+  "unused": false,
+  "maps": [
+   "Route6"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,1": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 1,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "CRISSY",
+  "pc_index": 1,
+  "name": "Crissy",
+  "name_source": "generated",
+  "location": "Cerulean Gym",
+  "unused": false,
+  "maps": [
+   "CeruleanGym"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,2": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 2,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "HALEY",
+  "pc_index": 2,
+  "name": "Haley",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,3": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 3,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "ANN",
+  "pc_index": 3,
+  "name": "Ann",
+  "name_source": "generated",
+  "location": "Route 6",
+  "unused": false,
+  "maps": [
+   "Route6"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,4": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 4,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "DANA",
+  "pc_index": 4,
+  "name": "Dana",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,5": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 5,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "JR_TRAINER_F_IRIS",
+  "pc_index": 5,
+  "name": "Iris",
+  "name_source": "generated",
+  "location": "Route 9",
+  "unused": false,
+  "maps": [
+   "Route9"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,6": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 6,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "RELI",
+  "pc_index": 6,
+  "name": "Reli",
+  "name_source": "generated",
+  "location": "Route 9",
+  "unused": false,
+  "maps": [
+   "Route9"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,7": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 7,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "ALI",
+  "pc_index": 7,
+  "name": "Ali",
+  "name_source": "generated",
+  "location": "Route 10",
+  "unused": false,
+  "maps": [
+   "Route10"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,8": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 8,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "JR_TRAINER_F_ELLEN",
+  "pc_index": 8,
+  "name": "Ellen",
+  "name_source": "generated",
+  "location": "Route 10",
+  "unused": false,
+  "maps": [
+   "Route10"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,9": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 9,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "KAY",
+  "pc_index": 9,
+  "name": "Kay",
+  "name_source": "generated",
+  "location": "Rock Tunnel B1F",
+  "unused": false,
+  "maps": [
+   "RockTunnelB1F"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,10": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 10,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "LEA",
+  "pc_index": 10,
+  "name": "Lea",
+  "name_source": "generated",
+  "location": "Rock Tunnel B1F",
+  "unused": false,
+  "maps": [
+   "RockTunnelB1F"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,11": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 11,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "MIA",
+  "pc_index": 11,
+  "name": "Mia",
+  "name_source": "generated",
+  "location": "Celadon Gym",
+  "unused": false,
+  "maps": [
+   "CeladonGym"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,12": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 12,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "NINA",
+  "pc_index": 12,
+  "name": "Nina",
+  "name_source": "generated",
+  "location": "Route 13",
+  "unused": false,
+  "maps": [
+   "Route13"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,13": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 13,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "OLIVE",
+  "pc_index": 13,
+  "name": "Olive",
+  "name_source": "generated",
+  "location": "Route 13",
+  "unused": false,
+  "maps": [
+   "Route13"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,14": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 14,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "PAM",
+  "pc_index": 14,
+  "name": "Pam",
+  "name_source": "generated",
+  "location": "Route 13",
+  "unused": false,
+  "maps": [
+   "Route13"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,15": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 15,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "RITA",
+  "pc_index": 15,
+  "name": "Rita",
+  "name_source": "generated",
+  "location": "Route 13",
+  "unused": false,
+  "maps": [
+   "Route13"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,16": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 16,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "SUE",
+  "pc_index": 16,
+  "name": "Sue",
+  "name_source": "generated",
+  "location": "Route 20",
+  "unused": false,
+  "maps": [
+   "Route20"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,17": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 17,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "TINA",
+  "pc_index": 17,
+  "name": "Tina",
+  "name_source": "generated",
+  "location": "Rock Tunnel 1F",
+  "unused": false,
+  "maps": [
+   "RockTunnel1F"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,18": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 18,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "UNA",
+  "pc_index": 18,
+  "name": "Una",
+  "name_source": "generated",
+  "location": "Rock Tunnel 1F",
+  "unused": false,
+  "maps": [
+   "RockTunnel1F"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,19": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 19,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "VERA",
+  "pc_index": 19,
+  "name": "Vera",
+  "name_source": "generated",
+  "location": "Rock Tunnel 1F",
+  "unused": false,
+  "maps": [
+   "RockTunnel1F"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,20": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 20,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "JR_TRAINER_F_WENDY",
+  "pc_index": 20,
+  "name": "Wendy",
+  "name_source": "generated",
+  "location": "Route 15",
+  "unused": false,
+  "maps": [
+   "Route15"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,21": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 21,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "YOKO",
+  "pc_index": 21,
+  "name": "Yoko",
+  "name_source": "generated",
+  "location": "Route 15",
+  "unused": false,
+  "maps": [
+   "Route15"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,22": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 22,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "ZOE",
+  "pc_index": 22,
+  "name": "Zoe",
+  "name_source": "generated",
+  "location": "Route 15",
+  "unused": false,
+  "maps": [
+   "Route15"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,23": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 23,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "JR_TRAINER_F_AMY",
+  "pc_index": 23,
+  "name": "Amy",
+  "name_source": "generated",
+  "location": "Route 15",
+  "unused": false,
+  "maps": [
+   "Route15"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,24": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 24,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "BETH",
+  "pc_index": 24,
+  "name": "Beth",
+  "name_source": "generated",
+  "location": "Route 20",
+  "unused": false,
+  "maps": [
+   "Route20"
+  ],
+  "tr_moves": false
+ },
+ "JR_TRAINER_F,25": {
+  "yellow_class": "JR_TRAINER_F",
+  "yellow_index": 25,
+  "pc_class": "JR_TRAINER_F",
+  "pc_id": "CARA",
+  "pc_index": 25,
+  "name": "Cara",
+  "name_source": "generated",
+  "location": "Route 6",
+  "unused": false,
+  "maps": [
+   "Route6"
+  ],
+  "tr_moves": false
+ },
+ "POKEMANIAC,1": {
+  "yellow_class": "POKEMANIAC",
+  "yellow_index": 1,
+  "pc_class": "POKEMANIAC",
+  "pc_id": "POKEMANIAC_DREW",
+  "pc_index": 1,
+  "name": "Drew",
+  "name_source": "generated",
+  "location": "Route 10",
+  "unused": false,
+  "maps": [
+   "Route10"
+  ],
+  "tr_moves": false
+ },
+ "POKEMANIAC,2": {
+  "yellow_class": "POKEMANIAC",
+  "yellow_index": 2,
+  "pc_class": "POKEMANIAC",
+  "pc_id": "POKEMANIAC_EARL",
+  "pc_index": 2,
+  "name": "Earl",
+  "name_source": "generated",
+  "location": "Route 10",
+  "unused": false,
+  "maps": [
+   "Route10"
+  ],
+  "tr_moves": false
+ },
+ "POKEMANIAC,3": {
+  "yellow_class": "POKEMANIAC",
+  "yellow_index": 3,
+  "pc_class": "POKEMANIAC",
+  "pc_id": "POKEMANIAC_FLOYD",
+  "pc_index": 3,
+  "name": "Floyd",
+  "name_source": "generated",
+  "location": "Rock Tunnel B1F",
+  "unused": false,
+  "maps": [
+   "RockTunnelB1F"
+  ],
+  "tr_moves": false
+ },
+ "POKEMANIAC,4": {
+  "yellow_class": "POKEMANIAC",
+  "yellow_index": 4,
+  "pc_class": "POKEMANIAC",
+  "pc_id": "POKEMANIAC_GLEN",
+  "pc_index": 4,
+  "name": "Glen",
+  "name_source": "generated",
+  "location": "Rock Tunnel B1F",
+  "unused": false,
+  "maps": [
+   "RockTunnelB1F"
+  ],
+  "tr_moves": false
+ },
+ "POKEMANIAC,5": {
+  "yellow_class": "POKEMANIAC",
+  "yellow_index": 5,
+  "pc_class": "POKEMANIAC",
+  "pc_id": "POKEMANIAC_HANK",
+  "pc_index": 5,
+  "name": "Hank",
+  "name_source": "generated",
+  "location": "Rock Tunnel B1F",
+  "unused": false,
+  "maps": [
+   "RockTunnelB1F"
+  ],
+  "tr_moves": false
+ },
+ "POKEMANIAC,6": {
+  "yellow_class": "POKEMANIAC",
+  "yellow_index": 6,
+  "pc_class": "POKEMANIAC",
+  "pc_id": "POKEMANIAC_IRA",
+  "pc_index": 6,
+  "name": "Ira",
+  "name_source": "generated",
+  "location": "Victory Road 2F",
+  "unused": false,
+  "maps": [
+   "VictoryRoad2F"
+  ],
+  "tr_moves": false
+ },
+ "POKEMANIAC,7": {
+  "yellow_class": "POKEMANIAC",
+  "yellow_index": 7,
+  "pc_class": "POKEMANIAC",
+  "pc_id": "POKEMANIAC_JACK",
+  "pc_index": 7,
+  "name": "Jack",
+  "name_source": "generated",
+  "location": "Rock Tunnel 1F",
+  "unused": false,
+  "maps": [
+   "RockTunnel1F"
+  ],
+  "tr_moves": false
+ },
+ "SUPER_NERD,1": {
+  "yellow_class": "SUPER_NERD",
+  "yellow_index": 1,
+  "pc_class": "SUPER_NERD",
+  "pc_id": "JOVAN",
+  "pc_index": 1,
+  "name": "Jovan",
+  "name_source": "pc",
+  "location": "Mt. Moon 1F",
+  "unused": false,
+  "maps": [
+   "MtMoon1F"
+  ],
+  "tr_moves": false
+ },
+ "SUPER_NERD,2": {
+  "yellow_class": "SUPER_NERD",
+  "yellow_index": 2,
+  "pc_class": "SUPER_NERD",
+  "pc_id": "MIGUEL",
+  "pc_index": 2,
+  "name": "Miguel",
+  "name_source": "pc",
+  "location": "Mt. Moon B2F",
+  "unused": false,
+  "maps": [
+   "MtMoonB2F"
+  ],
+  "tr_moves": false
+ },
+ "SUPER_NERD,3": {
+  "yellow_class": "SUPER_NERD",
+  "yellow_index": 3,
+  "pc_class": "SUPER_NERD",
+  "pc_id": "SAM",
+  "pc_index": 3,
+  "name": "Sam",
+  "name_source": "pc",
+  "location": "Route 8",
+  "unused": false,
+  "maps": [
+   "Route8"
+  ],
+  "tr_moves": false
+ },
+ "SUPER_NERD,4": {
+  "yellow_class": "SUPER_NERD",
+  "yellow_index": 4,
+  "pc_class": "SUPER_NERD",
+  "pc_id": "TYRONE",
+  "pc_index": 4,
+  "name": "Tyrone",
+  "name_source": "pc",
+  "location": "Route 8",
+  "unused": false,
+  "maps": [
+   "Route8"
+  ],
+  "tr_moves": false
+ },
+ "SUPER_NERD,5": {
+  "yellow_class": "SUPER_NERD",
+  "yellow_index": 5,
+  "pc_class": "SUPER_NERD",
+  "pc_id": "KARL",
+  "pc_index": 5,
+  "name": "Karl",
+  "name_source": "generated",
+  "location": "Route 8",
+  "unused": false,
+  "maps": [
+   "Route8"
+  ],
+  "tr_moves": false
+ },
+ "SUPER_NERD,6": {
+  "yellow_class": "SUPER_NERD",
+  "yellow_index": 6,
+  "pc_class": "SUPER_NERD",
+  "pc_id": "SUPER_NERD_LYLE",
+  "pc_index": 6,
+  "name": "Lyle",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "SUPER_NERD,7": {
+  "yellow_class": "SUPER_NERD",
+  "yellow_index": 7,
+  "pc_class": "SUPER_NERD",
+  "pc_id": "SUPER_NERD_MITCH",
+  "pc_index": 7,
+  "name": "Mitch",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "SUPER_NERD,8": {
+  "yellow_class": "SUPER_NERD",
+  "yellow_index": 8,
+  "pc_class": "SUPER_NERD",
+  "pc_id": "NEIL",
+  "pc_index": 8,
+  "name": "Neil",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "SUPER_NERD,9": {
+  "yellow_class": "SUPER_NERD",
+  "yellow_index": 9,
+  "pc_class": "SUPER_NERD",
+  "pc_id": "ORSON",
+  "pc_index": 9,
+  "name": "Orson",
+  "name_source": "generated",
+  "location": "Cinnabar Gym",
+  "unused": false,
+  "maps": [
+   "CinnabarGym"
+  ],
+  "tr_moves": false
+ },
+ "SUPER_NERD,10": {
+  "yellow_class": "SUPER_NERD",
+  "yellow_index": 10,
+  "pc_class": "SUPER_NERD",
+  "pc_id": "PHIL",
+  "pc_index": 10,
+  "name": "Phil",
+  "name_source": "generated",
+  "location": "Cinnabar Gym",
+  "unused": false,
+  "maps": [
+   "CinnabarGym"
+  ],
+  "tr_moves": false
+ },
+ "SUPER_NERD,11": {
+  "yellow_class": "SUPER_NERD",
+  "yellow_index": 11,
+  "pc_class": "SUPER_NERD",
+  "pc_id": "SUPER_NERD_ROY",
+  "pc_index": 11,
+  "name": "Roy",
+  "name_source": "generated",
+  "location": "Cinnabar Gym",
+  "unused": false,
+  "maps": [
+   "CinnabarGym"
+  ],
+  "tr_moves": false
+ },
+ "SUPER_NERD,12": {
+  "yellow_class": "SUPER_NERD",
+  "yellow_index": 12,
+  "pc_class": "SUPER_NERD",
+  "pc_id": "TAD",
+  "pc_index": 12,
+  "name": "Tad",
+  "name_source": "generated",
+  "location": "Cinnabar Gym",
+  "unused": false,
+  "maps": [
+   "CinnabarGym"
+  ],
+  "tr_moves": false
+ },
+ "HIKER,1": {
+  "yellow_class": "HIKER",
+  "yellow_index": 1,
+  "pc_class": "HIKER",
+  "pc_id": "MARCOS",
+  "pc_index": 1,
+  "name": "Marcos",
+  "name_source": "pc",
+  "location": "Mt. Moon 1F",
+  "unused": false,
+  "maps": [
+   "MtMoon1F"
+  ],
+  "tr_moves": false
+ },
+ "HIKER,2": {
+  "yellow_class": "HIKER",
+  "yellow_index": 2,
+  "pc_class": "HIKER",
+  "pc_id": "HIKER_COREY",
+  "pc_index": 2,
+  "name": "Corey",
+  "name_source": "generated",
+  "location": "Route 25",
+  "unused": false,
+  "maps": [
+   "Route25"
+  ],
+  "tr_moves": false
+ },
+ "HIKER,3": {
+  "yellow_class": "HIKER",
+  "yellow_index": 3,
+  "pc_class": "HIKER",
+  "pc_id": "HIKER_DALE",
+  "pc_index": 3,
+  "name": "Dale",
+  "name_source": "generated",
+  "location": "Route 25",
+  "unused": false,
+  "maps": [
+   "Route25"
+  ],
+  "tr_moves": false
+ },
+ "HIKER,4": {
+  "yellow_class": "HIKER",
+  "yellow_index": 4,
+  "pc_class": "HIKER",
+  "pc_id": "HIKER_DEREK",
+  "pc_index": 4,
+  "name": "Derek",
+  "name_source": "generated",
+  "location": "Route 25",
+  "unused": false,
+  "maps": [
+   "Route25"
+  ],
+  "tr_moves": false
+ },
+ "HIKER,5": {
+  "yellow_class": "HIKER",
+  "yellow_index": 5,
+  "pc_class": "HIKER",
+  "pc_id": "HIKER_DREW",
+  "pc_index": 5,
+  "name": "Drew",
+  "name_source": "generated",
+  "location": "Route 9",
+  "unused": false,
+  "maps": [
+   "Route9"
+  ],
+  "tr_moves": false
+ },
+ "HIKER,6": {
+  "yellow_class": "HIKER",
+  "yellow_index": 6,
+  "pc_class": "HIKER",
+  "pc_id": "CLARKE",
+  "pc_index": 6,
+  "name": "Clarke",
+  "name_source": "pc",
+  "location": "Route 9",
+  "unused": false,
+  "maps": [
+   "Route9"
+  ],
+  "tr_moves": false
+ },
+ "HIKER,7": {
+  "yellow_class": "HIKER",
+  "yellow_index": 7,
+  "pc_class": "HIKER",
+  "pc_id": "JIM",
+  "pc_index": 7,
+  "name": "Jim",
+  "name_source": "pc",
+  "location": "Route 10",
+  "unused": false,
+  "maps": [
+   "Route10"
+  ],
+  "tr_moves": false
+ },
+ "HIKER,8": {
+  "yellow_class": "HIKER",
+  "yellow_index": 8,
+  "pc_class": "HIKER",
+  "pc_id": "EARL",
+  "pc_index": 8,
+  "name": "Earl",
+  "name_source": "generated",
+  "location": "Route 10",
+  "unused": false,
+  "maps": [
+   "Route10"
+  ],
+  "tr_moves": false
+ },
+ "HIKER,9": {
+  "yellow_class": "HIKER",
+  "yellow_index": 9,
+  "pc_class": "HIKER",
+  "pc_id": "FLOYD",
+  "pc_index": 9,
+  "name": "Floyd",
+  "name_source": "generated",
+  "location": "Rock Tunnel B1F",
+  "unused": false,
+  "maps": [
+   "RockTunnelB1F"
+  ],
+  "tr_moves": false
+ },
+ "HIKER,10": {
+  "yellow_class": "HIKER",
+  "yellow_index": 10,
+  "pc_class": "HIKER",
+  "pc_id": "GLEN",
+  "pc_index": 10,
+  "name": "Glen",
+  "name_source": "generated",
+  "location": "Rock Tunnel B1F",
+  "unused": false,
+  "maps": [
+   "RockTunnelB1F"
+  ],
+  "tr_moves": false
+ },
+ "HIKER,11": {
+  "yellow_class": "HIKER",
+  "yellow_index": 11,
+  "pc_class": "HIKER",
+  "pc_id": "EOIN",
+  "pc_index": 11,
+  "name": "Eoin",
+  "name_source": "pc",
+  "location": "Route 9/Rock Tunnel B1F",
+  "unused": false,
+  "maps": [
+   "RockTunnelB1F",
+   "Route9"
+  ],
+  "tr_moves": false
+ },
+ "HIKER,12": {
+  "yellow_class": "HIKER",
+  "yellow_index": 12,
+  "pc_class": "HIKER",
+  "pc_id": "SEAMUS",
+  "pc_index": 12,
+  "name": "Seamus",
+  "name_source": "pc",
+  "location": "Rock Tunnel 1F",
+  "unused": false,
+  "maps": [
+   "RockTunnel1F"
+  ],
+  "tr_moves": false
+ },
+ "HIKER,13": {
+  "yellow_class": "HIKER",
+  "yellow_index": 13,
+  "pc_class": "HIKER",
+  "pc_id": "HANK",
+  "pc_index": 13,
+  "name": "Hank",
+  "name_source": "generated",
+  "location": "Rock Tunnel 1F",
+  "unused": false,
+  "maps": [
+   "RockTunnel1F"
+  ],
+  "tr_moves": false
+ },
+ "HIKER,14": {
+  "yellow_class": "HIKER",
+  "yellow_index": 14,
+  "pc_class": "HIKER",
+  "pc_id": "IRA",
+  "pc_index": 14,
+  "name": "Ira",
+  "name_source": "generated",
+  "location": "Rock Tunnel 1F",
+  "unused": false,
+  "maps": [
+   "RockTunnel1F"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,1": {
+  "yellow_class": "BIKER",
+  "yellow_index": 1,
+  "pc_class": "BIKER",
+  "pc_id": "BIKER_SAMMY",
+  "pc_index": 1,
+  "name": "Sammy",
+  "name_source": "generated",
+  "location": "Route 13",
+  "unused": false,
+  "maps": [
+   "Route13"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,2": {
+  "yellow_class": "BIKER",
+  "yellow_index": 2,
+  "pc_class": "BIKER",
+  "pc_id": "BIKER_ROBBY",
+  "pc_index": 2,
+  "name": "Robby",
+  "name_source": "generated",
+  "location": "Route 14",
+  "unused": false,
+  "maps": [
+   "Route14"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,3": {
+  "yellow_class": "BIKER",
+  "yellow_index": 3,
+  "pc_class": "BIKER",
+  "pc_id": "BIKER_GENE",
+  "pc_index": 3,
+  "name": "Gene",
+  "name_source": "generated",
+  "location": "Route 15",
+  "unused": false,
+  "maps": [
+   "Route15"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,4": {
+  "yellow_class": "BIKER",
+  "yellow_index": 4,
+  "pc_class": "BIKER",
+  "pc_id": "BIKER_ANDY",
+  "pc_index": 4,
+  "name": "Andy",
+  "name_source": "generated",
+  "location": "Route 15",
+  "unused": false,
+  "maps": [
+   "Route15"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,5": {
+  "yellow_class": "BIKER",
+  "yellow_index": 5,
+  "pc_class": "BIKER",
+  "pc_id": "BIKER_BRENT",
+  "pc_index": 5,
+  "name": "Brent",
+  "name_source": "generated",
+  "location": "Route 16",
+  "unused": false,
+  "maps": [
+   "Route16"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,6": {
+  "yellow_class": "BIKER",
+  "yellow_index": 6,
+  "pc_class": "BIKER",
+  "pc_id": "BIKER_CHAD",
+  "pc_index": 6,
+  "name": "Chad",
+  "name_source": "generated",
+  "location": "Route 16",
+  "unused": false,
+  "maps": [
+   "Route16"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,7": {
+  "yellow_class": "BIKER",
+  "yellow_index": 7,
+  "pc_class": "BIKER",
+  "pc_id": "BIKER_COREY",
+  "pc_index": 7,
+  "name": "Corey",
+  "name_source": "generated",
+  "location": "Route 16",
+  "unused": false,
+  "maps": [
+   "Route16"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,8": {
+  "yellow_class": "BIKER",
+  "yellow_index": 8,
+  "pc_class": "BIKER",
+  "pc_id": "REILLY",
+  "pc_index": 8,
+  "name": "Reilly",
+  "name_source": "pc",
+  "location": "Route 17",
+  "unused": false,
+  "maps": [
+   "Route17"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,9": {
+  "yellow_class": "BIKER",
+  "yellow_index": 9,
+  "pc_class": "BIKER",
+  "pc_id": "JOEL",
+  "pc_index": 9,
+  "name": "Joel",
+  "name_source": "pc",
+  "location": "Route 17",
+  "unused": false,
+  "maps": [
+   "Route17"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,10": {
+  "yellow_class": "BIKER",
+  "yellow_index": 10,
+  "pc_class": "BIKER",
+  "pc_id": "GLENN",
+  "pc_index": 10,
+  "name": "Glenn",
+  "name_source": "pc",
+  "location": "Route 17",
+  "unused": false,
+  "maps": [
+   "Route17"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,11": {
+  "yellow_class": "BIKER",
+  "yellow_index": 11,
+  "pc_class": "BIKER",
+  "pc_id": "BIKER_DALE",
+  "pc_index": 11,
+  "name": "Dale",
+  "name_source": "pc",
+  "location": "Route 17",
+  "unused": false,
+  "maps": [
+   "Route17"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,12": {
+  "yellow_class": "BIKER",
+  "yellow_index": 12,
+  "pc_class": "BIKER",
+  "pc_id": "JACOB",
+  "pc_index": 12,
+  "name": "Jacob",
+  "name_source": "pc",
+  "location": "Route 17",
+  "unused": false,
+  "maps": [
+   "Route17"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,13": {
+  "yellow_class": "BIKER",
+  "yellow_index": 13,
+  "pc_class": "BIKER",
+  "pc_id": "BIKER_DEREK",
+  "pc_index": 13,
+  "name": "Derek",
+  "name_source": "generated",
+  "location": "Route 14",
+  "unused": false,
+  "maps": [
+   "Route14"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,14": {
+  "yellow_class": "BIKER",
+  "yellow_index": 14,
+  "pc_class": "BIKER",
+  "pc_id": "BIKER_DREW",
+  "pc_index": 14,
+  "name": "Drew",
+  "name_source": "generated",
+  "location": "Route 14",
+  "unused": false,
+  "maps": [
+   "Route14"
+  ],
+  "tr_moves": false
+ },
+ "BIKER,15": {
+  "yellow_class": "BIKER",
+  "yellow_index": 15,
+  "pc_class": "BIKER",
+  "pc_id": "BIKER_EARL",
+  "pc_index": 15,
+  "name": "Earl",
+  "name_source": "generated",
+  "location": "Route 14",
+  "unused": false,
+  "maps": [
+   "Route14"
+  ],
+  "tr_moves": false
+ },
+ "BURGLAR,1": {
+  "yellow_class": "BURGLAR",
+  "yellow_index": 1,
+  "pc_class": "BURGLAR",
+  "pc_id": "CLIFF",
+  "pc_index": 1,
+  "name": "Cliff",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "BURGLAR,2": {
+  "yellow_class": "BURGLAR",
+  "yellow_index": 2,
+  "pc_class": "BURGLAR",
+  "pc_id": "BURGLAR_DAVE",
+  "pc_index": 2,
+  "name": "Dave",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "BURGLAR,3": {
+  "yellow_class": "BURGLAR",
+  "yellow_index": 3,
+  "pc_class": "BURGLAR",
+  "pc_id": "BURGLAR_ERNIE",
+  "pc_index": 3,
+  "name": "Ernie",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "BURGLAR,4": {
+  "yellow_class": "BURGLAR",
+  "yellow_index": 4,
+  "pc_class": "BURGLAR",
+  "pc_id": "BURGLAR_FRED",
+  "pc_index": 4,
+  "name": "Fred",
+  "name_source": "generated",
+  "location": "Cinnabar Gym",
+  "unused": false,
+  "maps": [
+   "CinnabarGym"
+  ],
+  "tr_moves": false
+ },
+ "BURGLAR,5": {
+  "yellow_class": "BURGLAR",
+  "yellow_index": 5,
+  "pc_class": "BURGLAR",
+  "pc_id": "BURGLAR_GIL",
+  "pc_index": 5,
+  "name": "Gil",
+  "name_source": "generated",
+  "location": "Cinnabar Gym",
+  "unused": false,
+  "maps": [
+   "CinnabarGym"
+  ],
+  "tr_moves": false
+ },
+ "BURGLAR,6": {
+  "yellow_class": "BURGLAR",
+  "yellow_index": 6,
+  "pc_class": "BURGLAR",
+  "pc_id": "BURGLAR_HAL",
+  "pc_index": 6,
+  "name": "Hal",
+  "name_source": "generated",
+  "location": "Cinnabar Gym",
+  "unused": false,
+  "maps": [
+   "CinnabarGym"
+  ],
+  "tr_moves": false
+ },
+ "BURGLAR,7": {
+  "yellow_class": "BURGLAR",
+  "yellow_index": 7,
+  "pc_class": "BURGLAR",
+  "pc_id": "BURGLAR_IVAN",
+  "pc_index": 7,
+  "name": "Ivan",
+  "name_source": "generated",
+  "location": "Mansion 2F",
+  "unused": false,
+  "maps": [
+   "PokemonMansion2F"
+  ],
+  "tr_moves": false
+ },
+ "BURGLAR,8": {
+  "yellow_class": "BURGLAR",
+  "yellow_index": 8,
+  "pc_class": "BURGLAR",
+  "pc_id": "BURGLAR_JAY",
+  "pc_index": 8,
+  "name": "Jay",
+  "name_source": "generated",
+  "location": "Mansion 3F",
+  "unused": false,
+  "maps": [
+   "PokemonMansion3F"
+  ],
+  "tr_moves": false
+ },
+ "BURGLAR,9": {
+  "yellow_class": "BURGLAR",
+  "yellow_index": 9,
+  "pc_class": "BURGLAR",
+  "pc_id": "BURGLAR_KEN",
+  "pc_index": 9,
+  "name": "Ken",
+  "name_source": "generated",
+  "location": "Mansion B1F",
+  "unused": false,
+  "maps": [
+   "PokemonMansionB1F"
+  ],
+  "tr_moves": false
+ },
+ "ENGINEER,1": {
+  "yellow_class": "ENGINEER",
+  "yellow_index": 1,
+  "pc_class": "ENGINEER",
+  "pc_id": "ENGINEER_WYATT",
+  "pc_index": 1,
+  "name": "Wyatt",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "ENGINEER,2": {
+  "yellow_class": "ENGINEER",
+  "yellow_index": 2,
+  "pc_class": "ENGINEER",
+  "pc_id": "BERNIE",
+  "pc_index": 2,
+  "name": "Bernie",
+  "name_source": "pc",
+  "location": "Route 11",
+  "unused": false,
+  "maps": [
+   "Route11"
+  ],
+  "tr_moves": false
+ },
+ "ENGINEER,3": {
+  "yellow_class": "ENGINEER",
+  "yellow_index": 3,
+  "pc_class": "ENGINEER",
+  "pc_id": "CAMDEN",
+  "pc_index": 3,
+  "name": "Camden",
+  "name_source": "pc",
+  "location": "Route 11",
+  "unused": false,
+  "maps": [
+   "Route11"
+  ],
+  "tr_moves": false
+ },
+ "FISHER,1": {
+  "yellow_class": "FISHER",
+  "yellow_index": 1,
+  "pc_class": "FISHER",
+  "pc_id": "YURI",
+  "pc_index": 1,
+  "name": "Yuri",
+  "name_source": "generated",
+  "location": "SS Anne 2F Rooms",
+  "unused": false,
+  "maps": [
+   "SSAnne2FRooms"
+  ],
+  "tr_moves": false
+ },
+ "FISHER,2": {
+  "yellow_class": "FISHER",
+  "yellow_index": 2,
+  "pc_class": "FISHER",
+  "pc_id": "ZEKE",
+  "pc_index": 2,
+  "name": "Zeke",
+  "name_source": "generated",
+  "location": "SS Anne B1F Rooms",
+  "unused": false,
+  "maps": [
+   "SSAnneB1FRooms"
+  ],
+  "tr_moves": false
+ },
+ "FISHER,3": {
+  "yellow_class": "FISHER",
+  "yellow_index": 3,
+  "pc_class": "FISHER",
+  "pc_id": "KYLE",
+  "pc_index": 3,
+  "name": "Kyle",
+  "name_source": "pc",
+  "location": "Route 12",
+  "unused": false,
+  "maps": [
+   "Route12"
+  ],
+  "tr_moves": false
+ },
+ "FISHER,4": {
+  "yellow_class": "FISHER",
+  "yellow_index": 4,
+  "pc_class": "FISHER",
+  "pc_id": "MARTIN",
+  "pc_index": 4,
+  "name": "Martin",
+  "name_source": "pc",
+  "location": "Route 12",
+  "unused": false,
+  "maps": [
+   "Route12"
+  ],
+  "tr_moves": false
+ },
+ "FISHER,5": {
+  "yellow_class": "FISHER",
+  "yellow_index": 5,
+  "pc_class": "FISHER",
+  "pc_id": "STEPHEN",
+  "pc_index": 5,
+  "name": "Stephen",
+  "name_source": "pc",
+  "location": "Route 12",
+  "unused": false,
+  "maps": [
+   "Route12"
+  ],
+  "tr_moves": false
+ },
+ "FISHER,6": {
+  "yellow_class": "FISHER",
+  "yellow_index": 6,
+  "pc_class": "FISHER",
+  "pc_id": "BARNEY",
+  "pc_index": 6,
+  "name": "Barney",
+  "name_source": "pc",
+  "location": "Route 12",
+  "unused": false,
+  "maps": [
+   "Route12"
+  ],
+  "tr_moves": false
+ },
+ "FISHER,7": {
+  "yellow_class": "FISHER",
+  "yellow_index": 7,
+  "pc_class": "FISHER",
+  "pc_id": "MURPHY",
+  "pc_index": 7,
+  "name": "Murphy",
+  "name_source": "pc",
+  "location": "Route 21",
+  "unused": false,
+  "maps": [
+   "Route21"
+  ],
+  "tr_moves": false
+ },
+ "FISHER,8": {
+  "yellow_class": "FISHER",
+  "yellow_index": 8,
+  "pc_class": "FISHER",
+  "pc_id": "LIAM",
+  "pc_index": 8,
+  "name": "Liam",
+  "name_source": "pc",
+  "location": "Route 21",
+  "unused": false,
+  "maps": [
+   "Route21"
+  ],
+  "tr_moves": false
+ },
+ "FISHER,9": {
+  "yellow_class": "FISHER",
+  "yellow_index": 9,
+  "pc_class": "FISHER",
+  "pc_id": "ARNOLD",
+  "pc_index": 9,
+  "name": "Arnold",
+  "name_source": "pc",
+  "location": "Route 21",
+  "unused": false,
+  "maps": [
+   "Route21"
+  ],
+  "tr_moves": false
+ },
+ "FISHER,10": {
+  "yellow_class": "FISHER",
+  "yellow_index": 10,
+  "pc_class": "FISHER",
+  "pc_id": "GIDEON",
+  "pc_index": 10,
+  "name": "Gideon",
+  "name_source": "pc",
+  "location": "Route 21",
+  "unused": false,
+  "maps": [
+   "Route21"
+  ],
+  "tr_moves": false
+ },
+ "FISHER,11": {
+  "yellow_class": "FISHER",
+  "yellow_index": 11,
+  "pc_class": "FISHER",
+  "pc_id": "KYLER",
+  "pc_index": 11,
+  "name": "Kyler",
+  "name_source": "pc",
+  "location": "Route 12",
+  "unused": false,
+  "maps": [
+   "Route12"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,1": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 1,
+  "pc_class": "SWIMMERM",
+  "pc_id": "SWIMMERM_OTTO",
+  "pc_index": 1,
+  "name": "Otto",
+  "name_source": "generated",
+  "location": "Cerulean Gym",
+  "unused": false,
+  "maps": [
+   "CeruleanGym"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,2": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 2,
+  "pc_class": "SWIMMERM",
+  "pc_id": "TUCKER",
+  "pc_index": 2,
+  "name": "Tucker",
+  "name_source": "pc",
+  "location": "Route 19",
+  "unused": false,
+  "maps": [
+   "Route19"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,3": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 3,
+  "pc_class": "SWIMMERM",
+  "pc_id": "JEROME",
+  "pc_index": 3,
+  "name": "Jerome",
+  "name_source": "pc",
+  "location": "Route 19",
+  "unused": false,
+  "maps": [
+   "Route19"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,4": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 4,
+  "pc_class": "SWIMMERM",
+  "pc_id": "HAROLD",
+  "pc_index": 4,
+  "name": "Harold",
+  "name_source": "pc",
+  "location": "Route 19",
+  "unused": false,
+  "maps": [
+   "Route19"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,5": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 5,
+  "pc_class": "SWIMMERM",
+  "pc_id": "SWIMMERM_PAUL",
+  "pc_index": 5,
+  "name": "Paul",
+  "name_source": "generated",
+  "location": "Route 19",
+  "unused": false,
+  "maps": [
+   "Route19"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,6": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 6,
+  "pc_class": "SWIMMERM",
+  "pc_id": "SWIMMERM_QUINN",
+  "pc_index": 6,
+  "name": "Quinn",
+  "name_source": "generated",
+  "location": "Route 19",
+  "unused": false,
+  "maps": [
+   "Route19"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,7": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 7,
+  "pc_class": "SWIMMERM",
+  "pc_id": "SWIMMERM_RAY",
+  "pc_index": 7,
+  "name": "Ray",
+  "name_source": "generated",
+  "location": "Route 19",
+  "unused": false,
+  "maps": [
+   "Route19"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,8": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 8,
+  "pc_class": "SWIMMERM",
+  "pc_id": "SWIMMERM_REED",
+  "pc_index": 8,
+  "name": "Reed",
+  "name_source": "generated",
+  "location": "Route 19",
+  "unused": false,
+  "maps": [
+   "Route19"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,9": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 9,
+  "pc_class": "SWIMMERM",
+  "pc_id": "FRANKIE",
+  "pc_index": 9,
+  "name": "Frankie",
+  "name_source": "pc",
+  "location": "Route 20",
+  "unused": false,
+  "maps": [
+   "Route20"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,10": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 10,
+  "pc_class": "SWIMMERM",
+  "pc_id": "LUIS",
+  "pc_index": 10,
+  "name": "Luis",
+  "name_source": "pc",
+  "location": "Route 20",
+  "unused": false,
+  "maps": [
+   "Route20"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,11": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 11,
+  "pc_class": "SWIMMERM",
+  "pc_id": "ELMO",
+  "pc_index": 11,
+  "name": "Elmo",
+  "name_source": "pc",
+  "location": "Route 20",
+  "unused": false,
+  "maps": [
+   "Route20"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,12": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 12,
+  "pc_class": "SWIMMERM",
+  "pc_id": "ESTEBAN",
+  "pc_index": 12,
+  "name": "Esteban",
+  "name_source": "pc",
+  "location": "Route 21",
+  "unused": false,
+  "maps": [
+   "Route21"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,13": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 13,
+  "pc_class": "SWIMMERM",
+  "pc_id": "DUANE",
+  "pc_index": 13,
+  "name": "Duane",
+  "name_source": "pc",
+  "location": "Route 21",
+  "unused": false,
+  "maps": [
+   "Route21"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,14": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 14,
+  "pc_class": "SWIMMERM",
+  "pc_id": "TYSON",
+  "pc_index": 14,
+  "name": "Tyson",
+  "name_source": "pc",
+  "location": "Route 21",
+  "unused": false,
+  "maps": [
+   "Route21"
+  ],
+  "tr_moves": false
+ },
+ "SWIMMER,15": {
+  "yellow_class": "SWIMMER",
+  "yellow_index": 15,
+  "pc_class": "SWIMMERM",
+  "pc_id": "SWIMMERM_ROD",
+  "pc_index": 15,
+  "name": "Rod",
+  "name_source": "generated",
+  "location": "Route 21",
+  "unused": false,
+  "maps": [
+   "Route21"
+  ],
+  "tr_moves": false
+ },
+ "CUE_BALL,1": {
+  "yellow_class": "CUE_BALL",
+  "yellow_index": 1,
+  "pc_class": "ROUGHNECK",
+  "pc_id": "ROUGHNECK_PHIL",
+  "pc_index": 1,
+  "name": "Phil",
+  "name_source": "generated",
+  "location": "Route 16",
+  "unused": false,
+  "maps": [
+   "Route16"
+  ],
+  "tr_moves": false
+ },
+ "CUE_BALL,2": {
+  "yellow_class": "CUE_BALL",
+  "yellow_index": 2,
+  "pc_class": "ROUGHNECK",
+  "pc_id": "ROUGHNECK_ROY",
+  "pc_index": 2,
+  "name": "Roy",
+  "name_source": "generated",
+  "location": "Route 16",
+  "unused": false,
+  "maps": [
+   "Route16"
+  ],
+  "tr_moves": false
+ },
+ "CUE_BALL,3": {
+  "yellow_class": "CUE_BALL",
+  "yellow_index": 3,
+  "pc_class": "ROUGHNECK",
+  "pc_id": "ROUGHNECK_SAM",
+  "pc_index": 3,
+  "name": "Sam",
+  "name_source": "generated",
+  "location": "Route 16",
+  "unused": false,
+  "maps": [
+   "Route16"
+  ],
+  "tr_moves": false
+ },
+ "CUE_BALL,4": {
+  "yellow_class": "CUE_BALL",
+  "yellow_index": 4,
+  "pc_class": "ROUGHNECK",
+  "pc_id": "BRIAN",
+  "pc_index": 4,
+  "name": "Brian",
+  "name_source": "pc",
+  "location": "Route 17",
+  "unused": false,
+  "maps": [
+   "Route17"
+  ],
+  "tr_moves": false
+ },
+ "CUE_BALL,5": {
+  "yellow_class": "CUE_BALL",
+  "yellow_index": 5,
+  "pc_class": "ROUGHNECK",
+  "pc_id": "THERON",
+  "pc_index": 5,
+  "name": "Theron",
+  "name_source": "pc",
+  "location": "Route 17",
+  "unused": false,
+  "maps": [
+   "Route17"
+  ],
+  "tr_moves": false
+ },
+ "CUE_BALL,6": {
+  "yellow_class": "CUE_BALL",
+  "yellow_index": 6,
+  "pc_class": "ROUGHNECK",
+  "pc_id": "MARKEY",
+  "pc_index": 6,
+  "name": "Markey",
+  "name_source": "pc",
+  "location": "Route 17",
+  "unused": false,
+  "maps": [
+   "Route17"
+  ],
+  "tr_moves": false
+ },
+ "CUE_BALL,7": {
+  "yellow_class": "CUE_BALL",
+  "yellow_index": 7,
+  "pc_class": "ROUGHNECK",
+  "pc_id": "ROUGHNECK_TAD",
+  "pc_index": 7,
+  "name": "Tad",
+  "name_source": "generated",
+  "location": "Route 17",
+  "unused": false,
+  "maps": [
+   "Route17"
+  ],
+  "tr_moves": false
+ },
+ "CUE_BALL,8": {
+  "yellow_class": "CUE_BALL",
+  "yellow_index": 8,
+  "pc_class": "ROUGHNECK",
+  "pc_id": "UGO",
+  "pc_index": 8,
+  "name": "Ugo",
+  "name_source": "generated",
+  "location": "Route 17",
+  "unused": false,
+  "maps": [
+   "Route17"
+  ],
+  "tr_moves": false
+ },
+ "CUE_BALL,9": {
+  "yellow_class": "CUE_BALL",
+  "yellow_index": 9,
+  "pc_class": "ROUGHNECK",
+  "pc_id": "VAN",
+  "pc_index": 9,
+  "name": "Van",
+  "name_source": "generated",
+  "location": "Route 21",
+  "unused": false,
+  "maps": [
+   "Route21"
+  ],
+  "tr_moves": false
+ },
+ "GAMBLER,1": {
+  "yellow_class": "GAMBLER",
+  "yellow_index": 1,
+  "pc_class": "GAMBLER",
+  "pc_id": "GAMBLER_NOLAN",
+  "pc_index": 1,
+  "name": "Nolan",
+  "name_source": "generated",
+  "location": "Route 11",
+  "unused": false,
+  "maps": [
+   "Route11"
+  ],
+  "tr_moves": false
+ },
+ "GAMBLER,2": {
+  "yellow_class": "GAMBLER",
+  "yellow_index": 2,
+  "pc_class": "GAMBLER",
+  "pc_id": "GAMBLER_OTTO",
+  "pc_index": 2,
+  "name": "Otto",
+  "name_source": "generated",
+  "location": "Route 11",
+  "unused": false,
+  "maps": [
+   "Route11"
+  ],
+  "tr_moves": false
+ },
+ "GAMBLER,3": {
+  "yellow_class": "GAMBLER",
+  "yellow_index": 3,
+  "pc_class": "GAMBLER",
+  "pc_id": "GAMBLER_PAUL",
+  "pc_index": 3,
+  "name": "Paul",
+  "name_source": "generated",
+  "location": "Route 11",
+  "unused": false,
+  "maps": [
+   "Route11"
+  ],
+  "tr_moves": false
+ },
+ "GAMBLER,4": {
+  "yellow_class": "GAMBLER",
+  "yellow_index": 4,
+  "pc_class": "GAMBLER",
+  "pc_id": "GAMBLER_QUINN",
+  "pc_index": 4,
+  "name": "Quinn",
+  "name_source": "generated",
+  "location": "Route 11",
+  "unused": false,
+  "maps": [
+   "Route11"
+  ],
+  "tr_moves": false
+ },
+ "GAMBLER,5": {
+  "yellow_class": "GAMBLER",
+  "yellow_index": 5,
+  "pc_class": "GAMBLER",
+  "pc_id": "GAMBLER_RAY",
+  "pc_index": 5,
+  "name": "Ray",
+  "name_source": "generated",
+  "location": "Route 8",
+  "unused": false,
+  "maps": [
+   "Route8"
+  ],
+  "tr_moves": false
+ },
+ "GAMBLER,6": {
+  "yellow_class": "GAMBLER",
+  "yellow_index": 6,
+  "pc_class": "GAMBLER",
+  "pc_id": "GAMBLER_REED",
+  "pc_index": 6,
+  "name": "Reed",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "GAMBLER,7": {
+  "yellow_class": "GAMBLER",
+  "yellow_index": 7,
+  "pc_class": "GAMBLER",
+  "pc_id": "GAMBLER_ROD",
+  "pc_index": 7,
+  "name": "Rod",
+  "name_source": "generated",
+  "location": "Route 8",
+  "unused": false,
+  "maps": [
+   "Route8"
+  ],
+  "tr_moves": false
+ },
+ "BEAUTY,1": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 1,
+  "pc_class": "BEAUTY",
+  "pc_id": "JULIA",
+  "pc_index": 1,
+  "name": "Julia",
+  "name_source": "pc",
+  "location": "Celadon Gym",
+  "unused": false,
+  "maps": [
+   "CeladonGym"
+  ],
+  "tr_moves": false
+ },
+ "BEAUTY,2": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 2,
+  "pc_class": "BEAUTY",
+  "pc_id": "DEE",
+  "pc_index": 2,
+  "name": "Dee",
+  "name_source": "generated",
+  "location": "Celadon Gym",
+  "unused": false,
+  "maps": [
+   "CeladonGym"
+  ],
+  "tr_moves": false
+ },
+ "BEAUTY,3": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 3,
+  "pc_class": "BEAUTY",
+  "pc_id": "BEAUTY_EVE",
+  "pc_index": 3,
+  "name": "Eve",
+  "name_source": "generated",
+  "location": "Celadon Gym",
+  "unused": false,
+  "maps": [
+   "CeladonGym"
+  ],
+  "tr_moves": false
+ },
+ "BEAUTY,4": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 4,
+  "pc_class": "BEAUTY",
+  "pc_id": "FAYE",
+  "pc_index": 4,
+  "name": "Faye",
+  "name_source": "generated",
+  "location": "Route 13",
+  "unused": false,
+  "maps": [
+   "Route13"
+  ],
+  "tr_moves": false
+ },
+ "BEAUTY,5": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 5,
+  "pc_class": "BEAUTY",
+  "pc_id": "GAIL",
+  "pc_index": 5,
+  "name": "Gail",
+  "name_source": "generated",
+  "location": "Route 13",
+  "unused": false,
+  "maps": [
+   "Route13"
+  ],
+  "tr_moves": false
+ },
+ "BEAUTY,6": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 6,
+  "pc_class": "BEAUTY",
+  "pc_id": "BEAUTY_HOPE",
+  "pc_index": 6,
+  "name": "Hope",
+  "name_source": "generated",
+  "location": "Route 20",
+  "unused": false,
+  "maps": [
+   "Route20"
+  ],
+  "tr_moves": false
+ },
+ "BEAUTY,7": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 7,
+  "pc_class": "BEAUTY",
+  "pc_id": "IVY",
+  "pc_index": 7,
+  "name": "Ivy",
+  "name_source": "generated",
+  "location": "Route 20",
+  "unused": false,
+  "maps": [
+   "Route20"
+  ],
+  "tr_moves": false
+ },
+ "BEAUTY,8": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 8,
+  "pc_class": "BEAUTY",
+  "pc_id": "BEAUTY_JILL",
+  "pc_index": 8,
+  "name": "Jill",
+  "name_source": "generated",
+  "location": "Route 20",
+  "unused": false,
+  "maps": [
+   "Route20"
+  ],
+  "tr_moves": false
+ },
+ "BEAUTY,9": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 9,
+  "pc_class": "BEAUTY",
+  "pc_id": "BEAUTY_KIM",
+  "pc_index": 9,
+  "name": "Kim",
+  "name_source": "generated",
+  "location": "Route 15",
+  "unused": false,
+  "maps": [
+   "Route15"
+  ],
+  "tr_moves": false
+ },
+ "BEAUTY,10": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 10,
+  "pc_class": "BEAUTY",
+  "pc_id": "LOLA",
+  "pc_index": 10,
+  "name": "Lola",
+  "name_source": "generated",
+  "location": "Route 15",
+  "unused": false,
+  "maps": [
+   "Route15"
+  ],
+  "tr_moves": false
+ },
+ "BEAUTY,11": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 11,
+  "pc_class": "BEAUTY",
+  "pc_id": "MAE",
+  "pc_index": 11,
+  "name": "Mae",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "BEAUTY,12": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 12,
+  "pc_class": "BEAUTY",
+  "pc_id": "NELL",
+  "pc_index": 12,
+  "name": "Nell",
+  "name_source": "generated",
+  "location": "Route 19",
+  "unused": false,
+  "maps": [
+   "Route19"
+  ],
+  "tr_moves": false
+ },
+ "BEAUTY,13": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 13,
+  "pc_class": "BEAUTY",
+  "pc_id": "OPAL",
+  "pc_index": 13,
+  "name": "Opal",
+  "name_source": "generated",
+  "location": "Route 19",
+  "unused": false,
+  "maps": [
+   "Route19"
+  ],
+  "tr_moves": false
+ },
+ "BEAUTY,14": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 14,
+  "pc_class": "BEAUTY",
+  "pc_id": "PEG",
+  "pc_index": 14,
+  "name": "Peg",
+  "name_source": "generated",
+  "location": "Route 19",
+  "unused": false,
+  "maps": [
+   "Route19"
+  ],
+  "tr_moves": false
+ },
+ "BEAUTY,15": {
+  "yellow_class": "BEAUTY",
+  "yellow_index": 15,
+  "pc_class": "BEAUTY",
+  "pc_id": "RAE",
+  "pc_index": 15,
+  "name": "Rae",
+  "name_source": "generated",
+  "location": "Route 20",
+  "unused": false,
+  "maps": [
+   "Route20"
+  ],
+  "tr_moves": false
+ },
+ "PSYCHIC_TR,1": {
+  "yellow_class": "PSYCHIC_TR",
+  "yellow_index": 1,
+  "pc_class": "PSYCHIC_T",
+  "pc_id": "LEON",
+  "pc_index": 1,
+  "name": "Leon",
+  "name_source": "pc",
+  "location": "Saffron Gym",
+  "unused": false,
+  "maps": [
+   "SaffronGym"
+  ],
+  "tr_moves": false
+ },
+ "PSYCHIC_TR,2": {
+  "yellow_class": "PSYCHIC_TR",
+  "yellow_index": 2,
+  "pc_class": "PSYCHIC_T",
+  "pc_id": "JARED",
+  "pc_index": 2,
+  "name": "Jared",
+  "name_source": "pc",
+  "location": "Saffron Gym",
+  "unused": false,
+  "maps": [
+   "SaffronGym"
+  ],
+  "tr_moves": false
+ },
+ "PSYCHIC_TR,3": {
+  "yellow_class": "PSYCHIC_TR",
+  "yellow_index": 3,
+  "pc_class": "PSYCHIC_T",
+  "pc_id": "FRANKLIN",
+  "pc_index": 3,
+  "name": "Franklin",
+  "name_source": "pc",
+  "location": "Saffron Gym",
+  "unused": false,
+  "maps": [
+   "SaffronGym"
+  ],
+  "tr_moves": false
+ },
+ "PSYCHIC_TR,4": {
+  "yellow_class": "PSYCHIC_TR",
+  "yellow_index": 4,
+  "pc_class": "PSYCHIC_T",
+  "pc_id": "PSYCHIC_T_DAN",
+  "pc_index": 4,
+  "name": "Dan",
+  "name_source": "generated",
+  "location": "Saffron Gym",
+  "unused": false,
+  "maps": [
+   "SaffronGym"
+  ],
+  "tr_moves": false
+ },
+ "ROCKER,1": {
+  "yellow_class": "ROCKER",
+  "yellow_index": 1,
+  "pc_class": "GUITARISTM",
+  "pc_id": "VINCENT",
+  "pc_index": 1,
+  "name": "Vincent",
+  "name_source": "pc",
+  "location": "Vermilion Gym",
+  "unused": false,
+  "maps": [
+   "VermilionGym"
+  ],
+  "tr_moves": false
+ },
+ "ROCKER,2": {
+  "yellow_class": "ROCKER",
+  "yellow_index": 2,
+  "pc_class": "GUITARISTM",
+  "pc_id": "GUITARISTM_REX",
+  "pc_index": 2,
+  "name": "Rex",
+  "name_source": "generated",
+  "location": "Route 12",
+  "unused": false,
+  "maps": [
+   "Route12"
+  ],
+  "tr_moves": false
+ },
+ "JUGGLER,1": {
+  "yellow_class": "JUGGLER",
+  "yellow_index": 1,
+  "pc_class": "JUGGLER",
+  "pc_id": "DAVE",
+  "pc_index": 1,
+  "name": "Dave",
+  "name_source": "generated",
+  "location": "Silph Co. 5F",
+  "unused": false,
+  "maps": [
+   "SilphCo5F"
+  ],
+  "tr_moves": false
+ },
+ "JUGGLER,2": {
+  "yellow_class": "JUGGLER",
+  "yellow_index": 2,
+  "pc_class": "JUGGLER",
+  "pc_id": "ERNIE",
+  "pc_index": 2,
+  "name": "Ernie",
+  "name_source": "generated",
+  "location": "Victory Road 2F",
+  "unused": false,
+  "maps": [
+   "VictoryRoad2F"
+  ],
+  "tr_moves": false
+ },
+ "JUGGLER,3": {
+  "yellow_class": "JUGGLER",
+  "yellow_index": 3,
+  "pc_class": "JUGGLER",
+  "pc_id": "FRED",
+  "pc_index": 3,
+  "name": "Fred",
+  "name_source": "generated",
+  "location": "Fuchsia Gym",
+  "unused": false,
+  "maps": [
+   "FuchsiaGym"
+  ],
+  "tr_moves": false
+ },
+ "JUGGLER,4": {
+  "yellow_class": "JUGGLER",
+  "yellow_index": 4,
+  "pc_class": "JUGGLER",
+  "pc_id": "GIL",
+  "pc_index": 4,
+  "name": "Gil",
+  "name_source": "generated",
+  "location": "Fuchsia Gym",
+  "unused": false,
+  "maps": [
+   "FuchsiaGym"
+  ],
+  "tr_moves": false
+ },
+ "JUGGLER,5": {
+  "yellow_class": "JUGGLER",
+  "yellow_index": 5,
+  "pc_class": "JUGGLER",
+  "pc_id": "HAL",
+  "pc_index": 5,
+  "name": "Hal",
+  "name_source": "generated",
+  "location": "Victory Road 2F",
+  "unused": false,
+  "maps": [
+   "VictoryRoad2F"
+  ],
+  "tr_moves": false
+ },
+ "JUGGLER,6": {
+  "yellow_class": "JUGGLER",
+  "yellow_index": 6,
+  "pc_class": "JUGGLER",
+  "pc_id": "JUGGLER_IVAN",
+  "pc_index": 6,
+  "name": "Ivan",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "JUGGLER,7": {
+  "yellow_class": "JUGGLER",
+  "yellow_index": 7,
+  "pc_class": "JUGGLER",
+  "pc_id": "JUGGLER_JAY",
+  "pc_index": 7,
+  "name": "Jay",
+  "name_source": "generated",
+  "location": "Fuchsia Gym",
+  "unused": false,
+  "maps": [
+   "FuchsiaGym"
+  ],
+  "tr_moves": false
+ },
+ "JUGGLER,8": {
+  "yellow_class": "JUGGLER",
+  "yellow_index": 8,
+  "pc_class": "JUGGLER",
+  "pc_id": "KEN",
+  "pc_index": 8,
+  "name": "Ken",
+  "name_source": "generated",
+  "location": "Fuchsia Gym",
+  "unused": false,
+  "maps": [
+   "FuchsiaGym"
+  ],
+  "tr_moves": false
+ },
+ "TAMER,1": {
+  "yellow_class": "TAMER",
+  "yellow_index": 1,
+  "pc_class": "TAMER",
+  "pc_id": "TAMER_GLEN",
+  "pc_index": 1,
+  "name": "Glen",
+  "name_source": "generated",
+  "location": "Fuchsia Gym",
+  "unused": false,
+  "maps": [
+   "FuchsiaGym"
+  ],
+  "tr_moves": false
+ },
+ "TAMER,2": {
+  "yellow_class": "TAMER",
+  "yellow_index": 2,
+  "pc_class": "TAMER",
+  "pc_id": "TAMER_HANK",
+  "pc_index": 2,
+  "name": "Hank",
+  "name_source": "generated",
+  "location": "Fuchsia Gym",
+  "unused": false,
+  "maps": [
+   "FuchsiaGym"
+  ],
+  "tr_moves": false
+ },
+ "TAMER,3": {
+  "yellow_class": "TAMER",
+  "yellow_index": 3,
+  "pc_class": "TAMER",
+  "pc_id": "TAMER_IRA",
+  "pc_index": 3,
+  "name": "Ira",
+  "name_source": "generated",
+  "location": "Viridian Gym",
+  "unused": false,
+  "maps": [
+   "ViridianGym"
+  ],
+  "tr_moves": false
+ },
+ "TAMER,4": {
+  "yellow_class": "TAMER",
+  "yellow_index": 4,
+  "pc_class": "TAMER",
+  "pc_id": "TAMER_JACK",
+  "pc_index": 4,
+  "name": "Jack",
+  "name_source": "generated",
+  "location": "Viridian Gym",
+  "unused": false,
+  "maps": [
+   "ViridianGym"
+  ],
+  "tr_moves": false
+ },
+ "TAMER,5": {
+  "yellow_class": "TAMER",
+  "yellow_index": 5,
+  "pc_class": "TAMER",
+  "pc_id": "TAMER_JEFF",
+  "pc_index": 5,
+  "name": "Jeff",
+  "name_source": "generated",
+  "location": "Victory Road 2F",
+  "unused": false,
+  "maps": [
+   "VictoryRoad2F"
+  ],
+  "tr_moves": false
+ },
+ "TAMER,6": {
+  "yellow_class": "TAMER",
+  "yellow_index": 6,
+  "pc_class": "TAMER",
+  "pc_id": "TAMER_KIRK",
+  "pc_index": 6,
+  "name": "Kirk",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,1": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 1,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "PERRY",
+  "pc_index": 1,
+  "name": "Perry",
+  "name_source": "pc",
+  "location": "Route 13",
+  "unused": false,
+  "maps": [
+   "Route13"
+  ],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,2": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 2,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BRET",
+  "pc_index": 2,
+  "name": "Bret",
+  "name_source": "pc",
+  "location": "Route 13",
+  "unused": false,
+  "maps": [
+   "Route13"
+  ],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,3": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 3,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BIRD_KEEPER_DAN",
+  "pc_index": 3,
+  "name": "Dan",
+  "name_source": "generated",
+  "location": "Route 13",
+  "unused": false,
+  "maps": [
+   "Route13"
+  ],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,4": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 4,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BIRD_KEEPER_JOEY",
+  "pc_index": 4,
+  "name": "Joey",
+  "name_source": "generated",
+  "location": "Route 14",
+  "unused": false,
+  "maps": [
+   "Route14"
+  ],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,5": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 5,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BIRD_KEEPER_DILLON",
+  "pc_index": 5,
+  "name": "Dillon",
+  "name_source": "generated",
+  "location": "Route 14",
+  "unused": false,
+  "maps": [
+   "Route14"
+  ],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,6": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 6,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BIRD_KEEPER_EDDIE",
+  "pc_index": 6,
+  "name": "Eddie",
+  "name_source": "generated",
+  "location": "Route 15",
+  "unused": false,
+  "maps": [
+   "Route15"
+  ],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,7": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 7,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BIRD_KEEPER_GREG",
+  "pc_index": 7,
+  "name": "Greg",
+  "name_source": "generated",
+  "location": "Route 15",
+  "unused": false,
+  "maps": [
+   "Route15"
+  ],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,8": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 8,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BORIS",
+  "pc_index": 8,
+  "name": "Boris",
+  "name_source": "pc",
+  "location": "Route 18",
+  "unused": false,
+  "maps": [
+   "Route18"
+  ],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,9": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 9,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BOB",
+  "pc_index": 9,
+  "name": "Bob",
+  "name_source": "pc",
+  "location": "Route 18",
+  "unused": false,
+  "maps": [
+   "Route18"
+  ],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,10": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 10,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BIRD_KEEPER_KENT",
+  "pc_index": 10,
+  "name": "Kent",
+  "name_source": "generated",
+  "location": "Route 18",
+  "unused": false,
+  "maps": [
+   "Route18"
+  ],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,11": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 11,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BERT",
+  "pc_index": 11,
+  "name": "Bert",
+  "name_source": "pc",
+  "location": "Route 20",
+  "unused": false,
+  "maps": [
+   "Route20"
+  ],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,12": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 12,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BIRD_KEEPER_RICK",
+  "pc_index": 12,
+  "name": "Rick",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,13": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 13,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BIRD_KEEPER_DOUG",
+  "pc_index": 13,
+  "name": "Doug",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,14": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 14,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "ROY",
+  "pc_index": 14,
+  "name": "Roy",
+  "name_source": "pc",
+  "location": "Route 14",
+  "unused": false,
+  "maps": [
+   "Route14"
+  ],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,15": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 15,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BIRD_KEEPER_JOSH",
+  "pc_index": 15,
+  "name": "Josh",
+  "name_source": "pc",
+  "location": "Route 14",
+  "unused": false,
+  "maps": [
+   "Route14"
+  ],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,16": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 16,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BIRD_KEEPER_SAMMY",
+  "pc_index": 16,
+  "name": "Sammy",
+  "name_source": "generated",
+  "location": "Route 14",
+  "unused": false,
+  "maps": [
+   "Route14"
+  ],
+  "tr_moves": false
+ },
+ "BIRD_KEEPER,17": {
+  "yellow_class": "BIRD_KEEPER",
+  "yellow_index": 17,
+  "pc_class": "BIRD_KEEPER",
+  "pc_id": "BIRD_KEEPER_ROBBY",
+  "pc_index": 17,
+  "name": "Robby",
+  "name_source": "generated",
+  "location": "Route 14",
+  "unused": false,
+  "maps": [
+   "Route14"
+  ],
+  "tr_moves": false
+ },
+ "BLACKBELT,1": {
+  "yellow_class": "BLACKBELT",
+  "yellow_index": 1,
+  "pc_class": "BLACKBELT_T",
+  "pc_id": "BLACKBELT_T_TROY",
+  "pc_index": 1,
+  "name": "Troy",
+  "name_source": "generated",
+  "location": "Fighting Dojo",
+  "unused": false,
+  "maps": [
+   "FightingDojo"
+  ],
+  "tr_moves": false
+ },
+ "BLACKBELT,2": {
+  "yellow_class": "BLACKBELT",
+  "yellow_index": 2,
+  "pc_class": "BLACKBELT_T",
+  "pc_id": "BLACKBELT_T_VERN",
+  "pc_index": 2,
+  "name": "Vern",
+  "name_source": "generated",
+  "location": "Fighting Dojo",
+  "unused": false,
+  "maps": [
+   "FightingDojo"
+  ],
+  "tr_moves": false
+ },
+ "BLACKBELT,3": {
+  "yellow_class": "BLACKBELT",
+  "yellow_index": 3,
+  "pc_class": "BLACKBELT_T",
+  "pc_id": "BLACKBELT_T_WYATT",
+  "pc_index": 3,
+  "name": "Wyatt",
+  "name_source": "generated",
+  "location": "Fighting Dojo",
+  "unused": false,
+  "maps": [
+   "FightingDojo"
+  ],
+  "tr_moves": false
+ },
+ "BLACKBELT,4": {
+  "yellow_class": "BLACKBELT",
+  "yellow_index": 4,
+  "pc_class": "BLACKBELT_T",
+  "pc_id": "BLACKBELT_T_BEN",
+  "pc_index": 4,
+  "name": "Ben",
+  "name_source": "generated",
+  "location": "Fighting Dojo",
+  "unused": false,
+  "maps": [
+   "FightingDojo"
+  ],
+  "tr_moves": false
+ },
+ "BLACKBELT,5": {
+  "yellow_class": "BLACKBELT",
+  "yellow_index": 5,
+  "pc_class": "BLACKBELT_T",
+  "pc_id": "BLACKBELT_T_CALVIN",
+  "pc_index": 5,
+  "name": "Calvin",
+  "name_source": "generated",
+  "location": "Fighting Dojo",
+  "unused": false,
+  "maps": [
+   "FightingDojo"
+  ],
+  "tr_moves": false
+ },
+ "BLACKBELT,6": {
+  "yellow_class": "BLACKBELT",
+  "yellow_index": 6,
+  "pc_class": "BLACKBELT_T",
+  "pc_id": "BLACKBELT_T_DAN",
+  "pc_index": 6,
+  "name": "Dan",
+  "name_source": "generated",
+  "location": "Viridian Gym",
+  "unused": false,
+  "maps": [
+   "ViridianGym"
+  ],
+  "tr_moves": false
+ },
+ "BLACKBELT,7": {
+  "yellow_class": "BLACKBELT",
+  "yellow_index": 7,
+  "pc_class": "BLACKBELT_T",
+  "pc_id": "BLACKBELT_T_JOEY",
+  "pc_index": 7,
+  "name": "Joey",
+  "name_source": "generated",
+  "location": "Viridian Gym",
+  "unused": false,
+  "maps": [
+   "ViridianGym"
+  ],
+  "tr_moves": false
+ },
+ "BLACKBELT,8": {
+  "yellow_class": "BLACKBELT",
+  "yellow_index": 8,
+  "pc_class": "BLACKBELT_T",
+  "pc_id": "BLACKBELT_T_DILLON",
+  "pc_index": 8,
+  "name": "Dillon",
+  "name_source": "generated",
+  "location": "Viridian Gym",
+  "unused": false,
+  "maps": [
+   "ViridianGym"
+  ],
+  "tr_moves": false
+ },
+ "BLACKBELT,9": {
+  "yellow_class": "BLACKBELT",
+  "yellow_index": 9,
+  "pc_class": "BLACKBELT_T",
+  "pc_id": "BLACKBELT_T_EDDIE",
+  "pc_index": 9,
+  "name": "Eddie",
+  "name_source": "generated",
+  "location": "Victory Road 2F",
+  "unused": false,
+  "maps": [
+   "VictoryRoad2F"
+  ],
+  "tr_moves": false
+ },
+ "RIVAL1,1": {
+  "yellow_class": "RIVAL1",
+  "yellow_index": 1,
+  "pc_class": "BLUE_RIVAL1",
+  "pc_id": "RIVAL1_OAKS_LAB",
+  "pc_index": 1,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Oak's Lab",
+  "unused": false,
+  "maps": [
+   "OaksLab",
+   "SSAnne2F"
+  ],
+  "tr_moves": true
+ },
+ "RIVAL1,2": {
+  "yellow_class": "RIVAL1",
+  "yellow_index": 2,
+  "pc_class": "BLUE_RIVAL1",
+  "pc_id": "RIVAL1_ROUTE_22",
+  "pc_index": 2,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Route 22",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "RIVAL1,3": {
+  "yellow_class": "RIVAL1",
+  "yellow_index": 3,
+  "pc_class": "BLUE_RIVAL1",
+  "pc_id": "RIVAL1_CERULEAN",
+  "pc_index": 3,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Cerulean City",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "PROF_OAK,1": {
+  "yellow_class": "PROF_OAK",
+  "yellow_index": 1,
+  "pc_class": "PROF_OAK",
+  "pc_id": "1",
+  "pc_index": 1,
+  "name": "Oak",
+  "name_source": "boss",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": true
+ },
+ "PROF_OAK,2": {
+  "yellow_class": "PROF_OAK",
+  "yellow_index": 2,
+  "pc_class": "PROF_OAK",
+  "pc_id": "2",
+  "pc_index": 2,
+  "name": "Oak",
+  "name_source": "boss",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": true
+ },
+ "PROF_OAK,3": {
+  "yellow_class": "PROF_OAK",
+  "yellow_index": 3,
+  "pc_class": "PROF_OAK",
+  "pc_id": "3",
+  "pc_index": 3,
+  "name": "Oak",
+  "name_source": "boss",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": true
+ },
+ "SCIENTIST,1": {
+  "yellow_class": "SCIENTIST",
+  "yellow_index": 1,
+  "pc_class": "SCIENTIST",
+  "pc_id": "SCIENTIST_HUGO",
+  "pc_index": 1,
+  "name": "Hugo",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "SCIENTIST,2": {
+  "yellow_class": "SCIENTIST",
+  "yellow_index": 2,
+  "pc_class": "SCIENTIST",
+  "pc_id": "SCIENTIST_IKE",
+  "pc_index": 2,
+  "name": "Ike",
+  "name_source": "generated",
+  "location": "Silph Co. 2F",
+  "unused": false,
+  "maps": [
+   "SilphCo2F"
+  ],
+  "tr_moves": false
+ },
+ "SCIENTIST,3": {
+  "yellow_class": "SCIENTIST",
+  "yellow_index": 3,
+  "pc_class": "SCIENTIST",
+  "pc_id": "SCIENTIST_JUDE",
+  "pc_index": 3,
+  "name": "Jude",
+  "name_source": "generated",
+  "location": "Silph Co. 2F",
+  "unused": false,
+  "maps": [
+   "SilphCo2F"
+  ],
+  "tr_moves": false
+ },
+ "SCIENTIST,4": {
+  "yellow_class": "SCIENTIST",
+  "yellow_index": 4,
+  "pc_class": "SCIENTIST",
+  "pc_id": "SCIENTIST_KYLE",
+  "pc_index": 4,
+  "name": "Kyle",
+  "name_source": "generated",
+  "location": "Silph Co. 3F/Mansion 1F",
+  "unused": false,
+  "maps": [
+   "PokemonMansion1F",
+   "SilphCo3F"
+  ],
+  "tr_moves": false
+ },
+ "SCIENTIST,5": {
+  "yellow_class": "SCIENTIST",
+  "yellow_index": 5,
+  "pc_class": "SCIENTIST",
+  "pc_id": "SCIENTIST_LLOYD",
+  "pc_index": 5,
+  "name": "Lloyd",
+  "name_source": "generated",
+  "location": "Silph Co. 4F",
+  "unused": false,
+  "maps": [
+   "SilphCo4F"
+  ],
+  "tr_moves": false
+ },
+ "SCIENTIST,6": {
+  "yellow_class": "SCIENTIST",
+  "yellow_index": 6,
+  "pc_class": "SCIENTIST",
+  "pc_id": "SCIENTIST_MAX",
+  "pc_index": 6,
+  "name": "Max",
+  "name_source": "generated",
+  "location": "Silph Co. 5F",
+  "unused": false,
+  "maps": [
+   "SilphCo5F"
+  ],
+  "tr_moves": false
+ },
+ "SCIENTIST,7": {
+  "yellow_class": "SCIENTIST",
+  "yellow_index": 7,
+  "pc_class": "SCIENTIST",
+  "pc_id": "SCIENTIST_NOEL",
+  "pc_index": 7,
+  "name": "Noel",
+  "name_source": "generated",
+  "location": "Silph Co. 6F",
+  "unused": false,
+  "maps": [
+   "SilphCo6F"
+  ],
+  "tr_moves": false
+ },
+ "SCIENTIST,8": {
+  "yellow_class": "SCIENTIST",
+  "yellow_index": 8,
+  "pc_class": "SCIENTIST",
+  "pc_id": "SCIENTIST_OWEN",
+  "pc_index": 8,
+  "name": "Owen",
+  "name_source": "generated",
+  "location": "Silph Co. 7F",
+  "unused": false,
+  "maps": [
+   "SilphCo7F"
+  ],
+  "tr_moves": false
+ },
+ "SCIENTIST,9": {
+  "yellow_class": "SCIENTIST",
+  "yellow_index": 9,
+  "pc_class": "SCIENTIST",
+  "pc_id": "PAT",
+  "pc_index": 9,
+  "name": "Pat",
+  "name_source": "generated",
+  "location": "Silph Co. 8F",
+  "unused": false,
+  "maps": [
+   "SilphCo8F"
+  ],
+  "tr_moves": false
+ },
+ "SCIENTIST,10": {
+  "yellow_class": "SCIENTIST",
+  "yellow_index": 10,
+  "pc_class": "SCIENTIST",
+  "pc_id": "RUDY",
+  "pc_index": 10,
+  "name": "Rudy",
+  "name_source": "generated",
+  "location": "Silph Co. 9F",
+  "unused": false,
+  "maps": [
+   "SilphCo9F"
+  ],
+  "tr_moves": false
+ },
+ "SCIENTIST,11": {
+  "yellow_class": "SCIENTIST",
+  "yellow_index": 11,
+  "pc_class": "SCIENTIST",
+  "pc_id": "SAUL",
+  "pc_index": 11,
+  "name": "Saul",
+  "name_source": "generated",
+  "location": "Silph Co. 10F",
+  "unused": false,
+  "maps": [
+   "SilphCo10F"
+  ],
+  "tr_moves": false
+ },
+ "SCIENTIST,12": {
+  "yellow_class": "SCIENTIST",
+  "yellow_index": 12,
+  "pc_class": "SCIENTIST",
+  "pc_id": "SCIENTIST_TROY",
+  "pc_index": 12,
+  "name": "Troy",
+  "name_source": "generated",
+  "location": "Mansion 3F",
+  "unused": false,
+  "maps": [
+   "PokemonMansion3F"
+  ],
+  "tr_moves": false
+ },
+ "SCIENTIST,13": {
+  "yellow_class": "SCIENTIST",
+  "yellow_index": 13,
+  "pc_class": "SCIENTIST",
+  "pc_id": "BRAYDON",
+  "pc_index": 13,
+  "name": "Braydon",
+  "name_source": "pc",
+  "location": "Mansion B1F",
+  "unused": false,
+  "maps": [
+   "PokemonMansionB1F"
+  ],
+  "tr_moves": false
+ },
+ "GIOVANNI,1": {
+  "yellow_class": "GIOVANNI",
+  "yellow_index": 1,
+  "pc_class": "GIOVANNI",
+  "pc_id": "GIOVANNI_HIDEOUT",
+  "pc_index": 1,
+  "name": "Giovanni",
+  "name_source": "boss",
+  "location": "Rocket Hideout B4F",
+  "unused": false,
+  "maps": [
+   "RocketHideoutB4F"
+  ],
+  "tr_moves": true
+ },
+ "GIOVANNI,2": {
+  "yellow_class": "GIOVANNI",
+  "yellow_index": 2,
+  "pc_class": "GIOVANNI",
+  "pc_id": "GIOVANNI_SILPH",
+  "pc_index": 2,
+  "name": "Giovanni",
+  "name_source": "boss",
+  "location": "Silph Co. 11F",
+  "unused": false,
+  "maps": [
+   "SilphCo11F"
+  ],
+  "tr_moves": true
+ },
+ "GIOVANNI,3": {
+  "yellow_class": "GIOVANNI",
+  "yellow_index": 3,
+  "pc_class": "GIOVANNI",
+  "pc_id": "GIOVANNI_GYM",
+  "pc_index": 3,
+  "name": "Giovanni",
+  "name_source": "boss",
+  "location": "Viridian Gym",
+  "unused": false,
+  "maps": [
+   "ViridianGym"
+  ],
+  "tr_moves": true
+ },
+ "ROCKET,1": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 1,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_EDDIE",
+  "pc_index": 1,
+  "name": "Eddie",
+  "name_source": "generated",
+  "location": "Mt. Moon B2F",
+  "unused": false,
+  "maps": [
+   "MtMoonB2F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,2": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 2,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_GREG",
+  "pc_index": 2,
+  "name": "Greg",
+  "name_source": "generated",
+  "location": "Mt. Moon B2F",
+  "unused": false,
+  "maps": [
+   "MtMoonB2F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,3": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 3,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_JOSH",
+  "pc_index": 3,
+  "name": "Josh",
+  "name_source": "generated",
+  "location": "Mt. Moon B2F",
+  "unused": false,
+  "maps": [
+   "MtMoonB2F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,4": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 4,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_KENT",
+  "pc_index": 4,
+  "name": "Kent",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "ROCKET,5": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 5,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_RICK",
+  "pc_index": 5,
+  "name": "Rick",
+  "name_source": "generated",
+  "location": "Cerulean City",
+  "unused": false,
+  "maps": [
+   "CeruleanCity"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,6": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 6,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNT",
+  "pc_index": 6,
+  "name": "Grunt",
+  "name_source": "pc",
+  "location": "Route 24",
+  "unused": false,
+  "maps": [
+   "Route24"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,7": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 7,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_DOUG",
+  "pc_index": 7,
+  "name": "Doug",
+  "name_source": "generated",
+  "location": "Game Corner",
+  "unused": false,
+  "maps": [
+   "GameCorner"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,8": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 8,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_SAMMY",
+  "pc_index": 8,
+  "name": "Sammy",
+  "name_source": "generated",
+  "location": "Rocket Hideout B1F",
+  "unused": false,
+  "maps": [
+   "RocketHideoutB1F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,9": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 9,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_ROBBY",
+  "pc_index": 9,
+  "name": "Robby",
+  "name_source": "generated",
+  "location": "Rocket Hideout B1F",
+  "unused": false,
+  "maps": [
+   "RocketHideoutB1F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,10": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 10,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_GENE",
+  "pc_index": 10,
+  "name": "Gene",
+  "name_source": "generated",
+  "location": "Rocket Hideout B1F",
+  "unused": false,
+  "maps": [
+   "RocketHideoutB1F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,11": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 11,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_ANDY",
+  "pc_index": 11,
+  "name": "Andy",
+  "name_source": "generated",
+  "location": "Rocket Hideout B1F",
+  "unused": false,
+  "maps": [
+   "RocketHideoutB1F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,12": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 12,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_BRENT",
+  "pc_index": 12,
+  "name": "Brent",
+  "name_source": "generated",
+  "location": "Rocket Hideout B1F",
+  "unused": false,
+  "maps": [
+   "RocketHideoutB1F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,13": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 13,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_CHAD",
+  "pc_index": 13,
+  "name": "Chad",
+  "name_source": "generated",
+  "location": "Rocket Hideout B2F",
+  "unused": false,
+  "maps": [
+   "RocketHideoutB2F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,14": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 14,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_COREY",
+  "pc_index": 14,
+  "name": "Corey",
+  "name_source": "generated",
+  "location": "Rocket Hideout B3F",
+  "unused": false,
+  "maps": [
+   "RocketHideoutB3F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,15": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 15,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_DALE",
+  "pc_index": 15,
+  "name": "Dale",
+  "name_source": "generated",
+  "location": "Rocket Hideout B3F",
+  "unused": false,
+  "maps": [
+   "RocketHideoutB3F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,16": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 16,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_DEREK",
+  "pc_index": 16,
+  "name": "Derek",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "ROCKET,17": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 17,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_DREW",
+  "pc_index": 17,
+  "name": "Drew",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "ROCKET,18": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 18,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_EARL",
+  "pc_index": 18,
+  "name": "Earl",
+  "name_source": "generated",
+  "location": "Rocket Hideout B4F",
+  "unused": false,
+  "maps": [
+   "RocketHideoutB4F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,19": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 19,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_FLOYD",
+  "pc_index": 19,
+  "name": "Floyd",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "ROCKET,20": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 20,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_GLEN",
+  "pc_index": 20,
+  "name": "Glen",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "ROCKET,21": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 21,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_HANK",
+  "pc_index": 21,
+  "name": "Hank",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "ROCKET,22": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 22,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_IRA",
+  "pc_index": 22,
+  "name": "Ira",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "ROCKET,23": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 23,
+  "pc_class": "GRUNTM",
+  "pc_id": "JACK",
+  "pc_index": 23,
+  "name": "Jack",
+  "name_source": "generated",
+  "location": "Silph Co. 2F",
+  "unused": false,
+  "maps": [
+   "SilphCo2F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,24": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 24,
+  "pc_class": "GRUNTM",
+  "pc_id": "JEFF",
+  "pc_index": 24,
+  "name": "Jeff",
+  "name_source": "generated",
+  "location": "Silph Co. 2F",
+  "unused": false,
+  "maps": [
+   "SilphCo2F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,25": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 25,
+  "pc_class": "GRUNTM",
+  "pc_id": "KIRK",
+  "pc_index": 25,
+  "name": "Kirk",
+  "name_source": "generated",
+  "location": "Silph Co. 3F",
+  "unused": false,
+  "maps": [
+   "SilphCo3F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,26": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 26,
+  "pc_class": "GRUNTM",
+  "pc_id": "LANE",
+  "pc_index": 26,
+  "name": "Lane",
+  "name_source": "generated",
+  "location": "Silph Co. 4F",
+  "unused": false,
+  "maps": [
+   "SilphCo4F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,27": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 27,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_LOU",
+  "pc_index": 27,
+  "name": "Lou",
+  "name_source": "generated",
+  "location": "Silph Co. 4F",
+  "unused": false,
+  "maps": [
+   "SilphCo4F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,28": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 28,
+  "pc_class": "GRUNTM",
+  "pc_id": "MARCO",
+  "pc_index": 28,
+  "name": "Marco",
+  "name_source": "generated",
+  "location": "Silph Co. 5F",
+  "unused": false,
+  "maps": [
+   "SilphCo5F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,29": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 29,
+  "pc_class": "GRUNTM",
+  "pc_id": "MILO",
+  "pc_index": 29,
+  "name": "Milo",
+  "name_source": "generated",
+  "location": "Silph Co. 5F",
+  "unused": false,
+  "maps": [
+   "SilphCo5F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,30": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 30,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_NED",
+  "pc_index": 30,
+  "name": "Ned",
+  "name_source": "generated",
+  "location": "Silph Co. 6F",
+  "unused": false,
+  "maps": [
+   "SilphCo6F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,31": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 31,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_NOLAN",
+  "pc_index": 31,
+  "name": "Nolan",
+  "name_source": "generated",
+  "location": "Silph Co. 6F",
+  "unused": false,
+  "maps": [
+   "SilphCo6F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,32": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 32,
+  "pc_class": "GRUNTM",
+  "pc_id": "OTTO",
+  "pc_index": 32,
+  "name": "Otto",
+  "name_source": "generated",
+  "location": "Silph Co. 7F",
+  "unused": false,
+  "maps": [
+   "SilphCo7F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,33": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 33,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_PAUL",
+  "pc_index": 33,
+  "name": "Paul",
+  "name_source": "generated",
+  "location": "Silph Co. 7F",
+  "unused": false,
+  "maps": [
+   "SilphCo7F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,34": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 34,
+  "pc_class": "GRUNTM",
+  "pc_id": "QUINN",
+  "pc_index": 34,
+  "name": "Quinn",
+  "name_source": "generated",
+  "location": "Silph Co. 7F",
+  "unused": false,
+  "maps": [
+   "SilphCo7F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,35": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 35,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_RAY",
+  "pc_index": 35,
+  "name": "Ray",
+  "name_source": "generated",
+  "location": "Silph Co. 8F",
+  "unused": false,
+  "maps": [
+   "SilphCo8F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,36": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 36,
+  "pc_class": "GRUNTM",
+  "pc_id": "REED",
+  "pc_index": 36,
+  "name": "Reed",
+  "name_source": "generated",
+  "location": "Silph Co. 8F",
+  "unused": false,
+  "maps": [
+   "SilphCo8F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,37": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 37,
+  "pc_class": "GRUNTM",
+  "pc_id": "ROD",
+  "pc_index": 37,
+  "name": "Rod",
+  "name_source": "generated",
+  "location": "Silph Co. 9F",
+  "unused": false,
+  "maps": [
+   "SilphCo9F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,38": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 38,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_ROSS",
+  "pc_index": 38,
+  "name": "Ross",
+  "name_source": "generated",
+  "location": "Silph Co. 9F",
+  "unused": false,
+  "maps": [
+   "SilphCo9F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,39": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 39,
+  "pc_class": "GRUNTM",
+  "pc_id": "RUSS",
+  "pc_index": 39,
+  "name": "Russ",
+  "name_source": "generated",
+  "location": "Silph Co. 10F",
+  "unused": false,
+  "maps": [
+   "SilphCo10F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,40": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 40,
+  "pc_class": "GRUNTM",
+  "pc_id": "SETH",
+  "pc_index": 40,
+  "name": "Seth",
+  "name_source": "generated",
+  "location": "Silph Co. 11F",
+  "unused": false,
+  "maps": [
+   "SilphCo11F"
+  ],
+  "tr_moves": false
+ },
+ "ROCKET,41": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 41,
+  "pc_class": "GRUNTM",
+  "pc_id": "SHANE",
+  "pc_index": 41,
+  "name": "Shane",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "ROCKET,42": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 42,
+  "pc_class": "JESSIE_JAMES",
+  "pc_id": "JESSIE_JAMES_MT_MOON",
+  "pc_index": 1,
+  "name": "& James",
+  "name_source": "boss",
+  "location": "Mt. Moon B2F",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "ROCKET,43": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 43,
+  "pc_class": "JESSIE_JAMES",
+  "pc_id": "JESSIE_JAMES_HIDEOUT",
+  "pc_index": 2,
+  "name": "& James",
+  "name_source": "boss",
+  "location": "Rocket Hideout B4F",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "ROCKET,44": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 44,
+  "pc_class": "JESSIE_JAMES",
+  "pc_id": "JESSIE_JAMES_TOWER",
+  "pc_index": 3,
+  "name": "& James",
+  "name_source": "boss",
+  "location": "Pokémon Tower 7F",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "ROCKET,45": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 45,
+  "pc_class": "JESSIE_JAMES",
+  "pc_id": "JESSIE_JAMES_SILPH",
+  "pc_index": 4,
+  "name": "& James",
+  "name_source": "boss",
+  "location": "Silph Co. 11F",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "ROCKET,46": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 46,
+  "pc_class": "GRUNTM",
+  "pc_id": "STAN",
+  "pc_index": 42,
+  "name": "Stan",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "ROCKET,47": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 47,
+  "pc_class": "GRUNTM",
+  "pc_id": "GRUNTM_TED",
+  "pc_index": 43,
+  "name": "Ted",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "ROCKET,48": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 48,
+  "pc_class": "GRUNTM",
+  "pc_id": "TIM",
+  "pc_index": 44,
+  "name": "Tim",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "ROCKET,49": {
+  "yellow_class": "ROCKET",
+  "yellow_index": 49,
+  "pc_class": "GRUNTM",
+  "pc_id": "TONY",
+  "pc_index": 45,
+  "name": "Tony",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "COOLTRAINER_M,1": {
+  "yellow_class": "COOLTRAINER_M",
+  "yellow_index": 1,
+  "pc_class": "COOLTRAINERM",
+  "pc_id": "COOLTRAINERM_MITCH",
+  "pc_index": 1,
+  "name": "Mitch",
+  "name_source": "generated",
+  "location": "Viridian Gym",
+  "unused": false,
+  "maps": [
+   "ViridianGym"
+  ],
+  "tr_moves": false
+ },
+ "COOLTRAINER_M,2": {
+  "yellow_class": "COOLTRAINER_M",
+  "yellow_index": 2,
+  "pc_class": "COOLTRAINERM",
+  "pc_id": "COOLTRAINERM_NEIL",
+  "pc_index": 2,
+  "name": "Neil",
+  "name_source": "generated",
+  "location": "Victory Road 3F",
+  "unused": false,
+  "maps": [
+   "VictoryRoad3F"
+  ],
+  "tr_moves": false
+ },
+ "COOLTRAINER_M,3": {
+  "yellow_class": "COOLTRAINER_M",
+  "yellow_index": 3,
+  "pc_class": "COOLTRAINERM",
+  "pc_id": "COOLTRAINERM_ORSON",
+  "pc_index": 3,
+  "name": "Orson",
+  "name_source": "generated",
+  "location": "Victory Road 3F",
+  "unused": false,
+  "maps": [
+   "VictoryRoad3F"
+  ],
+  "tr_moves": false
+ },
+ "COOLTRAINER_M,4": {
+  "yellow_class": "COOLTRAINER_M",
+  "yellow_index": 4,
+  "pc_class": "COOLTRAINERM",
+  "pc_id": "COOLTRAINERM_PHIL",
+  "pc_index": 4,
+  "name": "Phil",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "COOLTRAINER_M,5": {
+  "yellow_class": "COOLTRAINER_M",
+  "yellow_index": 5,
+  "pc_class": "COOLTRAINERM",
+  "pc_id": "COOLTRAINERM_ROY",
+  "pc_index": 5,
+  "name": "Roy",
+  "name_source": "generated",
+  "location": "Victory Road 1F",
+  "unused": false,
+  "maps": [
+   "VictoryRoad1F"
+  ],
+  "tr_moves": false
+ },
+ "COOLTRAINER_M,6": {
+  "yellow_class": "COOLTRAINER_M",
+  "yellow_index": 6,
+  "pc_class": "COOLTRAINERM",
+  "pc_id": "COOLTRAINERM_SAM",
+  "pc_index": 6,
+  "name": "Sam",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "COOLTRAINER_M,7": {
+  "yellow_class": "COOLTRAINER_M",
+  "yellow_index": 7,
+  "pc_class": "COOLTRAINERM",
+  "pc_id": "COOLTRAINERM_TAD",
+  "pc_index": 7,
+  "name": "Tad",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "COOLTRAINER_M,8": {
+  "yellow_class": "COOLTRAINER_M",
+  "yellow_index": 8,
+  "pc_class": "COOLTRAINERM",
+  "pc_id": "COOLTRAINERM_UGO",
+  "pc_index": 8,
+  "name": "Ugo",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "COOLTRAINER_M,9": {
+  "yellow_class": "COOLTRAINER_M",
+  "yellow_index": 9,
+  "pc_class": "COOLTRAINERM",
+  "pc_id": "COOLTRAINERM_VAN",
+  "pc_index": 9,
+  "name": "Van",
+  "name_source": "generated",
+  "location": "Viridian Gym",
+  "unused": false,
+  "maps": [
+   "ViridianGym"
+  ],
+  "tr_moves": false
+ },
+ "COOLTRAINER_M,10": {
+  "yellow_class": "COOLTRAINER_M",
+  "yellow_index": 10,
+  "pc_class": "COOLTRAINERM",
+  "pc_id": "WADE",
+  "pc_index": 10,
+  "name": "Wade",
+  "name_source": "generated",
+  "location": "Viridian Gym",
+  "unused": false,
+  "maps": [
+   "ViridianGym"
+  ],
+  "tr_moves": false
+ },
+ "COOLTRAINER_F,1": {
+  "yellow_class": "COOLTRAINER_F",
+  "yellow_index": 1,
+  "pc_class": "COOLTRAINERF",
+  "pc_id": "VAL",
+  "pc_index": 1,
+  "name": "Val",
+  "name_source": "generated",
+  "location": "Celadon Gym",
+  "unused": false,
+  "maps": [
+   "CeladonGym"
+  ],
+  "tr_moves": false
+ },
+ "COOLTRAINER_F,2": {
+  "yellow_class": "COOLTRAINER_F",
+  "yellow_index": 2,
+  "pc_class": "COOLTRAINERF",
+  "pc_id": "BREE",
+  "pc_index": 2,
+  "name": "Bree",
+  "name_source": "generated",
+  "location": "Victory Road 3F",
+  "unused": false,
+  "maps": [
+   "VictoryRoad3F"
+  ],
+  "tr_moves": false
+ },
+ "COOLTRAINER_F,3": {
+  "yellow_class": "COOLTRAINER_F",
+  "yellow_index": 3,
+  "pc_class": "COOLTRAINERF",
+  "pc_id": "CLEO",
+  "pc_index": 3,
+  "name": "Cleo",
+  "name_source": "generated",
+  "location": "Victory Road 3F",
+  "unused": false,
+  "maps": [
+   "VictoryRoad3F"
+  ],
+  "tr_moves": false
+ },
+ "COOLTRAINER_F,4": {
+  "yellow_class": "COOLTRAINER_F",
+  "yellow_index": 4,
+  "pc_class": "COOLTRAINERF",
+  "pc_id": "DOT",
+  "pc_index": 4,
+  "name": "Dot",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "COOLTRAINER_F,5": {
+  "yellow_class": "COOLTRAINER_F",
+  "yellow_index": 5,
+  "pc_class": "COOLTRAINERF",
+  "pc_id": "EDIE",
+  "pc_index": 5,
+  "name": "Edie",
+  "name_source": "generated",
+  "location": "Victory Road 1F",
+  "unused": false,
+  "maps": [
+   "VictoryRoad1F"
+  ],
+  "tr_moves": false
+ },
+ "COOLTRAINER_F,6": {
+  "yellow_class": "COOLTRAINER_F",
+  "yellow_index": 6,
+  "pc_class": "COOLTRAINERF",
+  "pc_id": "COOLTRAINERF_FERN",
+  "pc_index": 6,
+  "name": "Fern",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "COOLTRAINER_F,7": {
+  "yellow_class": "COOLTRAINER_F",
+  "yellow_index": 7,
+  "pc_class": "COOLTRAINERF",
+  "pc_id": "COOLTRAINERF_GWEN",
+  "pc_index": 7,
+  "name": "Gwen",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "COOLTRAINER_F,8": {
+  "yellow_class": "COOLTRAINER_F",
+  "yellow_index": 8,
+  "pc_class": "COOLTRAINERF",
+  "pc_id": "COOLTRAINERF_HOLLY",
+  "pc_index": 8,
+  "name": "Holly",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "BRUNO,1": {
+  "yellow_class": "BRUNO",
+  "yellow_index": 1,
+  "pc_class": "BRUNO",
+  "pc_id": "1",
+  "pc_index": 1,
+  "name": "Bruno",
+  "name_source": "boss",
+  "location": "BrunosRoom",
+  "unused": false,
+  "maps": [
+   "BrunosRoom"
+  ],
+  "tr_moves": true
+ },
+ "BROCK,1": {
+  "yellow_class": "BROCK",
+  "yellow_index": 1,
+  "pc_class": "BROCK",
+  "pc_id": "1",
+  "pc_index": 1,
+  "name": "Brock",
+  "name_source": "boss",
+  "location": "PewterGym",
+  "unused": false,
+  "maps": [
+   "PewterGym"
+  ],
+  "tr_moves": true
+ },
+ "MISTY,1": {
+  "yellow_class": "MISTY",
+  "yellow_index": 1,
+  "pc_class": "MISTY",
+  "pc_id": "1",
+  "pc_index": 1,
+  "name": "Misty",
+  "name_source": "boss",
+  "location": "CeruleanGym",
+  "unused": false,
+  "maps": [
+   "CeruleanGym"
+  ],
+  "tr_moves": true
+ },
+ "LT_SURGE,1": {
+  "yellow_class": "LT_SURGE",
+  "yellow_index": 1,
+  "pc_class": "LT_SURGE",
+  "pc_id": "1",
+  "pc_index": 1,
+  "name": "Surge",
+  "name_source": "boss",
+  "location": "VermilionGym",
+  "unused": false,
+  "maps": [
+   "VermilionGym"
+  ],
+  "tr_moves": true
+ },
+ "ERIKA,1": {
+  "yellow_class": "ERIKA",
+  "yellow_index": 1,
+  "pc_class": "ERIKA",
+  "pc_id": "1",
+  "pc_index": 1,
+  "name": "Erika",
+  "name_source": "boss",
+  "location": "CeladonGym",
+  "unused": false,
+  "maps": [
+   "CeladonGym"
+  ],
+  "tr_moves": true
+ },
+ "KOGA,1": {
+  "yellow_class": "KOGA",
+  "yellow_index": 1,
+  "pc_class": "KOGA",
+  "pc_id": "1",
+  "pc_index": 1,
+  "name": "Koga",
+  "name_source": "boss",
+  "location": "FuchsiaGym",
+  "unused": false,
+  "maps": [
+   "FuchsiaGym"
+  ],
+  "tr_moves": true
+ },
+ "BLAINE,1": {
+  "yellow_class": "BLAINE",
+  "yellow_index": 1,
+  "pc_class": "BLAINE",
+  "pc_id": "1",
+  "pc_index": 1,
+  "name": "Blaine",
+  "name_source": "boss",
+  "location": "CinnabarGym",
+  "unused": false,
+  "maps": [
+   "CinnabarGym"
+  ],
+  "tr_moves": true
+ },
+ "SABRINA,1": {
+  "yellow_class": "SABRINA",
+  "yellow_index": 1,
+  "pc_class": "SABRINA",
+  "pc_id": "1",
+  "pc_index": 1,
+  "name": "Sabrina",
+  "name_source": "boss",
+  "location": "SaffronGym",
+  "unused": false,
+  "maps": [
+   "SaffronGym"
+  ],
+  "tr_moves": true
+ },
+ "GENTLEMAN,1": {
+  "yellow_class": "GENTLEMAN",
+  "yellow_index": 1,
+  "pc_class": "GENTLEMAN",
+  "pc_id": "GENTLEMAN_DEAN",
+  "pc_index": 1,
+  "name": "Dean",
+  "name_source": "generated",
+  "location": "SS Anne 1F Rooms",
+  "unused": false,
+  "maps": [
+   "SSAnne1FRooms"
+  ],
+  "tr_moves": false
+ },
+ "GENTLEMAN,2": {
+  "yellow_class": "GENTLEMAN",
+  "yellow_index": 2,
+  "pc_class": "GENTLEMAN",
+  "pc_id": "ELI",
+  "pc_index": 2,
+  "name": "Eli",
+  "name_source": "generated",
+  "location": "SS Anne 1F Rooms",
+  "unused": false,
+  "maps": [
+   "SSAnne1FRooms"
+  ],
+  "tr_moves": false
+ },
+ "GENTLEMAN,3": {
+  "yellow_class": "GENTLEMAN",
+  "yellow_index": 3,
+  "pc_class": "GENTLEMAN",
+  "pc_id": "GREGORY",
+  "pc_index": 3,
+  "name": "Gregory",
+  "name_source": "pc",
+  "location": "SS Anne 2F Rooms/Vermilion Gym",
+  "unused": false,
+  "maps": [
+   "SSAnne2FRooms",
+   "VermilionGym"
+  ],
+  "tr_moves": false
+ },
+ "GENTLEMAN,4": {
+  "yellow_class": "GENTLEMAN",
+  "yellow_index": 4,
+  "pc_class": "GENTLEMAN",
+  "pc_id": "GENTLEMAN_FRITZ",
+  "pc_index": 4,
+  "name": "Fritz",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "GENTLEMAN,5": {
+  "yellow_class": "GENTLEMAN",
+  "yellow_index": 5,
+  "pc_class": "GENTLEMAN",
+  "pc_id": "GUS",
+  "pc_index": 5,
+  "name": "Gus",
+  "name_source": "generated",
+  "location": "SS Anne 2F Rooms",
+  "unused": false,
+  "maps": [
+   "SSAnne2FRooms"
+  ],
+  "tr_moves": false
+ },
+ "RIVAL2,1": {
+  "yellow_class": "RIVAL2",
+  "yellow_index": 1,
+  "pc_class": "BLUE_RIVAL2",
+  "pc_id": "RIVAL2_SS_ANNE",
+  "pc_index": 1,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "SS Anne 2F",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "RIVAL2,2": {
+  "yellow_class": "RIVAL2",
+  "yellow_index": 2,
+  "pc_class": "BLUE_RIVAL2",
+  "pc_id": "RIVAL2_TOWER_JOLTEON",
+  "pc_index": 2,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Pokémon Tower 2F",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "RIVAL2,3": {
+  "yellow_class": "RIVAL2",
+  "yellow_index": 3,
+  "pc_class": "BLUE_RIVAL2",
+  "pc_id": "RIVAL2_TOWER_FLAREON",
+  "pc_index": 3,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Pokémon Tower 2F",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "RIVAL2,4": {
+  "yellow_class": "RIVAL2",
+  "yellow_index": 4,
+  "pc_class": "BLUE_RIVAL2",
+  "pc_id": "RIVAL2_TOWER_VAPOREON",
+  "pc_index": 4,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Pokémon Tower 2F",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "RIVAL2,5": {
+  "yellow_class": "RIVAL2",
+  "yellow_index": 5,
+  "pc_class": "BLUE_RIVAL2",
+  "pc_id": "RIVAL2_SILPH_JOLTEON",
+  "pc_index": 5,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Silph Co. 7F",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "RIVAL2,6": {
+  "yellow_class": "RIVAL2",
+  "yellow_index": 6,
+  "pc_class": "BLUE_RIVAL2",
+  "pc_id": "RIVAL2_SILPH_FLAREON",
+  "pc_index": 6,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Silph Co. 7F",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "RIVAL2,7": {
+  "yellow_class": "RIVAL2",
+  "yellow_index": 7,
+  "pc_class": "BLUE_RIVAL2",
+  "pc_id": "RIVAL2_SILPH_VAPOREON",
+  "pc_index": 7,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Silph Co. 7F",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "RIVAL2,8": {
+  "yellow_class": "RIVAL2",
+  "yellow_index": 8,
+  "pc_class": "BLUE_RIVAL2",
+  "pc_id": "RIVAL2_ROUTE22_JOLTEON",
+  "pc_index": 8,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Route 22",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "RIVAL2,9": {
+  "yellow_class": "RIVAL2",
+  "yellow_index": 9,
+  "pc_class": "BLUE_RIVAL2",
+  "pc_id": "RIVAL2_ROUTE22_FLAREON",
+  "pc_index": 9,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Route 22",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "RIVAL2,10": {
+  "yellow_class": "RIVAL2",
+  "yellow_index": 10,
+  "pc_class": "BLUE_RIVAL2",
+  "pc_id": "RIVAL2_ROUTE22_VAPOREON",
+  "pc_index": 10,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Route 22",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "RIVAL3,1": {
+  "yellow_class": "RIVAL3",
+  "yellow_index": 1,
+  "pc_class": "BLUE_CHAMPION",
+  "pc_id": "CHAMPION_JOLTEON",
+  "pc_index": 1,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Champion's Room",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "RIVAL3,2": {
+  "yellow_class": "RIVAL3",
+  "yellow_index": 2,
+  "pc_class": "BLUE_CHAMPION",
+  "pc_id": "CHAMPION_FLAREON",
+  "pc_index": 2,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Champion's Room",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "RIVAL3,3": {
+  "yellow_class": "RIVAL3",
+  "yellow_index": 3,
+  "pc_class": "BLUE_CHAMPION",
+  "pc_id": "CHAMPION_VAPOREON",
+  "pc_index": 3,
+  "name": "<RIVAL>",
+  "name_source": "boss",
+  "location": "Champion's Room",
+  "unused": false,
+  "maps": [],
+  "tr_moves": true
+ },
+ "LORELEI,1": {
+  "yellow_class": "LORELEI",
+  "yellow_index": 1,
+  "pc_class": "LORELEI",
+  "pc_id": "1",
+  "pc_index": 1,
+  "name": "Lorelei",
+  "name_source": "boss",
+  "location": "LoreleisRoom",
+  "unused": false,
+  "maps": [
+   "LoreleisRoom"
+  ],
+  "tr_moves": true
+ },
+ "CHANNELER,1": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 1,
+  "pc_class": "CHANNELER",
+  "pc_id": "CHANNELER_KATE",
+  "pc_index": 1,
+  "name": "Kate",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "CHANNELER,2": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 2,
+  "pc_class": "CHANNELER",
+  "pc_id": "CHANNELER_LILY",
+  "pc_index": 2,
+  "name": "Lily",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "CHANNELER,3": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 3,
+  "pc_class": "CHANNELER",
+  "pc_id": "CHANNELER_MONA",
+  "pc_index": 3,
+  "name": "Mona",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "CHANNELER,4": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 4,
+  "pc_class": "CHANNELER",
+  "pc_id": "CHANNELER_NORA",
+  "pc_index": 4,
+  "name": "Nora",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "CHANNELER,5": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 5,
+  "pc_class": "CHANNELER",
+  "pc_id": "CHANNELER_ORA",
+  "pc_index": 5,
+  "name": "Ora",
+  "name_source": "generated",
+  "location": "Pokémon Tower 3F",
+  "unused": false,
+  "maps": [
+   "PokemonTower3F"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,6": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 6,
+  "pc_class": "CHANNELER",
+  "pc_id": "CHANNELER_PIA",
+  "pc_index": 6,
+  "name": "Pia",
+  "name_source": "generated",
+  "location": "Pokémon Tower 3F",
+  "unused": false,
+  "maps": [
+   "PokemonTower3F"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,7": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 7,
+  "pc_class": "CHANNELER",
+  "pc_id": "CHANNELER_ROSE",
+  "pc_index": 7,
+  "name": "Rose",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "CHANNELER,8": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 8,
+  "pc_class": "CHANNELER",
+  "pc_id": "SKY",
+  "pc_index": 8,
+  "name": "Sky",
+  "name_source": "generated",
+  "location": "Pokémon Tower 3F",
+  "unused": false,
+  "maps": [
+   "PokemonTower3F"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,9": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 9,
+  "pc_class": "CHANNELER",
+  "pc_id": "CHANNELER_TARA",
+  "pc_index": 9,
+  "name": "Tara",
+  "name_source": "generated",
+  "location": "Pokémon Tower 4F",
+  "unused": false,
+  "maps": [
+   "PokemonTower4F"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,10": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 10,
+  "pc_class": "CHANNELER",
+  "pc_id": "UMA",
+  "pc_index": 10,
+  "name": "Uma",
+  "name_source": "generated",
+  "location": "Pokémon Tower 4F",
+  "unused": false,
+  "maps": [
+   "PokemonTower4F"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,11": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 11,
+  "pc_class": "CHANNELER",
+  "pc_id": "VIV",
+  "pc_index": 11,
+  "name": "Viv",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "CHANNELER,12": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 12,
+  "pc_class": "CHANNELER",
+  "pc_id": "WILLA",
+  "pc_index": 12,
+  "name": "Willa",
+  "name_source": "generated",
+  "location": "Pokémon Tower 4F",
+  "unused": false,
+  "maps": [
+   "PokemonTower4F"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,13": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 13,
+  "pc_class": "CHANNELER",
+  "pc_id": "ABBY",
+  "pc_index": 13,
+  "name": "Abby",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "CHANNELER,14": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 14,
+  "pc_class": "CHANNELER",
+  "pc_id": "BONNIE",
+  "pc_index": 14,
+  "name": "Bonnie",
+  "name_source": "generated",
+  "location": "Pokémon Tower 5F",
+  "unused": false,
+  "maps": [
+   "PokemonTower5F"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,15": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 15,
+  "pc_class": "CHANNELER",
+  "pc_id": "CELIA",
+  "pc_index": 15,
+  "name": "Celia",
+  "name_source": "generated",
+  "location": "Unused",
+  "unused": true,
+  "maps": [],
+  "tr_moves": false
+ },
+ "CHANNELER,16": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 16,
+  "pc_class": "CHANNELER",
+  "pc_id": "DAISY",
+  "pc_index": 16,
+  "name": "Daisy",
+  "name_source": "generated",
+  "location": "Pokémon Tower 5F",
+  "unused": false,
+  "maps": [
+   "PokemonTower5F"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,17": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 17,
+  "pc_class": "CHANNELER",
+  "pc_id": "ELSA",
+  "pc_index": 17,
+  "name": "Elsa",
+  "name_source": "generated",
+  "location": "Pokémon Tower 5F",
+  "unused": false,
+  "maps": [
+   "PokemonTower5F"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,18": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 18,
+  "pc_class": "CHANNELER",
+  "pc_id": "FLORA",
+  "pc_index": 18,
+  "name": "Flora",
+  "name_source": "generated",
+  "location": "Pokémon Tower 5F",
+  "unused": false,
+  "maps": [
+   "PokemonTower5F"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,19": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 19,
+  "pc_class": "CHANNELER",
+  "pc_id": "CHANNELER_GRACE",
+  "pc_index": 19,
+  "name": "Grace",
+  "name_source": "generated",
+  "location": "Pokémon Tower 6F",
+  "unused": false,
+  "maps": [
+   "PokemonTower6F"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,20": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 20,
+  "pc_class": "CHANNELER",
+  "pc_id": "HAZEL",
+  "pc_index": 20,
+  "name": "Hazel",
+  "name_source": "generated",
+  "location": "Pokémon Tower 6F",
+  "unused": false,
+  "maps": [
+   "PokemonTower6F"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,21": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 21,
+  "pc_class": "CHANNELER",
+  "pc_id": "IRENE",
+  "pc_index": 21,
+  "name": "Irene",
+  "name_source": "generated",
+  "location": "Pokémon Tower 6F",
+  "unused": false,
+  "maps": [
+   "PokemonTower6F"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,22": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 22,
+  "pc_class": "CHANNELER",
+  "pc_id": "JUNE",
+  "pc_index": 22,
+  "name": "June",
+  "name_source": "generated",
+  "location": "Saffron Gym",
+  "unused": false,
+  "maps": [
+   "SaffronGym"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,23": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 23,
+  "pc_class": "CHANNELER",
+  "pc_id": "CHANNELER_KARA",
+  "pc_index": 23,
+  "name": "Kara",
+  "name_source": "generated",
+  "location": "Saffron Gym",
+  "unused": false,
+  "maps": [
+   "SaffronGym"
+  ],
+  "tr_moves": false
+ },
+ "CHANNELER,24": {
+  "yellow_class": "CHANNELER",
+  "yellow_index": 24,
+  "pc_class": "CHANNELER",
+  "pc_id": "LARA",
+  "pc_index": 24,
+  "name": "Lara",
+  "name_source": "generated",
+  "location": "Saffron Gym",
+  "unused": false,
+  "maps": [
+   "SaffronGym"
+  ],
+  "tr_moves": false
+ },
+ "AGATHA,1": {
+  "yellow_class": "AGATHA",
+  "yellow_index": 1,
+  "pc_class": "AGATHA",
+  "pc_id": "1",
+  "pc_index": 1,
+  "name": "Agatha",
+  "name_source": "boss",
+  "location": "AgathasRoom",
+  "unused": false,
+  "maps": [
+   "AgathasRoom"
+  ],
+  "tr_moves": true
+ },
+ "LANCE,1": {
+  "yellow_class": "LANCE",
+  "yellow_index": 1,
+  "pc_class": "CHAMPION",
+  "pc_id": "1",
+  "pc_index": 1,
+  "name": "Lance",
+  "name_source": "boss",
+  "location": "LancesRoom",
+  "unused": false,
+  "maps": [
+   "LancesRoom"
+  ],
+  "tr_moves": true
+ }
+}
