@@ -61,7 +61,6 @@ StartMap:
 	ld hl, wMapStatus
 	ld bc, wMapStatusEnd - wMapStatus
 	rst ByteFill
-	farcall InitCallReceiveDelay
 	call ClearJoypad
 EnterMap:
 	call SetUpFiveStepWildEncounterCooldown

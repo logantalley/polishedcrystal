@@ -217,7 +217,6 @@ rept ((NUM_TMS + NUM_HMS) + 7) / 8 - 1
 endr
 	ld [hl], a
 
-	call LoadOrRegenerateLuckyIDNumber
 	call InitializeMagikarpHouse
 
 	xor a
@@ -299,32 +298,6 @@ InitializeWorld:
 	farcall SpawnPlayer
 	farcall InitializeStartDay
 	farjp InitializeEvents
-
-LoadOrRegenerateLuckyIDNumber:
-	ld a, BANK(sLuckyIDNumber)
-	call GetSRAMBank
-	ld a, [wCurDay]
-	inc a
-	ld b, a
-	ld a, [sLuckyNumberDay]
-	cp b
-	ld a, [sLuckyIDNumber + 1]
-	ld c, a
-	ld a, [sLuckyIDNumber]
-	jr z, .skip
-	ld a, b
-	ld [sLuckyNumberDay], a
-	call Random
-	ld c, a
-	call Random
-
-.skip
-	ld [wLuckyIDNumber], a
-	ld [sLuckyIDNumber], a
-	ld a, c
-	ld [wLuckyIDNumber + 1], a
-	ld [sLuckyIDNumber + 1], a
-	jmp CloseSRAM
 
 Continue:
 	farcall TryLoadSaveFile

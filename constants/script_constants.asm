@@ -64,18 +64,11 @@ DEF STRING_BUFFER_LENGTH EQU 19
 	const VAR_WEEKDAY          ; 09
 	const VAR_MAPGROUP         ; 0a
 	const VAR_MAPNUMBER        ; 0b
-	const VAR_UNOWNCOUNT       ; 0c
 	const VAR_ENVIRONMENT      ; 0d
 	const VAR_BOXSPACE         ; 0e
-	const VAR_CONTESTMINUTES   ; 0f
 	const VAR_XCOORD           ; 10
 	const VAR_YCOORD           ; 11
-	const VAR_SPECIALPHONECALL ; 12
-	const VAR_KURT_APRICORNS   ; 13
-	const VAR_CALLERID         ; 14
 	const VAR_BLUECARDBALANCE  ; 15
-	const VAR_BUENASPASSWORD   ; 16
-	const VAR_KENJI_BREAK      ; 17
 	const VAR_PKMN_JOURNALS    ; 18
 	const VAR_TRAINER_STARS    ; 19
 	const VAR_LANDMARK         ; 1a

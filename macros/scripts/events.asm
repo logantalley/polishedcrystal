@@ -221,7 +221,7 @@ ENDM
 ; Item-giving macros require a failure command, e.g.:
 ;   giveitem POTION, iffalsefwd .BagFull
 ;   verbosegiveitems POKE_BALL, 5, iffalse_endtext
-;   verbosegiveitemvar LEVEL_BALL, VAR_KURT_APRICORNS, iffalse_endtext
+;   verbosegiveitemvar POKE_BALL, VAR_PARTYCOUNT, iffalse_endtext
 ; Singular macros give one item; plural macros require a quantity.
 ; Use an _unsafe macro only when failure is handled later or deliberately
 ; allowed, and explain why at the call site.

@@ -438,28 +438,8 @@ AnimateTurbineTiles:
 INCBIN "gfx/tilesets/animations/turbine.2bpp"
 
 AnimateForestTreeTiles:
-	ld a, [wCelebiEvent]
-	bit CELEBIEVENT_FOREST_IS_RESTLESS_F, a
-	ret z
-
-	ld hl, sp + 0
-	ld b, h
-	ld c, l
-
-	; period 2, offset to 4 tiles (64 bytes)
-	ld a, [wTileAnimationTimer]
-	maskbits 2
-	swap a
-	add a
-	add a
-
-	add LOW(vTiles5 tile $44)
-	ld l, a
-	adc HIGH(vTiles5 tile $44)
-	sub l
-	ld h, a
-
-	jmp WriteFourTilesHLToDE
+; The restless-forest animation was tied to the Celebi event, which is gone.
+	ret
 
 AnimateFlowerTile:
 	ld hl, sp + 0

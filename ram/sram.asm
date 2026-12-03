@@ -6,8 +6,7 @@ sWritingBackup:: db ; 1 if we're saving, anything else if not.
 
 sRTCStatusFlags:: ds 8
 
-sLuckyNumberDay:: db
-sLuckyIDNumber:: dw
+	ds 3 ; unused (was the lucky number)
 
 
 SECTION "Save", SRAM
