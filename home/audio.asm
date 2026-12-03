@@ -135,15 +135,7 @@ PlayBikeMusic:
 	jr PlayMusic
 
 .get_bike_music
-	call RegionCheck
-	ld a, e
 	ld e, MUSIC_BICYCLE_RB
-	cp KANTO_REGION
-	ret z
-	ld e, MUSIC_BICYCLE_RSE
-	cp ORANGE_REGION
-	ret z
-	ld e, MUSIC_BICYCLE
 	ret
 
 PlayMusicAfterDelay::
@@ -429,15 +421,7 @@ GetPlayerStateMusic:
 	ret z
 	cp PLAYER_SURF
 	jmp nz, GetMapMusic
-	call RegionCheck
-	ld a, e
 	ld e, MUSIC_SURF_KANTO
-	cp KANTO_REGION
-	ret z
-	ld e, MUSIC_SURF_HOENN
-	cp ORANGE_REGION
-	ret z
-	ld e, MUSIC_SURF
 	ret
 
 CheckSFX::

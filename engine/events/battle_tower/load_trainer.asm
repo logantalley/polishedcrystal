@@ -443,7 +443,7 @@ BT_AppendOTMon:
 	ld [hli], a
 	ld a, BATTLETOWER_FORCED_LEVEL
 	ld [hli], a
-	ld a, BATTLE_TOWER
+	ld a, LANDMARK_EVENT
 	ld [hli], a
 
 	; Set EVs

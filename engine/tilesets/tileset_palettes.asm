@@ -121,27 +121,11 @@ LoadSpecialBGPalettes:
 PokeCenterSpecialCase:
 	ld hl, PokeCenterPalette
 	call LoadSpecialBGPalettes
-	; Shamouti has the default orange floors
-	call RegionCheck
-	ld a, e
-	cp ORANGE_REGION
-	jr z, .done
 	; Kanto has blue floors
 	ld hl, wBGPals1 palette PAL_BG_WATER
-	dec e ; KANTO_REGION?
-	jr z, .got_roof_pal
-	; Snowtop Mountain has brown floors
-	call GetWorldMapLocation
-	cp SNOWTOP_MOUNTAIN
-	ld hl, wBGPals1 palette PAL_BG_BROWN
-	jr z, .got_roof_pal
-	; Johto has red floors
-	ld hl, wBGPals1 palette PAL_BG_RED
-.got_roof_pal
 	ld de, wBGPals1 palette PAL_BG_ROOF
 	ld bc, 1 palettes
 	call FarCopyColorWRAM
-.done
 	scf
 	ret
 

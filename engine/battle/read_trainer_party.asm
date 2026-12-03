@@ -304,17 +304,7 @@ SetDynamicForm:
 	cp LOW(ARBOK)
 	ret nz
 
-	push bc
-	call RegionCheck
-	ld a, e
-	pop bc
-
-	and a
-	assert ARBOK_JOHTO_FORM == ARBOK_KANTO_FORM - 1
 	ld a, ARBOK_KANTO_FORM
-	jr nz, .got_arbok_form
-	dec a
-.got_arbok_form
 	or b
 	ld b, a
 	ret

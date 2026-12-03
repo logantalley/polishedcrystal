@@ -45,13 +45,7 @@ SpecialBGPalettes:
 	special_bg_pal map,      VIRIDIAN_FOREST,                  SINGLE,      RED,    5, ViridianForestPalette
 	special_bg_pal map,      CELADON_MANSION_ROOF,             TIMEWEATHER, GRAY,   7, CeladonMansionRoofPalette
 	special_bg_pal map,      CELADON_DEPT_STORE_ROOF,          TIMEWEATHER, GRAY,   7, CeladonMansionRoofPalette
-	special_bg_pal landmark, SPROUT_TOWER,                     SINGLE,      GREEN,  3, SproutTowerPalette
-	special_bg_pal landmark, WHIRL_ISLANDS,                    SINGLE,      GRAY,   6, WhirlIslandsPalette
-	special_bg_pal landmark, MT_MORTAR,                        SINGLE,      GRAY,   6, DarkCavePalette
-	special_bg_pal landmark, DARK_CAVE,                        SINGLE,      GRAY,   6, DarkCavePalette
 	special_bg_pal landmark, CERULEAN_CAVE,                    SINGLE,      GRAY,   7, CeruleanCavePalette
-	special_bg_pal landmark, DIM_CAVE,                         SINGLE,      GRAY,   6, DimCavePalette
-	special_bg_pal landmark, SCARY_CAVE,                       SINGLE,      GRAY,   6, ScaryCavePalette
 	special_bg_pal tileset,  TILESET_SHAMOUTI_ISLAND,          TIMEOFDAY,   RED,    5, ShamoutiIslandPalette
 	special_bg_pal tileset,  TILESET_VALENCIA_ISLAND,          TIMEOFDAY,   WATER,  1, ValenciaIslandPalette
 	special_bg_pal tileset,  TILESET_FARAWAY_ISLAND,           TIMEOFDAY,   GRAY,   7, FarawayIslandPalette
