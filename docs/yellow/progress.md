@@ -4,10 +4,12 @@
 
 | Track | Branch | Status |
 |---|---|---|
-| Importer: maps, events, text, wild data, flags | `yellow/importer` | started |
-| Tilesets: Gen 1 blocksets as PC tilesets | `yellow/tilesets` | started |
+| Importer: maps, events, text, wild data, flags | `yellow/importer` | merged (staged in `utils/yellow/out/`) |
+| Tilesets: Gen 1 blocksets as PC tilesets | `yellow/tilesets` | merged |
 | Cut Johto/Orange; Kanto-only engine; start in Pallet | `yellow/cut-johto` | started |
-| Trainers, species/items maps, KEP audit | `yellow/trainers` | started |
+| Trainers, species/items maps, KEP audit | `yellow/trainers` | merged (parties staged) |
+| Five missing key items | `yellow/key-items` | merged |
+| KEP overlap with PC | — | `docs/yellow/kep_overlap.md` |
 
 ## Later waves
 
