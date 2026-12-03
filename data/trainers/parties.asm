@@ -9411,3 +9411,50 @@ ReiGroup:
 	end_trainer
 
 ENDSECTION
+
+; FIREBREATHER_ASHES shares FirebreatherGroup
+	def_trainer_class FIREBREATHER_ASHES
+
+; Yellow classes: parties are staged in utils/yellow/out/parties.asm
+
+
+SECTION "JrTrainerMGroup", ROMX
+JrTrainerMGroup:
+
+	def_trainer_class JR_TRAINER_M
+
+
+SECTION "JrTrainerFGroup", ROMX
+JrTrainerFGroup:
+
+	def_trainer_class JR_TRAINER_F
+
+
+SECTION "ChannelerGroup", ROMX
+ChannelerGroup:
+
+	def_trainer_class CHANNELER
+
+
+SECTION "GamblerGroup", ROMX
+GamblerGroup:
+
+	def_trainer_class GAMBLER
+
+
+SECTION "BlueRival1Group", ROMX
+BlueRival1Group:
+
+	def_trainer_class BLUE_RIVAL1
+
+
+SECTION "BlueRival2Group", ROMX
+BlueRival2Group:
+
+	def_trainer_class BLUE_RIVAL2
+
+
+SECTION "BlueChampionGroup", ROMX
+BlueChampionGroup:
+
+	def_trainer_class BLUE_CHAMPION

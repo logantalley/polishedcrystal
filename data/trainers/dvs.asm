@@ -152,4 +152,11 @@ TrainerClassDVsAndPersonality:
 	db 252, PERFECT_DVS,   MALE   ; lawrence
 	db 252, $EE, $EE, $EE, FEMALE ; rei
 	db  48, $CC, $CC, $CC, MALE   ; firebreather ashes
+	db   8, $77, $77, $77, MALE   ; jr trainer m
+	db   8, $77, $77, $77, FEMALE ; jr trainer f
+	db  48, $CC, $CC, $CC, FEMALE ; channeler
+	db  48, $CC, $CC, $CC, MALE   ; gambler
+	db 144, PERFECT_DVS,   MALE   ; blue rival1
+	db 200, PERFECT_DVS,   MALE   ; blue rival2
+	db 252, PERFECT_DVS,   MALE   ; blue champion
 	assert_table_length NUM_TRAINER_CLASSES
