@@ -215,9 +215,9 @@
   "note": "regular item in PC"
  },
  "SECRET_KEY": {
-  "pc": null,
-  "kind": "missing",
-  "note": "PC lacks a Secret Key key item (Cinnabar Gym); add one or use an event flag"
+  "pc": "SECRET_KEY",
+  "kind": "key_item",
+  "note": "Yellow key item added to PC"
  },
  "ITEM_2C": {
   "pc": null,
@@ -225,9 +225,9 @@
   "note": "unused slot"
  },
  "BIKE_VOUCHER": {
-  "pc": null,
-  "kind": "missing",
-  "note": "PC lacks a Bike Voucher key item; add one or use an event flag"
+  "pc": "BIKE_VOUCHER",
+  "kind": "key_item",
+  "note": "Yellow key item added to PC"
  },
  "X_ACCURACY": {
   "pc": "X_ACCURACY",
@@ -320,9 +320,9 @@
   "note": ""
  },
  "GOLD_TEETH": {
-  "pc": null,
-  "kind": "missing",
-  "note": "PC lacks Gold Teeth (Safari Warden quest); add a key item or use an event flag"
+  "pc": "GOLD_TEETH",
+  "kind": "key_item",
+  "note": "Yellow key item added to PC"
  },
  "X_ATTACK": {
   "pc": "X_ATTACK",
@@ -350,9 +350,9 @@
   "note": ""
  },
  "OAKS_PARCEL": {
-  "pc": null,
-  "kind": "missing",
-  "note": "PC lacks Oak's Parcel; add a key item or use an event flag"
+  "pc": "OAKS_PARCEL",
+  "kind": "key_item",
+  "note": "Yellow key item added to PC"
  },
  "ITEMFINDER": {
   "pc": "ITEMFINDER",
@@ -365,9 +365,9 @@
   "note": "PC key item named \"SilphScope2\"; rename to Silph Scope"
  },
  "POKE_FLUTE": {
-  "pc": null,
-  "kind": "missing",
-  "note": "PC has no Poké Flute item (it is a radio channel there); add a key item"
+  "pc": "POKE_FLUTE",
+  "kind": "key_item",
+  "note": "Yellow key item added to PC; field use wakes a facing Snorlax via SpecialSnorlaxAwake (see engine/events/poke_flute.asm)"
  },
  "LIFT_KEY": {
   "pc": "LIFT_KEY",

@@ -293,6 +293,11 @@ KeyItemDescriptions:
 	dw HarshLureDesc
 	dw PotentLureDesc
 	dw MalignLureDesc
+	dw SecretKeyDesc
+	dw BikeVoucherDesc
+	dw GoldTeethDesc
+	dw OaksParcelDesc
+	dw PokeFluteDesc
 	dw ShinyCharmDesc
 	dw OvalCharmDesc
 	dw CatchCharmDesc
@@ -1659,6 +1664,31 @@ PotentLureDesc:
 MalignLureDesc:
 	text "A bottle with a"
 	next "malevolent odor."
+	done
+
+SecretKeyDesc:
+	text "The key to the"
+	next "Cinnabar Gym."
+	done
+
+BikeVoucherDesc:
+	text "Trade it in for a"
+	next "Bicycle."
+	done
+
+GoldTeethDesc:
+	text "Gold dentures lost"
+	next "by the Warden."
+	done
+
+OaksParcelDesc:
+	text "A parcel to be"
+	next "given to Prof.Oak."
+	done
+
+PokeFluteDesc:
+	text "A flute that wakes"
+	next "sleeping #mon."
 	done
 
 LiftKeyDesc:

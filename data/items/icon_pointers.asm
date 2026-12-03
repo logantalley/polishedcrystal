@@ -295,6 +295,11 @@ KeyItemIconPointers:
 	dba HarshLureIcon
 	dba PotentLureIcon
 	dba MalignLureIcon
+	dba SecretKeyIcon
+	dba BikeVoucherIcon
+	dba GoldTeethIcon
+	dba OaksParcelIcon
+	dba PokeFluteIcon
 	dba ShinyCharmIcon
 	dba OvalCharmIcon
 	dba CatchCharmIcon

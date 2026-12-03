@@ -947,7 +947,9 @@ wEnabledPlayerEvents::
 wScriptMode:: db
 wScriptRunning:: db
 
-	ds 3 ; unused
+wPokeFluteUsed:: db ; set by the Poké Flute, read by SpecialSnorlaxAwake
+
+	ds 2 ; unused
 
 wScriptStackSize:: db
 wScriptStack:: ds 3 * 12
