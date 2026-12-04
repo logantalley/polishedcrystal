@@ -29,7 +29,7 @@ Route22RivalBattleUpperScript:
 	checkevent EVENT_1ST_ROUTE22_RIVAL_BATTLE
 	iftruefwd .first
 	checkevent EVENT_2ND_ROUTE22_RIVAL_BATTLE
-	iftrue Route22SecondRivalUpperScript
+	iftruefwd Route22SecondRivalUpperScript
 	end
 
 .first
@@ -49,7 +49,7 @@ Route22RivalBattleLowerScript:
 	checkevent EVENT_1ST_ROUTE22_RIVAL_BATTLE
 	iftruefwd Route22FirstRivalLowerScript
 	checkevent EVENT_2ND_ROUTE22_RIVAL_BATTLE
-	iftrue Route22SecondRivalLowerScript
+	iftruefwd Route22SecondRivalLowerScript
 Route22NoBattleScript:
 	end
 
@@ -78,7 +78,10 @@ Route22FirstRivalBattleScript:
 	dontrestartmapmusic
 	reloadmapafterbattle
 	; won (a loss whites out). Yellow: Flareon becomes Jolteon if you beat him here
-	clearevent EVENT_RIVAL_STARTER_FLAREON
+	readmem wRivalStarter
+	ifnotequal RIVAL_STARTER_FLAREON, .keep_starter
+	loadmem wRivalStarter, RIVAL_STARTER_JOLTEON
+.keep_starter
 	setevent EVENT_BEAT_ROUTE22_RIVAL_1ST_BATTLE
 	showtext Route22RivalAfterBattleText1
 	playmusic MUSIC_LOOK_RIVAL_ALT_START_RBY
@@ -117,8 +120,8 @@ Route22SecondRivalBattleScript:
 	winlosstext Route22Rival2DefeatedText, Route22Rival2VictoryText
 	setlasttalked ROUTE22_RIVAL2
 	special YellowGetRivalStarter
-	ifequal RIVAL_STARTER_FLAREON, .flareon
-	ifequal RIVAL_STARTER_VAPOREON, .vaporeon
+	ifequalfwd RIVAL_STARTER_FLAREON, .flareon
+	ifequalfwd RIVAL_STARTER_VAPOREON, .vaporeon
 	loadtrainer BLUE_RIVAL2, RIVAL2_ROUTE22_JOLTEON
 	sjumpfwd .battle
 .flareon

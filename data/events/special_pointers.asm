@@ -127,3 +127,6 @@ SpecialsPointers::
 	add_special TakeItemFromMemWithQuantity
 	add_special YellowGetRivalStarter ; yellow area1
 	add_special YellowCountDexOwned ; yellow area1
+
+; Yellow
+	add_special YellowSpinnerArrow

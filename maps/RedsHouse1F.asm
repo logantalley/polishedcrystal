@@ -35,7 +35,7 @@ RedsHouse1FMomScript:
 
 RedsHouse1FTVScript:
 	readvar VAR_FACING
-	ifequal UP, .Movie
+	ifequalfwd UP, .Movie
 	jumptext RedsHouse1FTVWrongSideText
 
 .Movie:

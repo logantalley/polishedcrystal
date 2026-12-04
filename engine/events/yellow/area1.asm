@@ -1,31 +1,24 @@
 ; Yellow story helpers for area 1 (Pallet, Viridian, Pewter, Routes 1/2/22).
 
-; Yellow's wRivalStarter is kept in two event flags (no extra WRAM, no save
-; layout change):
-;   neither set                   -> RIVAL_STARTER_JOLTEON  (1)
-;   EVENT_RIVAL_STARTER_FLAREON   -> RIVAL_STARTER_FLAREON  (2)
-;   EVENT_RIVAL_STARTER_VAPOREON  -> RIVAL_STARTER_VAPOREON (3)
+; Yellow's wRivalStarter (ram/wramx.asm, saved with the game):
+;   RIVAL_STARTER_JOLTEON (1), RIVAL_STARTER_FLAREON (2), RIVAL_STARTER_VAPOREON (3)
 ; Oak's Lab: Blue takes Eevee (Jolteon); the lab battle sets Flareon (player
 ; won) or Vaporeon (player lost); beating Blue on Route 22 (1st battle) turns
-; Flareon back into Jolteon.
+; Flareon into Jolteon. Scripts may `readmem wRivalStarter` directly.
 ;
-; special YellowGetRivalStarter: hScriptVar = 1/2/3 as above, so a script can do
+; special YellowGetRivalStarter: hScriptVar = wRivalStarter, with an unset
+; value (0, before the lab) read as RIVAL_STARTER_JOLTEON:
 ;	special YellowGetRivalStarter
 ;	ifequal RIVAL_STARTER_FLAREON, .Flareon
 ;	ifequal RIVAL_STARTER_VAPOREON, .Vaporeon
 ; (RIVAL_STARTER_* are in constants/yellow_area1_constants.asm)
 
 YellowGetRivalStarter:
-	ld de, EVENT_RIVAL_STARTER_VAPOREON
-	ld b, CHECK_FLAG
-	call EventFlagAction
-	ld a, RIVAL_STARTER_VAPOREON
-	jr nz, .done
-	ld de, EVENT_RIVAL_STARTER_FLAREON
-	ld b, CHECK_FLAG
-	call EventFlagAction
-	ld a, RIVAL_STARTER_FLAREON
-	jr nz, .done
+	ld a, [wRivalStarter]
+	cp RIVAL_STARTER_FLAREON
+	jr z, .done
+	cp RIVAL_STARTER_VAPOREON
+	jr z, .done
 	ld a, RIVAL_STARTER_JOLTEON
 .done
 	ldh [hScriptVar], a

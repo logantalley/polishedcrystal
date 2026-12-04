@@ -56,7 +56,8 @@ PewterPokecenterJigglypuffScript:
 	; Yellow: Jigglypuff sings (TODO(pikachu): Pikachu falls asleep / stops following)
 	showtext PewterPokecenterJigglypuffText
 	playmusic MUSIC_JIGGLYPUFF_SONG
-	pause 300
+	pause 150
+	pause 150
 	special RestartMapMusic
 	end
 

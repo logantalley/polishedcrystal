@@ -108,9 +108,7 @@ OaksLabEeveePokeBallScript:
 	writetext OaksLabRivalTakesText5
 	waitbutton
 	closetext
-	; RIVAL_STARTER_JOLTEON: neither EVENT_RIVAL_STARTER_* flag is set
-	clearevent EVENT_RIVAL_STARTER_FLAREON
-	clearevent EVENT_RIVAL_STARTER_VAPOREON
+	loadmem wRivalStarter, RIVAL_STARTER_JOLTEON
 	readvar VAR_YCOORD
 	ifnotequal 4, .step_left
 	applymovement PLAYER, OaksLabPlayerWalksToOakMovement
@@ -137,7 +135,7 @@ OaksLabRivalChallengeScript:
 	playmusic MUSIC_LOOK_RIVAL_RBY
 	showtext OaksLabRivalIllTakeYouOnText
 	readvar VAR_XCOORD
-	ifequal 4, .left
+	ifequalfwd 4, .left
 	applymovement OAKSLAB_RIVAL, OaksLabRivalToPlayerRightMovement
 	sjumpfwd .battle
 .left
@@ -155,10 +153,10 @@ OaksLabRivalChallengeScript:
 	; Yellow: beat him here -> Flareon (Jolteon if you also win on Route 22);
 	; lose -> Vaporeon
 	iftruefwd .lost
-	setevent EVENT_RIVAL_STARTER_FLAREON
+	loadmem wRivalStarter, RIVAL_STARTER_FLAREON
 	sjumpfwd .after_battle
 .lost
-	setevent EVENT_RIVAL_STARTER_VAPOREON
+	loadmem wRivalStarter, RIVAL_STARTER_VAPOREON
 .after_battle
 	special HealParty
 	setevent EVENT_BATTLED_RIVAL_IN_OAKS_LAB
@@ -166,7 +164,7 @@ OaksLabRivalChallengeScript:
 	showtext OaksLabRivalSmellYouLaterText
 	playmusic MUSIC_LOOK_RIVAL_ALT_START_RBY
 	readvar VAR_XCOORD
-	ifequal 4, .exit_right
+	ifequalfwd 4, .exit_right
 	applyonemovement OAKSLAB_RIVAL, step_left
 	sjumpfwd .exit
 .exit_right

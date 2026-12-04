@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 f1ce5747df5c04287261c863cb2b3887e976c247 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 CeladonMansion3F_MapScriptHeader:
 	def_scene_scripts
 
@@ -20,10 +18,10 @@ CeladonMansion3F_MapScriptHeader:
 	bg_event  4,  9, BGEVENT_JUMPTEXT, CeladonMansion3FDevRoomSignText
 
 	def_object_events
-	object_event  0,  4, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMansion3FProgrammerTodoText, -1
-	object_event  3,  4, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMansion3FGraphicArtistText, -1
-	object_event  0,  7, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMansion3FWriterText, -1
-	object_event  2,  3, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMansion3FGameDesignerText, -1
+	object_event  0,  4, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonMansion3FProgrammerScript, -1
+	object_event  3,  4, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonMansion3FGraphicArtistScript, -1
+	object_event  0,  7, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonMansion3FWriterScript, -1
+	object_event  2,  3, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonMansion3FGameDesignerScript, -1
 
 	object_const_def
 	const CELADONMANSION3F_PROGRAMMER
@@ -31,10 +29,41 @@ CeladonMansion3F_MapScriptHeader:
 	const CELADONMANSION3F_WRITER
 	const CELADONMANSION3F_GAME_DESIGNER
 
-CeladonMansion3FProgrammerTodoText:
-	; TODO(yellow): placeholder; call CeladonMansion3_PokedexCount
-	text "…"
-	done
+; Yellow counts owned Pokémon against NUM_POKEMON - 1 (all but Mew): 150
+CeladonMansion3FProgrammerScript:
+	setval16 150
+	special CountCaught
+	iftrue_jumptextfaceplayer CeladonMansion3FProgrammerText2
+	jumptextfaceplayer CeladonMansion3FProgrammerText
+
+CeladonMansion3FWriterScript:
+	setval16 150
+	special CountCaught
+	iftrue_jumptextfaceplayer CeladonMansion3FWriterText2
+	jumptextfaceplayer CeladonMansion3FWriterText
+
+CeladonMansion3FGraphicArtistScript:
+	faceplayer
+	setval16 150
+	special CountCaught
+	iffalse_jumptext CeladonMansion3FGraphicArtistText
+	opentext
+	writetext CeladonMansion3FGraphicArtistText2
+	yesorno
+	iffalse_jumpopenedtext CeladonMansion3FGraphicArtistText5
+	special PrintDiploma
+	jumpopenedtext CeladonMansion3FGraphicArtistText4
+
+CeladonMansion3FGameDesignerScript:
+	faceplayer
+	setval16 150
+	special CountCaught
+	iffalse_jumptext CeladonMansion3FGameDesignerText
+	opentext
+	writetext CeladonMansion3FGameDesignerCompletedDexText
+	promptbutton
+	special Diploma
+	jumpopenedtext CeladonMansion3FGameDesignerCompletedDexText2
 
 CeladonMansion3FGraphicArtistText:
 	text "I'm the graphic"
@@ -145,8 +174,8 @@ CeladonMansion3FGameDesignerCompletedDexText:
 	line "You completed"
 	cont "your #Dex!"
 	cont "Congratulations!"
-	cont "...@"
-	text_end
+	cont "..."
+	done
 
 CeladonMansion3FGameDesignerCompletedDexText2:
 	text "Go show off your"

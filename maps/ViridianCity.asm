@@ -89,7 +89,7 @@ ViridianCityOldManInitialTrainingScript:
 	showtext ViridianCityOldManLosingMyTouchText
 	; TODO(pikachu): Yellow moves the following Pikachu out of the way here
 	readvar VAR_XCOORD
-	ifequal 19, .walk_down
+	ifequalfwd 19, .walk_down
 	applyonemovement VIRIDIANCITY_OLD_MAN2, step_right
 .walk_down
 	applymovement VIRIDIANCITY_OLD_MAN2, ViridianCityOldManLeavesMovement
