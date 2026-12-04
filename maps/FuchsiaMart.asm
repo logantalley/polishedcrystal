@@ -1,4 +1,3 @@
-; yellow-import: generated sha1 30701f9e6f02c404d77c5af4facf014f39d7be12 (edit freely; any edit keeps --apply from overwriting it)
 FuchsiaMart_MapScriptHeader:
 	def_scene_scripts
 
