@@ -76,13 +76,13 @@ SpecialNameRival:
 	ld b, $2 ; rival
 	ld de, wRivalName
 	farcall _NamingScreen
-	; default to "Silver"
+	; default to "Blue" (yellow)
 	ld hl, wRivalName
 	ld de, .DefaultRivalName
 	jmp InitName
 
 .DefaultRivalName:
-	rawchar "Silver@"
+	rawchar "Blue@"
 
 SpecialTrendyPhrase:
 	ld b, $3 ; trendy phrase

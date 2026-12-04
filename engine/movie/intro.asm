@@ -562,7 +562,7 @@ Scene_SuicuneRunsThenJumps_Setup:
 	depixel 13, 11, 4, 0
 	ld a, SPRITE_ANIM_INDEX_INTRO_SUICUNE
 	call InitSpriteAnimStruct
-	ld e, MUSIC_CRYSTAL_OPENING
+	ld e, MUSIC_YELLOW_INTRO
 	call PlayMusic
 	xor a
 	ld [wGlobalAnimXOffset], a
