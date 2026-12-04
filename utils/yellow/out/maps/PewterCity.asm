@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 72ca25c4d98fa9e89851799ea76d25345d0fd66c (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 6 item(s); see utils/yellow/README.md
 PewterCity_MapScriptHeader:
 	def_scene_scripts

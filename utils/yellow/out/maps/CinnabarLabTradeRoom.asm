@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 bd7dbb6e6fad066fd204232f14ac8247c352a534 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 CinnabarLabTradeRoom_MapScriptHeader:
 	def_scene_scripts

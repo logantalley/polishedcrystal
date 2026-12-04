@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 990bf47f1f60b521a6528054d22a628535974152 (edit freely; any edit keeps --apply from overwriting it)
 UndergroundPathRoute7_MapScriptHeader:
 	def_scene_scripts
 

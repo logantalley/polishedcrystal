@@ -21,6 +21,7 @@ sys.path.insert(0, str(HERE))
 
 from yellow_source import Yellow, parse_asm_blocks, split_args  # noqa: E402
 import text_convert as tc  # noqa: E402
+import live  # noqa: E402
 
 PC_ROOT = HERE.parent.parent
 
@@ -61,14 +62,13 @@ class PCInfo:
             f'TM_{m}' for m in re.findall(r'add_tm (\w+)', (self.root / 'constants/tmhm_constants.asm').read_text())} | {
             f'HM_{m}' for m in re.findall(r'add_hm (\w+)', (self.root / 'constants/tmhm_constants.asm').read_text())}
         self.species = consts('constants/pokemon_constants.asm')
-        self.events = consts('constants/event_flags.asm')
+        # PC's own flags (not the Yellow ones --apply merged in, tagged `; yellow`)
+        self.events = consts('constants/event_flags.asm', r'^\s*const (\w+)(?![^\n]*; yellow)')
         self.landmarks = consts('constants/landmark_constants.asm')
         self.trainer_classes = consts('constants/trainer_constants.asm', r'^\s*trainerclass (\w+)')
         self.charmap = tc.load_pc_charmap(self.root / 'constants/charmap.asm')
-        self.landmark_coords = {}
-        lm = (self.root / 'data/maps/landmarks.asm').read_text()
-        for x, y, name in re.findall(r'landmark\s+(-?\d+),\s*(-?\d+),\s*(\w+)Name', lm):
-            self.landmark_coords.setdefault(name, (int(x), int(y)))
+        tc.PC_RAM_LABELS = set(re.findall(r'^(\w+)::', '\n'.join(
+            p.read_text(encoding='utf-8') for p in (self.root / 'ram').glob('*.asm')), re.M))
         self.map_labels = set(re.findall(r'^(\w+)_MapScriptHeader:', '\n'.join(
             p.read_text(encoding='utf-8', errors='replace') for p in (self.root / 'maps').glob('*.asm')), re.M))
 
@@ -111,7 +111,6 @@ GROUPS = [
     ('PokemonMansion', ['POKEMON_MANSION']),
     ('VictoryRoad', ['VICTORY_ROAD']),
     ('CeruleanCave', ['CERULEAN_CAVE']),
-    ('Link', ['LINK']),
 ]
 
 # Fly destinations: Yellow fly map -> (PC spawn const, PC engine flypoint flag)
@@ -138,6 +137,33 @@ LANDMARK_CONST = {
     'RocketHQName': 'ROCKET_HQ',
     'SilphCoName': 'SILPH_CO',
 }
+
+# Landmarks in geographical order (PC's Kanto order) with their PC town-map
+# pixel coordinates (gfx/town_map/kanto.bin). Landmarks PC already had keep
+# PC's coordinates; Yellow-only ones sit beside their town or route.
+LANDMARKS = [
+    ('PALLET_TOWN', 52, 100), ('ROUTE_1', 52, 88), ('VIRIDIAN_CITY', 52, 76),
+    ('ROUTE_2', 52, 68), ('VIRIDIAN_FOREST', 52, 60), ('PEWTER_CITY', 52, 44),
+    ('ROUTE_3', 64, 44), ('MT_MOON', 76, 44), ('ROUTE_4', 92, 44),
+    ('CERULEAN_CITY', 108, 44), ('CERULEAN_CAVE', 100, 36), ('ROUTE_24', 108, 36),
+    ('ROUTE_25', 124, 28), ('SEA_COTTAGE', 140, 28), ('ROUTE_5', 108, 52),
+    ('UNDERGROUND_PATH', 114, 66), ('ROUTE_6', 108, 68), ('VERMILION_CITY', 108, 76),
+    ('SS_ANNE', 112, 84), ('DIGLETTS_CAVE', 116, 68), ('ROUTE_7', 96, 60),
+    ('ROUTE_8', 124, 60), ('ROUTE_9', 124, 44), ('ROUTE_10', 140, 52),
+    ('ROCK_TUNNEL', 140, 44), ('POWER_PLANT', 148, 52), ('LAVENDER_TOWN', 140, 60),
+    ('POKEMON_TOWER', 144, 60), ('CELADON_CITY', 84, 60), ('ROCKET_HQ', 88, 60),
+    ('SAFFRON_CITY', 108, 60), ('SILPH_CO', 112, 60), ('ROUTE_11', 124, 76),
+    ('ROUTE_12', 140, 76), ('ROUTE_13', 132, 92), ('ROUTE_14', 124, 100),
+    ('ROUTE_15', 108, 108), ('ROUTE_16', 68, 60), ('ROUTE_17', 76, 88),
+    ('ROUTE_18', 80, 108), ('FUCHSIA_CITY', 92, 108), ('SAFARI_ZONE', 92, 100),
+    ('ROUTE_19', 92, 120), ('ROUTE_20', 80, 132), ('SEAFOAM_ISLANDS', 68, 132),
+    ('CINNABAR_ISLAND', 52, 132), ('POKEMON_MANSION', 50, 130), ('ROUTE_21', 52, 116),
+    ('ROUTE_22', 40, 76), ('POKEMON_LEAGUE', 28, 76), ('ROUTE_23', 28, 64),
+    ('VICTORY_ROAD', 28, 52), ('INDIGO_PLATEAU', 28, 36),
+]
+
+# Yellow maps not imported: PC keeps its own link rooms
+SKIP_MAPS = ('TRADE_CENTER', 'COLOSSEUM')
 
 DEFAULT_SPECIES_FALLBACK = {
     'MR_MIME': 'MR__MIME',
@@ -192,6 +218,10 @@ DEFAULT_SCRIPT_TABLE = {'CheckFightingMapTrainers', 'DisplayEnemyTrainerTextAndS
 class Importer:
     def __init__(self, src, out, maps_dir):
         self.y = Yellow(src)
+        # Yellow's link rooms clash with PC's own (kept via live_config.json)
+        for c in SKIP_MAPS:
+            self.y.maps.pop(c, None)
+        self.live_config = load_json(Path(maps_dir) / 'live_config.json') or {}
         self.pc = PCInfo(PC_ROOT)
         self.out = Path(out)
         self.maps_dir = Path(maps_dir)
@@ -310,8 +340,6 @@ class Importer:
 
     # -- areas / groups -----------------------------------------------------
     def area_of(self, ym):
-        if ym.const in ('TRADE_CENTER', 'COLOSSEUM'):
-            return 'LINK'
         if ym.index < self.y.first_indoor:
             return ym.const
         g = ym.indoor_group
@@ -392,49 +420,25 @@ class Importer:
 
     # -- landmarks --------------------------------------------------------------
     def build_landmarks(self):
-        names = OrderedDict()   # label (e.g. PalletTownName) -> const
-        for x, y, lab in self.y.outdoor_entries:
-            names.setdefault(lab, None)
-        for g, (x, y, lab) in self.y.indoor_entries.items():
-            names.setdefault(lab, None)
-        self.landmarks = []      # (const, label, x, y, display)
-        seen = set()
+        """Landmarks in LANDMARKS order (one per Yellow town-map name)."""
         coords = {}
         for x, y, lab in self.y.outdoor_entries:
             coords.setdefault(lab, (x, y))
         for g, (x, y, lab) in self.y.indoor_entries.items():
             coords.setdefault(lab, (x, y))
-        # linear fit from Yellow town-map grid to PC landmark pixels, using
-        # landmarks that exist in both
-        pairs = []
-        for lab, (x, y) in coords.items():
+        by_const = {}
+        for lab in coords:
+            by_const[LANDMARK_CONST.get(lab, camel_to_const(lab[:-4]))] = lab
+        order = [c for c, _, _ in LANDMARKS]
+        assert set(order) == set(by_const), (set(order) ^ set(by_const))
+        self.landmarks = []      # (const, label, x, y, display, yellow grid xy)
+        for const, px, py in LANDMARKS:
+            lab = by_const[const]
             base = lab[:-4]
-            if base in self.pc.landmark_coords:
-                pairs.append(((x, y), self.pc.landmark_coords[base]))
-        def fit(i):
-            xs = [p[0][i] for p in pairs]
-            ys = [p[1][i] for p in pairs]
-            n = len(xs)
-            mx, my = sum(xs) / n, sum(ys) / n
-            var = sum((a - mx) ** 2 for a in xs) or 1
-            k = sum((a - mx) * (b - my) for a, b in zip(xs, ys)) / var
-            return k, my - k * mx
-        fx, fy = fit(0), fit(1)
-        for lab in names:
-            if lab in seen:
-                continue
-            seen.add(lab)
-            const = LANDMARK_CONST.get(lab, camel_to_const(lab[:-4]))
-            x, y = coords[lab]
-            base = lab[:-4]
-            if base in self.pc.landmark_coords:
-                px, py = self.pc.landmark_coords[base]
-            else:
-                px, py = round(fx[0] * x + fx[1]), round(fy[0] * y + fy[1])
             display = tc.recase(self.y.place_names.get(lab, base)).replace('#', 'Poké')
             if len(display) > 11 and ' ' in display:
                 display = display.replace(' ', '¯', 1)
-            self.landmarks.append((const, lab, px, py, display, (x, y)))
+            self.landmarks.append((const, lab, px, py, display, coords[lab]))
         self.landmark_of_label = {lab: const for const, lab, *_ in self.landmarks}
 
     def landmark(self, ym):
@@ -512,9 +516,9 @@ class Importer:
         if first == 'text_asm':
             hl = [a for c, a in body if c == 'ld' and a.startswith('hl,')]
             calls = [a.strip() for c, a in body if c in ('call', 'jp')]
-            if 'TalkToTrainer' in calls and hl:
+            if hl:
                 hdr = hl[0].split(',', 1)[1].strip()
-                if hdr in self.y.trainer_headers and len(body) <= 4:
+                if hdr in self.y.trainer_headers and len(body) <= 4 and self.talks_to_trainer(body):
                     return {'kind': 'trainer', 'header': hdr, 'body': body}
             pbody = self.print_only(label)
             if pbody is not None:
@@ -528,6 +532,18 @@ class Importer:
         fars = [a.strip() for c, a in body if c == 'text_far']
         single = fars[0] if len(fars) == 1 and all(c in ('text_far', 'text_end') for c, _ in body) else None
         return {'kind': 'text', 'res': res, 'body': body, 'far': single}
+
+    def talks_to_trainer(self, body):
+        """`text_asm; ld hl, <header>` then TalkToTrainer: called directly,
+        through a `jr`/`jp` to a shared tail that calls it, or by falling
+        through into that tail (the last trainer before the shared label)."""
+        rest = [(c, a.strip()) for c, a in body if c not in ('text_asm', 'ld')]
+        if ('call', 'TalkToTrainer') in rest or not rest:
+            return True
+        if len(rest) == 1 and rest[0][0] in ('jr', 'jp'):
+            tail = self.body_of(rest[0][1]) or []
+            return any(c == 'call' and a.strip() == 'TalkToTrainer' for c, a in tail)
+        return False
 
     def code_of(self, label):
         """Commands of a routine, excluding a leading text_asm."""
@@ -1052,6 +1068,7 @@ class MapGen:
         sp = self.y.script_pointers.get(self.name)
         if sp and not {lab for lab, _ in sp} <= DEFAULT_SCRIPT_TABLE:
             states = [c for lab, c in sp if lab not in DEFAULT_SCRIPT_TABLE]
+            self.imp.scene_maps.append(self.name)
             self.add_todo('map_script', f'{len(states)} script states',
                           ', '.join(s.replace(f'SCRIPT_{self.name.upper()}_', '') for s in states))
         coords = re.findall(r'dbmapcoord\s+(\d+),\s*(\d+)', self.y.script_text.get(self.name, ''))
@@ -1100,22 +1117,35 @@ class MapGen:
 
 # ---------------------------------------------------------------------------
 
+GEN = '; Generated by utils/yellow/import.py; do not edit (see utils/yellow/README.md, "Live build").'
+TEMPLATES = HERE / 'templates'
+
+
+def template(name):
+    return (TEMPLATES / name).read_text(encoding='utf-8').rstrip('\n')
+
+
+def write(out, rel, lines):
+    p = out / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    text = lines if isinstance(lines, str) else '\n'.join(lines).rstrip('\n') + '\n'
+    p.write_text(text, encoding='utf-8')
+
+
 def run(args):
     imp = Importer(args.yellow, args.out, args.maps_dir)
     y = imp.y
     out = imp.out
     if out.exists() and args.clean:
         # only remove what this importer writes: out/ also holds the
-        # trainers agent's files (trainer_index.json, parties.asm, ...)
-        for d in ('maps', 'constants', 'data'):
+        # trainers agent's files (trainer_index.json, ...), which it reads
+        for d in ('maps', 'constants', 'data', 'ram', 'gfx'):
             if (out / d).exists():
                 shutil.rmtree(out / d)
-        for f in ('report.json', 'TODO.md'):
+        for f in ('report.json', 'TODO.md', 'yellow_event_flags.asm'):
             if (out / f).exists():
                 (out / f).unlink()
     (out / 'maps').mkdir(parents=True, exist_ok=True)
-    for d in ('constants', 'data/maps', 'data/wild', 'data/events', 'data/items'):
-        (out / d).mkdir(parents=True, exist_ok=True)
 
     imp.build_groups()
     imp.resolve_last_map()
@@ -1125,17 +1155,16 @@ def run(args):
     imp.ablk_of = {}
     imp.trainer_flags = set()
     imp.consumed_texts = set()
+    imp.scene_maps = []
     imp.pc_reserved_labels = {'PickUpItemText', 'BoulderText', 'PokeCenterSignText', 'MartSignText'}
 
     # reserve labels emitted by maps in id order so naming is stable
     ordered = sorted(y.maps.values(), key=lambda m: m.index)
-    gens = {}
     per_map_flags = []
     for ym in ordered:
         g = MapGen(imp, ym)
         text = g.generate()
-        gens[ym.const] = g
-        (out / 'maps' / f'{ym.name}.asm').write_text(text, encoding='utf-8')
+        (out / 'maps' / f'{ym.name}.asm').write_text(live.mark_generated(text), encoding='utf-8')
         per_map_flags.append((ym, g.flags))
 
     write_blocks(imp, out)
@@ -1143,6 +1172,8 @@ def run(args):
     write_maps_tables(imp, out)
     write_attributes(imp, out)
     write_scripts_asm(imp, out)
+    write_scenes(imp, out)
+    write_roofs(imp, out)
     write_event_flags(imp, out, per_map_flags)
     write_landmarks(imp, out)
     write_wild(imp, out)
@@ -1151,7 +1182,17 @@ def run(args):
     if args.update_readme:
         update_readme(imp, report)
     print(json.dumps(report['counts'], indent=1, sort_keys=True))
+    if args.apply:
+        live.apply(imp, out, Path(args.apply), prune_flags=args.prune_pc_flags)
     return imp
+
+
+def extra_groups(imp):
+    return imp.live_config.get('extra_groups', [])
+
+
+def num_groups(imp):
+    return len(imp.groups) + len(extra_groups(imp))
 
 
 def write_blocks(imp, out):
@@ -1180,54 +1221,117 @@ def write_blocks(imp, out):
         key = (stem, patched)
         by_data.setdefault(key, []).append(ym)
     stems = Counter(stem for stem, _ in by_data)
-    lines = ['; Yellow map blocks (generated by utils/yellow/import.py)', '']
+    lines = [GEN, '; Yellow maps first, then the PC maps of utils/yellow/live_config.json.', '']
+    imp.ablk_files = []
     for (stem, data), ms in by_data.items():
         fname = stem if stems[stem] == 1 else ms[0].name
         (out / 'maps' / f'{fname}.ablk').write_bytes(data)
+        imp.ablk_files.append(fname)
         lines.append(f'SECTION "{ms[0].name}_BlockData", ROMX')
         for m in ms:
             lines.append(f'{m.name}_BlockData:')
             imp.ablk_of[m.name] = fname
         lines.append(f'\tINCBIN "maps/{fname}.ablk.lzp"')
         lines.append('')
-    (out / 'data/maps/blocks.asm').write_text('\n'.join(lines), encoding='utf-8')
+    for g in extra_groups(imp):
+        for m in g['maps']:
+            lines += [f'SECTION "{m["name"]}_BlockData", ROMX', f'{m["name"]}_BlockData:',
+                      f'\tINCBIN "maps/{m["ablk"]}.ablk.lzp"', '']
+    for lab, ablk in imp.live_config.get('extra_blocks', {}).items():
+        lines += [f'SECTION "{lab}", ROMX', f'{lab}:', f'\tINCBIN "maps/{ablk}.ablk.lzp"', '']
+    write(out, 'data/maps/blocks.asm', lines)
     imp.counts['ablk_files'] = len(by_data)
 
 
 def write_constants(imp, out):
-    lines = ['; Yellow map constants fragment (generated by utils/yellow/import.py)',
-             '; Replaces the map group list in constants/map_constants.asm.', '', '\tconst_def', '']
+    lines = [template('map_constants.head.asm'), GEN, '', '\tconst_def', '']
+    gi = 0
     for gi, (label, ms) in enumerate(imp.groups, 1):
         lines.append(f'\tnewgroup {"":52} ; {gi:2} ({label})')
         for mi, m in enumerate(ms, 1):
             lines.append(f'\tmap_const {m.const + ",":40} {pad(m.width)}, {pad(m.height)} ; {mi:2}')
         lines.append('')
-    lines.append(f'DEF NUM_MAP_GROUPS EQU const_value ; {len(imp.groups)}')
-    (out / 'constants/map_constants.asm').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    for g in extra_groups(imp):
+        gi += 1
+        lines.append(f'\tnewgroup {"":52} ; {gi:2} ({g["label"]}, PC)')
+        for mi, m in enumerate(g['maps'], 1):
+            lines.append(f'\tmap_const {m["const"] + ",":40} {pad(m["width"])}, {pad(m["height"])} ; {mi:2}')
+        lines.append('')
+    lines.append(f'DEF NUM_MAP_GROUPS EQU const_value ; {gi}')
+    write(out, 'constants/map_constants.asm', lines)
     imp.counts['map_groups'] = len(imp.groups)
     imp.counts['maps'] = sum(len(ms) for _, ms in imp.groups)
-    # roofs fragment: Yellow's town roof colours (tileset_info.json) per group
-    info = load_json(imp.maps_dir / 'tileset_info.json') or {}
-    by_idx = info.get('roof_palette_by_yellow_map_index', [])
-    rl = ['MapGroupRoofs:', '; entries correspond to map groups', '; values are indexes for LoadMapGroupRoof.Roofs',
-          '; TODO(yellow): add ROOF_* entries for the Yellow town roofs named below',
-          '; (RGB values in utils/yellow/tileset_info.json roof_colors).',
+
+
+def roof_of_group(imp, ms):
+    """Yellow town roof palette name for a group (tileset_info.json)."""
+    by_idx = imp.tileset_info.get('roof_palette_by_yellow_map_index', [])
+    outdoor = [m for m in ms if m.index < len(by_idx)]
+    return by_idx[outdoor[0].index] if outdoor else None
+
+
+def write_roofs(imp, out):
+    """MapGroupRoofs (roof tile graphics) and the per-group roof colours.
+
+    The GEN1 tilesets come after NO_ROOF_TILESETS, so no roof graphics are
+    loaded (-1 for every group). Their roof colours (palette slot ROOF, colours
+    1-2 outdoors) come from gfx/tilesets/roofs.pal by map group: Yellow's town
+    colour for morn/day, darkened for nite/eve, greyed for overcast."""
+    rl = ['MapGroupRoofs:', GEN, '; entries correspond to map groups',
+          '; values are indexes for LoadMapGroupRoof.Roofs',
+          '; GEN1 tilesets load no roof graphics; roof colours are in gfx/tilesets/roofs.pal.',
           '\ttable_width 1', '\tdb -1             ; 0']
+    names = ['N/A']
     for gi, (label, ms) in enumerate(imp.groups, 1):
-        outdoor = [m for m in ms if m.index < len(by_idx)]
-        roof = by_idx[outdoor[0].index] if outdoor else None
-        rl.append(f'\tdb -1             ; {gi} ({label})' + (f' Yellow {roof}' if roof else ''))
+        roof = roof_of_group(imp, ms)
+        names.append(roof or 'N/A')
+        rl.append(f'\tdb -1             ; {gi} ({label})' + (f' {roof}' if roof else ''))
+    gi = len(imp.groups)
+    for g in extra_groups(imp):
+        gi += 1
+        names.append(g.get('roof', 'N/A'))
+        rl.append(f'\tdb -1             ; {gi} ({g["label"]}, PC)')
     rl.append('\tassert_table_length NUM_MAP_GROUPS + 1')
-    (out / 'data/maps/roofs.asm').write_text('\n'.join(rl) + '\n', encoding='utf-8')
+    write(out, 'data/maps/roofs.asm', rl)
+
+    colors = imp.tileset_info.get('roof_colors', {})
+
+    def clamp(v):
+        return max(0, min(31, round(v)))
+
+    def row(name, kind):
+        c = colors.get(name)
+        if not c:
+            c = [[21, 21, 21], [11, 11, 11]] if kind == 'normal' else [[16, 16, 16], [8, 8, 8]]
+            c = [c[0], c[1]]
+            day = nite = eve = c
+        elif kind == 'normal':
+            day = c
+            nite = [[clamp(v * 0.55) for v in rgb] for rgb in c]
+            eve = [[clamp(v * 0.8) for v in rgb] for rgb in c]
+        else:  # overcast: towards grey, darker
+            day = [[clamp(v * 0.45 + 4) for v in rgb] for rgb in c]
+            nite = [[clamp(v * 0.3 + 2) for v in rgb] for rgb in c]
+            eve = [[clamp(v * 0.4 + 3) for v in rgb] for rgb in c]
+        f = lambda pair: ', '.join(','.join(f'{v:02}' for v in rgb) for rgb in pair)  # noqa: E731
+        return f'\tRGB  {f(day)},  {f(nite)},  {f(eve)}  ; {name}'
+    for fname, kind in (('roofs.pal', 'normal'), ('roofs_overcast.pal', 'overcast')):
+        pl = [GEN.replace('.asm', '.pal'), 'if !DEF(MONOCHROME)',
+              ';            morn/day,            nite,                eve']
+        pl += [row(n, kind) for n in names]
+        pl += ['else', 'rept NUM_MAP_GROUPS + 1', '\tMONOCHROME_RGB_TWO', '\tMONOCHROME_RGB_TWO_NIGHT',
+               '\tMONOCHROME_RGB_TWO_EVE', 'endr', 'endc']
+        write(out, f'gfx/tilesets/{fname}', pl)
 
 
 def write_maps_tables(imp, out):
-    lines = ['; Yellow map headers (generated by utils/yellow/import.py)', '', 'MapGroupPointers::',
+    lines = [template('maps.head.asm'), GEN, '', 'MapGroupPointers::',
              '; pointers to the first map header of each map group', '\ttable_width 2']
-    for gi in range(1, len(imp.groups) + 1):
+    for gi in range(1, num_groups(imp) + 1):
         lines.append(f'\tdw MapGroup{gi}')
     lines.append('\tassert_table_length NUM_MAP_GROUPS')
     imp.map_env = {}
+    gi = 0
     for gi, (label, ms) in enumerate(imp.groups, 1):
         lines += ['', f'MapGroup{gi}: ; {label}']
         for m in ms:
@@ -1235,14 +1339,18 @@ def write_maps_tables(imp, out):
             imp.map_env[m.const] = env
             sign = imp.sign(m, env)
             phone = 1 if env in ('CAVE', 'DUNGEON') else 0
-            no_stitch = ''
             lines.append(f'\tmap {m.name}, {imp.tileset(m.tileset)}, {env}, {sign}, {imp.landmark(m)}, '
-                         f'{imp.music(m.const)}, {phone}, {imp.palette(env, m)}{no_stitch}')
-    (out / 'data/maps/maps.asm').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+                         f'{imp.music(m.const)}, {phone}, {imp.palette(env, m)}')
+    for g in extra_groups(imp):
+        gi += 1
+        lines += ['', f'MapGroup{gi}: ; {g["label"]} (PC)']
+        for m in g['maps']:
+            lines.append(f'\tmap {m["name"]}, {m["header"]}')
+    write(out, 'data/maps/maps.asm', lines)
 
 
 def write_attributes(imp, out):
-    lines = ['; Yellow map attributes (generated by utils/yellow/import.py)',
+    lines = [template('attributes.head.asm'), GEN,
              "; Connection offsets are copied unchanged: Yellow's and PC's `connection`",
              '; macros take the same (direction, Name, CONST, offset-in-blocks) arguments.', '']
     n = 0
@@ -1253,12 +1361,15 @@ def write_attributes(imp, out):
                 lines.append(f'\tconnection {c.direction}, {c.name}, {c.const}, {c.offset}')
                 n += 1
             lines.append('')
-    (out / 'data/maps/attributes.asm').write_text('\n'.join(lines), encoding='utf-8')
+    for g in extra_groups(imp):
+        for m in g['maps']:
+            lines.append(f'\tmap_attributes {m["name"]}, {m["const"]}, {m["border"]}')
+    write(out, 'data/maps/attributes.asm', lines)
     imp.counts['connections'] = n
 
 
 def write_scripts_asm(imp, out):
-    lines = ['; Yellow map scripts (generated by utils/yellow/import.py)', '']
+    lines = [GEN, '']
     budget = 11000
     for gi, (label, ms) in enumerate(imp.groups, 1):
         part, size, chunk = 1, 0, []
@@ -1282,34 +1393,63 @@ def write_scripts_asm(imp, out):
             chunk.append(m)
             size += est
         flush()
-    (out / 'data/maps/scripts.asm').write_text('\n'.join(lines), encoding='utf-8')
+    for g in extra_groups(imp):
+        lines += [f'SECTION "PC {g["label"]} Scripts", ROMX', '']
+        lines += [f'INCLUDE "maps/{m["name"]}.asm"' for m in g['maps']]
+        lines.append('')
+    write(out, 'data/maps/scripts.asm', lines)
 
 
-def estimate_size(path):
-    """Rough uncompressed byte size of a generated map file."""
-    n = 0
-    for line in path.read_text(encoding='utf-8').splitlines():
-        s = line.strip()
-        m = re.match(r'(text|line|cont|para|next)\s+"(.*)"', s)
-        if m:
-            n += len(m.group(2)) + 1
-        elif s.startswith(('object_event', 'itemball_event', 'tmhmball_event', 'keyitemball_event', 'pokemon_event')):
-            n += 13
-        elif s.startswith(('warp_event', 'bg_event')):
-            n += 5
-        elif s and not s.startswith(';') and not s.endswith(':'):
-            n += 3
-    return n
+def write_scenes(imp, out):
+    """Scene variables: one WRAM byte per map that has scene scripts.
+
+    Maps get one automatically when their Yellow script has story states
+    (imp.scene_maps); live_config.json `scene_maps` adds more, `extra_groups`
+    maps carry their own. The bytes live in a fixed-size block so adding one
+    does not move the rest of the save."""
+    cfg = imp.live_config
+    entries = []   # (map const, wram label)
+    seen = set()
+    by_name = {m.name: m for m in imp.y.maps.values()}
+    names = list(imp.scene_maps) + [n for n in cfg.get('scene_maps', []) if n not in imp.scene_maps]
+    for n in names:
+        assert n in by_name, f'live_config.json scene_maps: unknown map {n}'
+        entries.append((by_name[n].const, f'w{n}SceneID'))
+    for g in extra_groups(imp):
+        for m in g['maps']:
+            if m.get('scene'):
+                entries.append((m['const'], m['scene']))
+    sl = ['MACRO scene_var', '; db group, map', '; dw address', '\tmap_id \\1', '\tdw \\2', 'ENDM', '', GEN,
+          '; Add a scene byte for a map: list it in utils/yellow/live_config.json',
+          '; `scene_maps` and re-run the importer with --apply.', '', 'MapScenes::']
+    rl = [GEN, '; map scene bytes (see data/maps/scenes.asm)', 'wMapSceneIDs::']
+    for const, lab in entries:
+        sl.append(f'\tscene_var {const + ",":36} {lab}')
+        if lab not in seen:
+            rl.append(f'{lab}:: db')
+            seen.add(lab)
+    sl.append('\tdb -1')
+    size = cfg.get('scene_bytes', 96)
+    assert len(seen) <= size, f'{len(seen)} scene bytes > scene_bytes {size} in live_config.json'
+    rl += [f'\tds {size} - (@ - wMapSceneIDs) ; free scene bytes', 'wMapSceneIDsEnd::']
+    write(out, 'data/maps/scenes.asm', sl)
+    write(out, 'ram/map_scenes.asm', rl)
+    imp.counts['scene_vars'] = len(seen)
 
 
 def write_event_flags(imp, out, per_map_flags):
+    """Yellow's flags as a list; --apply merges them into the live
+    constants/event_flags.asm (free const_skip slots, tagged `; yellow`)."""
     y = imp.y
     collide = sorted(set(y.events) & imp.pc.events)
-    lines = ['; Yellow event flags fragment (generated by utils/yellow/import.py)', '',
+    lines = ['; Yellow event flags (generated by utils/yellow/import.py).',
+             '; --apply merges these into constants/event_flags.asm.', '',
              f'; Yellow EVENT_* constants ({len(y.events)}), names kept; Yellow const_skip/const_next',
              '; gaps are dropped.']
+    imp.yellow_flags = []
     for e in y.events:
         lines.append(f'\tconst {e}' + (' ; also defined in PC' if e in imp.pc.events else ''))
+        imp.yellow_flags.append(e)
     lines += ['', '; Generated: item balls, hidden items, toggleable objects, static mons.',
               '; Toggle flags: set = object hidden (PC object_event semantics).']
     gen = 0
@@ -1319,12 +1459,12 @@ def write_event_flags(imp, out, per_map_flags):
         lines.append(f'; {ym.name}')
         for flag, comment in flags:
             lines.append(f'\tconst {flag} ; {comment}')
+            imp.yellow_flags.append(flag)
             gen += 1
-    (out / 'constants/event_flags.asm').write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    init = ['; Event flags to set when a new game starts (Yellow toggleable objects that',
-            '; start hidden). Wave 2: merge into the new-game event init list.', '']
-    init += [f'\tsetevent {f}' for f in imp.init_set_events]
-    (out / 'data/events/init_events.asm').write_text('\n'.join(init) + '\n', encoding='utf-8')
+    write(out, 'yellow_event_flags.asm', lines)
+    init = [GEN, '; Yellow toggleable objects that start hidden (included in InitialEvents).']
+    init += [f'\tdw {f}' for f in imp.init_set_events]
+    write(out, 'data/events/yellow_initial_events.asm', init)
     imp.counts['event_flags_yellow'] = len(y.events)
     imp.counts['event_flags_generated'] = gen
     imp.counts['event_flags_total'] = len(y.events) + gen
@@ -1332,42 +1472,55 @@ def write_event_flags(imp, out, per_map_flags):
     imp.event_collisions = collide
 
 
+# PC's SPAWN_* and FLY_* orders (constants/map_data_constants.asm and the
+# ENGINE_FLYPOINT_* flags depend on them)
+SPAWN_ORDER = ['SPAWN_PALLET', 'SPAWN_VIRIDIAN', 'SPAWN_PEWTER', 'SPAWN_MT_MOON', 'SPAWN_CERULEAN',
+               'SPAWN_ROCK_TUNNEL', 'SPAWN_VERMILION', 'SPAWN_LAVENDER', 'SPAWN_SAFFRON', 'SPAWN_CELADON',
+               'SPAWN_FUCHSIA', 'SPAWN_CINNABAR', 'SPAWN_INDIGO']
+FLY_ORDER = ['SPAWN_PALLET', 'SPAWN_VIRIDIAN', 'SPAWN_PEWTER', 'SPAWN_MT_MOON', 'SPAWN_CERULEAN',
+             'SPAWN_VERMILION', 'SPAWN_ROCK_TUNNEL', 'SPAWN_LAVENDER', 'SPAWN_CELADON', 'SPAWN_SAFFRON',
+             'SPAWN_FUCHSIA', 'SPAWN_CINNABAR', 'SPAWN_INDIGO']
+FLY_LANDMARK = {'ROUTE_4': 'MT_MOON', 'ROUTE_10': 'ROCK_TUNNEL'}
+
+
 def write_landmarks(imp, out):
-    y = imp.y
-    lc = ['; Kanto landmarks from Yellow town map (generated by utils/yellow/import.py)', '',
-          '\tconst_def', '\tconst SPECIAL_MAP       ; 00']
+    lc = ['; Landmarks indexes (see data/maps/landmarks.asm)', GEN, '',
+          '\tconst_def', '\tconst SPECIAL_MAP        ; 00', 'DEF KANTO_LANDMARK EQU const_value']
     for i, (const, lab, px, py, disp, yxy) in enumerate(imp.landmarks, 1):
-        lc.append(f'\tconst {const:20} ; {i:02x}')
-    lc.append('DEF NUM_LANDMARKS EQU const_value')
-    (out / 'constants/landmark_constants.asm').write_text('\n'.join(lc) + '\n', encoding='utf-8')
-    ld = ['; Landmarks (generated). x/y: PC town map pixels; reused from PC where the',
-          "; landmark already exists, else linearly mapped from Yellow's 16x16 grid.", '',
+        lc.append(f'\tconst {const:18} ; {i:02x}')
+    lc += ['DEF NUM_LANDMARKS EQU const_value', template('landmark_constants.tail.asm')]
+    write(out, 'constants/landmark_constants.asm', lc)
+    ld = [template('landmarks.head.asm'), '', GEN,
+          '; x, y: pixels on the Kanto town map (gfx/town_map/kanto.bin); see LANDMARKS in import.py.', '',
           'Landmarks:', '\ttable_width 4', '\tlandmark  -8, -16, SpecialMapName']
     for const, lab, px, py, disp, (yx, yy) in imp.landmarks:
-        ld.append(f'\tlandmark {px:3}, {py:3}, {lab} ; yellow grid ({yx}, {yy})')
-    ld += ['\tassert_table_length NUM_LANDMARKS', '', 'SpecialMapName: rawchar "Special@"']
+        ld.append(f'\tlandmark {px:3}, {py:3}, {lab} ; Yellow town map ({yx}, {yy})')
+    ld += ['\tassert_table_length NUM_LANDMARKS', '', 'SpecialMapName:        rawchar "?@"']
     for const, lab, px, py, disp, _ in imp.landmarks:
         ld.append(f'{lab + ":":22} rawchar "{disp}@"')
-    (out / 'data/maps/landmarks.asm').write_text('\n'.join(ld) + '\n', encoding='utf-8')
+    write(out, 'data/maps/landmarks.asm', ld)
     # spawn points and fly points
-    sp = ['; Kanto spawn points from Yellow fly warps (generated)', '; x, y as in Yellow special_warps.asm', '',
+    warps = {FLY[mc][0]: (mc, x, yy) for mc, x, yy in imp.y.fly_warps}
+    assert set(warps) == set(SPAWN_ORDER), set(warps) ^ set(SPAWN_ORDER)
+    hx, hy = imp.y.new_game_warp if hasattr(imp.y, 'new_game_warp') else (3, 6)
+    sp = ['MACRO spawn', '; map, x, y', '\tmap_id \\1', '\tdb \\2, \\3', 'ENDM', '', GEN,
+          "; Yellow's fly warps (data/maps/special_warps.asm) in PC's SPAWN_* order.", '',
           'SpawnPoints:', '; entries correspond to SPAWN_* constants', '\ttable_width 4', '',
-          '\tspawn REDS_HOUSE_2F,             3,  6 ; SPAWN_HOME (Yellow NewGameWarp)']
-    fp = ['; Kanto fly points (generated)', 'Flypoints:', '\t; landmark, spawn point']
-    sc = ['; SpawnPoints indexes (generated)', '\tconst_def', '\tconst SPAWN_HOME']
-    for mc, x, yy in y.fly_warps:
-        spawn = FLY[mc][0]
+          f'\tspawn REDS_HOUSE_2F,             {pad(hx)}, {pad(hy)} ; SPAWN_HOME (Yellow NewGameWarp)', '']
+    for spawn in SPAWN_ORDER:
+        mc, x, yy = warps[spawn]
         sp.append(f'\tspawn {mc + ",":26} {pad(x)}, {pad(yy)} ; {spawn}')
-        fp.append(f'\tdb {imp.landmark(y.maps[mc]) + ",":20} {spawn}')
-        sc.append(f'\tconst {spawn}')
-    sp += ['', '\tspawn N_A,                       -1, -1', '\tassert_table_length NUM_SPAWNS + 1']
+    sp += ['', '\tspawn N_A,                       -1, -1', '', '\tassert_table_length NUM_SPAWNS + 1']
+    fp = [GEN, '; entries correspond to FLY_* constants', 'Flypoints:', '\t; landmark, spawn point']
+    for spawn in FLY_ORDER:
+        mc = warps[spawn][0]
+        lm = FLY_LANDMARK.get(mc) or imp.landmark(imp.y.maps[mc])
+        fp.append(f'\tdb {lm + ",":20} {spawn}')
     fp.append('\tdb -1')
-    sc.append('DEF NUM_SPAWNS EQU const_value')
-    (out / 'data/maps/spawn_points.asm').write_text('\n'.join(sp) + '\n', encoding='utf-8')
-    (out / 'data/maps/flypoints.asm').write_text('\n'.join(fp) + '\n', encoding='utf-8')
-    (out / 'constants/spawn_constants.asm').write_text('\n'.join(sc) + '\n', encoding='utf-8')
+    write(out, 'data/maps/spawn_points.asm', sp)
+    write(out, 'data/maps/flypoints.asm', fp)
     imp.counts['landmarks'] = len(imp.landmarks)
-    imp.counts['spawn_points'] = len(y.fly_warps) + 1
+    imp.counts['spawn_points'] = len(imp.y.fly_warps) + 1
 
 
 # PC: 7 grass slots (30,30,20,10,5,3,2 %), 3 water slots (60,30,10 %)
@@ -1395,10 +1548,9 @@ def collapse_slots(mons, pc_probs):
 
 def write_wild(imp, out):
     y = imp.y
-    grass = ['; Yellow grass encounters (generated by utils/yellow/import.py)',
-             '; Yellow has no time of day: morn/day/nite are identical.',
+    grass = [GEN, '; Yellow grass encounters. Yellow has no time of day: morn/day/nite are identical.',
              "; 10 Yellow slots are collapsed to PC's 7 (see collapse_slots in import.py).", '']
-    water = ['; Yellow surfing encounters (generated)', '']
+    water = [GEN, '; Yellow surfing encounters.', '']
     nwild = 0
     for mc in [m.const for m in sorted(y.maps.values(), key=lambda m: m.index)]:
         lab = y.wild_pointers.get(mc)
@@ -1427,66 +1579,79 @@ def write_wild(imp, out):
             imp.counts['wild_water_maps'] += 1
     grass.append('\tdb -1 ; end')
     water.append('\tdb -1 ; end')
-    (out / 'data/wild/yellow_grass.asm').write_text('\n'.join(grass) + '\n', encoding='utf-8')
-    (out / 'data/wild/yellow_water.asm').write_text('\n'.join(water) + '\n', encoding='utf-8')
+    write(out, 'data/wild/yellow_grass.asm', grass)
+    write(out, 'data/wild/yellow_water.asm', water)
     imp.counts['wild_maps'] = nwild
     # fishing: one PC fish group per distinct Yellow super rod table
     tables = OrderedDict()
     fmaps = []
     for mc, slots in y.super_rod:
+        if mc not in y.maps:
+            continue
         key = tuple(slots)
         if key not in tables:
             tables[key] = f'FISHGROUP_YELLOW_{len(tables) + 1}'
         fmaps.append((mc, tables[key]))
-    fl = ['; Yellow fishing groups (generated by utils/yellow/import.py)',
-          '; Old Rod: Magikarp L5 everywhere. Good Rod: Yellow GoodRodMons (50/50).',
-          '; Super Rod: the per-map Yellow table, 4 slots at 25% each.', '',
-          '; constants: append to the FISHGROUP_* list']
-    for key, g in tables.items():
-        fl.append(f'\tconst {g}')
-    fl += ['', '; FishGroups entries']
-    for key, g in tables.items():
-        nm = g.replace('FISHGROUP_', '').title().replace('_', '')
-        fl.append(f'\tfishgroup 70 percent, (70 + 5) percent, .{nm}_Old, .{nm}_Good, .{nm}_Super')
+    write(out, 'constants/yellow_fish_constants.asm',
+          [GEN, '; FishGroup indexes for Yellow super rod tables (see data/wild/yellow_fish.asm)']
+          + [f'\tconst {g}' for g in tables.values()])
+    rows = [GEN, '; FishGroups rows: Old Rod Magikarp L5, Good Rod Yellow GoodRodMons (50/50),',
+            '; Super Rod the per-map Yellow table (4 slots at 25%).']
+    data = [GEN, '; FishGroups data (local labels of FishGroups)']
     for key, g in tables.items():
         nm = g.replace('FISHGROUP_', '').title().replace('_', '')
+        rows.append(f'\tfishgroup 70 percent, (70 + 5) percent, .{nm}_Old, .{nm}_Good, .{nm}_Super')
         used = ', '.join(mc for mc, gg in fmaps if gg == g)
-        fl += ['', f'; {used}', f'.{nm}_Old:', '\tfishentry 100 percent,     MAGIKARP,    5', f'.{nm}_Good:']
+        data += ['', f'; {used}', f'.{nm}_Old:', '\tfishentry 100 percent,     MAGIKARP,    5', f'.{nm}_Good:']
         g1, g2 = y.good_rod
-        fl.append(f'\tfishentry  50 percent,     {imp.species(g1[0])}, {pad(g1[1], 4)}')
-        fl.append(f'\tfishentry 100 percent,     {imp.species(g2[0])}, {pad(g2[1], 4)}')
-        fl.append(f'.{nm}_Super:')
+        data.append(f'\tfishentry  50 percent,     {imp.species(g1[0])}, {pad(g1[1], 4)}')
+        data.append(f'\tfishentry 100 percent,     {imp.species(g2[0])}, {pad(g2[1], 4)}')
+        data.append(f'.{nm}_Super:')
         for i, (sp, lv) in enumerate(key):
-            pct = (i + 1) * 25
-            fl.append(f'\tfishentry {pct:3} percent,     {imp.species(sp) + ",":10} {pad(lv, 3)}')
-    fl += ['', 'FishMonMaps:']
-    for mc, g in fmaps:
-        fl.append(f'\tfishmon_map {mc}, {g}')
-    fl.append('\tdb -1')
-    (out / 'data/wild/yellow_fish.asm').write_text('\n'.join(fl) + '\n', encoding='utf-8')
+            data.append(f'\tfishentry {(i + 1) * 25:3} percent,     {imp.species(sp) + ",":10} {pad(lv, 3)}')
+    write(out, 'data/wild/yellow_fish_groups.asm', rows)
+    write(out, 'data/wild/yellow_fish.asm', data)
+    fm = ['MACRO fishmon_map', '\tmap_id \\1', '\tdb \\2 ; fish group', 'ENDM', '', GEN, '', 'FishMonMaps:']
+    fm += [f'\tfishmon_map {mc}, {g}' for mc, g in fmaps]
+    fm.append('\tdb -1')
+    write(out, 'data/wild/fishmon_maps.asm', fm)
     imp.counts['fish_maps'] = len(fmaps)
     imp.counts['fish_groups'] = len(tables)
 
 
 def write_marts(imp, out):
-    lines = ['; Yellow marts (generated by utils/yellow/import.py)', '',
-             '; constants: append to constants/mart_constants.asm']
     seen = OrderedDict()
     for mart, plabel, items in imp.marts:
         seen.setdefault(mart, (plabel, items))
-    for mart in seen:
-        lines.append(f'\tconst {mart}')
-    lines += ['', '; Marts table entries']
-    for mart, (plabel, items) in seen.items():
-        lines.append(f'\tdw {plabel.replace("ClerkText", "").replace("Text", "")}Mart')
+    write(out, 'constants/yellow_mart_constants.asm',
+          [GEN, '; Yellow marts (see data/items/yellow_marts.asm)'] + [f'\tconst {m}' for m in seen])
+    ptr, data = [GEN], [GEN]
     for mart, (plabel, items) in seen.items():
         nm = plabel.replace('ClerkText', '').replace('Text', '') + 'Mart'
-        lines += ['', f'{nm}:', f'\tdb {len(items)}']
-        for it in items:
-            lines.append(f'\tdb {imp.item(it)}')
-        lines.append('\tdb -1 ; end')
-    (out / 'data/items/yellow_marts.asm').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+        ptr.append(f'\tdw {nm}')
+        data += ['', f'{nm}:', f'\tdb {len(items)} ; # items']
+        data += [f'\tdb {imp.item(it)}' for it in items]
+        data.append('\tdb -1 ; end')
+    write(out, 'data/items/yellow_mart_pointers.asm', ptr)
+    write(out, 'data/items/yellow_marts.asm', data)
     imp.counts['marts'] = len(seen)
+
+
+def estimate_size(path):
+    """Rough uncompressed byte size of a generated map file."""
+    n = 0
+    for line in path.read_text(encoding='utf-8').splitlines():
+        s = line.strip()
+        m = re.match(r'(text|line|cont|para|next)\s+"(.*)"', s)
+        if m:
+            n += len(m.group(2)) + 1
+        elif s.startswith(('object_event', 'itemball_event', 'tmhmball_event', 'keyitemball_event', 'pokemon_event')):
+            n += 13
+        elif s.startswith(('warp_event', 'bg_event')):
+            n += 5
+        elif s and not s.startswith(';') and not s.endswith(':'):
+            n += 3
+    return n
 
 
 def write_report(imp, out):
@@ -1574,6 +1739,10 @@ def main():
     ap.add_argument('--maps-dir', default=str(HERE), help='directory with the *_map.json files')
     ap.add_argument('--no-clean', dest='clean', action='store_false', help='do not delete --out first')
     ap.add_argument('--update-readme', action='store_true', help='rewrite the generated part of README.md')
+    ap.add_argument('--apply', nargs='?', const=str(PC_ROOT), metavar='ROOT',
+                    help='install the output into the live tree (default: this repo); see README "Live build"')
+    ap.add_argument('--prune-pc-flags', action='store_true',
+                    help='with --apply: turn PC event flags no .asm file references into const_skip')
     run(ap.parse_args())
 
 

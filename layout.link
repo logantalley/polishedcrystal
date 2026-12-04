@@ -118,7 +118,6 @@ ROMX $23
 
 ROMX $24
 	"bank24"
-	"Special Map Scripts"
 
 ROMX $25
 	"Map Headers"
@@ -128,8 +127,6 @@ ROMX $26
 	"Map Attributes"
 
 ROMX $27
-	"Special Map Blockdata"
-	"Pokemon Center Scripts 4"
 
 ROMX $28
 	"Phone Scripts"
@@ -141,10 +138,8 @@ ROMX $2A
 ROMX $2B
 
 ROMX $2C
-	"Pokemon Center Scripts 2"
 
 ROMX $2D
-	"Pokemon Center Scripts 3"
 
 ROMX $2E
 	"bank2E"

@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 cb0d95b7c75b783a9145c67fe79ead5dccbfde47 (edit freely; any edit keeps --apply from overwriting it)
 SSAnne1F_MapScriptHeader:
 	def_scene_scripts
 

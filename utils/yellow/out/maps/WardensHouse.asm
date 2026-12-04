@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 aa96ebdc6290fea1eb7991a76257dfd972729aa4 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 WardensHouse_MapScriptHeader:
 	def_scene_scripts

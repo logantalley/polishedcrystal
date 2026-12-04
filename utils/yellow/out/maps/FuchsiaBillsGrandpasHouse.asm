@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 3fae92c67c57253df82c83448fc615deac49d313 (edit freely; any edit keeps --apply from overwriting it)
 FuchsiaBillsGrandpasHouse_MapScriptHeader:
 	def_scene_scripts
 

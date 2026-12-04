@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 ab113c924f0f53247213b51b524b2df328498ae3 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 SafariZoneGate_MapScriptHeader:
 	def_scene_scripts
@@ -66,7 +67,7 @@ SafariZoneGateSafariZoneWorker1WouldYouLikeToJoinText:
 SafariZoneGateSafariZoneWorker1ThatllBe500PleaseText:
 	; TODO(yellow): text_bcd wPriceTemp, $c3 -> text_decimal placeholder (rewrite)
 	text "That'll be ¥@"
-	text_decimal wPriceTemp, 3, 6
+	text_decimal wStringBuffer2, 3, 6
 	text ","
 	line "please!"
 

@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 c3b35db63c0265379a3b92180e47a6a51ae25b59 (edit freely; any edit keeps --apply from overwriting it)
 FuchsiaMeetingRoom_MapScriptHeader:
 	def_scene_scripts
 

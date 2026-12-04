@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 e8b87f005dc452dcca88e1c12db819d76dde7060 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 CopycatsHouse1F_MapScriptHeader:
 	def_scene_scripts

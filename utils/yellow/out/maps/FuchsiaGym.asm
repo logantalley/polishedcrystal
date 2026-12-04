@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 7acd8db4748364177b7db8714ae0035ed641fb7c (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 6 item(s); see utils/yellow/README.md
 FuchsiaGym_MapScriptHeader:
 	def_scene_scripts

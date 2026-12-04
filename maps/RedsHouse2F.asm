@@ -1,54 +1,25 @@
+; yellow-import: generated sha1 062715286194b0c71eb2ffefcc01af2bfca5f8c9 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 RedsHouse2F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  7,  0, REDS_HOUSE_1F, 3
+	warp_event  7,  1, REDS_HOUSE_1F, 3
+	warp_event  7,  2, MT_MOON_B2F, 4
+	warp_event  7,  3, ROCKET_HIDEOUT_ELEVATOR, 1
+	warp_event  7,  4, POKEMON_TOWER_7F, 1
+	warp_event  7,  5, SILPH_CO_11F, 4
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  1, BGEVENT_JUMPTEXT, RedsHouse2FPCText
-	bg_event  3,  5, BGEVENT_JUMPTEXT, RedsHouse2FSNESText
-	bg_event  4,  1, BGEVENT_READ, PokemonJournalProfOakScript
-	bg_event  5,  1, BGEVENT_READ, PokemonJournalProfOakScript
+	bg_event  0,  1, BGEVENT_JUMPSTD, pcscript
+	bg_event  3,  5, BGEVENT_READ, RedsHouse2FHiddenPrintRedSNESTextScript
 
 	def_object_events
 
-PokemonJournalProfOakScript:
-	setflag ENGINE_READ_PROF_OAK_JOURNAL
-	jumpthistext
-
-	text "#mon Journal"
-
-	para "Special Feature:"
-	line "#mon Prof.Oak!"
-
-	para "Samuel Oak's grand-"
-	line "children, Blue and"
-
-	para "Daisy, live near"
-	line "his lab in Pallet"
-	cont "Town."
-
-	para "His cousin Samson"
-	line "is rumored to live"
-
-	para "in the far-off"
-	line "Alola region."
-	done
-
-RedsHouse2FPCText:
-	text "It looks like it"
-	line "hasn't been used"
-	cont "in a long time…"
-	done
-
-RedsHouse2FSNESText:
-	text "<PLAYER> played the"
-	line "SNES."
-
-	para "Better get going--"
-	line "no time to lose!"
-	done
+RedsHouse2FHiddenPrintRedSNESTextScript:
+; TODO(yellow): hidden event PrintRedSNESText, ANY_FACING
+	end

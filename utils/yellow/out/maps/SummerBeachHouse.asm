@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 1400833ea7503b4af82cd8e268b92ba8ca61d9ec (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 6 item(s); see utils/yellow/README.md
 SummerBeachHouse_MapScriptHeader:
 	def_scene_scripts

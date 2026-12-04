@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 47d6dfa2154bb4d03955c35446f14840763f33de (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 VictoryRoad1F_MapScriptHeader:
 	def_scene_scripts

@@ -1,63 +1,67 @@
+; yellow-import: generated sha1 15d3bea1811044ed1e55e7b01150d2f25f316e23 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 RocketHideoutB3F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event 17,  2, ROCKET_HIDEOUT_B2F, 2
-	warp_event 11, 14, ROCKET_HIDEOUT_B4F, 1
+	warp_event 25,  6, ROCKET_HIDEOUT_B2F, 2
+	warp_event 19, 18, ROCKET_HIDEOUT_B4F, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 19, 13, BGEVENT_ITEM + FULL_HEAL, EVENT_ROCKET_HIDEOUT_B3F_HIDDEN_FULL_HEAL
+	bg_event 27, 17, BGEVENT_ITEM + NUGGET, EVENT_ROCKET_HIDEOUT_B3F_HIDDEN_NUGGET
 
 	def_object_events
-	object_event 18,  8, SPRITE_COSPLAYER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, RocketHideoutB3FCosplayerLyric, -1
-	object_event  2, 18, SPRITE_COOL_DUDE, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, RocketHideoutB3FCoolDudeDaric, -1
-	itemball_event 12, 10, CARBOS, 1, EVENT_ROCKET_HIDEOUT_B3F_CARBOS
-	itemball_event 18, 13, ELIXIR, 1, EVENT_ROCKET_HIDEOUT_B3F_ELIXIR
+	object_event 10, 22, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRocketHideoutB3FRocket1, -1
+	object_event 26, 12, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRocketHideoutB3FRocket2, -1
+	tmhmball_event 26, 17, TM_GIGA_IMPACT, EVENT_ROCKET_HIDEOUT_B3F_TM_GIGA_IMPACT
+	itemball_event 20, 14, RARE_CANDY, 1, EVENT_ROCKET_HIDEOUT_B3F_RARE_CANDY
 
-RocketHideoutB3FCosplayerLyric:
-	generictrainer COSPLAYER, LYRIC, EVENT_BEAT_COSPLAYER_LYRIC, .SeenText, .BeatenText
+	object_const_def
+	const ROCKETHIDEOUTB3F_ROCKET1
+	const ROCKETHIDEOUTB3F_ROCKET2
+	const ROCKETHIDEOUTB3F_TM_DOUBLE_EDGE
+	const ROCKETHIDEOUTB3F_RARE_CANDY
 
-	text "Leader Spark's"
-	line "energy is high!"
+GenericTrainerRocketHideoutB3FRocket1:
+	generictrainer GRUNTM, GRUNTM_COREY, EVENT_BEAT_ROCKET_HIDEOUT_3_TRAINER_0, .SeenText, .BeatenText
 
-	para "Hope you're ready"
-	line "for a jolt!"
+	text "Silph Scope?"
+	line "The machine the"
+	cont "Boss stole. It's"
+	cont "here somewhere."
 	done
 
 .SeenText:
-	text "Instinct doesn't"
-	line "need calculations."
-
-	para "We just strike"
-	line "fast and hard."
+	text "Stop meddling in"
+	line "Team Rocket's"
+	cont "affairs!"
 	done
 
 .BeatenText:
-	text "Can't keep up!"
+	text "Oof!"
+	line "Taken down!"
 	done
 
-RocketHideoutB3FCoolDudeDaric:
-	generictrainer COOLTRAINERM, DARIC, EVENT_BEAT_COOL_DUDE_DARIC, .SeenText, .BeatenText
+GenericTrainerRocketHideoutB3FRocket2:
+	generictrainer GRUNTM, GRUNTM_DALE, EVENT_BEAT_ROCKET_HIDEOUT_3_TRAINER_1, .SeenText, .BeatenText
 
-	text "Leader Blanche ex-"
-	line "pects no less than"
-	cont "maximum effort!"
+	text "Go ahead and go!"
+	line "But, you need the"
+	cont "Lift Key to run"
+	cont "the elevator!"
 	done
 
 .SeenText:
-	text "Emotion clouds"
-	line "judgement."
-
-	para "Let's see if your"
-	line "focus is good."
-
+	text "We got word from"
+	line "upstairs that you"
+	cont "were coming!"
 	done
 
 .BeatenText:
-	text "My judgement was"
-	line "flawed…"
+	text "What?"
+	line "I lost? No!"
 	done

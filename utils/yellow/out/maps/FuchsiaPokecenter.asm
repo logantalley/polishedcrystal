@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 08786910867252cb9112766fedb09dd53ca54331 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 FuchsiaPokecenter_MapScriptHeader:
 	def_scene_scripts

@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 9258fd54f9dc1f551e0b5d8eb6009583bfe8e06c (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 Route22Gate_MapScriptHeader:
 	def_scene_scripts

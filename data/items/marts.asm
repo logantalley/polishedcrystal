@@ -44,6 +44,7 @@ Marts:
 	dw BattleFactoryMart1
 	dw BattleFactoryMart2
 	dw BattleFactoryMart3
+INCLUDE "data/items/yellow_mart_pointers.asm"
 	assert_table_length NUM_MARTS
 
 CherrygroveMart:
@@ -549,3 +550,5 @@ BattleFactoryMart3:
 	db LIFE_ORB,     48
 	db MINT_LEAF,    32
 	db -1
+
+INCLUDE "data/items/yellow_marts.asm"

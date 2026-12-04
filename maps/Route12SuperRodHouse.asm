@@ -1,77 +1,84 @@
+; yellow-import: generated sha1 911223278f1609173b81b85c2e9a09c62771b754 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route12SuperRodHouse_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  2,  7, ROUTE_12_SOUTH, 1
-	warp_event  3,  7, ROUTE_12_SOUTH, 1
+	warp_event  2,  7, ROUTE_12, 4
+	warp_event  3,  7, ROUTE_12, 4
 
 	def_coord_events
 
 	def_bg_events
 
 	def_object_events
-	object_event  5,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route12SuperRodHouseFishingGuruScript, -1
+	object_event  2,  4, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route12SuperRodHouseFishingGuruDoYouLikeToFishText, -1
 
-Route12SuperRodHouseFishingGuruScript:
-	checkevent EVENT_GOT_SUPER_ROD
-	iftrue_jumptextfaceplayer .GaveSuperRodText
-	faceplayer
-	opentext
-	writetext OfferSuperRodText
-	yesorno
-	iffalsefwd .Refused
-	writetext GiveSuperRodText
-	promptbutton
-	verbosegivekeyitem SUPER_ROD
-	iffalsefwd .NoRoom
-	setevent EVENT_GOT_SUPER_ROD
-	jumpthisopenedtext
+	object_const_def
+	const ROUTE12SUPERRODHOUSE_FISHING_GURU
 
-.GaveSuperRodText:
-	text "Try your hand at"
-	line "fishing wherever"
-	cont "there is water."
-
-	para "Remember--you can"
-	line "catch different"
-
-	para "#mon using"
-	line "different Rods."
-	done
-
-.Refused:
-	writetext DontWantSuperRodText
-	waitbutton
-.NoRoom:
-	endtext
-
-OfferSuperRodText:
+Route12SuperRodHouseFishingGuruDoYouLikeToFishText:
 	text "I'm the Fishing"
-	line "Guru's younger"
-	cont "brother."
+	line "Guru's brother!"
 
-	para "I can see that you"
-	line "like fishing."
+	para "I simply Looove"
+	line "fishing!"
 
-	para "There's no doubt"
-	line "in my mind at all!"
-
-	para "So? I know I'm"
-	line "right."
+	para "Do you like to"
+	line "fish?"
 	done
 
-GiveSuperRodText:
-	text "Yes, yes. Just as"
-	line "I thought!"
+Route12SuperRodHouseFishingGuruReceivedSuperRodText:
+	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
+	text "Grand! I like"
+	line "your style!"
 
-	para "Here, fishing fan!"
-	line "Take this--it's a"
-	cont "Super Rod."
+	para "Take this and"
+	line "fish, young one!"
+
+	para "<PLAYER> received"
+	line "a @"
+	text_ram wStringBuffer1
+	text "!@"
+	text_end
+
+Route12SuperRodHouseFishingGuruFishingWayOfLifeText:
+	text ""
+
+	para "Fishing is a way"
+	line "of life!"
+
+	para "From the seas to"
+	line "rivers, go out"
+	cont "and land the big"
+	cont "one!"
 	done
 
-DontWantSuperRodText:
-	text "Huh? My own eyes"
-	line "deceived me?"
+Route12SuperRodHouseFishingGuruThatsDisappointingText:
+	text "Oh... That's so"
+	line "disappointing..."
+	done
+
+Route12SuperRodHouseFishingGuruTryFishingText:
+	text "Hello there,"
+	line "<PLAYER>!"
+
+	para "Use the Super Rod"
+	line "in any water!"
+	cont "You can catch"
+	cont "different kinds"
+	cont "of #mon."
+
+	para "Try fishing"
+	line "wherever you can!"
+	done
+
+Route12SuperRodHouseFishingGuruNoRoomText:
+	text "Oh no!"
+
+	para "I had a gift for"
+	line "you, but you have"
+	cont "no room for it!"
 	done

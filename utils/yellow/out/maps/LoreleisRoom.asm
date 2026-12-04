@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 9da33ccfbd4ab348d5041ded85c66ee9b1748237 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 LoreleisRoom_MapScriptHeader:
 	def_scene_scripts

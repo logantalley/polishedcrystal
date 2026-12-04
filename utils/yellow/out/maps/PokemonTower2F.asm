@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 8560dc7ab9a1d0dedce061d7c297139d92db5ddc (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 PokemonTower2F_MapScriptHeader:
 	def_scene_scripts

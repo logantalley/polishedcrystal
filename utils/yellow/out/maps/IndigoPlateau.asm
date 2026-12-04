@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 6b7961b2838810e664fedc9749dedeb9e16e4837 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 IndigoPlateau_MapScriptHeader:
 	def_scene_scripts

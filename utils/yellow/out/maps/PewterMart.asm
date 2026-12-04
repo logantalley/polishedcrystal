@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 11cc9950091b021293c2088240093fc974960b65 (edit freely; any edit keeps --apply from overwriting it)
 PewterMart_MapScriptHeader:
 	def_scene_scripts
 

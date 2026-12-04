@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 8f608c703b2d4dc1541c48627e7b11acd4fdb01a (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Museum2F_MapScriptHeader:
 	def_scene_scripts

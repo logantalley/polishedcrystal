@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 307219112822c518dadc91f2ea529f8e01ff2915 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 ChampionsRoom_MapScriptHeader:
 	def_scene_scripts

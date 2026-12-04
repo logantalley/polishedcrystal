@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 d4f1383764574f52f04455641f373cdb25798b25 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 SeafoamIslandsB4F_MapScriptHeader:
 	def_scene_scripts

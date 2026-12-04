@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 064db1823a22433d572e5027e6097d32f1280b09 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 5 item(s); see utils/yellow/README.md
 MrFujisHouse_MapScriptHeader:
 	def_scene_scripts

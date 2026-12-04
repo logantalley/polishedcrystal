@@ -638,117 +638,40 @@ SECTION "KogaGroup", ROMX
 KogaGroup:
 
 	def_trainer_class KOGA
+
+	; Yellow KOGA #1: FuchsiaGym
 	def_trainer 1, "Koga"
-	tr_mon 50, VENOMOTH @ SILVERPOWDER, MALE
-		tr_extra TINTED_LENS
-		tr_evs 252 SAt, 68 Spe
-		tr_moves SUPERSONIC, BUG_BUZZ, PSYCHIC_M, TOXIC
-	tr_mon 50, CLODSIRE @ SITRUS_BERRY, MALE
-		tr_extra WATER_ABSORB
-		tr_evs 160 Def, 160 SDf
-		tr_moves POISON_JAB, TOXIC_SPIKES, EARTHQUAKE, MEGAHORN
-	tr_mon 52, FORRETRESS @ SILK_SCARF, MALE
-		tr_extra STURDY
-		tr_evs 252 HP, 68 SDf
-		tr_moves PROTECT, EXPLOSION, SPIKES, IRON_HEAD
-	tr_mon 51, MUK @ BRIGHTPOWDER, MALE
-		tr_extra STENCH
-		tr_evs 252 Atk, 68 Spe
-		tr_moves MINIMIZE, FIRE_PUNCH, GUNK_SHOT, TOXIC
-	tr_mon 51, WEEZING @ POISON_BARB, MALE
-		tr_extra LEVITATE
-		tr_evs 252 HP, 68 Spe
-		tr_moves FLAMETHROWER, TOXIC, SLUDGE_BOMB, EXPLOSION
-	tr_mon 53, CROBAT @ LEFTOVERS, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 252 HP, 68 Atk
-		tr_moves DOUBLE_TEAM, POISON_JAB, SUPER_FANG, TOXIC
+	tr_mon 44, VENONAT
+		tr_moves TOXIC, TACKLE, SLEEP_POWDER, PSYCHIC_M
+	tr_mon 46, VENONAT
+		tr_moves TOXIC, PSYBEAM, SUPERSONIC, PSYCHIC_M
+	tr_mon 48, VENONAT
+		tr_moves TOXIC, DOUBLE_EDGE, SLEEP_POWDER, PSYCHIC_M
+	tr_mon 50, VENOMOTH @ SITRUS_BERRY
+		tr_moves LEECH_LIFE, DOUBLE_TEAM, PSYCHIC_M, TOXIC
 	end_trainer
 
-	def_trainer 2, "Koga"
-	tr_mon 69, TENTACRUEL @ BLACK_SLUDGE, MALE
-		tr_extra LIQUID_OOZE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POWER_WHIP, SWORDS_DANCE, WATERFALL, POISON_JAB
-	tr_mon 71, FORRETRESS @ ROCKY_HELMET, MALE
-		tr_extra STURDY, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Def
-		tr_moves PROTECT, TOXIC, EXPLOSION, SPIKES
-	tr_mon 69, ARBOK @ FOCUS_SASH, MALE | ARBOK_KOGA_FORM
-		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves GUNK_SHOT, GLARE, EARTHQUAKE, IRON_TAIL
-	tr_mon 70, MUK @ BRIGHTPOWDER, MALE
-		tr_extra STENCH, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 SDf, 252 Atk
-		tr_moves MINIMIZE, FIRE_PUNCH, GUNK_SHOT, TOXIC
-	tr_mon 71, WEEZING @ ASSAULT_VEST, MALE | GALARIAN_FORM
-		tr_extra LEVITATE, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 SDf, 252 SAt
-		tr_moves FIRE_BLAST, THUNDER, SLUDGE_BOMB, MOONBLAST
-	tr_mon 72, CROBAT @ LEFTOVERS, MALE
-		tr_extra INFILTRATOR, SPE_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Spe
-		tr_moves BRAVE_BIRD, TOXIC, DOUBLE_TEAM, ROOST
-	end_trainer
 
 
 SECTION "BrunoGroup", ROMX
 BrunoGroup:
 
 	def_trainer_class BRUNO
+
+	; Yellow BRUNO #1: BrunosRoom
 	def_trainer 1, "Bruno"
-	tr_mon 51, HITMONTOP @ QUICK_CLAW, MALE
-		tr_extra INTIMIDATE
-		tr_evs 176 Atk, 176 Spe
-		tr_moves PURSUIT, CLOSE_COMBAT, DIG, PROTECT
-	tr_mon 53, SNEASLER @ SILVERPOWDER, MALE
-		tr_extra UNBURDEN
-		tr_evs 176 Atk, 176 Spe
-		tr_moves SWORDS_DANCE, X_SCISSOR, CLOSE_COMBAT, GUNK_SHOT
-	tr_mon 51, HITMONLEE @ FOCUS_BAND, MALE
-		tr_extra RECKLESS
-		tr_evs 176 Atk, 176 Spe
-		tr_moves SUCKER_PUNCH, STONE_EDGE, HI_JUMP_KICK, FOCUS_ENERGY
-	tr_mon 51, HITMONCHAN @ NEVERMELTICE, MALE
-		tr_extra IRON_FIST
-		tr_evs 176 Atk, 176 Spe
-		tr_moves THUNDERPUNCH, ICE_PUNCH, POISON_JAB, MACH_PUNCH
-	tr_mon 53, ONIX @ HARD_STONE, MALE
-		tr_extra STURDY
-		tr_evs 100 HP, 252 Atk
-		tr_moves BODY_SLAM, EARTHQUAKE, CRUNCH, ROCK_SLIDE
-	tr_mon 55, MACHAMP @ LEFTOVERS, MALE
-		tr_extra NO_GUARD
-		tr_evs 100 HP, 252 Atk
-		tr_moves ROCK_SLIDE, FORESIGHT, CROSS_CHOP, BULK_UP
+	tr_mon 53, ONIX @ HARD_STONE
+		tr_moves ROCK_SLIDE, SCREECH, BODY_SLAM, DIG
+	tr_mon 55, HITMONCHAN @ BLACK_BELT
+		tr_moves ICE_PUNCH, THUNDERPUNCH, FIRE_PUNCH, DOUBLE_TEAM
+	tr_mon 55, HITMONLEE @ BLACK_BELT
+		tr_moves DOUBLE_KICK, HI_JUMP_KICK, DOUBLE_TEAM
+	tr_mon 56, ONIX @ HARD_STONE
+		tr_moves ROCK_SLIDE, SCREECH, BODY_SLAM, EARTHQUAKE
+	tr_mon 58, MACHAMP @ LEFTOVERS
+		tr_moves LEER, KARATE_CHOP, STRENGTH, CROSS_CHOP
 	end_trainer
 
-	def_trainer 2, "Bruno"
-	tr_mon 70, HITMONTOP @ QUICK_CLAW, MALE
-		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves BULK_UP, SUCKER_PUNCH, EARTHQUAKE, HI_JUMP_KICK
-	tr_mon 71, SNEASLER @ WHITE_HERB, MALE
-		tr_extra UNBURDEN, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves SWORDS_DANCE, KNOCK_OFF, CLOSE_COMBAT, GUNK_SHOT
-	tr_mon 70, HITMONLEE @ LIECHI_BERRY, MALE
-		tr_extra UNBURDEN, ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves ENDURE, REVERSAL, STONE_EDGE, SUCKER_PUNCH
-	tr_mon 70, HITMONCHAN @ ASSAULT_VEST, MALE
-		tr_extra IRON_FIST, ATK_UP_SATK_DOWN
-		tr_moves DRAIN_PUNCH, ICE_PUNCH, FIRE_PUNCH, MACH_PUNCH
-	tr_mon 72, STEELIX @ LIFE_ORB, MALE
-		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 SDf, 252 Atk
-		tr_moves CRUNCH, BULLDOZE, ROCK_SLIDE, IRON_HEAD
-	tr_mon 74, MACHAMP @ LEFTOVERS, MALE
-		tr_extra NO_GUARD, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 SDf, 252 Atk
-		tr_moves BULK_UP, STONE_EDGE, KNOCK_OFF, DYNAMICPUNCH
-	end_trainer
 
 
 SECTION "KarenGroup", ROMX
@@ -830,336 +753,81 @@ SECTION "ChampionGroup", ROMX
 ChampionGroup:
 
 	def_trainer_class CHAMPION
-	def_trainer LANCE, "Lance"
-	tr_mon 57, GYARADOS @ MUSCLE_BAND, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 164 Atk, 252 Spe
-		tr_moves DRAGON_DANCE, FLY, WATERFALL, EARTHQUAKE
-	tr_mon 58, DRAGONITE @ WIDE_LENS, MALE
-		tr_extra INNER_FOCUS, SATK_UP_ATK_DOWN
-		tr_evs 164 SAt, 252 Spe
-		tr_moves FIRE_BLAST, BLIZZARD, THUNDER, HYPER_BEAM
-	tr_mon 58, KINGDRA @ SCOPE_LENS, MALE
-		tr_extra SNIPER, SATK_UP_ATK_DOWN
-		tr_evs 164 SAt, 252 Spe
-		tr_moves FOCUS_ENERGY, DRAGON_PULSE, SURF, HYPER_BEAM
-	tr_mon 57, AERODACTYL @ KINGS_ROCK, MALE
-		tr_extra TOUGH_CLAWS, ATK_UP_SATK_DOWN
-		tr_evs 164 Atk, 252 Spe
-		tr_moves AERIAL_ACE, ANCIENTPOWER, ROCK_SLIDE, GIGA_IMPACT
-	tr_mon 57, CHARIZARD @ WISE_GLASSES, MALE
-		tr_extra SOLAR_POWER, SATK_UP_ATK_DOWN
-		tr_evs 164 SAt, 252 Spe
-if DEF(FAITHFUL)
-		tr_moves FLAMETHROWER, AIR_SLASH, FOCUS_BLAST, HYPER_BEAM
-else
-		tr_moves FLAMETHROWER, DRAGON_PULSE, FOCUS_BLAST, HYPER_BEAM
-endc
-	tr_mon 60, DRAGONITE @ LEFTOVERS, MALE
-		tr_extra MULTISCALE, ATK_UP_SATK_DOWN, SHINY
-		tr_evs 252 HP, 164 Atk
-		tr_moves SUBSTITUTE, DRAGON_DANCE, FLY, EXTREMESPEED
+
+	; Yellow LANCE #1: LancesRoom
+	def_trainer 1, "Lance"
+	tr_mon 58, GYARADOS @ MYSTIC_WATER
+		tr_moves DRAGON_RAGE, LEER, HYDRO_PUMP, HYPER_BEAM
+	tr_mon 56, DRAGONAIR @ DRAGON_FANG
+		tr_moves THUNDER_WAVE, BODY_SLAM, THUNDERBOLT, HYPER_BEAM
+	tr_mon 56, DRAGONAIR @ DRAGON_FANG
+		tr_moves BUBBLE_BEAM, WRAP, ICE_BEAM, HYPER_BEAM
+	tr_mon 60, AERODACTYL @ HARD_STONE
+		tr_moves WING_ATTACK, SWIFT, FLY, HYPER_BEAM
+	tr_mon 62, DRAGONITE @ LEFTOVERS
+		tr_moves BLIZZARD, FIRE_BLAST, THUNDER, HYPER_BEAM
 	end_trainer
 
-	def_trainer LANCE2, "Lance"
-	tr_mon 75, GYARADOS @ LIFE_ORB, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves DRAGON_DANCE, FLY, WATERFALL, EARTHQUAKE
-	tr_mon 77, EXEGGUTOR @ LUM_BERRY, MALE | ALOLAN_FORM
-		tr_extra HARVEST, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 SDf, 252 SAt
-		tr_moves GIGA_DRAIN, DRAGON_PULSE, FLAMETHROWER, SLUDGE_BOMB
-	tr_mon 77, KINGDRA @ CHOICE_SPECS, MALE
-		tr_extra SNIPER, SATK_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves HYDRO_PUMP, SCALD, ICE_BEAM, DRAGON_PULSE
-	tr_mon 76, AERODACTYL @ CHOICE_BAND, MALE
-		tr_extra TOUGH_CLAWS, ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves STONE_EDGE, BRAVE_BIRD, CRUNCH, EARTHQUAKE
-if DEF(FAITHFUL)
-	tr_mon 75, CHARIZARD @ LEFTOVERS, MALE
-		tr_extra DROUGHT, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves FIRE_BLAST, SOLAR_BEAM, FOCUS_BLAST, AIR_SLASH
-else
-	tr_mon 75, CHARIZARD @ LEFTOVERS, MALE
-		tr_extra TOUGH_CLAWS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves DRAGON_DANCE, OUTRAGE, FLARE_BLITZ, ROOST
-endc
-	tr_mon 80, DRAGONITE @ WEAK_POLICY, MALE
-		tr_extra MULTISCALE, ATK_UP_SATK_DOWN, SHINY
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves DRAGON_DANCE, EXTREMESPEED, OUTRAGE, IRON_HEAD
-	end_trainer
 
 
 SECTION "BrockGroup", ROMX
 BrockGroup:
 
 	def_trainer_class BROCK
+
+	; Yellow BROCK #1: PewterGym
 	def_trainer 1, "Brock"
-	tr_mon 64, GOLEM, MALE
-		tr_extra STURDY
-		tr_evs 252 HP, 196 Atk
-		tr_moves EXPLOSION, FIRE_PUNCH, ROCK_SLIDE, EARTHQUAKE
-	tr_mon 63, RHYDON @ EVIOLITE, MALE
-if DEF(FAITHFUL)
-		tr_extra LIGHTNING_ROD
-else
-		tr_extra SOLID_ROCK
-endc
-		tr_evs 252 HP, 196 SDf
-		tr_moves AVALANCHE, ROCK_SLIDE, EARTHQUAKE, OUTRAGE
-	tr_mon 65, OMASTAR, MALE
-		tr_extra SHELL_ARMOR
-		tr_evs 252 HP, 196 SAt
-		tr_moves ANCIENTPOWER, SURF, ICE_BEAM, SPIKES
-	tr_mon 68, ONIX, MALE
-		tr_extra STURDY
-		tr_evs 196 HP, 252 Atk
-		tr_moves IRON_TAIL, ROCK_SLIDE, EARTHQUAKE, SANDSTORM
-	tr_mon 65, KABUTOPS, MALE
-		tr_extra BATTLE_ARMOR
-		tr_evs 196 Atk, 252 SAt
-		tr_moves SLASH, SURF, ROCK_SLIDE, GIGA_DRAIN
-	tr_mon 65, AERODACTYL, MALE
-		tr_extra ROCK_HEAD
-		tr_evs 252 Atk, 196 Spe
-		tr_moves AERIAL_ACE, ROCK_SLIDE, CRUNCH, DOUBLE_EDGE
+	tr_mon 10, GEODUDE
+		tr_moves TACKLE
+	tr_mon 12, ONIX @ ORAN_BERRY
+		tr_moves TACKLE, SCREECH, WRAP, COUNTER
 	end_trainer
 
-	def_trainer 2, "Brock"
-	tr_mon 74, ONIX @ CUSTAP_BERRY, MALE
-		tr_extra STURDY, ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves EXPLOSION, ROCK_SLIDE, EARTHQUAKE, SANDSTORM
-	tr_mon 73, RHYPERIOR @ ASSAULT_VEST, MALE
-		tr_extra SOLID_ROCK, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 SDf, 252 Atk
-		tr_moves AVALANCHE, ROCK_SLIDE, EARTHQUAKE, MEGAHORN
-	tr_mon 72, OMASTAR @ AIR_BALLOON, MALE
-		tr_extra WEAK_ARMOR, SPE_UP_SATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves ICE_BEAM, SURF, EARTH_POWER, SHELL_SMASH
-	tr_mon 72, KABUTOPS @ FOCUS_SASH, MALE
-		tr_extra WEAK_ARMOR, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves STONE_EDGE, WATERFALL, SWORDS_DANCE, LEECH_LIFE
-	tr_mon 73, AERODACTYL @ LIFE_ORB, MALE
-		tr_extra ROCK_HEAD, ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves ROCK_SLIDE, EARTHQUAKE, BRAVE_BIRD, CRUNCH
-	tr_mon 75, GOLEM @ LEFTOVERS, MALE
-		tr_extra STURDY, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 SDf, 252 Atk
-		tr_moves CURSE, SUCKER_PUNCH, STONE_EDGE, EARTHQUAKE
-	end_trainer
 
 
 SECTION "MistyGroup", ROMX
 MistyGroup:
 
 	def_trainer_class MISTY
+
+	; Yellow MISTY #1: CeruleanGym
 	def_trainer 1, "Misty"
-	tr_mon 61, GOLDUCK, FEMALE
-		tr_extra CLOUD_NINE
-		tr_evs 100 HP, 252 SAt
-		tr_moves WATER_PULSE, ICE_BEAM, CALM_MIND, PSYCHIC_M
-	tr_mon 60, QUAGSIRE, FEMALE
-		tr_extra WATER_ABSORB
-		tr_evs 100 HP, 252 Atk
-		tr_moves WATERFALL, EARTHQUAKE, CURSE, RAIN_DANCE
-	tr_mon 62, LAPRAS, FEMALE
-		tr_extra WATER_ABSORB
-		tr_evs 252 Def, 100 SDf
-		tr_moves SURF, FUTURE_SIGHT, ICE_BEAM, RAIN_DANCE
-	tr_mon 60, KINGLER, FEMALE
-		tr_extra HYPER_CUTTER
-		tr_evs 252 Atk, 100 Spe
-		tr_moves DEFENSE_CURL, STOMP, PROTECT, CRABHAMMER
-	tr_mon 62, LANTURN, FEMALE
-		tr_extra VOLT_ABSORB
-		tr_evs 100 SAt, 252 HP
-		tr_moves WATER_PULSE, THUNDERBOLT, ICE_BEAM, RECOVER
-	tr_mon 64, STARMIE @ SITRUS_BERRY
-		tr_extra NATURAL_CURE
-		tr_evs 252 SAt, 100 Spe
-		tr_moves SCALD, PSYCHIC_M, RECOVER, ICE_BEAM
+	tr_mon 18, STARYU
+		tr_moves TACKLE, WATER_GUN
+	tr_mon 21, STARMIE @ SITRUS_BERRY
+		tr_moves TACKLE, WATER_GUN, DEFENSE_CURL, BUBBLE_BEAM
 	end_trainer
 
-	def_trainer 2, "Misty"
-	tr_mon 73, GOLDUCK @ DAMP_ROCK, FEMALE
-		tr_extra SWIFT_SWIM, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves PSYCHIC_M, SCALD, ICE_BEAM, RAIN_DANCE
-	tr_mon 72, QUAGSIRE @ LEFTOVERS, FEMALE
-		tr_extra UNAWARE, DEF_UP_SPE_DOWN
-		tr_evs 252 HP, 4 SAt, 252 Def
-		tr_moves EARTHQUAKE, SCALD, RECOVER, ICE_BEAM
-	tr_mon 72, KINGLER @ LIFE_ORB, FEMALE
-		tr_extra SHEER_FORCE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 SDf, 252 Spe
-		tr_moves AGILITY, CRABHAMMER, X_SCISSOR, ROCK_SLIDE
-	tr_mon 73, LANTURN @ ASSAULT_VEST, FEMALE
-		tr_extra VOLT_ABSORB, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 SDf, 252 SAt
-		tr_moves SURF, THUNDERBOLT, ICE_BEAM, VOLT_SWITCH
-	tr_mon 74, OCTILLERY @ CHOICE_SPECS, FEMALE
-		tr_extra SNIPER, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 SDf, 252 SAt
-		tr_moves FIRE_BLAST, ICE_BEAM, HYDRO_PUMP, POWER_WHIP
-	tr_mon 75, STARMIE @ EXPERT_BELT
-		tr_extra SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves ICE_BEAM, PSYCHIC_M, THUNDERBOLT, SURF
-	end_trainer
 
 
 SECTION "LtSurgeGroup", ROMX
 LtSurgeGroup:
 
 	def_trainer_class LT_SURGE
-	def_trainer 1, "Lt.Surge"
-	tr_mon 58, RAICHU, MALE
-		tr_extra STATIC
-		tr_evs 36 Spe, 252 Atk
-		tr_moves IRON_TAIL, DOUBLE_EDGE, WILD_CHARGE, DOUBLE_TEAM
-	tr_mon 56, ELECTRODE
-		tr_extra STATIC
-		tr_evs 36 HP, 252 SAt
-		tr_moves EXPLOSION, DOUBLE_TEAM, THUNDERBOLT, THUNDER_WAVE
-	tr_mon 57, MAGNEZONE, MALE
-if DEF(FAITHFUL)
-		tr_extra STURDY
-else
-		tr_extra LEVITATE
-endc
-		tr_evs 36 HP, 252 SAt
-		tr_moves DOUBLE_TEAM, FLASH_CANNON, WILD_CHARGE, ZAP_CANNON
-	tr_mon 56, ELECTRODE, MALE
-		tr_extra STATIC
-		tr_evs 36 HP, 252 Atk
-		tr_moves SCREECH, DOUBLE_TEAM, WILD_CHARGE, EXPLOSION
-	tr_mon 58, JOLTEON, MALE
-		tr_extra VOLT_ABSORB
-		tr_evs 36 SAt, 252 Atk
-		tr_moves WILD_CHARGE, THUNDER_WAVE, DOUBLE_EDGE, THUNDER
-	tr_mon 60, ELECTABUZZ @ EVIOLITE, MALE
-		tr_extra STATIC
-		tr_evs 252 Atk, 36 Spe
-		tr_moves ICE_PUNCH, THUNDERPUNCH, FIRE_PUNCH, CROSS_CHOP
+
+	; Yellow LT_SURGE #1: VermilionGym
+	def_trainer 1, "Surge"
+	tr_mon 28, RAICHU @ SITRUS_BERRY
+		tr_moves THUNDERBOLT, DRAIN_PUNCH, HI_JUMP_KICK, GROWL
 	end_trainer
 
-	def_trainer 2, "Lt.Surge"
-	tr_mon 74, ELECTIVIRE @ AIR_BALLOON, MALE
-		tr_extra VITAL_SPIRIT, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves CLOSE_COMBAT, ICE_PUNCH, FIRE_PUNCH, WILD_CHARGE
-	tr_mon 72, ELECTRODE @ LIGHT_CLAY
-		tr_extra AFTERMATH, ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves REFLECT, LIGHT_SCREEN, WILD_CHARGE, EXPLOSION
-	tr_mon 73, JOLTEON @ FLAME_ORB, MALE
-		tr_extra QUICK_FEET, SATK_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves HP_ICE, SHADOW_BALL, VOLT_SWITCH, THUNDERBOLT
-	tr_mon 72, MAGNEZONE @ LEFTOVERS
-if DEF(FAITHFUL)
-		tr_extra STURDY, SATK_UP_ATK_DOWN
-else
-		tr_extra LEVITATE, SATK_UP_ATK_DOWN
-endc
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves THUNDERBOLT, FLASH_CANNON, HP_FIRE, VOLT_SWITCH
-	tr_mon 73, LANTURN @ ASSAULT_VEST, MALE
-		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves SCALD, ICE_BEAM, HP_GRASS, VOLT_SWITCH
-	tr_mon 75, RAICHU @ FOCUS_SASH, MALE
-		tr_extra LIGHTNING_ROD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves HP_ICE, NASTY_PLOT, THUNDERBOLT, FOCUS_BLAST
-	end_trainer
 
 
 SECTION "ErikaGroup", ROMX
 ErikaGroup:
 
 	def_trainer_class ERIKA
+
+	; Yellow ERIKA #1: CeladonGym
 	def_trainer 1, "Erika"
-	tr_mon 61, SUNFLORA, FEMALE
-		tr_extra CHLOROPHYLL
-		tr_evs 192 SAt, 192 Spe
-if DEF(FAITHFUL)
-		tr_moves SUNNY_DAY, HEALINGLIGHT, GIGA_DRAIN, EARTH_POWER
-else
-		tr_moves SUNNY_DAY, HEALINGLIGHT, GIGA_DRAIN, FLAMETHROWER
-endc
-	tr_mon 62, TANGELA @ EVIOLITE, FEMALE
-		tr_extra CHLOROPHYLL
-		tr_evs 132 HP, 252 SDf
-		tr_moves ANCIENTPOWER, HEALINGLIGHT, GIGA_DRAIN, SLEEP_POWDER
-if DEF(FAITHFUL)
-	tr_mon 61, PARASECT, FEMALE
-		tr_extra EFFECT_SPORE
-		tr_evs 252 HP, 132 SDf
-		tr_moves SPORE, X_SCISSOR, GROWTH, GIGA_DRAIN
-else
-	tr_mon 61, POLITOED, FEMALE
-		tr_extra WATER_ABSORB
-		tr_evs 252 SAt, 132 HP
-		tr_moves GIGA_DRAIN, SCALD, ICE_BEAM, FOCUS_BLAST
-endc
-	tr_mon 65, VILEPLUME, FEMALE
-		tr_extra CHLOROPHYLL
-		tr_evs 252 SAt, 132 Spe
-		tr_moves SUNNY_DAY, HEALINGLIGHT, SLUDGE_BOMB, SOLAR_BEAM
-	tr_mon 65, BELLOSSOM @ SITRUS_BERRY, FEMALE
-		tr_extra CHLOROPHYLL
-		tr_evs 132 SAt, 252 Spe
-		tr_moves SUNNY_DAY, HEALINGLIGHT, MOONBLAST, SOLAR_BEAM
+	tr_mon 30, TANGELA
+		tr_moves WRAP, MEGA_DRAIN, VINE_WHIP
+	tr_mon 32, WEEPINBELL
+		tr_moves RAZOR_LEAF, SLEEP_POWDER, STUN_SPORE, ACID
+	tr_mon 32, GLOOM @ SITRUS_BERRY
+		tr_moves PETAL_DANCE, STUN_SPORE, SLEEP_POWDER, ACID
 	end_trainer
 
-	def_trainer 2, "Erika"
-	tr_mon 72, SUNFLORA @ HEAT_ROCK, FEMALE
-		tr_extra CHLOROPHYLL, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-if DEF(FAITHFUL)
-		tr_moves SUNNY_DAY, SOLAR_BEAM, SLUDGE_BOMB, EARTH_POWER
-else
-		tr_moves SUNNY_DAY, SOLAR_BEAM, FLAMETHROWER, EARTH_POWER
-endc
-	tr_mon 73, TANGROWTH @ LEFTOVERS, FEMALE
-		tr_extra CHLOROPHYLL, ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves EARTHQUAKE, SWORDS_DANCE, POWER_WHIP, ROCK_SLIDE
-	tr_mon 73, VICTREEBEL @ LIFE_ORB, FEMALE
-		tr_extra CHLOROPHYLL, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves SWORDS_DANCE, SUCKER_PUNCH, POISON_JAB, POWER_WHIP
-	tr_mon 74, LEAFEON @ CHOICE_BAND, FEMALE
-		tr_extra CHLOROPHYLL, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves IRON_TAIL, SEED_BOMB, DOUBLE_EDGE, KNOCK_OFF
-	tr_mon 74, VILEPLUME @ ASSAULT_VEST, FEMALE
-		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves GIGA_DRAIN, EARTH_POWER, SLUDGE_BOMB, HP_FIRE
-if DEF(FAITHFUL)
-	tr_mon 75, BELLOSSOM @ MIRACLE_SEED, FEMALE
-		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves GIGA_DRAIN, HP_FIRE, MOONBLAST, SLEEP_POWDER
-else
-	tr_mon 75, BELLOSSOM @ FAIRYFEATHER, FEMALE
-		tr_extra OWN_TEMPO, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves PETAL_DANCE, HP_FIRE, MOONBLAST, SLEEP_POWDER
-endc
-	end_trainer
 
 
 SECTION "JanineGroup", ROMX
@@ -1225,127 +893,34 @@ SECTION "SabrinaGroup", ROMX
 SabrinaGroup:
 
 	def_trainer_class SABRINA
+
+	; Yellow SABRINA #1: SaffronGym
 	def_trainer 1, "Sabrina"
-	tr_mon 61, ESPEON, FEMALE
-		tr_extra SYNCHRONIZE
-		tr_evs 252 SAt, 68 Spe
-		tr_moves SHADOW_BALL, FUTURE_SIGHT, SWIFT, PSYCHIC_M
-	tr_mon 59, GIRAFARIG, FEMALE
-		tr_extra EARLY_BIRD
-		tr_evs 68 HP, 252 Spe
-		tr_moves PSYCHIC_M, DARK_PULSE, AGILITY, CALM_MIND
-	tr_mon 60, MR__MIME, FEMALE
-		tr_extra FILTER
-		tr_evs 252 HP, 68 Spe
-		tr_moves BARRIER, REFLECT, BATON_PASS, PSYCHIC_M
-	tr_mon 59, HYPNO, FEMALE
-		tr_extra INSOMNIA
-		tr_evs 252 HP, 68 SAt
-		tr_moves HYPNOSIS, FOCUS_BLAST, NASTY_PLOT, PSYCHIC_M
-	tr_mon 58, WOBBUFFET, FEMALE
-		tr_extra SHADOW_TAG
-		tr_evs 252 HP, 68 Spe
-		tr_moves COUNTER, MIRROR_COAT, SAFEGUARD, DESTINY_BOND
-	tr_mon 62, ALAKAZAM @ SITRUS_BERRY, FEMALE
-		tr_extra MAGIC_GUARD
-		tr_evs 252 SAt, 68 Spe
-		tr_moves RECOVER, FUTURE_SIGHT, PSYCHIC_M, REFLECT
+	tr_mon 50, ABRA
+		tr_moves FLASH
+	tr_mon 50, KADABRA
+		tr_moves CALM_MIND, RECOVER, PSYCHIC_M, PSYBEAM
+	tr_mon 50, ALAKAZAM @ SITRUS_BERRY
+		tr_moves PSYBEAM, RECOVER, PSYCHIC_M, REFLECT
 	end_trainer
 
-	def_trainer 2, "Sabrina"
-	tr_mon 74, ESPEON @ LIGHT_CLAY, FEMALE
-		tr_extra MAGIC_BOUNCE, SPE_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Spe
-		tr_moves PSYCHIC_M, BATON_PASS, REFLECT, LIGHT_SCREEN
-	tr_mon 73, MR__MIME @ FOCUS_SASH, FEMALE
-		tr_extra SOUNDPROOF, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves PSYCHIC_M, DAZZLINGLEAM, NASTY_PLOT, FOCUS_BLAST
-	tr_mon 73, FARIGIRAF @ ASSAULT_VEST, FEMALE
-		tr_extra ARMOR_TAIL, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves DAZZLINGLEAM, DARK_PULSE, HYPER_VOICE, PSYCHIC_M
-	tr_mon 72, HYPNO @ LEFTOVERS, FEMALE
-		tr_extra INSOMNIA, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves NASTY_PLOT, PSYCHIC_M, HYPNOSIS, FOCUS_BLAST
-	tr_mon 74, SLOWKING @ CHOICE_SPECS, FEMALE
-		tr_extra REGENERATOR, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves FIRE_BLAST, ICE_BEAM, HYDRO_PUMP, PSYCHIC_M
-	tr_mon 75, ALAKAZAM @ LIFE_ORB, FEMALE
-		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves RECOVER, SHADOW_BALL, PSYCHIC_M, FOCUS_BLAST
-	end_trainer
 
 
 SECTION "BlaineGroup", ROMX
 BlaineGroup:
 
 	def_trainer_class BLAINE
+
+	; Yellow BLAINE #1: CinnabarGym
 	def_trainer 1, "Blaine"
-	tr_mon 65, NINETALES @ HEAT_ROCK, MALE
-		tr_extra DROUGHT
-		tr_evs 252 Spe, 228 SAt
-		tr_moves FIRE_BLAST, WILL_O_WISP, SOLAR_BEAM, HEX
-	tr_mon 66, MAGCARGO, MALE
-		tr_extra FLAME_BODY
-		tr_evs 228 SAt, 252 Spe
-		tr_moves CURSE, WILL_O_WISP, FLAMETHROWER, ROCK_SLIDE
-	tr_mon 68, MAGMAR @ EVIOLITE, MALE
-		tr_evs 252 Spe, 228 SAt
-		tr_moves SUNNY_DAY, PSYCHIC_M, FLAMETHROWER, FOCUS_BLAST
-	tr_mon 66, ARCANINE, MALE
-		tr_extra INTIMIDATE
-		tr_evs 252 Atk, 228 Spe
-		tr_moves CRUNCH, FLAME_CHARGE, FLARE_BLITZ, TAKE_DOWN
-	tr_mon 65, FLAREON, MALE
-if DEF(FAITHFUL)
-		tr_extra FLASH_FIRE
-else
-		tr_extra DROUGHT
-endc
-		tr_evs 252 Atk, 228 SAt
-		tr_moves WILL_O_WISP, FLARE_BLITZ, QUICK_ATTACK, FIRE_BLAST
-	tr_mon 69, RAPIDASH @ SITRUS_BERRY, MALE
-		tr_evs 252 Atk, 228 Spe
-		tr_moves EXTREMESPEED, FIRE_SPIN, PLAY_ROUGH, FIRE_BLAST
+	tr_mon 48, NINETALES
+		tr_moves FLAMETHROWER, LEER, QUICK_ATTACK, CONFUSE_RAY
+	tr_mon 50, RAPIDASH
+		tr_moves STOMP, GROWL, FIRE_SPIN, TAKE_DOWN
+	tr_mon 54, ARCANINE @ SITRUS_BERRY
+		tr_moves FLAMETHROWER, FIRE_BLAST, REFLECT, TAKE_DOWN
 	end_trainer
 
-	def_trainer 2, "Blaine"
-	tr_mon 71, MAGCARGO @ FOCUS_SASH, MALE
-		tr_extra WEAK_ARMOR, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Speed
-		tr_moves FIRE_BLAST, SHELL_SMASH, EARTH_POWER, ANCIENTPOWER
-	tr_mon 72, MAGMORTAR @ ASSAULT_VEST, MALE
-		tr_extra FLAME_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves PSYCHIC_M, FOCUS_BLAST, FIRE_BLAST, THUNDERBOLT
-	tr_mon 73, ARCANINE @ EXPERT_BELT, MALE
-		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves FLARE_BLITZ, WILD_CHARGE, CLOSE_COMBAT, EXTREMESPEED
-if DEF(FAITHFUL)
-	tr_mon 74, NINETALES @ HEAT_ROCK, MALE
-		tr_extra DROUGHT, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 SDf, 252 Spe
-		tr_moves FIRE_BLAST, HEX, SOLAR_BEAM, WILL_O_WISP
-else
-	tr_mon 74, FLAREON @ HEAT_ROCK, MALE
-		tr_extra DROUGHT, ATK_UP_SPE_DOWN
-		tr_evs 252 HP, 4 SAt, 252 Atk
-		tr_moves SOLAR_BEAM, FLARE_BLITZ, DOUBLE_EDGE, ZAP_CANNON
-endc
-	tr_mon 72, TYPHLOSION @ CHOICE_SPECS, MALE
-		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves FIRE_BLAST, EARTH_POWER, FOCUS_BLAST, HP_ICE
-	tr_mon 75, RAPIDASH @ LIFE_ORB, MALE
-		tr_extra SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves PLAY_ROUGH, SWORDS_DANCE, FLARE_BLITZ, WILD_CHARGE
-	end_trainer
 
 
 SECTION "BlueGroup", ROMX
@@ -2251,221 +1826,196 @@ SECTION "YoungsterGroup", ROMX
 YoungsterGroup:
 
 	def_trainer_class YOUNGSTER
-	def_trainer JOEY1, "Joey"
-	tr_mon 5, RATTATA, MALE
-		tr_extra GUTS, ATK_UP_SATK_DOWN
-		tr_dvs 15 All
+
+	; Yellow YOUNGSTER #1: Route 3
+	def_trainer REGIS, "Regis"
+	tr_mon 11, RATTATA
+	tr_mon 11, EKANS
 	end_trainer
 
-	def_trainer JOEY2, "Joey"
-	tr_mon 15, RATTATA @ ORAN_BERRY, MALE
-		tr_extra GUTS, ATK_UP_SATK_DOWN
-		tr_dvs 15 All
-		tr_evs 48 Atk, 48 Spe
+	; Yellow YOUNGSTER #2: Route 3
+	def_trainer JIMMY, "Jimmy"
+	tr_mon 14, SPEAROW
 	end_trainer
 
-	def_trainer JOEY3, "Joey"
-	tr_mon 25, RATICATE @ ORAN_BERRY, MALE
-		tr_extra GUTS, ATK_UP_SATK_DOWN
-		tr_dvs 15 All
-		tr_evs 80 Atk, 80 Spe
-		tr_moves LEER, QUICK_ATTACK, HYPER_FANG, SCARY_FACE
-	end_trainer
-
-	def_trainer JOEY4, "Joey"
-	tr_mon 30, RATICATE @ SITRUS_BERRY, MALE
-		tr_extra GUTS, ATK_UP_SATK_DOWN
-		tr_dvs 15 All
-		tr_evs 112 Atk, 112 Spe
-		tr_moves LEER, QUICK_ATTACK, HYPER_FANG, PURSUIT
-	end_trainer
-
-	def_trainer JOEY5, "Joey"
-	tr_mon 40, RATICATE @ SITRUS_BERRY, MALE
-		tr_extra GUTS, ATK_UP_SATK_DOWN
-		tr_dvs 15 All
-		tr_evs 160 Atk, 160 Spe
-		tr_moves HYPER_BEAM, QUICK_ATTACK, HYPER_FANG, PURSUIT
-	end_trainer
-
-	def_trainer MIKEY, "Mikey"
-	tr_mon 2, RATTATA
-	tr_mon 4, PIDGEY
-	end_trainer
-
-	def_trainer ALBERT, "Albert"
-	tr_mon 8, RATTATA
+	; Yellow YOUNGSTER #3: Mt. Moon 1F
+	def_trainer YOUNGSTER_ROBBY, "Robby"
+	tr_mon 10, RATTATA
+	tr_mon 10, RATTATA
 	tr_mon 10, ZUBAT
 	end_trainer
 
-	def_trainer GORDON, "Gordon"
-	tr_mon 11, WOOPER
+	; Yellow YOUNGSTER #4: Route 24
+	def_trainer GENE, "Gene"
+	tr_mon 14, RATTATA
+	tr_mon 14, EKANS
+	tr_mon 14, ZUBAT
 	end_trainer
 
-	def_trainer WARREN, "Warren"
-	tr_mon 56, FEAROW
-	tr_mon 60, RATICATE
+	; Yellow YOUNGSTER #5: Route 25
+	def_trainer ANDY, "Andy"
+	tr_mon 15, RATTATA
+	tr_mon 15, SPEAROW
 	end_trainer
 
-	def_trainer JIMMY, "Jimmy"
-	tr_mon 60, RATICATE
-	tr_mon 60, ARBOK
-	tr_mon 60, PARASECT
+	; Yellow YOUNGSTER #6: Route 25
+	def_trainer BRENT, "Brent"
+	tr_mon 17, SLOWPOKE
 	end_trainer
 
+	; Yellow YOUNGSTER #7: Route 25
+	def_trainer CHAD, "Chad"
+	tr_mon 14, EKANS
+	tr_mon 14, SANDSHREW
+	end_trainer
+
+	; Yellow YOUNGSTER #8: SS Anne 1F Rooms
+	def_trainer COREY, "Corey"
+	tr_mon 21, NIDORAN_M
+	end_trainer
+
+	; Yellow YOUNGSTER #9: Route 11
 	def_trainer OWEN, "Owen"
-	tr_mon 53, GROWLITHE
-	tr_mon 54, GROWLITHE
+	tr_mon 21, EKANS
 	end_trainer
 
+	; Yellow YOUNGSTER #10: Route 11
 	def_trainer JASON, "Jason"
-	tr_mon 55, SANDSLASH
-	tr_mon 55, CROBAT
+	tr_mon 19, SANDSHREW
+	tr_mon 19, ZUBAT
 	end_trainer
 
-	def_trainer YOUNGSTER_JOSH, "Josh"
-	tr_mon 60, RATICATE
-	tr_mon 62, GOLBAT
-	tr_mon 60, RATICATE
-	end_trainer
-
-	def_trainer REGIS, "Regis"
-	tr_mon 58, GOLBAT
-	tr_mon 58, ELECTRODE
-	end_trainer
-
+	; Yellow YOUNGSTER #11: Route 11
 	def_trainer ALFIE, "Alfie"
-	tr_mon 54, SANDSLASH
-	tr_mon 55, QUAGSIRE
+	tr_mon 17, RATTATA
+	tr_mon 17, RATTATA
+	tr_mon 17, RATICATE
 	end_trainer
 
-	def_trainer OLIVER, "Oliver"
-	tr_mon 54, GOLBAT
-	tr_mon 54, RATICATE
+	; Yellow YOUNGSTER #12: Route 11
+	def_trainer DALE, "Dale"
+	tr_mon 18, NIDORAN_M
+	tr_mon 18, NIDORINO
 	end_trainer
 
-	def_trainer CHAZ, "Chaz"
-	tr_mon 54, SANDSHREW
-	tr_mon 55, RATICATE
+	; Yellow YOUNGSTER #13: Unused
+	def_trainer DEREK, "Derek"
+	tr_mon 17, SPEAROW
+	tr_mon 17, RATTATA
+	tr_mon 17, RATTATA
+	tr_mon 17, SPEAROW
 	end_trainer
 
-	def_trainer TYLER, "Tyler"
-	tr_mon LEVEL_FROM_BADGES + 8, WEEPINBELL
-	tr_mon LEVEL_FROM_BADGES + 9, QUAGSIRE
-	tr_mon LEVEL_FROM_BADGES + 8, SANDSLASH
+	; Yellow YOUNGSTER #14: Route 9
+	def_trainer DREW, "Drew"
+	tr_mon 24, SANDSHREW
+		tr_moves SCRATCH, MUD_SLAP, SLASH, EARTHQUAKE
 	end_trainer
 
-	def_trainer ARDEN, "Arden"
-	tr_mon 55, FLAREON
-	tr_mon 53, TAUROS
-	tr_mon 55, RAPIDASH
-	end_trainer
 
 SECTION "BugCatcherGroup", ROMX
 BugCatcherGroup:
 
 	def_trainer_class BUG_CATCHER
-	def_trainer WADE1, "Wade"
-	tr_mon 2, CATERPIE
-	tr_mon 2, CATERPIE
-	tr_mon 3, WEEDLE
-	tr_mon 2, CATERPIE
+
+	; Yellow BUG_CATCHER #1: Viridian Forest
+	def_trainer BUG_CATCHER_TROY, "Troy"
+	tr_mon 7, CATERPIE
+	tr_mon 7, CATERPIE
 	end_trainer
 
-	def_trainer WADE2, "Wade"
+	; Yellow BUG_CATCHER #2: Viridian Forest
+	def_trainer VERN, "Vern"
+	tr_mon 6, METAPOD
+	tr_mon 6, CATERPIE
+	tr_mon 6, METAPOD
+	end_trainer
+
+	; Yellow BUG_CATCHER #3: Viridian Forest
+	def_trainer WYATT, "Wyatt"
+	tr_mon 10, CATERPIE
+	end_trainer
+
+	; Yellow BUG_CATCHER #4: Route 3
+	def_trainer BEN, "Ben"
+	tr_mon 10, CATERPIE
+	tr_mon 10, WEEDLE
+	tr_mon 10, CATERPIE
+	end_trainer
+
+	; Yellow BUG_CATCHER #5: Route 3
+	def_trainer CALVIN, "Calvin"
+	tr_mon 9, WEEDLE
+	tr_mon 9, KAKUNA
+	tr_mon 9, CATERPIE
 	tr_mon 9, METAPOD
-	tr_mon 9, METAPOD
-	tr_mon 10, KAKUNA
-	tr_mon 9, METAPOD
 	end_trainer
 
-	def_trainer WADE3, "Wade"
-	tr_mon 14, BUTTERFREE
-	tr_mon 14, BUTTERFREE
-	tr_mon 15, BEEDRILL
-	tr_mon 14, BUTTERFREE
+	; Yellow BUG_CATCHER #6: Route 3
+	def_trainer DAN, "Dan"
+	tr_mon 11, CATERPIE
+	tr_mon 11, METAPOD
 	end_trainer
 
-	def_trainer WADE4, "Wade"
-	tr_mon 24, BUTTERFREE
-		tr_moves CONFUSION, POISONPOWDER, SUPERSONIC, HEALINGLIGHT
-	tr_mon 24, BUTTERFREE
-		tr_moves CONFUSION, STUN_SPORE, SUPERSONIC, HEALINGLIGHT
-	tr_mon 25, BEEDRILL
-		tr_moves FURY_STRIKES, FOCUS_ENERGY, PIN_MISSILE, RAGE
-	tr_mon 24, BUTTERFREE
-		tr_moves CONFUSION, SLEEP_POWDER, SUPERSONIC, HEALINGLIGHT
+	; Yellow BUG_CATCHER #7: Mt. Moon 1F
+	def_trainer JOEY, "Joey"
+	tr_mon 11, WEEDLE
+	tr_mon 11, KAKUNA
 	end_trainer
 
-	def_trainer WADE5, "Wade"
-	tr_mon 30, BUTTERFREE
-		tr_moves CONFUSION, POISONPOWDER, SUPERSONIC, GUST
-	tr_mon 30, BUTTERFREE
-		tr_moves CONFUSION, STUN_SPORE, SUPERSONIC, GUST
-	tr_mon 32, BEEDRILL
-		tr_moves FURY_STRIKES, PURSUIT, U_TURN, DOUBLE_TEAM
-	tr_mon 34, BUTTERFREE
-		tr_moves PSYBEAM, SLEEP_POWDER, GUST, HEALINGLIGHT
+	; Yellow BUG_CATCHER #8: Mt. Moon 1F
+	def_trainer DILLON, "Dillon"
+	tr_mon 10, CATERPIE
+	tr_mon 10, METAPOD
+	tr_mon 10, CATERPIE
 	end_trainer
 
-	def_trainer ARNIE1, "Arnie"
-	tr_mon 16, VENONAT
+	; Yellow BUG_CATCHER #9: Route 24
+	def_trainer EDDIE, "Eddie"
+	tr_mon 14, CATERPIE
+	tr_mon 14, WEEDLE
 	end_trainer
 
-	def_trainer ARNIE2, "Arnie"
+	; Yellow BUG_CATCHER #10: Route 6
+	def_trainer GREG, "Greg"
+	tr_mon 16, WEEDLE
+	tr_mon 16, CATERPIE
+	tr_mon 16, WEEDLE
+	end_trainer
+
+	; Yellow BUG_CATCHER #11: Route 6
+	def_trainer JOSH, "Josh"
+	tr_mon 20, BUTTERFREE
+	end_trainer
+
+	; Yellow BUG_CATCHER #12: Unused
+	def_trainer KENT, "Kent"
+	tr_mon 18, METAPOD
+	tr_mon 18, CATERPIE
+	tr_mon 18, VENONAT
+	end_trainer
+
+	; Yellow BUG_CATCHER #13: Route 9
+	def_trainer RICK, "Rick"
+	tr_mon 19, BEEDRILL
+	tr_mon 19, BEEDRILL
+	end_trainer
+
+	; Yellow BUG_CATCHER #14: Route 9
+	def_trainer BUG_CATCHER_DOUG, "Doug"
+	tr_mon 20, CATERPIE
+	tr_mon 20, WEEDLE
 	tr_mon 20, VENONAT
 	end_trainer
 
-	def_trainer ARNIE3, "Arnie"
-	tr_mon 28, VENOMOTH
-		tr_moves DISABLE, SUPERSONIC, CONFUSION, LEECH_LIFE
+	; Yellow BUG_CATCHER #15: Viridian Forest
+	def_trainer SAMMY, "Sammy"
+	tr_mon 8, CATERPIE
+		tr_moves TACKLE, STRING_SHOT
+	tr_mon 8, METAPOD
+		tr_moves DEFENSE_CURL, TACKLE, STRING_SHOT
 	end_trainer
 
-	def_trainer ARNIE4, "Arnie"
-	tr_mon 36, VENOMOTH
-		tr_moves GUST, SUPERSONIC, PSYBEAM, LEECH_LIFE
-	end_trainer
-
-	def_trainer ARNIE5, "Arnie"
-	tr_mon 40, VENOMOTH
-		tr_moves GUST, SUPERSONIC, PSYCHIC_M, TOXIC
-	end_trainer
-
-	def_trainer DON, "Don"
-	tr_mon 3, CATERPIE
-	tr_mon 3, CATERPIE
-	end_trainer
-
-	def_trainer BENNY, "Benny"
-	tr_mon 7, WEEDLE
-	tr_mon 10, KAKUNA
-	tr_mon 12, BEEDRILL
-	end_trainer
-
-	def_trainer AL, "Al"
-	tr_mon 13, CATERPIE
-	tr_mon 13, WEEDLE
-	end_trainer
-
-	def_trainer JOSH, "Josh"
-	tr_mon 12, PARAS
-	tr_mon 12, VENONAT
-	end_trainer
-
-	def_trainer KEN, "Ken"
-	tr_mon 46, ARIADOS
-	tr_mon 47, PINSIR
-	end_trainer
-
-	def_trainer WAYNE, "Wayne"
-	tr_mon 9, PARAS
-	tr_mon 10, PINECO
-	end_trainer
-
-	def_trainer OSCAR, "Oscar"
-	tr_mon LEVEL_FROM_BADGES + 4, LEDIAN
-	tr_mon LEVEL_FROM_BADGES + 5, SCYTHER
-	end_trainer
 
 
 SECTION "CamperGroup", ROMX
@@ -2857,626 +2407,304 @@ SECTION "FisherGroup", ROMX
 FisherGroup:
 
 	def_trainer_class FISHER
-	def_trainer RALPH1, "Ralph"
-	tr_mon 11, GOLDEEN
-	end_trainer
 
-	def_trainer RALPH2, "Ralph"
+	; Yellow FISHER #1: SS Anne 2F Rooms
+	def_trainer YURI, "Yuri"
+	tr_mon 17, GOLDEEN
+	tr_mon 17, TENTACOOL
 	tr_mon 17, GOLDEEN
 	end_trainer
 
-	def_trainer RALPH3, "Ralph"
-	tr_mon 17, QWILFISH
-	tr_mon 19, GOLDEEN
+	; Yellow FISHER #2: SS Anne B1F Rooms
+	def_trainer ZEKE, "Zeke"
+	tr_mon 17, TENTACOOL
+	tr_mon 17, STARYU
+	tr_mon 17, SHELLDER
 	end_trainer
 
-	def_trainer RALPH4, "Ralph"
-	tr_mon 30, QWILFISH
-	tr_mon 32, SEAKING
-	end_trainer
-
-	def_trainer RALPH5, "Ralph"
-	tr_mon 36, QWILFISH
-		tr_moves TOXIC, MINIMIZE, SURF, PIN_MISSILE
-	tr_mon 36, LANTURN
-		tr_moves REVERSAL, WATERFALL, THUNDERBOLT, CONFUSE_RAY
-	tr_mon 39, SEAKING
-		tr_moves WATERFALL, AGILITY, FURY_STRIKES, POISON_JAB
-	end_trainer
-
-	def_trainer TULLY1, "Tully"
-	tr_mon 30, QWILFISH
-	end_trainer
-
-	def_trainer TULLY2, "Tully"
-	tr_mon 35, GOLDEEN
-	tr_mon 35, QWILFISH
-	end_trainer
-
-	def_trainer TULLY3, "Tully"
-	tr_mon 40, POLIWHIRL
-	tr_mon 40, SEAKING
-	tr_mon 40, QWILFISH
-	end_trainer
-
-	def_trainer TULLY4, "Tully"
-	tr_mon 43, POLIWRATH
-		tr_moves RAIN_DANCE, HYPNOSIS, WATERFALL, CLOSE_COMBAT
-	tr_mon 43, SEAKING
-		tr_moves AGILITY, WATERFALL, BODY_SLAM, POISON_JAB
-	tr_mon 45, QWILFISH
-		tr_moves ROLLOUT, WATERFALL, PIN_MISSILE, TAKE_DOWN
-	end_trainer
-
-	def_trainer WILTON1, "Wilton"
-	tr_mon 34, GOLDEEN
-	tr_mon 36, REMORAID
-	tr_mon 36, SEAKING
-	end_trainer
-
-	def_trainer WILTON2, "Wilton"
-	tr_mon 36, GOLDEEN
-	tr_mon 38, REMORAID
-	tr_mon 38, SEAKING
-	end_trainer
-
-	def_trainer WILTON3, "Wilton"
-	tr_mon 38, GOLDEEN
-		tr_moves WATERFALL, FURY_STRIKES, POISON_JAB, RAIN_DANCE
-	tr_mon 40, SEAKING
-		tr_moves WATERFALL, BODY_SLAM, POISON_JAB, AGILITY
-	tr_mon 42, OCTILLERY
-		tr_moves PSYBEAM, AURORA_BEAM, OCTAZOOKA, HYPER_BEAM
-	end_trainer
-
-	def_trainer JUSTIN, "Justin"
-	tr_mon 5, MAGIKARP, MALE | PLAIN_FORM
-		tr_dvs 8 HP, 7 Atk, 7 Def, 8 Spe, 7 SAt, 7 SDf
-	tr_mon 5, MAGIKARP, MALE | MAGIKARP_FOREHEAD1_FORM
-		tr_dvs 8 HP, 8 Atk, 11 Def, 8 Spe, 8 SAt, 11 SDf
-	tr_mon 15, MAGIKARP, MALE | MAGIKARP_CALICO3_FORM
-		tr_dvs 10 HP, 2 Atk, 10 Def, 10 Spe, 2 SAt, 10 SDf
-	tr_mon 5, MAGIKARP, MALE | MAGIKARP_ORCA_FORM
-		tr_dvs 3 HP, 9 Atk, 9 Def, 3 Spe, 9 SAt, 9 SDf
-	end_trainer
-
-	def_trainer ARNOLD, "Arnold"
-	tr_mon 62, CLOYSTER
-	end_trainer
-
+	; Yellow FISHER #3: Route 12
 	def_trainer KYLE, "Kyle"
-	tr_mon 57, SEAKING
-	tr_mon 54, QWILFISH
-	tr_mon 57, SEAKING
+	tr_mon 22, GOLDEEN
+	tr_mon 22, POLIWAG
+	tr_mon 22, GOLDEEN
 	end_trainer
 
-	def_trainer HENRY, "Henry"
-	tr_mon 9, POLIWAG
-	tr_mon 9, POLIWAG
-	end_trainer
-
-	def_trainer MARVIN, "Marvin"
-	tr_mon 20, MAGIKARP, MALE | MAGIKARP_CALICO1_FORM
-	tr_mon 25, MAGIKARP, MALE | MAGIKARP_CALICO2_FORM
-	tr_mon 30, GYARADOS, MALE
-	end_trainer
-
-	def_trainer ANDRE, "Andre"
-	tr_mon 32, GYARADOS
-	end_trainer
-
-	def_trainer RAYMOND, "Raymond"
-	tr_mon 30, MAGIKARP, MALE | MAGIKARP_CALICO2_FORM
-		tr_moves SPLASH, TACKLE, REVERSAL, DRAGON_RAGE
-	tr_mon 30, MAGIKARP, MALE | MAGIKARP_CALICO3_FORM
-		tr_moves SPLASH, TACKLE, REVERSAL, DRAGON_RAGE
-	tr_mon 30, MAGIKARP, MALE | MAGIKARP_TWO_TONE_FORM
-		tr_moves SPLASH, TACKLE, REVERSAL, DRAGON_RAGE
-	tr_mon 30, MAGIKARP, MALE | MAGIKARP_ORCA_FORM
-		tr_moves SPLASH, TACKLE, REVERSAL, DRAGON_RAGE
-	end_trainer
-
-	def_trainer EDGAR, "Edgar"
-	tr_mon 36, REMORAID
-		tr_moves FLAMETHROWER, PSYBEAM, AURORA_BEAM, BUBBLE_BEAM
-	tr_mon 36, REMORAID
-		tr_moves ICE_BEAM, PSYBEAM, AURORA_BEAM, BUBBLE_BEAM
-	end_trainer
-
-	def_trainer JONAH, "Jonah"
-	tr_mon 44, SHELLDER
-	tr_mon 46, OCTILLERY
-	tr_mon 44, REMORAID
-	tr_mon 46, CLOYSTER
-	end_trainer
-
+	; Yellow FISHER #4: Route 12
 	def_trainer MARTIN, "Martin"
-	tr_mon 56, REMORAID
-	tr_mon 58, OCTILLERY
+	tr_mon 24, TENTACOOL
+	tr_mon 24, GOLDEEN
 	end_trainer
 
+	; Yellow FISHER #5: Route 12
 	def_trainer STEPHEN, "Stephen"
-	tr_mon 60, MAGIKARP
-	tr_mon 58, QUAGSIRE
-	tr_mon 55, QWILFISH
-	tr_mon 55, TENTACRUEL
+	tr_mon 27, GOLDEEN
 	end_trainer
 
+	; Yellow FISHER #6: Route 12
 	def_trainer BARNEY, "Barney"
-	tr_mon 57, GYARADOS
-	tr_mon 56, GYARADOS
-	tr_mon 56, GYARADOS
+	tr_mon 21, POLIWAG
+	tr_mon 21, SHELLDER
+	tr_mon 21, GOLDEEN
+	tr_mon 21, HORSEA
 	end_trainer
 
-	def_trainer SCOTT, "Scott"
-	tr_mon 40, QWILFISH
-	tr_mon 40, QWILFISH
-	tr_mon 42, SEAKING
-	end_trainer
-
-	def_trainer PATON, "Paton"
-	tr_mon LEVEL_FROM_BADGES + 0, GOLDEEN
-	tr_mon LEVEL_FROM_BADGES + 2, MANTINE
-	end_trainer
-
-	def_trainer KILEY, "Kiley"
-	tr_mon LEVEL_FROM_BADGES + 5, MAGIKARP, MALE | PLAIN_FORM
-	tr_mon LEVEL_FROM_BADGES + 5, MAGIKARP, MALE | MAGIKARP_DAPPLES_FORM
-	tr_mon LEVEL_FROM_BADGES + 5, MAGIKARP, MALE | MAGIKARP_TIGER_FORM
-	tr_mon LEVEL_FROM_BADGES + 5, MANTINE, MALE
-	end_trainer
-
-	def_trainer FRANCIS, "Francis"
-	tr_mon LEVEL_FROM_BADGES + 4, REMORAID
-	tr_mon LEVEL_FROM_BADGES + 5, CHINCHOU
-	tr_mon LEVEL_FROM_BADGES + 4, QWILFISH
-	end_trainer
-
-	def_trainer LEROY, "Virgil" ; MISMATCH
-	tr_mon 51, MAGIKARP, MALE | MAGIKARP_MASK1_FORM
-	tr_mon 52, MAGIKARP, MALE | MAGIKARP_CALICO1_FORM
-	tr_mon 53, MAGIKARP, MALE | MAGIKARP_CALICO2_FORM
-	tr_mon 54, MAGIKARP, MALE | MAGIKARP_CALICO3_FORM
-	tr_mon 55, MAGIKARP, MALE | MAGIKARP_TWO_TONE_FORM
-	tr_mon 56, MAGIKARP, MALE | MAGIKARP_ORCA_FORM
-	end_trainer
-
-	def_trainer KYLER, "Kyler"
-	tr_mon 48, MAGIKARP, MALE | PLAIN_FORM
-	tr_mon 48, MAGIKARP, MALE | MAGIKARP_BUBBLES_FORM
-	tr_mon 48, MAGIKARP, MALE | MAGIKARP_CALICO3_FORM
-	end_trainer
-
+	; Yellow FISHER #7: Route 21
 	def_trainer MURPHY, "Murphy"
-	tr_mon 54, CORSOLA
-	tr_mon 56, CORSOLA
-	tr_mon 58, CORSOLA
-	tr_mon 60, CORSOLA
+	tr_mon 28, SEAKING
+	tr_mon 28, GOLDEEN
+	tr_mon 28, SEAKING
+	tr_mon 28, SEAKING
 	end_trainer
 
+	; Yellow FISHER #8: Route 21
 	def_trainer LIAM, "Liam"
-	tr_mon 62, SEADRA
+	tr_mon 31, SHELLDER
+	tr_mon 31, CLOYSTER
 	end_trainer
 
+	; Yellow FISHER #9: Route 21
+	def_trainer ARNOLD, "Arnold"
+	tr_mon 27, MAGIKARP
+	tr_mon 27, MAGIKARP
+	tr_mon 27, MAGIKARP
+	tr_mon 27, MAGIKARP
+	tr_mon 27, MAGIKARP
+	tr_mon 27, MAGIKARP
+	end_trainer
+
+	; Yellow FISHER #10: Route 21
 	def_trainer GIDEON, "Gideon"
-	tr_mon 60, LANTURN
-	tr_mon 56, MANTINE
+	tr_mon 33, SEAKING
+	tr_mon 33, GOLDEEN
 	end_trainer
 
-	def_trainer HALL, "Hall"
-	tr_mon 56, "Dopefish", QWILFISH
-		tr_dvs 8 HP, 7 Atk, 13 Def, 8 Spe, 2 SAt, 8 SDf ; green
+	; Yellow FISHER #11: Route 12
+	def_trainer KYLER, "Kyler"
+	tr_mon 24, MAGIKARP
+	tr_mon 24, MAGIKARP
 	end_trainer
 
-	def_trainer DALLAS, "Dallas"
-	tr_mon 61, QWILFISH
-	tr_mon 63, LANTURN
-	tr_mon 65, GYARADOS
-	end_trainer
-
-	def_trainer CARLOS, "Carlos"
-	tr_mon LEVEL_FROM_BADGES + 0, GOLDEEN
-	tr_mon LEVEL_FROM_BADGES + 1, SEAKING
-	tr_mon LEVEL_FROM_BADGES + 3, QWILFISH, HISUIAN_FORM
-	end_trainer
 
 
 SECTION "BirdKeeperGroup", ROMX
 BirdKeeperGroup:
 
 	def_trainer_class BIRD_KEEPER
-	def_trainer VANCE1, "Vance"
-	tr_mon 36, PIDGEOTTO
-	tr_mon 36, PIDGEOTTO
-	end_trainer
 
-	def_trainer VANCE2, "Vance"
-	tr_mon 40, PIDGEOTTO
-	tr_mon 40, PIDGEOTTO
-	end_trainer
-
-	def_trainer VANCE3, "Vance"
-	tr_mon 45, PIDGEOT
-		tr_moves TOXIC, QUICK_ATTACK, ROAR, FLY
-	tr_mon 45, PIDGEOT
-		tr_moves SWIFT, PROTECT, STEEL_WING, FLY
-	end_trainer
-
-	def_trainer JOSE1, "Jose"
-	tr_mon 44, FARFETCH_D
-	end_trainer
-
-	def_trainer JOSE2, "Jose"
-	tr_mon 48, FARFETCH_D
-	end_trainer
-
-	def_trainer JOSE3, "Jose"
-	tr_mon 55, FARFETCH_D
-		tr_moves SWORDS_DANCE, NIGHT_SLASH, PROTECT, BRAVE_BIRD
-	end_trainer
-
-	def_trainer ROD, "Rod"
-	tr_mon 7, PIDGEY
-	tr_mon 8, HOOTHOOT
-	end_trainer
-
-	def_trainer ABE, "Abe"
-	tr_mon 9, SPEAROW
-	end_trainer
-
-	def_trainer THEO, "Theo"
-	tr_mon 17, PIDGEY
-	tr_mon 16, HOOTHOOT
-	tr_mon 19, PIDGEOTTO
-	tr_mon 17, HOOTHOOT
-	tr_mon 16, PIDGEY
-	end_trainer
-
-	def_trainer TOBY, "Toby"
-	tr_mon 16, DODUO
-	tr_mon 17, DODUO
-	tr_mon 18, DODUO
-	end_trainer
-
-	def_trainer DENIS, "Denis"
-	tr_mon 18, SPEAROW
-	tr_mon 20, FEAROW
-	tr_mon 18, SPEAROW
-	end_trainer
-
-	def_trainer HANK, "Hank"
-	tr_mon 13, PIDGEY
-	tr_mon 56, PIDGEOT
-	end_trainer
-
-	def_trainer ROY, "Roy"
-	tr_mon 55, FEAROW
-	tr_mon 59, PIDGEOT
-	end_trainer
-
-	def_trainer BORIS, "Boris"
-	tr_mon 56, DODUO
-	tr_mon 55, DODUO
-	tr_mon 58, DODRIO
-	end_trainer
-
-	def_trainer BOB, "Bob"
-	tr_mon 59, NOCTOWL
-	end_trainer
-
-	def_trainer PETER, "Peter"
-	tr_mon 7, PIDGEY
-	tr_mon 8, PIDGEY
-	tr_mon 10, SPEAROW
-	end_trainer
-
+	; Yellow BIRD_KEEPER #1: Route 13
 	def_trainer PERRY, "Perry"
-	tr_mon 59, FARFETCH_D
+	tr_mon 29, PIDGEY
+	tr_mon 29, PIDGEOTTO
 	end_trainer
 
+	; Yellow BIRD_KEEPER #2: Route 13
 	def_trainer BRET, "Bret"
-	tr_mon 57, PIDGEOT
-	tr_mon 57, FEAROW
+	tr_mon 25, SPEAROW
+	tr_mon 25, PIDGEY
+	tr_mon 25, PIDGEY
+	tr_mon 25, SPEAROW
+	tr_mon 25, SPEAROW
 	end_trainer
 
-	def_trainer MICK, "Mick"
-	tr_mon 62, PIDGEOT
-	tr_mon 60, MURKROW
-	tr_mon 60, NOCTOWL
+	; Yellow BIRD_KEEPER #3: Route 13
+	def_trainer BIRD_KEEPER_DAN, "Dan"
+	tr_mon 26, PIDGEY
+	tr_mon 26, PIDGEOTTO
+	tr_mon 26, SPEAROW
+	tr_mon 26, FEAROW
 	end_trainer
 
-	def_trainer POWELL, "Powell"
-	tr_mon LEVEL_FROM_BADGES + 8, PIDGEOT
+	; Yellow BIRD_KEEPER #4: Route 14
+	def_trainer BIRD_KEEPER_JOEY, "Joey"
+	tr_mon 33, FARFETCH_D
 	end_trainer
 
-	def_trainer BIRD_KEEPER_TONY, "Tony"
-	tr_mon LEVEL_FROM_BADGES + 4, PIDGEOTTO
-		tr_moves GUST, QUICK_ATTACK, RAGE, MUD_SLAP
-	tr_mon LEVEL_FROM_BADGES + 4, PIDGEOTTO
-		tr_moves GUST, QUICK_ATTACK, RAGE, DOUBLE_TEAM
-	tr_mon LEVEL_FROM_BADGES + 7, GOLDUCK
-		tr_moves SURF, DISABLE, SCREECH, ZEN_HEADBUTT
+	; Yellow BIRD_KEEPER #5: Route 14
+	def_trainer BIRD_KEEPER_DILLON, "Dillon"
+	tr_mon 29, SPEAROW
+	tr_mon 29, FEAROW
 	end_trainer
 
-	def_trainer JULIAN, "Julian"
-	tr_mon LEVEL_FROM_BADGES + 0, HOOTHOOT
-	tr_mon LEVEL_FROM_BADGES + 4, PIDGEOTTO
-	tr_mon LEVEL_FROM_BADGES + 5, MURKROW
+	; Yellow BIRD_KEEPER #6: Route 15
+	def_trainer BIRD_KEEPER_EDDIE, "Eddie"
+	tr_mon 26, PIDGEOTTO
+	tr_mon 26, FARFETCH_D
+	tr_mon 26, DODUO
+	tr_mon 26, PIDGEY
 	end_trainer
 
-	def_trainer BIRD_KEEPER_JUSTIN, "Justin"
-	tr_mon 57, XATU
-	tr_mon 50, NOCTOWL
+	; Yellow BIRD_KEEPER #7: Route 15
+	def_trainer BIRD_KEEPER_GREG, "Greg"
+	tr_mon 28, DODRIO
+	tr_mon 28, DODUO
+	tr_mon 28, DODUO
 	end_trainer
 
-	def_trainer GAIL, "Gail"
-	tr_mon 56, PIDGEOT
-	tr_mon 53, PIDGEOTTO
+	; Yellow BIRD_KEEPER #8: Route 18
+	def_trainer BORIS, "Boris"
+	tr_mon 29, SPEAROW
+	tr_mon 29, FEAROW
 	end_trainer
 
-	def_trainer BIRD_KEEPER_JOSH, "Josh"
-	tr_mon 55, DODRIO
+	; Yellow BIRD_KEEPER #9: Route 18
+	def_trainer BOB, "Bob"
+	tr_mon 34, DODRIO
 	end_trainer
 
+	; Yellow BIRD_KEEPER #10: Route 18
+	def_trainer BIRD_KEEPER_KENT, "Kent"
+	tr_mon 26, SPEAROW
+	tr_mon 26, SPEAROW
+	tr_mon 26, FEAROW
+	tr_mon 26, SPEAROW
+	end_trainer
+
+	; Yellow BIRD_KEEPER #11: Route 20
 	def_trainer BERT, "Bert"
-	tr_mon 60, SKARMORY
-	tr_mon 57, DODRIO
+	tr_mon 30, FEAROW
+	tr_mon 30, FEAROW
+	tr_mon 30, PIDGEOTTO
 	end_trainer
 
-	def_trainer ERNIE, "Ernie"
-	tr_mon 61, PIDGEOT
+	; Yellow BIRD_KEEPER #12: Unused
+	def_trainer BIRD_KEEPER_RICK, "Rick"
+	tr_mon 39, PIDGEOTTO
+	tr_mon 39, PIDGEOTTO
+	tr_mon 39, PIDGEY
+	tr_mon 39, PIDGEOTTO
 	end_trainer
 
-	def_trainer KINSLEY, "Kinsey" ; MISMATCH
-	tr_mon 58, FARFETCH_D
-	tr_mon 58, DODRIO
-	tr_mon 58, PIDGEOTTO
+	; Yellow BIRD_KEEPER #13: Unused
+	def_trainer BIRD_KEEPER_DOUG, "Doug"
+	tr_mon 42, FARFETCH_D
+	tr_mon 42, FEAROW
 	end_trainer
 
-	def_trainer EASTON, "Easton"
-	tr_mon 57, DODUO
-	tr_mon 57, DODUO
-	tr_mon 59, DODRIO
-	tr_mon 59, DODRIO
+	; Yellow BIRD_KEEPER #14: Route 14
+	def_trainer ROY, "Roy"
+	tr_mon 28, PIDGEY
+	tr_mon 28, DODUO
+	tr_mon 28, PIDGEOTTO
 	end_trainer
 
-	def_trainer BRYAN, "Bryan"
-	tr_mon LEVEL_FROM_BADGES - 1, PIDGEY
-	tr_mon LEVEL_FROM_BADGES + 1, PIDGEOTTO
+	; Yellow BIRD_KEEPER #15: Route 14
+	def_trainer BIRD_KEEPER_JOSH, "Josh"
+	tr_mon 26, PIDGEY
+	tr_mon 26, SPEAROW
+	tr_mon 26, PIDGEY
+	tr_mon 26, FEAROW
 	end_trainer
 
-	def_trainer TRENT, "Trent"
-	tr_mon 33, PIDGEY
-	tr_mon 44, PIDGEOTTO
-	tr_mon 55, PIDGEOT
+	; Yellow BIRD_KEEPER #16: Route 14
+	def_trainer BIRD_KEEPER_SAMMY, "Sammy"
+	tr_mon 29, PIDGEOTTO
+	tr_mon 29, FEAROW
 	end_trainer
 
-	def_trainer SALIM, "Salim"
-	tr_mon LEVEL_FROM_BADGES + 1, MURKROW, MALE
-	tr_mon LEVEL_FROM_BADGES + 2, FARFETCH_D, MALE | GALARIAN_FORM
-	tr_mon LEVEL_FROM_BADGES + 3, FEAROW, MALE
+	; Yellow BIRD_KEEPER #17: Route 14
+	def_trainer BIRD_KEEPER_ROBBY, "Robby"
+	tr_mon 28, SPEAROW
+	tr_mon 28, DODUO
+	tr_mon 28, FEAROW
 	end_trainer
+
 
 
 SECTION "HikerGroup", ROMX
 HikerGroup:
 
 	def_trainer_class HIKER
-	def_trainer ANTHONY1, "Anthony"
-	tr_mon 12, GEODUDE
-	tr_mon 12, MACHOP
-	end_trainer
 
-	def_trainer ANTHONY2, "Anthony"
-	tr_mon 16, GEODUDE
-	tr_mon 18, MACHOKE
-	end_trainer
-
-	def_trainer ANTHONY3, "Anthony"
-	tr_mon 25, GRAVELER
-	tr_mon 27, GRAVELER
-	tr_mon 29, MACHOKE
-	end_trainer
-
-	def_trainer ANTHONY4, "Anthony"
-	tr_mon 30, GRAVELER
-	tr_mon 30, GRAVELER
-	tr_mon 32, MACHOKE
-	end_trainer
-
-	def_trainer ANTHONY5, "Anthony"
-	tr_mon 34, GRAVELER
-		tr_moves MAGNITUDE, MUD_SLAP, SANDSTORM, ROCK_SLIDE
-	tr_mon 36, GOLEM
-		tr_moves BULLDOZE, EXPLOSION, DEFENSE_CURL, ROLLOUT
-	tr_mon 34, MACHAMP
-		tr_moves KARATE_CHOP, BULLET_PUNCH, HEADBUTT, DIG
-	end_trainer
-
-	def_trainer PARRY1, "Parry"
-	tr_mon 30, ONIX
-	end_trainer
-
-	def_trainer PARRY2, "Parry"
-	tr_mon 36, ONIX
-	tr_mon 35, PILOSWINE
-	end_trainer
-
-	def_trainer PARRY3, "Parry"
-	tr_mon 36, PILOSWINE
-		tr_moves EARTHQUAKE, AVALANCHE, REST, TAKE_DOWN
-	tr_mon 36, DUGTRIO
-		tr_moves MAGNITUDE, DIG, MUD_SLAP, SLASH
-	tr_mon 39, STEELIX
-		tr_moves DIG, IRON_TAIL, SANDSTORM, HEADBUTT
-	end_trainer
-
-	def_trainer RUSSELL, "Russell"
-	tr_mon 6, GEODUDE
-	tr_mon 8, GEODUDE
-	tr_mon 10, GEODUDE
-	end_trainer
-
-	def_trainer PHILLIP, "Phillip"
-	tr_mon 23, GEODUDE
-	tr_mon 23, GEODUDE
-	tr_mon 25, GRAVELER
-	end_trainer
-
-	def_trainer LEONARD, "Leonard"
-	tr_mon 23, GEODUDE
-	tr_mon 25, MACHOP
-	end_trainer
-
-	def_trainer BENJAMIN, "Benjamin"
-	tr_mon 24, DIGLETT
-	tr_mon 24, DUNSPARCE
-	tr_mon 28, GLIGAR
-	end_trainer
-
-	def_trainer ERIK, "Erik"
-	tr_mon 35, GRAVELER
-	tr_mon 37, DONPHAN
-	tr_mon 37, GLIGAR
-	end_trainer
-
-	def_trainer MICHAEL, "Michael"
-	tr_mon 35, GEODUDE
-	tr_mon 35, GRAVELER
-	tr_mon 35, GOLEM
-	end_trainer
-
-	def_trainer TIMOTHY, "Timothy"
-	tr_mon 36, SANDSLASH
-	tr_mon 37, DUGTRIO
-	end_trainer
-
-	def_trainer BAILEY, "Bailey"
-	tr_mon 15, GEODUDE
-	tr_mon 15, GEODUDE
-	tr_mon 15, GEODUDE
-	tr_mon 17, LARVITAR
-	end_trainer
-
-	def_trainer TIM, "Eoin" ; MISMATCH
-	tr_mon 50, DIGLETT
-	tr_mon 52, GRAVELER
-	tr_mon 54, DUGTRIO
-	end_trainer
-
-	def_trainer NOLAND, "Noland"
-	tr_mon 45, DUGTRIO
-	tr_mon 47, GOLEM
-	end_trainer
-
-	def_trainer SIDNEY, "Clarke" ; MISMATCH
-	tr_mon 53, DUGTRIO
-	tr_mon 55, ONIX
-	end_trainer
-
-	def_trainer KENNY, "Kenny"
-	tr_mon 54, SANDSLASH
-	tr_mon 56, GRAVELER
-	tr_mon 58, GOLEM
-	tr_mon 56, GRAVELER
-	end_trainer
-
-	def_trainer JIM, "Jim"
-	tr_mon 57, MACHAMP
-	end_trainer
-
-	def_trainer DANIEL, "Daniel"
-	tr_mon 12, ONIX
-	end_trainer
-
-	def_trainer EDWIN, "Edwin"
-	tr_mon 62, GOLEM
-	end_trainer
-
-	def_trainer DEVIN, "Devin"
-	tr_mon LEVEL_FROM_BADGES + 1, DUNSPARCE
-	tr_mon LEVEL_FROM_BADGES + 2, ONIX
-	tr_mon LEVEL_FROM_BADGES + 1, LARVITAR
-	end_trainer
-
-	def_trainer SEAMUS, "Seamus"
-	tr_mon 56, DUDUNSPARCE
-	tr_mon 53, ONIX
-	tr_mon 54, GOLEM
-	tr_mon 53, ONIX
-	end_trainer
-
-	def_trainer TONY, "Tony"
-	tr_mon LEVEL_FROM_BADGES + 2, DUNSPARCE
-	tr_mon LEVEL_FROM_BADGES + 3, ONIX
-	tr_mon LEVEL_FROM_BADGES + 2, DUNSPARCE
-	end_trainer
-
+	; Yellow HIKER #1: Mt. Moon 1F
 	def_trainer MARCOS, "Marcos"
-	tr_mon 60, SANDSLASH
-	tr_mon 59, SANDSHREW
-	tr_mon 62, MACHOKE
-	tr_mon 62, ONIX
+	tr_mon 10, GEODUDE
+	tr_mon 10, GEODUDE
+	tr_mon 10, ONIX
 	end_trainer
 
-	def_trainer GERARD, "Gerard"
-	tr_mon 59, RHYHORN
-	tr_mon 61, RHYDON
+	; Yellow HIKER #2: Route 25
+	def_trainer HIKER_COREY, "Corey"
+	tr_mon 15, MACHOP
+	tr_mon 15, GEODUDE
 	end_trainer
 
-	def_trainer DENT, "Dent"
-	tr_mon 58, ONIX
-	tr_mon 59, STEELIX
-	tr_mon 59, GOLEM
+	; Yellow HIKER #3: Route 25
+	def_trainer HIKER_DALE, "Dale"
+	tr_mon 13, GEODUDE
+	tr_mon 13, GEODUDE
+	tr_mon 13, MACHOP
+	tr_mon 13, GEODUDE
 	end_trainer
 
-	def_trainer BRUCE, "Bruce"
-	tr_mon 57, GRAVELER
-	tr_mon 62, RHYDON
-	tr_mon 63, CLEFAIRY
+	; Yellow HIKER #4: Route 25
+	def_trainer HIKER_DEREK, "Derek"
+	tr_mon 17, ONIX
 	end_trainer
 
-	def_trainer DWIGHT, "Dwight"
-	tr_mon 62, MAGNETON
-	tr_mon 62, STEELIX
+	; Yellow HIKER #5: Route 9
+	def_trainer HIKER_DREW, "Drew"
+	tr_mon 21, GEODUDE
+	tr_mon 21, ONIX
 	end_trainer
 
-	def_trainer LESTER, "Lester"
-	tr_mon 55, CLEFABLE
-	tr_mon 53, SCYTHER
-	tr_mon 54, MACHOKE
+	; Yellow HIKER #6: Route 9
+	def_trainer CLARKE, "Clarke"
+	tr_mon 20, GEODUDE
+	tr_mon 20, MACHOP
+	tr_mon 20, GEODUDE
 	end_trainer
 
-	def_trainer GRADY, "Grady"
-	tr_mon LEVEL_FROM_BADGES + 4, GRAVELER
-	tr_mon LEVEL_FROM_BADGES + 4, GRAVELER
-	tr_mon LEVEL_FROM_BADGES + 5, SANDSLASH
+	; Yellow HIKER #7: Route 10
+	def_trainer JIM, "Jim"
+	tr_mon 21, GEODUDE
+	tr_mon 21, ONIX
 	end_trainer
 
-	def_trainer STEVE, "Steve"
-	tr_mon LEVEL_FROM_BADGES + 7, STEELIX
+	; Yellow HIKER #8: Route 10
+	def_trainer EARL, "Earl"
+	tr_mon 19, ONIX
+	tr_mon 19, GRAVELER
 	end_trainer
 
-	def_trainer DERRICK, "Derrick"
-	tr_mon 53, CLODSIRE
-	tr_mon 53, DUGTRIO
-	tr_mon 55, GOLEM
-	end_trainer
-
+	; Yellow HIKER #9: Rock Tunnel B1F
 	def_trainer FLOYD, "Floyd"
-	tr_mon 57, STEELIX
+	tr_mon 21, GEODUDE
+	tr_mon 21, GEODUDE
+	tr_mon 21, GRAVELER
 	end_trainer
 
-	def_trainer ELIJAH, "Elijah"
-	tr_mon LEVEL_FROM_BADGES + 1, GRAVELER
-	tr_mon LEVEL_FROM_BADGES + 2, GLIGAR
+	; Yellow HIKER #10: Rock Tunnel B1F
+	def_trainer GLEN, "Glen"
+	tr_mon 25, GEODUDE
 	end_trainer
 
-	def_trainer MAYNARD, "Maynard"
-	tr_mon LEVEL_FROM_BADGES + 0, GRAVELER, MALE | ALOLAN_FORM
-	tr_mon LEVEL_FROM_BADGES + 1, DONPHAN, MALE
-	tr_mon LEVEL_FROM_BADGES + 2, SHUCKLE, MALE
+	; Yellow HIKER #11: Route 9/Rock Tunnel B1F
+	def_trainer EOIN, "Eoin"
+	tr_mon 20, MACHOP
+	tr_mon 20, ONIX
 	end_trainer
+
+	; Yellow HIKER #12: Rock Tunnel 1F
+	def_trainer SEAMUS, "Seamus"
+	tr_mon 19, GEODUDE
+	tr_mon 19, MACHOP
+	tr_mon 19, GEODUDE
+	tr_mon 19, GEODUDE
+	end_trainer
+
+	; Yellow HIKER #13: Rock Tunnel 1F
+	def_trainer HANK, "Hank"
+	tr_mon 20, ONIX
+	tr_mon 20, ONIX
+	tr_mon 20, GEODUDE
+	end_trainer
+
+	; Yellow HIKER #14: Rock Tunnel 1F
+	def_trainer IRA, "Ira"
+	tr_mon 21, GEODUDE
+	tr_mon 21, GRAVELER
+	end_trainer
+
 
 
 SECTION "GruntMGroup", ROMX
@@ -3484,173 +2712,299 @@ GruntMGroup:
 
 	; unused
 	def_trainer_class GRUNTM
-	def_trainer 1, "Grunt"
+
+	; Yellow ROCKET #1: Mt. Moon B2F
+	def_trainer GRUNTM_EDDIE, "Eddie"
+	tr_mon 13, RATTATA
+	tr_mon 13, ZUBAT
 	end_trainer
 
-	def_trainer 2, "Grunt"
-	tr_mon 8, RATTATA
-	tr_mon 10, ZUBAT
-	tr_mon 10, GASTLY
+	; Yellow ROCKET #2: Mt. Moon B2F
+	def_trainer GRUNTM_GREG, "Greg"
+	tr_mon 11, SANDSHREW
+	tr_mon 11, RATTATA
+	tr_mon 11, ZUBAT
 	end_trainer
 
-	def_trainer 3, "Grunt"
-	tr_mon 33, RATICATE, MALE | ALOLAN_FORM
-		tr_extra GLUTTONY
-	tr_mon 33, SNEASEL, MALE
+	; Yellow ROCKET #3: Mt. Moon B2F
+	def_trainer GRUNTM_JOSH, "Josh"
+	tr_mon 12, ZUBAT
+	tr_mon 12, EKANS
 	end_trainer
 
-	def_trainer 4, "Grunt"
-	tr_mon 32, GRIMER, MALE
-	tr_mon 33, HOUNDOUR, MALE
-	tr_mon 34, MUK, MALE | ALOLAN_FORM
+	; Yellow ROCKET #4: Unused
+	def_trainer GRUNTM_KENT, "Kent"
+	tr_mon 16, RATICATE
 	end_trainer
 
-	def_trainer 5, "Grunt"
-	tr_mon 31, RATTATA, MALE
-	tr_mon 33, HOUNDOUR, MALE
-	tr_mon 32, RATICATE, MALE
-	tr_mon 32, RATICATE, MALE | ALOLAN_FORM
-	tr_mon 33, MEOWTH, MALE
+	; Yellow ROCKET #5: Cerulean City
+	def_trainer GRUNTM_RICK, "Rick"
+	tr_mon 17, MACHOP
+	tr_mon 17, DROWZEE
 	end_trainer
 
-	def_trainer 6, "Grunt"
-	tr_mon 34, GOLBAT
-	tr_mon 34, VENOMOTH
+	; Yellow ROCKET #6: Route 24
+	def_trainer GRUNT, "Grunt"
+	tr_mon 15, EKANS
+	tr_mon 15, ZUBAT
 	end_trainer
 
-	def_trainer 7, "Grunt"
-	tr_mon 33, KOFFING
-	tr_mon 33, GRIMER
-	tr_mon 34, GOLBAT
-	tr_mon 34, RATICATE
+	; Yellow ROCKET #7: Game Corner
+	def_trainer GRUNTM_DOUG, "Doug"
+	tr_mon 20, RATICATE
+	tr_mon 20, ZUBAT
 	end_trainer
 
-	def_trainer 8, "Grunt"
-	tr_mon 36, WEEZING
+	; Yellow ROCKET #8: Rocket Hideout B1F
+	def_trainer GRUNTM_SAMMY, "Sammy"
+	tr_mon 21, DROWZEE
+	tr_mon 21, MACHOP
 	end_trainer
 
-	def_trainer 9, "Grunt"
-	tr_mon 35, RATICATE
-	tr_mon 36, WEEZING
+	; Yellow ROCKET #9: Rocket Hideout B1F
+	def_trainer GRUNTM_ROBBY, "Robby"
+	tr_mon 21, RATICATE
+	tr_mon 21, RATICATE
 	end_trainer
 
-	def_trainer 10, "Grunt"
-	tr_mon 32, ZUBAT
-	tr_mon 35, GOLBAT
-	tr_mon 33, MUK
+	; Yellow ROCKET #10: Rocket Hideout B1F
+	def_trainer GRUNTM_GENE, "Gene"
+	tr_mon 20, GRIMER
+	tr_mon 20, KOFFING
+	tr_mon 20, KOFFING
 	end_trainer
 
-	def_trainer 11, "Grunt"
-	tr_mon 34, MUK
-	tr_mon 35, HAUNTER
-	tr_mon 36, RATICATE
+	; Yellow ROCKET #11: Rocket Hideout B1F
+	def_trainer GRUNTM_ANDY, "Andy"
+	tr_mon 19, RATTATA
+	tr_mon 19, RATICATE
+	tr_mon 19, RATICATE
+	tr_mon 19, RATTATA
 	end_trainer
 
-	def_trainer 12, "Grunt"
-	tr_mon 23, RATICATE, MALE
-	tr_mon 24, PERSIAN, MALE | ALOLAN_FORM
+	; Yellow ROCKET #12: Rocket Hideout B1F
+	def_trainer GRUNTM_BRENT, "Brent"
+	tr_mon 22, GRIMER
+	tr_mon 22, KOFFING
 	end_trainer
 
-	def_trainer 13, "Grunt"
-	tr_mon 37, RATICATE
+	; Yellow ROCKET #13: Rocket Hideout B2F
+	def_trainer GRUNTM_CHAD, "Chad"
+	tr_mon 17, ZUBAT
+	tr_mon 17, KOFFING
+	tr_mon 17, GRIMER
+	tr_mon 17, ZUBAT
+	tr_mon 17, RATICATE
 	end_trainer
 
-	def_trainer 14, "Grunt"
-	tr_mon 35, RATICATE
-	tr_mon 35, GOLBAT
+	; Yellow ROCKET #14: Rocket Hideout B3F
+	def_trainer GRUNTM_COREY, "Corey"
+	tr_mon 20, RATTATA
+	tr_mon 20, RATICATE
+	tr_mon 20, DROWZEE
 	end_trainer
 
-	def_trainer 15, "Grunt"
-	tr_mon 35, MUK
-	tr_mon 35, WEEZING
+	; Yellow ROCKET #15: Rocket Hideout B3F
+	def_trainer GRUNTM_DALE, "Dale"
+	tr_mon 21, MACHOP
+	tr_mon 21, MACHOP
 	end_trainer
 
-	def_trainer 16, "Grunt"
-	tr_mon 26, MEOWTH, MALE | ALOLAN_FORM
-	tr_mon 26, GASTLY, MALE
-	tr_mon 27, RATICATE, MALE
-	tr_mon 26, RATTATA, MALE | ALOLAN_FORM
+	; Yellow ROCKET #16: Unused
+	def_trainer GRUNTM_DEREK, "Derek"
+	tr_mon 23, SANDSHREW
+	tr_mon 23, EKANS
+	tr_mon 23, SANDSLASH
 	end_trainer
 
-	def_trainer 17, "Grunt"
-	tr_mon 32, GOLBAT
+	; Yellow ROCKET #17: Unused
+	def_trainer GRUNTM_DREW, "Drew"
+	tr_mon 23, EKANS
+	tr_mon 23, SANDSHREW
+	tr_mon 23, ARBOK
 	end_trainer
 
-	def_trainer 18, "Grunt"
-	tr_mon 27, HOUNDOUR
-	tr_mon 28, GOLBAT
+	; Yellow ROCKET #18: Rocket Hideout B4F
+	def_trainer GRUNTM_EARL, "Earl"
+	tr_mon 21, KOFFING
+	tr_mon 21, ZUBAT
+	end_trainer
+
+	; Yellow ROCKET #19: Unused
+	def_trainer GRUNTM_FLOYD, "Floyd"
+	tr_mon 25, ZUBAT
+	tr_mon 25, ZUBAT
+	tr_mon 25, GOLBAT
+	end_trainer
+
+	; Yellow ROCKET #20: Unused
+	def_trainer GRUNTM_GLEN, "Glen"
+	tr_mon 26, KOFFING
+	tr_mon 26, DROWZEE
+	end_trainer
+
+	; Yellow ROCKET #21: Unused
+	def_trainer GRUNTM_HANK, "Hank"
+	tr_mon 23, ZUBAT
+	tr_mon 23, RATTATA
+	tr_mon 23, RATICATE
+	tr_mon 23, ZUBAT
+	end_trainer
+
+	; Yellow ROCKET #22: Unused
+	def_trainer GRUNTM_IRA, "Ira"
+	tr_mon 26, DROWZEE
+	tr_mon 26, KOFFING
+	end_trainer
+
+	; Yellow ROCKET #23: Silph Co. 2F
+	def_trainer JACK, "Jack"
+	tr_mon 29, CUBONE
+	tr_mon 29, ZUBAT
+	end_trainer
+
+	; Yellow ROCKET #24: Silph Co. 2F
+	def_trainer JEFF, "Jeff"
+	tr_mon 25, GOLBAT
+	tr_mon 25, ZUBAT
+	tr_mon 25, ZUBAT
+	tr_mon 25, RATICATE
+	tr_mon 25, ZUBAT
+	end_trainer
+
+	; Yellow ROCKET #25: Silph Co. 3F
+	def_trainer KIRK, "Kirk"
+	tr_mon 28, RATICATE
+	tr_mon 28, HYPNO
 	tr_mon 28, RATICATE
 	end_trainer
 
-	def_trainer 19, "Grunt"
-	tr_mon 28, VENONAT
-	tr_mon 28, VENOMOTH
+	; Yellow ROCKET #26: Silph Co. 4F
+	def_trainer LANE, "Lane"
+	tr_mon 29, MACHOP
+	tr_mon 29, DROWZEE
 	end_trainer
 
-	def_trainer 20, "Grunt"
+	; Yellow ROCKET #27: Silph Co. 4F
+	def_trainer GRUNTM_LOU, "Lou"
+	tr_mon 28, EKANS
+	tr_mon 28, ZUBAT
+	tr_mon 28, CUBONE
+	end_trainer
+
+	; Yellow ROCKET #28: Silph Co. 5F
+	def_trainer MARCO, "Marco"
+	tr_mon 33, ARBOK
+	end_trainer
+
+	; Yellow ROCKET #29: Silph Co. 5F
+	def_trainer MILO, "Milo"
+	tr_mon 33, HYPNO
+	end_trainer
+
+	; Yellow ROCKET #30: Silph Co. 6F
+	def_trainer GRUNTM_NED, "Ned"
+	tr_mon 29, MACHOP
+	tr_mon 29, MACHOKE
+	end_trainer
+
+	; Yellow ROCKET #31: Silph Co. 6F
+	def_trainer GRUNTM_NOLAN, "Nolan"
+	tr_mon 28, ZUBAT
+	tr_mon 28, ZUBAT
+	tr_mon 28, GOLBAT
+	end_trainer
+
+	; Yellow ROCKET #32: Silph Co. 7F
+	def_trainer OTTO, "Otto"
+	tr_mon 26, RATICATE
+	tr_mon 26, ARBOK
+	tr_mon 26, KOFFING
+	tr_mon 26, GOLBAT
+	end_trainer
+
+	; Yellow ROCKET #33: Silph Co. 7F
+	def_trainer GRUNTM_PAUL, "Paul"
+	tr_mon 29, CUBONE
+	tr_mon 29, CUBONE
+	end_trainer
+
+	; Yellow ROCKET #34: Silph Co. 7F
+	def_trainer QUINN, "Quinn"
+	tr_mon 29, SANDSHREW
+	tr_mon 29, SANDSLASH
+	end_trainer
+
+	; Yellow ROCKET #35: Silph Co. 8F
+	def_trainer GRUNTM_RAY, "Ray"
+	tr_mon 26, RATICATE
 	tr_mon 26, ZUBAT
-	tr_mon 27, GRIMER
-	tr_mon 28, MEOWTH
+	tr_mon 26, GOLBAT
+	tr_mon 26, RATTATA
 	end_trainer
 
-	def_trainer 21, "Grunt"
-	tr_mon 26, DROWZEE
-	tr_mon 27, ZUBAT
-	tr_mon 28, HAUNTER
+	; Yellow ROCKET #36: Silph Co. 8F
+	def_trainer REED, "Reed"
+	tr_mon 28, WEEZING
+	tr_mon 28, GOLBAT
+	tr_mon 28, KOFFING
 	end_trainer
 
-	def_trainer 22, "Grunt"
-	tr_mon 23, GOLBAT
-	tr_mon 23, HAUNTER
-	tr_mon 23, GOLBAT
+	; Yellow ROCKET #37: Silph Co. 9F
+	def_trainer ROD, "Rod"
+	tr_mon 28, DROWZEE
+	tr_mon 28, GRIMER
+	tr_mon 28, MACHOP
 	end_trainer
 
-	def_trainer 23, "Grunt"
-	tr_mon 23, KOFFING
-	tr_mon 25, HOUNDOUR
-	tr_mon 23, TENTACOOL
+	; Yellow ROCKET #38: Silph Co. 9F
+	def_trainer GRUNTM_ROSS, "Ross"
+	tr_mon 28, GOLBAT
+	tr_mon 28, DROWZEE
+	tr_mon 28, HYPNO
 	end_trainer
 
-	def_trainer 24, "Grunt"
-	tr_mon 37, HAUNTER
-	tr_mon 36, WEEZING
+	; Yellow ROCKET #39: Silph Co. 10F
+	def_trainer RUSS, "Russ"
+	tr_mon 33, MACHOKE
 	end_trainer
 
-	def_trainer 25, "Grunt"
-	tr_mon 36, TENTACRUEL
-	tr_mon 35, MUK
+	; Yellow ROCKET #40: Silph Co. 11F
+	def_trainer SETH, "Seth"
+	tr_mon 25, RATTATA
+	tr_mon 25, RATTATA
+	tr_mon 25, ZUBAT
+	tr_mon 25, RATTATA
+	tr_mon 25, EKANS
 	end_trainer
 
-	def_trainer 26, "Grunt"
-	tr_mon 23, ZUBAT
-	tr_mon 24, RATICATE
-	tr_mon 25, MURKROW
+	; Yellow ROCKET #41: Unused
+	def_trainer SHANE, "Shane"
+	tr_mon 32, CUBONE
+	tr_mon 32, DROWZEE
+	tr_mon 32, MAROWAK
 	end_trainer
 
-	; unused
-	def_trainer 27, "Grunt"
+	; Yellow ROCKET #46: Unused
+	def_trainer STAN, "Stan"
+	tr_mon 16, KOFFING
 	end_trainer
 
-	def_trainer 28, "Grunt"
-	tr_mon 33, RATICATE
+	; Yellow ROCKET #47: Unused
+	def_trainer GRUNTM_TED, "Ted"
+	tr_mon 27, KOFFING
 	end_trainer
 
-	def_trainer 29, "Grunt"
-	tr_mon 10, RATTATA
-	tr_mon 10, MEOWTH
+	; Yellow ROCKET #48: Unused
+	def_trainer TIM, "Tim"
+	tr_mon 29, WEEZING
 	end_trainer
 
-	def_trainer 30, "Grunt"
-	tr_mon 25, GOLBAT
-	tr_mon 25, GOLBAT
-	tr_mon 30, ARBOK
+	; Yellow ROCKET #49: Unused
+	def_trainer TONY, "Tony"
+	tr_mon 33, WEEZING
 	end_trainer
 
-	def_trainer 31, "Grunt"
-	tr_mon 51, GOLBAT
-	tr_mon 52, WEEZING
-	tr_mon 51, MUK
-	end_trainer
 
 
 SECTION "GruntFGroup", ROMX
@@ -3873,84 +3227,50 @@ SECTION "PokemaniacGroup", ROMX
 PokemaniacGroup:
 
 	def_trainer_class POKEMANIAC
-	def_trainer BRENT1, "Brent"
-	tr_mon 32, LICKITUNG
+
+	; Yellow POKEMANIAC #1: Route 10
+	def_trainer POKEMANIAC_DREW, "Drew"
+	tr_mon 30, RHYHORN
+	tr_mon 30, LICKITUNG
 	end_trainer
 
-	def_trainer BRENT2, "Brent"
-	tr_mon 37, KANGASKHAN
+	; Yellow POKEMANIAC #2: Route 10
+	def_trainer POKEMANIAC_EARL, "Earl"
+	tr_mon 20, CUBONE
+	tr_mon 20, SLOWPOKE
 	end_trainer
 
-	def_trainer BRENT3, "Brent"
-	tr_mon 42, PORYGON
-		tr_moves RECOVER, PSYCHIC_M, CONVERSION, TRI_ATTACK
+	; Yellow POKEMANIAC #3: Rock Tunnel B1F
+	def_trainer POKEMANIAC_FLOYD, "Floyd"
+	tr_mon 20, SLOWPOKE
+	tr_mon 20, SLOWPOKE
+	tr_mon 20, SLOWPOKE
 	end_trainer
 
-	def_trainer BRENT4, "Brent"
-	tr_mon 47, CHANSEY
-		tr_moves ROLLOUT, ATTRACT, RETURN, FRESH_SNACK
+	; Yellow POKEMANIAC #4: Rock Tunnel B1F
+	def_trainer POKEMANIAC_GLEN, "Glen"
+	tr_mon 22, CHARMANDER
+	tr_mon 22, CUBONE
 	end_trainer
 
-	def_trainer POKEMANIAC_LARRY, "Larry"
-	tr_mon 12, SLOWPOKE
+	; Yellow POKEMANIAC #5: Rock Tunnel B1F
+	def_trainer POKEMANIAC_HANK, "Hank"
+	tr_mon 25, SLOWPOKE
 	end_trainer
 
-	def_trainer ANDREW, "Andrew"
-	tr_mon 24, MAROWAK
-	tr_mon 24, MAROWAK
+	; Yellow POKEMANIAC #6: Victory Road 2F
+	def_trainer POKEMANIAC_IRA, "Ira"
+	tr_mon 40, CHARMELEON
+	tr_mon 40, LAPRAS
+	tr_mon 40, LICKITUNG
 	end_trainer
 
-	def_trainer CALVIN, "Calvin"
-	tr_mon 26, KANGASKHAN
+	; Yellow POKEMANIAC #7: Rock Tunnel 1F
+	def_trainer POKEMANIAC_JACK, "Jack"
+	tr_mon 23, CUBONE
+	tr_mon 23, SLOWPOKE
 	end_trainer
 
-	def_trainer SHANE, "Shane"
-	tr_mon 20, NIDORINA
-	tr_mon 20, NIDORINO
-	end_trainer
-
-	def_trainer BEN, "Beckett" ; MISMATCH
-	tr_mon 30, SLOWBRO
-	end_trainer
-
-	def_trainer RON, "Ron"
-	tr_mon 30, NIDOKING
-	end_trainer
-
-	def_trainer ETHAN, "Ethan"
-	tr_mon 45, RHYHORN
-	tr_mon 46, RHYDON
-	end_trainer
-
-	def_trainer ISSAC, "Issac"
-	tr_mon 15, LICKITUNG
-		tr_moves LICK, SUPERSONIC, CUT
-	end_trainer
-
-	def_trainer DONALD, "Donald"
-	tr_mon 13, SLOWPOKE
-	tr_mon 13, NIDORAN_M
-	end_trainer
-
-	def_trainer ZACH, "Zach"
-	tr_mon 37, RHYHORN
-	end_trainer
-
-	def_trainer ENZO, "Enzo"
-	tr_mon LEVEL_FROM_BADGES + 8, SHUCKLE
-	end_trainer
-
-	def_trainer MILLER, "Miller"
-	tr_mon LEVEL_FROM_BADGES + 7, NIDOKING
-	tr_mon LEVEL_FROM_BADGES + 7, NIDOQUEEN
-	end_trainer
-
-	def_trainer AIDAN, "Aidan"
-	tr_mon LEVEL_FROM_BADGES + 7, SNORLAX
-		tr_moves HEADBUTT, DEFENSE_CURL, ROLLOUT, EXPLOSION
-	tr_mon LEVEL_FROM_BADGES + 7, PORYGON2
-		tr_moves CONVERSION, RECOVER, PSYBEAM, TRI_ATTACK
-	end_trainer
 
 
 SECTION "CosplayerGroup", ROMX
@@ -3989,362 +3309,316 @@ SECTION "SuperNerdGroup", ROMX
 SuperNerdGroup:
 
 	def_trainer_class SUPER_NERD
-	def_trainer STAN, "Stan"
-	tr_mon 20, GRIMER
-	end_trainer
 
-	def_trainer ERIC, "Eric"
-	tr_mon 13, GRIMER
-	tr_mon 14, PORYGON
-	end_trainer
-
-	def_trainer SAM, "Sam"
-	tr_mon 55, GRIMER
-	tr_mon 56, MUK
-	end_trainer
-
-	def_trainer TOM, "Tyrone" ; MISMATCH
-	tr_mon 55, MAGNEMITE
-	tr_mon 56, MAGNETON
-	tr_mon 55, MAGNEMITE
-	end_trainer
-
-	def_trainer PAT, "Pat"
-	tr_mon 56, PORYGON2
-	end_trainer
-
-	def_trainer SHAWN, "Shawn"
-	tr_mon 44, MAGNEMITE
-	tr_mon 46, MUK
-	tr_mon 45, MAGNETON
-	end_trainer
-
-	def_trainer TERU, "Teru"
-	tr_mon 9, MAGNEMITE
-	tr_mon 13, VOLTORB
-	tr_mon 9, MAGNEMITE
-	tr_mon 11, MAGNEMITE
-	end_trainer
-
-	def_trainer HUGH, "Hugh"
-	tr_mon LEVEL_FROM_BADGES + 9, SEADRA
-		tr_moves SMOKESCREEN, OUTRAGE, SURF, WATERFALL
-	end_trainer
-
-	def_trainer MARKUS, "Markus"
-	tr_mon LEVEL_FROM_BADGES + 9, SLOWBRO
-		tr_moves CONFUSION, HEADBUTT, WATER_PULSE, STRENGTH
-	end_trainer
-
-	def_trainer CARY, "Cary"
-	tr_mon 63, FLAREON
-	end_trainer
-
-	def_trainer WALDO, "Waldo"
-	tr_mon 65, CHARIZARD
-	end_trainer
-
-	def_trainer MERLE, "Merle"
-	tr_mon 63, MAGCARGO
-	end_trainer
-
-	def_trainer LUIS, "Luis"
-	tr_mon 62, MAGMAR
-	tr_mon 63, WEEZING
-	tr_mon 59, MAGMAR
-	end_trainer
-
+	; Yellow SUPER_NERD #1: Mt. Moon 1F
 	def_trainer JOVAN, "Jovan"
-	tr_mon 62, MAGNETON
-	tr_mon 60, VOLTORB
-	tr_mon 61, ELECTRODE
+	tr_mon 11, MAGNEMITE
+	tr_mon 11, VOLTORB
 	end_trainer
 
+	; Yellow SUPER_NERD #2: Mt. Moon B2F
 	def_trainer MIGUEL, "Miguel"
-	tr_mon 62, OMASTAR, MALE
-	tr_mon 62, KABUTOPS, MALE
-	tr_mon 64, UMBREON, MALE
-		tr_extra SHINY
+	tr_mon 12, GRIMER
+	tr_mon 12, VOLTORB
+	tr_mon 12, KOFFING
 	end_trainer
 
-	def_trainer RORY, "Rory"
-	tr_mon 26, PORYGON
+	; Yellow SUPER_NERD #3: Route 8
+	def_trainer SAM, "Sam"
+	tr_mon 20, VOLTORB
+	tr_mon 20, KOFFING
+	tr_mon 20, VOLTORB
+	tr_mon 20, MAGNEMITE
 	end_trainer
 
-	def_trainer GREGG, "Gregg"
-	tr_mon 53, PORYGON
-	tr_mon 55, PORYGON2
+	; Yellow SUPER_NERD #4: Route 8
+	def_trainer TYRONE, "Tyrone"
+	tr_mon 22, GRIMER
+	tr_mon 22, MUK
+	tr_mon 22, GRIMER
 	end_trainer
 
-	def_trainer FOOTE, "Foote"
-	tr_mon 54, SNORLAX
+	; Yellow SUPER_NERD #5: Route 8
+	def_trainer KARL, "Karl"
+	tr_mon 26, KOFFING
 	end_trainer
 
-	def_trainer DAVE, "Dave"
-	tr_mon 52, LARVITAR
-	tr_mon 53, PUPITAR
-	tr_mon 56, PORYGON_Z
+	; Yellow SUPER_NERD #6: Unused
+	def_trainer SUPER_NERD_LYLE, "Lyle"
+	tr_mon 22, KOFFING
+	tr_mon 22, MAGNEMITE
+	tr_mon 22, WEEZING
 	end_trainer
 
-	def_trainer KOUTA, "Kouta"
-	tr_mon 54, CROBAT
-	tr_mon 53, POLITOED
-	tr_mon 56, CHARIZARD
+	; Yellow SUPER_NERD #7: Unused
+	def_trainer SUPER_NERD_MITCH, "Mitch"
+	tr_mon 20, MAGNEMITE
+	tr_mon 20, MAGNEMITE
+	tr_mon 20, KOFFING
+	tr_mon 20, MAGNEMITE
 	end_trainer
+
+	; Yellow SUPER_NERD #8: Unused
+	def_trainer NEIL, "Neil"
+	tr_mon 24, MAGNEMITE
+	tr_mon 24, VOLTORB
+	end_trainer
+
+	; Yellow SUPER_NERD #9: Cinnabar Gym
+	def_trainer ORSON, "Orson"
+	tr_mon 36, VULPIX
+	tr_mon 36, VULPIX
+	tr_mon 36, NINETALES
+	end_trainer
+
+	; Yellow SUPER_NERD #10: Cinnabar Gym
+	def_trainer PHIL, "Phil"
+	tr_mon 34, PONYTA
+	tr_mon 34, CHARMANDER
+	tr_mon 34, VULPIX
+	tr_mon 34, GROWLITHE
+	end_trainer
+
+	; Yellow SUPER_NERD #11: Cinnabar Gym
+	def_trainer SUPER_NERD_ROY, "Roy"
+	tr_mon 41, RAPIDASH
+	end_trainer
+
+	; Yellow SUPER_NERD #12: Cinnabar Gym
+	def_trainer TAD, "Tad"
+	tr_mon 37, GROWLITHE
+	tr_mon 37, VULPIX
+	end_trainer
+
 
 
 SECTION "LassGroup", ROMX
 LassGroup:
 
 	def_trainer_class LASS
-	def_trainer DANA1, "Dana"
-	tr_mon 19, FLAAFFY
-		tr_moves TACKLE, GROWL, THUNDERSHOCK, THUNDER_WAVE
-	tr_mon 19, PSYDUCK
-		tr_moves SCRATCH, LEER, DISABLE, CONFUSION
+
+	; Yellow LASS #1: Route 3
+	def_trainer FERN, "Fern"
+	tr_mon 9, PIDGEY
+	tr_mon 9, PIDGEY
 	end_trainer
 
-	def_trainer DANA2, "Dana"
-	tr_mon 21, FLAAFFY
-		tr_moves TACKLE, GROWL, THUNDERSHOCK, THUNDER_WAVE
-	tr_mon 21, PSYDUCK
-		tr_moves SCRATCH, LEER, DISABLE, CONFUSION
+	; Yellow LASS #2: Route 3
+	def_trainer GWEN, "Gwen"
+	tr_mon 10, RATTATA
+	tr_mon 10, NIDORAN_M
 	end_trainer
 
-	def_trainer DANA3, "Dana"
-	tr_mon 29, PSYDUCK
-		tr_moves SCRATCH, DISABLE, CONFUSION, SCREECH
-	tr_mon 29, FLAAFFY
-		tr_moves TACKLE, THUNDERSHOCK, THUNDER_WAVE, THUNDERBOLT
+	; Yellow LASS #3: Route 3
+	def_trainer LASS_HOLLY, "Holly"
+	tr_mon 14, JIGGLYPUFF
 	end_trainer
 
-	def_trainer DANA4, "Dana"
-	tr_mon 32, PSYDUCK
-		tr_moves SCRATCH, DISABLE, CONFUSION, SCREECH
-if DEF(FAITHFUL)
-	tr_mon 32, FLAAFFY
-		tr_moves TACKLE, THUNDERPUNCH, THUNDER_WAVE, THUNDERBOLT
-else
-	tr_mon 32, AMPHAROS
-		tr_moves TACKLE, THUNDERPUNCH, THUNDER_WAVE, THUNDERBOLT
-endc
-	end_trainer
-
-	def_trainer DANA5, "Dana"
-	tr_mon 36, AMPHAROS
-		tr_moves SWIFT, THUNDERPUNCH, THUNDER_WAVE, THUNDERBOLT
-	tr_mon 36, GOLDUCK
-		tr_moves DISABLE, SURF, PSYCHIC_M, SCREECH
-	end_trainer
-
-	def_trainer CATHY, "Cathy"
-	tr_mon 18, SNUBBULL
-		tr_moves SCARY_FACE, CHARM, BITE, LICK
-	end_trainer
-
-	def_trainer AMANDA, "Amanda"
-	tr_mon 57, GLOOM
-	tr_mon 60, ARBOK
-	tr_mon 57, GLOOM
-	end_trainer
-
-	def_trainer KRISE, "Krise"
-	tr_mon 14, ODDISH
-	tr_mon 17, CUBONE
-	end_trainer
-
-	def_trainer CONNIE, "Connie"
-	tr_mon 20, AZUMARILL
-	tr_mon 21, MAGNETON
-	end_trainer
-
-	def_trainer LINDA, "Linda"
-	tr_mon 57, BULBASAUR
-	tr_mon 59, IVYSAUR
-	tr_mon 61, VENUSAUR
-	end_trainer
-
-	def_trainer LAURA, "Laura"
-	tr_mon 52, GLOOM @ SITRUS_BERRY
-	tr_mon 54, PIDGEOTTO
-	tr_mon 54, BELLOSSOM
-	end_trainer
-
-	def_trainer SHANNON, "Shannon"
-	tr_mon 53, PARAS
-	tr_mon 53, PARAS
-	tr_mon 55, PARASECT
-	end_trainer
-
-	def_trainer MICHELLE, "Michelle"
-	tr_mon 56, LEAFEON
-	tr_mon 57, TANGELA
-	tr_mon 58, JUMPLUFF
-	end_trainer
-
-	def_trainer ELLEN, "Ellen"
-	tr_mon 52, WIGGLYTUFF
-	tr_mon 54, GRANBULL
-	end_trainer
-
-	def_trainer IRIS, "Iris"
-	tr_mon 59, WEEPINBELL
-	tr_mon 59, TANGELA
-	tr_mon 60, JIGGLYPUFF
-	tr_mon 61, BELLOSSOM
-	end_trainer
-
-	def_trainer MIRIAM, "Miriam"
-	tr_mon 59, CLEFAIRY
-	tr_mon 61, CLEFABLE
-	tr_mon 59, JIGGLYPUFF
-	tr_mon 61, WIGGLYTUFF
-	end_trainer
-
-	def_trainer ABIGAIL, "Abigail"
-	tr_mon LEVEL_FROM_BADGES + 3, SKIPLOOM
-	tr_mon LEVEL_FROM_BADGES + 4, FLAAFFY
-	tr_mon LEVEL_FROM_BADGES + 5, GOLDUCK
-	end_trainer
-
-	def_trainer LAYLA, "Layla"
-	tr_mon LEVEL_FROM_BADGES + 5, CLEFAIRY
-	tr_mon LEVEL_FROM_BADGES + 5, TOGETIC
-	end_trainer
-
-	def_trainer ROSE, "Rose"
-	tr_mon LEVEL_FROM_BADGES + 2, ESPEON, FEMALE
-		tr_extra SHINY
-	tr_mon LEVEL_FROM_BADGES + 2, TOGETIC, FEMALE
-	end_trainer
-
-	def_trainer MEADOW, "Meadow"
-	tr_mon 53, MEOWTH
-	tr_mon 53, MEOWTH
-	tr_mon 55, PERSIAN
-	end_trainer
-
+	; Yellow LASS #4: Route 4
 	def_trainer JENNIFER, "Jennifer"
-	tr_mon 52, CLEFAIRY
-	tr_mon 52, MARILL
-	tr_mon 54, CLEFABLE
-	tr_mon 54, AZUMARILL
+	tr_mon 31, PARAS
+	tr_mon 31, PARAS
+	tr_mon 31, PARASECT
 	end_trainer
 
-	def_trainer GINA, "Gina"
-	tr_mon 63, RAICHU @ LEFTOVERS
-		tr_moves THUNDERBOLT, SURF, THUNDER_WAVE, SUBSTITUTE
+	; Yellow LASS #5: Mt. Moon 1F
+	def_trainer MIRIAM, "Miriam"
+	tr_mon 11, ODDISH
+	tr_mon 11, BELLSPROUT
 	end_trainer
 
-	def_trainer ALICE, "Alice"
-	tr_mon 60, "VuiVui", EEVEE @ EVIOLITE, FEMALE
-		tr_extra SPE_UP_DEF_DOWN
-		tr_moves RETURN, SHADOW_BALL, PROTECT, ATTRACT
-	tr_mon 61, "Eon", UMBREON @ LEFTOVERS, MALE
-		tr_extra SDEF_UP_SATK_DOWN
-		tr_moves CHARM, REST, TOXIC, PURSUIT
-	tr_mon 61, "Vee", ESPEON @ SHELL_BELL, MALE
-		tr_extra SATK_UP_ATK_DOWN
-		tr_moves PSYCHIC_M, HEALINGLIGHT, GROWTH, BITE
+	; Yellow LASS #6: Mt. Moon 1F
+	def_trainer IRIS, "Iris"
+	tr_mon 14, CLEFAIRY
 	end_trainer
 
-	def_trainer DUPLICA, "Duplica"
-	tr_mon LEVEL_FROM_BADGES + 7, DITTO @ METAL_POWDER
-	tr_mon LEVEL_FROM_BADGES + 8, DITTO @ QUICK_POWDER
-	tr_mon LEVEL_FROM_BADGES + 9, DITTO @ FOCUS_SASH
+	; Yellow LASS #7: Route 24
+	def_trainer IDA, "Ida"
+	tr_mon 16, PIDGEY
+	tr_mon 16, NIDORAN_F
 	end_trainer
 
-	def_trainer MAVIS, "Mavis"
-	tr_mon 55, TOGEKISS
-	tr_mon 53, JOLTEON
-	tr_mon 52, AMPHAROS
+	; Yellow LASS #8: Route 24
+	def_trainer LASS_JOY, "Joy"
+	tr_mon 14, PIDGEY
+	tr_mon 14, NIDORAN_F
 	end_trainer
+
+	; Yellow LASS #9: Route 25
+	def_trainer ELLEN, "Ellen"
+	tr_mon 15, NIDORAN_M
+	tr_mon 15, NIDORAN_F
+	end_trainer
+
+	; Yellow LASS #10: Route 25
+	def_trainer LAURA, "Laura"
+	tr_mon 13, ODDISH
+	tr_mon 13, PIDGEY
+	tr_mon 13, ODDISH
+	end_trainer
+
+	; Yellow LASS #11: SS Anne 1F Rooms
+	def_trainer KATE, "Kate"
+	tr_mon 18, PIDGEY
+	tr_mon 18, NIDORAN_F
+	end_trainer
+
+	; Yellow LASS #12: SS Anne 2F Rooms
+	def_trainer LASS_LILY, "Lily"
+	tr_mon 20, JIGGLYPUFF
+	end_trainer
+
+	; Yellow LASS #13: Route 8
+	def_trainer MEADOW, "Meadow"
+	tr_mon 23, NIDORAN_F
+	tr_mon 23, NIDORINA
+	end_trainer
+
+	; Yellow LASS #14: Route 8
+	def_trainer MONA, "Mona"
+	tr_mon 24, MEOWTH
+	tr_mon 24, MEOWTH
+	tr_mon 24, MEOWTH
+	end_trainer
+
+	; Yellow LASS #15: Route 8
+	def_trainer NORA, "Nora"
+	tr_mon 19, PIDGEY
+	tr_mon 19, RATTATA
+	tr_mon 19, NIDORAN_F
+	tr_mon 19, MEOWTH
+	tr_mon 19, NIDORAN_M
+	end_trainer
+
+	; Yellow LASS #16: Route 8
+	def_trainer ORA, "Ora"
+	tr_mon 22, CLEFAIRY
+	tr_mon 22, CLEFAIRY
+	end_trainer
+
+	; Yellow LASS #17: Celadon Gym
+	def_trainer MICHELLE, "Michelle"
+	tr_mon 23, BELLSPROUT
+	tr_mon 23, WEEPINBELL
+	end_trainer
+
+	; Yellow LASS #18: Celadon Gym
+	def_trainer PIA, "Pia"
+	tr_mon 23, ODDISH
+	tr_mon 23, GLOOM
+	end_trainer
+
+	; Yellow LASS #19: Viridian Forest
+	def_trainer ROSE, "Rose"
+	tr_mon 6, NIDORAN_F
+	tr_mon 6, NIDORAN_M
+	end_trainer
+
 
 
 SECTION "BeautyGroup", ROMX
 BeautyGroup:
 
 	def_trainer_class BEAUTY
-	def_trainer VICTORIA, "Victoria"
-	tr_mon 9, SENTRET
-	tr_mon 13, SENTRET
-	tr_mon 17, SENTRET
-	end_trainer
 
-	def_trainer SAMANTHA, "Samantha"
-	tr_mon 16, MEOWTH
-		tr_moves SCRATCH, GROWL, BITE, PAY_DAY
-	tr_mon 16, MEOWTH
-		tr_moves SCRATCH, GROWL, BITE, SLASH
-	end_trainer
-
-	def_trainer CASSIE, "Cassie"
-	tr_mon 47, VILEPLUME
-	tr_mon 49, BUTTERFREE
-	end_trainer
-
+	; Yellow BEAUTY #1: Celadon Gym
 	def_trainer JULIA, "Julia"
-	tr_mon 56, PARAS
-	tr_mon 56, EXEGGCUTE
-	tr_mon 59, PARASECT
+	tr_mon 21, ODDISH
+	tr_mon 21, BELLSPROUT
+	tr_mon 21, ODDISH
+	tr_mon 21, BELLSPROUT
 	end_trainer
 
-	def_trainer VALENCIA, "Valencia"
-	tr_mon 18, SUNKERN
-	tr_mon 18, SKIPLOOM
-	tr_mon 18, SUNFLORA
+	; Yellow BEAUTY #2: Celadon Gym
+	def_trainer DEE, "Dee"
+	tr_mon 24, BELLSPROUT
+	tr_mon 24, BELLSPROUT
 	end_trainer
 
-	def_trainer OLIVIA, "Olivia"
-	tr_mon 19, CORSOLA
+	; Yellow BEAUTY #3: Celadon Gym
+	def_trainer BEAUTY_EVE, "Eve"
+	tr_mon 26, EXEGGCUTE
 	end_trainer
 
-	def_trainer CALLIE, "Callie"
-	tr_mon 16, CLEFABLE
-	tr_mon 16, WIGGLYTUFF
+	; Yellow BEAUTY #4: Route 13
+	def_trainer FAYE, "Faye"
+	tr_mon 27, RATTATA
+	tr_mon 27, VULPIX
+	tr_mon 27, RATTATA
 	end_trainer
 
-	def_trainer CASSANDRA, "Cassandra"
-	tr_mon 16, CLEFABLE
-	tr_mon 16, WIGGLYTUFF
+	; Yellow BEAUTY #5: Route 13
+	def_trainer GAIL, "Gail"
+	tr_mon 29, CLEFAIRY
+	tr_mon 29, MEOWTH
 	end_trainer
 
-	def_trainer CHARLOTTE, "Charlotte"
-	tr_mon 20, "Blossom", BELLOSSOM, FEMALE
-		tr_extra SHINY
+	; Yellow BEAUTY #6: Route 20
+	def_trainer BEAUTY_HOPE, "Hope"
+	tr_mon 35, SEAKING
 	end_trainer
 
-	def_trainer BRIDGET, "Bridget"
-	tr_mon 55, CORSOLA
-	tr_mon 55, SUNFLORA
+	; Yellow BEAUTY #7: Route 20
+	def_trainer IVY, "Ivy"
+	tr_mon 30, SHELLDER
+	tr_mon 30, SHELLDER
+	tr_mon 30, CLOYSTER
 	end_trainer
 
-	def_trainer VERONICA, "Veronica"
-	tr_mon 54, WIGGLYTUFF
-	tr_mon 54, MILTANK
-	tr_mon 56, CLEFABLE
+	; Yellow BEAUTY #8: Route 20
+	def_trainer BEAUTY_JILL, "Jill"
+	tr_mon 31, POLIWAG
+	tr_mon 31, SEAKING
 	end_trainer
 
-	def_trainer BEAUTY_NICOLE, "Nicole"
-	tr_mon 60, MARILL @ EVIOLITE, FEMALE
-		tr_extra HUGE_POWER
-	tr_mon 63, AZUMARILL @ LEFTOVERS, FEMALE
-		tr_extra HUGE_POWER
-	tr_mon 60, MARILL @ BLACK_BELT, FEMALE
-		tr_extra HUGE_POWER
+	; Yellow BEAUTY #9: Route 15
+	def_trainer BEAUTY_KIM, "Kim"
+	tr_mon 29, PIDGEOTTO
+	tr_mon 29, WIGGLYTUFF
 	end_trainer
 
-	def_trainer RACHAEL, "Rachael"
-	tr_mon LEVEL_FROM_BADGES + 9, MACHAMP, MALE
-	tr_mon LEVEL_FROM_BADGES + 7, CLEFABLE, FEMALE
+	; Yellow BEAUTY #10: Route 15
+	def_trainer LOLA, "Lola"
+	tr_mon 29, BULBASAUR
+	tr_mon 29, IVYSAUR
 	end_trainer
 
-	def_trainer IOANA, "Ioana"
-	tr_mon 52, SNUBBULL
-	tr_mon 55, GRANBULL
-	tr_mon 52, JIGGLYPUFF
-	tr_mon 54, SUNFLORA
+	; Yellow BEAUTY #11: Unused
+	def_trainer MAE, "Mae"
+	tr_mon 33, WEEPINBELL
+	tr_mon 33, BELLSPROUT
+	tr_mon 33, WEEPINBELL
 	end_trainer
+
+	; Yellow BEAUTY #12: Route 19
+	def_trainer NELL, "Nell"
+	tr_mon 27, POLIWAG
+	tr_mon 27, GOLDEEN
+	tr_mon 27, SEAKING
+	tr_mon 27, GOLDEEN
+	tr_mon 27, POLIWAG
+	end_trainer
+
+	; Yellow BEAUTY #13: Route 19
+	def_trainer OPAL, "Opal"
+	tr_mon 30, GOLDEEN
+	tr_mon 30, SEAKING
+	end_trainer
+
+	; Yellow BEAUTY #14: Route 19
+	def_trainer PEG, "Peg"
+	tr_mon 29, STARYU
+	tr_mon 29, STARYU
+	tr_mon 29, STARYU
+	end_trainer
+
+	; Yellow BEAUTY #15: Route 20
+	def_trainer RAE, "Rae"
+	tr_mon 30, SEADRA
+	tr_mon 30, HORSEA
+	tr_mon 30, SEADRA
+	end_trainer
+
 
 
 SECTION "BugManiacGroup", ROMX
@@ -4529,46 +3803,56 @@ SECTION "JugglerGroup", ROMX
 JugglerGroup:
 
 	def_trainer_class JUGGLER
-	def_trainer IRWIN1, "Irwin"
-	tr_mon 2, VOLTORB
-	tr_mon 6, VOLTORB
-	tr_mon 10, VOLTORB
-	tr_mon 14, VOLTORB
+
+	; Yellow JUGGLER #1: Silph Co. 5F
+	def_trainer DAVE, "Dave"
+	tr_mon 29, KADABRA
+	tr_mon 29, MR__MIME
 	end_trainer
 
-;	; unused
-;	def_trainer IRWIN2, "Irwin"
-;	tr_mon 6, VOLTORB
-;	tr_mon 10, VOLTORB
-;	tr_mon 14, VOLTORB
-;	tr_mon 18, VOLTORB
-;	end_trainer
-
-;	def_trainer IRWIN3, "Irwin"
-;	tr_mon 18, VOLTORB
-;	tr_mon 22, VOLTORB
-;	tr_mon 26, VOLTORB
-;	tr_mon 30, ELECTRODE
-;	end_trainer
-
-;	def_trainer IRWIN4, "Irwin"
-;	tr_mon 18, VOLTORB
-;	tr_mon 22, VOLTORB
-;	tr_mon 26, VOLTORB
-;	tr_mon 30, ELECTRODE
-;	end_trainer
-
-	def_trainer FRITZ, "Fritz"
-	tr_mon 45, MR__MIME
-	tr_mon 45, MAGMAR
-	tr_mon 45, MACHOKE
+	; Yellow JUGGLER #2: Victory Road 2F
+	def_trainer ERNIE, "Ernie"
+	tr_mon 41, DROWZEE
+	tr_mon 41, HYPNO
+	tr_mon 41, KADABRA
+	tr_mon 41, KADABRA
 	end_trainer
 
-	def_trainer HORTON, "Horton"
-	tr_mon 53, ELECTRODE
-	tr_mon 53, ELECTRODE
-	tr_mon 53, ELECTRODE
+	; Yellow JUGGLER #3: Fuchsia Gym
+	def_trainer FRED, "Fred"
+	tr_mon 31, DROWZEE
+	tr_mon 31, DROWZEE
+	tr_mon 31, KADABRA
+	tr_mon 31, DROWZEE
 	end_trainer
+
+	; Yellow JUGGLER #4: Fuchsia Gym
+	def_trainer GIL, "Gil"
+	tr_mon 34, DROWZEE
+	tr_mon 34, HYPNO
+	end_trainer
+
+	; Yellow JUGGLER #5: Victory Road 2F
+	def_trainer HAL, "Hal"
+	tr_mon 48, MR__MIME
+	end_trainer
+
+	; Yellow JUGGLER #6: Unused
+	def_trainer JUGGLER_IVAN, "Ivan"
+	tr_mon 33, HYPNO
+	end_trainer
+
+	; Yellow JUGGLER #7: Fuchsia Gym
+	def_trainer JUGGLER_JAY, "Jay"
+	tr_mon 38, HYPNO
+	end_trainer
+
+	; Yellow JUGGLER #8: Fuchsia Gym
+	def_trainer KEN, "Ken"
+	tr_mon 34, DROWZEE
+	tr_mon 34, KADABRA
+	end_trainer
+
 
 
 SECTION "SchoolboyGroup", ROMX
@@ -4777,87 +4061,33 @@ SECTION "PsychicGroup", ROMX
 PsychicGroup:
 
 	def_trainer_class PSYCHIC_T
-	def_trainer NATHAN, "Nathan"
-	tr_mon 26, GIRAFARIG
-	end_trainer
 
-	def_trainer FRANKLIN, "Franklin"
-	tr_mon 53, KADABRA
-	tr_mon 56, GIRAFARIG
-	end_trainer
-
-	def_trainer HERMAN, "Herman"
-	tr_mon 53, EXEGGCUTE
-	tr_mon 53, EXEGGCUTE
-	tr_mon 55, EXEGGUTOR
-	end_trainer
-
-	def_trainer FIDEL, "Fidel"
-	tr_mon 57, XATU
-	end_trainer
-
-	def_trainer GREG, "Greg"
-	tr_mon 17, DROWZEE
-		tr_moves HYPNOSIS, DISABLE, DREAM_EATER
-	end_trainer
-
-	def_trainer NORMAN, "Norman"
-	tr_mon 17, SLOWPOKE
-		tr_moves TACKLE, GROWL, WATER_GUN
-	tr_mon 20, SLOWPOKE
-		tr_moves CURSE, BODY_SLAM, WATER_GUN, CONFUSION
-	end_trainer
-
-	def_trainer MARK, "Mark"
-	tr_mon 14, ABRA
-		tr_moves TELEPORT, FLASH
-	tr_mon 14, ABRA
-		tr_moves TELEPORT, FLASH
-	tr_mon 16, KADABRA
-		tr_moves TELEPORT, CALM_MIND, CONFUSION
-	end_trainer
-
-	def_trainer PHIL, "Phil"
-	tr_mon 36, KADABRA
-	tr_mon 35, XATU
-	end_trainer
-
-	def_trainer RICHARD, "Vernon" ; MISMATCH
-	tr_mon 44, ESPEON
-	end_trainer
-
-	def_trainer GILBERT, "Gilbert"
-	tr_mon 38, STARMIE
-	tr_mon 36, EXEGGCUTE
-	tr_mon 40, GIRAFARIG
-	end_trainer
-
-	def_trainer JARED, "Jared"
-	tr_mon 53, MR__MIME
-	tr_mon 55, EXEGGCUTE
-	tr_mon 55, EXEGGCUTE
-	end_trainer
-
-	def_trainer RODNEY, "Rodney"
-	tr_mon 45, DROWZEE
-	tr_mon 47, HYPNO
-	end_trainer
-
+	; Yellow PSYCHIC_TR #1: Saffron Gym
 	def_trainer LEON, "Leon"
-	tr_mon 54, NOCTOWL
-	tr_mon 55, HYPNO
-	tr_mon 53, GIRAFARIG
+	tr_mon 31, KADABRA
+	tr_mon 31, SLOWPOKE
+	tr_mon 31, MR__MIME
+	tr_mon 31, KADABRA
 	end_trainer
 
-	def_trainer URI, "Uri"
-	tr_mon 57, "Hocus", KADABRA
-	tr_mon 57, "Pocus", KADABRA
+	; Yellow PSYCHIC_TR #2: Saffron Gym
+	def_trainer JARED, "Jared"
+	tr_mon 34, MR__MIME
+	tr_mon 34, KADABRA
 	end_trainer
 
-	def_trainer VIRGIL, "Virgil"
-	tr_mon LEVEL_FROM_BADGES + 4, NATU
-	tr_mon LEVEL_FROM_BADGES + 6, XATU
+	; Yellow PSYCHIC_TR #3: Saffron Gym
+	def_trainer FRANKLIN, "Franklin"
+	tr_mon 33, SLOWPOKE
+	tr_mon 33, SLOWPOKE
+	tr_mon 33, SLOWBRO
 	end_trainer
+
+	; Yellow PSYCHIC_TR #4: Saffron Gym
+	def_trainer PSYCHIC_T_DAN, "Dan"
+	tr_mon 38, SLOWBRO
+	end_trainer
+
 
 
 SECTION "HexManiacGroup", ROMX
@@ -5194,39 +4424,36 @@ SECTION "GentlemanGroup", ROMX
 GentlemanGroup:
 
 	def_trainer_class GENTLEMAN
-	def_trainer PRESTON, "Preston"
+
+	; Yellow GENTLEMAN #1: SS Anne 1F Rooms
+	def_trainer GENTLEMAN_DEAN, "Dean"
 	tr_mon 18, GROWLITHE
-	tr_mon 18, SKARMORY
+	tr_mon 18, GROWLITHE
 	end_trainer
 
-	def_trainer EDWARD, "Edward"
-	tr_mon 49, PERSIAN
+	; Yellow GENTLEMAN #2: SS Anne 1F Rooms
+	def_trainer ELI, "Eli"
+	tr_mon 19, NIDORAN_M
+	tr_mon 19, NIDORAN_F
 	end_trainer
 
+	; Yellow GENTLEMAN #3: SS Anne 2F Rooms/Vermilion Gym
 	def_trainer GREGORY, "Gregory"
-	tr_mon 56, PIKACHU
-	tr_mon 53, FLAAFFY
-	tr_mon 53, CHINCHOU
+	tr_mon 22, VOLTORB
+	tr_mon 22, MAGNEMITE
 	end_trainer
 
-	def_trainer ALFRED, "Alfred"
-	tr_mon 22, NOCTOWL
+	; Yellow GENTLEMAN #4: Unused
+	def_trainer GENTLEMAN_FRITZ, "Fritz"
+	tr_mon 48, PRIMEAPE
 	end_trainer
 
-	def_trainer MILTON, "Milton"
-	tr_mon 53, GROWLITHE
-	tr_mon 56, ARCANINE
+	; Yellow GENTLEMAN #5: SS Anne 2F Rooms
+	def_trainer GUS, "Gus"
+	tr_mon 17, GROWLITHE
+	tr_mon 17, PONYTA
 	end_trainer
 
-	def_trainer CAMUS, "Camus"
-	tr_mon 55, SKARMORY
-	tr_mon 56, ARCANINE
-	tr_mon 54, PERSIAN
-	end_trainer
-
-	def_trainer GEOFFREY, "Geoffrey"
-	tr_mon 50, MEOWTH
-	end_trainer
 
 
 SECTION "RichBoyGroup", ROMX
@@ -5390,265 +4617,159 @@ SECTION "SailorGroup", ROMX
 SailorGroup:
 
 	def_trainer_class SAILOR
-	def_trainer HUEY1, "Huey"
-	tr_mon 18, POLIWAG
-	tr_mon 20, POLIWHIRL
-	end_trainer
 
-	def_trainer HUEY2, "Huey"
-	tr_mon 28, POLIWHIRL
-	tr_mon 28, POLIWHIRL
-	end_trainer
-
-	def_trainer HUEY3, "Huey"
-	tr_mon 34, POLIWHIRL
-	tr_mon 34, POLIWRATH
-	end_trainer
-
-	def_trainer HUEY4, "Huey"
-	tr_mon 38, POLITOED
-		tr_moves WHIRLPOOL, RAIN_DANCE, BODY_SLAM, PERISH_SONG
-	tr_mon 38, POLIWRATH
-		tr_moves SURF, STRENGTH, ICE_PUNCH, CLOSE_COMBAT
-	end_trainer
-
-	def_trainer EUGENE, "Eugene"
-	tr_mon 17, POLIWHIRL
-	tr_mon 17, RATICATE
-	tr_mon 19, KRABBY
-	end_trainer
-
-	def_trainer TERRELL, "Terrell"
-	tr_mon 20, POLIWHIRL
-	end_trainer
-
-	def_trainer KENT, "Kent"
-	tr_mon 18, KRABBY
-		tr_moves WATER_GUN, LEER, SCRATCH, DEFENSE_CURL
-	tr_mon 20, KRABBY
-		tr_moves BUBBLE_BEAM, LEER, SCRATCH, DEFENSE_CURL
-	end_trainer
-
-	def_trainer ERNEST, "Roberto" ; MISMATCH
+	; Yellow SAILOR #1: SS Anne Stern
+	def_trainer HUGO, "Hugo"
 	tr_mon 18, MACHOP
-	tr_mon 18, MACHOP
-	tr_mon 18, POLIWHIRL
+	tr_mon 18, SHELLDER
 	end_trainer
 
-	def_trainer JEFF, "Jeff"
-	tr_mon 46, RATICATE
-	tr_mon 46, RATICATE
+	; Yellow SAILOR #2: SS Anne Stern
+	def_trainer IKE, "Ike"
+	tr_mon 17, MACHOP
+	tr_mon 17, TENTACOOL
 	end_trainer
 
-	def_trainer GARRETT, "Garrett"
-	tr_mon 48, KINGLER
+	; Yellow SAILOR #3: SS Anne B1F Rooms
+	def_trainer JUDE, "Jude"
+	tr_mon 21, SHELLDER
 	end_trainer
 
-	def_trainer KENNETH, "Kenneth"
-	tr_mon 44, MACHOP
-	tr_mon 45, MACHOKE
-	tr_mon 46, POLIWRATH
-	tr_mon 45, MACHOKE
+	; Yellow SAILOR #4: SS Anne B1F Rooms
+	def_trainer SAILOR_KYLE, "Kyle"
+	tr_mon 17, HORSEA
+	tr_mon 17, SHELLDER
+	tr_mon 17, TENTACOOL
 	end_trainer
 
-	def_trainer STANLY, "Stanley" ; MISMATCH
-	tr_mon 45, MACHOP
-	tr_mon 48, MACHOKE
-	tr_mon 44, PSYDUCK
+	; Yellow SAILOR #5: SS Anne B1F Rooms
+	def_trainer SAILOR_LLOYD, "Lloyd"
+	tr_mon 18, TENTACOOL
+	tr_mon 18, STARYU
 	end_trainer
 
-	def_trainer HARRY, "Harry"
-	tr_mon 20, WOOPER
+	; Yellow SAILOR #6: SS Anne B1F Rooms
+	def_trainer SAILOR_MAX, "Max"
+	tr_mon 17, HORSEA
+	tr_mon 17, HORSEA
+	tr_mon 17, HORSEA
 	end_trainer
 
-	def_trainer PARKER, "Parker"
-	tr_mon 56, HORSEA
-	tr_mon 57, SEADRA
+	; Yellow SAILOR #7: SS Anne B1F Rooms
+	def_trainer NOEL, "Noel"
+	tr_mon 20, MACHOP
 	end_trainer
 
-	def_trainer EDDIE, "Eddie"
-	tr_mon 59, AZUMARILL
+	; Yellow SAILOR #8: Vermilion Gym
+	def_trainer SAILOR_OWEN, "Owen"
+	tr_mon 24, MAGNEMITE
 	end_trainer
 
-	def_trainer HARVEY, "Harvey"
-	tr_mon LEVEL_FROM_BADGES + 0, MACHOP
-	tr_mon LEVEL_FROM_BADGES + 2, MACHOKE
-	end_trainer
 
 
 SECTION "SwimmerMGroup", ROMX
 SwimmerMGroup:
 
 	def_trainer_class SWIMMERM
-	def_trainer HAROLD, "Harold"
-	tr_mon 60, REMORAID
-	tr_mon 58, SEADRA
-	end_trainer
 
-	def_trainer SIMON, "Simon"
-	tr_mon 20, TENTACOOL
-	tr_mon 20, TENTACOOL
-	end_trainer
-
-	def_trainer RANDALL, "Randall"
-	tr_mon 18, SHELLDER
-	tr_mon 20, WARTORTLE
-	tr_mon 18, SHELLDER
-	end_trainer
-
-	def_trainer CHARLIE, "Charlie"
-	tr_mon 21, SHELLDER
-	tr_mon 19, TENTACOOL
-	tr_mon 19, TENTACRUEL
-	end_trainer
-
-	def_trainer GEORGE, "George"
-	tr_mon 16, TENTACOOL
-	tr_mon 17, TENTACOOL
-	tr_mon 16, TENTACOOL
-	tr_mon 19, STARYU
-	tr_mon 17, TENTACOOL
-	tr_mon 19, REMORAID
-	end_trainer
-
-	def_trainer BERKE, "Berke"
-	tr_mon 23, QWILFISH
-	end_trainer
-
-	def_trainer KIRK, "Kirk"
-	tr_mon 20, GYARADOS
-	tr_mon 20, GYARADOS
-	end_trainer
-
-	def_trainer MATHEW, "Mathew"
-	tr_mon 23, KRABBY
-	end_trainer
-
-	def_trainer HAL, "Hal"
-	tr_mon 24, SEEL
-	tr_mon 25, DEWGONG
-	tr_mon 24, SEEL
-	end_trainer
-
-	def_trainer JEROME, "Jerome"
-	tr_mon 57, SEADRA
-	tr_mon 58, TENTACOOL
-	tr_mon 59, TENTACRUEL
-	tr_mon 58, SEAKING
-	end_trainer
-
-	def_trainer TUCKER, "Tucker"
-	tr_mon 59, SHELLDER
-	tr_mon 61, CLOYSTER
-	end_trainer
-
-	def_trainer RICK, "Rick"
-	tr_mon 13, STARYU
-	tr_mon 18, STARMIE
+	; Yellow SWIMMER #1: Cerulean Gym
+	def_trainer SWIMMERM_OTTO, "Otto"
 	tr_mon 16, HORSEA
+	tr_mon 16, SHELLDER
 	end_trainer
 
-	def_trainer CAMERON, "Frankie" ; MISMATCH
-	tr_mon 61, AZUMARILL
+	; Yellow SWIMMER #2: Route 19
+	def_trainer TUCKER, "Tucker"
+	tr_mon 30, TENTACOOL
+	tr_mon 30, SHELLDER
 	end_trainer
 
-	def_trainer SETH, "Tyson" ; MISMATCH
-	tr_mon 58, QUAGSIRE
-	tr_mon 58, OCTILLERY
-	tr_mon 62, QUAGSIRE
+	; Yellow SWIMMER #3: Route 19
+	def_trainer JEROME, "Jerome"
+	tr_mon 29, GOLDEEN
+	tr_mon 29, HORSEA
+	tr_mon 29, STARYU
 	end_trainer
 
-	def_trainer JAMES, "James"
-	tr_mon LEVEL_FROM_BADGES - 4, STARYU
-	tr_mon LEVEL_FROM_BADGES + 2, STARMIE
-	tr_mon LEVEL_FROM_BADGES - 2, HORSEA
+	; Yellow SWIMMER #4: Route 19
+	def_trainer HAROLD, "Harold"
+	tr_mon 30, POLIWAG
+	tr_mon 30, POLIWHIRL
 	end_trainer
 
-	def_trainer WALTER, "Walter"
-	tr_mon LEVEL_FROM_BADGES + 0, HORSEA
-	tr_mon LEVEL_FROM_BADGES + 1, HORSEA
-	tr_mon LEVEL_FROM_BADGES + 2, SEADRA
+	; Yellow SWIMMER #5: Route 19
+	def_trainer SWIMMERM_PAUL, "Paul"
+	tr_mon 27, HORSEA
+	tr_mon 27, TENTACOOL
+	tr_mon 27, TENTACOOL
+	tr_mon 27, GOLDEEN
 	end_trainer
 
-	def_trainer LEWIS, "Lewis"
-	tr_mon 18, STARYU
-	tr_mon 21, STARMIE
-	tr_mon 20, HORSEA
+	; Yellow SWIMMER #6: Route 19
+	def_trainer SWIMMERM_QUINN, "Quinn"
+	tr_mon 29, GOLDEEN
+	tr_mon 29, SHELLDER
+	tr_mon 29, SEAKING
 	end_trainer
 
-	def_trainer MICHEL, "Michel"
-	tr_mon LEVEL_FROM_BADGES + 2, STARYU
-	tr_mon LEVEL_FROM_BADGES + 4, STARMIE
+	; Yellow SWIMMER #7: Route 19
+	def_trainer SWIMMERM_RAY, "Ray"
+	tr_mon 30, HORSEA
+	tr_mon 30, HORSEA
 	end_trainer
 
-	def_trainer LUCAS, "Lucas"
-	tr_mon LEVEL_FROM_BADGES + 8, VAPOREON
+	; Yellow SWIMMER #8: Route 19
+	def_trainer SWIMMERM_REED, "Reed"
+	tr_mon 27, TENTACOOL
+	tr_mon 27, TENTACOOL
+	tr_mon 27, STARYU
+	tr_mon 27, HORSEA
+	tr_mon 27, TENTACRUEL
 	end_trainer
 
-	def_trainer FRANK, "Frank"
-	tr_mon LEVEL_FROM_BADGES + 6, MANTINE
+	; Yellow SWIMMER #9: Route 20
+	def_trainer FRANKIE, "Frankie"
+	tr_mon 31, SHELLDER
+	tr_mon 31, CLOYSTER
 	end_trainer
 
-	def_trainer NADAR, "Nadar"
-	tr_mon LEVEL_FROM_BADGES + 4, SEADRA
-	tr_mon LEVEL_FROM_BADGES + 5, QUAGSIRE
+	; Yellow SWIMMER #10: Route 20
+	def_trainer LUIS, "Luis"
+	tr_mon 35, STARYU
 	end_trainer
 
-	def_trainer CONRAD, "Conrad"
-	tr_mon LEVEL_FROM_BADGES + 6, AZUMARILL
-	end_trainer
-
-	def_trainer ROMEO, "Romeo"
-	tr_mon 57, AZUMARILL, MALE
-		tr_extra HUGE_POWER, ATK_UP_SATK_DOWN
-		tr_moves AQUA_TAIL, PLAY_ROUGH, ROLLOUT, CLOSE_COMBAT
-	end_trainer
-
-	def_trainer MALCOLM, "Malcolm"
-	tr_mon 54, CLOYSTER
-	tr_mon 55, DEWGONG
-	tr_mon 54, CLOYSTER
-	end_trainer
-
-	def_trainer ARMAND, "Armand"
-	tr_mon 55, KINGLER
-	tr_mon 55, CLOYSTER
-	end_trainer
-
-	def_trainer THOMAS, "Thomas"
-	tr_mon LEVEL_FROM_BADGES + 5, WARTORTLE
-		tr_moves DEFENSE_CURL, BITE, SURF, RAPID_SPIN
-	end_trainer
-
-	def_trainer SWIMMERM_LUIS, "Luis"
-	tr_mon 60, SEADRA
-	tr_mon 56, QUAGSIRE
-	end_trainer
-
+	; Yellow SWIMMER #11: Route 20
 	def_trainer ELMO, "Elmo"
-	tr_mon 60, POLIWHIRL
-	tr_mon 56, TENTACRUEL
+	tr_mon 28, HORSEA
+	tr_mon 28, HORSEA
+	tr_mon 28, SEADRA
+	tr_mon 28, HORSEA
 	end_trainer
 
-	def_trainer DUANE, "Duane"
-	tr_mon 60, KINGLER
-	tr_mon 60, KABUTOPS
-	end_trainer
-
+	; Yellow SWIMMER #12: Route 21
 	def_trainer ESTEBAN, "Esteban"
-	tr_mon 58, GOLDUCK
-	tr_mon 58, POLIWRATH
+	tr_mon 33, SEADRA
+	tr_mon 33, TENTACRUEL
 	end_trainer
 
-	def_trainer EZRA, "Ezra"
-	tr_mon 52, SEADRA
-	tr_mon 56, KINGDRA
+	; Yellow SWIMMER #13: Route 21
+	def_trainer DUANE, "Duane"
+	tr_mon 37, STARMIE
 	end_trainer
 
-	def_trainer ASHE, "Ashe"
-	tr_mon 63, POLITOED
-	tr_mon 63, POLIWRATH
+	; Yellow SWIMMER #14: Route 21
+	def_trainer TYSON, "Tyson"
+	tr_mon 33, STARYU
+	tr_mon 33, WARTORTLE
 	end_trainer
+
+	; Yellow SWIMMER #15: Route 21
+	def_trainer SWIMMERM_ROD, "Rod"
+	tr_mon 32, POLIWHIRL
+	tr_mon 32, TENTACOOL
+	tr_mon 32, SEADRA
+	end_trainer
+
 
 
 SECTION "SwimmerFGroup", ROMX
@@ -5820,39 +4941,60 @@ SECTION "BurglarGroup", ROMX
 BurglarGroup:
 
 	def_trainer_class BURGLAR
-	def_trainer DUNCAN, "Duncan"
-	tr_mon 34, KOFFING
-	tr_mon 35, MAGMAR
-	tr_mon 34, WEEZING
+
+	; Yellow BURGLAR #1: Unused
+	def_trainer CLIFF, "Cliff"
+	tr_mon 29, GROWLITHE
+	tr_mon 29, VULPIX
 	end_trainer
 
-	def_trainer ORSON, "Orson"
+	; Yellow BURGLAR #2: Unused
+	def_trainer BURGLAR_DAVE, "Dave"
+	tr_mon 33, GROWLITHE
+	end_trainer
+
+	; Yellow BURGLAR #3: Unused
+	def_trainer BURGLAR_ERNIE, "Ernie"
+	tr_mon 28, VULPIX
+	tr_mon 28, CHARMANDER
+	tr_mon 28, PONYTA
+	end_trainer
+
+	; Yellow BURGLAR #4: Cinnabar Gym
+	def_trainer BURGLAR_FRED, "Fred"
 	tr_mon 36, GROWLITHE
-	tr_mon 34, WEEZING
+	tr_mon 36, VULPIX
+	tr_mon 36, NINETALES
 	end_trainer
 
-	def_trainer COREY, "Corey"
-	tr_mon 44, KOFFING, MALE
-	tr_mon 46, WEEZING, MALE
-	tr_mon 46, MAGMAR, MALE
-	tr_mon 48, PERSIAN @ AMULET_COIN, MALE | ALOLAN_FORM
+	; Yellow BURGLAR #5: Cinnabar Gym
+	def_trainer BURGLAR_GIL, "Gil"
+	tr_mon 41, PONYTA
 	end_trainer
 
-	def_trainer PETE, "Pete"
-	tr_mon 59, CHARMELEON
-	tr_mon 62, MAGMAR
+	; Yellow BURGLAR #6: Cinnabar Gym
+	def_trainer BURGLAR_HAL, "Hal"
+	tr_mon 37, VULPIX
+	tr_mon 37, GROWLITHE
 	end_trainer
 
-	def_trainer LOUIS, "Louis"
-	tr_mon 62, ARCANINE
-	tr_mon 62, RAPIDASH
+	; Yellow BURGLAR #7: Mansion 2F
+	def_trainer BURGLAR_IVAN, "Ivan"
+	tr_mon 34, CHARMANDER
+	tr_mon 34, CHARMELEON
 	end_trainer
 
-	def_trainer PIERCE, "Pierce"
-	tr_mon LEVEL_FROM_BADGES + 3, WEEZING
-	tr_mon LEVEL_FROM_BADGES + 4, MUK
-	tr_mon LEVEL_FROM_BADGES + 5, MAGMAR
+	; Yellow BURGLAR #8: Mansion 3F
+	def_trainer BURGLAR_JAY, "Jay"
+	tr_mon 38, NINETALES
 	end_trainer
+
+	; Yellow BURGLAR #9: Mansion B1F
+	def_trainer BURGLAR_KEN, "Ken"
+	tr_mon 34, GROWLITHE
+	tr_mon 34, PONYTA
+	end_trainer
+
 
 
 SECTION "PIGroup", ROMX
@@ -5870,62 +5012,94 @@ SECTION "ScientistGroup", ROMX
 ScientistGroup:
 
 	def_trainer_class SCIENTIST
-	def_trainer LOWELL, "Lowell"
-	tr_mon 60, ARCANINE
+
+	; Yellow SCIENTIST #1: Unused
+	def_trainer SCIENTIST_HUGO, "Hugo"
+	tr_mon 34, KOFFING
+	tr_mon 34, VOLTORB
 	end_trainer
 
-	def_trainer DENNETT, "Dennett"
-	tr_mon 60, NINETALES
+	; Yellow SCIENTIST #2: Silph Co. 2F
+	def_trainer SCIENTIST_IKE, "Ike"
+	tr_mon 26, GRIMER
+	tr_mon 26, WEEZING
+	tr_mon 26, KOFFING
+	tr_mon 26, WEEZING
 	end_trainer
 
-	def_trainer LINDEN, "Linden"
-	tr_mon 60, MAGMAR
+	; Yellow SCIENTIST #3: Silph Co. 2F
+	def_trainer SCIENTIST_JUDE, "Jude"
+	tr_mon 28, MAGNEMITE
+	tr_mon 28, VOLTORB
+	tr_mon 28, MAGNETON
 	end_trainer
 
-	def_trainer OSKAR, "Oskar"
-	tr_mon 64, PORYGON2
-	tr_mon 62, NINETALES
-	tr_mon 60, MAGNEZONE
+	; Yellow SCIENTIST #4: Silph Co. 3F/Mansion 1F
+	def_trainer SCIENTIST_KYLE, "Kyle"
+	tr_mon 29, ELECTRODE
+	tr_mon 29, WEEZING
 	end_trainer
 
+	; Yellow SCIENTIST #5: Silph Co. 4F
+	def_trainer SCIENTIST_LLOYD, "Lloyd"
+	tr_mon 33, ELECTRODE
+	end_trainer
+
+	; Yellow SCIENTIST #6: Silph Co. 5F
+	def_trainer SCIENTIST_MAX, "Max"
+	tr_mon 26, MAGNETON
+	tr_mon 26, KOFFING
+	tr_mon 26, WEEZING
+	tr_mon 26, MAGNEMITE
+	end_trainer
+
+	; Yellow SCIENTIST #7: Silph Co. 6F
+	def_trainer SCIENTIST_NOEL, "Noel"
+	tr_mon 25, VOLTORB
+	tr_mon 25, KOFFING
+	tr_mon 25, MAGNETON
+	tr_mon 25, MAGNEMITE
+	tr_mon 25, KOFFING
+	end_trainer
+
+	; Yellow SCIENTIST #8: Silph Co. 7F
+	def_trainer SCIENTIST_OWEN, "Owen"
+	tr_mon 29, ELECTRODE
+	tr_mon 29, MUK
+	end_trainer
+
+	; Yellow SCIENTIST #9: Silph Co. 8F
+	def_trainer PAT, "Pat"
+	tr_mon 29, GRIMER
+	tr_mon 29, ELECTRODE
+	end_trainer
+
+	; Yellow SCIENTIST #10: Silph Co. 9F
+	def_trainer RUDY, "Rudy"
+	tr_mon 28, VOLTORB
+	tr_mon 28, KOFFING
+	tr_mon 28, MAGNETON
+	end_trainer
+
+	; Yellow SCIENTIST #11: Silph Co. 10F
+	def_trainer SAUL, "Saul"
+	tr_mon 29, MAGNEMITE
+	tr_mon 29, KOFFING
+	end_trainer
+
+	; Yellow SCIENTIST #12: Mansion 3F
+	def_trainer SCIENTIST_TROY, "Troy"
+	tr_mon 33, MAGNEMITE
+	tr_mon 33, MAGNETON
+	tr_mon 33, VOLTORB
+	end_trainer
+
+	; Yellow SCIENTIST #13: Mansion B1F
 	def_trainer BRAYDON, "Braydon"
-	tr_mon 60, MAGNETON
-	tr_mon 62, MAGNEZONE
-	tr_mon 63, ELECTRODE
+	tr_mon 34, MAGNEMITE
+	tr_mon 34, ELECTRODE
 	end_trainer
 
-	def_trainer CARL, "Carl"
-	tr_mon LEVEL_FROM_BADGES + 5, PORYGON
-	tr_mon LEVEL_FROM_BADGES + 5, PORYGON
-	tr_mon LEVEL_FROM_BADGES + 6, MAGNETON
-	end_trainer
-
-	def_trainer DEXTER, "Dexter"
-	tr_mon 54, MAGNETON
-	tr_mon 55, ALAKAZAM
-	end_trainer
-
-	def_trainer JOSEPH, "Joseph"
-	tr_mon 54, DITTO
-	tr_mon 55, GOLDUCK
-	tr_mon 53, KADABRA
-	end_trainer
-
-	def_trainer NIGEL, "Nigel"
-	tr_mon 54, ELECTABUZZ
-	tr_mon 55, LANTURN
-	end_trainer
-
-	def_trainer PIOTR, "Piotr"
-	tr_mon 54, GOLDUCK
-	tr_mon 55, ALAKAZAM
-	end_trainer
-
-	def_trainer SANDERS, "Sanders"
-	tr_mon 52, ALAKAZAM
-	tr_mon 54, LAPRAS
-	tr_mon 53, NOCTOWL
-	end_trainer
 
 SECTION "RocketScientistGroup", ROMX
 RocketScientistGroup:
@@ -6033,85 +5207,63 @@ SECTION "BlackbeltGroup", ROMX
 BlackbeltGroup:
 
 	def_trainer_class BLACKBELT_T
-	def_trainer KENJI1, "Kenji"
-	tr_mon 39, MACHOKE
+
+	; Yellow BLACKBELT #1: Fighting Dojo
+	def_trainer BLACKBELT_T_TROY, "Troy"
+	tr_mon 37, HITMONLEE
+	tr_mon 37, HITMONCHAN
 	end_trainer
 
-;	; unused
-;	def_trainer KENJI2, "Kenji"
-;	tr_mon 36, ONIX
-;	tr_mon 38, HITMONLEE
-;	tr_mon 36, ONIX
-;	tr_mon 39, MACHOKE
-;	end_trainer
-
-;	def_trainer KENJI3, "Kenji"
-;	tr_mon 33, ONIX
-;		tr_moves WRAP, ROCK_THROW, TOXIC, DIG
-;	tr_mon 38, MACHAMP
-;		tr_moves HEADBUTT, SWAGGER, THUNDERPUNCH, BULLET_PUNCH
-;	tr_mon 33, STEELIX
-;		tr_moves EARTHQUAKE, ROCK_THROW, IRON_TAIL, SANDSTORM
-;	tr_mon 36, HITMONLEE
-;		tr_moves DOUBLE_TEAM, HI_JUMP_KICK, MUD_SLAP, SWIFT
-;	end_trainer
-
-	def_trainer YOSHI, "Yoshi"
-	tr_mon 27, "Bruce", HITMONLEE
-		tr_moves DOUBLE_KICK, BULK_UP, HI_JUMP_KICK, FOCUS_ENERGY
+	; Yellow BLACKBELT #2: Fighting Dojo
+	def_trainer BLACKBELT_T_VERN, "Vern"
+	tr_mon 31, MANKEY
+	tr_mon 31, MANKEY
+	tr_mon 31, PRIMEAPE
 	end_trainer
 
-	def_trainer LAO, "Lao"
-	tr_mon 27, "Jackie", HITMONCHAN
-		tr_moves AERIAL_ACE, THUNDERPUNCH, ICE_PUNCH, FIRE_PUNCH
+	; Yellow BLACKBELT #3: Fighting Dojo
+	def_trainer BLACKBELT_T_WYATT, "Wyatt"
+	tr_mon 32, MACHOP
+	tr_mon 32, MACHOKE
 	end_trainer
 
-	def_trainer NOB, "Nob"
-	tr_mon 25, MACHOP
-		tr_moves LEER, FOCUS_ENERGY, KARATE_CHOP, SEISMIC_TOSS
-	tr_mon 25, MACHOKE
-		tr_moves LEER, KARATE_CHOP, SEISMIC_TOSS, ROCK_SLIDE
+	; Yellow BLACKBELT #4: Fighting Dojo
+	def_trainer BLACKBELT_T_BEN, "Ben"
+	tr_mon 36, PRIMEAPE
 	end_trainer
 
-	def_trainer LUNG, "Lung"
-	tr_mon 23, MANKEY
-	tr_mon 23, MANKEY
-	tr_mon 25, PRIMEAPE
+	; Yellow BLACKBELT #5: Fighting Dojo
+	def_trainer BLACKBELT_T_CALVIN, "Calvin"
+	tr_mon 31, MACHOP
+	tr_mon 31, MANKEY
+	tr_mon 31, PRIMEAPE
 	end_trainer
 
-	def_trainer WAI, "Wai"
-	tr_mon 46, MACHOKE
-	tr_mon 48, MACHOKE
-	tr_mon 50, MACHOKE
+	; Yellow BLACKBELT #6: Viridian Gym
+	def_trainer BLACKBELT_T_DAN, "Dan"
+	tr_mon 40, MACHOP
+	tr_mon 40, MACHOKE
 	end_trainer
 
-	def_trainer INIGO, "Inigo"
-	tr_mon 59, PRIMEAPE
-	tr_mon 59, PRIMEAPE
-	tr_mon 60, MACHAMP
+	; Yellow BLACKBELT #7: Viridian Gym
+	def_trainer BLACKBELT_T_JOEY, "Joey"
+	tr_mon 43, MACHOKE
 	end_trainer
 
-	def_trainer MANFORD, "Manford"
-	tr_mon 63, POLIWRATH
+	; Yellow BLACKBELT #8: Viridian Gym
+	def_trainer BLACKBELT_T_DILLON, "Dillon"
+	tr_mon 38, MACHOKE
+	tr_mon 38, MACHOP
+	tr_mon 38, MACHOKE
 	end_trainer
 
-	def_trainer ANDER, "Ander"
-	tr_mon 61, PRIMEAPE
-	tr_mon 57, GRAVELER
-	tr_mon 62, MACHOKE
+	; Yellow BLACKBELT #9: Victory Road 2F
+	def_trainer BLACKBELT_T_EDDIE, "Eddie"
+	tr_mon 43, MACHOKE
+	tr_mon 43, MACHOP
+	tr_mon 43, MACHOKE
 	end_trainer
 
-	def_trainer TAKEO, "Takeo"
-	tr_mon 52, HITMONTOP
-	tr_mon 54, HERACROSS
-	tr_mon 56, POLIWRATH
-	end_trainer
-
-	def_trainer RYLAN, "Rylan"
-	tr_mon 54, MAGMORTAR
-	tr_mon 52, ARCANINE
-	tr_mon 53, HOUNDOOM
-	end_trainer
 
 
 SECTION "BattleGirlGroup", ROMX
@@ -6244,73 +5396,25 @@ SECTION "EngineerGroup", ROMX
 EngineerGroup:
 
 	def_trainer_class ENGINEER
-	def_trainer SMITH, "Smith"
-	tr_mon 58, MAGNETON
-	tr_mon 60, MAGNEZONE
+
+	; Yellow ENGINEER #1: Unused
+	def_trainer ENGINEER_WYATT, "Wyatt"
+	tr_mon 21, VOLTORB
+	tr_mon 21, MAGNEMITE
 	end_trainer
 
+	; Yellow ENGINEER #2: Route 11
 	def_trainer BERNIE, "Bernie"
-	tr_mon 54, MAGNEMITE
-	tr_mon 56, MAGNETON
-	tr_mon 54, MAGNEMITE
+	tr_mon 21, MAGNEMITE
 	end_trainer
 
+	; Yellow ENGINEER #3: Route 11
 	def_trainer CAMDEN, "Camden"
-	tr_mon 56, MAGNETON
-	tr_mon 56, ELECTRODE
+	tr_mon 18, MAGNEMITE
+	tr_mon 18, MAGNEMITE
+	tr_mon 18, MAGNETON
 	end_trainer
 
-	def_trainer LANG, "Lang"
-	tr_mon 55, ELECTRODE
-	tr_mon 55, ELECTRODE
-	end_trainer
-
-	def_trainer HUGO, "Hugo"
-	tr_mon 54, MAGNETON
-	tr_mon 56, STEELIX
-	end_trainer
-
-	def_trainer HOWARD, "Howard"
-	tr_mon 57, MAGNEZONE
-	end_trainer
-
-	def_trainer GRADEN, "Graden"
-	tr_mon LEVEL_FROM_BADGES + 2, GEODUDE, MALE | ALOLAN_FORM
-		tr_extra GALVANIZE
-		tr_moves EXPLOSION
-	tr_mon LEVEL_FROM_BADGES + 2, GEODUDE, MALE | ALOLAN_FORM
-		tr_extra GALVANIZE
-		tr_moves EXPLOSION
-	tr_mon LEVEL_FROM_BADGES + 3, ELEKID, MALE
-		tr_extra STATIC
-		tr_moves THUNDERPUNCH, ROCK_SMASH, BODY_SLAM, BULK_UP
-	end_trainer
-
-	def_trainer GUSTAV, "Gustav"
-	tr_mon LEVEL_FROM_BADGES + 1, VOLTORB, MALE
-		tr_extra AFTERMATH
-	tr_mon LEVEL_FROM_BADGES + 1, VOLTORB, MALE
-		tr_extra AFTERMATH
-	tr_mon LEVEL_FROM_BADGES + 3, MAGNEMITE, MALE
-if DEF(FAITHFUL)
-		tr_extra STURDY
-else
-		tr_extra LEVITATE
-endc
-	end_trainer
-
-	def_trainer NICOLAS, "Nicolas"
-	tr_mon LEVEL_FROM_BADGES + 1, VOLTORB, MALE
-		tr_extra AFTERMATH
-	tr_mon LEVEL_FROM_BADGES + 1, VOLTORB, MALE
-		tr_extra AFTERMATH
-	tr_mon LEVEL_FROM_BADGES + 3, MAGNEMITE, MALE
-if DEF(FAITHFUL)
-		tr_extra STURDY
-else
-		tr_extra LEVITATE
-endc
-	end_trainer
 
 SECTION "TeacherFGroup", ROMX
 TeacherFGroup:
@@ -6362,34 +5466,20 @@ SECTION "GuitaristMGroup", ROMX
 GuitaristMGroup:
 
 	def_trainer_class GUITARISTM
-	def_trainer CLYDE, "Clyde"
-	tr_mon 50, ELECTABUZZ
-	end_trainer
 
+	; Yellow ROCKER #1: Vermilion Gym
 	def_trainer VINCENT, "Vincent"
-	tr_mon 53, VOLTORB
-	tr_mon 52, MAGNEMITE
-	tr_mon 55, JOLTEON
+	tr_mon 20, VOLTORB
+	tr_mon 20, VOLTORB
+	tr_mon 20, VOLTORB
 	end_trainer
 
-	def_trainer ROGER, "Roger"
-	tr_mon 56, RAICHU
-	tr_mon 58, ELECTABUZZ
+	; Yellow ROCKER #2: Route 12
+	def_trainer GUITARISTM_REX, "Rex"
+	tr_mon 29, VOLTORB
+	tr_mon 29, ELECTRODE
 	end_trainer
 
-	def_trainer EZEKIEL, "Ezekiel"
-	tr_mon 56, MAGNEZONE
-	end_trainer
-
-	def_trainer BIFF, "Biff"
-	tr_mon 52, ONIX
-	tr_mon 54, MAGNETON
-	tr_mon 56, SKARMORY
-	end_trainer
-
-	def_trainer GEDDY, "Geddy"
-	tr_mon 50, BULBASAUR
-	end_trainer
 
 
 SECTION "GuitaristFGroup", ROMX
@@ -6430,121 +5520,217 @@ SECTION "BikerGroup", ROMX
 BikerGroup:
 
 	def_trainer_class BIKER
-	def_trainer DWAYNE, "Dwayne"
-	tr_mon 54, KOFFING
-	tr_mon 55, WEEZING
-	tr_mon 56, KOFFING
-	tr_mon 57, WEEZING
+
+	; Yellow BIKER #1: Route 13
+	def_trainer BIKER_SAMMY, "Sammy"
+	tr_mon 28, KOFFING
+	tr_mon 28, KOFFING
+	tr_mon 28, KOFFING
 	end_trainer
 
-	def_trainer HARRIS, "Harris"
-	tr_mon 57, FLAREON
+	; Yellow BIKER #2: Route 14
+	def_trainer BIKER_ROBBY, "Robby"
+	tr_mon 29, KOFFING
+	tr_mon 29, GRIMER
 	end_trainer
 
-	def_trainer ZEKE, "Zeke"
-	tr_mon 55, KOFFING
-	tr_mon 56, WEEZING
+	; Yellow BIKER #3: Route 15
+	def_trainer BIKER_GENE, "Gene"
+	tr_mon 25, KOFFING
+	tr_mon 25, KOFFING
+	tr_mon 25, WEEZING
+	tr_mon 25, KOFFING
+	tr_mon 25, GRIMER
 	end_trainer
 
-	def_trainer CHARLES, "Charles"
-	tr_mon 54, KOFFING
-	tr_mon 54, CHARMELEON
-	tr_mon 57, WEEZING
+	; Yellow BIKER #4: Route 15
+	def_trainer BIKER_ANDY, "Andy"
+	tr_mon 28, KOFFING
+	tr_mon 28, GRIMER
+	tr_mon 28, WEEZING
 	end_trainer
 
+	; Yellow BIKER #5: Route 16
+	def_trainer BIKER_BRENT, "Brent"
+	tr_mon 29, GRIMER
+	tr_mon 29, KOFFING
+	end_trainer
+
+	; Yellow BIKER #6: Route 16
+	def_trainer BIKER_CHAD, "Chad"
+	tr_mon 33, WEEZING
+	end_trainer
+
+	; Yellow BIKER #7: Route 16
+	def_trainer BIKER_COREY, "Corey"
+	tr_mon 26, GRIMER
+	tr_mon 26, GRIMER
+	tr_mon 26, GRIMER
+	tr_mon 26, GRIMER
+	end_trainer
+
+	; Yellow BIKER #8: Route 17
 	def_trainer REILLY, "Reilly"
-	tr_mon 59, WEEZING
+	tr_mon 28, WEEZING
+	tr_mon 28, KOFFING
+	tr_mon 28, WEEZING
 	end_trainer
 
+	; Yellow BIKER #9: Route 17
 	def_trainer JOEL, "Joel"
-	tr_mon 57, MAGMAR
-	tr_mon 57, MAGMAR
+	tr_mon 33, MUK
 	end_trainer
 
+	; Yellow BIKER #10: Route 17
 	def_trainer GLENN, "Glenn"
-	tr_mon 55, KOFFING
-	tr_mon 57, MAGMAR
-	tr_mon 59, WEEZING
+	tr_mon 29, VOLTORB
+	tr_mon 29, VOLTORB
 	end_trainer
 
-	def_trainer DALE, "Dale"
-	tr_mon 57, MUK
-	tr_mon 57, WEEZING
+	; Yellow BIKER #11: Route 17
+	def_trainer BIKER_DALE, "Dale"
+	tr_mon 29, WEEZING
+	tr_mon 29, MUK
 	end_trainer
 
+	; Yellow BIKER #12: Route 17
 	def_trainer JACOB, "Jacob"
-	tr_mon 54, MAGMAR
-	tr_mon 54, TENTACRUEL
+	tr_mon 25, KOFFING
+	tr_mon 25, WEEZING
+	tr_mon 25, KOFFING
+	tr_mon 25, KOFFING
+	tr_mon 25, WEEZING
 	end_trainer
 
-	def_trainer AIDEN, "Aiden"
-	tr_mon 55, URSARING
-	tr_mon 55, AZUMARILL
+	; Yellow BIKER #13: Route 14
+	def_trainer BIKER_DEREK, "Derek"
+	tr_mon 26, KOFFING
+	tr_mon 26, KOFFING
+	tr_mon 26, GRIMER
+	tr_mon 26, KOFFING
 	end_trainer
 
-	def_trainer DAN, "Dan"
-	tr_mon 57, MUK
-	tr_mon 55, WEEZING
-	tr_mon 55, WEEZING
+	; Yellow BIKER #14: Route 14
+	def_trainer BIKER_DREW, "Drew"
+	tr_mon 28, GRIMER
+	tr_mon 28, GRIMER
+	tr_mon 28, KOFFING
 	end_trainer
 
-	def_trainer TEDDY, "Teddy"
-	tr_mon 58, ARBOK
+	; Yellow BIKER #15: Route 14
+	def_trainer BIKER_EARL, "Earl"
+	tr_mon 29, KOFFING
+	tr_mon 29, MUK
 	end_trainer
 
-	def_trainer TYRONE, "Tyrone"
-	tr_mon 22, TYROGUE
-	tr_mon 32, GRIMER
-	tr_mon 42, MUK
-	tr_mon 52, WEEZING
-	end_trainer
 
 
 SECTION "RoughneckGroup", ROMX
 RoughneckGroup:
 
 	def_trainer_class ROUGHNECK
+
+	; Yellow CUE_BALL #1: Route 16
+	def_trainer ROUGHNECK_PHIL, "Phil"
+	tr_mon 28, MACHOP
+	tr_mon 28, MANKEY
+	tr_mon 28, MACHOP
+	end_trainer
+
+	; Yellow CUE_BALL #2: Route 16
+	def_trainer ROUGHNECK_ROY, "Roy"
+	tr_mon 29, MANKEY
+	tr_mon 29, MACHOP
+	end_trainer
+
+	; Yellow CUE_BALL #3: Route 16
+	def_trainer ROUGHNECK_SAM, "Sam"
+	tr_mon 33, MACHOP
+	end_trainer
+
+	; Yellow CUE_BALL #4: Route 17
 	def_trainer BRIAN, "Brian"
-	tr_mon 55, TENTACRUEL
-	tr_mon 55, WEEZING
-	tr_mon 55, WEEZING
+	tr_mon 29, MANKEY
+	tr_mon 29, PRIMEAPE
 	end_trainer
 
+	; Yellow CUE_BALL #5: Route 17
 	def_trainer THERON, "Theron"
-	tr_mon 55, MUK
-	tr_mon 55, POLIWRATH
+	tr_mon 29, MACHOP
+	tr_mon 29, MACHOKE
 	end_trainer
 
+	; Yellow CUE_BALL #6: Route 17
 	def_trainer MARKEY, "Markey"
-	tr_mon 57, ARBOK
-	tr_mon 56, HOUNDOOM
+	tr_mon 33, MACHOKE
 	end_trainer
+
+	; Yellow CUE_BALL #7: Route 17
+	def_trainer ROUGHNECK_TAD, "Tad"
+	tr_mon 26, MANKEY
+	tr_mon 26, MANKEY
+	tr_mon 26, MACHOKE
+	tr_mon 26, MACHOP
+	end_trainer
+
+	; Yellow CUE_BALL #8: Route 17
+	def_trainer UGO, "Ugo"
+	tr_mon 29, PRIMEAPE
+	tr_mon 29, MACHOKE
+	end_trainer
+
+	; Yellow CUE_BALL #9: Route 21
+	def_trainer VAN, "Van"
+	tr_mon 31, TENTACOOL
+	tr_mon 31, TENTACOOL
+	tr_mon 31, TENTACRUEL
+	end_trainer
+
 
 
 SECTION "TamerGroup", ROMX
 TamerGroup:
 
 	def_trainer_class TAMER
-	def_trainer BRETT, "Brett"
-	tr_mon LEVEL_FROM_BADGES + 8, ARBOK
-	tr_mon LEVEL_FROM_BADGES + 8, TAUROS
-	tr_mon LEVEL_FROM_BADGES + 9, URSARING
+
+	; Yellow TAMER #1: Fuchsia Gym
+	def_trainer TAMER_GLEN, "Glen"
+	tr_mon 34, SANDSLASH
+	tr_mon 34, ARBOK
 	end_trainer
 
-	def_trainer VINCE, "Vince"
-	tr_mon 54, KANGASKHAN
-	tr_mon 56, DONPHAN
+	; Yellow TAMER #2: Fuchsia Gym
+	def_trainer TAMER_HANK, "Hank"
+	tr_mon 33, ARBOK
+	tr_mon 33, SANDSLASH
+	tr_mon 33, ARBOK
 	end_trainer
 
-	def_trainer OSWALD, "Oswald"
-	tr_mon 60, DONPHAN
-	tr_mon 62, URSARING
-	tr_mon 61, KANGASKHAN
+	; Yellow TAMER #3: Viridian Gym
+	def_trainer TAMER_IRA, "Ira"
+	tr_mon 43, RHYHORN
 	end_trainer
 
-	def_trainer JORDAN, "Jordan"
-	tr_mon 50, BULBASAUR
+	; Yellow TAMER #4: Viridian Gym
+	def_trainer TAMER_JACK, "Jack"
+	tr_mon 39, ARBOK
+	tr_mon 39, TAUROS
 	end_trainer
+
+	; Yellow TAMER #5: Victory Road 2F
+	def_trainer TAMER_JEFF, "Jeff"
+	tr_mon 44, PERSIAN
+	tr_mon 44, GOLDUCK
+	end_trainer
+
+	; Yellow TAMER #6: Unused
+	def_trainer TAMER_KIRK, "Kirk"
+	tr_mon 42, RHYHORN
+	tr_mon 42, PRIMEAPE
+	tr_mon 42, ARBOK
+	tr_mon 42, TAUROS
+	end_trainer
+
 
 
 SECTION "ArtistGroup", ROMX
@@ -6724,388 +5910,129 @@ SECTION "CooltrainerMGroup", ROMX
 CooltrainerMGroup:
 
 	def_trainer_class COOLTRAINERM
-	def_trainer GAVEN1, "Gaven"
-	tr_mon 39, VICTREEBEL
-		tr_moves WRAP, TOXIC, ACID, RAZOR_LEAF
-	tr_mon 39, KINGLER
-		tr_moves BUBBLE_BEAM, STOMP, DIG, PROTECT
-	tr_mon 39, FLAREON
-		tr_moves MUD_SLAP, QUICK_ATTACK, BITE, FIRE_SPIN
+
+	; Yellow COOLTRAINER_M #1: Viridian Gym
+	def_trainer COOLTRAINERM_MITCH, "Mitch"
+	tr_mon 39, NIDORINO
+	tr_mon 39, NIDOKING
 	end_trainer
 
-	def_trainer GAVEN2, "Gaven"
-	tr_mon 41, VICTREEBEL
-		tr_moves WRAP, TOXIC, ACID, RAZOR_LEAF
-	tr_mon 41, KINGLER
-		tr_moves BUBBLE_BEAM, STOMP, DIG, PROTECT
-	tr_mon 41, FLAREON
-		tr_moves MUD_SLAP, QUICK_ATTACK, BITE, FIRE_SPIN
+	; Yellow COOLTRAINER_M #2: Victory Road 3F
+	def_trainer COOLTRAINERM_NEIL, "Neil"
+	tr_mon 43, EXEGGUTOR
+	tr_mon 43, CLOYSTER
+	tr_mon 43, ARCANINE
 	end_trainer
 
-	def_trainer GAVEN3, "Gaven"
-	tr_mon 45, VICTREEBEL
-		tr_moves GIGA_DRAIN, TOXIC, SLUDGE_BOMB, RAZOR_LEAF
-	tr_mon 45, KINGLER @ KINGS_ROCK
-		tr_moves SURF, STOMP, DIG, BLIZZARD
-	tr_mon 45, FLAREON
-		tr_moves FLAMETHROWER, QUICK_ATTACK, BITE, FIRE_SPIN
+	; Yellow COOLTRAINER_M #3: Victory Road 3F
+	def_trainer COOLTRAINERM_ORSON, "Orson"
+	tr_mon 43, KINGLER
+	tr_mon 43, TENTACRUEL
+	tr_mon 43, BLASTOISE
 	end_trainer
 
-	def_trainer NICK, "Nick"
-	tr_mon 26, CHARMANDER
-		tr_moves EMBER, SMOKESCREEN, RAGE, SCARY_FACE
-	tr_mon 26, SQUIRTLE
-		tr_moves DEFENSE_CURL, WATER_GUN, BITE, CURSE
-	tr_mon 26, BULBASAUR
-		tr_moves LEECH_SEED, POISONPOWDER, SLEEP_POWDER, RAZOR_LEAF
+	; Yellow COOLTRAINER_M #4: Unused
+	def_trainer COOLTRAINERM_PHIL, "Phil"
+	tr_mon 45, KINGLER
+	tr_mon 45, STARMIE
 	end_trainer
 
-	def_trainer AARON, "Aaron"
-	tr_mon 28, IVYSAUR
-	tr_mon 28, CHARMELEON
-	tr_mon 28, WARTORTLE
+	; Yellow COOLTRAINER_M #5: Victory Road 1F
+	def_trainer COOLTRAINERM_ROY, "Roy"
+	tr_mon 42, IVYSAUR
+	tr_mon 42, WARTORTLE
+	tr_mon 42, CHARMELEON
+	tr_mon 42, CHARIZARD
 	end_trainer
 
-	def_trainer CODY, "Cody"
-	tr_mon 36, HORSEA
-	tr_mon 37, SEADRA
-	tr_mon 38, YANMA
+	; Yellow COOLTRAINER_M #6: Unused
+	def_trainer COOLTRAINERM_SAM, "Sam"
+	tr_mon 44, IVYSAUR
+	tr_mon 44, WARTORTLE
+	tr_mon 44, CHARMELEON
 	end_trainer
 
-	def_trainer MIKE, "Mike"
-	tr_mon 38, DRAGONAIR
+	; Yellow COOLTRAINER_M #7: Unused
+	def_trainer COOLTRAINERM_TAD, "Tad"
+	tr_mon 49, NIDOKING
 	end_trainer
 
-	def_trainer RYAN, "Ryan"
-	tr_mon 35, PIDGEOT
-		tr_moves MUD_SLAP, QUICK_ATTACK, ROAR, AERIAL_ACE
-	tr_mon 37, ELECTABUZZ
-		tr_moves THUNDERPUNCH, LIGHT_SCREEN, SWIFT, SCREECH
+	; Yellow COOLTRAINER_M #8: Unused
+	def_trainer COOLTRAINERM_UGO, "Ugo"
+	tr_mon 44, KINGLER
+	tr_mon 44, CLOYSTER
 	end_trainer
 
-	def_trainer BLAKE, "Blake"
-	tr_mon 38, MAGNETON
-		tr_moves THUNDERBOLT, SUPERSONIC, SWIFT, SCREECH
-	tr_mon 36, QUAGSIRE
-		tr_moves WATER_GUN, HEADBUTT, AMNESIA, EARTHQUAKE
-	tr_mon 36, EXEGGCUTE
-		tr_moves LEECH_SEED, CONFUSION, SLEEP_POWDER, SOLAR_BEAM
+	; Yellow COOLTRAINER_M #9: Viridian Gym
+	def_trainer COOLTRAINERM_VAN, "Van"
+	tr_mon 39, SANDSLASH
+	tr_mon 39, DUGTRIO
 	end_trainer
 
-	def_trainer ANDY, "Andy"
-	tr_mon 10, BULBASAUR
-	tr_mon 10, CHARMANDER
-	tr_mon 10, SQUIRTLE
+	; Yellow COOLTRAINER_M #10: Viridian Gym
+	def_trainer WADE, "Wade"
+	tr_mon 43, RHYHORN
 	end_trainer
 
-	def_trainer SEAN, "Sean"
-	tr_mon 47, FLAREON
-	tr_mon 47, TANGELA
-	tr_mon 47, TAUROS
-	end_trainer
-
-	def_trainer KEVIN, "Kevin"
-	tr_mon 54, RHYDON
-	tr_mon 56, CHARIZARD
-	tr_mon 56, BLASTOISE
-	end_trainer
-
-	def_trainer ALLEN, "Allen"
-	tr_mon 36, CHARMELEON
-		tr_moves SMOKESCREEN, METAL_CLAW, DRAGON_RAGE, FLAME_CHARGE
-	tr_mon 35, MAGNETON
-		tr_moves THUNDER_WAVE, THUNDERBOLT, TRI_ATTACK, FLASH_CANNON
-	end_trainer
-
-	def_trainer FRENCH, "French"
-	tr_mon 62, HOUNDOOM
-	tr_mon 63, ALAKAZAM
-	end_trainer
-
-	def_trainer HENRI, "Henri"
-	tr_mon LEVEL_FROM_BADGES + 5, CHARMELEON
-	tr_mon LEVEL_FROM_BADGES + 5, WARTORTLE
-	tr_mon LEVEL_FROM_BADGES + 5, IVYSAUR
-	end_trainer
-
-	def_trainer CONNOR, "Connor"
-	tr_mon 63, SCYTHER
-	tr_mon 62, CROCONAW
-	tr_mon 62, WARTORTLE
-	end_trainer
-
-	def_trainer KIERAN, "Kieran"
-	tr_mon 52, HYPNO
-	tr_mon 53, RHYHORN
-	tr_mon 55, PRIMEAPE
-	end_trainer
-
-	def_trainer FINCH, "Finch"
-	tr_mon LEVEL_FROM_BADGES + 4, GEODUDE @ AIR_BALLOON, MALE
-		tr_extra STURDY, DEF_UP_SPE_DOWN
-		tr_dvs 13 All
-		tr_evs 12 HP
-		tr_moves TACKLE, DEFENSE_CURL, MUD_SLAP, ROLLOUT
-	tr_mon LEVEL_FROM_BADGES + 5, MAREEP @ AIR_BALLOON, MALE
-		tr_extra STATIC, SATK_UP_SDEF_DOWN
-		tr_dvs 13 All
-		tr_evs 12 HP
-		tr_moves TACKLE, THUNDER_WAVE, THUNDERSHOCK, MUD_SLAP
-	end_trainer
-
-	def_trainer PETRIE, "Petrie"
-	tr_mon LEVEL_FROM_BADGES + 3, BELLSPROUT @ MIRACLE_SEED, MALE
-		tr_extra CHLOROPHYLL, ATK_UP_SATK_DOWN
-		tr_dvs 14 All
-		tr_evs 20 Atk
-		tr_moves VINE_WHIP, GROWTH, WRAP, SLEEP_POWDER
-	tr_mon LEVEL_FROM_BADGES + 3, ZUBAT @ MIRACLE_SEED, MALE
-		tr_extra INNER_FOCUS, SATK_UP_SDEF_DOWN
-		tr_dvs 14 All
-		tr_evs 20 HP
-		tr_moves GUST, ABSORB, ASTONISH, BITE
-	tr_mon LEVEL_FROM_BADGES + 6, BULBASAUR @ MIRACLE_SEED, MALE
-		tr_extra CHLOROPHYLL, SPE_UP_DEF_DOWN
-		tr_dvs 14 All
-		tr_evs 20 HP
-		tr_moves LEECH_SEED, VINE_WHIP, SLEEP_POWDER, MUD_SLAP
-	end_trainer
-
-	def_trainer COOLTRAINERM_COREY, "Corey"
-	tr_mon 63, PIDGEOT @ QUICK_CLAW
-		tr_evs 252 Atk, 132 Spe
-	tr_mon 62, RHYDON @ ROCKY_HELMET
-		tr_evs 252 HP, 132 Atk
-	tr_mon 62, SCYTHER @ EVIOLITE
-		tr_evs 252 Spe, 132 Atk
-	tr_mon 62, HITMONLEE @ FOCUS_BAND
-		tr_evs 192 Atk, 192 Spe
-	tr_mon 63, SANDSLASH @ KINGS_ROCK
-		tr_evs 132 HP, 252 Atk ; has Gyro Ball, so no Speed.
-	tr_mon 64, "Bruteroot", VENUSAUR @ LEFTOVERS
-		tr_evs 252 HP, 132 SAt
-	end_trainer
-
-	def_trainer COOLTRAINERM_RAYMOND, "Ray" ; MISMATCH
-	tr_mon 63, DONPHAN @ SOFT_SAND
-		tr_evs 192 Atk, 192 Spe
-	tr_mon 62, VENOMOTH @ BLACK_SLUDGE
-		tr_evs 192 SAt, 192 Spe
-	tr_mon 62, GOLEM @ ROCKY_HELMET
-		tr_evs 192 Atk, 192 Spe
-	tr_mon 62, PINSIR @ KINGS_ROCK
-		tr_evs 192 Atk, 192 Spe
-	tr_mon 63, MACHAMP @ FOCUS_BAND
-		tr_evs 132 HP, 252 Atk
-	tr_mon 64, "Firebrand", CHARIZARD @ LEFTOVERS
-		tr_evs 192 Atk, 192 SAt
-	end_trainer
-
-	def_trainer FERGUS, "Fergus"
-	tr_mon 63, GYARADOS @ KINGS_ROCK
-		tr_evs 132 SAt, 252 Spe
-	tr_mon 62, GOLDUCK @ TWISTEDSPOON
-		tr_evs 132 HP, 252 SAt
-	tr_mon 62, VAPOREON @ FOCUS_BAND
-		tr_evs 132 HP, 252 SAt
-	tr_mon 62, TENTACRUEL @ BLACK_SLUDGE
-		tr_evs 192 SAt, 192 Spe
-	tr_mon 63, KINGDRA @ QUICK_CLAW
-		tr_evs 192 SAt, 192 Spe
-	tr_mon 64, "Empress", NIDOQUEEN @ LEFTOVERS
-		tr_evs 192 Atk, 192 Spe
-	end_trainer
-
-	def_trainer DARIC, "Daric"
-	tr_mon 54, PORYGON_Z
-	tr_mon 53, SLOWKING
-	tr_mon 55, GLACEON
-	end_trainer
 
 
 SECTION "CooltrainerFGroup", ROMX
 CooltrainerFGroup:
 
 	def_trainer_class COOLTRAINERF
-	def_trainer BETH1, "Beth"
-	tr_mon 40, RAPIDASH
-		tr_moves STOMP, FIRE_SPIN, PLAY_ROUGH, AGILITY
-	tr_mon 39, FLAAFFY
-		tr_moves SWIFT, THUNDERSHOCK, THUNDER_WAVE, LIGHT_SCREEN
+
+	; Yellow COOLTRAINER_F #1: Celadon Gym
+	def_trainer VAL, "Val"
+	tr_mon 24, WEEPINBELL
+	tr_mon 24, GLOOM
+	tr_mon 24, IVYSAUR
 	end_trainer
 
-	def_trainer BETH2, "Beth"
-	tr_mon 45, RAPIDASH
-		tr_moves STOMP, FIRE_SPIN, PLAY_ROUGH, AGILITY
-	tr_mon 44, AMPHAROS
-if DEF(FAITHFUL)
-		tr_moves THUNDERBOLT, THUNDER_WAVE, LIGHT_SCREEN, SWIFT
-else
-		tr_moves THUNDERBOLT, THUNDER_WAVE, LIGHT_SCREEN, DRAGON_PULSE
-endc
+	; Yellow COOLTRAINER_F #2: Victory Road 3F
+	def_trainer BREE, "Bree"
+	tr_mon 43, BELLSPROUT
+	tr_mon 43, WEEPINBELL
+	tr_mon 43, VICTREEBEL
 	end_trainer
 
-	def_trainer BETH3, "Beth"
-	tr_mon 49, RAPIDASH @ FOCUS_BAND
-		tr_moves STOMP, FIRE_SPIN, PLAY_ROUGH, FIRE_BLAST
-	tr_mon 48, AMPHAROS
-if DEF(FAITHFUL)
-		tr_moves THUNDERBOLT, THUNDER_WAVE, LIGHT_SCREEN, SWIFT
-else
-		tr_moves THUNDERBOLT, THUNDER_WAVE, LIGHT_SCREEN, DRAGON_PULSE
-endc
+	; Yellow COOLTRAINER_F #3: Victory Road 3F
+	def_trainer CLEO, "Cleo"
+	tr_mon 43, PARASECT
+	tr_mon 43, DEWGONG
+	tr_mon 43, CHANSEY
 	end_trainer
 
-	def_trainer REENA1, "Reena"
-	tr_mon 37, ARCANINE
-	tr_mon 40, NIDOQUEEN
-	tr_mon 38, STARMIE
+	; Yellow COOLTRAINER_F #4: Unused
+	def_trainer DOT, "Dot"
+	tr_mon 46, VILEPLUME
+	tr_mon 46, BUTTERFREE
 	end_trainer
 
-	def_trainer REENA2, "Reena"
-	tr_mon 41, ARCANINE
-	tr_mon 44, NIDOQUEEN
-	tr_mon 42, STARMIE
+	; Yellow COOLTRAINER_F #5: Victory Road 1F
+	def_trainer EDIE, "Edie"
+	tr_mon 44, PERSIAN
+	tr_mon 44, NINETALES
 	end_trainer
 
-	def_trainer REENA3, "Reena"
-	tr_mon 45, ARCANINE
-		tr_moves BITE, LEER, TAKE_DOWN, FLAME_CHARGE
-	tr_mon 48, NIDOQUEEN @ SILK_SCARF
-		tr_moves EARTHQUAKE, DOUBLE_KICK, TOXIC, BODY_SLAM
-	tr_mon 46, STARMIE
-		tr_moves BLIZZARD, PSYCHIC_M, WATERFALL, RECOVER
+	; Yellow COOLTRAINER_F #6: Unused
+	def_trainer COOLTRAINERF_FERN, "Fern"
+	tr_mon 45, IVYSAUR
+	tr_mon 45, VENUSAUR
 	end_trainer
 
-	def_trainer GWEN, "Gwen"
-	tr_mon 26, EEVEE
-	tr_mon 22, FLAREON
-	tr_mon 22, VAPOREON
-	tr_mon 22, JOLTEON
+	; Yellow COOLTRAINER_F #7: Unused
+	def_trainer COOLTRAINERF_GWEN, "Gwen"
+	tr_mon 45, NIDORINA
+	tr_mon 45, NIDOQUEEN
 	end_trainer
 
-	def_trainer LOIS, "Lois"
-	tr_mon 29, JUMPLUFF
-	tr_mon 29, NINETALES
+	; Yellow COOLTRAINER_F #8: Unused
+	def_trainer COOLTRAINERF_HOLLY, "Holly"
+	tr_mon 43, PERSIAN
+	tr_mon 43, NINETALES
+	tr_mon 43, RAICHU
 	end_trainer
 
-	def_trainer FRAN, "Fran"
-if DEF(FAITHFUL)
-	tr_mon 39, SEADRA
-else
-	tr_mon 39, CHARIZARD
-endc
-	end_trainer
-
-	def_trainer LOLA, "Lola"
-	tr_mon 36, DRATINI
-	tr_mon 38, DRAGONAIR
-	end_trainer
-
-	def_trainer KATE, "Kate"
-	tr_mon 26, SHELLDER
-	tr_mon 28, CLOYSTER
-	end_trainer
-
-	def_trainer IRENE, "Irene"
-	tr_mon 22, GOLDEEN
-	tr_mon 24, SEAKING
-	end_trainer
-
-	def_trainer KELLY, "Kelly"
-	tr_mon 37, MARILL
-	tr_mon 35, WARTORTLE
-	tr_mon 35, CROCONAW
-	end_trainer
-
-	def_trainer JOYCE, "Joyce"
-	tr_mon 37, PIKACHU
-		tr_moves QUICK_ATTACK, DOUBLE_TEAM, THUNDERBOLT, THUNDER
-	tr_mon 38, BLASTOISE
-		tr_moves BITE, CURSE, SURF, RAIN_DANCE
-	end_trainer
-
-	def_trainer MEGAN, "Megan"
-	tr_mon 35, BULBASAUR
-		tr_moves GROWL, LEECH_SEED, POISONPOWDER, RAZOR_LEAF
-	tr_mon 36, IVYSAUR
-		tr_moves GROWL, LEECH_SEED, POISONPOWDER, RAZOR_LEAF
-	tr_mon 37, VENUSAUR
-		tr_moves BODY_SLAM, SLEEP_POWDER, RAZOR_LEAF, GROWTH
-	end_trainer
-
-	def_trainer CAROL, "Carol"
-	tr_mon 47, ELECTRODE
-	tr_mon 47, STARMIE
-	tr_mon 47, NINETALES
-	end_trainer
-
-	def_trainer QUINN, "Quinn"
-	tr_mon 63, VENUSAUR
-	tr_mon 62, STARMIE
-	end_trainer
-
-	def_trainer EMMA, "Emma"
-	tr_mon 28, POLIWHIRL
-	end_trainer
-
-	def_trainer CYBIL, "Cybil"
-	tr_mon 35, BUTTERFREE
-		tr_moves SUPERSONIC, PSYBEAM, HYPNOSIS, HEALINGLIGHT
-	tr_mon 36, BELLOSSOM
-		tr_moves ACID, SLEEP_POWDER, GIGA_DRAIN, HEALINGLIGHT
-	end_trainer
-
-	def_trainer JENN, "Jenn"
-	tr_mon 24, STARYU
-	tr_mon 26, STARMIE
-	end_trainer
-
-	def_trainer SALMA, "Salma"
-	tr_mon 62, SLOWKING
-	tr_mon 65, KANGASKHAN
-	end_trainer
-
-	def_trainer BONITA, "Bonita"
-	tr_mon 62, GIRAFARIG
-	tr_mon 65, SUDOWOODO
-	end_trainer
-
-	def_trainer SERA, "Sera"
-	tr_mon 63, CHARMELEON @ EVIOLITE
-	tr_mon 61, AMPHAROS @ MAGNET
-	tr_mon 61, XATU @ TWISTEDSPOON
-	end_trainer
-
-	def_trainer NEESHA, "Neesha"
-	tr_mon 62, DEWGONG @ FOCUS_BAND
-		tr_evs 192 HP, 192 SDf
-	tr_mon 62, WIGGLYTUFF @ FAIRYFEATHER
-		tr_evs 192 HP, 192 Def
-	tr_mon 62, RAPIDASH @ QUICK_CLAW
-		tr_evs 252 Atk, 132 SAt
-	tr_mon 63, VILEPLUME @ BLACK_SLUDGE
-		tr_evs 132 SAt, 252 Spe
-	tr_mon 63, NINETALES @ CHARCOAL
-		tr_evs 132 SAt, 252 Spe
-	tr_mon 63, "Shellshock", BLASTOISE @ LEFTOVERS
-		tr_evs 132 HP, 252 Spe
-	end_trainer
-
-	def_trainer CHIARA, "Chiara"
-	tr_mon LEVEL_FROM_BADGES + 4, WEEPINBELL @ BINDING_BAND, FEMALE
-		tr_extra CHLOROPHYLL, SPE_UP_DEF_DOWN
-		tr_evs 104 HP
-		tr_moves WRAP, SLEEP_POWDER, POISONPOWDER, STUN_SPORE
-	tr_mon LEVEL_FROM_BADGES + 4, AZUMARILL @ BINDING_BAND, FEMALE
-		tr_extra SAP_SIPPER, SPE_UP_DEF_DOWN
-		tr_evs 104 HP
-		tr_moves WHIRLPOOL, PERISH_SONG, AQUA_TAIL, PROTECT
-	tr_mon LEVEL_FROM_BADGES + 5, CHARMELEON @ BINDING_BAND, FEMALE
-		tr_extra SOLAR_POWER, SPE_UP_DEF_DOWN
-		tr_evs 104 HP
-		tr_moves FIRE_SPIN, DRAGON_RAGE, SMOKESCREEN, PROTECT
-	end_trainer
 
 
 SECTION "AceDuoGroup", ROMX
@@ -7498,84 +6425,92 @@ SECTION "GiovanniGroup", ROMX
 GiovanniGroup:
 
 	def_trainer_class GIOVANNI
-	def_trainer GIOVANNI1, "Giovanni"
-	tr_mon LEVEL_FROM_BADGES + 24, "?????", MEWTWO @ ARMOR_SUIT, MALE | MEWTWO_ARMORED_FORM
-		tr_extra INSOMNIA, SATK_UP_ATK_DOWN
-		tr_moves SHADOW_BALL, PSYSTRIKE, NASTY_PLOT, AURA_SPHERE
+
+	; Yellow GIOVANNI #1: Rocket Hideout B4F
+	def_trainer GIOVANNI_HIDEOUT, "Giovanni"
+	tr_mon 25, ONIX
+		tr_moves SCREECH, WRAP, ROCK_THROW, RAGE
+	tr_mon 24, RHYHORN
+		tr_moves HORN_ATTACK
+	tr_mon 29, PERSIAN @ SITRUS_BERRY
+		tr_moves GROWL, BITE, SCREECH, PAY_DAY
 	end_trainer
 
-	def_trainer GIOVANNI2, "Giovanni"
-	tr_mon 64, NIDOKING @ LIFE_ORB, MALE
-		tr_extra SHEER_FORCE, SPE_UP_ATK_DOWN
-		tr_evs 252 Spe, 164 SAt
-		tr_moves SLUDGE_BOMB, EARTH_POWER, ICE_BEAM, FLAMETHROWER
-	tr_mon 62, DUGTRIO @ CHOICE_BAND, MALE
-		tr_extra ARENA_TRAP, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 164 Spe
-		tr_moves EARTHQUAKE, STONE_EDGE, SUCKER_PUNCH, SHADOW_CLAW
-	tr_mon 60, HONCHKROW @ FOCUS_SASH, FEMALE
-		tr_extra MOXIE, ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 164 Spe
-		tr_moves SUCKER_PUNCH, DRILL_PECK, ROOST, THUNDER_WAVE
-if !DEF(FAITHFUL)
-	tr_mon 60, KANGASKHAN @ LUM_BERRY, FEMALE
-		tr_extra PARENTAL_BOND, SPE_UP_SATK_DOWN
-		tr_evs 252 Spe, 164 Atk
-		tr_moves BODY_SLAM, SEISMIC_TOSS, ICE_PUNCH, CRUNCH
-else
-	tr_mon 60, KANGASKHAN @ LEFTOVERS, FEMALE
-		tr_extra EARLY_BIRD, ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 164 Spe
-		tr_moves DOUBLE_EDGE, EARTHQUAKE, CRUNCH, REST
-endc
-	tr_mon 62, RHYDON @ EVIOLITE, MALE
-if !DEF(FAITHFUL)
-		tr_extra SOLID_ROCK, ATK_UP_SATK_DOWN
-else
-		tr_extra LIGHTNING_ROD, ATK_UP_SATK_DOWN
-endc
-		tr_moves ROCK_SLIDE, EARTHQUAKE, AVALANCHE, MEGAHORN
-	tr_mon 64, NIDOQUEEN @ LIFE_ORB, FEMALE
-		tr_extra SHEER_FORCE, SPE_UP_ATK_DOWN
-		tr_evs 252 Spe, 164 SAt
-		tr_moves SLUDGE_BOMB, EARTH_POWER, ICE_BEAM, FOCUS_BLAST
+	; Yellow GIOVANNI #2: Silph Co. 11F
+	def_trainer GIOVANNI_SILPH, "Giovanni"
+	tr_mon 37, NIDORINO
+		tr_moves DOUBLE_KICK, POISON_STING, FOCUS_ENERGY, FURY_STRIKES
+	tr_mon 35, PERSIAN
+		tr_moves GROWL, BITE, SCREECH, PAY_DAY
+	tr_mon 37, RHYHORN
+		tr_moves HORN_ATTACK, STOMP, LEER
+	tr_mon 41, NIDOQUEEN @ SITRUS_BERRY
+		tr_moves SCRATCH, LEER, BODY_SLAM, DOUBLE_KICK
 	end_trainer
+
+	; Yellow GIOVANNI #3: Viridian Gym
+	def_trainer GIOVANNI_GYM, "Giovanni"
+	tr_mon 50, DUGTRIO @ SOFT_SAND
+		tr_moves DIG, MUD_SLAP, EARTHQUAKE
+	tr_mon 53, PERSIAN @ SILK_SCARF
+		tr_moves SCREECH, DOUBLE_TEAM, FURY_STRIKES, SLASH
+	tr_mon 53, NIDOQUEEN @ POISON_BARB
+		tr_moves EARTHQUAKE, LEER, THUNDER, DOUBLE_KICK
+	tr_mon 55, NIDOKING @ POISON_BARB
+		tr_moves EARTHQUAKE, LEER, THUNDER, DOUBLE_KICK
+	tr_mon 55, RHYDON @ LEFTOVERS
+		tr_moves ROCK_SLIDE, FURY_STRIKES, MEGAHORN, EARTHQUAKE
+	end_trainer
+
 
 
 SECTION "ProfOakGroup", ROMX
 ProfOakGroup:
 
 	def_trainer_class PROF_OAK
+
+	; Yellow PROF_OAK #1: Unused
 	def_trainer 1, "Oak"
-	tr_mon 78, TAUROS @ CHOICE_SCARF, MALE
-		tr_extra ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves DOUBLE_EDGE, EARTHQUAKE, ZEN_HEADBUTT, STONE_EDGE
-	tr_mon 76, DODRIO @ BERSERK_GENE, FEMALE
-		tr_extra TANGLED_FEET, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves BRAVE_BIRD, HI_JUMP_KICK, KNOCK_OFF, BODY_SLAM
-	tr_mon 80, VENUSAUR @ BIG_ROOT, FEMALE
-		tr_extra DEF_UP_ATK_DOWN
-		tr_evs 252 HP, 4 SDf, 252 Def
-		tr_moves GIGA_DRAIN, PROTECT, LEECH_SEED, HEALINGLIGHT
-	tr_mon 80, CHARIZARD @ LIFE_ORB, MALE
-if !DEF(FAITHFUL)
-		tr_extra TOUGH_CLAWS, SPE_UP_SATK_DOWN
-else
-		tr_extra DROUGHT, SPE_UP_SATK_DOWN
-endc
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves FLARE_BLITZ, DRAGON_CLAW, CRUNCH, DRAGON_DANCE
-	tr_mon 80, BLASTOISE @ WHITE_HERB, MALE
-		tr_extra SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WATERFALL, IRON_HEAD, CLOSE_COMBAT, SHELL_SMASH
-	tr_mon 82, NIDOKING @ LIFE_ORB, MALE
-		tr_extra SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, EARTHQUAKE, ICE_PUNCH, THUNDERPUNCH
+	tr_mon 66, TAUROS
+		tr_moves LEER, RAGE, TAKE_DOWN
+	tr_mon 67, EXEGGUTOR
+		tr_moves FURY_STRIKES, HYPNOSIS, STOMP
+	tr_mon 68, ARCANINE
+		tr_moves ROAR, EMBER, LEER, TAKE_DOWN
+	tr_mon 69, BLASTOISE
+		tr_moves BITE, DEFENSE_CURL, HEADBUTT, HYDRO_PUMP
+	tr_mon 70, GYARADOS @ SITRUS_BERRY
+		tr_moves DRAGON_RAGE, LEER, HYDRO_PUMP, HYPER_BEAM
 	end_trainer
+
+	; Yellow PROF_OAK #2: Unused
+	def_trainer 2, "Oak"
+	tr_mon 66, TAUROS
+		tr_moves LEER, RAGE, TAKE_DOWN
+	tr_mon 67, EXEGGUTOR
+		tr_moves FURY_STRIKES, HYPNOSIS, STOMP
+	tr_mon 68, ARCANINE
+		tr_moves ROAR, EMBER, LEER, TAKE_DOWN
+	tr_mon 69, VENUSAUR
+		tr_moves RAZOR_LEAF, GROWTH, SLEEP_POWDER, SOLAR_BEAM
+	tr_mon 70, GYARADOS @ SITRUS_BERRY
+		tr_moves DRAGON_RAGE, LEER, HYDRO_PUMP, HYPER_BEAM
+	end_trainer
+
+	; Yellow PROF_OAK #3: Unused
+	def_trainer 3, "Oak"
+	tr_mon 66, TAUROS
+		tr_moves LEER, RAGE, TAKE_DOWN
+	tr_mon 67, EXEGGUTOR
+		tr_moves FURY_STRIKES, HYPNOSIS, STOMP
+	tr_mon 68, ARCANINE
+		tr_moves ROAR, EMBER, LEER, TAKE_DOWN
+	tr_mon 69, CHARIZARD
+		tr_moves RAGE, SLASH, FLAMETHROWER, FIRE_SPIN
+	tr_mon 70, GYARADOS @ SITRUS_BERRY
+		tr_moves DRAGON_RAGE, LEER, HYDRO_PUMP, HYPER_BEAM
+	end_trainer
+
 
 
 SECTION "ProfElmGroup", ROMX
@@ -7737,186 +6672,89 @@ SECTION "JessieJamesGroup", ROMX
 JessieJamesGroup:
 
 	def_trainer_class JESSIE_JAMES
-	def_trainer 1, "& James"
-	tr_mon 26, WEEZING, MALE
-		tr_extra LEVITATE
-		tr_evs 176 HP
-		tr_moves WILL_O_WISP, VENOSHOCK, RAGE, HAZE
-	tr_mon 26, ARBOK, FEMALE | ARBOK_KANTO_FORM
-		tr_extra INTIMIDATE
-		tr_evs 88 Atk, 88 SAt
-		tr_moves CRUNCH, GLARE, ACID, SCREECH
-	tr_mon 24, VICTREEBEL @ SITRUS_BERRY, FEMALE
-		tr_extra GLUTTONY
-		tr_evs 88 SAt, 88 Atk
-		tr_moves ACID, RAZOR_LEAF, STUN_SPORE, HEALINGLIGHT
-	tr_mon 24, WOBBUFFET, MALE
-		tr_extra SHADOW_TAG
-		tr_evs 176 HP
-		tr_moves COUNTER, MIRROR_COAT, SAFEGUARD, DESTINY_BOND
-	tr_mon 28, MEOWTH @ EVIOLITE, MALE
-		tr_extra TECHNICIAN
-		tr_evs 176 Spe
-		tr_moves FURY_STRIKES, PURSUIT, BITE, ASTONISH
+
+	; Yellow ROCKET #42: Mt. Moon B2F
+	def_trainer JESSIE_JAMES_MT_MOON, "& James"
+	tr_mon 14, EKANS
+		tr_moves WRAP, LEER, POISON_STING
+	tr_mon 14, MEOWTH
+		tr_moves SCRATCH, GROWL, BITE
+	tr_mon 14, KOFFING @ ORAN_BERRY
+		tr_moves TACKLE, ACID
 	end_trainer
+
+	; Yellow ROCKET #43: Rocket Hideout B4F
+	def_trainer JESSIE_JAMES_HIDEOUT, "& James"
+	tr_mon 25, KOFFING
+		tr_moves TACKLE, ACID
+	tr_mon 25, MEOWTH
+		tr_moves GROWL, BITE, PAY_DAY, SCREECH
+	tr_mon 25, EKANS @ SITRUS_BERRY
+		tr_moves LEER, POISON_STING, BITE, GLARE
+	end_trainer
+
+	; Yellow ROCKET #44: Pokémon Tower 7F
+	def_trainer JESSIE_JAMES_TOWER, "& James"
+	tr_mon 27, MEOWTH
+		tr_moves GROWL, BITE, PAY_DAY, SCREECH
+	tr_mon 27, ARBOK
+		tr_moves LEER, POISON_STING, BITE, GLARE
+	tr_mon 27, WEEZING @ SITRUS_BERRY
+		tr_moves TACKLE, ACID, SLUDGE_BOMB
+	end_trainer
+
+	; Yellow ROCKET #45: Silph Co. 11F
+	def_trainer JESSIE_JAMES_SILPH, "& James"
+	tr_mon 31, WEEZING
+		tr_moves TACKLE, ACID, SLUDGE_BOMB
+	tr_mon 31, ARBOK
+		tr_moves LEER, POISON_STING, BITE, GLARE
+	tr_mon 31, MEOWTH @ SITRUS_BERRY
+		tr_moves GROWL, BITE, PAY_DAY, SCREECH
+	end_trainer
+
 
 
 SECTION "LoreleiGroup", ROMX
 LoreleiGroup:
 
 	def_trainer_class LORELEI
+
+	; Yellow LORELEI #1: LoreleisRoom
 	def_trainer 1, "Lorelei"
-	tr_mon 39, GLACEON, FEMALE
-		tr_extra ICE_BODY
-		tr_evs 240 SAt
-		tr_moves ICE_BEAM, HAIL, WATER_PULSE, MIRROR_COAT
-	tr_mon 41, DEWGONG, FEMALE
-		tr_extra THICK_FAT
-		tr_evs 240 HP
-		tr_moves WATERFALL, AURORA_BEAM, SLEEP_TALK, REST
-	tr_mon 40, CLOYSTER, FEMALE
-		tr_extra SHELL_ARMOR
-		tr_evs 240 Atk
-		tr_moves DEFENSE_CURL, ROLLOUT, AURORA_BEAM, EXPLOSION
-	tr_mon 41, SLOWBRO, FEMALE
-		tr_extra OWN_TEMPO
-		tr_evs 240 HP
-		tr_moves PSYCHIC_M, WATER_PULSE, HEADBUTT, DISABLE
-	tr_mon 44, JYNX @ SITRUS_BERRY, FEMALE
-		tr_extra OBLIVIOUS
-		tr_evs 240 SAt
-		tr_moves DRAINING_KISS, SING, ICY_WIND, PETAL_DANCE
-	tr_mon 43, LAPRAS, FEMALE
-		tr_extra WATER_ABSORB
-		tr_evs 120 SAt, 120 HP
-		tr_moves ICE_BEAM, ANCIENTPOWER, CONFUSE_RAY, SURF
+	tr_mon 54, DEWGONG @ MYSTIC_WATER
+		tr_moves BUBBLE_BEAM, AURORA_BEAM, REST, TAKE_DOWN
+	tr_mon 53, CLOYSTER @ MYSTIC_WATER
+		tr_moves SUPERSONIC, WHIRLPOOL, ICE_BEAM, ICICLE_SPEAR
+	tr_mon 54, SLOWBRO @ MYSTIC_WATER
+		tr_moves PSYCHIC_M, SURF, DEFENSE_CURL, AMNESIA
+	tr_mon 56, JYNX @ NEVERMELTICE
+		tr_moves DOUBLE_SLAP, ICE_PUNCH, HYPNOSIS, THRASH
+	tr_mon 56, LAPRAS @ LEFTOVERS
+		tr_moves BODY_SLAM, CONFUSE_RAY, BLIZZARD, HYDRO_PUMP
 	end_trainer
 
-	def_trainer 2, "Lorelei"
-	tr_mon 73, DEWGONG @ LEFTOVERS, FEMALE
-		tr_extra THICK_FAT, DEF_UP_ATK_DOWN
-		tr_evs 252 HP, 4 SDf, 252 Def
-		tr_moves SURF, ICE_BEAM, REST, SLEEP_TALK
-	tr_mon 72, CLOYSTER @ ASSAULT_VEST, FEMALE
-		tr_extra SKILL_LINK, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 SDf, 252 Spe
-		tr_moves EXPLOSION, ROCK_BLAST, ICICLE_SPEAR, ICE_SHARD
-	tr_mon 73, SLOWBRO @ ROCKY_HELMET, FEMALE
-		tr_extra REGENERATOR, DEF_UP_ATK_DOWN
-		tr_evs 252 HP, 4 SDf, 252 Def
-		tr_moves PSYCHIC_M, SURF, RECOVER, CALM_MIND
-if DEF(FAITHFUL)
-	tr_mon 72, GLACEON @ LEFTOVERS, FEMALE
-		tr_extra ICE_BODY, DEF_UP_ATK_DOWN
-		tr_evs 252 HP, 4 SDf, 252 Def
-		tr_moves ICE_BEAM, CALM_MIND, REST, SLEEP_TALK
-else
-	tr_mon 72, GLACEON @ ICY_ROCK, FEMALE
-		tr_extra SNOW_WARNING, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves BLIZZARD, EARTH_POWER, SHADOW_BALL, HAIL
-endc
-	tr_mon 75, JYNX @ FOCUS_SASH, FEMALE
-		tr_extra DRY_SKIN, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SING, NASTY_PLOT, ICE_BEAM, PSYCHIC_M
-	tr_mon 74, LAPRAS @ WHITE_HERB, FEMALE
-		tr_extra WATER_ABSORB, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves ICE_BEAM, SURF, SHELL_SMASH, PSYCHIC_M
-	end_trainer
-
-	def_trainer 3, "Lorelei"
-	tr_mon 58, DEWGONG @ LEFTOVERS, FEMALE
-		tr_extra THICK_FAT, SDEF_UP_SPE_DOWN
-		tr_evs 160 HP, 160 SDf
-		tr_moves AQUA_TAIL, ICE_BEAM, REST, SLEEP_TALK
-	tr_mon 57, CLOYSTER @ SILK_SCARF, FEMALE
-		tr_extra SHELL_ARMOR, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 68 Spe
-		tr_moves EXPLOSION, ROLLOUT, ICICLE_CRASH, WATERFALL
-	tr_mon 58, SLOWBRO @ TWISTEDSPOON, FEMALE
-		tr_extra OWN_TEMPO, DEF_UP_ATK_DOWN
-		tr_evs 252 HP, 68 SAt
-		tr_moves PSYCHIC_M, SURF, ICE_BEAM, CALM_MIND
-	tr_mon 56, GLACEON @ NEVERMELTICE, FEMALE
-		tr_extra ICE_BODY, SATK_UP_ATK_DOWN
-		tr_evs 68 Atk, 252 SAt
-		tr_moves ICE_BEAM, HAIL, HYPER_VOICE, MIRROR_COAT
-	tr_mon 60, JYNX @ FAIRYFEATHER, FEMALE
-		tr_extra OBLIVIOUS, SPE_UP_ATK_DOWN
-		tr_evs 68 SAt, 252 Spe
-		tr_moves DRAINING_KISS, NASTY_PLOT, ICE_BEAM, PSYCHIC_M
-	tr_mon 59, LAPRAS @ CHESTO_BERRY, FEMALE
-		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
-		tr_evs 160 HP, 80 SAt, 80 Spe
-		tr_moves ICE_BEAM, ANCIENTPOWER, REST, SURF
-	end_trainer
 
 
 SECTION "AgathaGroup", ROMX
 AgathaGroup:
 
 	def_trainer_class AGATHA
+
+	; Yellow AGATHA #1: AgathasRoom
 	def_trainer 1, "Agatha"
-	tr_mon 62, GENGAR @ SPELL_TAG, FEMALE
-		tr_extra CURSED_BODY
-		tr_evs 108 SAt, 252 Spe
-		tr_moves SHADOW_BALL, WILL_O_WISP, CURSE, DESTINY_BOND
-	tr_mon 62, CROBAT @ POISON_BARB, FEMALE
-		tr_extra INNER_FOCUS
-		tr_evs 252 Atk, 108 Spe
-		tr_moves BRAVE_BIRD, CRUNCH, X_SCISSOR, POISON_JAB
-	tr_mon 61, MISDREAVUS @ EVIOLITE, FEMALE
-		tr_extra LEVITATE
-		tr_evs 252 HP, 108 SAt
-		tr_moves SHADOW_BALL, DAZZLINGLEAM, FLAMETHROWER, POWER_GEM
-if DEF(FAITHFUL)
-		tr_mon 61, MUK @ BLACK_SLUDGE, FEMALE
-		tr_extra STENCH
-		tr_evs 252 HP, 108 Spe
-		tr_moves SHADOW_CLAW, GUNK_SHOT, SCREECH, MINIMIZE
-else
-	tr_mon 61, MAROWAK @ THICK_CLUB, FEMALE | ALOLAN_FORM
-		tr_extra LIGHTNING_ROD
-		tr_evs 108 Atk, 252 Spe
-		tr_moves SWORDS_DANCE, BONEMERANG, FIRE_PUNCH, SHADOW_CLAW
-endc
-	tr_mon 63, ARBOK @ KINGS_ROCK, FEMALE | ARBOK_AGATHA_FORM
-		tr_extra INTIMIDATE
-		tr_evs 108 SAt, 252 Spe
-		tr_moves SLUDGE_BOMB, GLARE, CRUNCH, BODY_SLAM
-	tr_mon 65, GENGAR @ QUICK_CLAW, FEMALE
-		tr_extra CURSED_BODY
-		tr_evs 108 SAt, 252 Spe
-		tr_moves SHADOW_BALL, THUNDERBOLT, WILL_O_WISP, DESTINY_BOND
+	tr_mon 56, GENGAR @ SPELL_TAG
+		tr_moves CONFUSE_RAY, SUBSTITUTE, LICK, MEGA_DRAIN
+	tr_mon 56, GOLBAT @ POISON_BARB
+		tr_moves SUPERSONIC, TOXIC, WING_ATTACK, LEECH_LIFE
+	tr_mon 55, HAUNTER @ SPELL_TAG
+		tr_moves CONFUSE_RAY, LICK, HYPNOSIS, DREAM_EATER
+	tr_mon 58, ARBOK @ POISON_BARB
+		tr_moves WRAP, GLARE, SCREECH, ACID
+	tr_mon 60, GENGAR @ LEFTOVERS
+		tr_moves CONFUSE_RAY, PSYCHIC_M, HYPNOSIS, DREAM_EATER
 	end_trainer
 
-	def_trainer 2, "Agatha"
-	tr_mon 73, GENGAR @ LEFTOVERS, FEMALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves HEX, WILL_O_WISP, FOCUS_BLAST, DESTINY_BOND
-	tr_mon 73, CROBAT @ CHOICE_BAND, FEMALE
-		tr_extra INFILTRATOR, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves BRAVE_BIRD, CRUNCH, U_TURN, POISON_JAB
-	tr_mon 72, MISMAGIUS @ LIFE_ORB, FEMALE
-		tr_extra LEVITATE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 SDf, 252 Spe
-		tr_moves SHADOW_BALL, DAZZLINGLEAM, FLAMETHROWER, THUNDERBOLT
-	tr_mon 72, TYPHLOSION @ FOCUS_SASH, FEMALE | HISUIAN_FORM
-		tr_extra FRISK, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves FLAMETHROWER, HEX, WILL_O_WISP, FOCUS_BLAST
-	tr_mon 74, ARBOK @ KINGS_ROCK, FEMALE | ARBOK_AGATHA_FORM
-		tr_extra INTIMIDATE
-		tr_moves SLUDGE_BOMB, GLARE, CRUNCH, BODY_SLAM
-	tr_mon 75, GENGAR @ CHOICE_SPECS, FEMALE
-		tr_extra SHADOW_TAG, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, FOCUS_BLAST, SLUDGE_BOMB, THUNDERBOLT
-	end_trainer
 
 
 SECTION "StevenGroup", ROMX
@@ -9423,11 +8261,232 @@ JrTrainerMGroup:
 
 	def_trainer_class JR_TRAINER_M
 
+	; Yellow JR_TRAINER_M #1: Pewter Gym
+	def_trainer JR_TRAINER_M_ROBBY, "Robby"
+	tr_mon 9, DIGLETT
+	tr_mon 9, SANDSHREW
+	end_trainer
+
+	; Yellow JR_TRAINER_M #2: Route 24/Route 25
+	def_trainer JR_TRAINER_M_GENE, "Gene"
+	tr_mon 14, RATTATA
+	tr_mon 14, EKANS
+	end_trainer
+
+	; Yellow JR_TRAINER_M #3: Route 24
+	def_trainer JR_TRAINER_M_ANDY, "Andy"
+	tr_mon 18, MANKEY
+	end_trainer
+
+	; Yellow JR_TRAINER_M #4: Unused
+	def_trainer JR_TRAINER_M_BRENT, "Brent"
+	tr_mon 20, SQUIRTLE
+	end_trainer
+
+	; Yellow JR_TRAINER_M #5: Route 6
+	def_trainer JR_TRAINER_M_CHAD, "Chad"
+	tr_mon 16, SPEAROW
+	tr_mon 16, RATICATE
+	end_trainer
+
+	; Yellow JR_TRAINER_M #6: Unused
+	def_trainer JR_TRAINER_M_COREY, "Corey"
+	tr_mon 18, DIGLETT
+	tr_mon 18, DIGLETT
+	tr_mon 18, SANDSHREW
+	end_trainer
+
+	; Yellow JR_TRAINER_M #7: Unused
+	def_trainer JR_TRAINER_M_DALE, "Dale"
+	tr_mon 21, GROWLITHE
+	tr_mon 21, CHARMANDER
+	end_trainer
+
+	; Yellow JR_TRAINER_M #8: Route 9
+	def_trainer JR_TRAINER_M_DEREK, "Derek"
+	tr_mon 19, RATTATA
+	tr_mon 19, DIGLETT
+	tr_mon 19, EKANS
+	tr_mon 19, SANDSHREW
+	end_trainer
+
+	; Yellow JR_TRAINER_M #9: Route 12
+	def_trainer JR_TRAINER_M_DREW, "Drew"
+	tr_mon 29, NIDORAN_M
+	tr_mon 29, NIDORINO
+	end_trainer
+
+	; Yellow JR_TRAINER_M #10: Route 6
+	def_trainer JR_TRAINER_M_EARL, "Earl"
+	tr_mon 16, WEEPINBELL
+	end_trainer
+
 
 SECTION "JrTrainerFGroup", ROMX
 JrTrainerFGroup:
 
 	def_trainer_class JR_TRAINER_F
+
+	; Yellow JR_TRAINER_F #1: Cerulean Gym
+	def_trainer CRISSY, "Crissy"
+	tr_mon 19, GOLDEEN
+	end_trainer
+
+	; Yellow JR_TRAINER_F #2: Unused
+	def_trainer HALEY, "Haley"
+	tr_mon 16, ODDISH
+	tr_mon 16, BELLSPROUT
+	end_trainer
+
+	; Yellow JR_TRAINER_F #3: Route 6
+	def_trainer ANN, "Ann"
+	tr_mon 16, PIDGEY
+	tr_mon 16, PIDGEY
+	tr_mon 16, PIDGEY
+	end_trainer
+
+	; Yellow JR_TRAINER_F #4: Unused
+	def_trainer DANA, "Dana"
+	tr_mon 22, BULBASAUR
+	end_trainer
+
+	; Yellow JR_TRAINER_F #5: Route 9
+	def_trainer JR_TRAINER_F_IRIS, "Iris"
+	tr_mon 18, ODDISH
+	tr_mon 18, BELLSPROUT
+	tr_mon 18, ODDISH
+	tr_mon 18, BELLSPROUT
+	end_trainer
+
+	; Yellow JR_TRAINER_F #6: Route 9
+	def_trainer RELI, "Reli"
+	tr_mon 23, MEOWTH
+	end_trainer
+
+	; Yellow JR_TRAINER_F #7: Route 10
+	def_trainer ALI, "Ali"
+	tr_mon 20, JIGGLYPUFF
+	tr_mon 20, CLEFAIRY
+	end_trainer
+
+	; Yellow JR_TRAINER_F #8: Route 10
+	def_trainer JR_TRAINER_F_ELLEN, "Ellen"
+	tr_mon 21, PIDGEY
+	tr_mon 21, PIDGEOTTO
+	end_trainer
+
+	; Yellow JR_TRAINER_F #9: Rock Tunnel B1F
+	def_trainer KAY, "Kay"
+	tr_mon 21, JIGGLYPUFF
+	tr_mon 21, PIDGEY
+	tr_mon 21, MEOWTH
+	end_trainer
+
+	; Yellow JR_TRAINER_F #10: Rock Tunnel B1F
+	def_trainer LEA, "Lea"
+	tr_mon 22, ODDISH
+	tr_mon 22, BULBASAUR
+	end_trainer
+
+	; Yellow JR_TRAINER_F #11: Celadon Gym
+	def_trainer MIA, "Mia"
+	tr_mon 24, BULBASAUR
+	tr_mon 24, IVYSAUR
+	end_trainer
+
+	; Yellow JR_TRAINER_F #12: Route 13
+	def_trainer NINA, "Nina"
+	tr_mon 24, PIDGEY
+	tr_mon 24, MEOWTH
+	tr_mon 24, RATTATA
+	tr_mon 24, PIDGEY
+	tr_mon 24, MEOWTH
+	end_trainer
+
+	; Yellow JR_TRAINER_F #13: Route 13
+	def_trainer OLIVE, "Olive"
+	tr_mon 30, POLIWAG
+	tr_mon 30, POLIWAG
+	end_trainer
+
+	; Yellow JR_TRAINER_F #14: Route 13
+	def_trainer PAM, "Pam"
+	tr_mon 27, PIDGEY
+	tr_mon 27, MEOWTH
+	tr_mon 27, PIDGEY
+	tr_mon 27, PIDGEOTTO
+	end_trainer
+
+	; Yellow JR_TRAINER_F #15: Route 13
+	def_trainer RITA, "Rita"
+	tr_mon 28, GOLDEEN
+	tr_mon 28, POLIWAG
+	tr_mon 28, HORSEA
+	end_trainer
+
+	; Yellow JR_TRAINER_F #16: Route 20
+	def_trainer SUE, "Sue"
+	tr_mon 31, GOLDEEN
+	tr_mon 31, SEAKING
+	end_trainer
+
+	; Yellow JR_TRAINER_F #17: Rock Tunnel 1F
+	def_trainer TINA, "Tina"
+	tr_mon 22, BELLSPROUT
+	tr_mon 22, CLEFAIRY
+	end_trainer
+
+	; Yellow JR_TRAINER_F #18: Rock Tunnel 1F
+	def_trainer UNA, "Una"
+	tr_mon 20, MEOWTH
+	tr_mon 20, ODDISH
+	tr_mon 20, PIDGEY
+	end_trainer
+
+	; Yellow JR_TRAINER_F #19: Rock Tunnel 1F
+	def_trainer VERA, "Vera"
+	tr_mon 19, PIDGEY
+	tr_mon 19, RATTATA
+	tr_mon 19, RATTATA
+	tr_mon 19, BELLSPROUT
+	end_trainer
+
+	; Yellow JR_TRAINER_F #20: Route 15
+	def_trainer JR_TRAINER_F_WENDY, "Wendy"
+	tr_mon 28, GLOOM
+	tr_mon 28, ODDISH
+	tr_mon 28, ODDISH
+	end_trainer
+
+	; Yellow JR_TRAINER_F #21: Route 15
+	def_trainer YOKO, "Yoko"
+	tr_mon 29, PIDGEY
+	tr_mon 29, PIDGEOTTO
+	end_trainer
+
+	; Yellow JR_TRAINER_F #22: Route 15
+	def_trainer ZOE, "Zoe"
+	tr_mon 33, CLEFAIRY
+	end_trainer
+
+	; Yellow JR_TRAINER_F #23: Route 15
+	def_trainer JR_TRAINER_F_AMY, "Amy"
+	tr_mon 29, BELLSPROUT
+	tr_mon 29, ODDISH
+	tr_mon 29, TANGELA
+	end_trainer
+
+	; Yellow JR_TRAINER_F #24: Route 20
+	def_trainer BETH, "Beth"
+	tr_mon 30, TENTACOOL
+	tr_mon 30, HORSEA
+	tr_mon 30, SEEL
+	end_trainer
+
+	; Yellow JR_TRAINER_F #25: Route 6
+	def_trainer CARA, "Cara"
+	tr_mon 20, CUBONE
+	end_trainer
 
 
 SECTION "ChannelerGroup", ROMX
@@ -9435,11 +8494,182 @@ ChannelerGroup:
 
 	def_trainer_class CHANNELER
 
+	; Yellow CHANNELER #1: Unused
+	def_trainer CHANNELER_KATE, "Kate"
+	tr_mon 22, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #2: Unused
+	def_trainer CHANNELER_LILY, "Lily"
+	tr_mon 24, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #3: Unused
+	def_trainer CHANNELER_MONA, "Mona"
+	tr_mon 23, GASTLY
+	tr_mon 23, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #4: Unused
+	def_trainer CHANNELER_NORA, "Nora"
+	tr_mon 24, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #5: Pokémon Tower 3F
+	def_trainer CHANNELER_ORA, "Ora"
+	tr_mon 23, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #6: Pokémon Tower 3F
+	def_trainer CHANNELER_PIA, "Pia"
+	tr_mon 24, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #7: Unused
+	def_trainer CHANNELER_ROSE, "Rose"
+	tr_mon 24, HAUNTER
+	end_trainer
+
+	; Yellow CHANNELER #8: Pokémon Tower 3F
+	def_trainer SKY, "Sky"
+	tr_mon 22, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #9: Pokémon Tower 4F
+	def_trainer CHANNELER_TARA, "Tara"
+	tr_mon 24, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #10: Pokémon Tower 4F
+	def_trainer UMA, "Uma"
+	tr_mon 23, GASTLY
+	tr_mon 23, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #11: Unused
+	def_trainer VIV, "Viv"
+	tr_mon 24, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #12: Pokémon Tower 4F
+	def_trainer WILLA, "Willa"
+	tr_mon 22, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #13: Unused
+	def_trainer ABBY, "Abby"
+	tr_mon 24, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #14: Pokémon Tower 5F
+	def_trainer BONNIE, "Bonnie"
+	tr_mon 23, HAUNTER
+	end_trainer
+
+	; Yellow CHANNELER #15: Unused
+	def_trainer CELIA, "Celia"
+	tr_mon 24, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #16: Pokémon Tower 5F
+	def_trainer DAISY, "Daisy"
+	tr_mon 22, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #17: Pokémon Tower 5F
+	def_trainer ELSA, "Elsa"
+	tr_mon 24, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #18: Pokémon Tower 5F
+	def_trainer FLORA, "Flora"
+	tr_mon 22, HAUNTER
+	end_trainer
+
+	; Yellow CHANNELER #19: Pokémon Tower 6F
+	def_trainer CHANNELER_GRACE, "Grace"
+	tr_mon 22, GASTLY
+	tr_mon 22, GASTLY
+	tr_mon 22, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #20: Pokémon Tower 6F
+	def_trainer HAZEL, "Hazel"
+	tr_mon 24, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #21: Pokémon Tower 6F
+	def_trainer IRENE, "Irene"
+	tr_mon 24, GASTLY
+	end_trainer
+
+	; Yellow CHANNELER #22: Saffron Gym
+	def_trainer JUNE, "June"
+	tr_mon 34, GASTLY
+	tr_mon 34, HAUNTER
+	end_trainer
+
+	; Yellow CHANNELER #23: Saffron Gym
+	def_trainer CHANNELER_KARA, "Kara"
+	tr_mon 38, HAUNTER
+	end_trainer
+
+	; Yellow CHANNELER #24: Saffron Gym
+	def_trainer LARA, "Lara"
+	tr_mon 33, GASTLY
+	tr_mon 33, GASTLY
+	tr_mon 33, HAUNTER
+	end_trainer
+
 
 SECTION "GamblerGroup", ROMX
 GamblerGroup:
 
 	def_trainer_class GAMBLER
+
+	; Yellow GAMBLER #1: Route 11
+	def_trainer GAMBLER_NOLAN, "Nolan"
+	tr_mon 18, POLIWAG
+	tr_mon 18, HORSEA
+	end_trainer
+
+	; Yellow GAMBLER #2: Route 11
+	def_trainer GAMBLER_OTTO, "Otto"
+	tr_mon 18, BELLSPROUT
+	tr_mon 18, ODDISH
+	end_trainer
+
+	; Yellow GAMBLER #3: Route 11
+	def_trainer GAMBLER_PAUL, "Paul"
+	tr_mon 18, VOLTORB
+	tr_mon 18, MAGNEMITE
+	end_trainer
+
+	; Yellow GAMBLER #4: Route 11
+	def_trainer GAMBLER_QUINN, "Quinn"
+	tr_mon 18, GROWLITHE
+	tr_mon 18, VULPIX
+	end_trainer
+
+	; Yellow GAMBLER #5: Route 8
+	def_trainer GAMBLER_RAY, "Ray"
+	tr_mon 22, POLIWAG
+	tr_mon 22, POLIWAG
+	tr_mon 22, POLIWHIRL
+	end_trainer
+
+	; Yellow GAMBLER #6: Unused
+	def_trainer GAMBLER_REED, "Reed"
+	tr_mon 22, ONIX
+	tr_mon 22, GEODUDE
+	tr_mon 22, GRAVELER
+	end_trainer
+
+	; Yellow GAMBLER #7: Route 8
+	def_trainer GAMBLER_ROD, "Rod"
+	tr_mon 24, GROWLITHE
+	tr_mon 24, VULPIX
+	end_trainer
 
 
 SECTION "BlueRival1Group", ROMX
@@ -9447,14 +8677,232 @@ BlueRival1Group:
 
 	def_trainer_class BLUE_RIVAL1
 
+	; Yellow RIVAL1 #1: Oak's Lab
+	def_trainer RIVAL1_OAKS_LAB, "<RIVAL>"
+	tr_mon 5, EEVEE @ ORAN_BERRY
+		tr_moves TACKLE, LEER
+	end_trainer
+
+	; Yellow RIVAL1 #2: Route 22
+	def_trainer RIVAL1_ROUTE_22, "<RIVAL>"
+	tr_mon 9, SPEAROW @ ORAN_BERRY
+		tr_moves PECK, GROWL, LEER
+	tr_mon 8, EEVEE
+		tr_moves TACKLE, LEER, MUD_SLAP
+	end_trainer
+
+	; Yellow RIVAL1 #3: Cerulean City
+	def_trainer RIVAL1_CERULEAN, "<RIVAL>"
+	tr_mon 18, SPEAROW @ ORAN_BERRY
+		tr_moves PECK, GROWL, LEER, FURY_STRIKES
+	tr_mon 15, SANDSHREW
+		tr_moves SCRATCH, MUD_SLAP
+	tr_mon 15, RATTATA
+		tr_moves TACKLE, LEER, QUICK_ATTACK, HYPER_FANG
+	tr_mon 17, EEVEE
+		tr_moves TACKLE, LEER, MUD_SLAP, GROWL
+	end_trainer
+
 
 SECTION "BlueRival2Group", ROMX
 BlueRival2Group:
 
 	def_trainer_class BLUE_RIVAL2
 
+	; Yellow RIVAL2 #1: SS Anne 2F
+	def_trainer RIVAL2_SS_ANNE, "<RIVAL>"
+	tr_mon 19, SPEAROW
+		tr_moves PECK, GROWL, LEER, FURY_STRIKES
+	tr_mon 16, RATTATA
+		tr_moves TACKLE, LEER, QUICK_ATTACK, HYPER_FANG
+	tr_mon 18, SANDSHREW
+		tr_moves SCRATCH, MUD_SLAP, SLASH
+	tr_mon 20, EEVEE @ SITRUS_BERRY
+		tr_moves TACKLE, LEER, MUD_SLAP, GROWL
+	end_trainer
+
+	; Yellow RIVAL2 #2: Pokémon Tower 2F
+	def_trainer RIVAL2_TOWER_JOLTEON, "<RIVAL>"
+	tr_mon 25, FEAROW
+		tr_moves GROWL, LEER, FURY_STRIKES, AERIAL_ACE
+	tr_mon 23, SHELLDER
+		tr_moves TACKLE, DEFENSE_CURL, SUPERSONIC, WHIRLPOOL
+	tr_mon 22, VULPIX
+		tr_moves EMBER, LEER, QUICK_ATTACK, ROAR
+	tr_mon 20, SANDSHREW
+		tr_moves SCRATCH, MUD_SLAP, SLASH
+	tr_mon 25, EEVEE @ SITRUS_BERRY
+		tr_moves LEER, MUD_SLAP, GROWL, QUICK_ATTACK
+	end_trainer
+
+	; Yellow RIVAL2 #3: Pokémon Tower 2F
+	def_trainer RIVAL2_TOWER_FLAREON, "<RIVAL>"
+	tr_mon 25, FEAROW
+		tr_moves GROWL, LEER, FURY_STRIKES, AERIAL_ACE
+	tr_mon 23, MAGNEMITE
+		tr_moves TACKLE, SONIC_BOOM
+	tr_mon 22, SHELLDER
+		tr_moves TACKLE, DEFENSE_CURL, SUPERSONIC
+	tr_mon 20, SANDSHREW
+		tr_moves SCRATCH, MUD_SLAP, SLASH
+	tr_mon 25, EEVEE @ SITRUS_BERRY
+		tr_moves LEER, MUD_SLAP, GROWL, QUICK_ATTACK
+	end_trainer
+
+	; Yellow RIVAL2 #4: Pokémon Tower 2F
+	def_trainer RIVAL2_TOWER_VAPOREON, "<RIVAL>"
+	tr_mon 25, FEAROW
+		tr_moves GROWL, LEER, FURY_STRIKES, AERIAL_ACE
+	tr_mon 23, VULPIX
+		tr_moves EMBER, LEER, QUICK_ATTACK, ROAR
+	tr_mon 22, MAGNEMITE
+		tr_moves TACKLE, SONIC_BOOM
+	tr_mon 20, SANDSHREW
+		tr_moves SCRATCH, MUD_SLAP, SLASH
+	tr_mon 25, EEVEE @ SITRUS_BERRY
+		tr_moves LEER, MUD_SLAP, GROWL, QUICK_ATTACK
+	end_trainer
+
+	; Yellow RIVAL2 #5: Silph Co. 7F
+	def_trainer RIVAL2_SILPH_JOLTEON, "<RIVAL>"
+	tr_mon 38, SANDSLASH
+		tr_moves MUD_SLAP, SLASH, POISON_STING, SWIFT
+	tr_mon 35, NINETALES
+		tr_moves EMBER, LEER, QUICK_ATTACK, ROAR
+	tr_mon 37, CLOYSTER
+		tr_moves DEFENSE_CURL, SUPERSONIC, WHIRLPOOL, AURORA_BEAM
+	tr_mon 35, KADABRA
+		tr_moves CONFUSION, DISABLE, PSYBEAM, RECOVER
+	tr_mon 40, JOLTEON @ SITRUS_BERRY
+		tr_moves THUNDERSHOCK, MUD_SLAP, DOUBLE_KICK, PIN_MISSILE
+	end_trainer
+
+	; Yellow RIVAL2 #6: Silph Co. 7F
+	def_trainer RIVAL2_SILPH_FLAREON, "<RIVAL>"
+	tr_mon 38, SANDSLASH
+		tr_moves MUD_SLAP, SLASH, POISON_STING, SWIFT
+	tr_mon 35, CLOYSTER
+		tr_moves DEFENSE_CURL, SUPERSONIC, WHIRLPOOL, AURORA_BEAM
+	tr_mon 37, MAGNETON
+		tr_moves TACKLE, SONIC_BOOM, THUNDERSHOCK, SUPERSONIC
+	tr_mon 35, KADABRA
+		tr_moves CONFUSION, DISABLE, PSYBEAM, RECOVER
+	tr_mon 40, FLAREON @ SITRUS_BERRY
+		tr_moves EMBER, MUD_SLAP, BITE, FIRE_SPIN
+	end_trainer
+
+	; Yellow RIVAL2 #7: Silph Co. 7F
+	def_trainer RIVAL2_SILPH_VAPOREON, "<RIVAL>"
+	tr_mon 38, SANDSLASH
+		tr_moves MUD_SLAP, SLASH, POISON_STING, SWIFT
+	tr_mon 35, MAGNETON
+		tr_moves TACKLE, SONIC_BOOM, THUNDERSHOCK, SUPERSONIC
+	tr_mon 37, NINETALES
+		tr_moves EMBER, LEER, QUICK_ATTACK, ROAR
+	tr_mon 35, KADABRA
+		tr_moves CONFUSION, DISABLE, PSYBEAM, RECOVER
+	tr_mon 40, VAPOREON @ SITRUS_BERRY
+		tr_moves WATER_GUN, MUD_SLAP, BITE, AURORA_BEAM
+	end_trainer
+
+	; Yellow RIVAL2 #8: Route 22
+	def_trainer RIVAL2_ROUTE22_JOLTEON, "<RIVAL>"
+	tr_mon 47, SANDSLASH
+		tr_moves SLASH, POISON_STING, SWIFT, FURY_STRIKES
+	tr_mon 45, EXEGGCUTE
+		tr_moves LEECH_SEED, STUN_SPORE, POISONPOWDER, SOLAR_BEAM
+	tr_mon 45, NINETALES
+		tr_moves EMBER, LEER, QUICK_ATTACK, ROAR
+	tr_mon 47, CLOYSTER
+		tr_moves DEFENSE_CURL, SUPERSONIC, WHIRLPOOL, AURORA_BEAM
+	tr_mon 50, KADABRA
+		tr_moves PSYBEAM, RECOVER, PSYCHIC_M, REFLECT
+	tr_mon 53, JOLTEON @ SITRUS_BERRY
+		tr_moves PIN_MISSILE, THUNDER_WAVE, AGILITY, THUNDER
+	end_trainer
+
+	; Yellow RIVAL2 #9: Route 22
+	def_trainer RIVAL2_ROUTE22_FLAREON, "<RIVAL>"
+	tr_mon 47, SANDSLASH
+		tr_moves SLASH, POISON_STING, SWIFT, FURY_STRIKES
+	tr_mon 45, EXEGGCUTE
+		tr_moves LEECH_SEED, STUN_SPORE, POISONPOWDER, SOLAR_BEAM
+	tr_mon 45, CLOYSTER
+		tr_moves DEFENSE_CURL, SUPERSONIC, WHIRLPOOL, AURORA_BEAM
+	tr_mon 47, MAGNETON
+		tr_moves THUNDERSHOCK, SUPERSONIC, THUNDER_WAVE, SWIFT
+	tr_mon 50, KADABRA
+		tr_moves PSYBEAM, RECOVER, PSYCHIC_M, REFLECT
+	tr_mon 53, FLAREON @ SITRUS_BERRY
+		tr_moves FIRE_SPIN, ACID, LEER, FLAMETHROWER
+	end_trainer
+
+	; Yellow RIVAL2 #10: Route 22
+	def_trainer RIVAL2_ROUTE22_VAPOREON, "<RIVAL>"
+	tr_mon 47, SANDSLASH
+		tr_moves SLASH, POISON_STING, SWIFT, FURY_STRIKES
+	tr_mon 45, EXEGGCUTE
+		tr_moves LEECH_SEED, STUN_SPORE, POISONPOWDER, SOLAR_BEAM
+	tr_mon 45, MAGNETON
+		tr_moves SONIC_BOOM, THUNDERSHOCK, SUPERSONIC, THUNDER_WAVE
+	tr_mon 47, NINETALES
+		tr_moves EMBER, LEER, QUICK_ATTACK, ROAR
+	tr_mon 50, KADABRA
+		tr_moves PSYBEAM, RECOVER, PSYCHIC_M, REFLECT
+	tr_mon 53, VAPOREON @ SITRUS_BERRY
+		tr_moves HAZE, BARRIER, HYDRO_PUMP
+	end_trainer
+
 
 SECTION "BlueChampionGroup", ROMX
 BlueChampionGroup:
 
 	def_trainer_class BLUE_CHAMPION
+
+	; Yellow RIVAL3 #1: Champion's Room
+	def_trainer CHAMPION_JOLTEON, "<RIVAL>"
+	tr_mon 61, SANDSLASH @ SOFT_SAND
+		tr_moves SLASH, POISON_STING, EARTHQUAKE, FURY_STRIKES
+	tr_mon 59, ALAKAZAM @ TWISTEDSPOON
+		tr_moves PSYBEAM, RECOVER, PSYCHIC_M, CALM_MIND
+	tr_mon 61, EXEGGUTOR @ MIRACLE_SEED
+		tr_moves FURY_STRIKES, HYPNOSIS, STOMP, LEECH_SEED
+	tr_mon 61, CLOYSTER @ MYSTIC_WATER
+		tr_moves ICE_BEAM, WHIRLPOOL, AURORA_BEAM, ICICLE_SPEAR
+	tr_mon 63, NINETALES @ CHARCOAL
+		tr_moves CONFUSE_RAY, LEER, QUICK_ATTACK, FIRE_SPIN
+	tr_mon 65, JOLTEON @ LEFTOVERS
+		tr_moves PIN_MISSILE, THUNDER_WAVE, QUICK_ATTACK, THUNDER
+	end_trainer
+
+	; Yellow RIVAL3 #2: Champion's Room
+	def_trainer CHAMPION_FLAREON, "<RIVAL>"
+	tr_mon 61, SANDSLASH @ SOFT_SAND
+		tr_moves SLASH, POISON_STING, EARTHQUAKE, FURY_STRIKES
+	tr_mon 59, ALAKAZAM @ TWISTEDSPOON
+		tr_moves PSYBEAM, RECOVER, PSYCHIC_M, CALM_MIND
+	tr_mon 61, EXEGGUTOR @ MIRACLE_SEED
+		tr_moves FURY_STRIKES, HYPNOSIS, STOMP, LEECH_SEED
+	tr_mon 61, MAGNETON @ MAGNET
+		tr_moves THUNDERBOLT, THUNDER_WAVE, SWIFT, SCREECH
+	tr_mon 63, CLOYSTER @ MYSTIC_WATER
+		tr_moves ICE_BEAM, WHIRLPOOL, AURORA_BEAM, ICICLE_SPEAR
+	tr_mon 65, FLAREON @ LEFTOVERS
+		tr_moves FIRE_SPIN, REFLECT, QUICK_ATTACK, FLAMETHROWER
+	end_trainer
+
+	; Yellow RIVAL3 #3: Champion's Room
+	def_trainer CHAMPION_VAPOREON, "<RIVAL>"
+	tr_mon 61, SANDSLASH @ SOFT_SAND
+		tr_moves SLASH, POISON_STING, EARTHQUAKE, FURY_STRIKES
+	tr_mon 59, ALAKAZAM @ TWISTEDSPOON
+		tr_moves PSYBEAM, RECOVER, PSYCHIC_M, CALM_MIND
+	tr_mon 61, EXEGGUTOR @ MIRACLE_SEED
+		tr_moves FURY_STRIKES, HYPNOSIS, STOMP, LEECH_SEED
+	tr_mon 61, NINETALES @ CHARCOAL
+		tr_moves CONFUSE_RAY, LEER, QUICK_ATTACK, FIRE_SPIN
+	tr_mon 63, MAGNETON @ MAGNET
+		tr_moves THUNDERBOLT, THUNDER_WAVE, SWIFT, SCREECH
+	tr_mon 65, VAPOREON @ LEFTOVERS
+		tr_moves AURORA_BEAM, HAZE, QUICK_ATTACK, HYDRO_PUMP
+	end_trainer

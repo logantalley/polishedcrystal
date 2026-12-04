@@ -1,252 +1,222 @@
+; yellow-import: generated sha1 c9819f05a808d2452643c7ca31ca6a7836642ea9 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 8 item(s); see utils/yellow/README.md
 PokemonFanClub_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  4,  7, VERMILION_CITY, 3
-	warp_event  5,  7, VERMILION_CITY, 3
+	warp_event  2,  7, VERMILION_CITY, 2
+	warp_event  3,  7, VERMILION_CITY, 2
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  7,  0, BGEVENT_JUMPTEXT, PokemonFanClubListenSignText
-	bg_event  9,  0, BGEVENT_JUMPTEXT, PokemonFanClubBraggingSignText
-	bg_event  0,  1, BGEVENT_READ, PokemonJournalGreenScript
+	bg_event  1,  0, BGEVENT_READ, PokemonFanClubHiddenFanClubPicture1Script
+	bg_event  6,  0, BGEVENT_READ, PokemonFanClubHiddenFanClubPicture2Script
 
 	def_object_events
-	object_event  2,  3, SPRITE_MON_ICON, SPRITEMOVEDATA_STILL, 0, CLEFAIRY, -1, PAL_MON_PINK, OBJECTTYPE_SCRIPT, NO_FORM, ClefairyDollScript, EVENT_VERMILION_FAN_CLUB_DOLL
-	object_event  4,  1, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubChairmanScript, -1
-	object_event  6,  1, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubReceptionistText, -1
-	object_event  2,  4, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubClefairyGuyScript, -1
-	object_event  7,  2, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubTeacherText, -1
-	pokemon_event  7,  3, ODDISH, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_GREEN, FanClubOddishText, -1
+	object_event  6,  3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubClefairyFanNormalText, -1
+	object_event  1,  3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubSeelFanNormalText, -1
+	pokemon_event  6,  4, CLEFAIRY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, PokemonFanClubClefairyText, -1
+	pokemon_event  1,  4, SEEL, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BLUE, PokemonFanClubSeelText, -1
+	object_event  3,  1, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubChairmanIntroText, -1
+	object_event  5,  1, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubReceptionistText, -1
 
 	object_const_def
-	const POKEMONFANCLUB_CLEFAIRY_DOLL
+	const POKEMONFANCLUB_CLEFAIRY_FAN
+	const POKEMONFANCLUB_SEEL_FAN
+	const POKEMONFANCLUB_CLEFAIRY
+	const POKEMONFANCLUB_SEEL
+	const POKEMONFANCLUB_CHAIRMAN
+	const POKEMONFANCLUB_RECEPTIONIST
 
-PokemonFanClubChairmanScript:
-	checkevent EVENT_LISTENED_TO_FAN_CLUB_PRESIDENT
-	iftrue_jumptextfaceplayer PokemonFanClubChairmanMoreTalesToTellText
-	faceplayer
-	opentext
-	checkevent EVENT_LISTENED_TO_FAN_CLUB_PRESIDENT_BUT_BAG_WAS_FULL
-	iftruefwd .HeardSpeech
-	writetext PokemonFanClubChairmanDidYouVisitToHearAboutMyMonText
-	yesorno
-	iffalse_jumpopenedtext PokemonFanClubChairmanHowDisappointingText
-	writetext PokemonFanClubChairmanRapidashText
-	promptbutton
-.HeardSpeech:
-	writetext PokemonFanClubChairmanIWantYouToHaveThisText
-	promptbutton
-	verbosegiveitem RARE_CANDY, iffalse_endtext
-	setevent EVENT_LISTENED_TO_FAN_CLUB_PRESIDENT
-	jumpthisopenedtext
+PokemonFanClubHiddenFanClubPicture1Script:
+; TODO(yellow): hidden event FanClubPicture1, SPRITE_FACING_UP
+	end
 
-	text "It's a Rare Candy"
-	line "that makes #mon"
-	cont "stronger."
+PokemonFanClubHiddenFanClubPicture2Script:
+; TODO(yellow): hidden event FanClubPicture2, SPRITE_FACING_UP
+	end
 
-	para "I prefer making my"
-	line "#mon stronger"
-
-	para "by battling, so"
-	line "you can have it."
+PokemonFanClubClefairyFanNormalText:
+	text "Won't you admire"
+	line "my Clefairy's"
+	cont "adorable tail?"
 	done
 
-PokemonFanClubClefairyGuyScript:
-	checkevent EVENT_GOT_LOST_ITEM_FROM_FAN_CLUB
-	iftrue_jumptextfaceplayer PokemonFanClubClefairyGuyGoingToGetARealClefairyText
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iffalse_jumptextfaceplayer PokemonFanClubClefairyGuyClefairyIsSoAdorableText
-	faceplayer
-	opentext
-	writetext PokemonFanClubClefairyGuyMakingDoWithADollIFoundText
-	checkevent EVENT_MET_COPYCAT_FOUND_OUT_ABOUT_LOST_ITEM
-	iftruefwd .FoundClefairyDoll
-	waitendtext
-.FoundClefairyDoll:
-	promptbutton
-	writetext PokemonFanClubClefairyGuyTakeThisDollBackToGirlText
-	promptbutton
-	waitsfx
-	disappear POKEMONFANCLUB_CLEFAIRY_DOLL
-	verbosegivekeyitem LOST_ITEM
-	setevent EVENT_GOT_LOST_ITEM_FROM_FAN_CLUB
-	endtext
+PokemonFanClubSeelFanNormalText:
+	text "I just love my"
+	line "Seel!"
 
-PokemonJournalGreenScript:
-	setflag ENGINE_READ_GREEN_JOURNAL
-	jumpthistext
-
-	text "#mon Journal"
-
-	para "Special Feature:"
-	line "<PK><MN> Trainer Leaf!"
-
-	para "In addition to"
-	line "being a powerful"
-	cont "trainer, Leaf is"
-
-	para "said to be fascin-"
-	line "ated by legendary"
-	cont "#mon."
+	para "It squeals when I"
+	line "hug it!"
 	done
 
-ClefairyDollScript:
-	jumpthistext
-
-	text "It's a Clefairy!"
-	line "Huh?"
-
-	para "Oh, right. It's a"
-	line "Clefairy #"
-	cont "Doll."
+PokemonFanClubClefairyText:
+	text "Clefairy: Pippii!"
 	done
 
-PokemonFanClubChairmanDidYouVisitToHearAboutMyMonText:
-	text "I'm the Chairman"
-	line "of the #mon Fan"
-	cont "Club."
+PokemonFanClubSeelText:
+	text "Seel: Kyuoo!"
+	done
 
-	para "I've raised over"
-	line "150 #mon."
+PokemonFanClubChairmanIntroText:
+	text "I chair the"
+	line "#mon Fan Club!"
+
+	para "I have more than"
+	line "100 #mon. I"
+	cont "love them all!"
 
 	para "I'm very fussy"
 	line "when it comes to"
-	cont "#mon."
+	cont "#mon!"
 
-	para "Did you visit just"
-	line "to hear about my"
-	cont "#mon?"
-	done
+	para "So..."
 
-PokemonFanClubChairmanRapidashText:
-	text "Good!"
-	line "Then listen up!"
-
-	para "So… my favorite"
-	line "Rapidash…"
-
-	para "It… cute… lovely…"
-	line "smart… unbearably…"
-	cont "plus… amazing… oh…"
-	cont "you think so?…"
-	cont "Too much… wild…"
-	cont "beautiful… kindly…"
-	cont "love it!"
-
-	para "Hug it… when…"
-	line "sleeping… warm and"
-	cont "cuddly… Oh, and…"
-	cont "spectacular…"
-	cont "ravishing… simply"
-	cont "divine…"
-	cont "Oops! Look at the"
-	cont "time! I've kept"
-	cont "you too long!"
-	done
-
-PokemonFanClubChairmanIWantYouToHaveThisText:
-	text "Thanks for hearing"
-	line "me out. I want you"
-	cont "to have this!"
-	done
-
-
-PokemonFanClubChairmanMoreTalesToTellText:
-	text "Hello, <PLAYER>!"
-
-	para "Did you come see"
-	line "me about my #-"
-	cont "mon again?"
-
-	para "No? Oh… I had more"
-	line "tales to tell…"
-	done
-
-PokemonFanClubChairmanHowDisappointingText:
-	text "How disappointing…"
-
-	para "Come back if you"
-	line "want to listen."
+	para "Did you come to"
+	line "hear me brag"
+	cont "about my #mon?"
 	done
 
 PokemonFanClubReceptionistText:
 	text "Our Chairman is"
-	line "very vocal when it"
-	cont "comes to #mon…"
+	line "very vocal about"
+	cont "#mon."
 	done
 
-PokemonFanClubClefairyGuyClefairyIsSoAdorableText:
-	text "I love the way"
-	line "Clefairy waggles"
-
-	para "its finger when"
-	line "it's trying to use"
-
-	para "Metronome."
-	line "It's so adorable!"
+PokemonFanClubClefairyFanBetterText:
+	text "Humph! My Clefairy"
+	line "is twice as cute"
+	cont "as that one!"
 	done
 
-PokemonFanClubClefairyGuyMakingDoWithADollIFoundText:
-	text "I love Clefairy,"
-	line "but I could never"
+PokemonFanClubClefairyFanText:
+	text "Our Chairman's new"
+	line "hobby is taking"
+	cont "#mon photos."
 
-	para "catch one. So I'm"
-	line "making do with a"
-
-	para "# Doll that I"
-	line "found."
+	para "He gave me a nice"
+	line "Print of my cute"
+	cont "Clefairy."
 	done
 
-PokemonFanClubClefairyGuyTakeThisDollBackToGirlText:
-	text "Oh, I see now. The"
-	line "girl who lost this"
+PokemonFanClubSeelFanBetterText:
+	text "Oh dear!"
 
-	para "# Doll is sad…"
-
-	para "OK. Could you take"
-	line "this # Doll"
-
-	para "back to that poor"
-	line "little girl?"
-
-	para "I'll befriend a"
-	line "real Clefairy on"
-
-	para "my own one day."
-	line "No worries!"
+	para "My Seel is far"
+	line "more attractive!"
 	done
 
-PokemonFanClubClefairyGuyGoingToGetARealClefairyText:
-	text "You watch. I'm"
-	line "going to get a"
-
-	para "real Clefairy as"
-	line "my friend."
+PokemonFanClubSeelFanText:
+	text "I'm going to hook"
+	line "up the cable to"
+	cont "get a photo Print"
+	cont "of my Seel!"
 	done
 
-PokemonFanClubTeacherText:
-	text "Look at my darling"
-	line "Oddish!"
+PokemonFanClubChairmanStoryText:
+	text "Good!"
+	line "Then listen up!"
 
-	para "The leaves on its"
-	line "head are so cute!"
+	para "My favorite"
+	line "Rapidash..."
+
+	para "It...cute..."
+	line "lovely...smart..."
+	cont "plus...amazing..."
+	cont "you think so?..."
+	cont "oh yes...it..."
+	cont "stunning..."
+	cont "kindly..."
+	cont "love it!"
+
+	para "Hug it...when..."
+	line "sleeping...warm"
+	cont "and cuddly..."
+	cont "spectacular..."
+	cont "ravishing..."
+	cont "...Oops! Look at"
+	cont "the time! I kept"
+	cont "you too long!"
+
+	para "Thanks for hearing"
+	line "me out! I want"
+	cont "you to have this!"
+	prompt
+
+PokemonFanClubReceivedBikeVoucherText:
+	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
+	text "<PLAYER> received"
+	line "a @"
+	text_ram wStringBuffer1
+	text "!@"
+	text_end
+
+PokemonFanClubExplainBikeVoucherText:
+	text ""
+
+	para "Exchange that for"
+	line "a Bicycle!"
+
+	para "Don't worry, my"
+	line "Fearow will Fly"
+	cont "me anywhere!"
+
+	para "So, I don't need a"
+	line "Bicycle!"
+
+	para "I hope you like"
+	line "cycling!"
 	done
 
-FanClubOddishText:
-	text "Oddish: Diish!"
+PokemonFanClubNoStoryText:
+	text "Oh. Come back"
+	line "when you want to"
+	cont "hear my story!"
 	done
 
-PokemonFanClubListenSignText:
-	text "Let's all listen"
-	line "politely to other"
-	cont "trainers."
+PokemonFanClubChairFinalText:
+	text "Hello, <PLAYER>!"
+
+	para "Did you come see"
+	line "me about my"
+	cont "#mon again?"
+
+	para "No? Too bad!"
 	done
 
-PokemonFanClubBraggingSignText:
-	text "If someone brags,"
-	line "brag right back!"
+PokemonFanClubBagFullText:
+	text "Make room for"
+	line "this!"
+	done
+
+FanClubChairPrintText1:
+	text "Hi there, <PLAYER>!"
+	line "Have you seen my"
+	cont "#mon photos?"
+
+	para "I have them framed"
+	line "up on that wall."
+
+	para "Ah, I know!"
+
+	para "Would you like me"
+	line "to take a photo"
+	cont "of your #mon?"
+	done
+
+FanClubChairPrintText2:
+	text "No? That's really"
+	line "disappointing."
+	done
+
+FanClubChairPrintText3:
+	text "OK, I'm done."
+	done
+
+FanClubChairPrintText4:
+	text "Maybe we won't"
+	line "Print this now."
 	done

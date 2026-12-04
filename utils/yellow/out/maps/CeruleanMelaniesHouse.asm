@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 4d79fcef25cf07dbe175e3413bd13f225e857de9 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 CeruleanMelaniesHouse_MapScriptHeader:
 	def_scene_scripts

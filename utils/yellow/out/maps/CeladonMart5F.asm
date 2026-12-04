@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 137ca1e7cd7082466fa6421e5079346db8cb2611 (edit freely; any edit keeps --apply from overwriting it)
 CeladonMart5F_MapScriptHeader:
 	def_scene_scripts
 

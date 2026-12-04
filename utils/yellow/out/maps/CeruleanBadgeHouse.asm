@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 ce9eb5fc0cf2dc1409a96713acd997bdfe570be6 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 CeruleanBadgeHouse_MapScriptHeader:
 	def_scene_scripts

@@ -369,6 +369,8 @@ class Yellow:
         for mc, lab in order:
             _, x, y = coords[lab]
             self.fly_warps.append((mc, x, y))
+        m = re.search(r'^NewGameWarp:\s*special_warp_spec REDS_HOUSE_2F,\s*(\d+),\s*(\d+)', text, re.M)
+        self.new_game_warp = (int(m.group(1)), int(m.group(2))) if m else (3, 6)
         # key items
         self.key_items = set()
         for flag, item in re.findall(r'dbit (TRUE|FALSE)\s*; (\w+)', self.read('data/items/key_items.asm')):

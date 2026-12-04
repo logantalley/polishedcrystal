@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 942a3eb8d1f95700a0241223a383522f709356cf (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 FuchsiaGoodRodHouse_MapScriptHeader:
 	def_scene_scripts

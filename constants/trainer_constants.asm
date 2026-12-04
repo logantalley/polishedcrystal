@@ -64,8 +64,6 @@ DEF BETA EQU __trainer_class__
 	trainerclass KAREN
 
 	trainerclass CHAMPION
-	const LANCE
-	const LANCE2
 
 	trainerclass BROCK
 
@@ -122,44 +120,37 @@ DEF BETA EQU __trainer_class__
 	trainerclass LYRA2
 
 	trainerclass YOUNGSTER
-	const JOEY1
-	const JOEY2
-	const JOEY3
-	const JOEY4
-	const JOEY5
-	const MIKEY
-	const ALBERT
-	const GORDON
-	const WARREN
+	const REGIS
 	const JIMMY
+	const YOUNGSTER_ROBBY
+	const GENE
+	const ANDY
+	const BRENT
+	const CHAD
+	const COREY
 	const OWEN
 	const JASON
-	const YOUNGSTER_JOSH
-	const REGIS
 	const ALFIE
-	const OLIVER
-	const CHAZ
-	const TYLER
-	const ARDEN
+	const DALE
+	const DEREK
+	const DREW
 
 	trainerclass BUG_CATCHER
-	const WADE1
-	const WADE2
-	const WADE3
-	const WADE4
-	const WADE5
-	const ARNIE1
-	const ARNIE2
-	const ARNIE3
-	const ARNIE4
-	const ARNIE5
-	const DON
-	const BENNY
-	const AL
+	const BUG_CATCHER_TROY
+	const VERN
+	const WYATT
+	const BEN
+	const CALVIN
+	const DAN
+	const JOEY
+	const DILLON
+	const EDDIE
+	const GREG
 	const JOSH
-	const KEN
-	const WAYNE
-	const OSCAR
+	const KENT
+	const RICK
+	const BUG_CATCHER_DOUG
+	const SAMMY
 
 	trainerclass CAMPER
 	const TODD1
@@ -236,118 +227,99 @@ DEF BETA EQU __trainer_class__
 	const KAYANDTIA2
 
 	trainerclass FISHER
-	const RALPH1
-	const RALPH2
-	const RALPH3
-	const RALPH4
-	const RALPH5
-	const TULLY1
-	const TULLY2
-	const TULLY3
-	const TULLY4
-	const WILTON1
-	const WILTON2
-	const WILTON3
-	const JUSTIN
-	const ARNOLD
+	const YURI
+	const ZEKE
 	const KYLE
-	const HENRY
-	const MARVIN
-	const ANDRE
-	const RAYMOND
-	const EDGAR
-	const JONAH
 	const MARTIN
 	const STEPHEN
 	const BARNEY
-	const SCOTT
-	const PATON
-	const KILEY
-	const FRANCIS
-	const LEROY
-	const KYLER
 	const MURPHY
 	const LIAM
+	const ARNOLD
 	const GIDEON
-	const HALL
-	const DALLAS
-	const CARLOS
+	const KYLER
 
 	trainerclass BIRD_KEEPER
-	const VANCE1
-	const VANCE2
-	const VANCE3
-	const JOSE1
-	const JOSE2
-	const JOSE3
-	const ROD
-	const ABE
-	const THEO
-	const TOBY
-	const DENIS
-	const HANK
-	const ROY
-	const BORIS
-	const BOB
-	const PETER
 	const PERRY
 	const BRET
-	const MICK
-	const POWELL ; custom pal
-	const BIRD_KEEPER_TONY
-	const JULIAN
-	const BIRD_KEEPER_JUSTIN
-	const GAIL
-	const BIRD_KEEPER_JOSH
+	const BIRD_KEEPER_DAN
+	const BIRD_KEEPER_JOEY
+	const BIRD_KEEPER_DILLON
+	const BIRD_KEEPER_EDDIE
+	const BIRD_KEEPER_GREG
+	const BORIS
+	const BOB
+	const BIRD_KEEPER_KENT
 	const BERT
-	const ERNIE
-	const KINSLEY
-	const EASTON
-	const BRYAN
-	const TRENT
-	const SALIM ; custom pal
+	const BIRD_KEEPER_RICK
+	const BIRD_KEEPER_DOUG
+	const ROY
+	const BIRD_KEEPER_JOSH
+	const BIRD_KEEPER_SAMMY
+	const BIRD_KEEPER_ROBBY
 
 	trainerclass HIKER
-	const ANTHONY1
-	const ANTHONY2
-	const ANTHONY3
-	const ANTHONY4
-	const ANTHONY5
-	const PARRY1
-	const PARRY2
-	const PARRY3
-	const RUSSELL
-	const PHILLIP
-	const LEONARD
-	const BENJAMIN
-	const ERIK
-	const MICHAEL
-	const TIMOTHY
-	const BAILEY
-	const TIM
-	const NOLAND
-	const SIDNEY
-	const KENNY
-	const JIM
-	const DANIEL
-	const EDWIN
-	const DEVIN
-	const SEAMUS
-	const TONY
 	const MARCOS
-	const GERARD
-	const DENT
-	const BRUCE
-	const DWIGHT
-	const LESTER
-	const GRADY
-	const STEVE
-	const DERRICK
+	const HIKER_COREY
+	const HIKER_DALE
+	const HIKER_DEREK
+	const HIKER_DREW
+	const CLARKE
+	const JIM
+	const EARL
 	const FLOYD
-	const ELIJAH
-	const MAYNARD
+	const GLEN
+	const EOIN
+	const SEAMUS
+	const HANK
+	const IRA
 
 	trainerclass GRUNTM
+	const GRUNTM_EDDIE
+	const GRUNTM_GREG
+	const GRUNTM_JOSH
+	const GRUNTM_KENT
+	const GRUNTM_RICK
+	const GRUNT
+	const GRUNTM_DOUG
+	const GRUNTM_SAMMY
+	const GRUNTM_ROBBY
+	const GRUNTM_GENE
+	const GRUNTM_ANDY
+	const GRUNTM_BRENT
+	const GRUNTM_CHAD
+	const GRUNTM_COREY
+	const GRUNTM_DALE
+	const GRUNTM_DEREK
+	const GRUNTM_DREW
+	const GRUNTM_EARL
+	const GRUNTM_FLOYD
+	const GRUNTM_GLEN
+	const GRUNTM_HANK
+	const GRUNTM_IRA
+	const JACK
+	const JEFF
+	const KIRK
+	const LANE
+	const GRUNTM_LOU
+	const MARCO
+	const MILO
+	const GRUNTM_NED
+	const GRUNTM_NOLAN
+	const OTTO
+	const GRUNTM_PAUL
+	const QUINN
+	const GRUNTM_RAY
+	const REED
+	const ROD
+	const GRUNTM_ROSS
+	const RUSS
+	const SETH
+	const SHANE
+	const STAN
+	const GRUNTM_TED
+	const TIM
+	const TONY
 
 	trainerclass GRUNTF
 
@@ -393,23 +365,13 @@ DEF BETA EQU __trainer_class__
 	const WINIFRED
 
 	trainerclass POKEMANIAC
-	const BRENT1
-	const BRENT2
-	const BRENT3
-	const BRENT4
-	const POKEMANIAC_LARRY
-	const ANDREW
-	const CALVIN
-	const SHANE
-	const BEN
-	const RON
-	const ETHAN
-	const ISSAC
-	const DONALD
-	const ZACH
-	const ENZO
-	const MILLER
-	const AIDAN
+	const POKEMANIAC_DREW
+	const POKEMANIAC_EARL
+	const POKEMANIAC_FLOYD
+	const POKEMANIAC_GLEN
+	const POKEMANIAC_HANK
+	const POKEMANIAC_IRA
+	const POKEMANIAC_JACK
 
 	trainerclass COSPLAYER
 	const CLARA
@@ -419,69 +381,56 @@ DEF BETA EQU __trainer_class__
 	const LYRIC
 
 	trainerclass SUPER_NERD
-	const STAN
-	const ERIC
-	const SAM
-	const TOM
-	const PAT
-	const SHAWN
-	const TERU
-	const HUGH
-	const MARKUS
-	const CARY
-	const WALDO
-	const MERLE
-	const LUIS
 	const JOVAN
 	const MIGUEL
-	const RORY
-	const GREGG
-	const FOOTE
-	const DAVE
-	const KOUTA
+	const SAM
+	const TYRONE
+	const KARL
+	const SUPER_NERD_LYLE
+	const SUPER_NERD_MITCH
+	const NEIL
+	const ORSON
+	const PHIL
+	const SUPER_NERD_ROY
+	const TAD
 
 	trainerclass LASS
-	const DANA1
-	const DANA2
-	const DANA3
-	const DANA4
-	const DANA5
-	const CATHY ; custom pal
-	const AMANDA
-	const KRISE
-	const CONNIE
-	const LINDA
-	const LAURA
-	const SHANNON
-	const MICHELLE
-	const ELLEN
-	const IRIS
-	const MIRIAM
-	const ABIGAIL
-	const LAYLA
-	const ROSE
-	const MEADOW
+	const FERN
+	const GWEN
+	const LASS_HOLLY
 	const JENNIFER
-	const GINA
-	const ALICE
-	const DUPLICA
-	const MAVIS
+	const MIRIAM
+	const IRIS
+	const IDA
+	const LASS_JOY
+	const ELLEN
+	const LAURA
+	const KATE
+	const LASS_LILY
+	const MEADOW
+	const MONA
+	const NORA
+	const ORA
+	const MICHELLE
+	const PIA
+	const ROSE
 
 	trainerclass BEAUTY
-	const VICTORIA
-	const SAMANTHA
-	const CASSIE
 	const JULIA
-	const VALENCIA
-	const OLIVIA
-	const CALLIE
-	const CASSANDRA ; custom pal
-	const CHARLOTTE
-	const BRIDGET
-	const VERONICA
-	const BEAUTY_NICOLE
-	const RACHAEL
-	const IOANA
+	const DEE
+	const BEAUTY_EVE
+	const FAYE
+	const GAIL
+	const BEAUTY_HOPE
+	const IVY
+	const BEAUTY_JILL
+	const BEAUTY_KIM
+	const LOLA
+	const MAE
+	const NELL
+	const OPAL
+	const PEG
+	const RAE
 
 	trainerclass BUG_MANIAC
 	const LOU
@@ -521,7 +470,14 @@ DEF BETA EQU __trainer_class__
 	const CYD
 
 	trainerclass JUGGLER
-	const IRWIN1
+	const DAVE
+	const ERNIE
+	const FRED
+	const GIL
+	const HAL
+	const JUGGLER_IVAN
+	const JUGGLER_JAY
+	const KEN
 ;	const IRWIN2
 ;	const IRWIN3
 ;	const IRWIN4
@@ -567,21 +523,10 @@ DEF BETA EQU __trainer_class__
 	const IMOGEN ; custom pal
 
 	trainerclass PSYCHIC_T
-	const NATHAN
-	const FRANKLIN
-	const HERMAN
-	const FIDEL
-	const GREG
-	const NORMAN
-	const MARK
-	const PHIL
-	const RICHARD
-	const GILBERT
-	const JARED
-	const RODNEY
 	const LEON
-	const URI
-	const VIRGIL
+	const JARED
+	const FRANKLIN
+	const PSYCHIC_T_DAN
 
 	trainerclass HEX_MANIAC
 	const TAMARA
@@ -654,13 +599,11 @@ DEF BETA EQU __trainer_class__
 	const ERIKANDSARA2
 
 	trainerclass GENTLEMAN
-	const PRESTON
-	const EDWARD
+	const GENTLEMAN_DEAN
+	const ELI
 	const GREGORY
-	const ALFRED
-	const MILTON
-	const CAMUS
-	const GEOFFREY
+	const GENTLEMAN_FRITZ
+	const GUS
 
 	trainerclass RICH_BOY
 	const WINSTON
@@ -691,56 +634,31 @@ DEF BETA EQU __trainer_class__
 	const DANIELA
 
 	trainerclass SAILOR
-	const HUEY1
-	const HUEY2
-	const HUEY3
-	const HUEY4
-	const EUGENE
-	const TERRELL
-	const KENT ; custom pal
-	const ERNEST
-	const JEFF
-	const GARRETT ; custom pal
-	const KENNETH
-	const STANLY
-	const HARRY ; custom pal
-	const PARKER
-	const EDDIE
-	const HARVEY
+	const HUGO
+	const IKE
+	const JUDE
+	const SAILOR_KYLE
+	const SAILOR_LLOYD
+	const SAILOR_MAX
+	const NOEL
+	const SAILOR_OWEN
 
 	trainerclass SWIMMERM
-	const HAROLD
-	const SIMON
-	const RANDALL
-	const CHARLIE
-	const GEORGE
-	const BERKE
-	const KIRK
-	const MATHEW
-	const HAL
-	const JEROME
+	const SWIMMERM_OTTO
 	const TUCKER
-	const RICK
-	const CAMERON
-	const SETH
-	const JAMES
-	const WALTER
-	const LEWIS
-	const MICHEL
-	const LUCAS ; custom pal
-	const FRANK
-	const NADAR ; custom pal
-	const CONRAD
-	const ROMEO
-	const MALCOLM ; custom pal
-	const ARMAND
-	const THOMAS
-	const SWIMMERM_LUIS
+	const JEROME
+	const HAROLD
+	const SWIMMERM_PAUL
+	const SWIMMERM_QUINN
+	const SWIMMERM_RAY
+	const SWIMMERM_REED
+	const FRANKIE
+	const LUIS
 	const ELMO
-	const DUANE
 	const ESTEBAN
-	const EZRA
-	const ASHE ; custom pal
+	const DUANE
+	const TYSON
+	const SWIMMERM_ROD
 
 	trainerclass SWIMMERF
 	const ELAINE
@@ -777,28 +695,33 @@ DEF BETA EQU __trainer_class__
 	const MARINA ; custom pal
 
 	trainerclass BURGLAR
-	const DUNCAN
-	const ORSON
-	const COREY
-	const PETE
-	const LOUIS
-	const PIERCE
+	const CLIFF
+	const BURGLAR_DAVE
+	const BURGLAR_ERNIE
+	const BURGLAR_FRED
+	const BURGLAR_GIL
+	const BURGLAR_HAL
+	const BURGLAR_IVAN
+	const BURGLAR_JAY
+	const BURGLAR_KEN
 
 	trainerclass PI
 	const LOOKER
 
 	trainerclass SCIENTIST
-	const LOWELL
-	const DENNETT
-	const LINDEN ; custom pal
-	const OSKAR
+	const SCIENTIST_HUGO
+	const SCIENTIST_IKE
+	const SCIENTIST_JUDE
+	const SCIENTIST_KYLE
+	const SCIENTIST_LLOYD
+	const SCIENTIST_MAX
+	const SCIENTIST_NOEL
+	const SCIENTIST_OWEN
+	const PAT
+	const RUDY
+	const SAUL
+	const SCIENTIST_TROY
 	const BRAYDON
-	const CARL
-	const DEXTER
-	const JOSEPH
-	const NIGEL
-	const PIOTR
-	const SANDERS
 
 	trainerclass ROCKET_SCIENTIST
 	const ROSS
@@ -824,7 +747,15 @@ DEF BETA EQU __trainer_class__
 	const BECKY
 
 	trainerclass BLACKBELT_T
-	const KENJI1
+	const BLACKBELT_T_TROY
+	const BLACKBELT_T_VERN
+	const BLACKBELT_T_WYATT
+	const BLACKBELT_T_BEN
+	const BLACKBELT_T_CALVIN
+	const BLACKBELT_T_DAN
+	const BLACKBELT_T_JOEY
+	const BLACKBELT_T_DILLON
+	const BLACKBELT_T_EDDIE
 ;	const KENJI2
 ;	const KENJI3
 	const YOSHI
@@ -858,15 +789,9 @@ DEF BETA EQU __trainer_class__
 	const AEGON
 
 	trainerclass ENGINEER
-	const SMITH
+	const ENGINEER_WYATT
 	const BERNIE
 	const CAMDEN
-	const LANG
-	const HUGO
-	const HOWARD
-	const GRADEN
-	const GUSTAV
-	const NICOLAS
 
 	trainerclass TEACHER_F
 	const COLETTE
@@ -880,12 +805,8 @@ DEF BETA EQU __trainer_class__
 	const NOLAN
 
 	trainerclass GUITARISTM
-	const CLYDE
 	const VINCENT
-	const ROGER
-	const EZEKIEL
-	const BIFF ; custom pal
-	const GEDDY
+	const GUITARISTM_REX
 
 	trainerclass GUITARISTF
 	const JANET
@@ -895,30 +816,40 @@ DEF BETA EQU __trainer_class__
 	const JACLYN
 
 	trainerclass BIKER
-	const DWAYNE ; custom pal
-	const HARRIS ; custom pal
-	const ZEKE ; custom pal
-	const CHARLES
+	const BIKER_SAMMY
+	const BIKER_ROBBY
+	const BIKER_GENE
+	const BIKER_ANDY
+	const BIKER_BRENT
+	const BIKER_CHAD
+	const BIKER_COREY
 	const REILLY
 	const JOEL
 	const GLENN
-	const DALE
+	const BIKER_DALE
 	const JACOB
-	const AIDEN
-	const DAN
-	const TEDDY
-	const TYRONE
+	const BIKER_DEREK
+	const BIKER_DREW
+	const BIKER_EARL
 
 	trainerclass ROUGHNECK
+	const ROUGHNECK_PHIL
+	const ROUGHNECK_ROY
+	const ROUGHNECK_SAM
 	const BRIAN
 	const THERON
 	const MARKEY
+	const ROUGHNECK_TAD
+	const UGO
+	const VAN
 
 	trainerclass TAMER
-	const BRETT
-	const VINCE
-	const OSWALD
-	const JORDAN
+	const TAMER_GLEN
+	const TAMER_HANK
+	const TAMER_IRA
+	const TAMER_JACK
+	const TAMER_JEFF
+	const TAMER_KIRK
 
 	trainerclass ARTIST
 	const REINA
@@ -961,56 +892,26 @@ DEF BETA EQU __trainer_class__
 	const CYANDVI2
 
 	trainerclass COOLTRAINERM
-	const GAVEN1
-	const GAVEN2
-	const GAVEN3
-	const NICK
-	const AARON
-	const CODY
-	const MIKE
-	const RYAN
-	const BLAKE
-	const ANDY
-	const SEAN
-	const KEVIN
-	const ALLEN
-	const FRENCH
-	const HENRI
-	const CONNOR
-	const KIERAN
-	const FINCH
-	const PETRIE
-	const COOLTRAINERM_COREY
-	const COOLTRAINERM_RAYMOND
-	const FERGUS
-	const DARIC
+	const COOLTRAINERM_MITCH
+	const COOLTRAINERM_NEIL
+	const COOLTRAINERM_ORSON
+	const COOLTRAINERM_PHIL
+	const COOLTRAINERM_ROY
+	const COOLTRAINERM_SAM
+	const COOLTRAINERM_TAD
+	const COOLTRAINERM_UGO
+	const COOLTRAINERM_VAN
+	const WADE
 
 	trainerclass COOLTRAINERF
-	const BETH1
-	const BETH2
-	const BETH3
-	const REENA1
-	const REENA2
-	const REENA3
-	const GWEN
-	const LOIS
-	const FRAN
-	const LOLA
-	const KATE
-	const IRENE
-	const KELLY
-	const JOYCE
-	const MEGAN
-	const CAROL
-	const QUINN
-	const EMMA
-	const CYBIL
-	const JENN
-	const SALMA
-	const BONITA
-	const SERA
-	const NEESHA
-	const CHIARA
+	const VAL
+	const BREE
+	const CLEO
+	const DOT
+	const EDIE
+	const COOLTRAINERF_FERN
+	const COOLTRAINERF_GWEN
+	const COOLTRAINERF_HOLLY
 
 	trainerclass ACE_DUO
 	const ELANANDIDA1
@@ -1055,8 +956,9 @@ DEF BETA EQU __trainer_class__
 	const ARIANA2
 
 	trainerclass GIOVANNI
-	const GIOVANNI1
-	const GIOVANNI2
+	const GIOVANNI_HIDEOUT
+	const GIOVANNI_SILPH
+	const GIOVANNI_GYM
 
 	trainerclass PROF_OAK
 
@@ -1075,6 +977,10 @@ DEF BETA EQU __trainer_class__
 	trainerclass FACTORYHEAD
 
 	trainerclass JESSIE_JAMES
+	const JESSIE_JAMES_MT_MOON
+	const JESSIE_JAMES_HIDEOUT
+	const JESSIE_JAMES_TOWER
+	const JESSIE_JAMES_SILPH
 
 	trainerclass LORELEI
 
@@ -1141,18 +1047,100 @@ DEF BETA EQU __trainer_class__
 ; Yellow classes
 
 	trainerclass JR_TRAINER_M
+	const JR_TRAINER_M_ROBBY
+	const JR_TRAINER_M_GENE
+	const JR_TRAINER_M_ANDY
+	const JR_TRAINER_M_BRENT
+	const JR_TRAINER_M_CHAD
+	const JR_TRAINER_M_COREY
+	const JR_TRAINER_M_DALE
+	const JR_TRAINER_M_DEREK
+	const JR_TRAINER_M_DREW
+	const JR_TRAINER_M_EARL
 
 	trainerclass JR_TRAINER_F
+	const CRISSY
+	const HALEY
+	const ANN
+	const DANA
+	const JR_TRAINER_F_IRIS
+	const RELI
+	const ALI
+	const JR_TRAINER_F_ELLEN
+	const KAY
+	const LEA
+	const MIA
+	const NINA
+	const OLIVE
+	const PAM
+	const RITA
+	const SUE
+	const TINA
+	const UNA
+	const VERA
+	const JR_TRAINER_F_WENDY
+	const YOKO
+	const ZOE
+	const JR_TRAINER_F_AMY
+	const BETH
+	const CARA
 
 	trainerclass CHANNELER
+	const CHANNELER_KATE
+	const CHANNELER_LILY
+	const CHANNELER_MONA
+	const CHANNELER_NORA
+	const CHANNELER_ORA
+	const CHANNELER_PIA
+	const CHANNELER_ROSE
+	const SKY
+	const CHANNELER_TARA
+	const UMA
+	const VIV
+	const WILLA
+	const ABBY
+	const BONNIE
+	const CELIA
+	const DAISY
+	const ELSA
+	const FLORA
+	const CHANNELER_GRACE
+	const HAZEL
+	const IRENE
+	const JUNE
+	const CHANNELER_KARA
+	const LARA
 
 	trainerclass GAMBLER
+	const GAMBLER_NOLAN
+	const GAMBLER_OTTO
+	const GAMBLER_PAUL
+	const GAMBLER_QUINN
+	const GAMBLER_RAY
+	const GAMBLER_REED
+	const GAMBLER_ROD
 
 	trainerclass BLUE_RIVAL1
+	const RIVAL1_OAKS_LAB
+	const RIVAL1_ROUTE_22
+	const RIVAL1_CERULEAN
 
 	trainerclass BLUE_RIVAL2
+	const RIVAL2_SS_ANNE
+	const RIVAL2_TOWER_JOLTEON
+	const RIVAL2_TOWER_FLAREON
+	const RIVAL2_TOWER_VAPOREON
+	const RIVAL2_SILPH_JOLTEON
+	const RIVAL2_SILPH_FLAREON
+	const RIVAL2_SILPH_VAPOREON
+	const RIVAL2_ROUTE22_JOLTEON
+	const RIVAL2_ROUTE22_FLAREON
+	const RIVAL2_ROUTE22_VAPOREON
 
 	trainerclass BLUE_CHAMPION
+	const CHAMPION_JOLTEON
+	const CHAMPION_FLAREON
+	const CHAMPION_VAPOREON
 
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1
 

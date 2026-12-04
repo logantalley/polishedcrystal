@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 89be812f7574ef50dca5c58ced2f2cc93567ed0b (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 VermilionPokecenter_MapScriptHeader:
 	def_scene_scripts

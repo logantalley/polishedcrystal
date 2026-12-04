@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 d6e85034a090406a2e685fbc0171f6d9ee0c11b3 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 NameRatersHouse_MapScriptHeader:
 	def_scene_scripts

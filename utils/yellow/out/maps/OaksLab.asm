@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 df4464d2d0d3756a77648df6e5740311cac2d5f1 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 8 item(s); see utils/yellow/README.md
 OaksLab_MapScriptHeader:
 	def_scene_scripts

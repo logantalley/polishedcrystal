@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 2bec30acc1e928b92dfe7895ce816b6c878dcee8 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 7 item(s); see utils/yellow/README.md
 CeruleanCity_MapScriptHeader:
 	def_scene_scripts

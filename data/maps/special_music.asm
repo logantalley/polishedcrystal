@@ -7,10 +7,7 @@ MACRO music_map
 ENDM
 
 SpecialMusicMaps:
-	music_map ROUTE_23_NORTH,              GetMapMusic
-	music_map ROUTE_23_SOUTH,              GetMapMusic
+	music_map ROUTE_23,                     GetMapMusic
 	music_map INDIGO_PLATEAU,              GetMapMusic
-	music_map ROUTE_17_NORTH,              GetCyclingRoadMusic
-	music_map ROUTE_17_SOUTH,              GetCyclingRoadMusic
-	music_map ROUTE_18_WEST,               GetCyclingRoadMusic
+	music_map ROUTE_17,                     GetCyclingRoadMusic
 	db 0 ; end

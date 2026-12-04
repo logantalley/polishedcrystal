@@ -1,80 +1,30 @@
+; yellow-import: generated sha1 3a2ea76eee18771eed3732eac7528b06f7f75c0f (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 SeafoamIslandsB2F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event 25, 15, SEAFOAM_ISLANDS_B1F, 3
-	warp_event 15,  7, SEAFOAM_ISLANDS_B1F, 4
-	warp_event 13, 13, SEAFOAM_ISLANDS_B1F, 5
-	warp_event  7, 15, SEAFOAM_ISLANDS_B1F, 6
-	warp_event 35,  7, SEAFOAM_ISLANDS_B3F, 1
-	warp_event 28,  9, SEAFOAM_ISLANDS_B3F, 2
-	warp_event 35, 15, SEAFOAM_ISLANDS_B3F, 3
-	warp_event  4, 13, SEAFOAM_ISLANDS_B3F, 4
+	warp_event  5,  3, SEAFOAM_ISLANDS_B1F, 1
+	warp_event  5, 13, SEAFOAM_ISLANDS_B3F, 1
+	warp_event 13,  7, SEAFOAM_ISLANDS_B1F, 3
+	warp_event 19, 15, SEAFOAM_ISLANDS_B1F, 4
+	warp_event 25,  3, SEAFOAM_ISLANDS_B3F, 4
+	warp_event 25, 11, SEAFOAM_ISLANDS_B1F, 6
+	warp_event 25, 14, SEAFOAM_ISLANDS_B3F, 5
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  7,  9, BGEVENT_ITEM + PEARL, EVENT_SEAFOAM_ISLANDS_B2F_HIDDEN_PEARL_1
-	bg_event 35, 13, BGEVENT_ITEM + PEARL, EVENT_SEAFOAM_ISLANDS_B2F_HIDDEN_PEARL_2
+	bg_event 15, 15, BGEVENT_ITEM + NUGGET, EVENT_SEAFOAM_ISLANDS_B2F_HIDDEN_NUGGET
 
 	def_object_events
-	object_event 11,  4, SPRITE_SKIER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerSkierCady, -1
-	object_event 16,  5, SPRITE_BOARDER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerBoarderShaun, -1
-	object_event 25,  8, SPRITE_BOARDER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerBoarderBryce, -1
-	itemball_event 15, 16, WATER_STONE, 1, EVENT_SEAFOAM_ISLANDS_B2F_WATER_STONE
+	strengthboulder_event 18,  6, EVENT_TOGGLE_SEAFOAM_ISLANDS_B2F_BOULDER_1
+	strengthboulder_event 23,  6, EVENT_TOGGLE_SEAFOAM_ISLANDS_B2F_BOULDER_2
 
-GenericTrainerSkierCady:
-	generictrainer SKIER, CADY, EVENT_BEAT_SKIER_CADY, SkierCadySeenText, SkierCadyBeatenText
+	object_const_def
+	const SEAFOAMISLANDSB2F_BOULDER1
+	const SEAFOAMISLANDSB2F_BOULDER2
 
-	text "That was a hot"
-	line "battle!"
-	done
-
-GenericTrainerBoarderShaun:
-	generictrainer BOARDER, SHAUN, EVENT_BEAT_BOARDER_SHAUN, BoarderShaunSeenText, BoarderShaunBeatenText
-
-	text "All right, please"
-	line "pass through!"
-	done
-
-GenericTrainerBoarderBryce:
-	generictrainer BOARDER, BRYCE, EVENT_BEAT_BOARDER_BRYCE, BoarderBryceSeenText, BoarderBryceBeatenText
-
-	text "Trainers are"
-	line "everywhere."
-	done
-
-SkierCadySeenText:
-	text "To beat the cold,"
-	line "try warm clothes"
-	cont "and a hot drink!"
-	done
-
-SkierCadyBeatenText:
-	text "Argh, all the way"
-	line "out here!"
-	done
-
-BoarderShaunSeenText:
-	text "Hey, hey, you're"
-	line "in my way! Right!"
-	done
-
-BoarderShaunBeatenText:
-	text "I got kicked"
-	line "around…"
-	done
-
-BoarderBryceSeenText:
-	text "What did you"
-	line "come all the way"
-	cont "out here for,"
-	cont "I wonder."
-	done
-
-BoarderBryceBeatenText:
-	text "I lost all the"
-	line "way out here…"
-	done
+; yellow: SeafoamIslandsB2F_Script also calls: CheckBoulderCoords

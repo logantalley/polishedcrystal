@@ -631,7 +631,7 @@ AdjustLevelForBadges:
 	ret
 
 KantoGrassWildMons:
-INCLUDE "data/wild/kanto_grass.asm"
+INCLUDE "data/wild/yellow_grass.asm"
 
 KantoWaterWildMons:
-INCLUDE "data/wild/kanto_water.asm"
+INCLUDE "data/wild/yellow_water.asm"

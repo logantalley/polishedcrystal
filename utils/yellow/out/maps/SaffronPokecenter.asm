@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 cb2d6d94b9411c1872917da3de436196a8ba3e8f (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 SaffronPokecenter_MapScriptHeader:
 	def_scene_scripts

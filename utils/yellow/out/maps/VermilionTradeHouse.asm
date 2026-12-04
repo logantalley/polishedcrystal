@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 724f43e5fc6d62b9793206d2afa3e7315e65cda1 (edit freely; any edit keeps --apply from overwriting it)
 VermilionTradeHouse_MapScriptHeader:
 	def_scene_scripts
 

@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 358b909801012423b979ebf97995847195ca8e30 (edit freely; any edit keeps --apply from overwriting it)
 RockTunnelB1F_MapScriptHeader:
 	def_scene_scripts
 

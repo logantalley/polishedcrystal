@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 975206911df502adf4355c70855a79a755011a65 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 SaffronGym_MapScriptHeader:
 	def_scene_scripts

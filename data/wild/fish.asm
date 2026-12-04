@@ -23,6 +23,7 @@ FishGroups:
 	fishgroup 60 percent, (60 + 3) percent, .Remoraid_Old,         .Remoraid_Good,         .Remoraid_Super
 	fishgroup 65 percent, (65 + 5) percent, .Hisuian_Qwilfish_Old, .Hisuian_Qwilfish_Good, .Hisuian_Qwilfish_Super
 	fishgroup 65 percent, (65 + 5) percent, .Staryu_Old,           .Staryu_Good,           .Staryu_Super
+INCLUDE "data/wild/yellow_fish_groups.asm"
 	assert_table_length NUM_FISHGROUPS
 
 MACRO fishentry
@@ -257,3 +258,5 @@ ENDM
 	fishentry  70 percent,     STARYU,     40
 	fishentry  90 percent + 1, KRABBY,     40
 	fishentry 100 percent,     KINGLER,    40
+
+INCLUDE "data/wild/yellow_fish.asm"

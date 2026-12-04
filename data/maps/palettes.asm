@@ -24,28 +24,6 @@ ENDM
 
 SpecialBGPalettes:
 	special_bg_pal darkness,                                   SINGLE,      GRAY,   7, DarknessBGPalette
-	special_bg_pal map,      CINNABAR_LAB,                     SINGLE,      GREEN,  1, CinnabarLabPalette
-	special_bg_pal map,      PEWTER_GYM,                       SINGLE,      RED,    5, PewterGymPalette
-	special_bg_pal map,      CERULEAN_GYM,                     SINGLE,      ROOF,   1, CeruleanGymPalette
-	special_bg_pal map,      VERMILION_GYM,                    SINGLE,      YELLOW, 1, VermilionGymPalette
-	special_bg_pal map,      CELADON_GYM,                      SINGLE,      GREEN,  5, CeladonGymPalette
-	special_bg_pal map,      FUCHSIA_GYM,                      SINGLE,      ROOF,   1, FuchsiaGymPalette
-	special_bg_pal map,      SAFFRON_GYM,                      SINGLE,      GREEN,  5, SaffronGymPalette
-	special_bg_pal map,      VIRIDIAN_GYM,                     SINGLE,      GRAY,   6, ViridianGymPalette
-	special_bg_pal map,      FIGHTING_DOJO,                    SINGLE,      GREEN,  5, FightingDojoPalette
-	special_bg_pal map,      ROUTE_7,                          SINGLE,      WATER,  1, wBGPals1 palette PAL_BG_BROWN
-	special_bg_pal map,      OAKS_LAB,                         SINGLE,      GREEN,  1, OaksLabPalette
-	special_bg_pal map,      INDIGO_PLATEAU,                   TIMEWEATHER, RED,    4, IndigoPlateauPalette
-	special_bg_pal map,      WILLS_ROOM,                       SINGLE,      GREEN,  1, WillsRoomPalette
-	special_bg_pal map,      KOGAS_ROOM,                       SINGLE,      GREEN,  1, KogasRoomPalette
-	special_bg_pal map,      BRUNOS_ROOM,                      SINGLE,      GRAY,   7, BrunosRoomPalette
-	special_bg_pal map,      KARENS_ROOM,                      SINGLE,      WATER,  4, KarensRoomPalette
-	special_bg_pal map,      LANCES_ROOM,                      SINGLE,      WATER,  3, LancesRoomPalette
-	special_bg_pal map,      HALL_OF_FAME,                     SINGLE,      WATER,  3, LancesRoomPalette
-	special_bg_pal map,      VIRIDIAN_FOREST,                  SINGLE,      RED,    5, ViridianForestPalette
-	special_bg_pal map,      CELADON_MANSION_ROOF,             TIMEWEATHER, GRAY,   7, CeladonMansionRoofPalette
-	special_bg_pal map,      CELADON_DEPT_STORE_ROOF,          TIMEWEATHER, GRAY,   7, CeladonMansionRoofPalette
-	special_bg_pal landmark, CERULEAN_CAVE,                    SINGLE,      GRAY,   7, CeruleanCavePalette
 	special_bg_pal tileset,  TILESET_SHAMOUTI_ISLAND,          TIMEOFDAY,   RED,    5, ShamoutiIslandPalette
 	special_bg_pal tileset,  TILESET_VALENCIA_ISLAND,          TIMEOFDAY,   WATER,  1, ValenciaIslandPalette
 	special_bg_pal tileset,  TILESET_FARAWAY_ISLAND,           TIMEOFDAY,   GRAY,   7, FarawayIslandPalette
@@ -318,171 +296,11 @@ rept 4
 endr
 endc
 
-WillsRoomPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/WillsRoom.pal"
-else
-	MONOCHROME_RGB_FOUR ; green
-endc
-
-KogasRoomPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/KogasRoom.pal"
-else
-	MONOCHROME_RGB_FOUR ; green
-endc
-
-BrunosRoomPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/BrunosRoom.pal"
-else
-rept 7
-	MONOCHROME_RGB_FOUR
-endr
-endc
-
-KarensRoomPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/KarensRoom.pal"
-else
-rept 4
-	MONOCHROME_RGB_FOUR_NIGHT
-endr
-endc
-
-LancesRoomPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/LancesRoom.pal"
-else
-	MONOCHROME_RGB_FOUR ; water
-	MONOCHROME_RGB_FOUR ; yellow
-	MONOCHROME_RGB_FOUR ; brown
-endc
-
-PewterGymPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/PewterGym.pal"
-else
-	MONOCHROME_RGB_FOUR ; red
-	MONOCHROME_RGB_FOUR ; green
-	MONOCHROME_RGB_FOUR ; water
-	MONOCHROME_RGB_FOUR ; yellow
-	MONOCHROME_RGB_FOUR ; brown
-endc
-
-CeruleanGymPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/CeruleanGym.pal"
-else
-	MONOCHROME_RGB_FOUR ; roof
-endc
-
-SaffronGymPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/SaffronGym.pal"
-else
-	MONOCHROME_RGB_FOUR ; green
-	MONOCHROME_RGB_FOUR ; water
-	MONOCHROME_RGB_FOUR ; yellow
-	MONOCHROME_RGB_FOUR ; brown
-	MONOCHROME_RGB_FOUR ; roof
-endc
-
-FightingDojoPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/FightingDojo.pal"
-else
-	MONOCHROME_RGB_FOUR ; green
-	MONOCHROME_RGB_FOUR ; water
-	MONOCHROME_RGB_FOUR ; yellow
-	MONOCHROME_RGB_FOUR ; brown
-	MONOCHROME_RGB_FOUR ; roof
-endc
-
-ViridianGymPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/ViridianGym.pal"
-else
-	MONOCHROME_RGB_FOUR ; gray
-	MONOCHROME_RGB_FOUR ; red
-	MONOCHROME_RGB_FOUR ; green
-	MONOCHROME_RGB_FOUR ; water
-	MONOCHROME_RGB_FOUR ; yellow
-	MONOCHROME_RGB_FOUR ; brown
-endc
-
-FuchsiaGymPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/FuchsiaGym.pal"
-else
-	MONOCHROME_RGB_FOUR ; roof
-endc
-
-VermilionGymPalette:
 GameCornerPalette:
 if !DEF(MONOCHROME)
 INCLUDE "gfx/tilesets/game_corner.pal"
 else
 	MONOCHROME_RGB_FOUR ; yellow
-endc
-
-CeladonGymPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/CeladonGym.pal"
-else
-	MONOCHROME_RGB_FOUR ; green
-	MONOCHROME_RGB_FOUR ; water
-	MONOCHROME_RGB_FOUR ; yellow
-	MONOCHROME_RGB_FOUR ; brown
-	MONOCHROME_RGB_FOUR ; roof
-endc
-
-OaksLabPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/OaksLab.pal"
-else
-	MONOCHROME_RGB_FOUR ; green
-endc
-
-IndigoPlateauPalette:
-INCLUDE "maps/IndigoPlateau.pal"
-INCLUDE "maps/IndigoPlateau_overcast.pal"
-
-CinnabarLabPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/CinnabarLab.pal"
-else
-	MONOCHROME_RGB_FOUR ; green
-endc
-
-CeladonMansionRoofPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/CeladonMansionRoof.pal"
-INCLUDE "maps/CeladonMansionRoof_overcast.pal"
-else
-rept 2
-	; morn
-rept 6
-	MONOCHROME_RGB_FOUR
-endr
-	RGB_MONOCHROME WHITE, WHITE, LIGHT, BLACK
-	; day
-rept 6
-	MONOCHROME_RGB_FOUR
-endr
-	RGB_MONOCHROME WHITE, WHITE, LIGHT, BLACK
-	; nite
-rept 4
-	MONOCHROME_RGB_FOUR_NIGHT
-endr
-	RGB_MONOCHROME WHITE, DARK, DARK, BLACK
-	MONOCHROME_RGB_FOUR_NIGHT
-	MONOCHROME_RGB_FOUR_NIGHT
-	; eve
-rept 7
-	MONOCHROME_RGB_FOUR
-endr
-endr
 endc
 
 MartPalette:
@@ -502,17 +320,6 @@ else
 	MONOCHROME_RGB_FOUR ; green
 endc
 
-ViridianForestPalette:
-if !DEF(MONOCHROME)
-INCLUDE "maps/ViridianForest.pal"
-else
-	MONOCHROME_RGB_FOUR_NIGHT ; red
-	MONOCHROME_RGB_FOUR_NIGHT ; green
-	RGB_MONOCHROME WHITE, WHITE, LIGHT, LIGHT ; water
-	MONOCHROME_RGB_FOUR_NIGHT ; yellow
-	MONOCHROME_RGB_FOUR_NIGHT ; brown
-endc
-
 VolcanoPalette:
 if !DEF(MONOCHROME)
 INCLUDE "gfx/tilesets/volcano.pal"
@@ -523,18 +330,6 @@ else
 	MONOCHROME_RGB_FOUR_NIGHT ; water
 	RGB_MONOCHROME WHITE, DARK, DARK, BLACK ; yellow
 	MONOCHROME_RGB_FOUR_NIGHT ; brown
-endc
-
-CeruleanCavePalette:
-if !DEF(MONOCHROME)
-INCLUDE "gfx/tilesets/cerulean_cave.pal"
-else
-rept 4
-	MONOCHROME_RGB_FOUR_NIGHT
-endr
-	RGB_MONOCHROME WHITE, DARK, DARK, BLACK
-	MONOCHROME_RGB_FOUR_NIGHT
-	MONOCHROME_RGB_FOUR_NIGHT
 endc
 
 DarknessBGPalette:

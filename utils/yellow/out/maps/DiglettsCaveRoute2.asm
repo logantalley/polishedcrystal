@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 3f4294fe6ef54603101b1670e23d7bac575a1e04 (edit freely; any edit keeps --apply from overwriting it)
 DiglettsCaveRoute2_MapScriptHeader:
 	def_scene_scripts
 

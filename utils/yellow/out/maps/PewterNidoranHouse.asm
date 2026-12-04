@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 cd93d6a5fa921743dc0b739718168d9169df0ccc (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 PewterNidoranHouse_MapScriptHeader:
 	def_scene_scripts

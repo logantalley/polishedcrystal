@@ -1,79 +1,70 @@
+; yellow-import: generated sha1 db89d48ddc13148c10a37e9cf4500bcbc73bd4a1 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 PokemonMansion1F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  5, 27, CINNABAR_ISLAND, 2
-	warp_event  6, 27, CINNABAR_ISLAND, 2
+	warp_event  4, 27, CINNABAR_ISLAND, 1
+	warp_event  5, 27, CINNABAR_ISLAND, 1
+	warp_event  6, 27, CINNABAR_ISLAND, 1
+	warp_event  7, 27, CINNABAR_ISLAND, 1
+	warp_event  5, 10, POKEMON_MANSION_2F, 1
 	warp_event 21, 23, POKEMON_MANSION_B1F, 1
+	warp_event 26, 27, CINNABAR_ISLAND, 1
+	warp_event 27, 27, CINNABAR_ISLAND, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 21, 12, BGEVENT_ITEM + FULL_RESTORE, EVENT_POKEMON_MANSION_1F_HIDDEN_FULL_RESTORE
-	bg_event 14, 23, BGEVENT_ITEM + PP_UP, EVENT_POKEMON_MANSION_1F_HIDDEN_PP_UP
-	bg_event 14, 23, BGEVENT_JUMPTEXT, PokemonMansion1FFlowerPotText
-	bg_event  2,  5, BGEVENT_JUMPTEXT, PokemonMansion1FMewtwoStatueText
-	bg_event 15, 23, BGEVENT_JUMPTEXT, PokemonMansion1FFlowerPotText
-	bg_event 18, 23, BGEVENT_JUMPTEXT, PokemonMansion1FFlowerPotText
-	bg_event 19, 23, BGEVENT_JUMPTEXT, PokemonMansion1FFlowerPotText
-	bg_event 18, 19, BGEVENT_JUMPTEXT, PokemonMansion1FFlowerPotText
-	bg_event 19, 19, BGEVENT_JUMPTEXT, PokemonMansion1FFlowerPotText
+	bg_event  8, 16, BGEVENT_ITEM + MOON_STONE, EVENT_POKEMON_MANSION_1F_HIDDEN_MOON_STONE
+	bg_event  2,  5, BGEVENT_READ, PokemonMansion1FHiddenMansion1Script_SwitchesScript
 
 	def_object_events
-	object_event  9, 10, SPRITE_BURGLAR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBurglarPete, -1
-	object_event 27, 14, SPRITE_BURGLAR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBurglarLouis, -1
-	itemball_event  6,  4, MOON_STONE, 1, EVENT_POKEMON_MANSION_1F_MOON_STONE
+	object_event 17, 17, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPokemonMansion1FScientist, -1
 	itemball_event 14,  3, ESCAPE_ROPE, 1, EVENT_POKEMON_MANSION_1F_ESCAPE_ROPE
-	itemball_event 17, 22, PROTEIN, 1, EVENT_POKEMON_MANSION_1F_PROTEIN
-	itemball_event 27, 22, IRON, 1, EVENT_POKEMON_MANSION_1F_IRON
+	itemball_event 18, 21, CARBOS, 1, EVENT_POKEMON_MANSION_1F_CARBOS
 
-GenericTrainerBurglarPete:
-	generictrainer BURGLAR, PETE, EVENT_BEAT_BURGLAR_PETE, BurglarPeteSeenText, BurglarPeteBeatenText
+	object_const_def
+	const POKEMONMANSION1F_SCIENTIST
+	const POKEMONMANSION1F_ESCAPE_ROPE
+	const POKEMONMANSION1F_CARBOS
 
-	text "Some valuable"
-	line "items probably"
+; yellow: PokemonMansion1F_Script also calls: Mansion1CheckReplaceSwitchDoorBlocks
 
-	para "survived the"
-	line "eruption."
+GenericTrainerPokemonMansion1FScientist:
+	generictrainer SCIENTIST, SCIENTIST_KYLE, EVENT_BEAT_MANSION_1_TRAINER_0, .SeenText, .BeatenText
+
+	text "A key? I don't"
+	line "know what you're"
+	cont "talking about."
 	done
 
-GenericTrainerBurglarLouis:
-	generictrainer BURGLAR, LOUIS, EVENT_BEAT_BURGLAR_LOUIS, BurglarLouisSeenText, BurglarLouisBeatenText
-
-	text "I just want to"
-	line "find some loot"
-	cont "and get out."
-	done
-
-BurglarPeteSeenText:
+.SeenText:
 	text "Who are you? There"
 	line "shouldn't be"
 	cont "anyone here."
 	done
 
-BurglarPeteBeatenText:
+.BeatenText:
 	text "Ouch!"
 	done
 
-BurglarLouisSeenText:
-	text "This place is"
-	line "creepy!"
+PokemonMansion1FHiddenMansion1Script_SwitchesScript:
+; TODO(yellow): hidden event Mansion1Script_Switches, SPRITE_FACING_UP
+	end
+
+PokemonMansion1FSwitchText:
+	text "A secret switch!"
+
+	para "Press it?"
 	done
 
-BurglarLouisBeatenText:
-	text "Ayah!"
-	done
+PokemonMansion1FSwitchPressedText:
+	text "Who wouldn't?"
+	prompt
 
-PokemonMansion1FMewtwoStatueText:
-	text "A #mon statue…"
-
-	para "It looks very"
-	line "threatening."
-	done
-
-PokemonMansion1FFlowerPotText:
-	text "It's filled with"
-	line "soil and ashes…"
+PokemonMansion1FSwitchNotPressedText:
+	text "Not quite yet!"
 	done

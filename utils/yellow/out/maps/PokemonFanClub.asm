@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 c9819f05a808d2452643c7ca31ca6a7836642ea9 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 8 item(s); see utils/yellow/README.md
 PokemonFanClub_MapScriptHeader:
 	def_scene_scripts

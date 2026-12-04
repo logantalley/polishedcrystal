@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 9e31f6be5dad36e8288f0d851612715ff4bc6918 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 CeladonMansion1F_MapScriptHeader:
 	def_scene_scripts

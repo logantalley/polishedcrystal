@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 ab2089a637af9f54dd1af194b95c836ff5c06d50 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 VermilionPidgeyHouse_MapScriptHeader:
 	def_scene_scripts

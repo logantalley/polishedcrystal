@@ -1,123 +1,126 @@
+; yellow-import: generated sha1 3d6a4d5dec5d1ea5c8b5cab250eb0acc4f1ddcc1 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 BillsHouse_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
+	warp_event  2,  7, ROUTE_25, 1
+	warp_event  3,  7, ROUTE_25, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  6,  1, BGEVENT_READ, PokemonJournalBillScript
-	bg_event  7,  1, BGEVENT_READ, PokemonJournalBillScript
-	bg_event  5,  1, BGEVENT_JUMPTEXT, BillsHousePCText
+	bg_event  1,  4, BGEVENT_READ, BillsHouseHiddenBillsHousePCScript
 
 	def_object_events
-	object_event  2,  3, SPRITE_BILL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BillsHouseBillScript, EVENT_NEVER_MET_BILL
+	pokemon_event  6,  5, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, BillsHouseBillImNotAPokemonText, EVENT_TOGGLE_BILL_POKEMON
+	object_event  4,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, BillsHouseBillThankYouText, EVENT_TOGGLE_BILL_1
+	object_event  6,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, BillsHouseBillCheckOutMyRarePokemonText, EVENT_TOGGLE_BILL_2
 
-PokemonJournalBillScript:
-	setflag ENGINE_READ_BILL_JOURNAL
-	jumpthistext
+	object_const_def
+	const BILLSHOUSE_BILL_POKEMON
+	const BILLSHOUSE_BILL1
+	const BILLSHOUSE_BILL2
 
-	text "#mon Journal"
+; yellow: BillsHouse_Script also calls: BillsHouse_CheckMetBill
 
-	para "Special Feature:"
-	line "#Maniac Bill!"
+BillsHouseHiddenBillsHousePCScript:
+; TODO(yellow): hidden event BillsHousePC, SPRITE_FACING_UP
+	end
 
-	para "Bill invented the"
-	line "#mon Storage"
-	cont "System to hold his"
+BillsHouseBillImNotAPokemonText:
+	text "Hiya! I'm a"
+	line "#mon..."
+	cont "...No I'm not!"
 
-	para "own vast #mon"
-	line "collection."
+	para "Call me Bill!"
+	line "I'm a true blue"
+	cont "#Maniac! Hey!"
+	cont "What's with that"
+	cont "skeptical look?"
 
-	para "Apparently, the"
-	line "first one he"
+	para "I'm not joshing"
+	line "you, I screwed up"
+	cont "an experiment and"
+	cont "got combined with"
+	cont "a #mon!"
 
-	para "caught was an"
-	line "Abra."
+	para "So, how about it?"
+	line "Help me out here!"
 	done
 
-BillsHousePCText:
-	text "There's a spinning"
-	line "3D model of a"
-	cont "Porygon."
+BillsHouseBillThankYouText:
+	text "Bill: Yeehah!"
+	line "Thanks, bud! I"
+	cont "owe you one!"
+
+	para "So, did you come"
+	line "to see my #mon"
+	cont "collection?"
+	cont "You didn't?"
+	cont "That's a bummer."
+
+	para "I've got to thank"
+	line "you... Oh here,"
+	cont "maybe this'll do."
+	prompt
+
+BillsHouseBillCheckOutMyRarePokemonText:
+	text "Bill: Look, bud,"
+	line "just check out"
+	cont "some of my rare"
+	cont "#mon on my PC!"
 	done
 
-BillsHouseBillScript:
-	checkevent EVENT_BEAT_POKEMANIAC_BILL
-	iftrue_jumptextfaceplayer .AfterText
-	special SpecialBeastsCheck
-	iffalse_jumptextfaceplayer .IntroText
-	faceplayer
-	opentext
-	writetext .IntroText
-	waitbutton
-	writetext .SeenText
-	waitbutton
-	closetext
-	winlosstext .BeatenText, 0
-	loadtrainer BILL_T, 1
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_POKEMANIAC_BILL
-	jumpthistext
-
-.AfterText:
-	text "That was one rad"
-	line "battle!"
-
-	para "Any #Maniac"
-	line "would be thrilled"
-
-	para "to see what"
-	line "you've caught."
+BillsHouseBillDontLeaveText:
+	text "Whoa, don't go"
+	line "anywhere, wait!"
 	done
 
-.IntroText:
-	text "Bill: Eevee is"
-	line "such a fascinating"
-	cont "#mon."
-
-	para "Some say that the"
-	line "three legendary"
-
-	para "beasts of Johto"
-	line "were once three"
-
-	para "#mon that"
-	line "evolve from Eevee."
-
-	para "But that might be"
-	line "only a rumor."
-
-	para "Still, I'd sure"
-	line "love to see them…"
+BillsHouseBillUseSeparationSystemText:
+	text "When I'm in the"
+	line "Teleporter, go to"
+	cont "my PC and run the"
+	cont "Cell Separation"
+	cont "System!"
 	done
 
-.SeenText:
-	text "You caught all"
-	line "three of the"
-	cont "legendary beasts?"
+BillsHouseBillNoYouGottaHelpText:
+	text "No!? Come on, you"
+	line "gotta help a guy"
+	cont "in deep trouble!"
 
-	para "That's so cool,"
-	line "<PLAYER>!"
+	para "What do you say,"
+	line "chief? Please?"
+	cont "OK? All right!"
+	prompt
 
-	para "Do you think they"
-	line "were once related"
-	cont "to Eevee?"
+SSTicketReceivedText:
+	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
+	text "<PLAYER> received"
+	line "an @"
+	text_ram wStringBuffer1
+	text "!@"
+	text_end
 
-	para "Oh man, now I have"
-	line "to show you my"
-	cont "team!"
-
-	para "You can compare"
-	line "the three legends"
-
-	para "you battled to"
-	line "my own #mon!"
+SSTicketNoRoomText:
+	text "You've got too"
+	line "much stuff, bud!"
 	done
 
-.BeatenText:
-	text "Yeehah!"
+BillsHouseBillWhyDontYouGoInsteadOfMeText:
+	text "That cruise ship,"
+	line "S.S.Anne, is in"
+	cont "Vermilion City."
+	cont "Its passengers"
+	cont "are all trainers!"
+
+	para "They invited me"
+	line "to their party,"
+	cont "but I can't stand"
+	cont "fancy do's. Why"
+	cont "don't you go"
+	cont "instead of me?"
 	done

@@ -1,4 +1,5 @@
-; TODO(yellow): scripted — 8 item(s); see utils/yellow/README.md
+; yellow-import: generated sha1 4a8ab8a9aaedef07deaea7245b82e76faf7b01af (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 5 item(s); see utils/yellow/README.md
 MtMoonB2F_MapScriptHeader:
 	def_scene_scripts
 
@@ -19,9 +20,9 @@ MtMoonB2F_MapScriptHeader:
 	def_object_events
 	object_event 12,  8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MtMoonB2FSuperNerdScript, -1 ; trainer SUPER_NERD, MIGUEL
 	object_event  9,  3, SPRITE_JESSIE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, MtMoonB2FJessieJamesText, EVENT_TOGGLE_MT_MOON_B2F_JESSIE
-	object_event 15, 22, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MtMoonB2FRocket1Script, -1 ; trainer GRUNTM, GRUNTM_GREG
-	object_event 29, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MtMoonB2FRocket2Script, -1 ; trainer GRUNTM, GRUNTM_JOSH
-	object_event 29, 17, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MtMoonB2FRocket3Script, -1 ; trainer GRUNTM, GRUNTM_EDDIE
+	object_event 15, 22, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerMtMoonB2FRocket1, -1
+	object_event 29, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerMtMoonB2FRocket2, -1
+	object_event 29, 17, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerMtMoonB2FRocket3, -1
 	object_event  9,  4, SPRITE_JAMES, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, MtMoonB2FJessieJamesText, EVENT_TOGGLE_MT_MOON_B2F_JAMES
 	object_event 12,  6, SPRITE_ICE_BOULDER_FOSSILS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, MtMoonB2FDomeFossilYouWantText, EVENT_TOGGLE_MT_MOON_B2F_FOSSIL_1
 	object_event 13,  6, SPRITE_ICE_BOULDER_FOSSILS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, MtMoonB2FHelixFossilYouWantText, EVENT_TOGGLE_MT_MOON_B2F_FOSSIL_2
@@ -46,17 +47,62 @@ MtMoonB2FSuperNerdScript:
 ; TODO(yellow): scripted in Yellow (MtMoonB2FSuperNerdText): checks EVENT_BEAT_MT_MOON_EXIT_SUPER_NERD; checks EVENT_GOT_DOME_FOSSIL; text MtMoonB2fSuperNerdEachTakeOneText; text MtMoonB2FSuperNerdTheyreBothMineText; text MtMoonB2FSuperNerdOkIllShareText; call SaveEndBattleTextPo…
 	end
 
-MtMoonB2FRocket1Script:
-; TODO(yellow): scripted in Yellow (MtMoonB2FRocket1Text): code (no recognisable calls)
-	end
+GenericTrainerMtMoonB2FRocket1:
+	generictrainer GRUNTM, GRUNTM_GREG, EVENT_BEAT_MT_MOON_3_TRAINER_0, .SeenText, .BeatenText
 
-MtMoonB2FRocket2Script:
-; TODO(yellow): scripted in Yellow (MtMoonB2FRocket2Text): code (no recognisable calls)
-	end
+	text "Darn it all! My"
+	line "associates won't"
+	cont "stand for this!"
+	done
 
-MtMoonB2FRocket3Script:
-; TODO(yellow): scripted in Yellow (MtMoonB2FRocket3Text): code (no recognisable calls)
-	end
+.SeenText:
+	text "We, Team Rocket,"
+	line "are #mon"
+	cont "gangsters!"
+	done
+
+.BeatenText:
+	text "I blew"
+	line "it!"
+	done
+
+GenericTrainerMtMoonB2FRocket2:
+	generictrainer GRUNTM, GRUNTM_JOSH, EVENT_BEAT_MT_MOON_3_TRAINER_1, .SeenText, .BeatenText
+
+	text "If you find a"
+	line "fossil, give it"
+	cont "to me and scram!"
+	done
+
+.SeenText:
+	text "We're pulling a"
+	line "big job here!"
+	cont "Get lost, kid!"
+	done
+
+.BeatenText:
+	text "So, you"
+	line "are good."
+	done
+
+GenericTrainerMtMoonB2FRocket3:
+	generictrainer GRUNTM, GRUNTM_EDDIE, EVENT_BEAT_MT_MOON_3_TRAINER_2, .SeenText, .BeatenText
+
+	text "#mon lived"
+	line "here long before"
+	cont "people came."
+	done
+
+.SeenText:
+	text "Little kids"
+	line "should leave"
+	cont "grown-ups alone!"
+	done
+
+.BeatenText:
+	text "I'm"
+	line "steamed!"
+	done
 
 MtMoonB2FJessieJamesText:
 	text_end
@@ -141,54 +187,3 @@ MtMoonB2FSuperNerdThenThisIsMineText:
 	text "All right. Then"
 	line "this is mine!@"
 	text_end
-
-MtMoonB2FRocket2BattleText:
-	text "We, Team Rocket,"
-	line "are #mon"
-	cont "gangsters!"
-	done
-
-MtMoonB2FRocket2EndBattleText:
-	text "I blew"
-	line "it!"
-	prompt
-
-MtMoonB2FRocket2AfterBattleText:
-	text "Darn it all! My"
-	line "associates won't"
-	cont "stand for this!"
-	done
-
-MtMoonB2FRocket3BattleText:
-	text "We're pulling a"
-	line "big job here!"
-	cont "Get lost, kid!"
-	done
-
-MtMoonB2FRocket3EndBattleText:
-	text "So, you"
-	line "are good."
-	prompt
-
-MtMoonB2FRocket3AfterBattleText:
-	text "If you find a"
-	line "fossil, give it"
-	cont "to me and scram!"
-	done
-
-MtMoonB2FRocket4BattleText:
-	text "Little kids"
-	line "should leave"
-	cont "grown-ups alone!"
-	done
-
-MtMoonB2FRocket4EndBattleText:
-	text "I'm"
-	line "steamed!"
-	prompt
-
-MtMoonB2FRocket4AfterBattleText:
-	text "#mon lived"
-	line "here long before"
-	cont "people came."
-	done

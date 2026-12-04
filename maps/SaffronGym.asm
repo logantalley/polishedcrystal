@@ -1,342 +1,330 @@
+; yellow-import: generated sha1 975206911df502adf4355c70855a79a755011a65 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 SaffronGym_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  8, 17, SAFFRON_CITY, 2
-	warp_event  9, 17, SAFFRON_CITY, 2
-	warp_event 11, 14, SAFFRON_GYM, 18
-	warp_event 19, 14, SAFFRON_GYM, 19
-	warp_event 19, 10, SAFFRON_GYM, 20
-	warp_event  0, 10, SAFFRON_GYM, 21
-	warp_event  4,  2, SAFFRON_GYM, 22
-	warp_event 11,  4, SAFFRON_GYM, 23
-	warp_event  0, 14, SAFFRON_GYM, 24
-	warp_event 19,  2, SAFFRON_GYM, 25
-	warp_event 15, 16, SAFFRON_GYM, 26
-	warp_event  4, 16, SAFFRON_GYM, 27
-	warp_event  4,  8, SAFFRON_GYM, 28
-	warp_event  8,  2, SAFFRON_GYM, 29
-	warp_event 15,  8, SAFFRON_GYM, 30
-	warp_event 15,  4, SAFFRON_GYM, 31
-	warp_event  0,  4, SAFFRON_GYM, 32
-	warp_event 19, 16, SAFFRON_GYM, 3
-	warp_event 19,  8, SAFFRON_GYM, 4
-	warp_event  0,  8, SAFFRON_GYM, 5
-	warp_event  4,  4, SAFFRON_GYM, 6
-	warp_event 11,  2, SAFFRON_GYM, 7
-	warp_event  0, 16, SAFFRON_GYM, 8
-	warp_event 19,  4, SAFFRON_GYM, 9
-	warp_event 15, 14, SAFFRON_GYM, 10
-	warp_event  4, 14, SAFFRON_GYM, 11
-	warp_event  4, 10, SAFFRON_GYM, 12
-	warp_event  8,  4, SAFFRON_GYM, 13
-	warp_event 15, 10, SAFFRON_GYM, 14
-	warp_event 15,  2, SAFFRON_GYM, 15
-	warp_event  0,  2, SAFFRON_GYM, 16
-	warp_event 11, 10, SAFFRON_GYM, 17
-	warp_event  8, 10, SAFFRON_GYM, 3
+	warp_event  8, 17, SAFFRON_CITY, 3
+	warp_event  9, 17, SAFFRON_CITY, 3
+	warp_event  1,  3, SAFFRON_GYM, 23
+	warp_event  5,  3, SAFFRON_GYM, 16
+	warp_event  1,  5, SAFFRON_GYM, 19
+	warp_event  5,  5, SAFFRON_GYM, 9
+	warp_event  1,  9, SAFFRON_GYM, 28
+	warp_event  5,  9, SAFFRON_GYM, 17
+	warp_event  1, 11, SAFFRON_GYM, 6
+	warp_event  5, 11, SAFFRON_GYM, 14
+	warp_event  1, 15, SAFFRON_GYM, 24
+	warp_event  5, 15, SAFFRON_GYM, 31
+	warp_event  1, 17, SAFFRON_GYM, 18
+	warp_event  5, 17, SAFFRON_GYM, 10
+	warp_event  9,  3, SAFFRON_GYM, 27
+	warp_event 11,  3, SAFFRON_GYM, 4
+	warp_event  9,  5, SAFFRON_GYM, 8
+	warp_event 11,  5, SAFFRON_GYM, 13
+	warp_event 11, 11, SAFFRON_GYM, 5
+	warp_event 11, 15, SAFFRON_GYM, 32
+	warp_event 15,  3, SAFFRON_GYM, 25
+	warp_event 19,  3, SAFFRON_GYM, 29
+	warp_event 15,  5, SAFFRON_GYM, 3
+	warp_event 19,  5, SAFFRON_GYM, 11
+	warp_event 15,  9, SAFFRON_GYM, 21
+	warp_event 19,  9, SAFFRON_GYM, 30
+	warp_event 15, 11, SAFFRON_GYM, 15
+	warp_event 19, 11, SAFFRON_GYM, 7
+	warp_event 15, 15, SAFFRON_GYM, 22
+	warp_event 19, 15, SAFFRON_GYM, 26
+	warp_event 15, 17, SAFFRON_GYM, 12
+	warp_event 19, 17, SAFFRON_GYM, 20
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  8, 15, BGEVENT_READ, SaffronGymStatue
+	bg_event  9, 15, BGEVENT_READ, SaffronGymHiddenGymStatuesScript
 
 	def_object_events
-	object_event  9,  8, SPRITE_SABRINA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronGymSabrinaScript, -1
-	object_event  2,  3, SPRITE_GRANNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerMediumDoris, -1
-	object_event  9,  3, SPRITE_PSYCHIC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPsychicLeon, -1
-	object_event 17,  3, SPRITE_PSYCHIC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPsychicJared, -1
-	object_event  2,  9, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerHexManiacLuna, -1
-	object_event 17,  9, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerHexManiacNatalie, -1
-	object_event  2, 15, SPRITE_PSYCHIC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPsychicFranklin, -1
-	object_event 17, 15, SPRITE_GRANNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerMediumRebecca, -1
-	object_event  9, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronGymGuyScript, -1
+	object_event  9,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronGymSabrinaScript, -1 ; trainer SABRINA, 1
+	object_event 10,  1, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSaffronGymChanneler1, -1
+	object_event 17,  1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSaffronGymYoungster1, -1
+	object_event  3,  7, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSaffronGymChanneler2, -1
+	object_event 17,  7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSaffronGymYoungster2, -1
+	object_event  3, 13, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSaffronGymChanneler3, -1
+	object_event 17, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSaffronGymYoungster3, -1
+	object_event  3,  1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSaffronGymYoungster4, -1
+	object_event 10, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronGymGuideChampInMakingText, -1
+
+	object_const_def
+	const SAFFRONGYM_SABRINA
+	const SAFFRONGYM_CHANNELER1
+	const SAFFRONGYM_YOUNGSTER1
+	const SAFFRONGYM_CHANNELER2
+	const SAFFRONGYM_YOUNGSTER2
+	const SAFFRONGYM_CHANNELER3
+	const SAFFRONGYM_YOUNGSTER3
+	const SAFFRONGYM_YOUNGSTER4
+	const SAFFRONGYM_GYM_GUIDE
+
+; yellow: SaffronGym_Script also calls: .LoadNames
 
 SaffronGymSabrinaScript:
-	faceplayer
-	opentext
-	checkflag ENGINE_MARSHBADGE
-	iftruefwd .FightDone
-	writetext SabrinaIntroText
-	waitbutton
-	closetext
-	winlosstext SabrinaWinLossText, 0
-	loadtrainer SABRINA, 1
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_SABRINA
-	setevent EVENT_BEAT_MEDIUM_DORIS
-	setevent EVENT_BEAT_PSYCHIC_LEON
-	setevent EVENT_BEAT_PSYCHIC_JARED
-	setevent EVENT_BEAT_HEX_MANIAC_LUNA
-	setevent EVENT_BEAT_HEX_MANIAC_NATALIE
-	setevent EVENT_BEAT_PSYCHIC_FRANKLIN
-	setevent EVENT_BEAT_MEDIUM_REBECCA
-	opentext
-	givebadge MARSHBADGE
-.FightDone:
-	checkevent EVENT_GOT_TM29_PSYCHIC
-	iftrue_jumpopenedtext SabrinaFightDoneText
-	writetext SabrinaMarshBadgeText
-	promptbutton
-	verbosegivetmhm TM_PSYCHIC
-	setevent EVENT_GOT_TM29_PSYCHIC
-	jumpthisopenedtext
+; TODO(yellow): scripted in Yellow (SaffronGymSabrinaText): checks EVENT_BEAT_SABRINA; checks EVENT_GOT_TM46; call SaffronGymSabrinaReceiveTM46Script; call DisableWaitingAfterTextDisplay; text .PostBattleAdviceText; text .Text; text .ReceivedMarshBadgeText; call SaveEndBattleTex…
+	jumptext SaffronGymSabrinaText
 
-	text "TM29 is Psychic."
+GenericTrainerSaffronGymChanneler1:
+	generictrainer CHANNELER, JUNE, EVENT_BEAT_SAFFRON_GYM_TRAINER_0, .SeenText, .BeatenText
 
-	para "It may lower the"
-	line "target's Sp.Def."
+	text "In a battle of"
+	line "equals, the one"
+	cont "with the stronger"
+	cont "will wins!"
 
-	para "You will become a"
-	line "celebrated and"
-	cont "beloved Champion!"
+	para "If you wish"
+	line "to beat Sabrina,"
+	cont "focus on winning!"
 	done
 
-GenericTrainerMediumDoris:
-	generictrainer MEDIUM, DORIS, EVENT_BEAT_MEDIUM_DORIS, MediumDorisSeenText, MediumDorisBeatenText
-
-	text "Darn! I forgot"
-	line "that I predicted I"
-	cont "would lose to you."
+.SeenText:
+	text "Sabrina is younger"
+	line "than I, but I"
+	cont "respect her!"
 	done
 
-GenericTrainerPsychicLeon:
-	generictrainer PSYCHIC_T, LEON, EVENT_BEAT_PSYCHIC_LEON, PsychicLeonSeenText, PsychicLeonBeatenText
-
-	text "Sabrina's power is"
-	line "greater than mine!"
+.BeatenText:
+	text "Not"
+	line "good enough!"
 	done
 
-GenericTrainerPsychicJared:
-	generictrainer PSYCHIC_T, JARED, EVENT_BEAT_PSYCHIC_JARED, PsychicJaredSeenText, PsychicJaredBeatenText
+GenericTrainerSaffronGymYoungster1:
+	generictrainer PSYCHIC_T, LEON, EVENT_BEAT_SAFFRON_GYM_TRAINER_1, .SeenText, .BeatenText
 
-	text "Karate King, the"
-	line "master of the"
-
-	para "Fighting Dojo, was"
-	line "just destroyed by"
-	cont "Sabrina."
+	text "Psychic #mon"
+	line "fear only bugs!"
 	done
 
-GenericTrainerHexManiacLuna:
-	generictrainer HEX_MANIAC, LUNA, EVENT_BEAT_HEX_MANIAC_LUNA, HexManiacLunaSeenText, HexManiacLunaBeatenText
-
-	text "Alakazam is a pow-"
-	line "erful #mon,"
-
-	para "so Hex Maniacs use"
-	line "its name for"
-	cont "powerful spells."
+.SeenText:
+	text "Does our unseen"
+	line "power scare you?"
 	done
 
-GenericTrainerHexManiacNatalie:
-	generictrainer HEX_MANIAC, NATALIE, EVENT_BEAT_HEX_MANIAC_NATALIE, HexManiacNatalieSeenText, HexManiacNatalieBeatenText
-
-	text "Maybe I'm not cut"
-	line "out to be a Hex"
-	cont "Maniac…"
+.BeatenText:
+	text "I never"
+	line "foresaw this!"
 	done
 
-GenericTrainerPsychicFranklin:
-	generictrainer PSYCHIC_T, FRANKLIN, EVENT_BEAT_PSYCHIC_FRANKLIN, PsychicFranklinSeenText, PsychicFranklinBeatenText
+GenericTrainerSaffronGymChanneler2:
+	generictrainer CHANNELER, CHANNELER_KARA, EVENT_BEAT_SAFFRON_GYM_TRAINER_2, .SeenText, .BeatenText
 
-	text "You made your soul"
-	line "stronger, not just"
-	cont "your abilities."
+	text "I must teach"
+	line "better techniques"
+	cont "to my #mon!"
 	done
 
-GenericTrainerMediumRebecca:
-	generictrainer MEDIUM, REBECCA, EVENT_BEAT_MEDIUM_REBECCA, MediumRebeccaSeenText, MediumRebeccaBeatenText
+.SeenText:
+	text "#mon take on"
+	line "the appearance of"
+	cont "their trainers."
 
-	text "What is the source"
-	line "of your power?"
+	para "Your #mon must"
+	line "be tough, then!"
 	done
 
-SaffronGymGuyScript:
-	checkevent EVENT_BEAT_SABRINA
-	iftrue_jumptextfaceplayer SaffronGymGuyWinText
-	jumpthistextfaceplayer
+.BeatenText:
+	text "I knew"
+	line "it!"
+	done
 
-	text "Yo, Champ in"
+GenericTrainerSaffronGymYoungster2:
+	generictrainer PSYCHIC_T, JARED, EVENT_BEAT_SAFFRON_GYM_TRAINER_3, .SeenText, .BeatenText
+
+	text "Sabrina just wiped"
+	line "out the Karate"
+	cont "Master next door!"
+	done
+
+.SeenText:
+	text "You know that"
+	line "power alone isn't"
+	cont "enough!"
+	done
+
+.BeatenText:
+	text "I don't"
+	line "believe this!"
+	done
+
+GenericTrainerSaffronGymChanneler3:
+	generictrainer CHANNELER, LARA, EVENT_BEAT_SAFFRON_GYM_TRAINER_4, .SeenText, .BeatenText
+
+	text "I knew that this"
+	line "was going to take"
+	cont "place."
+	done
+
+.SeenText:
+	text "You and I, our"
+	line "#mon shall"
+	cont "fight!"
+	done
+
+.BeatenText:
+	text "I lost"
+	line "after all!"
+	done
+
+GenericTrainerSaffronGymYoungster3:
+	generictrainer PSYCHIC_T, FRANKLIN, EVENT_BEAT_SAFFRON_GYM_TRAINER_5, .SeenText, .BeatenText
+
+	text "There used to be"
+	line "2 #mon GYMs in"
+	cont "Saffron."
+
+	para "The Fighting Dojo"
+	line "next door lost"
+	cont "its Gym status"
+	cont "when we went and"
+	cont "creamed them!"
+	done
+
+.SeenText:
+	text "Sabrina is young,"
+	line "but she's also"
+	cont "our Leader!"
+
+	para "You won't reach"
+	line "her easily!"
+	done
+
+.BeatenText:
+	text "I lost"
+	line "my concentration!"
+	done
+
+GenericTrainerSaffronGymYoungster4:
+	generictrainer PSYCHIC_T, PSYCHIC_T_DAN, EVENT_BEAT_SAFFRON_GYM_TRAINER_6, .SeenText, .BeatenText
+
+	text "That's right! I"
+	line "used telepathy to"
+	cont "read your mind!"
+	done
+
+.SeenText:
+	text "Saffron #mon"
+	line "Gym is famous for"
+	cont "its psychics!"
+
+	para "You want to see"
+	line "Sabrina!"
+	cont "I can tell!"
+	done
+
+.BeatenText:
+	text "Arrrgh!"
+	done
+
+SaffronGymHiddenGymStatuesScript:
+; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
+	end
+
+SaffronGymSabrinaText:
+	text "I had a vision of"
+	line "your arrival!"
+
+	para "I have had psychic"
+	line "powers since I"
+	cont "was a child."
+
+	para "I first learned"
+	line "to bend spoons"
+	cont "with my mind."
+
+	para "I dislike fight-"
+	line "ing, but if you"
+	cont "wish, I will show"
+	cont "you my powers!"
+	done
+
+SaffronGymGuideChampInMakingText:
+	text "Yo! Champ in"
 	line "making!"
 
-	para "A trainer as"
-	line "skilled as you"
+	para "Sabrina's #mon"
+	line "use psychic power"
+	cont "instead of force!"
 
-	para "doesn't need to be"
-	line "told how to deal"
+	para "Fighting #mon"
+	line "are weak against"
+	cont "psychic #mon!"
 
-	para "with Psychic-type"
-	line "#mon, right?"
-
-	para "I expect great"
-	line "things from you!"
-
-	para "Good luck!"
+	para "They get creamed"
+	line "before they can"
+	cont "even aim a punch!"
 	done
 
-SaffronGymStatue:
-	gettrainername SABRINA, 1, STRING_BUFFER_4
-	checkflag ENGINE_MARSHBADGE
-	iftruefwd .Beaten
-	jumpstd gymstatue1
-.Beaten:
-	jumpstd gymstatue2
+SaffronGymSabrinaReceivedMarshBadgeText:
+	text "I'm"
+	line "shocked!"
+	cont "But, a loss is a"
+	cont "loss."
 
-SabrinaIntroText:
-	text "Sabrina: I knew"
-	line "you were coming…"
+	para "I admit I didn't"
+	line "work hard enough"
+	cont "to win!"
 
-	para "Three years ago I"
-	line "had a vision of"
-	cont "your arrival."
+	para "You earned the"
+	line "Marshbadge!@"
+	text_end
 
-	para "You're after my"
-	line "Badge."
-
-	para "I don't enjoy bat-"
-	line "tling, but it's my"
-
-	para "duty as a Leader"
-	line "to confer Badges"
-
-	para "on anyone who has"
-	line "proven themselves"
-	cont "worthy."
-
-	para "Since you wish it,"
-	line "I will show you my"
-	cont "psychic powers!"
+SaffronGymSabrinaPostBattleAdviceText:
+	text "Everyone has"
+	line "psychic power!"
+	cont "People just don't"
+	cont "realize it!"
 	done
 
-SabrinaWinLossText:
-	text "Sabrina: Your"
-	line "power…"
+SaffronGymSabrinaMarshBadgeInfoText:
+	text "The Marshbadge"
+	line "makes #mon up"
+	cont "to L70 obey you!"
 
-	para "It far exceeds"
-	line "what I foresaw…"
+	para "Stronger #mon"
+	line "will become wild,"
+	cont "ignoring your"
+	cont "orders in battle!"
 
-	para "Maybe it isn't"
-	line "possible to fully"
+	para "Just don't raise"
+	line "your #mon too"
+	cont "much!"
 
-	para "predict what the"
-	line "future holds…"
-
-	para "OK, you win. You"
-	line "earned yourself"
-if DEF(FAITHFUL)
-	cont "the Marsh Badge."
-else
-	cont "the Soul Badge."
-endc
+	para "Wait, please take"
+	line "this TM with you!"
 	done
 
-SabrinaMarshBadgeText:
-	text "Sabrina: I failed"
-	line "to accurately pre-"
+SaffronGymSabrinaReceivedTM46Text:
+	text "<PLAYER> received"
+	line "TM46!@"
+	text_end
 
-	para "dict your power."
-	line "That means your"
+TM46ExplanationText:
+	text ""
 
-	para "power is beyond my"
-	line "psychic ability."
-
-	para "You deserve this"
-	line "TM, too!"
+	para "TM46 is Psywave!"
+	line "It uses powerful"
+	cont "psychic waves to"
+	cont "inflict damage!"
 	done
 
-SabrinaFightDoneText:
-	text "Sabrina: Your love"
-	line "for your #mon"
-
-	para "overwhelmed my"
-	line "psychic power…"
-
-	para "The power of love,"
-	line "I think, is also a"
-
-	para "kind of psychic"
-	line "power…"
+SaffronGymSabrinaTM46NoRoomText:
+	text "Your pack is full"
+	line "of other items!"
 	done
 
-MediumDorisSeenText:
-	text "Fufufufu…"
-	line "I see it clearly."
+SaffronGymGuideBeatSabrinaText:
+	text "Psychic power,"
+	line "huh?"
 
-	para "I can see into"
-	line "your soul!"
-	done
-
-MediumDorisBeatenText:
-	text "Though I read you,"
-	line "I still lost…"
-	done
-
-PsychicLeonSeenText:
-	text "You cannot resist"
-	line "my psychic power!"
-	done
-
-PsychicLeonBeatenText:
-	text "My prediction was"
-	line "inaccurate…"
-	done
-
-PsychicJaredSeenText:
-	text "The Fighting Dojo"
-	line "next door was once"
-	cont "this city's Gym."
-	done
-
-PsychicJaredBeatenText:
-	text "I was no match…"
-	done
-
-HexManiacLunaSeenText:
-	text "Abra, Kadabra,"
-	line "Alakazam!"
-	done
-
-HexManiacLunaBeatenText:
-	text "My curse failed?"
-	done
-
-HexManiacNatalieSeenText:
-	text "Let us do battle!"
-	line "Mwahaha!"
-	done
-
-HexManiacNatalieBeatenText:
-	text "Mwaha--cough!"
-	done
-
-PsychicFranklinSeenText:
-	text "Psychic power is"
-	line "the power of your"
-	cont "soul."
-	done
-
-PsychicFranklinBeatenText:
-	text "Your soul has more"
-	line "power than mine!"
-	done
-
-MediumRebeccaSeenText:
-	text "The power of all"
-	line "those you defeated"
-	cont "comes to me!"
-	done
-
-MediumRebeccaBeatenText:
-	text "Strong…"
-	line "Far too strong…"
-	done
-
-
-SaffronGymGuyWinText:
-	text "That was another"
-	line "fantastic battle!"
+	para "If I had that,"
+	line "I'd make a bundle"
+	cont "at the slots!"
 	done

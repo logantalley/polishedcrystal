@@ -1,6 +1,6 @@
 {
  "counts": {
-  "ablk_files": 186,
+  "ablk_files": 184,
   "ablk_patched_maps": 145,
   "boulders": 25,
   "connections": 78,
@@ -10,34 +10,35 @@
   "event_flags_yellow": 522,
   "fish_groups": 24,
   "fish_maps": 31,
-  "generic_trainers": 254,
+  "generic_trainers": 305,
   "hidden_coins": 12,
   "hidden_items": 54,
   "hidden_pcs": 17,
   "item_balls": 108,
   "landmarks": 53,
-  "map_groups": 30,
-  "maps": 223,
+  "map_groups": 29,
+  "maps": 221,
   "mart_clerks": 13,
   "marts": 13,
   "mon_npcs": 45,
-  "npc_text": 257,
+  "npc_text": 255,
   "nurses": 12,
-  "script_only_texts": 709,
+  "scene_vars": 62,
+  "script_only_texts": 556,
   "signs": 163,
   "spawn_points": 14,
   "static_mons": 12,
   "text_issues": 51,
-  "texts": 1320,
+  "texts": 1165,
   "todo_bg_script": 37,
   "todo_coord_trigger": 41,
   "todo_cut_tree": 38,
   "todo_elevator": 3,
-  "todo_hidden_event": 132,
+  "todo_hidden_event": 128,
   "todo_map_script": 59,
   "todo_npc_script": 185,
   "todo_spinner": 3,
-  "todo_trainer_script": 75,
+  "todo_trainer_script": 24,
   "todo_water_warp": 2,
   "toggle_flags": 125,
   "trainers": 329,
@@ -86,14 +87,10 @@
   "maps/UndergroundPathNorthSouth.blk (UndergroundPathNorthSouth): 92 bytes, map is 4x24=96; padded with border block"
  ],
  "event_collisions_with_pc": [
-  "EVENT_BEAT_BLAINE",
   "EVENT_BEAT_BROCK",
   "EVENT_BEAT_ERIKA",
   "EVENT_BEAT_MISTY",
-  "EVENT_BEAT_SABRINA",
-  "EVENT_GOT_BICYCLE",
-  "EVENT_GOT_ITEMFINDER",
-  "EVENT_GOT_OLD_AMBER"
+  "EVENT_BEAT_SABRINA"
  ],
  "last_map_multi_source": {
   "SILPH_CO_11F warp 3": [],
@@ -651,18 +648,6 @@
     "hidden_event",
     "hidden (0,4)",
     "PrintBenchGuyText SPRITE_FACING_UP"
-   ]
-  ],
-  "Colosseum": [
-   [
-    "hidden_event",
-    "hidden (5,4)",
-    "CableClubRightGameboy ANY_FACING"
-   ],
-   [
-    "hidden_event",
-    "hidden (4,4)",
-    "CableClubLeftGameboy ANY_FACING"
    ]
   ],
   "CopycatsHouse1F": [
@@ -1262,63 +1247,11 @@
     "MrPsychicsHouseMrPsychicText: checks EVENT_GOT_TM29; text .YouWantedThisText; gives TM_PSYCHIC_M, 1; text .ReceivedTM29Text; sets EVENT_GOT_TM29; text .TM29NoRoomText; text .TM29ExplanationText; text _MrPsychicsHouseMrPsychicYouWantedThisText; text …"
    ]
   ],
-  "MtMoon1F": [
-   [
-    "trainer_script",
-    "MTMOON1F_HIKER",
-    "OPP_HIKER #1 (HIKER, MARCOS); MtMoon1FHikerText: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "MTMOON1F_YOUNGSTER1",
-    "OPP_YOUNGSTER #3 (YOUNGSTER, YOUNGSTER_ROBBY); MtMoon1FYoungster1Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "MTMOON1F_COOLTRAINER_F1",
-    "OPP_LASS #5 (LASS, MIRIAM); MtMoon1FCooltrainerF1Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "MTMOON1F_SUPER_NERD",
-    "OPP_SUPER_NERD #1 (SUPER_NERD, JOVAN); MtMoon1FSuperNerdText: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "MTMOON1F_COOLTRAINER_F2",
-    "OPP_LASS #6 (LASS, IRIS); MtMoon1FCooltrainerF2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "MTMOON1F_YOUNGSTER2",
-    "OPP_BUG_CATCHER #7 (BUG_CATCHER, JOEY); MtMoon1FYoungster2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "MTMOON1F_YOUNGSTER3",
-    "OPP_BUG_CATCHER #8 (BUG_CATCHER, DILLON); MtMoon1FYoungster3Text: code (no recognisable calls)"
-   ]
-  ],
   "MtMoonB2F": [
    [
     "trainer_script",
     "MTMOONB2F_SUPER_NERD",
     "OPP_SUPER_NERD #2 (SUPER_NERD, MIGUEL); MtMoonB2FSuperNerdText: checks EVENT_BEAT_MT_MOON_EXIT_SUPER_NERD; checks EVENT_GOT_DOME_FOSSIL; text MtMoonB2fSuperNerdEachTakeOneText; text MtMoonB2FSuperNerdTheyreBothMineText; text MtMoonB2FSuperNerdOkIllShareText; call SaveEndBattleTextPo…"
-   ],
-   [
-    "trainer_script",
-    "MTMOONB2F_ROCKET1",
-    "OPP_ROCKET #2 (GRUNTM, GRUNTM_GREG); MtMoonB2FRocket1Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "MTMOONB2F_ROCKET2",
-    "OPP_ROCKET #3 (GRUNTM, GRUNTM_JOSH); MtMoonB2FRocket2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "MTMOONB2F_ROCKET3",
-    "OPP_ROCKET #1 (GRUNTM, GRUNTM_EDDIE); MtMoonB2FRocket3Text: code (no recognisable calls)"
    ],
    [
     "npc_script",
@@ -1723,43 +1656,6 @@
     "DEFAULT0, DEFAULT1, DEFAULT2, DEFAULT3, DEFAULT4"
    ]
   ],
-  "RockTunnel1F": [
-   [
-    "trainer_script",
-    "ROCKTUNNEL1F_HIKER1",
-    "OPP_HIKER #12 (HIKER, SEAMUS); RockTunnel1FHiker1Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROCKTUNNEL1F_HIKER2",
-    "OPP_HIKER #13 (HIKER, HANK); RockTunnel1FHiker2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROCKTUNNEL1F_HIKER3",
-    "OPP_HIKER #14 (HIKER, IRA); RockTunnel1FHiker3Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROCKTUNNEL1F_SUPER_NERD",
-    "OPP_POKEMANIAC #7 (POKEMANIAC, POKEMANIAC_JACK); RockTunnel1FSuperNerdText: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROCKTUNNEL1F_COOLTRAINER_F1",
-    "OPP_JR_TRAINER_F #17 (JR_TRAINER_F, TINA); RockTunnel1FCooltrainerF1Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROCKTUNNEL1F_COOLTRAINER_F2",
-    "OPP_JR_TRAINER_F #18 (JR_TRAINER_F, UNA); RockTunnel1FCooltrainerF2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROCKTUNNEL1F_COOLTRAINER_F3",
-    "OPP_JR_TRAINER_F #19 (JR_TRAINER_F, VERA); RockTunnel1FCooltrainerF3Text: code (no recognisable calls)"
-   ]
-  ],
   "RockTunnelPokecenter": [
    [
     "npc_script",
@@ -1925,56 +1821,6 @@
   ],
   "Route15": [
    [
-    "trainer_script",
-    "ROUTE15_COOLTRAINER_F1",
-    "OPP_JR_TRAINER_F #20 (JR_TRAINER_F, JR_TRAINER_F_WENDY); Route15CooltrainerF1Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE15_COOLTRAINER_F2",
-    "OPP_JR_TRAINER_F #21 (JR_TRAINER_F, YOKO); Route15CooltrainerF2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE15_COOLTRAINER_M1",
-    "OPP_BIRD_KEEPER #6 (BIRD_KEEPER, BIRD_KEEPER_EDDIE); Route15CooltrainerM1Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE15_COOLTRAINER_M2",
-    "OPP_BIRD_KEEPER #7 (BIRD_KEEPER, BIRD_KEEPER_GREG); Route15CooltrainerM2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE15_BEAUTY1",
-    "OPP_BEAUTY #9 (BEAUTY, BEAUTY_KIM); Route15Beauty1Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE15_BEAUTY2",
-    "OPP_BEAUTY #10 (BEAUTY, LOLA); Route15Beauty2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE15_BIKER1",
-    "OPP_BIKER #3 (BIKER, BIKER_GENE); Route15Biker1Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE15_BIKER2",
-    "OPP_BIKER #4 (BIKER, BIKER_ANDY); Route15Biker2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE15_COOLTRAINER_F3",
-    "OPP_JR_TRAINER_F #22 (JR_TRAINER_F, ZOE); Route15CooltrainerF3Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE15_COOLTRAINER_F4",
-    "OPP_JR_TRAINER_F #23 (JR_TRAINER_F, JR_TRAINER_F_AMY); Route15CooltrainerF4Text: code (no recognisable calls)"
-   ],
-   [
     "cut_tree",
     "11 block(s)",
     "candidate cut-tree blocks (Yellow CutTreeBlockSwaps ids; most are scenery) at block coords (9,4) (10,4) (11,4) (15,4) (16,4) (17,4) (23,4) (24,4) (26,4) (27,4) (28,4); PC needs cuttree_event objects + cut block variants"
@@ -2096,58 +1942,6 @@
     "bg_script",
     "bg TEXT_ROUTE18GATE2F_RIGHT_BINOCULARS (6,2)",
     "Route18Gate2FRightBinocularsText: text .Text; jp GateUpstairsScript_PrintIfFacingUp; text _Route18Gate2FRightBinocularsText"
-   ]
-  ],
-  "Route19": [
-   [
-    "trainer_script",
-    "ROUTE19_COOLTRAINER_M1",
-    "OPP_SWIMMER #2 (SWIMMERM, TUCKER); Route19CooltrainerM1Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE19_COOLTRAINER_M2",
-    "OPP_SWIMMER #3 (SWIMMERM, JEROME); Route19CooltrainerM2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE19_SWIMMER1",
-    "OPP_SWIMMER #4 (SWIMMERM, HAROLD); Route19Swimmer1Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE19_SWIMMER2",
-    "OPP_SWIMMER #5 (SWIMMERM, SWIMMERM_PAUL); Route19Swimmer2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE19_SWIMMER3",
-    "OPP_SWIMMER #6 (SWIMMERM, SWIMMERM_QUINN); Route19Swimmer3Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE19_SWIMMER4",
-    "OPP_SWIMMER #7 (SWIMMERM, SWIMMERM_RAY); Route19Swimmer4Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE19_SWIMMER5",
-    "OPP_BEAUTY #12 (BEAUTY, NELL); Route19Swimmer5Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE19_SWIMMER6",
-    "OPP_BEAUTY #13 (BEAUTY, OPAL); Route19Swimmer6Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE19_SWIMMER7",
-    "OPP_SWIMMER #8 (SWIMMERM, SWIMMERM_REED); Route19Swimmer7Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE19_SWIMMER8",
-    "OPP_BEAUTY #14 (BEAUTY, PEG); Route19Swimmer8Text: code (no recognisable calls)"
    ]
   ],
   "Route2": [
@@ -2416,51 +2210,6 @@
    ]
   ],
   "Route9": [
-   [
-    "trainer_script",
-    "ROUTE9_COOLTRAINER_F1",
-    "OPP_JR_TRAINER_F #5 (JR_TRAINER_F, JR_TRAINER_F_IRIS); Route9CooltrainerF1Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE9_COOLTRAINER_M1",
-    "OPP_YOUNGSTER #14 (YOUNGSTER, DREW); Route9AJText: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE9_COOLTRAINER_M2",
-    "OPP_JR_TRAINER_M #8 (JR_TRAINER_M, JR_TRAINER_M_DEREK); Route9CooltrainerM2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE9_COOLTRAINER_F2",
-    "OPP_JR_TRAINER_F #6 (JR_TRAINER_F, RELI); Route9CooltrainerF2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE9_HIKER1",
-    "OPP_HIKER #11 (HIKER, EOIN); Route9Hiker1Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE9_HIKER2",
-    "OPP_HIKER #6 (HIKER, CLARKE); Route9Hiker2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE9_YOUNGSTER1",
-    "OPP_BUG_CATCHER #13 (BUG_CATCHER, RICK); Route9Youngster1Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE9_HIKER3",
-    "OPP_HIKER #5 (HIKER, HIKER_DREW); Route9Hiker3Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "ROUTE9_YOUNGSTER2",
-    "OPP_BUG_CATCHER #14 (BUG_CATCHER, BUG_CATCHER_DOUG); Route9Youngster2Text: code (no recognisable calls)"
-   ],
    [
     "cut_tree",
     "35 block(s)",
@@ -2875,18 +2624,6 @@
     "SummerBeachHousePrinterText: text .SummerBeachHousePrinterText2; text .SummerBeachHousePrinterText3; yes/no; jp SummerBeachHousePrintHighScoreScript; call SaveScreenTilesToBuffer2; callfar Printer_PrepareSurfingMinigameHighScoreTileMap; call WaitFo…"
    ]
   ],
-  "TradeCenter": [
-   [
-    "hidden_event",
-    "hidden (5,4)",
-    "CableClubRightGameboy ANY_FACING"
-   ],
-   [
-    "hidden_event",
-    "hidden (4,4)",
-    "CableClubLeftGameboy ANY_FACING"
-   ]
-  ],
   "UndergroundPathRoute5": [
    [
     "npc_script",
@@ -3148,31 +2885,6 @@
    ]
   ],
   "ViridianForest": [
-   [
-    "trainer_script",
-    "VIRIDIANFOREST_YOUNGSTER2",
-    "OPP_BUG_CATCHER #1 (BUG_CATCHER, BUG_CATCHER_TROY); ViridianForestYoungster2Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "VIRIDIANFOREST_YOUNGSTER3",
-    "OPP_BUG_CATCHER #2 (BUG_CATCHER, VERN); ViridianForestYoungster3Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "VIRIDIANFOREST_YOUNGSTER4",
-    "OPP_BUG_CATCHER #3 (BUG_CATCHER, WYATT); ViridianForestYoungster4Text: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "VIRIDIANFOREST_COOLTRAINER_F",
-    "OPP_LASS #19 (LASS, ROSE); ViridianForestCooltrainerFText: code (no recognisable calls)"
-   ],
-   [
-    "trainer_script",
-    "VIRIDIANFOREST_YOUNGSTER5",
-    "OPP_BUG_CATCHER #15 (BUG_CATCHER, SAMMY); ViridianForestYoungster5Text: code (no recognisable calls)"
-   ],
    [
     "bg_script",
     "bg TEXT_VIRIDIANFOREST_TRAINER_TIPS1 (24,40)",

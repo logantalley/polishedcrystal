@@ -1,98 +1,142 @@
+; yellow-import: generated sha1 9b859ee84523b2408080ae0d59328e651c16a049 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 SilphCo2F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event 13,  0, SILPH_CO_1F, 3
-	warp_event 11,  0, SILPH_CO_3F, 1
+	warp_event 24,  0, SILPH_CO_1F, 3
+	warp_event 26,  0, SILPH_CO_3F, 1
+	warp_event 20,  0, SILPH_CO_ELEVATOR, 1
+	warp_event  3,  3, SILPH_CO_3F, 7
+	warp_event 13,  3, SILPH_CO_8F, 5
+	warp_event 27, 15, SILPH_CO_8F, 6
+	warp_event  9, 15, SILPH_CO_6F, 5
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  8,  0, BGEVENT_JUMPTEXT, SilphCoElevatorText
-	bg_event  2,  3, BGEVENT_JUMPTEXT, SilphCo2FDeptSignText
-	bg_event  9,  3, BGEVENT_JUMPTEXT, SilphCo2FDeptSignText
-	bg_event  1,  1, BGEVENT_JUMPTEXT, SilphCo2FPrinterText
-	bg_event 14,  5, BGEVENT_JUMPSTD, difficultbookshelf
-	bg_event 15,  5, BGEVENT_JUMPSTD, difficultbookshelf
 
 	def_object_events
-	object_event  6,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo2FScientist1Text, -1
-	object_event 12,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo2FScientist2Text, -1
-	object_event  3,  6, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo2FEmployee1Script, -1
-	object_event 12,  9, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo2FSilphEmployee2Text, -1
+	object_event 10,  1, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo2FSilphWorkerFPleaseTakeThisText, EVENT_TOGGLE_SILPH_CO_2F_1
+	object_event  5, 12, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo2FScientist1, EVENT_TOGGLE_SILPH_CO_2F_2
+	object_event 24, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSilphCo2FScientist2, EVENT_TOGGLE_SILPH_CO_2F_3
+	object_event 16, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo2FRocket1, EVENT_TOGGLE_SILPH_CO_2F_4
+	object_event 24,  7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo2FRocket2, EVENT_TOGGLE_SILPH_CO_2F_5
 
-SilphCo2FEmployee1Script:
-	faceplayer
-	opentext
-	checkevent EVENT_GOT_UPGRADE
-	iftruefwd .GaveUpgrade
-	writetext .Text1
-	promptbutton
-	verbosegiveitem UPGRADE, iffalsefwd .NoRoomForUpgrade
-	setevent EVENT_GOT_UPGRADE
-.GaveUpgrade:
-	writetext .Text2
-	waitbutton
-.NoRoomForUpgrade:
-	endtext
+	object_const_def
+	const SILPHCO2F_SILPH_WORKER_F
+	const SILPHCO2F_SCIENTIST1
+	const SILPHCO2F_SCIENTIST2
+	const SILPHCO2F_ROCKET1
+	const SILPHCO2F_ROCKET2
 
-.Text1:
-	text "You traveled here"
-	line "from Johto?"
+; yellow: SilphCo2F_Script also calls: SilphCo2FGateCallbackScript
 
-	para "Since you came"
-	line "such a long way,"
+GenericTrainerSilphCo2FScientist1:
+	generictrainer SCIENTIST, SCIENTIST_IKE, EVENT_BEAT_SILPH_CO_2F_TRAINER_0, .SeenText, .BeatenText
 
-	para "have this neat"
-	line "little souvenir."
+	text "I work for both"
+	line "Silph and Team"
+	cont "Rocket!"
 	done
 
-.Text2:
-	text "It's Silph Co.'s"
-	line "latest product."
-
-	para "It's not for sale"
-	line "anywhere yet."
+.SeenText:
+	text "Help! I'm a Silph"
+	line "employee."
 	done
 
-SilphCo2FSilphEmployee2Text:
-	text "We used to use"
-	line "teleporters to get"
-
-	para "around, but they"
-	line "were disabled."
-
-	para "Good thing I'm on"
-	line "the second floor!"
+.BeatenText:
+	text "How"
+	line "did you know I"
+	cont "was a Rocket?"
 	done
 
-SilphCo2FScientist1Text:
-	text "We're always work-"
-	line "ing on new TMs."
+GenericTrainerSilphCo2FScientist2:
+	generictrainer SCIENTIST, SCIENTIST_JUDE, EVENT_BEAT_SILPH_CO_2F_TRAINER_1, .SeenText, .BeatenText
 
-	para "Some have been"
-	line "discontinued, but"
-
-	para "others are so pop-"
-	line "ular that they"
-
-	para "haven't changed in"
-	line "over 30 years!"
+	text "Can you solve the"
+	line "maze in here?"
 	done
 
-SilphCo2FScientist2Text:
-	text "I'm coding! Don't"
-	line "break my concen-"
-	cont "tration!"
+.SeenText:
+	text "It's off limits"
+	line "here! Go home!"
 	done
 
-SilphCo2FDeptSignText:
-	text "Silph Co. 2F"
-	line "Software Dev."
+.BeatenText:
+	text "You're"
+	line "good."
 	done
 
-SilphCo2FPrinterText:
-	text "It's a printer."
+GenericTrainerSilphCo2FRocket1:
+	generictrainer GRUNTM, JACK, EVENT_BEAT_SILPH_CO_2F_TRAINER_2, .SeenText, .BeatenText
+
+	text "Diamond-shaped"
+	line "tiles are"
+	cont "teleport blocks!"
+
+	para "They're hi-tech"
+	line "transporters!"
+	done
+
+.SeenText:
+	text "No kids are"
+	line "allowed in here!"
+	done
+
+.BeatenText:
+	text "Tough!"
+	done
+
+GenericTrainerSilphCo2FRocket2:
+	generictrainer GRUNTM, JEFF, EVENT_BEAT_SILPH_CO_2F_TRAINER_3, .SeenText, .BeatenText
+
+	text "Silph Co. will"
+	line "be merged with"
+	cont "Team Rocket!"
+	done
+
+.SeenText:
+	text "Hey kid! What are"
+	line "you doing here?"
+	done
+
+.BeatenText:
+	text "I goofed!"
+	done
+
+SilphCo2FSilphWorkerFPleaseTakeThisText:
+	text "Eeek!"
+	line "No! Stop! Help!"
+
+	para "Oh, you're not"
+	line "with Team Rocket."
+	cont "I thought..."
+	cont "I'm sorry. Here,"
+	cont "please take this!"
+	prompt
+
+SilphCo2FSilphWorkerFReceivedTM36Text:
+	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
+	text "<PLAYER> got"
+	line "@"
+	text_ram wStringBuffer1
+	text "!@"
+	text_end
+
+SilphCo2FSilphWorkerFTM36ExplanationText:
+	text "TM36 is"
+	line "Selfdestruct!"
+
+	para "It's powerful, but"
+	line "the #mon that"
+	cont "uses it faints!"
+	cont "Be careful."
+	done
+
+SilphCo2FSilphWorkerFTM36NoRoomText:
+	text "You don't have any"
+	line "room for this."
 	done

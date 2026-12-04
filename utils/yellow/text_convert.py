@@ -50,6 +50,18 @@ RAM_MAP = {
     'wEnemyMonNickname': 'wEnemyMonNickname',
 }
 
+# PC RAM labels (set by the importer); text_decimal/text_bcd on a Yellow
+# label PC lacks reads wStringBuffer2 instead (flagged TODO).
+PC_RAM_LABELS = None
+
+
+def pc_ram(lab):
+    lab = RAM_MAP.get(lab, lab)
+    if PC_RAM_LABELS is not None and lab not in PC_RAM_LABELS:
+        return 'wStringBuffer2'
+    return lab
+
+
 # words left in caps by the recaser
 KEEP_CAPS = {
     'PC', 'TM', 'HM', 'HP', 'PP', 'OK', 'TV', 'ID', 'EXP', 'KO', 'SNES', 'NES',
@@ -161,12 +173,12 @@ def tokenize(body, resolve_far, res=None, depth=0):
                 res.issues.append(f'text_ram {lab} -> {pc} (verify)')
         elif cmd == 'text_decimal':
             a = split_args(args)
-            pc = RAM_MAP.get(a[0], a[0])
+            pc = pc_ram(a[0])
             toks.append(['text_decimal', f'{pc}, {a[1]}, {a[2]}'])
             res.issues.append(f'text_decimal {a[0]} (verify RAM label)')
         elif cmd == 'text_bcd':
             a = split_args(args)
-            toks.append(['text_decimal', f'{a[0]}, 3, 6'])
+            toks.append(['text_decimal', f'{pc_ram(a[0])}, 3, 6'])
             res.issues.append(f'text_bcd {args} -> text_decimal placeholder (rewrite)')
         elif cmd in ('text_promptbutton', 'text_waitbutton'):
             toks.append(['text_promptbutton', ''])

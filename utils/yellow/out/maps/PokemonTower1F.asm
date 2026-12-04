@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 5a7e45928600b135007fcc091705adb1edb09114 (edit freely; any edit keeps --apply from overwriting it)
 PokemonTower1F_MapScriptHeader:
 	def_scene_scripts
 

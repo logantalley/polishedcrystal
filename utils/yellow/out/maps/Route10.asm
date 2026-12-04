@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 ab9a8092a5294548bef18bc22b3979b717c94d2a (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route10_MapScriptHeader:
 	def_scene_scripts

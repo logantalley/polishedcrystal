@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 02e383dcb190dd2e33b089376d7e8a3d1cd20c76 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 MtMoonPokecenter_MapScriptHeader:
 	def_scene_scripts

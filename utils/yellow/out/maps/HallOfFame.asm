@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 85c11d2d2ef03d608a1f93c4a3d1289c5089b750 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 HallOfFame_MapScriptHeader:
 	def_scene_scripts

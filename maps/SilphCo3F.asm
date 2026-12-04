@@ -1,128 +1,87 @@
+; yellow-import: generated sha1 4f50fc0198f4fb7eb63a49ed14b5394247835a45 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 SilphCo3F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event 11,  0, SILPH_CO_2F, 2
+	warp_event 26,  0, SILPH_CO_2F, 2
+	warp_event 24,  0, SILPH_CO_4F, 1
+	warp_event 20,  0, SILPH_CO_ELEVATOR, 1
+	warp_event 23, 11, SILPH_CO_3F, 10
+	warp_event  3,  3, SILPH_CO_5F, 6
+	warp_event  3, 15, SILPH_CO_5F, 7
+	warp_event 27,  3, SILPH_CO_2F, 4
+	warp_event  3, 11, SILPH_CO_9F, 4
+	warp_event 11, 11, SILPH_CO_7F, 5
+	warp_event 27, 15, SILPH_CO_3F, 4
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  8,  0, BGEVENT_JUMPTEXT, SilphCoElevatorText
-	bg_event  4,  3, BGEVENT_JUMPTEXT, SilphCo3FDeptSignText
-	bg_event 10,  3, BGEVENT_JUMPTEXT, SilphCo3FDeptSignText
-	bg_event  0,  5, BGEVENT_JUMPTEXT, SilphCo3FPhotoText
-	bg_event  1,  5, BGEVENT_JUMPSTD, difficultbookshelf
-	bg_event  5,  0, BGEVENT_JUMPSTD, difficultbookshelf
 
 	def_object_events
-	object_event 10,  7, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo3FSilphEmployeeScript, -1
-	object_event  2,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FScientist1Text, -1
-	object_event  9,  9, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FScientist2Text, -1
-	object_event 14,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, pokemart, MARTTYPE_SILPH, MART_SILPH_CO, -1
-	object_event 13,  1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FOfficerText, -1
-	object_event  7,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FGentlemanText, -1
+	object_event 24,  8, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FSilphWorkerMWhatShouldIDoText, -1
+	object_event 20,  7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSilphCo3FRocket, EVENT_TOGGLE_SILPH_CO_3F_1
+	object_event  7,  9, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo3FScientist, EVENT_TOGGLE_SILPH_CO_3F_2
+	itemball_event  8,  5, HYPER_POTION, 1, EVENT_SILPH_CO_3F_HYPER_POTION
 
-SilphCo3FSilphEmployeeScript:
-	checkevent EVENT_GOT_CHERISH_BALL_FROM_SAFFRON
-	iftrue_jumptextfaceplayer .Text2
-	faceplayer
-	opentext
-	writetext .Text1
-	promptbutton
-	verbosegiveitem CHERISH_BALL, iffalse_endtext
-	setevent EVENT_GOT_CHERISH_BALL_FROM_SAFFRON
-	jumpthisopenedtext
+	object_const_def
+	const SILPHCO3F_SILPH_WORKER_M
+	const SILPHCO3F_ROCKET
+	const SILPHCO3F_SCIENTIST
+	const SILPHCO3F_HYPER_POTION
 
-.Text2:
-	text "That's a very"
-	line "rare type of"
-	cont "# Ball."
+; yellow: SilphCo3F_Script also calls: SilphCo3FGateCallbackScript
 
-	para "Don't waste it!"
+GenericTrainerSilphCo3FRocket:
+	generictrainer GRUNTM, KIRK, EVENT_BEAT_SILPH_CO_3F_TRAINER_0, .SeenText, .BeatenText
+
+	text "A hint? You can"
+	line "open doors with a"
+	cont "Card Key!"
 	done
 
-.Text1:
-	text "I'm from a family"
-	line "of # Ball"
-	cont "creators."
-
-	para "My father Kurt is"
-	line "teaching my daugh-"
-	cont "ter how to make"
-
-	para "Apricorn Balls"
-	line "while I'm busy"
-	cont "working here."
-
-	para "You helped them"
-	line "out in Azalea"
-	cont "Town? Great!"
-
-	para "I'm glad my Maizie"
-	line "is doing well."
-
-	para "Take this as a"
-	line "thank-you!"
+.SeenText:
+	text "Quit messing with"
+	line "us, kid!"
 	done
 
-SilphCo3FScientist1Text:
-	text "Silph just entered"
-	line "a partnership with"
-	cont "Devon Corp."
-
-	para "We licensed some"
-	line "of each others'"
-	cont "products."
+.BeatenText:
+	text "I give"
+	line "up!"
 	done
 
-SilphCo3FScientist2Text:
-	text "# Balls work on"
-	line "the same principle"
+GenericTrainerSilphCo3FScientist:
+	generictrainer SCIENTIST, SCIENTIST_KYLE, EVENT_BEAT_SILPH_CO_3F_TRAINER_1, .SeenText, .BeatenText
 
-	para "as the PC Storage"
-	line "System."
+	text "Humph..."
 
-	para "#mon are con-"
-	line "verted into"
-	cont "digital data and"
-
-	para "reformed in a"
-	line "new location."
+	para "Team Rocket said"
+	line "that if I helped"
+	cont "them, they'd let"
+	cont "me study #mon!"
 	done
 
-SilphCo3FOfficerText:
-	text "I can't let you on"
-	line "the upper floors,"
-
-	para "even if you are"
-	line "trustworthy."
-
-	para "Sorry, but those"
-	line "are the rules."
+.SeenText:
+	text "I support Team"
+	line "Rocket more than"
+	cont "I support Silph!"
 	done
 
-SilphCo3FGentlemanText:
-	text "I'm visiting from"
-	line "Devon Corporation."
-
-	para "We are working to-"
-	line "gether to advance"
-
-	para "# Ball techno-"
-	line "logy even further!"
+.BeatenText:
+	text "You"
+	line "really got me!"
 	done
 
-SilphCo3FDeptSignText:
-	text "Silph Co. 3F"
-	line "# Ball Tech"
+SilphCo3FSilphWorkerMWhatShouldIDoText:
+	text "I work for Silph."
+	line "What should I do?"
 	done
 
-SilphCo3FPhotoText:
-	text "It's a photo of"
-	line "Silph's Chief."
-
-	para "He looks upset"
-	line "about something."
+SilphCo3FSilphWorkerMYouSavedUsText:
+	text "<PLAYER>! You and"
+	line "your #mon"
+	cont "saved us!"
 	done

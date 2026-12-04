@@ -1,171 +1,137 @@
+; yellow-import: generated sha1 650d02c0a96b97f7216179eecf6c7fe33a0910f0 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 5 item(s); see utils/yellow/README.md
 Route22_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  4,  4, POKEMON_LEAGUE_GATE, 1
-	warp_event  4,  5, POKEMON_LEAGUE_GATE, 2
+	warp_event  8,  5, ROUTE_22_GATE, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  7,  7, BGEVENT_JUMPTEXT, VictoryRoadEntranceSignText
-	bg_event 23, 11, BGEVENT_JUMPTEXT, Route22AdvancedTipsSignText
+	bg_event  7, 11, BGEVENT_JUMPTEXT, Route22PokemonLeagueSignText
 
 	def_object_events
-	object_event 20, 11, SPRITE_KUKUI, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, KukuiScript, -1
-	object_event 28,  2, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route22CooltrainerfText, -1
+	object_event 25,  5, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route22Rival1TodoText, EVENT_TOGGLE_ROUTE_22_RIVAL_1
+	object_event 25,  5, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route22Rival2TodoText, EVENT_TOGGLE_ROUTE_22_RIVAL_2
 
 	object_const_def
-	const ROUTE22_KUKUI
+	const ROUTE22_RIVAL1
+	const ROUTE22_RIVAL2
 
-KukuiScript:
-	checkevent EVENT_BEAT_KUKUI
-	iftrue_jumptextfaceplayer .AfterText
-	faceplayer
-	opentext
-	checkevent EVENT_INTRODUCED_KUKUI
-	iftruefwd .Introduced
-	writetext .IntroText
-	sjumpfwd .Question
-.Introduced
-	writetext .RematchText
-.Question
-	yesorno
-	iffalse_jumpopenedtext .RefusedText
-	writetext .SeenText
-	waitbutton
-	closetext
-	setevent EVENT_INTRODUCED_KUKUI
-	winlosstext .BeatenText, 0
-	setlasttalked ROUTE22_KUKUI
-	checkevent EVENT_BEAT_ELITE_FOUR_AGAIN
-	iftruefwd .Rematch
-	loadtrainer KUKUI, 1
-	sjumpfwd .StartBattle
-.Rematch
-	loadtrainer KUKUI, 2
-.StartBattle
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_KUKUI
-	jumpthistext
-
-.AfterText:
-	text "Amazing! I went"
-	line "right at you, and"
-	cont "you still won!"
-
-	para "No wonder you're"
-	line "the Champion!"
-
-	para "I need to train"
-	line "harder before I'm"
-
-	para "ready for the"
-	line "League."
-
-	para "And when I do,"
-	line "I'll battle you"
-	cont "again! Woo!"
+Route22Rival1TodoText:
+	; TODO(yellow): placeholder; farcall Route22PrintRival1Text; checks EVENT_BEAT_ROUTE22_RIVAL_1ST_BATTLE
+	text "…"
 	done
 
-.IntroText:
-	text "Hey there!"
-	line "The name's Kukui."
-
-	para "So, you go by"
-	line "<PLAYER>? 10-4,"
-	cont "good buddy!"
-
-	para "I'm from the far-"
-	line "off region of"
-	cont "Alola!"
-
-	para "But we don't have a"
-	line "#mon League, so"
-
-	para "I came to Kanto to"
-	line "battle the Elite"
-	cont "Four here, yeah!"
-
-	para "Huh? You're the"
-	line "new Champion?"
-
-	para "Woo, no wonder you"
-	line "look so stylin'!"
-
-	para "My team and I feel"
-	line "ready. How about"
-
-	para "we skip the League"
-	line "and challenge you"
-	cont "right now?"
+Route22Rival2TodoText:
+	; TODO(yellow): placeholder; farcall Route22PrintRival2Text; checks EVENT_BEAT_ROUTE22_RIVAL_2ND_BATTLE
+	text "…"
 	done
 
-.RematchText:
-	text "Hey there,"
+Route22PokemonLeagueSignText:
+	text "#mon League"
+	line "Front Gate"
+	done
+
+Route22Rival1DefeatedText:
+	text "Awww!"
+	line "You just lucked"
+	cont "out!"
+	prompt
+
+Route22Rival1VictoryText:
+	text "<RIVAL>: What?"
+	line "Why do I have 2"
+	cont "#mon?"
+
+	para "You should catch"
+	cont "some more too!"
+	prompt
+
+Route22Rival2DefeatedText:
+	text "What!?"
+
+	para "I was just"
+	line "careless!"
+	prompt
+
+Route22Rival2VictoryText:
+	text "<RIVAL>: Hahaha!"
+	line "<PLAYER>! That's"
+	cont "your best? You're"
+	cont "nowhere near as"
+	cont "good as me, pal!"
+
+	para "Go train some"
+	line "more! You loser!"
+	prompt
+
+Route22RivalBeforeBattleText1:
+	text "<RIVAL>: Hey!"
 	line "<PLAYER>!"
 
-	para "I've been training"
-	line "hard since our"
-	cont "last battle, yeah!"
+	para "You're going to"
+	line "#mon League?"
 
-	para "You look like you"
-	line "got stronger too!"
+	para "Forget it! You"
+	line "probably don't"
+	cont "have any BADGEs!"
 
-	para "Say, how about a"
-	line "rematch?"
+	para "The guard won't"
+	line "let you through!"
+
+	para "By the way, did"
+	line "your #mon"
+	cont "get any stronger?"
 	done
 
-.SeenText:
-	text "Let's have a battle"
-	line "worthy of this"
-	cont "moment!"
+Route22RivalAfterBattleText1:
+	text "I heard #mon"
+	line "League has many"
+	cont "tough trainers!"
+
+	para "I have to figure"
+	line "out how to get"
+	cont "past them!"
+
+	para "You should quit"
+	line "dawdling and get"
+	cont "a move on!"
 	done
 
-.BeatenText:
-	text "I couldn't win"
-	line "even though I"
-	cont "went all out…"
+Route22RivalBeforeBattleText2:
+	text "<RIVAL>: What?"
+	line "<PLAYER>! What a"
+	cont "surprise to see"
+	cont "you here!"
+
+	para "So you're going to"
+	line "#mon League?"
+
+	para "You collected all"
+	line "the BADGEs too?"
+	cont "That's cool!"
+
+	para "Then I'll whip"
+	line "you, <PLAYER>, as"
+	cont "a warmup for"
+	cont "#mon League!"
+
+	para "Come on!"
 	done
 
-.RefusedText:
-	text "Totally focused on"
-	line "your own quest,"
-	cont "yeah?"
+Route22RivalAfterBattleText2:
+	text "That loosened me"
+	line "up! I'm ready for"
+	cont "#mon League!"
 
-	para "I respect that!"
-	done
+	para "<PLAYER>, you need"
+	line "more practice!"
 
-Route22CooltrainerfText:
-	text "The name “Kanto”"
-	line "means “east of the"
-	cont "barrier.”"
-
-	para "I suppose the"
-	line "barrier must be"
-	cont "Mt.Silver."
-	done
-
-VictoryRoadEntranceSignText:
-	text "Route 22"
-
-	para "#mon League"
-	line "Reception Gate"
-	done
-
-Route22AdvancedTipsSignText:
-	text "Advanced Tips!"
-
-	para "Starting a New"
-	line "Game+ will keep"
-
-	para "your previous"
-	line "game's money,"
-	cont "Battle Points, and"
-
-	para "any #mon stored"
-	line "in the PC!"
+	para "But hey, you know"
+	line "that! I'm out of"
+	cont "here. Smell ya!"
 	done

@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 b047c1ecb80942b2562c55e125223898e04042d0 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 LavenderTown_MapScriptHeader:
 	def_scene_scripts

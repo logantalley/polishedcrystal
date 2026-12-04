@@ -1,224 +1,215 @@
+; yellow-import: generated sha1 67295d1be4684b8ffd10be18d05d9a1205d32e33 (edit freely; any edit keeps --apply from overwriting it)
 Route19_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
-	callback MAPCALLBACK_NEWMAP, Route19ClearSmashRocks
-	callback MAPCALLBACK_TILES, Route19ClearRocks
 
 	def_warp_events
-	warp_event  7,  1, ROUTE_19_FUCHSIA_GATE, 3
-	warp_event  5, 13, ROUTE_19_BEACH_HOUSE, 1
+	warp_event  5,  9, SUMMER_BEACH_HOUSE, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 11, 15, BGEVENT_JUMPTEXT, Route19SignText
-	bg_event 11, -1, BGEVENT_JUMPTEXT, CarefulSwimmingSignText
-	bg_event  5,  3, BGEVENT_ITEM + REVIVE, EVENT_ROUTE_19_HIDDEN_REVIVE
-	bg_event  3, 11, BGEVENT_ITEM + MAX_REVIVE, EVENT_ROUTE_19_HIDDEN_MAX_REVIVE
-	bg_event  5, 15, BGEVENT_ITEM + PEARL, EVENT_ROUTE_19_HIDDEN_PEARL
-	bg_event 13, 13, BGEVENT_ITEM + BIG_PEARL, EVENT_ROUTE_19_HIDDEN_BIG_PEARL
+	bg_event 11, 11, BGEVENT_JUMPTEXT, Route19SignText
 
 	def_object_events
-	smashrock_event 11,  4, EVENT_ROUTE_19_ROCK
-	smashrock_event  6, 3
-	smashrock_event  4, 11
-	smashrock_event 12, 13
-	smashrock_event 13, 14
-	object_event  8, 33, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSwimmerfDawn, -1
-	object_event  9, 33, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSwimmermTucker, -1
-	object_event 11, 20, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmermJerome, -1
-	object_event 13, 42, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmermHarold, -1
-	object_event 12, 50, SPRITE_COSPLAYER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerCosplayerBrooke, -1
-	object_event  9,  3, SPRITE_ENGINEER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route19Fisher1Script, -1
-	object_event 11,  3, SPRITE_ENGINEER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route19Fisher2Script, -1
-	tmhmball_event 13, 51, TM_SCALD, EVENT_ROUTE_19_TM_SCALD
+	object_event  9,  7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19CooltrainerM1, -1
+	object_event 12,  9, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19CooltrainerM2, -1
+	object_event 13, 25, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute19Swimmer1, -1
+	object_event  4, 27, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19Swimmer2, -1
+	object_event 16, 31, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19Swimmer3, -1
+	object_event  9, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19Swimmer4, -1
+	object_event  8, 43, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute19Swimmer5, -1
+	object_event 11, 43, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19Swimmer6, -1
+	object_event  9, 42, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19Swimmer7, -1
+	object_event 10, 44, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19Swimmer8, -1
 
 	object_const_def
-	const ROUTE19_ROCK1
+	const ROUTE19_COOLTRAINER_M1
+	const ROUTE19_COOLTRAINER_M2
+	const ROUTE19_SWIMMER1
+	const ROUTE19_SWIMMER2
+	const ROUTE19_SWIMMER3
+	const ROUTE19_SWIMMER4
+	const ROUTE19_SWIMMER5
+	const ROUTE19_SWIMMER6
+	const ROUTE19_SWIMMER7
+	const ROUTE19_SWIMMER8
 
-Route19ClearSmashRocks:
-	disappear ROUTE19_ROCK1
-	checkevent EVENT_CINNABAR_ROCKS_CLEARED
-	iffalsefwd .Done
-	appear ROUTE19_ROCK1
-.Done:
-	endcallback
+GenericTrainerRoute19CooltrainerM1:
+	generictrainer SWIMMERM, TUCKER, EVENT_BEAT_ROUTE_19_TRAINER_0, .SeenText, .BeatenText
 
-Route19ClearRocks:
-	checkevent EVENT_CINNABAR_ROCKS_CLEARED
-	iftruefwd .Done
-	changeblock 6, 4, $7a
-	changeblock 8, 4, $7a
-	changeblock 10, 4, $7a
-	changeblock 6, 6, $7a
-	changeblock 12, 6, $7a
-	changeblock 8, 8, $7a
-.Done:
-	endcallback
-
-GenericTrainerSwimmerfDawn:
-	generictrainer SWIMMERF, DAWN, EVENT_BEAT_SWIMMERF_DAWN, SwimmerfDawnSeenText, SwimmerfDawnBeatenText
-
-	text "It's a quick swim"
-	line "between Fuchsia"
-
-	para "and Seafoam Is-"
-	line "lands…"
-
-	para "Sheesh, some big"
-	line "man my boyfriend"
-	cont "is! What a wimp!"
+	text "Thanks, kid! I'm"
+	line "ready for a swim!"
 	done
 
-GenericTrainerSwimmermTucker:
-	generictrainer SWIMMERM, TUCKER, EVENT_BEAT_SWIMMERM_TUCKER, SwimmermTuckerSeenText, SwimmermTuckerBeatenText
-
-	text "I… asked my girl-"
-	line "friend to swim to"
-	cont "Fuchsia… Gasp…"
+.SeenText:
+	text "Have to warm up"
+	line "before my swim!"
 	done
 
-GenericTrainerSwimmermJerome:
-	generictrainer SWIMMERM, JEROME, EVENT_BEAT_SWIMMERM_JEROME, SwimmermJeromeSeenText, SwimmermJeromeBeatenText
-
-	text "I might be bad at"
-	line "swimming, but I"
-	cont "love the sea."
+.BeatenText:
+	text "All"
+	line "warmed up!"
 	done
 
-GenericTrainerSwimmermHarold:
-	generictrainer SWIMMERM, HAROLD, EVENT_BEAT_SWIMMERM_HAROLD, SwimmermHaroldSeenText, SwimmermHaroldBeatenText
+GenericTrainerRoute19CooltrainerM2:
+	generictrainer SWIMMERM, JEROME, EVENT_BEAT_ROUTE_19_TRAINER_1, .SeenText, .BeatenText
 
-	text "At night, the sea"
-	line "turns black. It"
-
-	para "feels like it will"
-	line "swallow you up."
+	text "Watch out for"
+	line "Tentacool!"
 	done
 
-GenericTrainerCosplayerBrooke:
-	generictrainer COSPLAYER, BROOKE, EVENT_BEAT_COSPLAYER_BROOKE, CosplayerBrookeSeenText, CosplayerBrookeBeatenText
-
-	text "I made this outfit"
-	line "for a fancy dress"
-	cont "party, but I love"
-
-	para "it so much that I"
-	line "wear it elsewhere"
-	cont "too."
+.SeenText:
+	text "Wait! You'll have"
+	line "a heart attack!"
 	done
 
-Route19Fisher1Script:
-	checkevent EVENT_CINNABAR_ROCKS_CLEARED
-	iffalse_jumptextfaceplayer Route19Fisher1Text
-	jumpthistextfaceplayer
-
-	text "I'm all sweaty."
-	line "Time for a swim!"
+.BeatenText:
+	text "Ooh!"
+	line "That's chilly!"
 	done
 
-Route19Fisher2Script:
-	checkevent EVENT_CINNABAR_ROCKS_CLEARED
-	iffalse_jumptextfaceplayer Route19EngineerText1
-	jumpthistextfaceplayer
+GenericTrainerRoute19Swimmer1:
+	generictrainer SWIMMERM, HAROLD, EVENT_BEAT_ROUTE_19_TRAINER_2, .SeenText, .BeatenText
 
-	text "The roadwork is"
-	line "finally finished."
-
-	para "Now I can go"
-	line "fishing again."
+	text "I can beat #mon"
+	line "at swimming!"
 	done
 
-SwimmerfDawnSeenText:
-	text "I'm disgusted by"
-	line "wimpy people!"
+.SeenText:
+	text "I love swimming!"
+	line "What about you?"
 	done
 
-SwimmerfDawnBeatenText:
-	text "I could beat you"
-	line "at swimming…"
+.BeatenText:
+	text "Belly"
+	line "flop!"
 	done
 
-SwimmermTuckerSeenText:
-	text "Pant, pant…"
-	line "Just… a little…"
+GenericTrainerRoute19Swimmer2:
+	generictrainer SWIMMERM, SWIMMERM_PAUL, EVENT_BEAT_ROUTE_19_TRAINER_3, .SeenText, .BeatenText
 
-	para "farther… to…"
-	line "Fuchsia…"
+	text "I see a couple of"
+	line "islands!"
 	done
 
-SwimmermTuckerBeatenText:
-	text "I'm drowning!"
+.SeenText:
+	text "What's beyond the"
+	line "horizon?"
 	done
 
-SwimmermJeromeSeenText:
-	text "Swimming?"
-	line "I'm lousy at it."
-
-	para "I'm just splashing"
-	line "around in these"
-	cont "shallow waters."
+.BeatenText:
+	text "Glub!"
 	done
 
-SwimmermJeromeBeatenText:
-	text "I thought I could"
-	line "win."
+GenericTrainerRoute19Swimmer3:
+	generictrainer SWIMMERM, SWIMMERM_QUINN, EVENT_BEAT_ROUTE_19_TRAINER_4, .SeenText, .BeatenText
+
+	text "You have to fish"
+	line "for sea #mon!"
 	done
 
-SwimmermHaroldSeenText:
-	text "Have you ever gone"
-	line "swimming in the"
-	cont "sea at night?"
+.SeenText:
+	text "I tried diving"
+	line "for #mon, but"
+	cont "it was a no go!"
 	done
 
-SwimmermHaroldBeatenText: ; text > text
-	text "Glub…"
+.BeatenText:
+	text "Help!"
 	done
 
-CosplayerBrookeSeenText:
-	text "Dressing up is"
-	line "such fun!"
+GenericTrainerRoute19Swimmer4:
+	generictrainer SWIMMERM, SWIMMERM_RAY, EVENT_BEAT_ROUTE_19_TRAINER_5, .SeenText, .BeatenText
+
+	text "I'm looking at the"
+	line "sea to forget!"
 	done
 
-CosplayerBrookeBeatenText:
-	text "You'd better not"
-	line "have damaged my"
-	cont "costume!"
+.SeenText:
+	text "I look at the"
+	line "sea to forget!"
 	done
 
-Route19Fisher1Text:
-	text "Sorry. This road"
-	line "is closed for"
-	cont "construction."
-
-	para "If you want to get"
-	line "to Cinnabar, you'd"
-
-	para "better go south"
-	line "from Pallet Town."
+.BeatenText:
+	text "Ooh!"
+	line "Traumatic!"
 	done
 
+GenericTrainerRoute19Swimmer5:
+	generictrainer BEAUTY, NELL, EVENT_BEAT_ROUTE_19_TRAINER_6, .SeenText, .BeatenText
 
-Route19EngineerText1:
-	text "Who knows how long"
-	line "it would take to"
-	cont "move this boulder…"
+	text "It's still a long"
+	line "way to go to"
+	cont "Seafoam Islands."
 	done
 
+.SeenText:
+	text "Oh, I just love"
+	line "your ride! Can I"
+	cont "have it if I win?"
+	done
+
+.BeatenText:
+	text "Oh!"
+	line "I lost!"
+	done
+
+GenericTrainerRoute19Swimmer6:
+	generictrainer BEAUTY, OPAL, EVENT_BEAT_ROUTE_19_TRAINER_7, .SeenText, .BeatenText
+
+	text "My boy friend"
+	line "wanted to swim to"
+	cont "Seafoam Islands."
+	done
+
+.SeenText:
+	text "Swimming's great!"
+	line "Sunburns aren't!"
+	done
+
+.BeatenText:
+	text "Shocker!"
+	done
+
+GenericTrainerRoute19Swimmer7:
+	generictrainer SWIMMERM, SWIMMERM_REED, EVENT_BEAT_ROUTE_19_TRAINER_8, .SeenText, .BeatenText
+
+	text "I got a cramp!"
+	line "Glub, glub..."
+	done
+
+.SeenText:
+	text "These waters are"
+	line "treacherous!"
+	done
+
+.BeatenText:
+	text "Ooh!"
+	line "Dangerous!"
+	done
+
+GenericTrainerRoute19Swimmer8:
+	generictrainer BEAUTY, PEG, EVENT_BEAT_ROUTE_19_TRAINER_9, .SeenText, .BeatenText
+
+	text "Lapras is so big,"
+	line "it must keep you"
+	cont "dry on water."
+	done
+
+.SeenText:
+	text "I swam here, but"
+	line "I'm tired."
+	done
+
+.BeatenText:
+	text "I'm"
+	line "exhausted..."
+	done
 
 Route19SignText:
-	text "Route 19"
-
-	para "Fuchsia City -"
-	line "Seafoam Islands"
-	done
-
-CarefulSwimmingSignText:
-	text "Please be careful"
-	line "if you are swim-"
-	cont "ming to Seafoam"
-	cont "Islands."
-
-	para "Fuchsia Police"
+	text "Sea Route 19"
+	line "Fuchsia City -"
+	cont "Seafoam Islands"
 	done

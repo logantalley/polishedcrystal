@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 b2ae19fe2af15886e968980239b7b5ba064f8b43 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 LancesRoom_MapScriptHeader:
 	def_scene_scripts

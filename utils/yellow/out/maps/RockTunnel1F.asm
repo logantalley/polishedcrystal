@@ -1,4 +1,4 @@
-; TODO(yellow): scripted — 7 item(s); see utils/yellow/README.md
+; yellow-import: generated sha1 b2b69841f955548fdcbb7cb498527fb2502590c1 (edit freely; any edit keeps --apply from overwriting it)
 RockTunnel1F_MapScriptHeader:
 	def_scene_scripts
 
@@ -20,13 +20,13 @@ RockTunnel1F_MapScriptHeader:
 	bg_event 11, 29, BGEVENT_JUMPTEXT, RockTunnel1FSignText
 
 	def_object_events
-	object_event  7,  5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RockTunnel1FHiker1Script, -1 ; trainer HIKER, SEAMUS
-	object_event  5, 16, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RockTunnel1FHiker2Script, -1 ; trainer HIKER, HANK
-	object_event 17, 15, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RockTunnel1FHiker3Script, -1 ; trainer HIKER, IRA
-	object_event 23,  8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RockTunnel1FSuperNerdScript, -1 ; trainer POKEMANIAC, POKEMANIAC_JACK
-	object_event 37, 21, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RockTunnel1FCooltrainerF1Script, -1 ; trainer JR_TRAINER_F, TINA
-	object_event 22, 24, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RockTunnel1FCooltrainerF2Script, -1 ; trainer JR_TRAINER_F, UNA
-	object_event 32, 24, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RockTunnel1FCooltrainerF3Script, -1 ; trainer JR_TRAINER_F, VERA
+	object_event  7,  5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRockTunnel1FHiker1, -1
+	object_event  5, 16, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRockTunnel1FHiker2, -1
+	object_event 17, 15, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRockTunnel1FHiker3, -1
+	object_event 23,  8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRockTunnel1FSuperNerd, -1
+	object_event 37, 21, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRockTunnel1FCooltrainerF1, -1
+	object_event 22, 24, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRockTunnel1FCooltrainerF2, -1
+	object_event 32, 24, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRockTunnel1FCooltrainerF3, -1
 
 	object_const_def
 	const ROCKTUNNEL1F_HIKER1
@@ -37,146 +37,132 @@ RockTunnel1F_MapScriptHeader:
 	const ROCKTUNNEL1F_COOLTRAINER_F2
 	const ROCKTUNNEL1F_COOLTRAINER_F3
 
-RockTunnel1FHiker1Script:
-; TODO(yellow): scripted in Yellow (RockTunnel1FHiker1Text): code (no recognisable calls)
-	end
+GenericTrainerRockTunnel1FHiker1:
+	generictrainer HIKER, SEAMUS, EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_0, .SeenText, .BeatenText
 
-RockTunnel1FHiker2Script:
-; TODO(yellow): scripted in Yellow (RockTunnel1FHiker2Text): code (no recognisable calls)
-	end
-
-RockTunnel1FHiker3Script:
-; TODO(yellow): scripted in Yellow (RockTunnel1FHiker3Text): code (no recognisable calls)
-	end
-
-RockTunnel1FSuperNerdScript:
-; TODO(yellow): scripted in Yellow (RockTunnel1FSuperNerdText): code (no recognisable calls)
-	end
-
-RockTunnel1FCooltrainerF1Script:
-; TODO(yellow): scripted in Yellow (RockTunnel1FCooltrainerF1Text): code (no recognisable calls)
-	end
-
-RockTunnel1FCooltrainerF2Script:
-; TODO(yellow): scripted in Yellow (RockTunnel1FCooltrainerF2Text): code (no recognisable calls)
-	end
-
-RockTunnel1FCooltrainerF3Script:
-; TODO(yellow): scripted in Yellow (RockTunnel1FCooltrainerF3Text): code (no recognisable calls)
-	end
-
-RockTunnel1FSignText:
-	text "Rock Tunnel"
-	line "Cerulean City -"
-	cont "Lavender Town"
-	done
-
-RockTunnel1FHiker1BattleText:
-	text "This tunnel goes"
-	line "a long way, kid!"
-	done
-
-RockTunnel1FHiker1EndBattleText:
-	text "Doh!"
-	line "You win!"
-	prompt
-
-RockTunnel1FHiker1AfterBattleText:
 	text "Watch for Onix!"
 	line "It can put the"
 	cont "squeeze on you!"
 	done
 
-RockTunnel1FHiker2BattleText:
-	text "Hmm. Maybe I'm"
-	line "lost in here..."
+.SeenText:
+	text "This tunnel goes"
+	line "a long way, kid!"
 	done
 
-RockTunnel1FHiker2EndBattleText:
-	text "Ease up!"
-	line "What am I doing?"
-	cont "Which way is out?"
-	prompt
+.BeatenText:
+	text "Doh!"
+	line "You win!"
+	done
 
-RockTunnel1FHiker2AfterBattleText:
+GenericTrainerRockTunnel1FHiker2:
+	generictrainer HIKER, HANK, EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_1, .SeenText, .BeatenText
+
 	text "That sleeping"
 	line "#mon on Route"
 	cont "12 forced me to"
 	cont "take this detour."
 	done
 
-RockTunnel1FHiker3BattleText:
+.SeenText:
+	text "Hmm. Maybe I'm"
+	line "lost in here..."
+	done
+
+.BeatenText:
+	text "Ease up!"
+	line "What am I doing?"
+	cont "Which way is out?"
+	done
+
+GenericTrainerRockTunnel1FHiker3:
+	generictrainer HIKER, IRA, EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_2, .SeenText, .BeatenText
+
+	text "You're talented"
+	line "enough to hike!"
+	done
+
+.SeenText:
 	text "Outsiders like"
 	line "you need to show"
 	cont "me some respect!"
 	done
 
-RockTunnel1FHiker3EndBattleText:
+.BeatenText:
 	text "I give!"
-	prompt
-
-RockTunnel1FHiker3AfterBattleText:
-	text "You're talented"
-	line "enough to hike!"
 	done
 
-RockTunnel1FSuperNerdBattleText:
-	text "#mon fight!"
-	line "Ready, go!"
-	done
+GenericTrainerRockTunnel1FSuperNerd:
+	generictrainer POKEMANIAC, POKEMANIAC_JACK, EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_3, .SeenText, .BeatenText
 
-RockTunnel1FSuperNerdEndBattleText:
-	text "Game"
-	line "over!"
-	prompt
-
-RockTunnel1FSuperNerdAfterBattleText:
 	text "Oh well, I'll get"
 	line "a Zubat as I go!"
 	done
 
-RockTunnel1FCooltrainerF1BattleText:
+.SeenText:
+	text "#mon fight!"
+	line "Ready, go!"
+	done
+
+.BeatenText:
+	text "Game"
+	line "over!"
+	done
+
+GenericTrainerRockTunnel1FCooltrainerF1:
+	generictrainer JR_TRAINER_F, TINA, EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_4, .SeenText, .BeatenText
+
+	text "I saw a Machop"
+	line "in this tunnel!"
+	done
+
+.SeenText:
 	text "Eek! Don't try"
 	line "anything funny in"
 	cont "the dark!"
 	done
 
-RockTunnel1FCooltrainerF1EndBattleText:
+.BeatenText:
 	text "It"
 	line "was too dark!"
-	prompt
-
-RockTunnel1FCooltrainerF1AfterBattleText:
-	text "I saw a Machop"
-	line "in this tunnel!"
 	done
 
-RockTunnel1FCooltrainerF2BattleText:
-	text "I came this far"
-	line "for #mon!"
-	done
+GenericTrainerRockTunnel1FCooltrainerF2:
+	generictrainer JR_TRAINER_F, UNA, EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_5, .SeenText, .BeatenText
 
-RockTunnel1FCooltrainerF2EndBattleText:
-	text "I'm"
-	line "out of #mon!"
-	prompt
-
-RockTunnel1FCooltrainerF2AfterBattleText:
 	text "You looked cute"
 	line "and harmless!"
 	done
 
-RockTunnel1FCooltrainerF3BattleText:
+.SeenText:
+	text "I came this far"
+	line "for #mon!"
+	done
+
+.BeatenText:
+	text "I'm"
+	line "out of #mon!"
+	done
+
+GenericTrainerRockTunnel1FCooltrainerF3:
+	generictrainer JR_TRAINER_F, VERA, EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_6, .SeenText, .BeatenText
+
+	text "Whew! I'm all"
+	line "sweaty now!"
+	done
+
+.SeenText:
 	text "You have #mon!"
 	line "Let's start!"
 	done
 
-RockTunnel1FCooltrainerF3EndBattleText:
+.BeatenText:
 	text "You"
 	line "play hard!"
-	prompt
+	done
 
-RockTunnel1FCooltrainerF3AfterBattleText:
-	text "Whew! I'm all"
-	line "sweaty now!"
+RockTunnel1FSignText:
+	text "Rock Tunnel"
+	line "Cerulean City -"
+	cont "Lavender Town"
 	done

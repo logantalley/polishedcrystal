@@ -1,4 +1,5 @@
-; TODO(yellow): scripted — 11 item(s); see utils/yellow/README.md
+; yellow-import: generated sha1 d35a573e59b87bb43ccdefc55b5010e5b1c73790 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 6 item(s); see utils/yellow/README.md
 ViridianForest_MapScriptHeader:
 	def_scene_scripts
 
@@ -26,11 +27,11 @@ ViridianForest_MapScriptHeader:
 
 	def_object_events
 	object_event 16, 43, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianForestYoungster1Text, -1
-	object_event 30, 33, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianForestYoungster2Script, -1 ; trainer BUG_CATCHER, BUG_CATCHER_TROY
-	object_event 30, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianForestYoungster3Script, -1 ; trainer BUG_CATCHER, VERN
-	object_event  2, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianForestYoungster4Script, -1 ; trainer BUG_CATCHER, WYATT
-	object_event  2, 41, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianForestCooltrainerFScript, -1 ; trainer LASS, ROSE
-	object_event 13, 17, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianForestYoungster5Script, -1 ; trainer BUG_CATCHER, SAMMY
+	object_event 30, 33, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerViridianForestYoungster2, -1
+	object_event 30, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerViridianForestYoungster3, -1
+	object_event  2, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerViridianForestYoungster4, -1
+	object_event  2, 41, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerViridianForestCooltrainerF, -1
+	object_event 13, 17, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerViridianForestYoungster5, -1
 	itemball_event 25, 11, POTION, 1, EVENT_VIRIDIAN_FOREST_POTION
 	itemball_event 12, 29, POTION, 1, EVENT_VIRIDIAN_FOREST_POTION_2
 	itemball_event  1, 31, POKE_BALL, 1, EVENT_VIRIDIAN_FOREST_POKE_BALL
@@ -48,25 +49,105 @@ ViridianForest_MapScriptHeader:
 	const VIRIDIANFOREST_POKE_BALL
 	const VIRIDIANFOREST_YOUNGSTER6
 
-ViridianForestYoungster2Script:
-; TODO(yellow): scripted in Yellow (ViridianForestYoungster2Text): code (no recognisable calls)
-	end
+GenericTrainerViridianForestYoungster2:
+	generictrainer BUG_CATCHER, BUG_CATCHER_TROY, EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_0, .SeenText, .BeatenText
 
-ViridianForestYoungster3Script:
-; TODO(yellow): scripted in Yellow (ViridianForestYoungster3Text): code (no recognisable calls)
-	end
+	text "Ssh! You'll scare"
+	line "the bugs away!"
+	done
 
-ViridianForestYoungster4Script:
-; TODO(yellow): scripted in Yellow (ViridianForestYoungster4Text): code (no recognisable calls)
-	end
+.SeenText:
+	text "Hey! You have"
+	line "#mon! Come on!"
+	cont "Let's battle 'em!"
+	done
 
-ViridianForestCooltrainerFScript:
-; TODO(yellow): scripted in Yellow (ViridianForestCooltrainerFText): code (no recognisable calls)
-	end
+.BeatenText:
+	text "No!"
+	line "Caterpie can't"
+	cont "cut it!"
+	done
 
-ViridianForestYoungster5Script:
-; TODO(yellow): scripted in Yellow (ViridianForestYoungster5Text): code (no recognisable calls)
-	end
+GenericTrainerViridianForestYoungster3:
+	generictrainer BUG_CATCHER, VERN, EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_1, .SeenText, .BeatenText
+
+	text "Darn! I'm going"
+	line "to catch some"
+	cont "stronger ones!"
+	done
+
+.SeenText:
+	text "Yo! You can't jam"
+	line "out if you're a"
+	cont "#mon trainer!"
+	done
+
+.BeatenText:
+	text "Huh?"
+	line "I ran out of"
+	cont "#mon!"
+	done
+
+GenericTrainerViridianForestYoungster4:
+	generictrainer BUG_CATCHER, WYATT, EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_2, .SeenText, .BeatenText
+
+	text "Sometimes, you"
+	line "can find stuff on"
+	cont "the ground!"
+
+	para "I'm looking for"
+	line "the stuff I"
+	cont "dropped!"
+	done
+
+.SeenText:
+	text "Hey, wait up!"
+	line "What's the hurry?"
+	done
+
+.BeatenText:
+	text "I"
+	line "give! You're good"
+	cont "at this!"
+	done
+
+GenericTrainerViridianForestCooltrainerF:
+	generictrainer LASS, ROSE, EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_3, .SeenText, .BeatenText
+
+	text "I looked forever,"
+	line "but I never found"
+	cont "a Pikachu here!"
+	done
+
+.SeenText:
+	text "Hi, do you have a"
+	line "Pikachu?"
+	done
+
+.BeatenText:
+	text "Oh no,"
+	line "really?"
+	done
+
+GenericTrainerViridianForestYoungster5:
+	generictrainer BUG_CATCHER, SAMMY, EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_4, .SeenText, .BeatenText
+
+	text "A Metapod is cool"
+	line "because its"
+	cont "attack is its"
+	cont "defense!"
+	done
+
+.SeenText:
+	text "I'm gonna be the"
+	line "best. You just"
+	cont "can't beat me!"
+	done
+
+.BeatenText:
+	text "After"
+	line "all I did..."
+	done
 
 ViridianForestTrainerTips1Script:
 ; TODO(yellow): scripted in Yellow (ViridianForestTrainerTips1Text): text ViridianForestPrintTrainerTips1Text; jp ViridianForestSign_Common
@@ -107,96 +188,6 @@ ViridianForestYoungster6Text:
 
 	para "You should carry"
 	line "extras!"
-	done
-
-ViridianForestYoungster2BattleText:
-	text "Hey! You have"
-	line "#mon! Come on!"
-	cont "Let's battle 'em!"
-	done
-
-ViridianForestYoungster2EndBattleText:
-	text "No!"
-	line "Caterpie can't"
-	cont "cut it!"
-	prompt
-
-ViridianForestYoungster2AfterBattleText:
-	text "Ssh! You'll scare"
-	line "the bugs away!"
-	done
-
-ViridianForestYoungster3BattleText:
-	text "Yo! You can't jam"
-	line "out if you're a"
-	cont "#mon trainer!"
-	done
-
-ViridianForestYoungster3EndBattleText:
-	text "Huh?"
-	line "I ran out of"
-	cont "#mon!"
-	prompt
-
-ViridianForestYoungster3AfterBattleText:
-	text "Darn! I'm going"
-	line "to catch some"
-	cont "stronger ones!"
-	done
-
-ViridianForestYoungster4BattleText:
-	text "Hey, wait up!"
-	line "What's the hurry?"
-	done
-
-ViridianForestYoungster4EndBattleText:
-	text "I"
-	line "give! You're good"
-	cont "at this!"
-	prompt
-
-ViridianForestYoungster4AfterBattleText:
-	text "Sometimes, you"
-	line "can find stuff on"
-	cont "the ground!"
-
-	para "I'm looking for"
-	line "the stuff I"
-	cont "dropped!"
-	done
-
-ViridianForestCooltrainerFBattleText:
-	text "Hi, do you have a"
-	line "Pikachu?"
-	done
-
-ViridianForestCooltrainerFEndBattleText:
-	text "Oh no,"
-	line "really?"
-	prompt
-
-ViridianForestCooltrainerFAfterBattleText:
-	text "I looked forever,"
-	line "but I never found"
-	cont "a Pikachu here!"
-	done
-
-ViridianForestYoungster5BattleText:
-	text "I'm gonna be the"
-	line "best. You just"
-	cont "can't beat me!"
-	done
-
-ViridianForestYoungster5EndBattleText:
-	text "After"
-	line "all I did..."
-	prompt
-
-ViridianForestYoungster5AfterBattleText:
-	text "A Metapod is cool"
-	line "because its"
-	cont "attack is its"
-	cont "defense!"
 	done
 
 ViridianForestTrainerTips1Text:

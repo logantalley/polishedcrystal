@@ -1,86 +1,48 @@
+; yellow-import: generated sha1 29f8f3df77bef25a519f80dea8964a19a1e10f5e (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 MrPsychicsHouse_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  2,  7, SAFFRON_CITY, 5
-	warp_event  3,  7, SAFFRON_CITY, 5
+	warp_event  2,  7, SAFFRON_CITY, 8
+	warp_event  3,  7, SAFFRON_CITY, 8
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  7,  1, BGEVENT_JUMPSTD, difficultbookshelf
 
 	def_object_events
-	object_event  5,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, MrPsychic, -1
+	object_event  5,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, MrPsychicsHouseMrPsychicYouWantedThisText, -1
 
-MrPsychic:
-	faceplayer
-	opentext
-	checkevent EVENT_LISTENED_TO_ZEN_HEADBUTT_INTRO
-	iftruefwd MrPsychicsHouseTutorZenHeadbuttScript
-	writetext MrPsychicText
-	waitbutton
-	setevent EVENT_LISTENED_TO_ZEN_HEADBUTT_INTRO
-MrPsychicsHouseTutorZenHeadbuttScript:
-	writetext Text_MrPsychicsHouseTutorZenHeadbutt
-	waitbutton
-	checkitem SILVER_LEAF
-	iffalsefwd .NoSilverLeaf
-	writetext Text_MrPsychicsHouseTutorQuestion
-	yesorno
-	iffalsefwd .TutorRefused
-	setval ZEN_HEADBUTT
-	writetext ClearText
-	special Special_MoveTutor
-	ifequalfwd $0, .TeachMove
-.TutorRefused
-	jumpthisopenedtext
+	object_const_def
+	const MRPSYCHICSHOUSE_MR_PSYCHIC
 
-	text "…I was wrong?"
+MrPsychicsHouseMrPsychicYouWantedThisText:
+	text "...Wait! Don't"
+	line "say a word!"
+
+	para "You wanted this!"
+	prompt
+
+MrPsychicsHouseMrPsychicReceivedTM29Text:
+	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
+	text "<PLAYER> received"
+	line "@"
+	text_ram wStringBuffer1
+	text "!@"
+	text_end
+
+MrPsychicsHouseMrPsychicTM29ExplanationText:
+	text "TM29 is Psychic!"
+
+	para "It can lower the"
+	line "target's Special"
+	cont "abilities."
 	done
 
-.NoSilverLeaf
-	jumpthisopenedtext
-
-	text "You don't have a"
-	line "Silver Leaf…"
-	done
-
-.TeachMove
-	takeitem SILVER_LEAF
-	jumpthisopenedtext
-
-	text "Your #mon now"
-	line "knows how to use"
-	cont "Zen Headbutt."
-	done
-
-MrPsychicText:
-	text "…"
-
-	para "…"
-
-	para "…"
-
-	para "…I got it!"
-
-	para "You want to learn"
-	line "Zen Headbutt!"
-	done
-
-Text_MrPsychicsHouseTutorZenHeadbutt:
-	text "I will teach your"
-	line "#mon to use Zen"
-
-	para "Headbutt for a"
-	line "Silver Leaf."
-	done
-
-
-Text_MrPsychicsHouseTutorQuestion:
-	text "Should I teach"
-	line "your #mon"
-	cont "Zen Headbutt?"
+MrPsychicsHouseMrPsychicTM29NoRoomText:
+	text "Where do you plan"
+	line "to put this?"
 	done

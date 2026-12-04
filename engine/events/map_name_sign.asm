@@ -39,15 +39,6 @@ InitMapNameSign::
 	call .CheckSpecialLandmark
 	jr z, .dont_do_map_sign
 
-; Vermilion City runs a scene_script by default
-	ld a, [wCurLandmark]
-	cp VERMILION_CITY
-	jr nz, .not_vermilion_city
-	ld a, [wVermilionCitySceneID]
-	and a
-	jr z, .dont_do_map_sign
-.not_vermilion_city
-
 ; Landmark sign timer: descends $74-$00
 ; $73-$68: Sliding out (old sign)
 ; $67-$65: Loading new graphics
@@ -112,8 +103,6 @@ InitMapNameSign::
 	cp UNDERGROUND_PATH
 	ret z
 	cp POWER_PLANT
-	ret z
-	cp CINNABAR_LAB
 	ret z
 	ld a, $1
 	and a

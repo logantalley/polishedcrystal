@@ -1,38 +1,21 @@
+; yellow-import: generated sha1 0034547defa42bc2f02e53504a3a98272a05184d (edit freely; any edit keeps --apply from overwriting it)
 CeladonMansionRoof_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  5,  1, CELADON_MANSION_3F, 1
-	warp_event 10,  1, CELADON_MANSION_3F, 4
-	warp_event  6,  5, CELADON_MANSION_ROOF_HOUSE, 1
+	warp_event  6,  1, CELADON_MANSION_3F, 2
+	warp_event  2,  1, CELADON_MANSION_3F, 3
+	warp_event  2,  7, CELADON_MANSION_ROOF_HOUSE, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 10,  1, BGEVENT_LEFT, MapCeladonMansionRoofSignpost0Script
+	bg_event  3,  7, BGEVENT_JUMPTEXT, CeladonMansionRoofHouseSignText
 
 	def_object_events
-	object_event 11,  5, SPRITE_FAT_GUY, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMansionRoofFisherText, -1
 
-MapCeladonMansionRoofSignpost0Script:
-	jumpthistext
-
-	text "There's graffiti"
-	line "on the wall…"
-
-	para "<PLAYER> added a"
-	line "moustache!"
-	done
-
-CeladonMansionRoofFisherText:
-	text "High places--I do"
-	line "love them so!"
-
-	para "I'd say the only"
-	line "thing that loves"
-
-	para "heights as much as"
-	line "me is smoke!"
+CeladonMansionRoofHouseSignText:
+	text "I Know Everything!"
 	done

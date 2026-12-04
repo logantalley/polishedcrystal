@@ -1,0 +1,33 @@
+{
+ "_comment": [
+  "Hand-maintained input for `import.py --apply` (see utils/yellow/README.md, 'Live build').",
+  "extra_groups: PC maps that are not Yellow's but the engine needs (link rooms).",
+  "  They are appended after Yellow's groups; their maps/<name>.asm stays hand-written.",
+  "scene_maps: Yellow map names that need a scene byte in addition to the ones the",
+  "  importer adds automatically (maps whose Yellow script has story states).",
+  "scene_bytes: WRAM reserved for scene variables (ram/map_scenes.asm); raising it",
+  "  shifts the save layout."
+ ],
+ "extra_groups": [
+  {
+   "label": "Link",
+   "roof": "N/A",
+   "maps": [
+    {"const": "POKECENTER_2F", "name": "PokeCenter2F", "width": 8, "height": 4, "border": "$0",
+     "header": "TILESET_POKECENTER, INDOOR, SIGN_BUILDING, SPECIAL_MAP, MUSIC_POKEMON_CENTER, 1, PALETTE_DAY",
+     "ablk": "JohtoPokeCenter2F", "scene": "wPokecenter2FSceneID"},
+    {"const": "TRADE_CENTER", "name": "TradeCenter", "width": 5, "height": 4, "border": "$0",
+     "header": "TILESET_GATE, INDOOR, SIGN_BUILDING, SPECIAL_MAP, MUSIC_CHERRYGROVE_CITY, 1, PALETTE_DAY",
+     "ablk": "TradeCenter", "scene": "wTradeCenterSceneID"},
+    {"const": "COLOSSEUM", "name": "Colosseum", "width": 5, "height": 4, "border": "$0",
+     "header": "TILESET_GATE, INDOOR, SIGN_BUILDING, SPECIAL_MAP, MUSIC_CHERRYGROVE_CITY, 1, PALETTE_DAY",
+     "ablk": "Colosseum", "scene": "wColosseumSceneID"}
+   ]
+  }
+ ],
+ "extra_blocks": {
+  "KantoPokeCenter2F_BlockData": "KantoPokeCenter2F"
+ },
+ "scene_maps": [],
+ "scene_bytes": 96
+}

@@ -1,48 +1,26 @@
+; yellow-import: generated sha1 f029f34a0893669c5a46ca0259717ea210c5e035 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route5_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event 17, 27, ROUTE_5_UNDERGROUND_PATH_ENTRANCE, 1
-	warp_event  8, 31, ROUTE_5_SAFFRON_CITY_GATE, 1
-	warp_event  9, 31, ROUTE_5_SAFFRON_CITY_GATE, 2
+	warp_event 10, 29, ROUTE_5_GATE, 3
+	warp_event  9, 29, ROUTE_5_GATE, 3
+	warp_event 10, 33, ROUTE_5_GATE, 1
+	warp_event 17, 27, UNDERGROUND_PATH_ROUTE_5, 1
+	warp_event 10, 21, DAYCARE, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 18, 28, BGEVENT_JUMPTEXT, Route5UndergroundPathSignText
-	bg_event  5, 27, BGEVENT_JUMPTEXT, Route5AdvancedTipsSignText
-	bg_event 10, 21, BGEVENT_JUMPTEXT, HouseForSaleSignText
+	bg_event 17, 29, BGEVENT_JUMPTEXT, Route5UndergroundPathSignText
 
 	def_object_events
 
 Route5UndergroundPathSignText:
 	text "Underground Path"
-
-	para "Cerulean City -"
-	line "Vermilion City"
-	done
-
-Route5AdvancedTipsSignText:
-	text "Advanced Tips!"
-
-	para "Berserk Gene is"
-	line "a powerful held"
-
-	para "item, but it"
-	line "causes confusion."
-
-	para "But a #mon"
-	line "with the Own Tempo"
-
-	para "Ability won't"
-	line "get confused!"
-	done
-
-HouseForSaleSignText:
-	text "What's this?"
-
-	para "House for Sale…"
-	line "Nobody lives here."
+	line "Cerulean City -"
+	cont "Vermilion City"
 	done

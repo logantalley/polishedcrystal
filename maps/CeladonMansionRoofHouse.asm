@@ -1,3 +1,5 @@
+; yellow-import: generated sha1 fdbd4a478093aa03d822753059c9e8e89dfa8e8d (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 CeladonMansionRoofHouse_MapScriptHeader:
 	def_scene_scripts
 
@@ -10,102 +12,60 @@ CeladonMansionRoofHouse_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event  3,  0, BGEVENT_READ, CeladonMansionRoofHouseHiddenPrintBlackboardLinkCableTextScript
+	bg_event  4,  0, BGEVENT_READ, CeladonMansionRoofHouseHiddenPrintBlackboardLinkCableText_2Script
+	bg_event  3,  4, BGEVENT_READ, CeladonMansionRoofHouseHiddenPrintNotebookTextScript
 
 	def_object_events
-	object_event  3,  2, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_DOWN, 2, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonMansionRoofHousePharmacistScript, -1
+	object_event  2,  2, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMansionRoofHouseHikerText, -1
+	object_event  4,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_COMMAND, jumptext, CeladonMansionRoofHouseEeveePokeballTodoText, EVENT_TOGGLE_CELADON_MANSION_EEVEE_GIFT
 
-CeladonMansionRoofHousePharmacistScript:
-	checkevent EVENT_GOT_TM03_CURSE
-	iftrue_jumptextfaceplayer .CurseText
-	faceplayer
-	opentext
-	writetext .IntroText
-	promptbutton
-	checktime 1 << NITE
-	iffalse_jumpopenedtext .NotNiteText
-	writetext .StoryText
-	promptbutton
-	verbosegivetmhm TM_CURSE
-	setevent EVENT_GOT_TM03_CURSE
-	jumpthisopenedtext
+	object_const_def
+	const CELADONMANSION_ROOF_HOUSE_HIKER
+	const CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL
 
-.CurseText:
-	text "TM03 is Curse."
+CeladonMansionRoofHouseHiddenPrintBlackboardLinkCableTextScript:
+; TODO(yellow): hidden event PrintBlackboardLinkCableText, LinkCableHelp
+	end
 
-	para "It's a terrifying"
-	line "move that slowly"
+CeladonMansionRoofHouseHiddenPrintBlackboardLinkCableText_2Script:
+; TODO(yellow): hidden event PrintBlackboardLinkCableText, LinkCableHelp
+	end
 
-	para "whittles down the"
-	line "victim's HP."
+CeladonMansionRoofHouseHiddenPrintNotebookTextScript:
+; TODO(yellow): hidden event PrintNotebookText, TMNotebook
+	jumptext TMNotebook
+
+CeladonMansionRoofHouseHikerText:
+	text "I know everything"
+	line "about the world"
+	cont "of #mon in"
+	cont "your Game Boy!"
+
+	para "Get together with"
+	line "your friends and"
+	cont "trade #mon!"
 	done
 
-.IntroText:
-	text "Let me recount a"
-	line "terrifying tale…"
+CeladonMansionRoofHouseEeveePokeballTodoText:
+	; TODO(yellow): placeholder; gives mon EEVEE, 25; hideobject TOGGLE_CELADON_MANSION_EEVEE_GIFT
+	text "…"
 	done
 
-.NotNiteText:
-	text "Then again, it's"
-	line "not as scary while"
+TMNotebook:
+	text "It's a pamphlet"
+	line "on TMs."
 
-	para "it's still light"
-	line "outside."
+	para "..."
 
-	para "Come back after"
-	line "sunset, OK?"
-	done
+	para "There are 50 TMs"
+	line "in all."
 
-.StoryText:
-	text "Once upon a time,"
-	line "there was a little"
+	para "There are also 5"
+	line "HMs that can be"
+	cont "used repeatedly."
 
-	para "boy who was given"
-	line "a new Bicycle…"
-
-	para "He wanted to try"
-	line "it right away…"
-
-	para "He was having so"
-	line "much fun that he"
-
-	para "didn't notice the"
-	line "sun had set…"
-
-	para "While riding home"
-	line "in the pitch-black"
-
-	para "night, the bike"
-	line "suddenly slowed!"
-
-	para "The pedals became"
-	line "heavy!"
-
-	para "When he stopped"
-	line "pedaling, the bike"
-
-	para "began slipping"
-	line "backwards!"
-
-	para "It was as if the"
-	line "bike were cursed"
-
-	para "and trying to drag"
-	line "him into oblivion!"
-
-	para "…"
-
-	para "…"
-
-	para "SHRIEEEEK!"
-
-	para "The boy had been"
-	line "riding uphill on"
-	cont "Cycling Road!"
-
-	para "…"
-	line "Ba-dum ba-dum!"
-
-	para "For listening so"
-	line "patiently, you may"
-	cont "take this--TM03!"
-	done
+	para "Silph Co.@"
+	text_end
+	text_promptbutton
+	text_end

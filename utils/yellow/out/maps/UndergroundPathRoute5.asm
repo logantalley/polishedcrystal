@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 a7c6b894d2981047cef0817b7c02a67754ca674f (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 UndergroundPathRoute5_MapScriptHeader:
 	def_scene_scripts

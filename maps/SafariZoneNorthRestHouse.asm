@@ -1,63 +1,51 @@
+; yellow-import: generated sha1 b38139e9740125459a4ec003f0041e80a68681fc (edit freely; any edit keeps --apply from overwriting it)
 SafariZoneNorthRestHouse_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  2,  7, SAFARI_ZONE_NORTH, 7
-	warp_event  3,  7, SAFARI_ZONE_NORTH, 7
+	warp_event  2,  7, SAFARI_ZONE_NORTH, 9
+	warp_event  3,  7, SAFARI_ZONE_NORTH, 9
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  4,  1, BGEVENT_READ, PokemonJournalKogaScript
-	bg_event  5,  1, BGEVENT_READ, PokemonJournalKogaScript
-	bg_event  6,  1, BGEVENT_READ, PokemonJournalKogaScript
-	bg_event  7,  1, BGEVENT_READ, PokemonJournalKogaScript
 
 	def_object_events
-	object_event  2,  1, SPRITE_COOL_DUDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerCoupleErikandsara1, -1
-	object_event  3,  1, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerCoupleErikandsara2, -1
+	object_event  6,  3, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SafariZoneNorthRestHouseScientistText, -1
+	object_event  3,  4, SPRITE_SAFARI_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SafariZoneNorthRestHouseSafariZoneWorkerText, -1
+	object_event  1,  5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SafariZoneNorthRestHouseGentlemanText, -1
 
-GenericTrainerCoupleErikandsara1:
-	generictrainer COUPLE, ERIKANDSARA1, EVENT_BEAT_COUPLE_ERIK_AND_SARA, .SeenText, .BeatenText
+	object_const_def
+	const SAFARIZONENORTHRESTHOUSE_SCIENTIST
+	const SAFARIZONENORTHRESTHOUSE_SAFARI_ZONE_WORKER
+	const SAFARIZONENORTHRESTHOUSE_GENTLEMAN
 
-	text "Erik: I used to"
-	line "get lost in the"
-	cont "Safari Zone."
+SafariZoneNorthRestHouseScientistText:
+	text "You can keep any"
+	line "item you find on"
+	cont "the ground here."
 
-	para "Now it's become"
-	line "our favorite"
-	cont "quiet spot."
+	para "But, you'll run"
+	line "out of time if"
+	cont "you try for all"
+	cont "of them at once!"
 	done
 
-.SeenText:
-	text "Erik: You found"
-	line "our secret spot?!"
+SafariZoneNorthRestHouseSafariZoneWorkerText:
+	text "Go to the deepest"
+	line "part of the"
+	cont "Safari Zone. You"
+	cont "will win a prize!"
 	done
 
-.BeatenText:
-	text "Erik: Not so"
-	line "secret now…"
-	done
+SafariZoneNorthRestHouseGentlemanText:
+	text "My Eevee evolved"
+	line "into Flareon!"
 
-GenericTrainerCoupleErikandsara2:
-	generictrainer COUPLE, ERIKANDSARA2, EVENT_BEAT_COUPLE_ERIK_AND_SARA, .SeenText, .BeatenText
-
-	text "Sara: We had our"
-	line "first date at the"
-	cont "Safari Zone."
-
-	para "It's been three"
-	line "years now!"
-	done
-
-.SeenText:
-	text "Sara: You found"
-	line "our secret spot?!"
-	done
-
-.BeatenText:
-	text "Sara: Not so"
-	line "secret now…"
+	para "But, a friend's"
+	line "Eevee turned into"
+	cont "a Vaporeon!"
+	cont "I wonder why?"
 	done

@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 ebdeda26d239e5b22458c6b576b3d60884cd8071 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 PokemonMansionB1F_MapScriptHeader:
 	def_scene_scripts

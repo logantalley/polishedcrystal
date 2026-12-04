@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 ddd27b34231177709d3ae350b28de4bc19a9b118 (edit freely; any edit keeps --apply from overwriting it)
 CeruleanMart_MapScriptHeader:
 	def_scene_scripts
 

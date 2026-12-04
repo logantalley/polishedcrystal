@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 c87d9689d172f4dae4de05f96a00477aa2c961aa (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 AgathasRoom_MapScriptHeader:
 	def_scene_scripts

@@ -19,7 +19,7 @@ UniqueWildMoves:
 	unique_moves CERULEAN_CAVE,    GOLEM,      METRONOME    ; RBY TM move
 	unique_moves CERULEAN_CAVE,    GENGAR,     METRONOME    ; RBY TM move
 	unique_moves CERULEAN_CAVE,    ALAKAZAM,   METRONOME    ; RBY TM move
-	unique_moves CERULEAN_CAPE,    POLIWHIRL,  METRONOME    ; RBY TM move
+	unique_moves ROUTE_25,         POLIWHIRL,  METRONOME    ; RBY TM move
 	unique_moves DIGLETTS_CAVE,    DUGTRIO,    SCREECH      ; Sw/Sh move
 	unique_moves ROCK_TUNNEL,      ELECTABUZZ, METRONOME    ; RBY TM move
 	unique_moves SAFARI_ZONE,      TANGELA,    LEECH_SEED   ; Dream World move (hub)

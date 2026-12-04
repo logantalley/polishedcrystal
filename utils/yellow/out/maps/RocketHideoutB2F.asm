@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 c737dc3b397df083e8055bad31f33588b4192f6c (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 RocketHideoutB2F_MapScriptHeader:
 	def_scene_scripts

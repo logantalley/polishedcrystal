@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 3208e218dc54e325ad06a219cf7723d7fc589836 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 CinnabarLabMetronomeRoom_MapScriptHeader:
 	def_scene_scripts

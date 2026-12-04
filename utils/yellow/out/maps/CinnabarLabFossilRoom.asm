@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 c8aa593574b8035d7200c03de058773dbc9be8f2 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 CinnabarLabFossilRoom_MapScriptHeader:
 	def_scene_scripts

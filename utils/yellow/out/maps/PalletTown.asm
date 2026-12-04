@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 d14b5aa9214bc72e278ec25706cfe27f4ac54427 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 PalletTown_MapScriptHeader:
 	def_scene_scripts

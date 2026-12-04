@@ -1,210 +1,161 @@
+; yellow-import: generated sha1 fba2948e942cd4363b744e0658b0424c8369a4c3 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 VictoryRoad2F_MapScriptHeader:
 	def_scene_scripts
-	scene_const SCENE_VICTORYROAD2F_RIVAL_BATTLE
-	scene_const SCENE_VICTORYROAD2F_NOOP
 
 	def_callbacks
 
 	def_warp_events
-	warp_event 25,  9, ROUTE_23_NORTH, 2
-	warp_event  3, 11, VICTORY_ROAD_1F, 2
-	warp_event  3,  4, VICTORY_ROAD_3F, 1
-	warp_event 15,  7, VICTORY_ROAD_3F, 2
-	warp_event 19,  9, VICTORY_ROAD_3F, 3
+	warp_event  0,  8, VICTORY_ROAD_1F, 3
+	warp_event 29,  7, ROUTE_23, 4
+	warp_event 29,  8, ROUTE_23, 4
+	warp_event 23,  7, VICTORY_ROAD_3F, 1
+	warp_event 25, 14, VICTORY_ROAD_3F, 3
+	warp_event 27,  7, VICTORY_ROAD_3F, 2
+	warp_event  1,  1, VICTORY_ROAD_3F, 4
 
 	def_coord_events
-	coord_event 25,  9, SCENE_VICTORYROAD2F_RIVAL_BATTLE, VictoryRoadRivalLeft
 
 	def_bg_events
-	bg_event  5,  5, BGEVENT_ITEM + MAX_POTION, EVENT_VICTORY_ROAD_2F_HIDDEN_MAX_POTION
+	bg_event  5,  2, BGEVENT_ITEM + ULTRA_BALL, EVENT_VICTORY_ROAD_2F_HIDDEN_ULTRA_BALL
+	bg_event 26,  7, BGEVENT_ITEM + FULL_RESTORE, EVENT_VICTORY_ROAD_2F_HIDDEN_FULL_RESTORE
 
 	def_object_events
-	object_event 20,  9, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_VICTORY_ROAD
-	object_event 11, 11, SPRITE_VETERAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerVeteranfJoanne, -1
-	object_event  5,  3, SPRITE_VETERAN_F, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerVeteranfJonet, -1
-	tmhmball_event  8,  4, TM_EARTHQUAKE, EVENT_VICTORY_ROAD_2F_TM_EARTHQUAKE
-	itemball_event 20,  5, FULL_RESTORE, 1, EVENT_VICTORY_ROAD_2F_FULL_RESTORE
-	itemball_event  9, 14, HP_UP, 1, EVENT_VICTORY_ROAD_2F_HP_UP
+	object_event 12,  9, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerVictoryRoad2FHiker, -1
+	object_event 21, 13, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerVictoryRoad2FSuperNerd1, -1
+	object_event 19,  8, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerVictoryRoad2FCooltrainerM, -1
+	object_event  4,  2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerVictoryRoad2FSuperNerd2, -1
+	object_event 26,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerVictoryRoad2FSuperNerd3, -1
+	object_event 11,  5, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, MOLTRES, -1, 0, OBJECTTYPE_SCRIPT, NO_FORM, VictoryRoad2FStatic6Script, EVENT_TOGGLE_MOLTRES
+	tmhmball_event 27,  5, TM_ROCK_SMASH, EVENT_VICTORY_ROAD_2F_TM_ROCK_SMASH
+	itemball_event 18,  9, FULL_HEAL, 1, EVENT_VICTORY_ROAD_2F_FULL_HEAL
+	tmhmball_event  9, 11, TM_FOCUS_BLAST, EVENT_VICTORY_ROAD_2F_TM_FOCUS_BLAST
+	itemball_event 11,  0, GUARD_SPEC, 1, EVENT_VICTORY_ROAD_2F_GUARD_SPEC
+	strengthboulder_event  4, 14
+	strengthboulder_event  5,  5
+	strengthboulder_event 23, 16, EVENT_TOGGLE_VICTORY_ROAD_2F_BOULDER
 
 	object_const_def
-	const VICTORYROAD2F_RIVAL
+	const VICTORYROAD2F_HIKER
+	const VICTORYROAD2F_SUPER_NERD1
+	const VICTORYROAD2F_COOLTRAINER_M
+	const VICTORYROAD2F_SUPER_NERD2
+	const VICTORYROAD2F_SUPER_NERD3
+	const VICTORYROAD2F_MOLTRES
+	const VICTORYROAD2F_TM_SUBMISSION
+	const VICTORYROAD2F_FULL_HEAL
+	const VICTORYROAD2F_TM_MEGA_KICK
+	const VICTORYROAD2F_GUARD_SPEC
+	const VICTORYROAD2F_BOULDER1
+	const VICTORYROAD2F_BOULDER2
+	const VICTORYROAD2F_BOULDER3
 
-VictoryRoadRivalLeft:
-	showemote EMOTE_SHOCK, PLAYER, 15
-	turnobject PLAYER, LEFT
-	special Special_FadeOutMusic
-	pause 15
-	appear VICTORYROAD2F_RIVAL
-	applymovement VICTORYROAD2F_RIVAL, VictoryRoadRivalBattleApproachMovement1
-	playmusic MUSIC_RIVAL_ENCOUNTER
-	showtext VictoryRoadRivalBeforeText
-	setevent EVENT_RIVAL_VICTORY_ROAD
-	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftruefwd .GotTotodile
-	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftruefwd .GotChikorita
-	winlosstext VictoryRoadRivalDefeatText, VictoryRoadRivalVictoryText
-	setlasttalked VICTORYROAD2F_RIVAL
-	loadtrainer RIVAL1, RIVAL1_15
-	startbattle
-	dontrestartmapmusic
-	reloadmapafterbattle
-	sjumpfwd .AfterBattle
+; yellow: VictoryRoad2F_Script also calls: VictoryRoad2FResetBoulderEventScript, VictoryRoad2FCheckBoulderEventScript
 
-.GotTotodile:
-	winlosstext VictoryRoadRivalDefeatText, VictoryRoadRivalVictoryText
-	setlasttalked VICTORYROAD2F_RIVAL
-	loadtrainer RIVAL1, RIVAL1_13
-	startbattle
-	dontrestartmapmusic
-	reloadmapafterbattle
-	sjumpfwd .AfterBattle
+GenericTrainerVictoryRoad2FHiker:
+	generictrainer BLACKBELT_T, BLACKBELT_T_EDDIE, EVENT_BEAT_VICTORY_ROAD_2_TRAINER_0, .SeenText, .BeatenText
 
-.GotChikorita:
-	winlosstext VictoryRoadRivalDefeatText, VictoryRoadRivalVictoryText
-	setlasttalked VICTORYROAD2F_RIVAL
-	loadtrainer RIVAL1, RIVAL1_14
-	startbattle
-	dontrestartmapmusic
-	reloadmapafterbattle
-	; fallthrough
+	text "If you get stuck,"
+	line "try moving some"
+	cont "boulders around!"
+	done
 
-.AfterBattle:
-	special DeleteSavedMusic
-	playmusic MUSIC_RIVAL_AFTER
-	showtext VictoryRoadRivalAfterText
-	applymovement VICTORYROAD2F_RIVAL, VictoryRoadRivalBattleExitMovement1
-	disappear VICTORYROAD2F_RIVAL
-	setscene SCENE_VICTORYROAD2F_NOOP
-	playmapmusic
-	end
+.SeenText:
+	text "Victory Road is"
+	line "the final test"
+	cont "for trainers!"
+	done
 
-GenericTrainerVeteranfJoanne:
-	generictrainer VETERANF, JOANNE, EVENT_BEAT_VETERANF_JOANNE, VeteranfJoanneSeenText, VeteranfJoanneBeatenText
+.BeatenText:
+	text "Aiyah!"
+	done
+
+GenericTrainerVictoryRoad2FSuperNerd1:
+	generictrainer JUGGLER, ERNIE, EVENT_BEAT_VICTORY_ROAD_2_TRAINER_1, .SeenText, .BeatenText
+
+	text "<RIVAL> also came"
+	line "through here!"
+	done
+
+.SeenText:
+	text "Ah, so you wish"
+	line "to challenge the"
+	cont "Elite Four?"
+	done
+
+.BeatenText:
+	text "You"
+	line "got me!"
+	done
+
+GenericTrainerVictoryRoad2FCooltrainerM:
+	generictrainer TAMER, TAMER_JEFF, EVENT_BEAT_VICTORY_ROAD_2_TRAINER_2, .SeenText, .BeatenText
 
 	text "You earned the"
 	line "right to be on"
 	cont "Victory Road!"
 	done
 
-GenericTrainerVeteranfJonet:
-	generictrainer VETERANF, JONET, EVENT_BEAT_VETERANF_JONET, VeteranfJonetSeenText, VeteranfJonetBeatenText
-
-	text "Did somebody"
-	line "capture Moltres"
-	cont "already?"
+.SeenText:
+	text "Come on!"
+	line "I'll whip you!"
 	done
 
-VictoryRoadRivalBattleApproachMovement1:
-	step_right
-	step_right
-	step_right
-	step_right
-	step_end
-
-VictoryRoadRivalBattleExitMovement1:
-	step_left
-	step_left
-	step_left
-	step_left
-	step_end
-
-VictoryRoadRivalBeforeText:
-	text "Hold it."
-
-	para "…Are you going to"
-	line "take the #mon"
-	cont "League challenge?"
-
-	para "…Don't make me"
-	line "laugh."
-
-	para "You're so much"
-	line "weaker than I am."
-
-	para "I'm not like I was"
-	line "before."
-
-	para "I now have the"
-	line "best and strongest"
-
-	para "#mon with me."
-	line "I'm invincible!"
-
-	para "<PLAYER>!"
-	line "I challenge you!"
+.BeatenText:
+	text "I got"
+	line "whipped!"
 	done
 
-VictoryRoadRivalDefeatText:
-	text "…I couldn't win…"
+GenericTrainerVictoryRoad2FSuperNerd2:
+	generictrainer POKEMANIAC, POKEMANIAC_IRA, EVENT_BEAT_VICTORY_ROAD_2_TRAINER_3, .SeenText, .BeatenText
 
-	para "I gave it every-"
-	line "thing I had…"
-
-	para "What you possess,"
-	line "and what I lack…"
-
-	para "I'm beginning to"
-	line "understand what"
-
-	para "that dragon master"
-	line "said to me…"
+	text "I can beat you"
+	line "when it comes to"
+	cont "knowledge about"
+	cont "#mon!"
 	done
 
-VictoryRoadRivalAfterText:
-	text "…I haven't given up"
-	line "on becoming the"
-	cont "greatest trainer…"
-
-	para "I'm going to find"
-	line "out why I can't"
-
-	para "win and become"
-	line "stronger…"
-
-	para "When I do, I will"
-	line "challenge you."
-
-	para "And I'll beat you"
-	line "down with all my"
-	cont "power."
-
-	para "…Humph! You keep"
-	line "at it until then."
+.SeenText:
+	text "If you can get"
+	line "through here, you"
+	cont "can go meet the"
+	cont "Elite Four!"
 	done
 
-VictoryRoadRivalVictoryText:
-	text "…Humph!"
-
-	para "When it comes down"
-	line "to it, nothing can"
-	cont "beat power."
-
-	para "I don't need any-"
-	line "thing else."
+.BeatenText:
+	text "No!"
+	line "Unbelievable!"
 	done
 
-VeteranfJoanneSeenText:
-	text "Victory Road is"
-	line "the final test"
-	cont "for trainers!"
+GenericTrainerVictoryRoad2FSuperNerd3:
+	generictrainer JUGGLER, HAL, EVENT_BEAT_VICTORY_ROAD_2_TRAINER_4, .SeenText, .BeatenText
+
+	text "Many trainers give"
+	line "up the challenge"
+	cont "here."
 	done
 
-VeteranfJoanneBeatenText:
-	text "Aiyah!"
+.SeenText:
+	text "Is Victory Road"
+	line "too tough?"
 	done
 
-VeteranfJonetSeenText:
-	text "There's supposed"
-	line "to be a Moltres"
-	cont "roosting here."
-
-	para "I'm going to catch"
-	line "it!"
+.BeatenText:
+	text "Well"
+	line "done!"
 	done
 
-VeteranfJonetBeatenText:
-	text "I'd have won if"
-	line "I had a legendary"
-	cont "#mon…"
-	done
+VictoryRoad2FStatic6Script:
+; static encounter from Yellow (VictoryRoad2FMoltresText)
+	faceplayer
+	cry MOLTRES
+	pause 15
+	loadwildmon MOLTRES, 50
+	startbattle
+	disappear VICTORYROAD2F_MOLTRES
+	reloadmapafterbattle
+	end
+
+VictoryRoad2FMoltresBattleText:
+	text "Gyaoo!@"
+	text_end

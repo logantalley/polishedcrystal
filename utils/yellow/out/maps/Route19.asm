@@ -1,4 +1,4 @@
-; TODO(yellow): scripted — 10 item(s); see utils/yellow/README.md
+; yellow-import: generated sha1 67295d1be4684b8ffd10be18d05d9a1205d32e33 (edit freely; any edit keeps --apply from overwriting it)
 Route19_MapScriptHeader:
 	def_scene_scripts
 
@@ -13,16 +13,16 @@ Route19_MapScriptHeader:
 	bg_event 11, 11, BGEVENT_JUMPTEXT, Route19SignText
 
 	def_object_events
-	object_event  9,  7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route19CooltrainerM1Script, -1 ; trainer SWIMMERM, TUCKER
-	object_event 12,  9, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route19CooltrainerM2Script, -1 ; trainer SWIMMERM, JEROME
-	object_event 13, 25, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route19Swimmer1Script, -1 ; trainer SWIMMERM, HAROLD
-	object_event  4, 27, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route19Swimmer2Script, -1 ; trainer SWIMMERM, SWIMMERM_PAUL
-	object_event 16, 31, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route19Swimmer3Script, -1 ; trainer SWIMMERM, SWIMMERM_QUINN
-	object_event  9, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route19Swimmer4Script, -1 ; trainer SWIMMERM, SWIMMERM_RAY
-	object_event  8, 43, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route19Swimmer5Script, -1 ; trainer BEAUTY, NELL
-	object_event 11, 43, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route19Swimmer6Script, -1 ; trainer BEAUTY, OPAL
-	object_event  9, 42, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route19Swimmer7Script, -1 ; trainer SWIMMERM, SWIMMERM_REED
-	object_event 10, 44, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route19Swimmer8Script, -1 ; trainer BEAUTY, PEG
+	object_event  9,  7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19CooltrainerM1, -1
+	object_event 12,  9, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19CooltrainerM2, -1
+	object_event 13, 25, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute19Swimmer1, -1
+	object_event  4, 27, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19Swimmer2, -1
+	object_event 16, 31, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19Swimmer3, -1
+	object_event  9, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19Swimmer4, -1
+	object_event  8, 43, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute19Swimmer5, -1
+	object_event 11, 43, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19Swimmer6, -1
+	object_event  9, 42, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19Swimmer7, -1
+	object_event 10, 44, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute19Swimmer8, -1
 
 	object_const_def
 	const ROUTE19_COOLTRAINER_M1
@@ -36,200 +36,180 @@ Route19_MapScriptHeader:
 	const ROUTE19_SWIMMER7
 	const ROUTE19_SWIMMER8
 
-Route19CooltrainerM1Script:
-; TODO(yellow): scripted in Yellow (Route19CooltrainerM1Text): code (no recognisable calls)
-	end
+GenericTrainerRoute19CooltrainerM1:
+	generictrainer SWIMMERM, TUCKER, EVENT_BEAT_ROUTE_19_TRAINER_0, .SeenText, .BeatenText
 
-Route19CooltrainerM2Script:
-; TODO(yellow): scripted in Yellow (Route19CooltrainerM2Text): code (no recognisable calls)
-	end
-
-Route19Swimmer1Script:
-; TODO(yellow): scripted in Yellow (Route19Swimmer1Text): code (no recognisable calls)
-	end
-
-Route19Swimmer2Script:
-; TODO(yellow): scripted in Yellow (Route19Swimmer2Text): code (no recognisable calls)
-	end
-
-Route19Swimmer3Script:
-; TODO(yellow): scripted in Yellow (Route19Swimmer3Text): code (no recognisable calls)
-	end
-
-Route19Swimmer4Script:
-; TODO(yellow): scripted in Yellow (Route19Swimmer4Text): code (no recognisable calls)
-	end
-
-Route19Swimmer5Script:
-; TODO(yellow): scripted in Yellow (Route19Swimmer5Text): code (no recognisable calls)
-	end
-
-Route19Swimmer6Script:
-; TODO(yellow): scripted in Yellow (Route19Swimmer6Text): code (no recognisable calls)
-	end
-
-Route19Swimmer7Script:
-; TODO(yellow): scripted in Yellow (Route19Swimmer7Text): code (no recognisable calls)
-	end
-
-Route19Swimmer8Script:
-; TODO(yellow): scripted in Yellow (Route19Swimmer8Text): code (no recognisable calls)
-	end
-
-Route19SignText:
-	text "Sea Route 19"
-	line "Fuchsia City -"
-	cont "Seafoam Islands"
-	done
-
-Route19CooltrainerM1BattleText:
-	text "Have to warm up"
-	line "before my swim!"
-	done
-
-Route19CooltrainerM1EndBattleText:
-	text "All"
-	line "warmed up!"
-	prompt
-
-Route19CooltrainerM1AfterBattleText:
 	text "Thanks, kid! I'm"
 	line "ready for a swim!"
 	done
 
-Route19CooltrainerM2BattleText:
-	text "Wait! You'll have"
-	line "a heart attack!"
+.SeenText:
+	text "Have to warm up"
+	line "before my swim!"
 	done
 
-Route19CooltrainerM2EndBattleText:
-	text "Ooh!"
-	line "That's chilly!"
-	prompt
+.BeatenText:
+	text "All"
+	line "warmed up!"
+	done
 
-Route19CooltrainerM2AfterBattleText:
+GenericTrainerRoute19CooltrainerM2:
+	generictrainer SWIMMERM, JEROME, EVENT_BEAT_ROUTE_19_TRAINER_1, .SeenText, .BeatenText
+
 	text "Watch out for"
 	line "Tentacool!"
 	done
 
-Route19Swimmer1BattleText:
-	text "I love swimming!"
-	line "What about you?"
+.SeenText:
+	text "Wait! You'll have"
+	line "a heart attack!"
 	done
 
-Route19Swimmer1EndBattleText:
-	text "Belly"
-	line "flop!"
-	prompt
+.BeatenText:
+	text "Ooh!"
+	line "That's chilly!"
+	done
 
-Route19Swimmer1AfterBattleText:
+GenericTrainerRoute19Swimmer1:
+	generictrainer SWIMMERM, HAROLD, EVENT_BEAT_ROUTE_19_TRAINER_2, .SeenText, .BeatenText
+
 	text "I can beat #mon"
 	line "at swimming!"
 	done
 
-Route19Swimmer2BattleText:
-	text "What's beyond the"
-	line "horizon?"
+.SeenText:
+	text "I love swimming!"
+	line "What about you?"
 	done
 
-Route19Swimmer2EndBattleText:
-	text "Glub!"
-	prompt
+.BeatenText:
+	text "Belly"
+	line "flop!"
+	done
 
-Route19Swimmer2AfterBattleText:
+GenericTrainerRoute19Swimmer2:
+	generictrainer SWIMMERM, SWIMMERM_PAUL, EVENT_BEAT_ROUTE_19_TRAINER_3, .SeenText, .BeatenText
+
 	text "I see a couple of"
 	line "islands!"
 	done
 
-Route19Swimmer3BattleText:
+.SeenText:
+	text "What's beyond the"
+	line "horizon?"
+	done
+
+.BeatenText:
+	text "Glub!"
+	done
+
+GenericTrainerRoute19Swimmer3:
+	generictrainer SWIMMERM, SWIMMERM_QUINN, EVENT_BEAT_ROUTE_19_TRAINER_4, .SeenText, .BeatenText
+
+	text "You have to fish"
+	line "for sea #mon!"
+	done
+
+.SeenText:
 	text "I tried diving"
 	line "for #mon, but"
 	cont "it was a no go!"
 	done
 
-Route19Swimmer3EndBattleText:
+.BeatenText:
 	text "Help!"
-	prompt
-
-Route19Swimmer3AfterBattleText:
-	text "You have to fish"
-	line "for sea #mon!"
 	done
 
-Route19Swimmer4BattleText:
-	text "I look at the"
-	line "sea to forget!"
-	done
+GenericTrainerRoute19Swimmer4:
+	generictrainer SWIMMERM, SWIMMERM_RAY, EVENT_BEAT_ROUTE_19_TRAINER_5, .SeenText, .BeatenText
 
-Route19Swimmer4EndBattleText:
-	text "Ooh!"
-	line "Traumatic!"
-	prompt
-
-Route19Swimmer4AfterBattleText:
 	text "I'm looking at the"
 	line "sea to forget!"
 	done
 
-Route19Swimmer5BattleText:
-	text "Oh, I just love"
-	line "your ride! Can I"
-	cont "have it if I win?"
+.SeenText:
+	text "I look at the"
+	line "sea to forget!"
 	done
 
-Route19Swimmer5EndBattleText:
-	text "Oh!"
-	line "I lost!"
-	prompt
+.BeatenText:
+	text "Ooh!"
+	line "Traumatic!"
+	done
 
-Route19Swimmer5AfterBattleText:
+GenericTrainerRoute19Swimmer5:
+	generictrainer BEAUTY, NELL, EVENT_BEAT_ROUTE_19_TRAINER_6, .SeenText, .BeatenText
+
 	text "It's still a long"
 	line "way to go to"
 	cont "Seafoam Islands."
 	done
 
-Route19Swimmer6BattleText:
-	text "Swimming's great!"
-	line "Sunburns aren't!"
+.SeenText:
+	text "Oh, I just love"
+	line "your ride! Can I"
+	cont "have it if I win?"
 	done
 
-Route19Swimmer6EndBattleText:
-	text "Shocker!"
-	prompt
+.BeatenText:
+	text "Oh!"
+	line "I lost!"
+	done
 
-Route19Swimmer6AfterBattleText:
+GenericTrainerRoute19Swimmer6:
+	generictrainer BEAUTY, OPAL, EVENT_BEAT_ROUTE_19_TRAINER_7, .SeenText, .BeatenText
+
 	text "My boy friend"
 	line "wanted to swim to"
 	cont "Seafoam Islands."
 	done
 
-Route19Swimmer7BattleText:
-	text "These waters are"
-	line "treacherous!"
+.SeenText:
+	text "Swimming's great!"
+	line "Sunburns aren't!"
 	done
 
-Route19Swimmer7EndBattleText:
-	text "Ooh!"
-	line "Dangerous!"
-	prompt
+.BeatenText:
+	text "Shocker!"
+	done
 
-Route19Swimmer7AfterBattleText:
+GenericTrainerRoute19Swimmer7:
+	generictrainer SWIMMERM, SWIMMERM_REED, EVENT_BEAT_ROUTE_19_TRAINER_8, .SeenText, .BeatenText
+
 	text "I got a cramp!"
 	line "Glub, glub..."
 	done
 
-Route19Swimmer8BattleText:
+.SeenText:
+	text "These waters are"
+	line "treacherous!"
+	done
+
+.BeatenText:
+	text "Ooh!"
+	line "Dangerous!"
+	done
+
+GenericTrainerRoute19Swimmer8:
+	generictrainer BEAUTY, PEG, EVENT_BEAT_ROUTE_19_TRAINER_9, .SeenText, .BeatenText
+
+	text "Lapras is so big,"
+	line "it must keep you"
+	cont "dry on water."
+	done
+
+.SeenText:
 	text "I swam here, but"
 	line "I'm tired."
 	done
 
-Route19Swimmer8EndBattleText:
+.BeatenText:
 	text "I'm"
 	line "exhausted..."
-	prompt
+	done
 
-Route19Swimmer8AfterBattleText:
-	text "Lapras is so big,"
-	line "it must keep you"
-	cont "dry on water."
+Route19SignText:
+	text "Sea Route 19"
+	line "Fuchsia City -"
+	cont "Seafoam Islands"
 	done

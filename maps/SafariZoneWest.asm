@@ -1,129 +1,68 @@
+; yellow-import: generated sha1 fe476490decd2d22a9daf5dd21b967bab42e3989 (edit freely; any edit keeps --apply from overwriting it)
 SafariZoneWest_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event 22,  2, SAFARI_ZONE_NORTH, 8
-	warp_event 23,  2, SAFARI_ZONE_NORTH, 9
-	warp_event 28,  2, SAFARI_ZONE_NORTH, 3
-	warp_event 29,  2, SAFARI_ZONE_NORTH, 4
-	warp_event 31, 24, SAFARI_ZONE_HUB, 5
-	warp_event 31, 25, SAFARI_ZONE_HUB, 6
-	warp_event 13, 13, SAFARI_ZONE_WEST_REST_HOUSE_1, 1
-	warp_event  5,  5, SAFARI_ZONE_WEST_REST_HOUSE_2, 1
+	warp_event 20,  0, SAFARI_ZONE_NORTH, 1
+	warp_event 21,  0, SAFARI_ZONE_NORTH, 2
+	warp_event 26,  0, SAFARI_ZONE_NORTH, 3
+	warp_event 27,  0, SAFARI_ZONE_NORTH, 4
+	warp_event 29, 22, SAFARI_ZONE_CENTER, 3
+	warp_event 29, 23, SAFARI_ZONE_CENTER, 4
+	warp_event  3,  3, SAFARI_ZONE_SECRET_HOUSE, 1
+	warp_event 11, 11, SAFARI_ZONE_WEST_REST_HOUSE, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 26, 24, BGEVENT_JUMPTEXT, SafariZoneWestAreaSignText
-	bg_event 14, 14, BGEVENT_JUMPTEXT, SafariZoneWestRestHouseSignText
-	bg_event 28,  6, BGEVENT_JUMPTEXT, SafariZoneWestTrainerTips1SignText
-	bg_event 19,  5, BGEVENT_JUMPTEXT, SafariZoneWestTrainerTips2SignText
-	bg_event 13,  6, BGEVENT_ITEM + NUGGET, EVENT_SAFARI_ZONE_WEST_HIDDEN_NUGGET
+	bg_event 12, 12, BGEVENT_JUMPTEXT, SafariZoneWestRestHouseSignText
+	bg_event 17,  3, BGEVENT_JUMPTEXT, SafariZoneWestFindWardensTeethSignText
+	bg_event 26,  4, BGEVENT_JUMPTEXT, SafariZoneWestTrainerTipsText
+	bg_event 24, 22, BGEVENT_JUMPTEXT, SafariZoneWestSignText
+	bg_event  6,  5, BGEVENT_ITEM + REVIVE, EVENT_SAFARI_ZONE_WEST_HIDDEN_REVIVE
 
 	def_object_events
-	object_event 22, 23, SPRITE_LASS, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerLassDuplica, -1
-	object_event 23, 12, SPRITE_CAMPER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerCamperAmos, -1
-	object_event 12, 19, SPRITE_TAMER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerTamerBrett, -1
-	itemball_event 14,  9, MAX_REVIVE, 1, EVENT_SAFARI_ZONE_WEST_MAX_REVIVE
+	itemball_event  8, 20, MAX_POTION, 1, EVENT_SAFARI_ZONE_WEST_MAX_POTION
+	tmhmball_event  9,  7, TM_DOUBLE_TEAM, EVENT_SAFARI_ZONE_WEST_TM_DOUBLE_TEAM
+	itemball_event 18, 18, MAX_REVIVE, 1, EVENT_SAFARI_ZONE_WEST_MAX_REVIVE
+	keyitemball_event 19,  7, GOLD_TEETH, EVENT_SAFARI_ZONE_WEST_GOLD_TEETH
 
-GenericTrainerLassDuplica:
-	generictrainer LASS, DUPLICA, EVENT_BEAT_LASS_DUPLICA, LassDuplicaSeenText, LassDuplicaBeatenText
-
-	text "I'm really good at"
-	line "impressions!"
-
-	para "Someday I'll become"
-	line "a Fuchsia Gym"
-
-	para "Trainer and mimic"
-	line "Janine."
-	done
-
-GenericTrainerCamperAmos:
-	generictrainer CAMPER, AMOS, EVENT_BEAT_CAMPER_AMOS, CamperAmosSeenText, CamperAmosBeatenText
-
-	text "I'll search far"
-	line "and wide for new"
-	cont "#mon."
-	done
-
-GenericTrainerTamerBrett:
-	generictrainer TAMER, BRETT, EVENT_BEAT_TAMER_BRETT, TamerBrettSeenText, TamerBrettBeatenText
-
-	text "You have to com-"
-	line "mand #mon with"
-	cont "confidence."
-
-	para "Earning Badges can"
-	line "help with that."
-	done
-
-LassDuplicaSeenText:
-	text "To truly use"
-	line "Ditto, you must"
-	cont "know all #mon!"
-	done
-
-LassDuplicaBeatenText:
-	text "I've got a lot"
-	line "to learn."
-	done
-
-CamperAmosSeenText:
-	text "Plenty of #mon"
-	line "live in the Safari"
-	cont "Zone."
-
-	para "I'm here to catch"
-	line "'em all!"
-	done
-
-CamperAmosBeatenText:
-	text "I lost 'cause I"
-	line "have to train"
-	cont "them!"
-	done
-
-TamerBrettSeenText:
-	text "Do you know how to"
-	line "handle aggressive"
-	cont "#mon?"
-	done
-
-TamerBrettBeatenText:
-	text "Yeah, you do!"
-	done
-
-SafariZoneWestAreaSignText:
-	text "Safari Zone"
-	line "West Area"
-	done
+	object_const_def
+	const SAFARIZONEWEST_MAX_POTION
+	const SAFARIZONEWEST_TM_DOUBLE_TEAM
+	const SAFARIZONEWEST_MAX_REVIVE
+	const SAFARIZONEWEST_GOLD_TEETH
 
 SafariZoneWestRestHouseSignText:
 	text "Rest House"
 	done
 
-SafariZoneWestTrainerTips1SignText:
-	text "Trainer Tips"
+SafariZoneWestFindWardensTeethSignText:
+	text "Request Notice"
 
-	para "Fire-type #mon"
-	line "cannot be burnt,"
+	para "Please find the"
+	line "Safari Warden's"
+	cont "lost Gold Teeth."
+	cont "They're around"
+	cont "here somewhere."
 
-	para "Electric types"
-	line "can't be paralyzed,"
-
-	para "and Ice types can't"
-	line "be frozen solid."
+	para "Reward offered!"
+	line "Contact: Warden"
 	done
 
-SafariZoneWestTrainerTips2SignText:
+SafariZoneWestTrainerTipsText:
 	text "Trainer Tips"
 
-	para "In a sandstorm,"
-	line "Rock-type #mon"
+	para "Zone Exploration"
+	line "Campaign!"
 
-	para "get a boost to"
-	line "their Sp.Def."
+	para "The Search for"
+	line "the Secret House!"
+	done
+
+SafariZoneWestSignText:
+	text "Area 3"
+	line "East: Center Area"
 	done

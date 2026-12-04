@@ -8709,9 +8709,8 @@ CustomTrainerActions:
 	ret
 
 .maybe_giovanni_armored_mewtwo
-	ld a, [wOtherTrainerID]
-	cp GIOVANNI1
-	ret nz
+	; PC's armored Mewtwo (GIOVANNI1) has no Yellow counterpart
+	ret
 	call SetEnemyTurn
 	ld de, ANIM_SHARPEN
 	call PlayBattleAnimDE

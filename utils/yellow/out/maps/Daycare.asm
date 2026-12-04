@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 8757b301fbae0e70d25e7d78f6cb3aecd4ca6535 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Daycare_MapScriptHeader:
 	def_scene_scripts
@@ -52,7 +53,7 @@ DaycareGentlemanMonHasGrownText:
 
 	para "By level, it's"
 	line "grown by @"
-	text_decimal wDayCareNumLevelsGrown, 1, 3
+	text_decimal wStringBuffer2, 1, 3
 	text "!"
 
 	para "Aren't I great?"
@@ -61,7 +62,7 @@ DaycareGentlemanMonHasGrownText:
 DaycareGentlemanOweMoneyText:
 	; TODO(yellow): text_bcd wDayCareTotalCost, 2 | LEADING_ZEROES | LEFT_ALIGN -> text_decimal placeholder (rewrite)
 	text "You owe me ¥@"
-	text_decimal wDayCareTotalCost, 3, 6
+	text_decimal wStringBuffer2, 3, 6
 	line "for the return"
 	cont "of this #mon."
 	done

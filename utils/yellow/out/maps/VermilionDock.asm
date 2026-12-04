@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 e0e00645f1468563910482b39bbb404b91daa9a6 (edit freely; any edit keeps --apply from overwriting it)
 VermilionDock_MapScriptHeader:
 	def_scene_scripts
 

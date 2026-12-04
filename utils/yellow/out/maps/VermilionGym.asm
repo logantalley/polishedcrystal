@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 0013689b2848286b71fb22a5867888cb98951f4c (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 20 item(s); see utils/yellow/README.md
 VermilionGym_MapScriptHeader:
 	def_scene_scripts

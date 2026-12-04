@@ -1,3 +1,5 @@
+; yellow-import: generated sha1 4dc22a0b2312d9655cdf2937961d1e9a3621af03 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route9_MapScriptHeader:
 	def_scene_scripts
 
@@ -8,168 +10,206 @@ Route9_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event 21,  7, BGEVENT_JUMPTEXT, Route9SignText
-	bg_event 51, 15, BGEVENT_ITEM + ETHER, EVENT_ROUTE_9_HIDDEN_ETHER
-	bg_event 42, 12, BGEVENT_ITEM + SOFT_SAND, EVENT_ROUTE_9_HIDDEN_SOFT_SAND
-	bg_event 39,  3, BGEVENT_JUMPTEXT, Route9AdvancedTipsSignText
+	bg_event 25,  7, BGEVENT_JUMPTEXT, Route9SignText
+	bg_event 14,  7, BGEVENT_ITEM + ETHER, EVENT_ROUTE_9_HIDDEN_ETHER
 
 	def_object_events
-	object_event 25, 11, SPRITE_CAMPER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerCamperDean, -1
-	object_event 43,  8, SPRITE_PICNICKER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerPicnickerHeidi, -1
-	object_event 15,  4, SPRITE_CAMPER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 5, GenericTrainerCamperSid, -1
-	object_event 16, 15, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerPicnickerEdna, -1
-	object_event 34,  3, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerHikerTim, -1
-	object_event 44, 15, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerHikerSidney, -1
-	itemball_event 26,  2, MAX_POTION, 1, EVENT_ROUTE_9_MAX_POTION
-	tmhmball_event 45,  2, TM_FLASH_CANNON, EVENT_ROUTE_9_TM_FLASH_CANNON
-	cuttree_event  4,  8, EVENT_ROUTE_9_CUT_TREE
+	object_event 13, 10, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute9CooltrainerF1, -1
+	object_event 24,  7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute9AJ, -1
+	object_event 31,  7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute9CooltrainerM2, -1
+	object_event 48,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute9CooltrainerF2, -1
+	object_event 16, 15, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute9Hiker1, -1
+	object_event 43,  3, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute9Hiker2, -1
+	object_event 22,  2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute9Youngster1, -1
+	object_event 45, 15, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute9Hiker3, -1
+	object_event 40,  8, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute9Youngster2, -1
+	tmhmball_event 10, 15, TM_CALM_MIND, EVENT_ROUTE_9_TM_CALM_MIND
 
-GenericTrainerCamperDean:
-	generictrainer CAMPER, DEAN, EVENT_BEAT_CAMPER_DEAN, CamperDeanSeenText, CamperDeanBeatenText
+	object_const_def
+	const ROUTE9_COOLTRAINER_F1
+	const ROUTE9_COOLTRAINER_M1
+	const ROUTE9_COOLTRAINER_M2
+	const ROUTE9_COOLTRAINER_F2
+	const ROUTE9_HIKER1
+	const ROUTE9_HIKER2
+	const ROUTE9_YOUNGSTER1
+	const ROUTE9_HIKER3
+	const ROUTE9_YOUNGSTER2
+	const ROUTE9_TM_TELEPORT
 
-	text "My #mon were"
-	line "hurt before even"
+GenericTrainerRoute9CooltrainerF1:
+	generictrainer JR_TRAINER_F, JR_TRAINER_F_IRIS, EVENT_BEAT_ROUTE_9_TRAINER_0, .SeenText, .BeatenText
 
-	para "entering Rock"
-	line "Tunnel."
-
-	para "I'd better take"
-	line "them to a #mon"
-	cont "Center right away."
+	text "You need light to"
+	line "get through that"
+	cont "dark tunnel ahead."
 	done
 
-GenericTrainerPicnickerHeidi:
-	generictrainer PICNICKER, HEIDI, EVENT_BEAT_PICNICKER_HEIDI, PicnickerHeidiSeenText, PicnickerHeidiBeatenText
-
-	text "We bake lots of"
-	line "goodies and share"
-
-	para "them all around."
-	line "They're delicious!"
+.SeenText:
+	text "You have #mon"
+	line "with you!"
+	cont "You're mine!"
 	done
 
-GenericTrainerCamperSid:
-	generictrainer CAMPER, SID, EVENT_BEAT_CAMPER_SID, CamperSidSeenText, CamperSidBeatenText
-
-	text "Sorry. You weren't"
-	line "littering. It was"
-	cont "my mistake."
+.BeatenText:
+	text "You"
+	line "deceived me!"
 	done
 
-GenericTrainerPicnickerEdna:
-	generictrainer PICNICKER, EDNA, EVENT_BEAT_PICNICKER_EDNA, PicnickerEdnaSeenText, PicnickerEdnaBeatenText
+GenericTrainerRoute9AJ:
+	generictrainer YOUNGSTER, DREW, EVENT_BEAT_ROUTE_9_TRAINER_1, .SeenText, .BeatenText
 
-	text "Conserving energy"
-	line "is important, but"
-
-	para "the environment is"
-	line "even more vital."
+	text "I'll restart my"
+	line "100-win streak"
+	cont "with Sandshrew."
 	done
 
-GenericTrainerHikerTim:
-	generictrainer HIKER, TIM, EVENT_BEAT_HIKER_TIM, HikerTimSeenText, HikerTimBeatenText
-
-	text "Battles are about"
-	line "concentration."
+.SeenText:
+	text "I aim to be the"
+	line "ultimate trainer!"
 	done
 
-GenericTrainerHikerSidney:
-	generictrainer HIKER, SIDNEY, EVENT_BEAT_HIKER_SIDNEY, HikerSidneySeenText, HikerSidneyBeatenText
-
-	text "The Power Plant is"
-	line "across a small"
-	cont "river."
+.BeatenText:
+	text "My"
+	line "Sandshrew lost?"
 	done
 
-CamperDeanSeenText:
-	text "I came to explore"
-	line "Rock Tunnel."
+GenericTrainerRoute9CooltrainerM2:
+	generictrainer JR_TRAINER_M, JR_TRAINER_M_DEREK, EVENT_BEAT_ROUTE_9_TRAINER_2, .SeenText, .BeatenText
+
+	text "Are you off to"
+	line "Rock Tunnel too?"
 	done
 
-CamperDeanBeatenText:
-	text "Whoa! Danger, man."
+.SeenText:
+	text "I'm taking Rock"
+	line "Tunnel to go to"
+	cont "Lavender..."
 	done
 
-PicnickerHeidiSeenText:
-	text "Have you ever been"
-	line "to a picnic?"
-
-	para "They're so much"
-	line "fun!"
+.BeatenText:
+	text "Can't"
+	line "measure up!"
 	done
 
-PicnickerHeidiBeatenText:
-	text "Ohhhh!"
+GenericTrainerRoute9CooltrainerF2:
+	generictrainer JR_TRAINER_F, RELI, EVENT_BEAT_ROUTE_9_TRAINER_3, .SeenText, .BeatenText
+
+	text "You're obviously"
+	line "talented! Good"
+	cont "luck to you!"
 	done
 
-CamperSidSeenText:
-	text "Hey, you!"
-	line "Don't litter!"
+.SeenText:
+	text "Don't you dare"
+	line "condescend me!"
 	done
 
-CamperSidBeatenText:
-	text "I was just point-"
-	line "ing out…"
+.BeatenText:
+	text "No!"
+	line "You're too much!"
 	done
 
-PicnickerEdnaSeenText:
-	text "People shouldn't"
-	line "leave any litter"
-	cont "behind."
+GenericTrainerRoute9Hiker1:
+	generictrainer HIKER, EOIN, EVENT_BEAT_ROUTE_9_TRAINER_4, .SeenText, .BeatenText
+
+	text "You sure had guts"
+	line "standing up to me"
+	cont "there, eh?"
 	done
 
-PicnickerEdnaBeatenText:
-	text "Ohh… I lost…"
+.SeenText:
+	text "Bwahaha!"
+	line "Great! I was"
+	cont "bored, eh!"
 	done
 
-HikerTimSeenText:
-	text "♪ She'll be coming"
-	line "'round Mt.Silver"
-	cont "when she comes… ♪"
+.BeatenText:
+	text "Keep it"
+	line "coming, eh!"
 
-	para "Mt.Silver is in"
-	line "Johto, right?"
+	para "Oh wait. I'm out"
+	line "of #mon!"
 	done
 
-HikerTimBeatenText:
-	text "I was too busy"
-	line "singing…"
+GenericTrainerRoute9Hiker2:
+	generictrainer HIKER, CLARKE, EVENT_BEAT_ROUTE_9_TRAINER_5, .SeenText, .BeatenText
+
+	text "Hahaha! Kids"
+	line "should be tough!"
 	done
 
-HikerSidneySeenText:
-	text "I'll tell you a"
-	line "secret."
-
-	para "But first, we"
-	line "battle!"
+.SeenText:
+	text "Hahaha!"
+	line "Aren't you a"
+	cont "little toughie!"
 	done
 
-HikerSidneyBeatenText:
-	text "Oh, dang!"
-	line "I lost that…"
+.BeatenText:
+	text "What's"
+	line "that?"
+	done
+
+GenericTrainerRoute9Youngster1:
+	generictrainer BUG_CATCHER, RICK, EVENT_BEAT_ROUTE_9_TRAINER_6, .SeenText, .BeatenText
+
+	text "I have to collect"
+	line "more than bugs to"
+	cont "get stronger..."
+	done
+
+.SeenText:
+	text "I got up early"
+	line "every day to"
+	cont "raise my #mon"
+	cont "from cocoons!"
+	done
+
+.BeatenText:
+	text "What?"
+
+	para "What a total"
+	line "waste of time!"
+	done
+
+GenericTrainerRoute9Hiker3:
+	generictrainer HIKER, HIKER_DREW, EVENT_BEAT_ROUTE_9_TRAINER_7, .SeenText, .BeatenText
+
+	text "Hahahaha!"
+	line "Us hearty guys"
+	cont "always laugh!"
+	done
+
+.SeenText:
+	text "Hahahaha!"
+	line "Come on, dude!"
+	done
+
+.BeatenText:
+	text "Hahahaha!"
+	line "You beat me fair!"
+	done
+
+GenericTrainerRoute9Youngster2:
+	generictrainer BUG_CATCHER, BUG_CATCHER_DOUG, EVENT_BEAT_ROUTE_9_TRAINER_8, .SeenText, .BeatenText
+
+	text "If you don't like"
+	line "bug #mon, you"
+	cont "bug me!"
+	done
+
+.SeenText:
+	text "Go, my super bug"
+	line "#mon!"
+	done
+
+.BeatenText:
+	text "My"
+	line "bugs..."
 	done
 
 Route9SignText:
 	text "Route 9"
-
-	para "Cerulean City -"
-	line "Rock Tunnel"
-	done
-
-Route9AdvancedTipsSignText:
-	text "Advanced Tips!"
-
-	para "A #mon holding"
-	line "a Toxic Orb will"
-	cont "be poisoned, and"
-
-	para "one holding a"
-	line "Flame Orb will"
-	cont "be burned."
-
-	para "But the Ability"
-	line "Guts makes this"
-
-	para "an advantage by"
-	line "boosting Attack!"
+	line "Cerulean City-"
+	cont "Rock Tunnel"
 	done

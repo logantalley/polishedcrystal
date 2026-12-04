@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 e0c6f9e53d240226310fd6087e79b4417d77952b (edit freely; any edit keeps --apply from overwriting it)
 SafariZoneEastRestHouse_MapScriptHeader:
 	def_scene_scripts
 
@@ -10,29 +11,32 @@ SafariZoneEastRestHouse_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  4,  1, BGEVENT_READ, PokemonJournalKogaScript
-	bg_event  5,  1, BGEVENT_READ, PokemonJournalKogaScript
-	bg_event  6,  1, BGEVENT_READ, PokemonJournalKogaScript
-	bg_event  7,  1, BGEVENT_READ, PokemonJournalKogaScript
 
 	def_object_events
-	pokemon_event  3,  1, NIDORINA, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_TEAL, SafariZoneEastRestHouseNidorinaText, -1
-	pokemon_event  2,  2, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, SafariZoneEastRestHouseNidorinoText, -1
-	pokemon_event  2,  4, NIDORAN_F, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_TEAL, SafariZoneEastRestHouseNidoranFText, -1
-	pokemon_event  5,  5, NIDORAN_M, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, SafariZoneEastRestHouseNidoranMText, -1
+	object_event  1,  3, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SafariZoneEastRestHouseScientistText, -1
+	object_event  4,  2, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SafariZoneEastRestHouseRockerText, -1
+	object_event  5,  2, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SafariZoneEastRestHouseSilphWorkerMText, -1
 
-SafariZoneEastRestHouseNidorinaText:
-	text "Nidorina: Gyaan!"
+	object_const_def
+	const SAFARIZONEEASTRESTHOUSE_SCIENTIST
+	const SAFARIZONEEASTRESTHOUSE_ROCKER
+	const SAFARIZONEEASTRESTHOUSE_SILPH_WORKER_M
+
+SafariZoneEastRestHouseScientistText:
+	text "How many did you"
+	line "catch? I'm bushed"
+	cont "from the work!"
 	done
 
-SafariZoneEastRestHouseNidorinoText:
-	text "Nidorino: Gyuun!"
+SafariZoneEastRestHouseRockerText:
+	text "I caught a"
+	line "Chansey!"
+
+	para "That makes this"
+	line "all worthwhile!"
 	done
 
-SafariZoneEastRestHouseNidoranFText:
-	text "Nidoran: Kyaoo!"
-	done
-
-SafariZoneEastRestHouseNidoranMText:
-	text "Nidorino: Gauu!"
+SafariZoneEastRestHouseSilphWorkerMText:
+	text "Whew! I'm tired"
+	line "from all the fun!"
 	done

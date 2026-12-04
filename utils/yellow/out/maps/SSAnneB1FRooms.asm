@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 f2562002e8869b7d4dc4e01f5fd8a4c1f2258492 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 SSAnneB1FRooms_MapScriptHeader:
 	def_scene_scripts

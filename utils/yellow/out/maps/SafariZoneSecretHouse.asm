@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 1d0996f8893c25eb4118b8cab5cb26b44989a093 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 SafariZoneSecretHouse_MapScriptHeader:
 	def_scene_scripts

@@ -1,62 +1,48 @@
+; yellow-import: generated sha1 fb444aa58d590ab7089f15a66e6f2557e9e66334 (edit freely; any edit keeps --apply from overwriting it)
 SafariZoneEast_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  2, 24, SAFARI_ZONE_HUB, 3
-	warp_event  2, 25, SAFARI_ZONE_HUB, 4
-	warp_event  2,  6, SAFARI_ZONE_NORTH, 1
-	warp_event  2,  7, SAFARI_ZONE_NORTH, 2
-	warp_event 27, 11, SAFARI_ZONE_EAST_REST_HOUSE, 1
+	warp_event  0,  4, SAFARI_ZONE_NORTH, 7
+	warp_event  0,  5, SAFARI_ZONE_NORTH, 8
+	warp_event  0, 22, SAFARI_ZONE_CENTER, 7
+	warp_event  0, 23, SAFARI_ZONE_CENTER, 7
+	warp_event 25,  9, SAFARI_ZONE_EAST_REST_HOUSE, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  6, 24, BGEVENT_JUMPTEXT, SafariZoneEastAreaSignText
-	bg_event 28, 12, BGEVENT_JUMPTEXT, SafariZoneEastRestHouseSignText
-	bg_event  8,  6, BGEVENT_JUMPTEXT, SafariZoneEastTrainerTipsSignText
+	bg_event 26, 10, BGEVENT_JUMPTEXT, SafariZoneEastRestHouseSignText
+	bg_event  6,  4, BGEVENT_JUMPTEXT, SafariZoneEastTrainerTipsText
+	bg_event  5, 23, BGEVENT_JUMPTEXT, SafariZoneEastSignText
 
 	def_object_events
-	object_event  9, 11, SPRITE_COWGIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerCowgirlApril, -1
-	itemball_event 22, 15, CARBOS, 1, EVENT_SAFARI_ZONE_EAST_CARBOS
-	itemball_event  7, 13, SILVERPOWDER, 1, EVENT_SAFARI_ZONE_EAST_SILVERPOWDER
-	itemball_event  5,  3, FULL_RESTORE, 1, EVENT_SAFARI_ZONE_EAST_FULL_RESTORE
+	itemball_event 21, 10, FULL_RESTORE, 1, EVENT_SAFARI_ZONE_EAST_FULL_RESTORE
+	itemball_event  3,  7, MAX_POTION, 1, EVENT_SAFARI_ZONE_EAST_MAX_POTION
+	itemball_event 20, 13, CARBOS, 1, EVENT_SAFARI_ZONE_EAST_CARBOS
+	tmhmball_event 15, 12, TM_ENERGY_BALL, EVENT_SAFARI_ZONE_EAST_TM_ENERGY_BALL
 
-GenericTrainerCowgirlApril:
-	generictrainer COWGIRL, APRIL, EVENT_BEAT_COWGIRL_APRIL, CowgirlAprilSeenText, CowgirlAprilBeatenText
-
-	text "Sometimes you'll"
-	line "see 10 of the same"
-
-	para "#mon, all in a"
-	line "row!"
-	done
-
-CowgirlAprilSeenText:
-	text "Yeehaw!"
-	line "I just caught a"
-	cont "whole herd of"
-	cont "#mon!"
-	done
-
-CowgirlAprilBeatenText:
-	text "Well, shoot!"
-	done
-
-SafariZoneEastAreaSignText:
-	text "Safari Zone"
-	line "East Area"
-	done
+	object_const_def
+	const SAFARIZONEEAST_FULL_RESTORE
+	const SAFARIZONEEAST_MAX_RESTORE
+	const SAFARIZONEEAST_CARBOS
+	const SAFARIZONEEAST_TM_EGG_BOMB
 
 SafariZoneEastRestHouseSignText:
 	text "Rest House"
 	done
 
-SafariZoneEastTrainerTipsSignText:
+SafariZoneEastTrainerTipsText:
 	text "Trainer Tips"
 
-	para "Search for rare"
-	line "#mon at night"
-	cont "or in the morning!"
+	para "The remaining time"
+	line "declines only"
+	cont "while you walk!"
+	done
+
+SafariZoneEastSignText:
+	text "Center Area"
+	line "North: Area 2"
 	done

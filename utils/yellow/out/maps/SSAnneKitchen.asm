@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 6a3e71ef87a905b7ae584d56504f809d708e122d (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 SSAnneKitchen_MapScriptHeader:
 	def_scene_scripts

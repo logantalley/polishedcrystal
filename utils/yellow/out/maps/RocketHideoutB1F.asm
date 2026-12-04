@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 5f4dc94da506da00a05244bf50ce15961ec8aa8b (edit freely; any edit keeps --apply from overwriting it)
 RocketHideoutB1F_MapScriptHeader:
 	def_scene_scripts
 

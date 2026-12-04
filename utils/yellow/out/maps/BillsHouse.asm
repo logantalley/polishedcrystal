@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 3d6a4d5dec5d1ea5c8b5cab250eb0acc4f1ddcc1 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 BillsHouse_MapScriptHeader:
 	def_scene_scripts

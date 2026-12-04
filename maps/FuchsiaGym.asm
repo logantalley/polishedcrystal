@@ -1,338 +1,286 @@
+; yellow-import: generated sha1 7acd8db4748364177b7db8714ae0035ed641fb7c (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 6 item(s); see utils/yellow/README.md
 FuchsiaGym_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  4, 17, FUCHSIA_CITY, 2
-	warp_event  5, 17, FUCHSIA_CITY, 2
+	warp_event  4, 17, FUCHSIA_CITY, 6
+	warp_event  5, 17, FUCHSIA_CITY, 6
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  3, 15, BGEVENT_READ, FuchsiaGymStatue
-	bg_event  6, 15, BGEVENT_READ, FuchsiaGymStatue
+	bg_event  3, 15, BGEVENT_READ, FuchsiaGymHiddenGymStatuesScript
+	bg_event  6, 15, BGEVENT_READ, FuchsiaGymHiddenGymStatues_2Script
 
 	def_object_events
-	object_event  5,  7, SPRITE_JANINE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaGymJanineScript, -1
-	object_event  1, 10, SPRITE_FUCHSIA_GYM_1, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, LassAmandaScript, -1
-	object_event  5, 11, SPRITE_FUCHSIA_GYM_2, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, LassLindaScript, -1
-	object_event  9,  4, SPRITE_FUCHSIA_GYM_3, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, PicnickerCindyScript, -1
-	object_event  4,  2, SPRITE_FUCHSIA_GYM_4, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, CamperBarryScript, -1
-	object_event  7, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FuchsiaGymGuyScript, -1
+	object_event  4, 10, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaGymKogaScript, -1 ; trainer KOGA, 1
+	object_event  8, 13, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerFuchsiaGymRocker1, -1
+	object_event  7,  8, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerFuchsiaGymRocker2, -1
+	object_event  1, 12, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerFuchsiaGymRocker3, -1
+	object_event  3,  5, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerFuchsiaGymRocker4, -1
+	object_event  8,  2, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerFuchsiaGymRocker5, -1
+	object_event  2,  7, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerFuchsiaGymRocker6, -1
+	object_event  7, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, FuchsiaGymGymGuideChampInMakingText, -1
 
 	object_const_def
-	const FUCHSIAGYM_JANINE
-	const FUCHSIAGYM_FUCHSIA_GYM_1
-	const FUCHSIAGYM_FUCHSIA_GYM_2
-	const FUCHSIAGYM_FUCHSIA_GYM_3
-	const FUCHSIAGYM_FUCHSIA_GYM_4
+	const FUCHSIAGYM_KOGA
+	const FUCHSIAGYM_ROCKER1
+	const FUCHSIAGYM_ROCKER2
+	const FUCHSIAGYM_ROCKER3
+	const FUCHSIAGYM_ROCKER4
+	const FUCHSIAGYM_ROCKER5
+	const FUCHSIAGYM_ROCKER6
+	const FUCHSIAGYM_GYM_GUIDE
 
-FuchsiaGymJanineScript:
-	checkflag ENGINE_SOULBADGE
-	iftruefwd .FightDone
-	applymovement FUCHSIAGYM_JANINE, Movement_NinjaSpin
-	showtextfaceplayer JanineText_DisappointYou
-	winlosstext JanineText_ToughOne, 0
-	loadtrainer JANINE, 1
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_JANINE
-	setevent EVENT_BEAT_LASS_AMANDA
-	setevent EVENT_BEAT_LASS_LINDA
-	setevent EVENT_BEAT_PICNICKER_CINDY
-	setevent EVENT_BEAT_CAMPER_BARRY
-	variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_CUTE_GIRL
-	variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_CUTE_GIRL
-	variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_CUTE_GIRL
-	variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_SCHOOLBOY
-	special RefreshSprites
-	opentext
-	givebadge SOULBADGE
-	sjumpfwd .AfterBattle
-.FightDone:
-	faceplayer
-	opentext
-.AfterBattle:
-	checkevent EVENT_GOT_TM66_POISON_JAB
-	iftrue_jumpopenedtext JanineText_ApplyMyself
-	writetext JanineText_ToxicSpeech
-	promptbutton
-	verbosegivetmhm TM_POISON_JAB
-	setevent EVENT_GOT_TM66_POISON_JAB
-	jumpthisopenedtext
+; yellow: FuchsiaGym_Script also calls: .LoadNames
 
-	text "It's Poison Jab,"
-	line "a powerful Poison-"
+FuchsiaGymKogaScript:
+; TODO(yellow): scripted in Yellow (FuchsiaGymKogaText): checks EVENT_BEAT_KOGA; checks EVENT_GOT_TM06; call FuchsiaGymReceiveTM06; call DisableWaitingAfterTextDisplay; text .PostBattleAdviceText; text .BeforeBattleText; text .ReceivedSoulBadgeText; call SaveEndBattleTextPoin…
+	jumptext FuchsiaGymKogaBeforeBattleText
 
-	para "type move that"
-	line "may poison its"
-	cont "victim."
+GenericTrainerFuchsiaGymRocker1:
+	generictrainer JUGGLER, JUGGLER_JAY, EVENT_BEAT_FUCHSIA_GYM_TRAINER_0, .SeenText, .BeatenText
+
+	text "So, you mix brawn"
+	line "with brains?"
+	cont "Good strategy!"
 	done
 
-LassAmandaScript:
-	checkevent EVENT_BEAT_LASS_AMANDA
-	iftruefwd .AmandaUnmasked
-	applymovement FUCHSIAGYM_FUCHSIA_GYM_1, Movement_NinjaSpin
-	faceplayer
-	variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_LASS
-	special RefreshSprites
-.AmandaUnmasked:
-	checkevent EVENT_BEAT_LASS_AMANDA
-	iftrue_jumptextfaceplayer LassAmandaAfterText
-	faceplayer
-	showtext LassAmandaBeforeText
-	winlosstext LassAmandaBeatenText, 0
-	loadtrainer LASS, AMANDA
-	startbattle
-	iftruefwd .AmandaBecomesJanine
-	reloadmapafterbattle
-	setevent EVENT_BEAT_LASS_AMANDA
+.SeenText:
+	text "Strength isn't"
+	line "the key for"
+	cont "#mon!"
+
+	para "It's strategy!"
+
+	para "I'll show you how"
+	line "strategy can beat"
+	cont "brute strength!"
+	done
+
+.BeatenText:
+	text "What?"
+	line "Extraordinary!"
+	done
+
+GenericTrainerFuchsiaGymRocker2:
+	generictrainer JUGGLER, FRED, EVENT_BEAT_FUCHSIA_GYM_TRAINER_1, .SeenText, .BeatenText
+
+	text "I will keep on"
+	line "training under"
+	cont "Koga, my ninja"
+	cont "master!"
+	done
+
+.SeenText:
+	text "I wanted to become"
+	line "a ninja, so I"
+	cont "joined this Gym!"
+	done
+
+.BeatenText:
+	text "I'm done"
+	line "for!"
+	done
+
+GenericTrainerFuchsiaGymRocker3:
+	generictrainer JUGGLER, KEN, EVENT_BEAT_FUCHSIA_GYM_TRAINER_2, .SeenText, .BeatenText
+
+	text "I like poison and"
+	line "sleep techniques,"
+	cont "as they linger"
+	cont "after battle!"
+	done
+
+.SeenText:
+	text "Let's see you"
+	line "beat my special"
+	cont "techniques!"
+	done
+
+.BeatenText:
+	text "You"
+	line "had me fooled!"
+	done
+
+GenericTrainerFuchsiaGymRocker4:
+	generictrainer TAMER, TAMER_GLEN, EVENT_BEAT_FUCHSIA_GYM_TRAINER_3, .SeenText, .BeatenText
+
+	text "You impressed me!"
+	line "Here's a hint!"
+
+	para "Look very closely"
+	line "for gaps in the"
+	cont "invisible walls!"
+	done
+
+.SeenText:
+	text "Stop right there!"
+
+	para "Our invisible"
+	line "walls have you"
+	cont "frustrated?"
+	done
+
+.BeatenText:
+	text "Whoa!"
+	line "He's got it!"
+	done
+
+GenericTrainerFuchsiaGymRocker5:
+	generictrainer TAMER, TAMER_HANK, EVENT_BEAT_FUCHSIA_GYM_TRAINER_4, .SeenText, .BeatenText
+
+	text "I still have much"
+	line "to learn!"
+	done
+
+.SeenText:
+	text "I also study the"
+	line "way of the ninja"
+	cont "with master Koga!"
+
+	para "Ninja have a long"
+	line "history of using"
+	cont "animals!"
+	done
+
+.BeatenText:
+	text "Awoo!"
+	done
+
+GenericTrainerFuchsiaGymRocker6:
+	generictrainer JUGGLER, GIL, EVENT_BEAT_FUCHSIA_GYM_TRAINER_5, .SeenText, .BeatenText
+
+	text "Where there is"
+	line "light, there is"
+	cont "shadow!"
+
+	para "Light and shadow!"
+	line "Which do you"
+	cont "choose?"
+	done
+
+.SeenText:
+	text "Master Koga comes"
+	line "from a long line"
+	cont "of ninjas!"
+
+	para "What did you"
+	line "descend from?"
+	done
+
+.BeatenText:
+	text "Dropped"
+	line "my balls!"
+	done
+
+FuchsiaGymHiddenGymStatuesScript:
+; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
 	end
 
-.AmandaBecomesJanine:
-	variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_JANINE
-	reloadmapafterbattle
+FuchsiaGymHiddenGymStatues_2Script:
+; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
 	end
 
-LassLindaScript:
-	checkevent EVENT_BEAT_LASS_LINDA
-	iftruefwd .LindaUnmasked
-	applymovement FUCHSIAGYM_FUCHSIA_GYM_2, Movement_NinjaSpin
-	faceplayer
-	variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_LASS
-	special RefreshSprites
-.LindaUnmasked:
-	checkevent EVENT_BEAT_LASS_LINDA
-	iftrue_jumptextfaceplayer LassLindaAfterText
-	faceplayer
-	showtext LassLindaBeforeText
-	winlosstext LassLindaBeatenText, 0
-	loadtrainer LASS, LINDA
-	startbattle
-	iftruefwd .LindaBecomesJanine
-	reloadmapafterbattle
-	setevent EVENT_BEAT_LASS_LINDA
-	end
+FuchsiaGymKogaBeforeBattleText:
+	text "Koga: Fwahahaha!"
 
-.LindaBecomesJanine:
-	variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_JANINE
-	reloadmapafterbattle
-	end
+	para "A mere child like"
+	line "you dares to"
+	cont "challenge me?"
 
-PicnickerCindyScript:
-	checkevent EVENT_BEAT_PICNICKER_CINDY
-	iftruefwd .CindyUnmasked
-	applymovement FUCHSIAGYM_FUCHSIA_GYM_3, Movement_NinjaSpin
-	faceplayer
-	variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_PICNICKER
-	special RefreshSprites
-.CindyUnmasked:
-	checkevent EVENT_BEAT_PICNICKER_CINDY
-	iftrue_jumptextfaceplayer PicnickerCindyAfterText
-	faceplayer
-	showtext PicnickerCindyBeforeText
-	winlosstext PicnickerCindyBeatenText, 0
-	loadtrainer PICNICKER, CINDY
-	startbattle
-	iftruefwd .CindyBecomesJanine
-	reloadmapafterbattle
-	setevent EVENT_BEAT_PICNICKER_CINDY
-	end
+	para "Very well, I"
+	line "shall show you"
+	cont "true terror as a"
+	cont "ninja master!"
 
-.CindyBecomesJanine:
-	variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_JANINE
-	reloadmapafterbattle
-	end
+	para "You shall feel"
+	line "the despair of"
+	cont "poison and sleep"
+	cont "techniques!"
+	done
 
-CamperBarryScript:
-	checkevent EVENT_BEAT_CAMPER_BARRY
-	iftruefwd .BarryUnmasked
-	applymovement FUCHSIAGYM_FUCHSIA_GYM_4, Movement_NinjaSpin
-	faceplayer
-	variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_SCHOOLBOY
-	special RefreshSprites
-.BarryUnmasked:
-	checkevent EVENT_BEAT_CAMPER_BARRY
-	iftrue_jumptextfaceplayer CamperBarryAfterText
-	faceplayer
-	showtext CamperBarryBeforeText
-	winlosstext CamperBarryBeatenText, 0
-	loadtrainer CAMPER, BARRY
-	startbattle
-	iftruefwd .BarryBecomesJanine
-	reloadmapafterbattle
-	setevent EVENT_BEAT_CAMPER_BARRY
-	end
-
-.BarryBecomesJanine:
-	variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_JANINE
-	reloadmapafterbattle
-	end
-
-FuchsiaGymGuyScript:
-	checkevent EVENT_BEAT_JANINE
-	iftrue_jumptextfaceplayer FuchsiaGymGuyWinText
-	jumpthistextfaceplayer
-
-	text "Yo, Champ in"
+FuchsiaGymGymGuideChampInMakingText:
+	text "Yo! Champ in"
 	line "making!"
 
-	para "Whoops! Take a"
-	line "good look around"
+	para "Fuchsia Gym is"
+	line "riddled with"
+	cont "invisible walls!"
 
-	para "you. The trainers"
-	line "all look like the"
-	cont "Leader, Janine."
+	para "Koga might appear"
+	line "close, but he's"
+	cont "blocked off!"
 
-	para "Which of them is"
-	line "the real Janine?"
+	para "You have to find"
+	line "gaps in the walls"
+	cont "to reach him!"
 	done
 
-FuchsiaGymStatue:
-	gettrainername JANINE, 1, STRING_BUFFER_4
-	checkflag ENGINE_SOULBADGE
-	iftruefwd .Beaten
-	jumpstd gymstatue1
-.Beaten:
-	jumpstd gymstatue2
+FuchsiaGymKogaReceivedSoulBadgeText:
+	text "Humph!"
+	line "You have proven"
+	cont "your worth!"
 
-Movement_NinjaSpin:
-	turn_head_down
-	turn_head_left
-	turn_head_up
-	turn_head_right
-	turn_head_down
-	turn_head_left
-	turn_head_up
-	turn_head_right
-	turn_head_down
-	turn_head_left
-	turn_head_up
-	turn_head_right
-	turn_head_down
-	step_end
+	para "Here! Take the"
+	line "Soulbadge!"
+	prompt
 
-JanineText_DisappointYou:
-	text "Fufufufu…"
+FuchsiaGymKogaPostBattleAdviceText:
+	text "When afflicted by"
+	line "Toxic, #mon"
+	cont "suffer more and"
+	cont "more as battle"
+	cont "progresses!"
 
-	para "I'm sorry to dis-"
-	line "appoint you…"
-
-	para "I'm only joking!"
-
-	para "I'm the real deal!"
-
-	para "Janine of Fuchsia"
-	line "Gym, that's me!"
+	para "It will surely"
+	line "terrorize foes!"
 	done
 
-JanineText_ToughOne:
-	text "Janine: You're a"
-	line "tough one. You"
-	cont "definitely won…"
+FuchsiaGymKogaSoulBadgeInfoText:
+	text "Now that you have"
+	line "the Soulbadge,"
+	cont "the Defense of"
+	cont "your #mon"
+	cont "increases!"
 
-if DEF(FAITHFUL)
-	para "Here's the Soul"
-else
-	para "Here's the Marsh"
-endc
-	line "Badge. Take it."
+	para "It also lets you"
+	line "Surf outside of"
+	cont "battle!"
+
+	para "Ah! Take this"
+	line "too!"
 	done
 
-JanineText_ToxicSpeech:
-	text "Janine: You're so"
-	line "tough! I have a"
-	cont "special gift!"
+FuchsiaGymKogaReceivedTM06Text:
+	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
+	text "<PLAYER> received"
+	line "@"
+	text_ram wStringBuffer1
+	text "!@"
+	text_end
+
+FuchsiaGymKogaTM06ExplanationText:
+	text ""
+
+	para "TM06 contains"
+	line "Toxic!"
+
+	para "It is a secret"
+	line "technique over"
+	cont "400 years old!"
 	done
 
-JanineText_ApplyMyself:
-	text "Janine: I'm going"
-	line "to really apply"
-
-	para "myself and improve"
-	line "my skills."
-
-	para "I want to become"
-	line "better than both"
-	cont "Father and you!"
+FuchsiaGymKogaTM06NoRoomText:
+	text "Make space for"
+	line "this, child!"
 	done
 
-LassAmandaBeforeText:
-	text "Fufufu!"
-
-	para "I'm Janine, the"
-	line "Gym Leader!"
-
-	para "No, I'm not!"
-	line "Gotcha, sucker!"
-	done
-
-LassAmandaBeatenText:
-	text "I had you fooled…"
-	done
-
-LassAmandaAfterText:
-	text "How will you dis-"
-	line "tinguish our real"
-	cont "Leader?"
-	done
-
-LassLindaBeforeText:
-	text "Fooled you!"
-	line "Hahaha!"
-	done
-
-LassLindaBeatenText:
-	text "Ooh… I lost…"
-	line "You're not weak…"
-	done
-
-LassLindaAfterText:
-	text "Well? Wasn't my"
-	line "disguise perfect?"
-	done
-
-PicnickerCindyBeforeText:
-	text "I'm Janine!"
-
-	para "How did you know I"
-	line "was real?"
-
-	para "Let's battle!"
-	done
-
-PicnickerCindyBeatenText:
-	text "Darn it!"
-	line "I wanted to win!"
-	done
-
-PicnickerCindyAfterText:
-	text "You must be"
-	line "getting tired."
-	done
-
-CamperBarryBeforeText:
-	text "Wahahaha!"
-
-	para "You betcha!"
-	line "I'm Janine!"
-	done
-
-CamperBarryBeatenText:
-	text "My disguise was"
-	line "right on! Dang!"
-	done
-
-CamperBarryAfterText:
-	text "Hey, you. Was my"
-	line "disguise cute or"
-	cont "what, huh?"
-	done
-
-
-FuchsiaGymGuyWinText:
-	text "That was a great"
-	line "battle, trainer"
-	cont "from Johto!"
+FuchsiaGymGymGuideBeatKogaText:
+	text "It's amazing how"
+	line "ninja can terrify"
+	cont "even now!"
 	done

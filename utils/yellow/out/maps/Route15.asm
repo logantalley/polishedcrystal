@@ -1,4 +1,5 @@
-; TODO(yellow): scripted — 11 item(s); see utils/yellow/README.md
+; yellow-import: generated sha1 13a9c9b4a448571276c9510135f3c9f1dd5d70e3 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route15_MapScriptHeader:
 	def_scene_scripts
 
@@ -16,16 +17,16 @@ Route15_MapScriptHeader:
 	bg_event 39,  9, BGEVENT_JUMPTEXT, Route15SignText
 
 	def_object_events
-	object_event 41, 11, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route15CooltrainerF1Script, -1 ; trainer JR_TRAINER_F, JR_TRAINER_F_WENDY
-	object_event 53, 10, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route15CooltrainerF2Script, -1 ; trainer JR_TRAINER_F, YOKO
-	object_event 31, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route15CooltrainerM1Script, -1 ; trainer BIRD_KEEPER, BIRD_KEEPER_EDDIE
-	object_event 35, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route15CooltrainerM2Script, -1 ; trainer BIRD_KEEPER, BIRD_KEEPER_GREG
-	object_event 53, 11, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route15Beauty1Script, -1 ; trainer BEAUTY, BEAUTY_KIM
-	object_event 41, 10, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route15Beauty2Script, -1 ; trainer BEAUTY, LOLA
-	object_event 48, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route15Biker1Script, -1 ; trainer BIKER, BIKER_GENE
-	object_event 46, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route15Biker2Script, -1 ; trainer BIKER, BIKER_ANDY
-	object_event 37,  5, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route15CooltrainerF3Script, -1 ; trainer JR_TRAINER_F, ZOE
-	object_event 18, 13, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route15CooltrainerF4Script, -1 ; trainer JR_TRAINER_F, JR_TRAINER_F_AMY
+	object_event 41, 11, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute15CooltrainerF1, -1
+	object_event 53, 10, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15CooltrainerF2, -1
+	object_event 31, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15CooltrainerM1, -1
+	object_event 35, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15CooltrainerM2, -1
+	object_event 53, 11, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute15Beauty1, -1
+	object_event 41, 10, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15Beauty2, -1
+	object_event 48, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15Biker1, -1
+	object_event 46, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15Biker2, -1
+	object_event 37,  5, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15CooltrainerF3, -1
+	object_event 18, 13, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15CooltrainerF4, -1
 	tmhmball_event 18,  5, TM_HIDDEN_POWER, EVENT_ROUTE_15_TM_HIDDEN_POWER
 
 	object_const_def
@@ -41,64 +42,9 @@ Route15_MapScriptHeader:
 	const ROUTE15_COOLTRAINER_F4
 	const ROUTE15_TM_RAGE
 
-Route15CooltrainerF1Script:
-; TODO(yellow): scripted in Yellow (Route15CooltrainerF1Text): code (no recognisable calls)
-	end
+GenericTrainerRoute15CooltrainerF1:
+	generictrainer JR_TRAINER_F, JR_TRAINER_F_WENDY, EVENT_BEAT_ROUTE_15_TRAINER_0, .SeenText, .BeatenText
 
-Route15CooltrainerF2Script:
-; TODO(yellow): scripted in Yellow (Route15CooltrainerF2Text): code (no recognisable calls)
-	end
-
-Route15CooltrainerM1Script:
-; TODO(yellow): scripted in Yellow (Route15CooltrainerM1Text): code (no recognisable calls)
-	end
-
-Route15CooltrainerM2Script:
-; TODO(yellow): scripted in Yellow (Route15CooltrainerM2Text): code (no recognisable calls)
-	end
-
-Route15Beauty1Script:
-; TODO(yellow): scripted in Yellow (Route15Beauty1Text): code (no recognisable calls)
-	end
-
-Route15Beauty2Script:
-; TODO(yellow): scripted in Yellow (Route15Beauty2Text): code (no recognisable calls)
-	end
-
-Route15Biker1Script:
-; TODO(yellow): scripted in Yellow (Route15Biker1Text): code (no recognisable calls)
-	end
-
-Route15Biker2Script:
-; TODO(yellow): scripted in Yellow (Route15Biker2Text): code (no recognisable calls)
-	end
-
-Route15CooltrainerF3Script:
-; TODO(yellow): scripted in Yellow (Route15CooltrainerF3Text): code (no recognisable calls)
-	end
-
-Route15CooltrainerF4Script:
-; TODO(yellow): scripted in Yellow (Route15CooltrainerF4Text): code (no recognisable calls)
-	end
-
-Route15SignText:
-	text "Route 15"
-	line "West to Fuchsia"
-	cont "City"
-	done
-
-Route15CooltrainerF1BattleText:
-	text "Let me try out the"
-	line "#mon I just"
-	cont "got in a trade!"
-	done
-
-Route15CooltrainerF1EndBattleText:
-	text "Not"
-	line "good enough!"
-	prompt
-
-Route15CooltrainerF1AfterBattleText:
 	text "You can't change"
 	line "the nickname of"
 	cont "any #mon you"
@@ -108,148 +54,183 @@ Route15CooltrainerF1AfterBattleText:
 	line "Trainer can."
 	done
 
-Route15CooltrainerF2BattleText:
-	text "You look gentle,"
-	line "so I think I can"
-	cont "beat you!"
+.SeenText:
+	text "Let me try out the"
+	line "#mon I just"
+	cont "got in a trade!"
 	done
 
-Route15CooltrainerF2EndBattleText:
-	text "No,"
-	line "wrong!"
-	prompt
+.BeatenText:
+	text "Not"
+	line "good enough!"
+	done
 
-Route15CooltrainerF2AfterBattleText:
+GenericTrainerRoute15CooltrainerF2:
+	generictrainer JR_TRAINER_F, YOKO, EVENT_BEAT_ROUTE_15_TRAINER_1, .SeenText, .BeatenText
+
 	text "I'm afraid of"
 	line "BIKERs, they look"
 	cont "so ugly and mean!"
 	done
 
-Route15CooltrainerM1BattleText:
+.SeenText:
+	text "You look gentle,"
+	line "so I think I can"
+	cont "beat you!"
+	done
+
+.BeatenText:
+	text "No,"
+	line "wrong!"
+	done
+
+GenericTrainerRoute15CooltrainerM1:
+	generictrainer BIRD_KEEPER, BIRD_KEEPER_EDDIE, EVENT_BEAT_ROUTE_15_TRAINER_2, .SeenText, .BeatenText
+
+	text "Maybe I'm not cut"
+	line "out for battles."
+	done
+
+.SeenText:
 	text "When I whistle, I"
 	line "can summon bird"
 	cont "#mon!"
 	done
 
-Route15CooltrainerM1EndBattleText:
+.BeatenText:
 	text "Ow!"
 	line "That's tragic!"
-	prompt
-
-Route15CooltrainerM1AfterBattleText:
-	text "Maybe I'm not cut"
-	line "out for battles."
 	done
 
-Route15CooltrainerM2BattleText:
-	text "Hmm? My birds are"
-	line "shivering! You're"
-	cont "good, aren't you?"
-	done
+GenericTrainerRoute15CooltrainerM2:
+	generictrainer BIRD_KEEPER, BIRD_KEEPER_GREG, EVENT_BEAT_ROUTE_15_TRAINER_3, .SeenText, .BeatenText
 
-Route15CooltrainerM2EndBattleText:
-	text "Just"
-	line "as I thought!"
-	prompt
-
-Route15CooltrainerM2AfterBattleText:
 	text "Did you know moves"
 	line "like Earthquake"
 	cont "don't have any"
 	cont "effect on birds?"
 	done
 
-Route15Beauty1BattleText:
-	text "Oh, you're a"
-	line "little cutie!"
+.SeenText:
+	text "Hmm? My birds are"
+	line "shivering! You're"
+	cont "good, aren't you?"
 	done
 
-Route15Beauty1EndBattleText:
-	text "You looked"
-	line "so cute too!"
-	prompt
+.BeatenText:
+	text "Just"
+	line "as I thought!"
+	done
 
-Route15Beauty1AfterBattleText:
+GenericTrainerRoute15Beauty1:
+	generictrainer BEAUTY, BEAUTY_KIM, EVENT_BEAT_ROUTE_15_TRAINER_4, .SeenText, .BeatenText
+
 	text "I forgive you!"
 	line "I can take it!"
 	done
 
-Route15Beauty2BattleText:
-	text "I raise #mon"
-	line "because I live"
-	cont "alone!"
+.SeenText:
+	text "Oh, you're a"
+	line "little cutie!"
 	done
 
-Route15Beauty2EndBattleText:
-	text "I didn't"
-	line "ask for this!"
-	prompt
+.BeatenText:
+	text "You looked"
+	line "so cute too!"
+	done
 
-Route15Beauty2AfterBattleText:
+GenericTrainerRoute15Beauty2:
+	generictrainer BEAUTY, LOLA, EVENT_BEAT_ROUTE_15_TRAINER_5, .SeenText, .BeatenText
+
 	text "I just like going"
 	line "home to be with"
 	cont "my #mon!"
 	done
 
-Route15Biker1BattleText:
-	text "Hey kid! C'mon!"
-	line "I just got these!"
+.SeenText:
+	text "I raise #mon"
+	line "because I live"
+	cont "alone!"
 	done
 
-Route15Biker1EndBattleText:
-	text "Why"
-	line "not?"
-	prompt
+.BeatenText:
+	text "I didn't"
+	line "ask for this!"
+	done
 
-Route15Biker1AfterBattleText:
+GenericTrainerRoute15Biker1:
+	generictrainer BIKER, BIKER_GENE, EVENT_BEAT_ROUTE_15_TRAINER_6, .SeenText, .BeatenText
+
 	text "You only live"
 	line "once, so I live"
 	cont "as an outlaw!"
 	cont "Team Rocket Rules!"
 	done
 
-Route15Biker2BattleText:
+.SeenText:
+	text "Hey kid! C'mon!"
+	line "I just got these!"
+	done
+
+.BeatenText:
+	text "Why"
+	line "not?"
+	done
+
+GenericTrainerRoute15Biker2:
+	generictrainer BIKER, BIKER_ANDY, EVENT_BEAT_ROUTE_15_TRAINER_7, .SeenText, .BeatenText
+
+	text "I was just joking"
+	line "about the money!"
+	done
+
+.SeenText:
 	text "Fork over all your"
 	line "cash when you"
 	cont "lose to me, kid!"
 	done
 
-Route15Biker2EndBattleText:
+.BeatenText:
 	text "That"
 	line "can't be true!"
-	prompt
-
-Route15Biker2AfterBattleText:
-	text "I was just joking"
-	line "about the money!"
 	done
 
-Route15CooltrainerF3BattleText:
-	text "What's cool?"
-	line "Trading #mon!"
-	done
+GenericTrainerRoute15CooltrainerF3:
+	generictrainer JR_TRAINER_F, ZOE, EVENT_BEAT_ROUTE_15_TRAINER_8, .SeenText, .BeatenText
 
-Route15CooltrainerF3EndBattleText:
-	text "I"
-	line "said trade!"
-	prompt
-
-Route15CooltrainerF3AfterBattleText:
 	text "I trade #mon"
 	line "with my friends!"
 	done
 
-Route15CooltrainerF4BattleText:
+.SeenText:
+	text "What's cool?"
+	line "Trading #mon!"
+	done
+
+.BeatenText:
+	text "I"
+	line "said trade!"
+	done
+
+GenericTrainerRoute15CooltrainerF4:
+	generictrainer JR_TRAINER_F, JR_TRAINER_F_AMY, EVENT_BEAT_ROUTE_15_TRAINER_9, .SeenText, .BeatenText
+
+	text "I'll go train with"
+	line "weaker people.@"
+	text_end
+
+.SeenText:
 	text "Want to play with"
 	line "my #mon?"
 	done
 
-Route15CooltrainerF4EndBattleText:
+.BeatenText:
 	text "I was"
 	line "too impatient!"
-	prompt
+	done
 
-Route15CooltrainerF4AfterBattleText:
-	text "I'll go train with"
-	line "weaker people.@"
-	text_end
+Route15SignText:
+	text "Route 15"
+	line "West to Fuchsia"
+	cont "City"
+	done

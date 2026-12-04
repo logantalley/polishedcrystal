@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 04418e15dbbefb15b9bdf2d20b2042f4e05fd17e (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 SilphCo5F_MapScriptHeader:
 	def_scene_scripts

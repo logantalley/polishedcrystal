@@ -1,256 +1,163 @@
+; yellow-import: generated sha1 72ca25c4d98fa9e89851799ea76d25345d0fd66c (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 6 item(s); see utils/yellow/README.md
 PewterCity_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, PewterCityFlyPoint
-	callback MAPCALLBACK_CMDQUEUE, PewterCitySetUpPaletteSwap
 
 	def_warp_events
-	warp_event 29, 15, PEWTER_NIDORAN_SPEECH_HOUSE, 1
-	warp_event 12, 19, PEWTER_GYM, 1
-	warp_event 23, 21, PEWTER_MART, 2
-	warp_event 13, 27, PEWTER_POKECENTER_1F, 1
-	warp_event  7, 31, PEWTER_SNOOZE_SPEECH_HOUSE, 1
-	warp_event 14,  9, PEWTER_MUSEUM_OF_SCIENCE_1F, 1
-	warp_event 19,  7, PEWTER_MUSEUM_OF_SCIENCE_1F, 3
-	warp_event 15,  9, PEWTER_MUSEUM_OF_SCIENCE_1F, 2
+	warp_event 14,  7, MUSEUM_1F, 1
+	warp_event 19,  5, MUSEUM_1F, 3
+	warp_event 16, 17, PEWTER_GYM, 1
+	warp_event 29, 13, PEWTER_NIDORAN_HOUSE, 1
+	warp_event 23, 17, PEWTER_MART, 1
+	warp_event  7, 29, PEWTER_SPEECH_HOUSE, 1
+	warp_event 13, 25, PEWTER_POKECENTER, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 25, 25, BGEVENT_JUMPTEXT, PewterCitySignText
-	bg_event 13, 19, BGEVENT_JUMPTEXT, PewterGymSignText
-	bg_event 13, 10, BGEVENT_JUMPTEXT, PewterMuseumOfScienceSignText
-	bg_event 33, 21, BGEVENT_JUMPTEXT, PewterCityMtMoonGiftShopSignText
-	bg_event 19, 31, BGEVENT_JUMPTEXT, PewterCityTrainerTipsText
+	bg_event 19, 29, BGEVENT_JUMPTEXT, PewterCityTrainerTipsText
+	bg_event 33, 19, BGEVENT_JUMPTEXT, PewterCityPoliceNoticeSignText
+	bg_event 24, 17, BGEVENT_JUMPSTD, martsign
+	bg_event 14, 25, BGEVENT_JUMPSTD, pokecentersign
+	bg_event 15,  9, BGEVENT_JUMPTEXT, PewterCityMuseumSignText
+	bg_event 11, 17, BGEVENT_JUMPTEXT, PewterCityGymSignText
+	bg_event 25, 23, BGEVENT_JUMPTEXT, PewterCitySignText
 
 	def_object_events
-	object_event 22, 13, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 2, 2, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, PewterCityCooltrainerFText, -1
-	object_event 19, 12, SPRITE_COOL_DUDE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PewterCityCooltrainermText, -1
-	object_event 14, 31, SPRITE_CHILD, SPRITEMOVEDATA_WANDER, 2, 2, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, PewterCityBugCatcherText, -1
-	object_event 29, 19, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PewterCityGrampsScript, -1
-	object_event  6, 15, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WANDER, 2, 2, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PewterCityYoungsterScript, -1
-	object_event 25, 28, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 2, 2, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, PewterCityPokefanMScript, -1
-	object_event  6,  6, SPRITE_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_PINK, OBJECTTYPE_COMMAND, jumptextfaceplayer, PewterCityLadyText, -1
-	pokemon_event  7,  6, MEOWTH, ALOLAN_FORM, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_GRAY, PewterCityMeowthText, -1
-	fruittree_event 26,  5, FRUITTREE_PEWTER_CITY_1, PETAYA_BERRY, PAL_NPC_PINK
-	fruittree_event 24,  5, FRUITTREE_PEWTER_CITY_2, APICOT_BERRY, PAL_NPC_BLUE
+	object_event  8, 15, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PewterCityCooltrainerFText, -1
+	object_event 17, 25, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PewterCityCooltrainerMText, -1
+	object_event 27, 17, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PewterCitySuperNerd1DidYouCheckOutMuseumText, EVENT_TOGGLE_MUSEUM_GUY
+	object_event 26, 25, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PewterCitySuperNerd2DoYouKnowWhatImDoingText, -1
+	object_event 35, 16, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PewterCityYoungsterYoureATrainerFollowMeText, EVENT_TOGGLE_GYM_GUY
+
+	object_const_def
+	const PEWTERCITY_COOLTRAINER_F
+	const PEWTERCITY_COOLTRAINER_M
+	const PEWTERCITY_SUPER_NERD1
+	const PEWTERCITY_SUPER_NERD2
+	const PEWTERCITY_YOUNGSTER
 
 PewterCityFlyPoint:
 	setflag ENGINE_FLYPOINT_PEWTER
 	endcallback
 
-PewterCitySetUpPaletteSwap:
-	usepaletteswap .PaletteSwap
-	endcallback
-
-.PaletteSwap:
-	paletteswap 0, 255, 0, 13, PAL_BG_WATER, PAL_BG_WATER, PewterCityMuseumRoofPalettes
-	db -1 ; end
-
-PewterCityGrampsScript:
-	checkevent EVENT_GOT_OLD_AMBER
-	iftrue_jumptextfaceplayer PewterCityGrampsText_GotSilverWing
-	faceplayer
-	opentext
-	writetext PewterCityGrampsText
-	promptbutton
-	verbosegiveitem OLD_AMBER, iffalse_endtext
-	setevent EVENT_GOT_OLD_AMBER
-	endtext
-
-PewterCityYoungsterScript:
-	faceplayer
-	opentext
-	writetext PewterCityYoungsterText1
-	waitbutton
-	checkflag ENGINE_BOULDERBADGE
-	iffalse_endtext
-	jumpthisopenedtext
-
-	text "You beat the Gym?"
-	line "Then you're tough"
-	cont "as rock too!"
-	done
-
-PewterCityPokefanMScript:
-	faceplayer
-	opentext
-	writetext .Text1
-	special PlaceMoneyTopRight
-	yesorno
-	iffalse_jumpopenedtext .Text3
-	checkmoney YOUR_MONEY, 300
-	ifequalfwd HAVE_LESS, .NotEnoughMoney
-	giveitem PEWTERCRUNCH, iffalse_jumpopenedtext .Text4
-	waitsfx
-	takemoney YOUR_MONEY, 300
-	special PlaceMoneyTopRight
-	waitsfx
-	playsound SFX_TRANSACTION
-	writetext .Text2
-	promptbutton
-	itemnotify
-	endtext
-
-.Text1:
-	text "The Pewter City"
-	line "specialty--"
-	cont "PewterCrunch!"
-
-	para "I'll sell you a"
-	line "package for ¥300!"
-	done
-
-.Text2:
-	text "Thanks!"
-	line "They're very hard,"
-	cont "so be careful!"
-	done
-
-.Text3:
-	text "Are they too"
-	line "crunchy for you?"
-	done
-
-.Text4:
-	text "You don't have"
-	line "room for them!"
-	done
-
-.NotEnoughMoney:
-	jumpthisopenedtext
-
-	text "You don't have"
-	line "cash for them!"
-	done
-
 PewterCityCooltrainerFText:
-	text "#mon can only"
-	line "be two types at"
-	cont "once, but if it"
-	cont "were possible for"
+	text "It's rumored that"
+	line "CLEFAIRYs came"
+	cont "from the moon!"
 
-	para "a #mon to be"
-	line "every type, it"
-	cont "would only have"
-	cont "one weakness."
-
-	para "What weakness,"
-	line "you ask?"
-
-	para "Rock-type attacks,"
-	line "of course!"
+	para "They appeared "
+	line "after Moon Stone"
+	cont "fell on Mt.Moon."
 	done
 
-PewterCityCooltrainermText:
-	text "This gal thinks"
-	line "Rock-type #mon"
-	cont "are all that,"
+PewterCityCooltrainerMText:
+	text "There aren't many"
+	line "serious #mon"
+	cont "trainers here!"
 
-	para "but it's tied for"
-	line "the most weakness-"
-	cont "es of any type."
-
-	para "I don't have the"
-	line "heart to tell her,"
-	cont "though."
+	para "They're all like"
+	line "Bug CATCHERs,"
+	cont "but Pewter Gym's"
+	cont "Brock is totally"
+	cont "into it!"
 	done
 
-PewterCityBugCatcherText:
-	text "At night, Clefairy"
-	line "come out to play"
-	cont "at Mt.Moon."
-
-	para "But not every"
-	line "night."
+PewterCitySuperNerd1DidYouCheckOutMuseumText:
+	text "Did you check out"
+	line "the Museum?"
 	done
 
-PewterCityGrampsText:
-	text "Ah, you came all"
-	line "the way out here"
-	cont "from Johto?"
-
-	para "That brings back"
-	line "memories. When I"
-
-	para "was young, I went"
-	line "to Johto to train."
-
-	para "You remind me so"
-	line "much of what I was"
-
-	para "like as a young"
-	line "man."
-
-	para "Here. I want you"
-	line "to have this item"
-	cont "I found in Johto."
+PewterCitySuperNerd2DoYouKnowWhatImDoingText:
+	text "Psssst!"
+	line "Do you know what"
+	cont "I'm doing?"
 	done
 
-PewterCityGrampsText_GotSilverWing:
-	text "Going to new, un-"
-	line "known places and"
-	cont "seeing new people…"
-
-	para "Those are the joys"
-	line "of travel."
-	done
-
-PewterCityYoungsterText1:
-	text "The Pewter Gym is"
-	line "as rough and tough"
-	cont "as rock itself."
-
-	para "Be careful in"
-	line "there."
-	done
-
-PewterCityLadyText:
-	text "Pewter City stays"
-	line "cool since it"
-
-	para "lies at the base"
-	line "of Mt.Moon."
-	done
-
-PewterCityMeowthText:
-	text "Meowth: Miao!"
-	done
-
-PewterCitySignText:
-	text "Pewter City"
-	line "A Stone Gray City"
-	done
-
-PewterGymSignText:
-	text "Pewter City"
-	line "#mon Gym"
-	cont "Leader: Brock"
-
-	para "The Rock Solid"
-	line "#mon Trainer"
-	done
-
-PewterMuseumOfScienceSignText:
-	text "Pewter Museum of"
-	line "Science"
-	done
-
-PewterCityMtMoonGiftShopSignText:
-	text "There's a notice"
-	line "here…"
-
-	para "Mt.Moon Gift Shop"
-	line "Now open!"
+PewterCityYoungsterYoureATrainerFollowMeText:
+	text "You're a trainer"
+	line "right? Brock's"
+	cont "looking for new"
+	cont "challengers!"
+	cont "Follow me!"
 	done
 
 PewterCityTrainerTipsText:
 	text "Trainer Tips"
 
-	para "A #mon holding"
-	line "an Ability Cap"
-	cont "is more likely to"
-	cont "have a baby with"
-	cont "a rare ability."
+	para "Any #mon that"
+	line "takes part in"
+	cont "battle, however"
+	cont "short, earns EXP!"
+	done
+
+PewterCityPoliceNoticeSignText:
+	text "Notice!"
+
+	para "Thieves have been"
+	line "stealing #mon"
+	cont "fossils at Mt."
+	cont "Moon! Please call"
+	cont "Pewter Police"
+	cont "with any info!"
+	done
+
+PewterCityMuseumSignText:
+	text "Pewter Museum"
+	line "Of Science"
+	done
+
+PewterCityGymSignText:
+	text "Pewter City"
+	line "#mon Gym"
+	cont "Leader: Brock"
+
+	para "The Rock Solid"
+	line "#mon Trainer!"
+	done
+
+PewterCitySignText:
+	text "Pewter City"
+	line "A Stone Gray"
+	cont "City"
+	done
+
+PewterCitySuperNerd1WerentThoseFossilsAmazingText:
+	text "Weren't those"
+	line "fossils from Mt."
+	cont "Moon amazing?"
+	done
+
+PewterCitySuperNerd1YouHaveToGoText:
+	text "Really?"
+	line "You absolutely"
+	cont "have to go!"
+	done
+
+PewterCitySuperNerd1ItsRightHereText:
+	text "It's right here!"
+	line "You have to pay"
+	cont "to get in, but"
+	cont "it's worth it!"
+	cont "See you around!"
+	done
+
+PewterCitySuperNerd2ThatsRightText:
+	text "That's right!"
+	line "It's hard work!"
+	done
+
+PewterCitySuperNerd2ImSprayingRepelText:
+	text "I'm spraying Repel"
+	line "to keep #mon"
+	cont "out of my garden!"
+	done
+
+PewterCityYoungsterGoTakeOnBrockText:
+	text "If you have the"
+	line "right stuff, go"
+	cont "take on Brock!"
 	done

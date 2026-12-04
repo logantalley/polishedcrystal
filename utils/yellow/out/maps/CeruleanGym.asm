@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 23a2d702648e21a982525df11c2aff8ec2109635 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 5 item(s); see utils/yellow/README.md
 CeruleanGym_MapScriptHeader:
 	def_scene_scripts

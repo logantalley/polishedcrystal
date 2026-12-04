@@ -1,205 +1,150 @@
+; yellow-import: generated sha1 6fc6545e3c2b61a5d02242772d3b08016cc4c697 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route6_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
-	callback MAPCALLBACK_CMDQUEUE, Route6SetUpPaletteSwap
 
 	def_warp_events
-	warp_event 21, 11, ROUTE_6_UNDERGROUND_PATH_ENTRANCE, 1
-	warp_event 12,  1, ROUTE_6_SAFFRON_GATE, 3
+	warp_event  9,  1, ROUTE_6_GATE, 3
+	warp_event 10,  1, ROUTE_6_GATE, 3
+	warp_event 10,  7, ROUTE_6_GATE, 1
+	warp_event 17, 13, UNDERGROUND_PATH_ROUTE_6, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 23, 12, BGEVENT_JUMPTEXT, Route5UndergroundPathSignText
-	bg_event  7, 11, BGEVENT_JUMPTEXT, Route6AdvancedTipsSignText
+	bg_event 19, 15, BGEVENT_JUMPTEXT, Route6UndergroundPathSignText
 
 	def_object_events
-	object_event 10, 26, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerPokefanmRex, -1
-	object_event 11, 26, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerPokefanmAllan, -1
-	object_event 14, 19, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsDayanddani1, -1
-	object_event 15, 19, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsDayanddani2, -1
-	object_event 22, 24, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerYoungsterChaz, -1
-	object_event  6, 15, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerGuitaristfWanda, -1
-	object_event  9,  7, SPRITE_OFFICER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 1, OfficerfJennyScript, -1
-	fruittree_event 17,  3, FRUITTREE_ROUTE_6, STARF_BERRY, PAL_NPC_GREEN
+	object_event 10, 21, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerRoute6CooltrainerM1, -1
+	object_event 11, 21, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerRoute6CooltrainerF1, -1
+	object_event  0, 15, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute6Youngster1, -1
+	object_event 11, 31, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute6CooltrainerM2, -1
+	object_event 11, 30, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute6CooltrainerF2, -1
+	object_event 19, 26, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute6Youngster2, -1
 
-Route6SetUpPaletteSwap:
-	usepaletteswap .PaletteSwap
-	endcallback
+	object_const_def
+	const ROUTE6_COOLTRAINER_M1
+	const ROUTE6_COOLTRAINER_F1
+	const ROUTE6_YOUNGSTER1
+	const ROUTE6_COOLTRAINER_M2
+	const ROUTE6_COOLTRAINER_F2
+	const ROUTE6_YOUNGSTER2
 
-.PaletteSwap:
-	paletteswap 0, 255, 0, 15, PAL_BG_ROOF, GROUP_VERMILION_CITY, PAL_BG_BROWN
-	db -1 ; end
+GenericTrainerRoute6CooltrainerM1:
+	generictrainer JR_TRAINER_M, JR_TRAINER_M_EARL, EVENT_BEAT_ROUTE_6_TRAINER_0, .SeenText, .BeatenText
 
-GenericTrainerPokefanmRex:
-	generictrainer POKEFANM, REX, EVENT_BEAT_POKEFANM_REX, PokefanmRexSeenText, PokefanmRexBeatenText
-
-	text "Look how adorable"
-	line "my Phanpy acts!"
-
-	para "Isn't it cute"
-	line "enough to make"
-	cont "your heart melt?"
-	done
-
-PokefanmRexSeenText:
-	text "My Phanpy is the"
-	line "cutest in the"
-	cont "world."
-	done
-
-PokefanmRexBeatenText:
-	text "My Phanpy!"
-	done
-
-GenericTrainerPokefanmAllan:
-	generictrainer POKEFANM, ALLAN, EVENT_BEAT_POKEFANM_ALLAN, PokefanmAllanSeenText, PokefanmAllanBeatenText
-
-	text "Look how adorable"
-	line "my Teddiursa acts!"
-
-	para "Isn't it cute"
-	line "enough to make"
-	cont "your heart melt?"
-	done
-
-PokefanmAllanSeenText:
-	text "My Teddiursa is"
-	line "the cutest in the"
-	cont "world."
-	done
-
-PokefanmAllanBeatenText:
-	text "My Teddiursa!"
-	done
-
-GenericTrainerTwinsDayanddani1:
-	generictrainer TWINS, DAYANDDANI1, EVENT_BEAT_TWINS_DAY_AND_DANI, TwinsDayanddani1SeenText, TwinsDayanddani1BeatenText
-
-	text "Day: You beat us…"
-	done
-
-TwinsDayanddani1SeenText:
-	text "Day: Are you going"
-	line "to beat us?"
-	done
-
-TwinsDayanddani1BeatenText:
-	text "Day: Waah!"
-	done
-
-GenericTrainerTwinsDayanddani2:
-	generictrainer TWINS, DAYANDDANI2, EVENT_BEAT_TWINS_DAY_AND_DANI, TwinsDayanddani2SeenText, TwinsDayanddani2BeatenText
-
-	text "Dani: Looks like"
-	line "we got bounced."
-	done
-
-TwinsDayanddani2SeenText:
-	text "Dani: We'll knock"
-	line "you flat!"
-	done
-
-TwinsDayanddani2BeatenText:
-	text "Dani: Eeeeh!"
-	done
-
-GenericTrainerYoungsterChaz:
-	generictrainer YOUNGSTER, CHAZ, EVENT_BEAT_YOUNGSTER_CHAZ, .SeenText, .BeatenText
-
-	text "Me and my big"
-	line "mouth…"
+	text "My love will leave"
+	line "me in disgust."
 	done
 
 .SeenText:
-	text "Do I see a strong"
-	line "trainer?"
-
-	para "Nope, there's only"
-	line "trash here!"
+	text "I'm doing this"
+	line "out of love."
+	cont "Leave me alone!"
 	done
 
 .BeatenText:
-	text "The trash was me…"
+	text "No,"
+	line "this can't be..."
 	done
 
-GenericTrainerGuitaristfWanda:
-	generictrainer GUITARISTF, WANDA, EVENT_BEAT_GUITARISTF_WANDA, .SeenText, .BeatenText
+GenericTrainerRoute6CooltrainerF1:
+	generictrainer JR_TRAINER_F, CARA, EVENT_BEAT_ROUTE_6_TRAINER_1, .SeenText, .BeatenText
 
-	text "Just move along…"
+	text "Now I understand,"
+	line "#mon isn't"
+	cont "about calculated"
+	cont "numbers."
 	done
 
 .SeenText:
-	text "You'd better"
-	line "scatter and run!"
+	text "I'm training for"
+	line "my love. Don't"
+	cont "bother me!"
 	done
 
 .BeatenText:
-	text "The battle's lost"
-	line "and not won…"
+	text "My"
+	line "textbook never..."
 	done
 
-OfficerfJennyScript:
-	checktime 1 << NITE
-	iffalse_jumptextfaceplayer .DaytimeText
-	checkevent EVENT_BEAT_OFFICERF_JENNY
-	iftrue_jumptextfaceplayer .AfterText
-	faceplayer
-	opentext
-	special SaveMusic
-	playmusic MUSIC_OFFICER_ENCOUNTER
-	writetext .SeenText
-	waitbutton
-	closetext
-	winlosstext .BeatenText, 0
-	loadtrainer OFFICERF, JENNY
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_OFFICERF_JENNY
-	endtext
+GenericTrainerRoute6Youngster1:
+	generictrainer BUG_CATCHER, GREG, EVENT_BEAT_ROUTE_6_TRAINER_2, .SeenText, .BeatenText
 
-.DaytimeText:
-	text "Us Officers are"
-	line "here to keep the"
-	cont "peace."
+	text "I like bugs, so"
+	line "I'm going back to"
+	cont "Viridian Forest."
 	done
 
 .SeenText:
-	text "You don't look"
-	line "familiar."
-
-	para "Squirtle Squad,"
-	line "attack!"
+	text "There aren't many"
+	line "bugs out here."
 	done
 
 .BeatenText:
-	text "Squirtle Squad,"
-	line "retreat…"
+	text "No!"
+	line "You're kidding!"
 	done
 
-.AfterText:
-	text "Sorry to bother"
-	line "you, kid."
+GenericTrainerRoute6CooltrainerM2:
+	generictrainer JR_TRAINER_M, JR_TRAINER_M_CHAD, EVENT_BEAT_ROUTE_6_TRAINER_3, .SeenText, .BeatenText
 
-	para "I get jumpy at"
-	line "night."
+	text "I should carry"
+	line "more #mon with"
+	cont "me for safety."
 	done
 
-Route6AdvancedTipsSignText:
-	text "Advanced Tips!"
+.SeenText:
+	text "Huh? You want"
+	line "to talk to me?"
+	done
 
-	para "Some items may"
-	line "seem harmful to"
-	cont "the holder, like"
+.BeatenText:
+	text "I"
+	line "didn't start it!"
+	done
 
-	para "an Iron Ball or"
-	line "a Choice Scarf."
+GenericTrainerRoute6CooltrainerF2:
+	generictrainer JR_TRAINER_F, ANN, EVENT_BEAT_ROUTE_6_TRAINER_4, .SeenText, .BeatenText
 
-	para "But with the move"
-	line "Trick, the holder"
+	text "I want to get"
+	line "stronger! What's"
+	cont "your secret?"
+	done
 
-	para "can swap their"
-	line "item with the"
-	cont "opponent!"
+.SeenText:
+	text "Me? Well, OK."
+	line "I'll play!"
+	done
+
+.BeatenText:
+	text "Just"
+	line "didn't work!"
+	done
+
+GenericTrainerRoute6Youngster2:
+	generictrainer BUG_CATCHER, JOSH, EVENT_BEAT_ROUTE_6_TRAINER_5, .SeenText, .BeatenText
+
+	text "Are my #mon"
+	line "weak? Or, am I"
+	cont "just bad?"
+	done
+
+.SeenText:
+	text "I've never seen"
+	line "you around!"
+	cont "Are you good?"
+	done
+
+.BeatenText:
+	text "You"
+	line "are too good!"
+	done
+
+Route6UndergroundPathSignText:
+	text "Underground Path"
+	line "Cerulean City -"
+	cont "Vermilion City"
 	done

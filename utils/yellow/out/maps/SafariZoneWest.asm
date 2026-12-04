@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 fe476490decd2d22a9daf5dd21b967bab42e3989 (edit freely; any edit keeps --apply from overwriting it)
 SafariZoneWest_MapScriptHeader:
 	def_scene_scripts
 

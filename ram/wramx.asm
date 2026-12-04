@@ -1164,33 +1164,8 @@ wFollowInSync:: db
 
 wFarfetchdPosition:: db
 
-; map triggers
-wAlways0SceneID:: db
-wBellchimeTrailSceneID:: db
-wBrunosRoomSceneID:: db
-wCeruleanCave1FSceneID:: db
-wCeruleanGymSceneID:: db
-wCinnabarLabSceneID:: db
-wColosseumSceneID:: db
-wRocketHideoutB4FSceneID:: db
-wGoldenrodCitySceneID:: db
-wHallOfFameSceneID:: db
-wKarensRoomSceneID:: db
-wKogasRoomSceneID:: db
-wLancesRoomSceneID:: db
-wLavenderTownSceneID:: db
-wMountMoon1FSceneID:: db
-wPokecenter2FSceneID:: db
-wPokemonLeagueGateSceneID:: db
-wPowerPlantSceneID:: db
-wRoute10NorthSceneID:: db
-wRoute23SceneID:: db
-wRoute24SceneID:: db
-	ds 1 ; unused
-wTradeCenterSceneID:: db
-wVermilionCitySceneID:: db
-wVictoryRoad2FSceneID:: db
-wWillsRoomSceneID:: db
+; map scene bytes (generated)
+INCLUDE "ram/map_scenes.asm"
 
 ; fight counts
 
@@ -1601,16 +1576,6 @@ wDexAreaHighlight:: db
 wDexAreaHighlightY:: db
 wDexAreaHighlightX:: db
 
-wDexAreaValidGroups::
-UNION
-wDexAreaValidFishGroups:: ds NUM_FISHGROUPS
-NEXTU
-wDexAreaValidTreeGroups:: ds NUM_TREEMON_SETS
-ENDU
-wDexAreaValidGroupsEnd::
-
-	assert HIGH(wDexAreaValidGroupsEnd) == HIGH(wDexAreaValidGroups)
-
 ; The last location type the player cycled to explicitly.
 ; The game will try to prefer this when changing region/mon/form. Updates when:
 ; * the player presses A, cycling to a different location type
@@ -1624,7 +1589,7 @@ wDexAreaLastMode:: db
 
 	; Used to align wDexAreaMons. Feel free to add more data here, just don't
 	; let wDexAreaMons be misaligned (an assert will tell you if you do).
-	ds 3
+	ds 19
 
 ALIGN 8
 wDexAreaMons::
@@ -1638,6 +1603,18 @@ endr
 wDexAreaMonsTerminator:: db
 wDexAreaMonsEnd::
 
+; after the page-aligned wDexAreaMons so the 40 fish groups stay in one page
+wDexAreaValidGroups::
+UNION
+wDexAreaValidFishGroups:: ds NUM_FISHGROUPS
+NEXTU
+wDexAreaValidTreeGroups:: ds NUM_TREEMON_SETS
+ENDU
+wDexAreaValidGroupsEnd::
+
+	assert HIGH(wDexAreaValidGroupsEnd) == HIGH(wDexAreaValidGroups)
+
+
 ; Bitflag array of regions with locations for each area type
 wDexAreaRegionLocations:: ds NUM_DEXAREAS
 
@@ -1648,7 +1625,7 @@ wDexAreaModeCopy:: db ; written to from hPokedexAreaMode on screen reload
 
 	; Used to align wDexAreaMons2. Feel free to add more data here, just don't
 	; let wDexAreaMons2 be misaligned (an assert will tell you if you do).
-	ds 43
+	ds 3
 
 ALIGN 8
 wDexAreaMons2:: ds (wDexAreaMonsEnd - wDexAreaMons)

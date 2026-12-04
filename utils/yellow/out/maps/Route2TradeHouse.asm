@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 9c013619135793545965ad2110c5bb6b2054f18c (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route2TradeHouse_MapScriptHeader:
 	def_scene_scripts

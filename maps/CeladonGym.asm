@@ -1,246 +1,286 @@
+; yellow-import: generated sha1 043248715bdfbd4328ff347042dc55a64695f3ea (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 5 item(s); see utils/yellow/README.md
 CeladonGym_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  4, 17, CELADON_CITY, 8
-	warp_event  5, 17, CELADON_CITY, 8
+	warp_event  4, 17, CELADON_CITY, 7
+	warp_event  5, 17, CELADON_CITY, 7
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  3, 15, BGEVENT_READ, CeladonGymStatue
-	bg_event  6, 15, BGEVENT_READ, CeladonGymStatue
+	bg_event  3, 15, BGEVENT_READ, CeladonGymHiddenGymStatuesScript
+	bg_event  6, 15, BGEVENT_READ, CeladonGymHiddenGymStatues_2Script
 
 	def_object_events
-	object_event  5,  3, SPRITE_ERIKA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGymErikaScript, -1
-	object_event  7,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerLassMichelle, -1
-	object_event  2,  8, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerPicnickerTanya, -1
-	object_event  3,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerBeautyJulia, -1
-	object_event  6,  5, SPRITE_AROMA_LADY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerAroma_ladyDahlia, -1
-	object_event  4, 10, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsJoandzoe1, -1
-	object_event  5, 10, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsJoandzoe2, -1
+	object_event  4,  3, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGymErikaScript, -1 ; trainer ERIKA, 1
+	object_event  2, 11, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerCeladonGymCooltrainerF1, -1
+	object_event  7, 10, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerCeladonGymBeauty1, -1
+	object_event  9,  5, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerCeladonGymCooltrainerF2, -1
+	object_event  1,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerCeladonGymBeauty2, -1
+	object_event  6,  3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerCeladonGymCooltrainerF3, -1
+	object_event  3,  3, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerCeladonGymBeauty3, -1
+	object_event  5,  3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerCeladonGymCooltrainerF4, -1
+
+	object_const_def
+	const CELADONGYM_ERIKA
+	const CELADONGYM_COOLTRAINER_F1
+	const CELADONGYM_BEAUTY1
+	const CELADONGYM_COOLTRAINER_F2
+	const CELADONGYM_BEAUTY2
+	const CELADONGYM_COOLTRAINER_F3
+	const CELADONGYM_BEAUTY3
+	const CELADONGYM_COOLTRAINER_F4
+
+; yellow: CeladonGym_Script also calls: .LoadNames
 
 CeladonGymErikaScript:
-	faceplayer
-	opentext
-	checkflag ENGINE_RAINBOWBADGE
-	iftruefwd .FightDone
-	writetext ErikaBeforeBattleText
-	waitbutton
-	closetext
-	winlosstext ErikaBeatenText, 0
-	loadtrainer ERIKA, 1
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_ERIKA
-	setevent EVENT_BEAT_LASS_MICHELLE
-	setevent EVENT_BEAT_PICNICKER_TANYA
-	setevent EVENT_BEAT_BEAUTY_JULIA
-	setevent EVENT_BEAT_AROMA_LADY_DAHLIA
-	setevent EVENT_BEAT_TWINS_JO_AND_ZOE
-	opentext
-	givebadge RAINBOWBADGE
-.FightDone:
-	checkevent EVENT_GOT_TM19_GIGA_DRAIN
-	iftrue_jumpopenedtext ErikaAfterBattleText
-	writetext ErikaExplainTMText
-	promptbutton
-	verbosegivetmhm TM_GIGA_DRAIN
-	setevent EVENT_GOT_TM19_GIGA_DRAIN
-	jumpthisopenedtext
+; TODO(yellow): scripted in Yellow (CeladonGymErikaText): checks EVENT_BEAT_ERIKA; checks EVENT_GOT_TM21; call CeladonGymReceiveTM21; call DisableWaitingAfterTextDisplay; text .PostBattleAdviceText; text .PreBattleText; text .ReceivedRainbowBadgeText; call SaveEndBattleTextPoi…
+	jumptext CeladonGymErikaPreBattleText
 
-	text "It is Giga Drain."
+GenericTrainerCeladonGymCooltrainerF1:
+	generictrainer LASS, MICHELLE, EVENT_BEAT_CELADON_GYM_TRAINER_0, .SeenText, .BeatenText
 
-	para "It is a wonderful"
-	line "move that drains"
-
-	para "half the damage it"
-	line "inflicts to heal"
-	cont "your #mon."
-
-	para "Please use it if"
-	line "it pleases you…"
+	text "Bleaah!"
+	line "I hope Erika"
+	cont "wipes you out!"
 	done
 
-GenericTrainerLassMichelle:
-	generictrainer LASS, MICHELLE, EVENT_BEAT_LASS_MICHELLE, LassMichelleSeenText, LassMichelleBeatenText
+.SeenText:
+	text "Hey!"
 
-	text "I just got care-"
-	line "less, that's all!"
+	para "You are not"
+	line "allowed in here!"
 	done
 
-GenericTrainerPicnickerTanya:
-	generictrainer PICNICKER, TANYA, EVENT_BEAT_PICNICKER_TANYA, PicnickerTanyaSeenText, PicnickerTanyaBeatenText
-
-	text "Oh, look at all"
-	line "your Badges. No"
-
-	para "wonder I couldn't"
-	line "win!"
+.BeatenText:
+	text "You're"
+	line "too rough!"
 	done
 
-GenericTrainerBeautyJulia:
-	generictrainer BEAUTY, JULIA, EVENT_BEAT_BEAUTY_JULIA, BeautyJuliaSeenText, BeautyJuliaBeatenText
+GenericTrainerCeladonGymBeauty1:
+	generictrainer BEAUTY, JULIA, EVENT_BEAT_CELADON_GYM_TRAINER_1, .SeenText, .BeatenText
 
-	text "How do I go about"
-	line "becoming ladylike"
-	cont "like Erika?"
+	text "Grass-type #mon"
+	line "are tough against"
+	cont "the water-type!"
+
+	para "They also have an"
+	line "edge on rock and"
+	cont "ground #mon!"
 	done
 
-GenericTrainerAroma_ladyDahlia:
-	generictrainer AROMA_LADY, DAHLIA, EVENT_BEAT_AROMA_LADY_DAHLIA, Aroma_ladyDahliaSeenText, Aroma_ladyDahliaBeatenText
-
-	text "Gloom releases a"
-	line "foul fragrance,"
-
-	para "but Erika knows"
-	line "how to turn it"
-
-	para "into a sweet"
-	line "perfume."
+.SeenText:
+	text "I was getting"
+	line "bored."
 	done
 
-GenericTrainerTwinsJoandzoe1:
-	generictrainer TWINS, JOANDZOE1, EVENT_BEAT_TWINS_JO_AND_ZOE, TwinsJoandzoe1SeenText, TwinsJoandzoe1BeatenText
-
-	text "Erika will get you"
-	line "back for us!"
+.BeatenText:
+	text "My"
+	line "makeup!"
 	done
 
-GenericTrainerTwinsJoandzoe2:
-	generictrainer TWINS, JOANDZOE2, EVENT_BEAT_TWINS_JO_AND_ZOE, TwinsJoandzoe2SeenText, TwinsJoandzoe2BeatenText
+GenericTrainerCeladonGymCooltrainerF2:
+	generictrainer JR_TRAINER_F, MIA, EVENT_BEAT_CELADON_GYM_TRAINER_2, .SeenText, .BeatenText
 
-	text "Erika is much,"
-	line "much stronger!"
+	text "Oh, you weren't"
+	line "peeping? We get a"
+	cont "lot of gawkers!"
 	done
 
-CeladonGymStatue:
-	gettrainername ERIKA, 1, STRING_BUFFER_4
-	checkflag ENGINE_RAINBOWBADGE
-	iftruefwd .Beaten
-	jumpstd gymstatue1
-.Beaten:
-	jumpstd gymstatue2
+.SeenText:
+	text "Aren't you the"
+	line "peeping Tom?"
+	done
 
-ErikaBeforeBattleText:
-	text "Erika: Hello…"
-	line "Lovely weather,"
+.BeatenText:
+	text "I'm"
+	line "in shock!"
+	done
 
-	para "isn't it?"
-	line "It's so pleasant…"
+GenericTrainerCeladonGymBeauty2:
+	generictrainer BEAUTY, DEE, EVENT_BEAT_CELADON_GYM_TRAINER_3, .SeenText, .BeatenText
 
-	para "…I'm afraid I may"
-	line "doze off…"
+	text "We only use grass-"
+	line "type #mon at"
+	cont "our Gym!"
+
+	para "We also use them"
+	line "for making flower"
+	cont "arrangements!"
+	done
+
+.SeenText:
+	text "Look at my grass"
+	line "#mon!"
+
+	para "They're so easy"
+	line "to raise!"
+	done
+
+.BeatenText:
+	text "No!"
+	done
+
+GenericTrainerCeladonGymCooltrainerF3:
+	generictrainer LASS, PIA, EVENT_BEAT_CELADON_GYM_TRAINER_4, .SeenText, .BeatenText
+
+	text "Our Leader, Erika,"
+	line "might be quiet,"
+	cont "but she's also"
+	cont "very skilled!"
+	done
+
+.SeenText:
+	text "Don't bring any"
+	line "bugs or fire"
+	cont "#mon in here!"
+	done
+
+.BeatenText:
+	text "Oh!"
+	line "You!"
+	done
+
+GenericTrainerCeladonGymBeauty3:
+	generictrainer BEAUTY, BEAUTY_EVE, EVENT_BEAT_CELADON_GYM_TRAINER_5, .SeenText, .BeatenText
+
+	text "I have a blind"
+	line "date coming up."
+	cont "I have to learn"
+	cont "to be polite."
+	done
+
+.SeenText:
+	text "Pleased to meet"
+	line "you. My hobby is"
+	cont "#mon training."
+	done
+
+.BeatenText:
+	text "Oh!"
+	line "Splendid!"
+	done
+
+GenericTrainerCeladonGymCooltrainerF4:
+	generictrainer COOLTRAINERF, VAL, EVENT_BEAT_CELADON_GYM_TRAINER_6, .SeenText, .BeatenText
+
+	text "I didn't bring my"
+	line "best #mon!"
+
+	para "Wait 'til next"
+	line "time!"
+	done
+
+.SeenText:
+	text "Welcome to"
+	line "Celadon Gym!"
+
+	para "You better not"
+	line "underestimate"
+	cont "girl power!"
+	done
+
+.BeatenText:
+	text "Oh!"
+	line "Beaten!"
+	done
+
+CeladonGymHiddenGymStatuesScript:
+; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
+	end
+
+CeladonGymHiddenGymStatues_2Script:
+; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
+	end
+
+CeladonGymErikaPreBattleText:
+	text "Hello. Lovely"
+	line "weather isn't it?"
+	cont "It's so pleasant."
+
+	para "...Oh dear..."
+	line "I must have dozed"
+	cont "off. Welcome."
 
 	para "My name is Erika."
-	line "I am the Leader of"
-	cont "Celadon Gym."
+	line "I am the Leader"
+	cont "of Celadon Gym."
 
-	para "…Oh? All the way"
-	line "from Johto, you"
-	cont "say? How nice…"
+	para "I teach the art of"
+	line "flower arranging."
+	cont "My #mon are of"
+	cont "the grass-type."
 
-	para "Oh. I'm sorry, I"
-	line "didn't realize"
-
-	para "that you wished to"
-	line "challenge me."
+	para "Oh, I'm sorry, I"
+	line "had no idea that"
+	cont "you wished to"
+	cont "challenge me."
 
 	para "Very well, but I"
 	line "shall not lose."
 	done
 
-ErikaBeatenText:
-	text "Erika: Oh!"
-	line "I concede defeat…"
+CeladonGymErikaReceivedRainbowBadgeText:
+	text "Oh!"
+	line "I concede defeat."
 
 	para "You are remarkably"
-	line "strong…"
+	line "strong."
 
-	para "I shall give you"
-	line "the Rainbow Badge…"
+	para "I must confer you"
+	line "the Rainbowbadge."
+	prompt
+
+CeladonGymErikaPostBattleAdviceText:
+	text "You are cataloging"
+	line "#mon? I must"
+	cont "say I'm impressed."
+
+	para "I would never"
+	line "collect #mon"
+	cont "if they were"
+	cont "unattractive."
 	done
 
-ErikaExplainTMText:
-	text "Erika: That was a"
-	line "delightful match."
+CeladonGymRainbowBadgeInfoText:
+	text "The Rainbowbadge"
+	line "will make #mon"
+	cont "up to L50 obey."
 
-	para "I felt inspired."
-	line "Please, I wish you"
-	cont "to have this TM."
+	para "It also allows"
+	line "#mon to use"
+	cont "Strength in and"
+	cont "out of battle."
+
+	para "Please also take"
+	line "this with you."
 	done
 
+CeladonGymReceivedTM21Text:
+	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
+	text "<PLAYER> received"
+	line "@"
+	text_ram wStringBuffer1
+	text "!@"
+	text_end
 
-ErikaAfterBattleText:
-	text "Erika: Losing"
-	line "leaves a bitter"
-	cont "aftertaste…"
+TM21ExplanationText:
+	text ""
 
-	para "But knowing that"
-	line "there are strong"
+	para "TM21 contains"
+	line "Mega Drain."
 
-	para "trainers spurs me"
-	line "to do better…"
+	para "Half the damage"
+	line "it inflicts is"
+	cont "drained to heal"
+	cont "your #mon!"
 	done
 
-LassMichelleSeenText:
-	text "Do you think a"
-	line "girls-only Gym"
-	cont "is rare?"
-	done
-
-LassMichelleBeatenText:
-	text "Oh, bleah!"
-	done
-
-PicnickerTanyaSeenText:
-	text "Oh, a battle?"
-	line "That's kind of"
-	cont "scary, but OK!"
-	done
-
-PicnickerTanyaBeatenText:
-	text "Oh, that's it?"
-	done
-
-BeautyJuliaSeenText:
-	text "Were you looking"
-	line "at these flowers"
-	cont "or at me?"
-	done
-
-BeautyJuliaBeatenText:
-	text "How annoying!"
-	done
-
-Aroma_ladyDahliaSeenText:
-	text "There is an in-"
-	line "triguing scent"
-	cont "around you…"
-	done
-
-Aroma_ladyDahliaBeatenText:
-	text "The foul scent"
-	line "of defeat…"
-	done
-
-TwinsJoandzoe1SeenText:
-	text "We'll show you"
-	line "#mon moves that"
-	cont "Erika taught us!"
-	done
-
-TwinsJoandzoe1BeatenText:
-	text "Oh… We lost…"
-	done
-
-TwinsJoandzoe2SeenText:
-	text "We're going to"
-	line "protect Erika!"
-	done
-
-TwinsJoandzoe2BeatenText:
-	text "We couldn't win…"
+CeladonGymTM21NoRoomText:
+	text "You should make"
+	line "room for this."
 	done

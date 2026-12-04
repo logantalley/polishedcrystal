@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 55b1a42b2d6c2de75131223025bf2bc1b1b90308 (edit freely; any edit keeps --apply from overwriting it)
 Route15Gate1F_MapScriptHeader:
 	def_scene_scripts
 

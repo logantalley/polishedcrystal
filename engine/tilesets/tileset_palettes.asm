@@ -132,21 +132,6 @@ PokeCenterSpecialCase:
 MartSpecialCase:
 	ld hl, MartPalette
 	call LoadSpecialBGPalettes
-	ld hl, wMapBlocksBank
-	ld a, [hli]
-	cp BANK(GenericMart_BlockData)
-	jr nz, .not_generic_mart
-	ld a, [hli]
-	cp LOW(GenericMart_BlockData)
-	jr nz, .not_generic_mart
-	ld a, [hl]
-	cp HIGH(GenericMart_BlockData)
-	jr nz, .not_generic_mart
-	ld hl, MartBluePalette
-	ld de, wBGPals1 palette PAL_BG_GREEN
-	ld bc, 1 palettes
-	call FarCopyColorWRAM
-.not_generic_mart
 	scf
 	ret
 

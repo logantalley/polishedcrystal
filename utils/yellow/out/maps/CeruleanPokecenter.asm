@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 6cb77defaff509e9c4bc999720acd6455e6ee052 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 CeruleanPokecenter_MapScriptHeader:
 	def_scene_scripts

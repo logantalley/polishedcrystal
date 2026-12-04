@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 9307153c1cd5e2f367fc81cd16df151fdf4fb62a (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 ViridianPokecenter_MapScriptHeader:
 	def_scene_scripts

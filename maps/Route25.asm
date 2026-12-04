@@ -1,269 +1,217 @@
+; yellow-import: generated sha1 86478b352743a7704672d4e5fcf12707fff711e4 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route25_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
+	warp_event 45,  3, BILLS_HOUSE, 1
 
 	def_coord_events
 
 	def_bg_events
+	bg_event 43,  3, BGEVENT_JUMPTEXT, Route25BillSignText
+	bg_event 38,  3, BGEVENT_ITEM + ETHER, EVENT_ROUTE_25_HIDDEN_ETHER
+	bg_event 10,  1, BGEVENT_ITEM + ELIXIR, EVENT_ROUTE_25_HIDDEN_ELIXIR
 
 	def_object_events
-	object_event 30,  6, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, TrainerCooltrainermKevin, EVENT_ROUTE_25_COOLTRAINER_M_BEFORE
-	object_event 32,  6, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CooltrainermKevinAfterBattleText, EVENT_ROUTE_25_COOLTRAINER_M_AFTER
-	object_event  7,  9, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSchoolboyDudley, -1
-	object_event 11,  6, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerLassEllen, -1
-	object_event 14,  8, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerSchoolboyJoe, -1
-	object_event 12,  4, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerLassLaura, -1
-	object_event 18,  7, SPRITE_CAMPER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerCamperLloyd, -1
-	object_event 22,  9, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerLassShannon, -1
-	object_event 25,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerSupernerdPat, -1
-	itemball_event 25,  2, PROTEIN, 1, EVENT_ROUTE_25_PROTEIN
-	cuttree_event 28,  4, EVENT_ROUTE_25_CUT_TREE
-	object_event 20,  2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route25MewYoungsterText, -1
-	object_event 21,  2, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, SLOWPOKE, -1, PAL_MON_PINK, OBJECTTYPE_SCRIPT, PLAIN_FORM, Route25SlowpokeScript, -1
+	object_event 14,  2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute25Youngster1, -1
+	object_event 18,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute25Youngster2, -1
+	object_event 24,  4, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute25CooltrainerM, -1
+	object_event 18,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute25CooltrainerF1, -1
+	object_event 32,  3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute25Youngster3, -1
+	object_event 37,  4, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute25CooltrainerF2, -1
+	object_event  8,  4, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute25Hiker1, -1
+	object_event 23,  9, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute25Hiker2, -1
+	object_event 13,  7, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute25Hiker3, -1
+	tmhmball_event 22,  2, TM_DRAIN_PUNCH, EVENT_ROUTE_25_TM_DRAIN_PUNCH
 
 	object_const_def
-	const ROUTE25_COOLTRAINERM_BEFORE
-	const ROUTE25_COOLTRAINERM_AFTER
+	const ROUTE25_YOUNGSTER1
+	const ROUTE25_YOUNGSTER2
+	const ROUTE25_COOLTRAINER_M
+	const ROUTE25_COOLTRAINER_F1
+	const ROUTE25_YOUNGSTER3
+	const ROUTE25_COOLTRAINER_F2
+	const ROUTE25_HIKER1
+	const ROUTE25_HIKER2
+	const ROUTE25_HIKER3
+	const ROUTE25_TM_SEISMIC_TOSS
 
-GenericTrainerSchoolboyDudley:
-	generictrainer SCHOOLBOY, DUDLEY, EVENT_BEAT_SCHOOLBOY_DUDLEY, SchoolboyDudleySeenText, SchoolboyDudleyBeatenText
+; yellow: Route25_Script also calls: Route25ToggleBillsScript
 
-	text "I did my best."
-	line "I have no regrets."
+GenericTrainerRoute25Youngster1:
+	generictrainer YOUNGSTER, ANDY, EVENT_BEAT_ROUTE_25_TRAINER_0, .SeenText, .BeatenText
+
+	text "All #mon have"
+	line "weaknesses. It's"
+	cont "best to raise"
+	cont "different kinds."
 	done
 
-GenericTrainerLassEllen:
-	generictrainer LASS, ELLEN, EVENT_BEAT_LASS_ELLEN, LassEllenSeenText, LassEllenBeatenText
-
-	text "I did my best."
-	line "I have no regrets."
+.SeenText:
+	text "Local trainers"
+	line "come here to"
+	cont "practice!"
 	done
 
-GenericTrainerSchoolboyJoe:
-	generictrainer SCHOOLBOY, JOE, EVENT_BEAT_SCHOOLBOY_JOE, SchoolboyJoeSeenText, SchoolboyJoeBeatenText
-
-	text "I did my best."
-	line "I have no regrets."
+.BeatenText:
+	text "You're"
+	line "decent."
 	done
 
-GenericTrainerLassLaura:
-	generictrainer LASS, LAURA, EVENT_BEAT_LASS_LAURA, LassLauraSeenText, LassLauraBeatenText
+GenericTrainerRoute25Youngster2:
+	generictrainer YOUNGSTER, BRENT, EVENT_BEAT_ROUTE_25_TRAINER_1, .SeenText, .BeatenText
 
-	text "I did my best."
-	line "I have no regrets."
+	text "On S.S.Anne, I"
+	line "saw trainers from"
+	cont "around the world."
 	done
 
-GenericTrainerCamperLloyd:
-	generictrainer CAMPER, LLOYD, EVENT_BEAT_CAMPER_LLOYD, CamperLloydSeenText, CamperLloydBeatenText
-
-	text "I did my best."
-	line "I have no regrets."
+.SeenText:
+	text "Dad took me to a"
+	line "great party on"
+	cont "S.S.Anne at"
+	cont "Vermilion City!"
 	done
 
-GenericTrainerLassShannon:
-	generictrainer LASS, SHANNON, EVENT_BEAT_LASS_SHANNON, LassShannonSeenText, LassShannonBeatenText
-
-	text "I did my best."
-	line "I have no regrets."
+.BeatenText:
+	text "I'm"
+	line "not mad!"
 	done
 
-GenericTrainerSupernerdPat:
-	generictrainer SUPER_NERD, PAT, EVENT_BEAT_SUPER_NERD_PAT, SupernerdPatSeenText, SupernerdPatBeatenText
+GenericTrainerRoute25CooltrainerM:
+	generictrainer JR_TRAINER_M, JR_TRAINER_M_GENE, EVENT_BEAT_ROUTE_25_TRAINER_2, .SeenText, .BeatenText
 
-	text "I'm sorry… I won't"
-	line "cheat anymore…"
+	text "Oh well. My girl"
+	line "will cheer me up."
 	done
 
-Route25SlowpokeScript:
-	opentext
-	writetext Route25SlowpokeText1
-	pause 60
-	writetext Route25SlowpokeText2
-	cry SLOWPOKE
-	waitendtext
-
-TrainerCooltrainermKevin:
-	checkevent EVENT_BEAT_SUPER_NERD_PAT
-	iffalse_jumptextfaceplayer NuggetBridgeNotClearedText
-	faceplayer
-	opentext
-	checkevent EVENT_CLEARED_NUGGET_BRIDGE
-	iftruefwd .AfterNuggetBridge
-	writetext CooltrainermKevinNuggetText
-	promptbutton
-	verbosegiveitem NUGGET, iffalse_endtext
-	setevent EVENT_CLEARED_NUGGET_BRIDGE
-.AfterNuggetBridge:
-	writetext CooltrainermKevinSeenText
-	waitbutton
-	closetext
-	follow ROUTE25_COOLTRAINERM_BEFORE, PLAYER
-	applymovement ROUTE25_COOLTRAINERM_BEFORE, Route25CooltrainerMovementData
-	stopfollow
-	turnobject ROUTE25_COOLTRAINERM_BEFORE, LEFT
-	winlosstext CooltrainermKevinBeatenText, 0
-	loadtrainer COOLTRAINERM, KEVIN
-	startbattle
-	disappear ROUTE25_COOLTRAINERM_BEFORE
-	appear ROUTE25_COOLTRAINERM_AFTER
-	reloadmapafterbattle
-	setevent EVENT_BEAT_COOLTRAINERM_KEVIN
-	jumptext CooltrainermKevinAfterBattleText
-
-Route25CooltrainerMovementData:
-	step_right
-	step_right
-	step_end
-
-SchoolboyDudleySeenText:
-	text "Beat the six of us"
-	line "trainers to win a"
-	cont "fabulous prize!"
-
-	para "Think you've got"
-	line "what it takes?"
+.SeenText:
+	text "I'm a cool guy."
+	line "I've got a girl"
+	cont "friend!"
 	done
 
-SchoolboyDudleyBeatenText:
-	text "Whoo! Good stuff."
+.BeatenText:
+	text "Aww,"
+	line "darn..."
 	done
 
-LassEllenSeenText:
-	text "I'm second."
-	line "Now it's serious!"
+GenericTrainerRoute25CooltrainerF1:
+	generictrainer LASS, ELLEN, EVENT_BEAT_ROUTE_25_TRAINER_3, .SeenText, .BeatenText
+
+	text "I wish my guy was"
+	line "as good as you!"
 	done
 
-LassEllenBeatenText:
-	text "How could I lose?"
+.SeenText:
+	text "Hi! My boy"
+	line "friend is cool!"
 	done
 
-SchoolboyJoeSeenText:
-	text "Here's No. 3!"
-	line "I won't be easy."
+.BeatenText:
+	text "I'm in"
+	line "a slump!"
 	done
 
-SchoolboyJoeBeatenText:
-	text "Ow! Stomped flat!"
+GenericTrainerRoute25Youngster3:
+	generictrainer YOUNGSTER, CHAD, EVENT_BEAT_ROUTE_25_TRAINER_4, .SeenText, .BeatenText
+
+	text "If your #mon"
+	line "gets confused or"
+	cont "falls asleep,"
+	cont "switch it!"
 	done
 
-LassLauraSeenText:
-	text "I'm No. 4!"
-	line "Getting tired?"
+.SeenText:
+	text "I knew I had to"
+	line "fight you!"
 	done
 
-LassLauraBeatenText:
-	text "I lost too…"
+.BeatenText:
+	text "I knew"
+	line "I'd lose too!"
 	done
 
-CamperLloydSeenText:
-	text "OK! I'm No. 5."
-	line "I'll stomp you!"
+GenericTrainerRoute25CooltrainerF2:
+	generictrainer LASS, LAURA, EVENT_BEAT_ROUTE_25_TRAINER_5, .SeenText, .BeatenText
+
+	text "You came from Mt."
+	line "Moon? May I have"
+	cont "a Clefairy?"
 	done
 
-CamperLloydBeatenText:
-	text "Whoa! Too much."
+.SeenText:
+	text "My friend has a"
+	line "cute #mon."
+	cont "I'm so jealous!"
 	done
 
-LassShannonSeenText:
-	text "I'm the last in"
-	line "line, but I tell"
-	cont "you, I'm tough!"
+.BeatenText:
+	text "I'm"
+	line "not so jealous!"
 	done
 
-LassShannonBeatenText:
-	text "You're kidding."
+GenericTrainerRoute25Hiker1:
+	generictrainer HIKER, HIKER_COREY, EVENT_BEAT_ROUTE_25_TRAINER_6, .SeenText, .BeatenText
+
+	text "Drat!"
+	line "A Zubat bit me"
+	cont "back in there."
 	done
 
-SupernerdPatSeenText:
-	text "Mufufufu…"
-
-	para "I have nothing to"
-	line "do with the six-"
-	cont "pack trainers."
-
-	para "I waited here to"
-	line "beat you when you"
-
-	para "were tired out by"
-	line "all the battles."
+.SeenText:
+	text "I just got down"
+	line "from Mt.Moon,"
+	cont "but I'm ready!"
 	done
 
-SupernerdPatBeatenText:
-	text "Aren't you tired"
-	line "at all?"
+.BeatenText:
+	text "You"
+	line "worked hard!"
 	done
 
-Route25MewYoungsterText:
-	text "One time I saw a"
-	line "Mew around here!"
+GenericTrainerRoute25Hiker2:
+	generictrainer HIKER, HIKER_DALE, EVENT_BEAT_ROUTE_25_TRAINER_7, .SeenText, .BeatenText
 
-	para "You don't believe"
-	line "me? Slowpoke saw"
-	cont "it too!"
+	text "The collector has"
+	line "many rare kinds"
+	cont "of #mon."
 	done
 
-Route25SlowpokeText1:
-	text "Slowpoke: …"
-
-	para "…… …… ……"
+.SeenText:
+	text "I'm off to see a"
+	line "#mon collector"
+	cont "at the cape!"
 	done
 
-Route25SlowpokeText2:
-	text "…… ……Yawn?"
+.BeatenText:
+	text "You"
+	line "got me."
 	done
 
-CooltrainermKevinNuggetText:
-	text "You took on one"
-	line "more battle than"
+GenericTrainerRoute25Hiker3:
+	generictrainer HIKER, HIKER_DEREK, EVENT_BEAT_ROUTE_25_TRAINER_8, .SeenText, .BeatenText
 
-	para "you expected, but"
-	line "you won anyway."
-
-	para "As promised, you"
-	line "win a prize."
+	text "The trail below"
+	line "is a shortcut to"
+	cont "Cerulean City."
 	done
 
-CooltrainermKevinSeenText:
-	text "But after seeing"
-	line "how you battle, I"
-
-	para "want to see how"
-	line "I'll fare."
-
-	para "How about it? Let"
-	line "me take you on."
+.SeenText:
+	text "You're going to"
+	line "see Bill? First,"
+	cont "let's fight!"
 	done
 
-CooltrainermKevinBeatenText:
-	text "I've never had a"
-	line "battle this good!"
+.BeatenText:
+	text "You're"
+	line "something."
 	done
 
-CooltrainermKevinAfterBattleText:
-	text "That was a great"
-	line "battle!"
-
-	para "You and your #-"
-	line "mon are truly out-"
-	cont "standing!"
-	done
-
-NuggetBridgeNotClearedText:
-	text "Hey there!"
-
-	para "Six trainers and"
-	line "I are hosting a"
-
-	para "battle challenge"
-	line "on this route."
-
-	para "You can't skip"
-	line "ahead of them!"
-
-	para "There's a shortcut"
-	line "just below us back"
-	cont "to Route 24."
+Route25BillSignText:
+	text "Sea Cottage"
+	line "Bill lives here!"
 	done

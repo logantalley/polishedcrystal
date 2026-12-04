@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 e67669c4fb746497a55a7c618d5aedc93ea67605 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 CinnabarIsland_MapScriptHeader:
 	def_scene_scripts

@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 911223278f1609173b81b85c2e9a09c62771b754 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route12SuperRodHouse_MapScriptHeader:
 	def_scene_scripts

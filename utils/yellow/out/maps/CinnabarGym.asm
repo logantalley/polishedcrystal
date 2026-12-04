@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 cfa0ed66dfd39c0ec7c0bbe965ac22b1c854e745 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 17 item(s); see utils/yellow/README.md
 CinnabarGym_MapScriptHeader:
 	def_scene_scripts

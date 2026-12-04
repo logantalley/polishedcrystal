@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 0034547defa42bc2f02e53504a3a98272a05184d (edit freely; any edit keeps --apply from overwriting it)
 CeladonMansionRoof_MapScriptHeader:
 	def_scene_scripts
 

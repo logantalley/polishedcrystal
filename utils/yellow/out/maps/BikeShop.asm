@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 50970167fa0a899c1b82a08d17e6285ef6fb5b1e (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 8 item(s); see utils/yellow/README.md
 BikeShop_MapScriptHeader:
 	def_scene_scripts

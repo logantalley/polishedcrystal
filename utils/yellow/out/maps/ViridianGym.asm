@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 9f29f299f7b8f7042ffb1ce51637eb8d6d79840c (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 7 item(s); see utils/yellow/README.md
 ViridianGym_MapScriptHeader:
 	def_scene_scripts

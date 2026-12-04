@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 cabaaeb021901d3070b373e6299ccf319c3ea84f (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 LavenderPokecenter_MapScriptHeader:
 	def_scene_scripts

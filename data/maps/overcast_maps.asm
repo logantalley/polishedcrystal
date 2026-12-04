@@ -9,12 +9,6 @@ ENDM
 
 RandomAliasedOvercastMapGroups:
 	const_def NUM_MAP_GROUPS + 1 ; aliased groups start after normal groups
-	overcast_area AREA_ROUTE_2, ROUTE_2_NORTH, ROUTE_2_SOUTH
-	overcast_area AREA_ROUTE_10, ROUTE_10_NORTH, ROUTE_10_SOUTH
-	overcast_area AREA_ROUTE_12, ROUTE_12_NORTH, ROUTE_12_SOUTH
-	overcast_area AREA_ROUTE_16, ROUTE_16_EAST, ROUTE_16_NORTH, ROUTE_16_WEST
-	overcast_area AREA_ROUTE_17, ROUTE_17_NORTH, ROUTE_17_SOUTH
-	overcast_area AREA_ROUTE_18, ROUTE_18_EAST, ROUTE_18_WEST
 
 MACRO overcast_map
 	const_skip
@@ -51,18 +45,16 @@ RandomOvercastMaps:
 	overcast_map ROUTE_20
 	overcast_map ROUTE_21
 	overcast_map ROUTE_22
-	overcast_map ROUTE_23_NORTH
-	overcast_map ROUTE_23_SOUTH
+	overcast_map ROUTE_23
 	overcast_map ROUTE_24
 	overcast_map ROUTE_25
 	overcast_map SAFFRON_CITY
 	overcast_map VERMILION_CITY
 	overcast_map VIRIDIAN_CITY
-	; aliases
-	overcast_map AREA_ROUTE_2
-	overcast_map AREA_ROUTE_10
-	overcast_map AREA_ROUTE_12
-	overcast_map AREA_ROUTE_16
-	overcast_map AREA_ROUTE_17
-	overcast_map AREA_ROUTE_18
+	overcast_map ROUTE_2
+	overcast_map ROUTE_10
+	overcast_map ROUTE_12
+	overcast_map ROUTE_16
+	overcast_map ROUTE_17
+	overcast_map ROUTE_18
 	DEF NUM_OVERCAST_MAPS EQU const_value

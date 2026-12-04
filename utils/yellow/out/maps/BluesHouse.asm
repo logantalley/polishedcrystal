@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 7a1352e9058705724d6a6f74fdab008100c8a599 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 BluesHouse_MapScriptHeader:
 	def_scene_scripts

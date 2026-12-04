@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 3a117bf74e9444d2a2643a05088900a301cd2702 (edit freely; any edit keeps --apply from overwriting it)
 ; TODO(yellow): scripted — 56 item(s); see utils/yellow/README.md
 GameCorner_MapScriptHeader:
 	def_scene_scripts

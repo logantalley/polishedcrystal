@@ -1,3 +1,4 @@
+; yellow-import: generated sha1 36f1a03c31eb6760169faceb9725010f5ea26645 (edit freely; any edit keeps --apply from overwriting it)
 MtMoonB1F_MapScriptHeader:
 	def_scene_scripts
 

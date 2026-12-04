@@ -1,240 +1,236 @@
+; yellow-import: generated sha1 13a9c9b4a448571276c9510135f3c9f1dd5d70e3 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route15_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  4,  4, ROUTE_15_FUCHSIA_GATE, 3
-	warp_event  4,  5, ROUTE_15_FUCHSIA_GATE, 4
+	warp_event  7,  8, ROUTE_15_GATE_1F, 1
+	warp_event  7,  9, ROUTE_15_GATE_1F, 1
+	warp_event 14,  8, ROUTE_15_GATE_1F, 3
+	warp_event 14,  9, ROUTE_15_GATE_1F, 3
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 19,  9, BGEVENT_JUMPTEXT, Route15SignText
+	bg_event 39,  9, BGEVENT_JUMPTEXT, Route15SignText
 
 	def_object_events
-	object_event 10, 10, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSchoolboyKipp, -1
-	object_event 15, 13, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSchoolboyTommy, -1
-	object_event 27, 10, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSchoolboyBilly, -1
-	object_event 33, 10, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSchoolgirlFaith, -1
-	object_event 30, 12, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerTeacherColette, -1
-	object_event 20, 10, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, PAL_NPC_DARK_GREEN, OBJECTTYPE_TRAINER, 3, TrainerTeacherHillary, -1
-	object_event 30,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerPokefanfBoone, -1
-	object_event 14,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerPokefanfEleanor, -1
-	object_event 19,  5, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsKayandtia1, -1
-	object_event 20,  5, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsKayandtia2, -1
-	itemball_event 12,  5, PP_UP, 1, EVENT_ROUTE_15_PP_UP
-	cuttree_event 43,  5, EVENT_ROUTE_14_CUT_TREE_3
+	object_event 41, 11, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute15CooltrainerF1, -1
+	object_event 53, 10, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15CooltrainerF2, -1
+	object_event 31, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15CooltrainerM1, -1
+	object_event 35, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15CooltrainerM2, -1
+	object_event 53, 11, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute15Beauty1, -1
+	object_event 41, 10, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15Beauty2, -1
+	object_event 48, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15Biker1, -1
+	object_event 46, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15Biker2, -1
+	object_event 37,  5, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15CooltrainerF3, -1
+	object_event 18, 13, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute15CooltrainerF4, -1
+	tmhmball_event 18,  5, TM_HIDDEN_POWER, EVENT_ROUTE_15_TM_HIDDEN_POWER
 
-GenericTrainerTeacherColette:
-	generictrainer TEACHER_F, COLETTE, EVENT_BEAT_TEACHER_COLETTE, TeacherColetteSeenText, TeacherColetteBeatenText
+	object_const_def
+	const ROUTE15_COOLTRAINER_F1
+	const ROUTE15_COOLTRAINER_F2
+	const ROUTE15_COOLTRAINER_M1
+	const ROUTE15_COOLTRAINER_M2
+	const ROUTE15_BEAUTY1
+	const ROUTE15_BEAUTY2
+	const ROUTE15_BIKER1
+	const ROUTE15_BIKER2
+	const ROUTE15_COOLTRAINER_F3
+	const ROUTE15_COOLTRAINER_F4
+	const ROUTE15_TM_RAGE
 
-	text "Before I became a"
-	line "teacher, I used to"
+GenericTrainerRoute15CooltrainerF1:
+	generictrainer JR_TRAINER_F, JR_TRAINER_F_WENDY, EVENT_BEAT_ROUTE_15_TRAINER_0, .SeenText, .BeatenText
 
-	para "forget a lot of"
-	line "things."
+	text "You can't change"
+	line "the nickname of"
+	cont "any #mon you"
+	cont "get in a trade."
+
+	para "Only the Original"
+	line "Trainer can."
 	done
 
-TrainerTeacherHillary:
-	trainer TEACHER_F, HILLARY, EVENT_BEAT_TEACHER_HILLARY, TeacherHillarySeenText, TeacherHillaryBeatenText, 0, .Script, TRAINERPAL_DARK_TEACHER_F
-
-.Script:
-	endifjustbattled
-	jumpthistextfaceplayer
-
-	text "Studying is impor-"
-	line "tant, but exercise"
-	cont "is just as vital."
+.SeenText:
+	text "Let me try out the"
+	line "#mon I just"
+	cont "got in a trade!"
 	done
 
-GenericTrainerSchoolboyKipp:
-	generictrainer SCHOOLBOY, KIPP, EVENT_BEAT_SCHOOLBOY_KIP, SchoolboyKippSeenText, SchoolboyKippBeatenText
-
-	text "My mom worries so"
-	line "much about me, I"
-
-	para "have to phone her"
-	line "all the time."
+.BeatenText:
+	text "Not"
+	line "good enough!"
 	done
 
-GenericTrainerSchoolboyTommy:
-	generictrainer SCHOOLBOY, TOMMY, EVENT_BEAT_SCHOOLBOY_TOMMY, SchoolboyTommySeenText, SchoolboyTommyBeatenText
+GenericTrainerRoute15CooltrainerF2:
+	generictrainer JR_TRAINER_F, YOKO, EVENT_BEAT_ROUTE_15_TRAINER_1, .SeenText, .BeatenText
 
-	text "Sayonara! I just"
-	line "learned that in my"
-	cont "Japanese class."
+	text "I'm afraid of"
+	line "BIKERs, they look"
+	cont "so ugly and mean!"
 	done
 
-GenericTrainerSchoolboyBilly:
-	generictrainer SCHOOLBOY, BILLY, EVENT_BEAT_SCHOOLBOY_BILLY, SchoolboyBillySeenText, SchoolboyBillyBeatenText
-
-	text "If #mon were a"
-	line "subject at school,"
-	cont "I'd be the best!"
+.SeenText:
+	text "You look gentle,"
+	line "so I think I can"
+	cont "beat you!"
 	done
 
-GenericTrainerSchoolgirlFaith:
-	generictrainer SCHOOLGIRL, FAITH, EVENT_BEAT_SCHOOLGIRL_FAITH, SchoolgirlFaithSeenText, SchoolgirlFaithBeatenText
-
-	text "I'm tired of walk-"
-	line "ing. I need to"
-	cont "take a break."
+.BeatenText:
+	text "No,"
+	line "wrong!"
 	done
 
-GenericTrainerPokefanfBoone:
-	generictrainer POKEFANF, BOONE, EVENT_BEAT_POKEFANF_BOONE, PokefanfBooneSeenText, PokefanfBooneBeatenText
+GenericTrainerRoute15CooltrainerM1:
+	generictrainer BIRD_KEEPER, BIRD_KEEPER_EDDIE, EVENT_BEAT_ROUTE_15_TRAINER_2, .SeenText, .BeatenText
 
-	text "When you battle,"
-	line "you get to see"
-	cont "#mon you've"
-	cont "never seen before."
-
-	para "It's so great!"
+	text "Maybe I'm not cut"
+	line "out for battles."
 	done
 
-GenericTrainerPokefanfEleanor:
-	generictrainer POKEFANF, ELEANOR, EVENT_BEAT_POKEFANF_ELEANOR, PokefanfEleanorSeenText, PokefanfEleanorBeatenText
-
-	text "My #mon aren't"
-	line "weak! Your #mon"
-	cont "are too strong!"
+.SeenText:
+	text "When I whistle, I"
+	line "can summon bird"
+	cont "#mon!"
 	done
 
-GenericTrainerTwinsKayandtia1:
-	generictrainer TWINS, KAYANDTIA1, EVENT_BEAT_TWINS_KAY_AND_TIA, TwinsKayandtia1SeenText, TwinsKayandtia1BeatenText
-
-	text "Absolute truth--"
-	line "I'm Kay! Maybe…"
+.BeatenText:
+	text "Ow!"
+	line "That's tragic!"
 	done
 
-GenericTrainerTwinsKayandtia2:
-	generictrainer TWINS, KAYANDTIA2, EVENT_BEAT_TWINS_KAY_AND_TIA, TwinsKayandtia2SeenText, TwinsKayandtia2BeatenText
+GenericTrainerRoute15CooltrainerM2:
+	generictrainer BIRD_KEEPER, BIRD_KEEPER_GREG, EVENT_BEAT_ROUTE_15_TRAINER_3, .SeenText, .BeatenText
 
-	text "Maybe truth--I'm"
-	line "Tia! Absolutely!"
+	text "Did you know moves"
+	line "like Earthquake"
+	cont "don't have any"
+	cont "effect on birds?"
 	done
 
-TeacherColetteSeenText:
-	text "Have you forgotten"
-	line "anything?"
+.SeenText:
+	text "Hmm? My birds are"
+	line "shivering! You're"
+	cont "good, aren't you?"
 	done
 
-TeacherColetteBeatenText:
-	text "Kyaaah!"
+.BeatenText:
+	text "Just"
+	line "as I thought!"
 	done
 
-TeacherHillarySeenText:
-	text "On sunny days, I"
-	line "think that the"
+GenericTrainerRoute15Beauty1:
+	generictrainer BEAUTY, BEAUTY_KIM, EVENT_BEAT_ROUTE_15_TRAINER_4, .SeenText, .BeatenText
 
-	para "kids would rather"
-	line "be playing in the"
-
-	para "schoolyard than"
-	line "studying in class."
+	text "I forgive you!"
+	line "I can take it!"
 	done
 
-TeacherHillaryBeatenText:
-	text "I didn't want to"
-	line "lose…"
+.SeenText:
+	text "Oh, you're a"
+	line "little cutie!"
 	done
 
-SchoolboyKippSeenText:
-	text "Hang on. I have to"
-	line "phone my mom."
+.BeatenText:
+	text "You looked"
+	line "so cute too!"
 	done
 
-SchoolboyKippBeatenText:
-	text "Sorry, Mom!"
-	line "I was beaten!"
+GenericTrainerRoute15Beauty2:
+	generictrainer BEAUTY, LOLA, EVENT_BEAT_ROUTE_15_TRAINER_5, .SeenText, .BeatenText
+
+	text "I just like going"
+	line "home to be with"
+	cont "my #mon!"
 	done
 
-SchoolboyTommySeenText:
-	text "Let's battle."
-	line "I won't lose!"
+.SeenText:
+	text "I raise #mon"
+	line "because I live"
+	cont "alone!"
 	done
 
-SchoolboyTommyBeatenText:
-	text "I forgot to do my"
-	line "homework!"
+.BeatenText:
+	text "I didn't"
+	line "ask for this!"
 	done
 
-SchoolgirlFaithSeenText:
-	text "We're on a field"
-	line "trip to Lavender"
+GenericTrainerRoute15Biker1:
+	generictrainer BIKER, BIKER_GENE, EVENT_BEAT_ROUTE_15_TRAINER_6, .SeenText, .BeatenText
 
-	para "Radio Tower for"
-	line "social studies."
+	text "You only live"
+	line "once, so I live"
+	cont "as an outlaw!"
+	cont "Team Rocket Rules!"
 	done
 
-SchoolgirlFaithBeatenText:
-	text "You're wickedly"
-	line "tough!"
+.SeenText:
+	text "Hey kid! C'mon!"
+	line "I just got these!"
 	done
 
-SchoolboyBillySeenText:
-	text "My favorite class"
-	line "is gym!"
+.BeatenText:
+	text "Why"
+	line "not?"
 	done
 
-SchoolboyBillyBeatenText:
-	text "Oh, no!"
-	line "How could I lose?"
+GenericTrainerRoute15Biker2:
+	generictrainer BIKER, BIKER_ANDY, EVENT_BEAT_ROUTE_15_TRAINER_7, .SeenText, .BeatenText
+
+	text "I was just joking"
+	line "about the money!"
 	done
 
-PokefanfBooneSeenText:
-	text "Hey, your"
-	line "#mon…"
-
-	para "Show me. Show me."
-	line "Show me!"
+.SeenText:
+	text "Fork over all your"
+	line "cash when you"
+	cont "lose to me, kid!"
 	done
 
-PokefanfBooneBeatenText:
-	text "Yay! That was"
-	line "great!"
+.BeatenText:
+	text "That"
+	line "can't be true!"
 	done
 
-PokefanfEleanorSeenText:
-	text "All right,"
-	line "#mon, time for"
-	cont "a battle!"
+GenericTrainerRoute15CooltrainerF3:
+	generictrainer JR_TRAINER_F, ZOE, EVENT_BEAT_ROUTE_15_TRAINER_8, .SeenText, .BeatenText
+
+	text "I trade #mon"
+	line "with my friends!"
 	done
 
-PokefanfEleanorBeatenText:
-	text "Oh, well…"
+.SeenText:
+	text "What's cool?"
+	line "Trading #mon!"
 	done
 
-TwinsKayandtia1SeenText:
-	text "We're the twins"
-	line "Kay and Tia!"
-
-	para "Do you know which"
-	line "one I am?"
+.BeatenText:
+	text "I"
+	line "said trade!"
 	done
 
-TwinsKayandtia1BeatenText:
-	text "Tia and Kay both"
-	line "lost…"
+GenericTrainerRoute15CooltrainerF4:
+	generictrainer JR_TRAINER_F, JR_TRAINER_F_AMY, EVENT_BEAT_ROUTE_15_TRAINER_9, .SeenText, .BeatenText
+
+	text "I'll go train with"
+	line "weaker people.@"
+	text_end
+
+.SeenText:
+	text "Want to play with"
+	line "my #mon?"
 	done
 
-TwinsKayandtia2SeenText:
-	text "We're the twins"
-	line "Kay and Tia!"
-
-	para "Do you know which"
-	line "one I am?"
-	done
-
-TwinsKayandtia2BeatenText:
-	text "Tia and Kay both"
-	line "lost…"
+.BeatenText:
+	text "I was"
+	line "too impatient!"
 	done
 
 Route15SignText:
 	text "Route 15"
-
-	para "Fuchsia City -"
-	line "Lavender Town"
+	line "West to Fuchsia"
+	cont "City"
 	done

@@ -1,3 +1,5 @@
+; yellow-import: generated sha1 f2adf15b64d0d42775c35401e31d53fbe99a9d71 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route14_MapScriptHeader:
 	def_scene_scripts
 
@@ -8,202 +10,222 @@ Route14_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event 15, 12, BGEVENT_JUMPTEXT, Route14SignText
+	bg_event 17, 13, BGEVENT_JUMPTEXT, Route14SignText
 
 	def_object_events
-	object_event 13,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerPokefanmTrevor, -1
-	object_event 11, 22, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPokefanmCarter, -1
-	object_event 11, 29, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBird_keeperRoy, -1
-	object_event 15, 15, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerBird_keeperJosh, -1
-	object_event  4, 19, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSchoolboyConnor, -1
-	object_event  4, 17, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSchoolboyTorin, -1
-	object_event  4, 15, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSchoolboyTravis, -1
-	object_event  9, 17, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerTeacherClarice, -1
-	object_event  7,  7, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, trade, NPC_TRADE_KIM, -1
-	cuttree_event  4,  9, EVENT_ROUTE_14_CUT_TREE_1
-	cuttree_event 10, 18, EVENT_ROUTE_14_CUT_TREE_2
-	cuttree_event  3, 25, EVENT_ROUTE_14_CUT_TREE_3
-	fruittree_event  5, 12, FRUITTREE_ROUTE_14, CUSTAP_BERRY, PAL_NPC_RED
+	object_event  4,  4, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute14CooltrainerM1, -1
+	object_event 15,  6, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute14CooltrainerM2, -1
+	object_event 12, 11, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute14CooltrainerM3, -1
+	object_event 14, 15, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute14CooltrainerM4, -1
+	object_event 15, 31, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute14CooltrainerM5, -1
+	object_event  6, 49, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute14CooltrainerM6, -1
+	object_event  5, 39, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute14Biker1, -1
+	object_event  4, 30, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute14Biker2, -1
+	object_event 15, 30, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute14Biker3, -1
+	object_event  4, 31, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute14Biker4, -1
 
-GenericTrainerPokefanmTrevor:
-	generictrainer POKEFANM, TREVOR, EVENT_BEAT_POKEFANM_TREVOR, PokefanmTrevorSeenText, PokefanmTrevorBeatenText
+	object_const_def
+	const ROUTE14_COOLTRAINER_M1
+	const ROUTE14_COOLTRAINER_M2
+	const ROUTE14_COOLTRAINER_M3
+	const ROUTE14_COOLTRAINER_M4
+	const ROUTE14_COOLTRAINER_M5
+	const ROUTE14_COOLTRAINER_M6
+	const ROUTE14_BIKER1
+	const ROUTE14_BIKER2
+	const ROUTE14_BIKER3
+	const ROUTE14_BIKER4
 
-	text "If only there were"
-	line "an easy way to"
+GenericTrainerRoute14CooltrainerM1:
+	generictrainer BIRD_KEEPER, ROY, EVENT_BEAT_ROUTE_14_TRAINER_0, .SeenText, .BeatenText
 
-	para "identify where I"
-	line "got my #mon…"
-
-	para "Oh! I can just"
-	line "check its stats!"
-	done
-
-PokefanmTrevorSeenText:
-	text "Hi. Did you know…?"
-
-	para "#mon get more"
-	line "friendly if you"
-
-	para "train them in a"
-	line "place that they"
-	cont "remember."
-	done
-
-PokefanmTrevorBeatenText:
-	text "Where did I meet"
-	line "this Psyduck?"
-	done
-
-GenericTrainerPokefanmCarter:
-	generictrainer POKEFANM, CARTER, EVENT_BEAT_POKEFANM_CARTER, PokefanmCarterSeenText, PokefanmCarterBeatenText
-
-	text "Squirtle, Charman-"
-	line "der and Bulbasaur…"
-
-	para "I think that's a"
-	line "well-balanced mix."
-	done
-
-PokefanmCarterSeenText:
-	text "Let me tell you,"
-	line "I had a hard time"
-
-	para "catching my prized"
-	line "#mon."
-	done
-
-PokefanmCarterBeatenText:
-	text "Awaaah!"
-	done
-
-GenericTrainerBird_keeperRoy:
-	generictrainer BIRD_KEEPER, ROY, EVENT_BEAT_BIRD_KEEPER_ROY, Bird_keeperRoySeenText, Bird_keeperRoyBeatenText
-
-	text "You have #mon"
-	line "that know the HM"
-
-	para "move Fly, don't"
-	line "you? I envy you."
-	done
-
-Bird_keeperRoySeenText:
-	text "My dream is to fly"
-	line "with my beloved"
-	cont "bird #mon."
-	done
-
-Bird_keeperRoyBeatenText:
-	text "I can dream, but I"
-	line "can't ever fly…"
-	done
-
-GenericTrainerBird_keeperJosh:
-	generictrainer BIRD_KEEPER, BIRD_KEEPER_JOSH, EVENT_BEAT_BIRD_KEEPER_JOSH, .SeenText, .BeatenText
-
-	text "Maybe I should lie"
-	line "and say I'm in the"
-	cont "heavyweight class…"
+	text "You have some HMs,"
+	line "right? #mon"
+	cont "can't ever forget"
+	cont "those moves."
 	done
 
 .SeenText:
-	text "My weight puts me"
-	line "in the feather-"
-	cont "weight class!"
-
-	para "…Huh? What do you"
-	line "mean that doesn't"
-	cont "sound very strong?"
+	text "You need to use"
+	line "TMs to teach good"
+	cont "moves to #mon!"
 	done
 
 .BeatenText:
-	text "I lost as lightly"
-	line "as a feather"
-	cont "floats!"
+	text "Not"
+	line "good enough!"
 	done
 
-GenericTrainerSchoolboyConnor:
-	generictrainer SCHOOLBOY, SCHOOLBOY_CONNOR, EVENT_BEAT_SCHOOLBOY_CONNOR, .SeenText, .BeatenText
+GenericTrainerRoute14CooltrainerM2:
+	generictrainer BIRD_KEEPER, BIRD_KEEPER_JOSH, EVENT_BEAT_ROUTE_14_TRAINER_1, .SeenText, .BeatenText
 
-	text "Don't rush, and"
-	line "take the road one"
-	cont "step at a time."
-
-	para "Great advice!"
+	text "They need to learn"
+	line "better moves."
 	done
 
 .SeenText:
-	text "I can't wait to go"
-	line "home and drop off"
-	cont "my Bag!"
+	text "My bird #mon"
+	line "should be ready"
+	cont "for battle."
 	done
 
 .BeatenText:
-	text "I was in too much"
-	line "of a hurry."
+	text "Not"
+	line "ready yet!"
 	done
 
-GenericTrainerSchoolboyTorin:
-	generictrainer SCHOOLBOY, TORIN, EVENT_BEAT_SCHOOLBOY_TORIN, .SeenText, .BeatenText
+GenericTrainerRoute14CooltrainerM3:
+	generictrainer BIRD_KEEPER, BIRD_KEEPER_SAMMY, EVENT_BEAT_ROUTE_14_TRAINER_2, .SeenText, .BeatenText
 
-	text "All right! Next"
-	line "time, I won't make"
-	cont "any mistakes!"
+	text "Teach #mon"
+	line "moves of the same"
+	cont "element type for"
+	cont "more power."
 	done
 
 .SeenText:
-	text "It's good to put"
-	line "what you learn to"
-	cont "use immediately!"
+	text "TMs are on sale"
+	line "in Celadon!"
+	cont "But, only a few"
+	cont "people have HMs!"
 	done
 
 .BeatenText:
-	text "I see. I see."
+	text "Aww,"
+	line "bummer!"
 	done
 
-GenericTrainerSchoolboyTravis:
-	generictrainer SCHOOLBOY, TRAVIS, EVENT_BEAT_SCHOOLBOY_TRAVIS, .SeenText, .BeatenText
+GenericTrainerRoute14CooltrainerM4:
+	generictrainer BIRD_KEEPER, BIRD_KEEPER_ROBBY, EVENT_BEAT_ROUTE_14_TRAINER_3, .SeenText, .BeatenText
 
-	text "Maybe I should"
-	line "join your study"
-	cont "sessions!"
+	text "Bird #mon are"
+	line "my true love!"
 	done
 
 .SeenText:
-	text "Do you have after-"
-	line "school study"
-	cont "sessions?"
+	text "Have you taught"
+	line "your bird #mon"
+	cont "how to Fly?"
 	done
 
 .BeatenText:
-	text "So strong…"
+	text "Shot"
+	line "down in flames!"
 	done
 
-GenericTrainerTeacherClarice:
-	generictrainer TEACHER_F, CLARICE, EVENT_BEAT_TEACHER_CLARICE, .SeenText, .BeatenText
+GenericTrainerRoute14CooltrainerM5:
+	generictrainer BIRD_KEEPER, BIRD_KEEPER_JOEY, EVENT_BEAT_ROUTE_14_TRAINER_4, .SeenText, .BeatenText
 
-	text "Don't relax just"
-	line "'cause you won."
-
-	para "Once you get home,"
-	line "you should do a"
-	cont "full review!"
+	text "The 3 legendary"
+	line "#mon are all"
+	cont "birds of prey."
 	done
 
 .SeenText:
-	text "All right, let's"
-	line "get this #mon"
-	cont "battle started!"
+	text "Have you heard of"
+	line "the legendary"
+	cont "#mon?"
 	done
 
 .BeatenText:
-	text "All right! That"
-	line "concludes today's"
-	cont "battle."
+	text "Why?"
+	line "Why'd I lose?"
+	done
+
+GenericTrainerRoute14CooltrainerM6:
+	generictrainer BIRD_KEEPER, BIRD_KEEPER_DILLON, EVENT_BEAT_ROUTE_14_TRAINER_5, .SeenText, .BeatenText
+
+	text "Winning, losing,"
+	line "it doesn't matter"
+	cont "in the long run!"
+	done
+
+.SeenText:
+	text "I'm not into it,"
+	line "but OK! Let's go!"
+	done
+
+.BeatenText:
+	text "I"
+	line "knew it!"
+	done
+
+GenericTrainerRoute14Biker1:
+	generictrainer BIKER, BIKER_DEREK, EVENT_BEAT_ROUTE_14_TRAINER_6, .SeenText, .BeatenText
+
+	text "What, what, what?"
+	line "What do you want?"
+	done
+
+.SeenText:
+	text "C'mon, c'mon."
+	line "Let's go, let's"
+	cont "go, let's go!"
+	done
+
+.BeatenText:
+	text "Arrg!"
+	line "Lost! Get lost!"
+	done
+
+GenericTrainerRoute14Biker2:
+	generictrainer BIKER, BIKER_DREW, EVENT_BEAT_ROUTE_14_TRAINER_7, .SeenText, .BeatenText
+
+	text "Raising #mon"
+	line "is a drag, man."
+	done
+
+.SeenText:
+	text "Perfect! I need to"
+	line "burn some time!"
+	done
+
+.BeatenText:
+	text "What?"
+	line "You!?"
+	done
+
+GenericTrainerRoute14Biker3:
+	generictrainer BIKER, BIKER_EARL, EVENT_BEAT_ROUTE_14_TRAINER_8, .SeenText, .BeatenText
+
+	text "It's cool you"
+	line "made your #mon"
+	cont "so strong!"
+
+	para "Might is right!"
+	line "And you know it!"
+	done
+
+.SeenText:
+	text "We ride out here"
+	line "because there's"
+	cont "more room!"
+	done
+
+.BeatenText:
+	text "Wipe out!"
+	done
+
+GenericTrainerRoute14Biker4:
+	generictrainer BIKER, BIKER_ROBBY, EVENT_BEAT_ROUTE_14_TRAINER_9, .SeenText, .BeatenText
+
+	text "You know who'd"
+	line "win, you and me"
+	cont "one on one!"
+	done
+
+.SeenText:
+	text "#mon fight?"
+	line "Cool! Rumble!"
+	done
+
+.BeatenText:
+	text "Blown"
+	line "away!"
 	done
 
 Route14SignText:
 	text "Route 14"
-
-	para "Fuchsia City -"
-	line "Lavender Town"
+	line "West to Fuchsia"
+	cont "City"
 	done
