@@ -576,3 +576,4 @@ SECTION "Yellow Area 5 Events", ROMX
 INCLUDE "engine/events/yellow/pokecenter.asm"
 INCLUDE "engine/events/yellow/league.asm"
 INCLUDE "engine/events/yellow/boulders.asm"
+INCLUDE "engine/events/yellow/seafoam.asm"

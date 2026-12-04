@@ -1,9 +1,8 @@
-; yellow-import: generated sha1 1d669f292eb928fa575083440f55078c8b96dd03 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route20_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, Route20SeafoamBouldersCallback
 
 	def_warp_events
 	warp_event 48,  5, SEAFOAM_ISLANDS_1F, 1
@@ -40,6 +39,35 @@ Route20_MapScriptHeader:
 	const ROUTE20_SWIMMER9
 
 ; yellow: Route20_Script also calls: Route20BoulderScript
+
+Route20SeafoamBouldersCallback:
+; Yellow's Route20BoulderScript: leaving Seafoam resets the solved boulders
+	checkevent EVENT_IN_SEAFOAM_ISLANDS
+	iffalsefwd .done
+	clearevent EVENT_IN_SEAFOAM_ISLANDS
+	checkevent EVENT_SEAFOAM3_BOULDER1_DOWN_HOLE
+	iffalsefwd .next
+	checkevent EVENT_SEAFOAM3_BOULDER2_DOWN_HOLE
+	iffalsefwd .next
+	clearevent EVENT_TOGGLE_SEAFOAM_ISLANDS_1F_BOULDER_1
+	clearevent EVENT_TOGGLE_SEAFOAM_ISLANDS_1F_BOULDER_2
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B1F_BOULDER_1
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B1F_BOULDER_2
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B2F_BOULDER_1
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B2F_BOULDER_2
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_3
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_4
+.next:
+	checkevent EVENT_SEAFOAM4_BOULDER1_DOWN_HOLE
+	iffalsefwd .done
+	checkevent EVENT_SEAFOAM4_BOULDER2_DOWN_HOLE
+	iffalsefwd .done
+	clearevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_1
+	clearevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_2
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B4F_BOULDER_1
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B4F_BOULDER_2
+.done:
+	endcallback
 
 GenericTrainerRoute20Swimmer1:
 	generictrainer SWIMMERM, FRANKIE, EVENT_BEAT_ROUTE_20_TRAINER_0, .SeenText, .BeatenText

@@ -191,6 +191,7 @@ def test_route23_badge_check(emu):
 # -- Victory Road --------------------------------------------------------------
 
 OBJECT_LENGTH, OBJECT_MOVEMENT_TYPE, OBJECT_MAP_X, OBJECT_MAP_Y = 34, 3, 0x10, 0x11
+OBJECT_TILE_COLLISION, COLL_HOLE = 0x0e, 0x60
 SPRITEMOVEDATA_STRENGTH_BOULDER = 0x13
 
 
@@ -202,10 +203,14 @@ def boulders(e):
             e.m[b, base + i * OBJECT_LENGTH + OBJECT_MOVEMENT_TYPE] == SPRITEMOVEDATA_STRENGTH_BOULDER]
 
 
-def put_boulder(e, x, y):
+def put_boulder(e, x, y, coll=None):
+    """Move the first loaded Strength boulder to (x, y) (as if pushed there;
+    coll = the square's collision, e.g. 0x60 COLL_HOLE, for the stone table)."""
     b, a = boulders(e)[0]
     e.m[b, a + OBJECT_MAP_X] = x + 4
     e.m[b, a + OBJECT_MAP_Y] = y + 4
+    if coll is not None:
+        e.m[b, a + OBJECT_TILE_COLLISION] = coll
 
 
 def test_victory_road_1f_boulder_switch(emu):
@@ -215,3 +220,41 @@ def test_victory_road_1f_boulder_switch(emu):
     emu.wait(60)
     assert ev(emu, 'EVENT_VICTORY_ROAD_1_BOULDER_ON_SWITCH')
     assert not emu.crashes
+
+
+# -- Seafoam Islands -----------------------------------------------------------
+
+def test_seafoam_boulder_falls_through_hole(emu):
+    enter(emu, 'SEAFOAM_ISLANDS_1F', 15, 8)
+    put_boulder(emu, 17, 6, COLL_HOLE)
+    emu.wait(240)
+    assert ev(emu, 'EVENT_SEAFOAM1_BOULDER1_DOWN_HOLE')
+    assert ev(emu, 'EVENT_TOGGLE_SEAFOAM_ISLANDS_1F_BOULDER_1')
+    assert not ev(emu, 'EVENT_TOGGLE_SEAFOAM_ISLANDS_B1F_BOULDER_1')
+    assert not emu.crashes
+
+
+def test_seafoam_player_falls_through_hole(emu):
+    enter(emu, 'SEAFOAM_ISLANDS_1F', 17, 5)
+    emu.walk('down', 1)
+    emu.wait(240)
+    assert emu.cur_map() == emu.ids['SEAFOAM_ISLANDS_B1F'], emu.cur_map()
+    assert emu.xy() == (18, 7), emu.xy()
+    assert not emu.crashes
+
+
+def test_seafoam_b3f_current_sweeps_to_b4f(emu):
+    # landing from B2F's hole with the current still flowing
+    enter(emu, 'SEAFOAM_ISLANDS_B3F', 18, 7, frames=30)
+    emu.wait(600)
+    assert emu.cur_map() == emu.ids['SEAFOAM_ISLANDS_B4F'], emu.cur_map()
+    assert emu.xy() == (20, 15), emu.xy()
+    assert not emu.crashes
+
+
+def test_seafoam_b3f_no_current_when_blocked(emu):
+    enter(emu, 'SEAFOAM_ISLANDS_B3F', 18, 7, frames=300,
+          flags=('EVENT_SEAFOAM3_BOULDER1_DOWN_HOLE', 'EVENT_SEAFOAM3_BOULDER2_DOWN_HOLE'))
+    assert emu.cur_map() == emu.ids['SEAFOAM_ISLANDS_B3F']
+    assert emu.xy() == (18, 7)
+    assert emu['wPlayerState'] == 4  # PLAYER_SURF

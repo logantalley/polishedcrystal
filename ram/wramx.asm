@@ -1273,7 +1273,7 @@ wFruitTreeFlags:: flag_array NUM_FRUIT_TREES
 
 ; Yellow: the rival's Eevee evolution (1 Jolteon, 2 Flareon, 3 Vaporeon),
 ; set by Route 22 / Cerulean; rival trainer IDs are base + this value
-wRivalStarter:: db
+wRivalStarter:: db ; owned by area1: drop on merge
 
 	ds 18 ; unused
 
