@@ -125,3 +125,5 @@ SpecialsPointers::
 	add_special ItemManiac_SelectQuantity
 	add_special MultiplyMoneyByQuantity
 	add_special TakeItemFromMemWithQuantity
+	add_special YellowGetRivalStarter ; yellow area1
+	add_special YellowCountDexOwned ; yellow area1

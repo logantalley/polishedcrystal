@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 ad78aa0ec85cfffac313bc8eb94f3d45d0856eb7 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 RedsHouse1F_MapScriptHeader:
 	def_scene_scripts
 
@@ -16,13 +14,31 @@ RedsHouse1F_MapScriptHeader:
 	bg_event  3,  1, BGEVENT_READ, RedsHouse1FTVScript
 
 	def_object_events
-	object_event  5,  4, SPRITE_REDS_MOM, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, RedsHouse1FMomWakeUpText, -1
+	object_event  5,  4, SPRITE_REDS_MOM, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RedsHouse1FMomScript, -1
 
 	object_const_def
 	const REDSHOUSE1F_MOM
 
+RedsHouse1FMomScript:
+	faceplayer
+	checkevent EVENT_GOT_STARTER
+	iffalse_jumptext RedsHouse1FMomWakeUpText
+	showtext RedsHouse1FMomYouShouldRestText
+	special Special_FadeBlackQuickly
+	special Special_ReloadSpritesNoPalettes
+	playmusic MUSIC_HEAL
+	special HealParty
+	pause 60
+	special Special_FadeInQuickly
+	special RestartMapMusic
+	jumptext RedsHouse1FMomLookingGreatText
+
 RedsHouse1FTVScript:
-; TODO(yellow): scripted in Yellow (RedsHouse1FTVText): callfar RedsHouse1FPrintTVText; text .WrongSideText; jp .got_text; text .StandByMeMovieText; text _RedsHouse1FTVStandByMeMovieText; text _RedsHouse1FTVWrongSideText
+	readvar VAR_FACING
+	ifequal UP, .Movie
+	jumptext RedsHouse1FTVWrongSideText
+
+.Movie:
 	jumptext RedsHouse1FTVStandByMeMovieText
 
 RedsHouse1FMomWakeUpText:
@@ -54,7 +70,7 @@ RedsHouse1FMomYouShouldRestText:
 
 	para "You should take a"
 	line "rest."
-	prompt
+	done
 
 RedsHouse1FMomLookingGreatText:
 	text "Mom: Oh good!"
