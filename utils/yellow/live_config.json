@@ -28,6 +28,6 @@
  "extra_blocks": {
   "KantoPokeCenter2F_BlockData": "KantoPokeCenter2F"
  },
- "scene_maps": [],
+ "scene_maps": ["VermilionDock"],
  "scene_bytes": 96
 }

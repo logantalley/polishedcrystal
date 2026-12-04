@@ -69,6 +69,7 @@ MapScenes::
 	scene_var LORELEIS_ROOM,                       wLoreleisRoomSceneID
 	scene_var BRUNOS_ROOM,                         wBrunosRoomSceneID
 	scene_var AGATHAS_ROOM,                        wAgathasRoomSceneID
+	scene_var VERMILION_DOCK,                      wVermilionDockSceneID
 	scene_var POKECENTER_2F,                       wPokecenter2FSceneID
 	scene_var TRADE_CENTER,                        wTradeCenterSceneID
 	scene_var COLOSSEUM,                           wColosseumSceneID

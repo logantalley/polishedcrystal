@@ -60,6 +60,7 @@ wSilphCo11FSceneID:: db
 wLoreleisRoomSceneID:: db
 wBrunosRoomSceneID:: db
 wAgathasRoomSceneID:: db
+wVermilionDockSceneID:: db
 wPokecenter2FSceneID:: db
 wTradeCenterSceneID:: db
 wColosseumSceneID:: db

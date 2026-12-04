@@ -1,10 +1,11 @@
-; yellow-import: generated sha1 77a52c7f306b3a94608ca9987935c06491f61293 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 7 item(s); see utils/yellow/README.md
 VermilionCity_MapScriptHeader:
 	def_scene_scripts
+	scene_script VermilionCityDefaultScene, SCENE_VERMILIONCITY_DEFAULT
+	scene_script VermilionCityExitShipScene, SCENE_VERMILIONCITY_EXIT_SHIP
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, VermilionCityFlyPoint
+	callback MAPCALLBACK_TILES, VermilionCityCutTreeCallback
 
 	def_warp_events
 	warp_event 11,  3, VERMILION_POKECENTER, 1
@@ -18,6 +19,7 @@ VermilionCity_MapScriptHeader:
 	warp_event  7,  3, VERMILION_OLD_ROD_HOUSE, 1
 
 	def_coord_events
+	coord_event 18, 30, SCENE_VERMILIONCITY_DEFAULT, VermilionCityTicketCheckTrigger
 
 	def_bg_events
 	bg_event 27,  3, BGEVENT_JUMPTEXT, VermilionCitySignText
@@ -31,12 +33,13 @@ VermilionCity_MapScriptHeader:
 
 	def_object_events
 	object_event 19,  7, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionCityBeautyText, -1
-	object_event 14,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionCityGambler1DidYouSeeText, -1
-	object_event 19, 30, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionCitySailor1WelcomeToSSAnneText, -1
+	object_event 14,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionCityGambler1Script, -1
+	object_event 19, 30, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionCitySailor1Script, -1
 	object_event 30,  7, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionCityGambler2Text, -1
 	pokemon_event 29,  9, MACHOP, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_GRAY, VermilionCityMachopText, -1
 	object_event 25, 27, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionCitySailor2Text, -1
-	object_event 19, 15, SPRITE_OFFICER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionCityOfficerJennyTodoText, -1
+	object_event 19, 15, SPRITE_OFFICER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionCityOfficerJennyScript, -1
+	cuttree_event 15, 18, -1
 
 	object_const_def
 	const VERMILIONCITY_BEAUTY
@@ -46,12 +49,101 @@ VermilionCity_MapScriptHeader:
 	const VERMILIONCITY_MACHOP
 	const VERMILIONCITY_SAILOR2
 	const VERMILIONCITY_OFFICER_JENNY
+	const VERMILIONCITY_CUT_TREE
 
 ; yellow: VermilionCity_Script also calls: VermilionCityLeftSSAnneCallbackScript, .setFirstLockTrashCanIndex, .checkLeftFanClubAfterBikeVoucher
 
 VermilionCityFlyPoint:
 	setflag ENGINE_FLYPOINT_VERMILION
+	; Yellow: walking around Vermilion after getting the Bike Voucher
+	; means the Fan Club chairman's story is finished
+	checkevent EVENT_GOT_BIKE_VOUCHER
+	iffalsefwd .no_voucher
+	setevent EVENT_LEFT_FANCLUB_AFTER_BIKE_VOUCHER
+.no_voucher
+	; walk the player away from the dock once after the S.S. Anne left
+	checkevent EVENT_SS_ANNE_LEFT
+	iffalsefwd .done
+	checkevent EVENT_WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT
+	iftruefwd .done
+	setevent EVENT_WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT
+	setscene SCENE_VERMILIONCITY_EXIT_SHIP
+.done
 	endcallback
+
+VermilionCityCutTreeCallback:
+	; Yellow swaps the cut tree's block; PC uses a cut tree object on the cut block
+	changeblock 14, 18, $4c
+	endcallback
+
+VermilionCityDefaultScene:
+	end
+
+VermilionCityExitShipScene:
+	sdefer .Walk
+	end
+
+.Walk:
+	applymovement PLAYER, VermilionCityExitShipMovement
+	setscene SCENE_VERMILIONCITY_DEFAULT
+	end
+
+VermilionCityExitShipMovement:
+	step_up
+	step_up
+	step_end
+
+VermilionCityTicketCheckTrigger:
+	readvar VAR_FACING
+	ifnotequal DOWN, .done
+	checkevent EVENT_SS_ANNE_LEFT
+	iftruefwd .departed
+	opentext
+	writetext VermilionCitySailor1DoYouHaveATicketText
+	checkkeyitem S_S_TICKET
+	iftruefwd .ticket
+	writetext VermilionCitySailor1YouNeedATicketText
+	waitbutton
+	closetext
+	applyonemovement PLAYER, step_up
+.done
+	end
+
+.ticket
+	jumpopenedtext VermilionCitySailor1FlashedTicketText
+
+.departed
+	showtext VermilionCitySailor1ShipSetSailText
+	applyonemovement PLAYER, step_up
+	end
+
+VermilionCitySailor1Script:
+	faceplayer
+	checkevent EVENT_SS_ANNE_LEFT
+	iftrue_jumptext VermilionCitySailor1ShipSetSailText
+	jumptext VermilionCitySailor1WelcomeToSSAnneText
+
+VermilionCityGambler1Script:
+	checkevent EVENT_SS_ANNE_LEFT
+	iftrue_jumptextfaceplayer VermilionCityGambler1SSAnneDepartedText
+	jumptextfaceplayer VermilionCityGambler1DidYouSeeText
+
+VermilionCityOfficerJennyScript:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_SQUIRTLE_FROM_OFFICER_JENNY
+	iftrue_jumpopenedtext OfficerJennyText5
+	checkflag ENGINE_THUNDERBADGE
+	iffalse_jumpopenedtext OfficerJennyText1
+	writetext OfficerJennyText2
+	yesorno
+	iffalse_jumpopenedtext OfficerJennyText4
+	givepoke SQUIRTLE, 10
+	iffalse_endtext
+	setevent EVENT_GOT_SQUIRTLE_FROM_OFFICER_JENNY
+	opentext
+	writetext OfficerJennyText3
+	waitendtext
 
 VermilionCityBeautyText:
 	text "We're careful"
@@ -84,8 +176,12 @@ VermilionCityGambler2Text:
 
 VermilionCityMachopText:
 	text "Machop: Guoh!"
-	line "Gogogoh!@"
-	text_end
+	line "Gogogoh!"
+
+	para "A Machop is"
+	line "stomping the land"
+	cont "flat."
+	done
 
 VermilionCitySailor2Text:
 	text "S.S.Anne is a"
@@ -94,11 +190,6 @@ VermilionCitySailor2Text:
 
 	para "We visit Vermilion"
 	line "once a year."
-	done
-
-VermilionCityOfficerJennyTodoText:
-	; TODO(yellow): placeholder; farcall VermilionCityPrintOfficerJennyText; checks EVENT_GOT_SQUIRTLE_FROM_OFFICER_JENNY; yes/no; call GetMonName; gives mon SQUIRTLE, 10; call WaitForTextScrollButtonPress; sets EVENT_GOT_SQUIRTLE_FROM_OFFICER_JENNY
-	text "…"
 	done
 
 VermilionCitySignText:
@@ -177,14 +268,6 @@ VermilionCitySailor1YouNeedATicketText:
 
 VermilionCitySailor1ShipSetSailText:
 	text "The ship set sail."
-	done
-
-VermilionCityMachopStompingTheLandFlatText:
-	text ""
-
-	para "A Machop is"
-	line "stomping the land"
-	cont "flat."
 	done
 
 OfficerJennyText1:
