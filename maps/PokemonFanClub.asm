@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 c9819f05a808d2452643c7ca31ca6a7836642ea9 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 8 item(s); see utils/yellow/README.md
 PokemonFanClub_MapScriptHeader:
 	def_scene_scripts
 
@@ -12,15 +10,15 @@ PokemonFanClub_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  0, BGEVENT_READ, PokemonFanClubHiddenFanClubPicture1Script
-	bg_event  6,  0, BGEVENT_READ, PokemonFanClubHiddenFanClubPicture2Script
+	bg_event  1,  0, BGEVENT_UP, PokemonFanClubPicture1Script
+	bg_event  6,  0, BGEVENT_UP, PokemonFanClubPicture2Script
 
 	def_object_events
-	object_event  6,  3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubClefairyFanNormalText, -1
-	object_event  1,  3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubSeelFanNormalText, -1
+	object_event  6,  3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubClefairyFanScript, -1
+	object_event  1,  3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubSeelFanScript, -1
 	pokemon_event  6,  4, CLEFAIRY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, PokemonFanClubClefairyText, -1
 	pokemon_event  1,  4, SEEL, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BLUE, PokemonFanClubSeelText, -1
-	object_event  3,  1, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubChairmanIntroText, -1
+	object_event  3,  1, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubChairmanScript, -1
 	object_event  5,  1, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubReceptionistText, -1
 
 	object_const_def
@@ -31,13 +29,78 @@ PokemonFanClub_MapScriptHeader:
 	const POKEMONFANCLUB_CHAIRMAN
 	const POKEMONFANCLUB_RECEPTIONIST
 
-PokemonFanClubHiddenFanClubPicture1Script:
-; TODO(yellow): hidden event FanClubPicture1, SPRITE_FACING_UP
-	end
+; TODO(pikachu): in Yellow, Pikachu sometimes runs over to the Clefairy.
 
-PokemonFanClubHiddenFanClubPicture2Script:
-; TODO(yellow): hidden event FanClubPicture2, SPRITE_FACING_UP
-	end
+PokemonFanClubPicture1Script:
+	pokepic RAPIDASH
+	waitbutton
+	closepokepic
+	jumpthistext
+
+	text "My cute Rapidash."
+	done
+
+PokemonFanClubPicture2Script:
+	pokepic FEAROW
+	waitbutton
+	closepokepic
+	jumpthistext
+
+	text "My beloved Fearow."
+	done
+
+PokemonFanClubClefairyFanScript:
+	faceplayer
+	checkevent EVENT_LEFT_FANCLUB_AFTER_BIKE_VOUCHER
+	iftrue_jumptext PokemonFanClubClefairyFanText
+	checkevent EVENT_PIKACHU_FAN_BOAST
+	iftruefwd .better
+	setevent EVENT_SEEL_FAN_BOAST
+	jumptext PokemonFanClubClefairyFanNormalText
+
+.better
+	clearevent EVENT_PIKACHU_FAN_BOAST
+	jumptext PokemonFanClubClefairyFanBetterText
+
+PokemonFanClubSeelFanScript:
+	faceplayer
+	checkevent EVENT_LEFT_FANCLUB_AFTER_BIKE_VOUCHER
+	iftrue_jumptext PokemonFanClubSeelFanText
+	checkevent EVENT_SEEL_FAN_BOAST
+	iftruefwd .better
+	setevent EVENT_PIKACHU_FAN_BOAST
+	jumptext PokemonFanClubSeelFanNormalText
+
+.better
+	clearevent EVENT_SEEL_FAN_BOAST
+	jumptext PokemonFanClubSeelFanBetterText
+
+PokemonFanClubChairmanScript:
+	faceplayer
+	opentext
+	checkevent EVENT_LEFT_FANCLUB_AFTER_BIKE_VOUCHER
+	iftruefwd .photo
+	checkevent EVENT_GOT_BIKE_VOUCHER
+	iftrue_jumpopenedtext PokemonFanClubChairFinalText
+	writetext PokemonFanClubChairmanIntroText
+	yesorno
+	iffalse_jumpopenedtext PokemonFanClubNoStoryText
+	writetext PokemonFanClubChairmanStoryText
+	givekeyitem BIKE_VOUCHER
+	setevent EVENT_GOT_BIKE_VOUCHER
+	writetext PokemonFanClubReceivedBikeVoucherText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	promptbutton
+	jumpopenedtext PokemonFanClubExplainBikeVoucherText
+
+.photo
+	; Yellow prints a photo of a party #mon on the Game Boy Printer.
+	; TODO(yellow): Game Boy Printer photo (PrintFanClubPortrait)
+	writetext FanClubChairPrintText1
+	yesorno
+	iffalse_jumpopenedtext FanClubChairPrintText2
+	jumpopenedtext FanClubChairPrintText4
 
 PokemonFanClubClefairyFanNormalText:
 	text "Won't you admire"
@@ -147,17 +210,12 @@ PokemonFanClubChairmanStoryText:
 	prompt
 
 PokemonFanClubReceivedBikeVoucherText:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
 	text "<PLAYER> received"
-	line "a @"
-	text_ram wStringBuffer1
-	text "!@"
+	line "a Bike Voucher!@"
 	text_end
 
 PokemonFanClubExplainBikeVoucherText:
-	text ""
-
-	para "Exchange that for"
+	text "Exchange that for"
 	line "a Bicycle!"
 
 	para "Don't worry, my"

@@ -1,4 +1,3 @@
-; yellow-import: generated sha1 7f015ff602698778627bb5b266dfc28d485eca89 (edit freely; any edit keeps --apply from overwriting it)
 SaffronMart_MapScriptHeader:
 	def_scene_scripts
 

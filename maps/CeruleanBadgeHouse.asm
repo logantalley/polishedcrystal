@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 ce9eb5fc0cf2dc1409a96713acd997bdfe570be6 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 CeruleanBadgeHouse_MapScriptHeader:
 	def_scene_scripts
 
@@ -15,20 +13,113 @@ CeruleanBadgeHouse_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  3, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeruleanBadgeHouseMiddleAgedManText, -1
+	object_event  5,  3, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanBadgeHouseMiddleAgedManScript, -1
 
 	object_const_def
 	const CERULEANBADGEHOUSE_MIDDLE_AGED_MAN
 
+CeruleanBadgeHouseMiddleAgedManScript:
+	faceplayer
+	opentext
+	writetext CeruleanBadgeHouseMiddleAgedManText
+.Loop:
+	writetext CeruleanBadgeHouseMiddleAgedManWhichBadgeText
+.Page1:
+	loadmenu .Page1MenuHeader
+	verticalmenu
+	closewindow
+	ifequalfwd 1, .Boulder
+	ifequalfwd 2, .Cascade
+	ifequalfwd 3, .Thunder
+	ifequalfwd 4, .Rainbow
+	ifequalfwd 5, .Page2
+	sjumpfwd .Done
+
+.Page2:
+	loadmenu .Page2MenuHeader
+	verticalmenu
+	closewindow
+	ifequalfwd 1, .Soul
+	ifequalfwd 2, .Marsh
+	ifequalfwd 3, .Volcano
+	ifequalfwd 4, .Earth
+	ifequal 5, .Page1
+.Done:
+	jumpopenedtext CeruleanBadgeHouseMiddleAgedManVisitAnyTimeText
+
+.Boulder:
+	writetext CeruleanBadgeHouseBoulderBadgeText
+	sjump .Loop
+
+.Cascade:
+	writetext CeruleanBadgeHouseCascadeBadgeText
+	sjump .Loop
+
+.Thunder:
+	writetext CeruleanBadgeHouseThunderBadgeText
+	sjump .Loop
+
+.Rainbow:
+	writetext CeruleanBadgeHouseRainbowBadgeText
+	sjump .Loop
+
+.Soul:
+	writetext CeruleanBadgeHouseSoulBadgeText
+	sjump .Loop
+
+.Marsh:
+	writetext CeruleanBadgeHouseMarshBadgeText
+	sjump .Loop
+
+.Volcano:
+	writetext CeruleanBadgeHouseVolcanoBadgeText
+	sjump .Loop
+
+.Earth:
+	writetext CeruleanBadgeHouseEarthBadgeText
+	sjump .Loop
+
+.Page1MenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 0, 13, 13
+	dw .Page1MenuData
+	db 1 ; default option
+
+.Page1MenuData:
+	db STATICMENU_CURSOR
+	db 6 ; items
+	db "Boulderbadge@"
+	db "Cascadebadge@"
+	db "Thunderbadge@"
+	db "Rainbowbadge@"
+	db "More…@"
+	db "Cancel@"
+
+.Page2MenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 0, 13, 13
+	dw .Page2MenuData
+	db 1 ; default option
+
+.Page2MenuData:
+	db STATICMENU_CURSOR
+	db 6 ; items
+	db "Soulbadge@"
+	db "Marshbadge@"
+	db "Volcanobadge@"
+	db "Earthbadge@"
+	db "Back@"
+	db "Cancel@"
+
 CeruleanBadgeHouseMiddleAgedManText:
-	text "#mon BADGEs"
+	text "#mon Badges"
 	line "are owned only by"
 	cont "skilled trainers."
 
 	para "I see you have"
 	line "at least one."
 
-	para "Those BADGEs have"
+	para "Those Badges have"
 	line "amazing secrets!"
 	prompt
 
@@ -36,7 +127,7 @@ CeruleanBadgeHouseMiddleAgedManWhichBadgeText:
 	text "Now then..."
 
 	para "Which of the 8"
-	line "BADGEs should I"
+	line "Badges should I"
 	cont "describe?"
 	done
 

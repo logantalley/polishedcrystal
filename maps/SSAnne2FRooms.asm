@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 0fdb7daa77225189fc0321b031eb2f0a534670a0 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 SSAnne2FRooms_MapScriptHeader:
 	def_scene_scripts
 
@@ -28,7 +26,7 @@ SSAnne2FRooms_MapScriptHeader:
 	object_event 13,  4, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSSAnne2FRoomsFisher, -1
 	object_event  0, 14, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSSAnne2FRoomsGentleman2, -1
 	object_event  2, 11, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSSAnne2FRoomsCooltrainerF, -1
-	object_event  1,  2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SSAnne2FRoomsGentleman3Text, -1
+	object_event  1,  2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SSAnne2FRoomsGentleman3Script, -1
 	itemball_event 12,  1, MAX_ETHER, 1, EVENT_SS_ANNE_2F_ROOMS_MAX_ETHER
 	object_event 21,  2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SSAnne2FRoomsGentleman4Text, -1
 	object_event 22,  1, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SSAnne2FRoomsGrampsText, -1
@@ -52,8 +50,6 @@ SSAnne2FRooms_MapScriptHeader:
 	const SSANNE2FROOMS_LITTLE_BOY
 	const SSANNE2FROOMS_BRUNETTE_GIRL
 	const SSANNE2FROOMS_BEAUTY
-
-; yellow: SSAnne2FRooms_Script also calls: DisableAutoTextBoxDrawing
 
 GenericTrainerSSAnne2FRoomsGentleman1:
 	generictrainer GENTLEMAN, GREGORY, EVENT_BEAT_SS_ANNE_9_TRAINER_0, .SeenText, .BeatenText
@@ -129,6 +125,19 @@ GenericTrainerSSAnne2FRoomsCooltrainerF:
 	line "it easy!"
 	done
 
+SSAnne2FRoomsGentleman3Script:
+	faceplayer
+	opentext
+	writetext SSAnne2FRoomsGentleman3Text
+	waitbutton
+	closetext
+	; Yellow shows Snorlax's Pokédex entry (DisplayPokedex)
+	pokepic SNORLAX
+	cry SNORLAX
+	waitbutton
+	closepokepic
+	end
+
 SSAnne2FRoomsGentleman3Text:
 	text "In all my travels,"
 	line "I've never seen"
@@ -137,7 +146,7 @@ SSAnne2FRoomsGentleman3Text:
 
 	para "It was something"
 	line "like this!"
-	prompt
+	done
 
 SSAnne2FRoomsGentleman4Text:
 	text "Ah yes, I have"

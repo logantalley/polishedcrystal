@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 3d6a4d5dec5d1ea5c8b5cab250eb0acc4f1ddcc1 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 BillsHouse_MapScriptHeader:
 	def_scene_scripts
 
@@ -12,11 +10,11 @@ BillsHouse_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  4, BGEVENT_READ, BillsHouseHiddenBillsHousePCScript
+	bg_event  1,  4, BGEVENT_UP, BillsHousePCScript
 
 	def_object_events
-	pokemon_event  6,  5, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, BillsHouseBillImNotAPokemonText, EVENT_TOGGLE_BILL_POKEMON
-	object_event  4,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, BillsHouseBillThankYouText, EVENT_TOGGLE_BILL_1
+	object_event  6,  5, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, NIDORINO, -1, PAL_MON_PURPLE, OBJECTTYPE_SCRIPT, NO_FORM, BillsHouseBillPokemonScript, EVENT_TOGGLE_BILL_POKEMON
+	object_event  4,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BillsHouseBillSSTicketScript, EVENT_TOGGLE_BILL_1
 	object_event  6,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, BillsHouseBillCheckOutMyRarePokemonText, EVENT_TOGGLE_BILL_2
 
 	object_const_def
@@ -24,11 +22,143 @@ BillsHouse_MapScriptHeader:
 	const BILLSHOUSE_BILL1
 	const BILLSHOUSE_BILL2
 
-; yellow: BillsHouse_Script also calls: BillsHouse_CheckMetBill
+; TODO(pikachu): Yellow's Pikachu reacts to Bill (confused, watches the
+; player, follows Bill into the Cell Separator).
 
-BillsHouseHiddenBillsHousePCScript:
-; TODO(yellow): hidden event BillsHousePC, SPRITE_FACING_UP
+BillsHouseBillPokemonScript:
+	faceplayer
+	opentext
+	writetext BillsHouseBillImNotAPokemonText
+	yesorno
+	iftruefwd .Help
+	writetext BillsHouseBillNoYouGottaHelpText
+.Help:
+	writetext BillsHouseBillUseSeparationSystemText
+	waitbutton
+	closetext
+	readvar VAR_FACING
+	ifequalfwd DOWN, .WalkAround
+	applymovement BILLSHOUSE_BILL_POKEMON, BillsHouseBillToCellSeparatorMovement
+	sjumpfwd .InSeparator
+
+.WalkAround:
+	applymovement BILLSHOUSE_BILL_POKEMON, BillsHouseBillWalkAroundPlayerMovement
+.InSeparator:
+	disappear BILLSHOUSE_BILL_POKEMON
+	setevent EVENT_BILL_SAID_USE_CELL_SEPARATOR
 	end
+
+BillsHousePCScript:
+	checkevent EVENT_LEFT_BILLS_HOUSE_AFTER_HELPING
+	iftruefwd BillsHousePokemonList
+	checkevent EVENT_USED_CELL_SEPARATOR_ON_BILL
+	iftrue_jumptext BillsHouseMonitorText
+	checkevent EVENT_BILL_SAID_USE_CELL_SEPARATOR
+	iffalse_jumptext BillsHouseMonitorText
+	opentext
+	writetext BillsHouseInitiatedText
+	promptbutton
+	special Special_FadeOutMusic
+	pause 16
+	playsound SFX_PUSH_BUTTON
+	waitsfx
+	pause 60
+	closetext
+	pause 32
+	playsound SFX_GLASS_TING ; Yellow: SFX_TINK, SFX_SHRINK, SFX_TINK, SFX_GET_ITEM_1
+	waitsfx
+	pause 80
+	playsound SFX_SHINE
+	waitsfx
+	pause 48
+	playsound SFX_GLASS_TING
+	waitsfx
+	pause 32
+	playsound SFX_ITEM
+	waitsfx
+	special RestartMapMusic
+	setevent EVENT_USED_CELL_SEPARATOR_ON_BILL
+	moveobject BILLSHOUSE_BILL1, 1, 2
+	appear BILLSHOUSE_BILL1
+	pause 8
+	applymovement BILLSHOUSE_BILL1, BillsHouseBillExitMachineMovement
+	setevent EVENT_MET_BILL_2
+	setevent EVENT_MET_BILL
+	readvar VAR_XCOORD
+	ifnotequal 1, .Talk
+	applymovement PLAYER, BillsHousePlayerWalkToBillMovement
+.Talk:
+	turnobject PLAYER, UP
+	turnobject BILLSHOUSE_BILL1, DOWN
+	sjumpfwd BillsHouseBillSSTicket
+
+BillsHouseBillSSTicketScript:
+	faceplayer
+BillsHouseBillSSTicket:
+	opentext
+	checkevent EVENT_GOT_SS_TICKET
+	iftruefwd .GotTicket
+	writetext BillsHouseBillThankYouText
+	givekeyitem S_S_TICKET
+	setevent EVENT_GOT_SS_TICKET
+	writetext SSTicketReceivedText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	promptbutton
+	clearevent EVENT_TOGGLE_CERULEAN_GUARD_1
+	setevent EVENT_TOGGLE_CERULEAN_GUARD_2
+.GotTicket:
+	jumpopenedtext BillsHouseBillWhyDontYouGoInsteadOfMeText
+
+BillsHousePokemonList:
+	; TODO(yellow): Yellow then lists Eevee and its evolutions and shows
+	; their Pokédex entries.
+	jumptext BillsHousePokemonListText1
+
+BillsHouseBillToCellSeparatorMovement:
+	step_up
+	step_up
+	step_up
+	step_end
+
+BillsHouseBillWalkAroundPlayerMovement:
+	step_right
+	step_up
+	step_up
+	step_left
+	step_up
+	step_end
+
+BillsHouseBillExitMachineMovement:
+	step_down
+	step_right
+	step_right
+	step_right
+	step_down
+	step_end
+
+BillsHousePlayerWalkToBillMovement:
+	step_right
+	step_right
+	step_right
+	step_end
+
+BillsHouseMonitorText:
+	text "Teleporter is"
+	line "displayed on the"
+	cont "PC monitor."
+	done
+
+BillsHouseInitiatedText:
+	text "<PLAYER> initiated"
+	line "Teleporter's Cell"
+	cont "Separator!@"
+	text_end
+
+BillsHousePokemonListText1:
+	text "Bill's favorite"
+	line "#mon list!"
+	done
 
 BillsHouseBillImNotAPokemonText:
 	text "Hiya! I'm a"
@@ -98,11 +228,8 @@ BillsHouseBillNoYouGottaHelpText:
 	prompt
 
 SSTicketReceivedText:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
 	text "<PLAYER> received"
-	line "an @"
-	text_ram wStringBuffer1
-	text "!@"
+	line "an S.S.Ticket!@"
 	text_end
 
 SSTicketNoRoomText:

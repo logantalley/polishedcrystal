@@ -1,7 +1,9 @@
-; yellow-import: generated sha1 4a8ab8a9aaedef07deaea7245b82e76faf7b01af (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 5 item(s); see utils/yellow/README.md
 MtMoonB2F_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_MTMOONB2F_DEFAULT ; Super Nerd and Jessie & James both pending
+	scene_const SCENE_MTMOONB2F_JESSIE_JAMES ; beat the Super Nerd
+	scene_const SCENE_MTMOONB2F_SUPER_NERD ; beat Jessie & James
+	scene_const SCENE_MTMOONB2F_NOOP
 
 	def_callbacks
 
@@ -12,6 +14,10 @@ MtMoonB2F_MapScriptHeader:
 	warp_event  5,  7, MT_MOON_B1F, 7
 
 	def_coord_events
+	coord_event 13,  8, SCENE_MTMOONB2F_DEFAULT, MtMoonB2FSuperNerdTrigger
+	coord_event 13,  8, SCENE_MTMOONB2F_SUPER_NERD, MtMoonB2FSuperNerdTrigger
+	coord_event  3,  5, SCENE_MTMOONB2F_DEFAULT, MtMoonB2FJessieJamesTrigger
+	coord_event  3,  5, SCENE_MTMOONB2F_JESSIE_JAMES, MtMoonB2FJessieJamesTrigger
 
 	def_bg_events
 	bg_event 18, 12, BGEVENT_ITEM + MOON_STONE, EVENT_MT_MOON_B2F_HIDDEN_MOON_STONE
@@ -24,8 +30,8 @@ MtMoonB2F_MapScriptHeader:
 	object_event 29, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerMtMoonB2FRocket2, -1
 	object_event 29, 17, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerMtMoonB2FRocket3, -1
 	object_event  9,  4, SPRITE_JAMES, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, MtMoonB2FJessieJamesText, EVENT_TOGGLE_MT_MOON_B2F_JAMES
-	object_event 12,  6, SPRITE_ICE_BOULDER_FOSSILS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, MtMoonB2FDomeFossilYouWantText, EVENT_TOGGLE_MT_MOON_B2F_FOSSIL_1
-	object_event 13,  6, SPRITE_ICE_BOULDER_FOSSILS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, MtMoonB2FHelixFossilYouWantText, EVENT_TOGGLE_MT_MOON_B2F_FOSSIL_2
+	object_event 12,  6, SPRITE_ICE_BOULDER_FOSSILS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MtMoonB2FDomeFossilScript, EVENT_TOGGLE_MT_MOON_B2F_FOSSIL_1
+	object_event 13,  6, SPRITE_ICE_BOULDER_FOSSILS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MtMoonB2FHelixFossilScript, EVENT_TOGGLE_MT_MOON_B2F_FOSSIL_2
 	itemball_event 25, 21, HP_UP, 1, EVENT_MT_MOON_B2F_HP_UP
 	tmhmball_event 29,  5, TM_DYNAMICPUNCH, EVENT_MT_MOON_B2F_TM_DYNAMICPUNCH
 
@@ -41,11 +47,150 @@ MtMoonB2F_MapScriptHeader:
 	const MTMOONB2F_HP_UP
 	const MTMOONB2F_TM_MEGA_PUNCH
 
-; yellow: MtMoonB2F_Script also calls: ArePlayerCoordsInArray
+; TODO(yellow): Yellow turns off wild battles inside the fossil area
+; (11-14, 5-8) once the Super Nerd is beaten.
+
+MtMoonB2FSuperNerdTrigger:
+	checkevent EVENT_GOT_DOME_FOSSIL
+	iftruefwd .end
+	checkevent EVENT_GOT_HELIX_FOSSIL
+	iftruefwd .end
+	sjumpfwd MtMoonB2FSuperNerdBattle
+
+.end
+	end
 
 MtMoonB2FSuperNerdScript:
-; TODO(yellow): scripted in Yellow (MtMoonB2FSuperNerdText): checks EVENT_BEAT_MT_MOON_EXIT_SUPER_NERD; checks EVENT_GOT_DOME_FOSSIL; text MtMoonB2fSuperNerdEachTakeOneText; text MtMoonB2FSuperNerdTheyreBothMineText; text MtMoonB2FSuperNerdOkIllShareText; call SaveEndBattleTextPo…
+	faceplayer
+	checkevent EVENT_BEAT_MT_MOON_EXIT_SUPER_NERD
+	iffalsefwd MtMoonB2FSuperNerdBattle
+	checkevent EVENT_GOT_DOME_FOSSIL
+	iftrue_jumptext MtMoonB2FSuperNerdTheresAPokemonLabText
+	checkevent EVENT_GOT_HELIX_FOSSIL
+	iftrue_jumptext MtMoonB2FSuperNerdTheresAPokemonLabText
+	jumptext MtMoonB2fSuperNerdEachTakeOneText
+
+MtMoonB2FSuperNerdBattle:
+	showtext MtMoonB2FSuperNerdTheyreBothMineText
+	winlosstext MtMoonB2FSuperNerdOkIllShareText, 0
+	loadtrainer SUPER_NERD, MIGUEL
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_MT_MOON_EXIT_SUPER_NERD
+	checkscene
+	ifequalfwd SCENE_MTMOONB2F_SUPER_NERD, .noop
+	setscene SCENE_MTMOONB2F_JESSIE_JAMES
 	end
+
+.noop
+	setscene SCENE_MTMOONB2F_NOOP
+	end
+
+MtMoonB2FDomeFossilScript:
+	opentext
+	writetext MtMoonB2FDomeFossilYouWantText
+	yesorno
+	iffalse_endtext
+	giveitem DOME_FOSSIL, iffalse_jumpopenedtext MtMoonB2FYouHaveNoRoomText
+	getitemname DOME_FOSSIL, STRING_BUFFER_3
+	writetext MtMoonB2FReceivedFossilText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	waitbutton
+	closetext
+	disappear MTMOONB2F_DOME_FOSSIL
+	setevent EVENT_GOT_DOME_FOSSIL
+	; TODO(pikachu): Pikachu steps aside when it stands below the Dome Fossil
+	applymovement MTMOONB2F_SUPER_NERD, MtMoonB2FSuperNerdToHelixMovement
+	sjumpfwd MtMoonB2FSuperNerdTakesOtherFossil
+
+MtMoonB2FHelixFossilScript:
+	opentext
+	writetext MtMoonB2FHelixFossilYouWantText
+	yesorno
+	iffalse_endtext
+	giveitem HELIX_FOSSIL, iffalse_jumpopenedtext MtMoonB2FYouHaveNoRoomText
+	getitemname HELIX_FOSSIL, STRING_BUFFER_3
+	writetext MtMoonB2FReceivedFossilText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	waitbutton
+	closetext
+	disappear MTMOONB2F_HELIX_FOSSIL
+	setevent EVENT_GOT_HELIX_FOSSIL
+	; TODO(pikachu): Pikachu steps aside when it stands below the Helix Fossil
+	applyonemovement MTMOONB2F_SUPER_NERD, step_up
+MtMoonB2FSuperNerdTakesOtherFossil:
+	opentext
+	writetext MtMoonB2FSuperNerdThenThisIsMineText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	waitbutton
+	closetext
+	checkevent EVENT_GOT_HELIX_FOSSIL
+	iftruefwd .took_dome
+	disappear MTMOONB2F_HELIX_FOSSIL
+	end
+
+.took_dome
+	disappear MTMOONB2F_DOME_FOSSIL
+	end
+
+MtMoonB2FSuperNerdToHelixMovement:
+	step_right
+	step_up
+	step_end
+
+MtMoonB2FJessieJamesTrigger:
+	playmusic MUSIC_JESSIE_JAMES_ENCOUNTER
+	appear MTMOONB2F_JESSIE
+	appear MTMOONB2F_JAMES
+	; hidden again on a loss, as in Yellow
+	setevent EVENT_TOGGLE_MT_MOON_B2F_JESSIE
+	setevent EVENT_TOGGLE_MT_MOON_B2F_JAMES
+	showtext MtMoonJessieJamesText1
+	turnobject PLAYER, UP
+	showemote EMOTE_SHOCK, PLAYER, 20
+	applyonemovement PLAYER, step_up
+	applymovement MTMOONB2F_JESSIE, MtMoonB2FJessieMovement
+	turnobject MTMOONB2F_JESSIE, DOWN
+	applymovement MTMOONB2F_JAMES, MtMoonB2FJamesMovement
+	turnobject MTMOONB2F_JAMES, LEFT
+	showtext MtMoonJessieJamesText2
+	winlosstext MtMoonJessieJamesText3, 0
+	loadtrainer JESSIE_JAMES, JESSIE_JAMES_MT_MOON
+	startbattle
+	reloadmapafterbattle
+	turnobject MTMOONB2F_JESSIE, DOWN
+	turnobject MTMOONB2F_JAMES, DOWN
+	showtext MtMoonJessieJamesText4
+	playmusic MUSIC_JESSIE_JAMES_ENCOUNTER
+	special FadeOutPalettes
+	disappear MTMOONB2F_JESSIE
+	disappear MTMOONB2F_JAMES
+	pause 3
+	special FadeInPalettes
+	setevent EVENT_BEAT_MT_MOON_3_JESSIE_JAMES
+	checkscene
+	ifequalfwd SCENE_MTMOONB2F_JESSIE_JAMES, .noop
+	setscene SCENE_MTMOONB2F_SUPER_NERD
+	sjumpfwd .done
+
+.noop
+	setscene SCENE_MTMOONB2F_NOOP
+.done
+	special RestartMapMusic
+	end
+
+MtMoonB2FJessieMovement:
+	fast_step_left
+MtMoonB2FJamesMovement:
+	fast_step_left
+	fast_step_left
+	fast_step_left
+	fast_step_left
+	fast_step_left
+	step_end
 
 GenericTrainerMtMoonB2FRocket1:
 	generictrainer GRUNTM, GRUNTM_GREG, EVENT_BEAT_MT_MOON_3_TRAINER_0, .SeenText, .BeatenText
@@ -132,7 +277,7 @@ MtMoonJessieJamesText2:
 MtMoonJessieJamesText3:
 	text "A"
 	line "brat beat us?"
-	prompt
+	done
 
 MtMoonJessieJamesText4:
 	text "Team Rocket, blast"
@@ -141,17 +286,16 @@ MtMoonJessieJamesText4:
 	text_end
 
 MtMoonB2FReceivedFossilText:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
 	text "<PLAYER> got the"
 	line "@"
-	text_ram wStringBuffer1
+	text_ram wStringBuffer3
 	text "!@"
 	text_end
 
 MtMoonB2FYouHaveNoRoomText:
 	text "Look, you've got"
-	line "no room for this.@"
-	text_end
+	line "no room for this."
+	done
 
 MtMoonB2FSuperNerdTheyreBothMineText:
 	text "Hey, stop!"
@@ -164,7 +308,7 @@ MtMoonB2FSuperNerdTheyreBothMineText:
 MtMoonB2FSuperNerdOkIllShareText:
 	text "OK!"
 	line "I'll share!"
-	prompt
+	done
 
 MtMoonB2fSuperNerdEachTakeOneText:
 	text "We'll each take"

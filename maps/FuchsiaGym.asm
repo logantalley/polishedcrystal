@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 7acd8db4748364177b7db8714ae0035ed641fb7c (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 6 item(s); see utils/yellow/README.md
 FuchsiaGym_MapScriptHeader:
 	def_scene_scripts
 
@@ -12,18 +10,18 @@ FuchsiaGym_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  3, 15, BGEVENT_READ, FuchsiaGymHiddenGymStatuesScript
-	bg_event  6, 15, BGEVENT_READ, FuchsiaGymHiddenGymStatues_2Script
+	bg_event  3, 15, BGEVENT_UP, FuchsiaGymStatueScript
+	bg_event  6, 15, BGEVENT_UP, FuchsiaGymStatueScript
 
 	def_object_events
-	object_event  4, 10, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaGymKogaScript, -1 ; trainer KOGA, 1
+	object_event  4, 10, SPRITE_KOGA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaGymKogaScript, -1
 	object_event  8, 13, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerFuchsiaGymRocker1, -1
 	object_event  7,  8, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerFuchsiaGymRocker2, -1
 	object_event  1, 12, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerFuchsiaGymRocker3, -1
 	object_event  3,  5, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerFuchsiaGymRocker4, -1
 	object_event  8,  2, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerFuchsiaGymRocker5, -1
 	object_event  2,  7, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerFuchsiaGymRocker6, -1
-	object_event  7, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, FuchsiaGymGymGuideChampInMakingText, -1
+	object_event  7, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaGymGymGuideScript, -1
 
 	object_const_def
 	const FUCHSIAGYM_KOGA
@@ -35,11 +33,41 @@ FuchsiaGym_MapScriptHeader:
 	const FUCHSIAGYM_ROCKER6
 	const FUCHSIAGYM_GYM_GUIDE
 
-; yellow: FuchsiaGym_Script also calls: .LoadNames
-
 FuchsiaGymKogaScript:
-; TODO(yellow): scripted in Yellow (FuchsiaGymKogaText): checks EVENT_BEAT_KOGA; checks EVENT_GOT_TM06; call FuchsiaGymReceiveTM06; call DisableWaitingAfterTextDisplay; text .PostBattleAdviceText; text .BeforeBattleText; text .ReceivedSoulBadgeText; call SaveEndBattleTextPoin…
-	jumptext FuchsiaGymKogaBeforeBattleText
+	checkevent EVENT_BEAT_KOGA
+	iftrue_jumptextfaceplayer FuchsiaGymKogaPostBattleAdviceText
+	showtextfaceplayer FuchsiaGymKogaBeforeBattleText
+	winlosstext FuchsiaGymKogaReceivedSoulBadgeText, 0
+	loadtrainer KOGA, 1
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_KOGA
+	setevent EVENT_BEAT_FUCHSIA_GYM_TRAINER_0
+	setevent EVENT_BEAT_FUCHSIA_GYM_TRAINER_1
+	setevent EVENT_BEAT_FUCHSIA_GYM_TRAINER_2
+	setevent EVENT_BEAT_FUCHSIA_GYM_TRAINER_3
+	setevent EVENT_BEAT_FUCHSIA_GYM_TRAINER_4
+	setevent EVENT_BEAT_FUCHSIA_GYM_TRAINER_5
+	opentext
+	givebadge SOULBADGE
+	writetext FuchsiaGymKogaSoulBadgeInfoText
+	promptbutton
+	verbosegivetmhm TM_TOXIC
+	setevent EVENT_GOT_TM06
+	jumpopenedtext FuchsiaGymKogaTM06ExplanationText
+
+FuchsiaGymGymGuideScript:
+	checkevent EVENT_BEAT_KOGA
+	iftrue_jumptextfaceplayer FuchsiaGymGymGuideBeatKogaText
+	jumptextfaceplayer FuchsiaGymGymGuideChampInMakingText
+
+FuchsiaGymStatueScript:
+	gettrainername KOGA, 1, STRING_BUFFER_4
+	checkevent EVENT_BEAT_KOGA
+	iftruefwd .Beaten
+	jumpstd gymstatue1
+.Beaten:
+	jumpstd gymstatue2
 
 GenericTrainerFuchsiaGymRocker1:
 	generictrainer JUGGLER, JUGGLER_JAY, EVENT_BEAT_FUCHSIA_GYM_TRAINER_0, .SeenText, .BeatenText
@@ -177,14 +205,6 @@ GenericTrainerFuchsiaGymRocker6:
 	line "my balls!"
 	done
 
-FuchsiaGymHiddenGymStatuesScript:
-; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
-	end
-
-FuchsiaGymHiddenGymStatues_2Script:
-; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
-	end
-
 FuchsiaGymKogaBeforeBattleText:
 	text "Koga: Fwahahaha!"
 
@@ -255,28 +275,13 @@ FuchsiaGymKogaSoulBadgeInfoText:
 	line "too!"
 	done
 
-FuchsiaGymKogaReceivedTM06Text:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text "<PLAYER> received"
-	line "@"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
-
 FuchsiaGymKogaTM06ExplanationText:
-	text ""
-
-	para "TM06 contains"
+	text "TM06 contains"
 	line "Toxic!"
 
 	para "It is a secret"
 	line "technique over"
 	cont "400 years old!"
-	done
-
-FuchsiaGymKogaTM06NoRoomText:
-	text "Make space for"
-	line "this, child!"
 	done
 
 FuchsiaGymGymGuideBeatKogaText:

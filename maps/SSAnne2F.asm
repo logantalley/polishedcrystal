@@ -1,7 +1,7 @@
-; yellow-import: generated sha1 54fe432986239f5cc3c49cd392a8f4fe446de00a (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 SSAnne2F_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_SSANNE2F_RIVAL
+	scene_const SCENE_SSANNE2F_NOOP
 
 	def_callbacks
 
@@ -17,20 +17,69 @@ SSAnne2F_MapScriptHeader:
 	warp_event 36,  4, SS_ANNE_CAPTAINS_ROOM, 1
 
 	def_coord_events
+	coord_event 36,  8, SCENE_SSANNE2F_RIVAL, SSAnne2FRivalTrigger
+	coord_event 37,  8, SCENE_SSANNE2F_RIVAL, SSAnne2FRivalTrigger
 
 	def_bg_events
 
 	def_object_events
 	object_event  3,  7, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SSAnne2FWaiterText, -1
-	object_event 36,  4, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SSAnne2FRivalScript, EVENT_TOGGLE_SS_ANNE_2F_RIVAL ; trainer BLUE_RIVAL1, RIVAL1_OAKS_LAB
+	object_event 36,  4, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SSAnne2FRivalScript, EVENT_TOGGLE_SS_ANNE_2F_RIVAL
 
 	object_const_def
 	const SSANNE2F_WAITER
 	const SSANNE2F_RIVAL
 
+SSAnne2FRivalTrigger:
+	playmusic MUSIC_LOOK_RIVAL_RBY
+	appear SSANNE2F_RIVAL
+	; hidden again on a loss, as in Yellow
+	setevent EVENT_TOGGLE_SS_ANNE_2F_RIVAL
+	readvar VAR_XCOORD
+	ifequalfwd 37, .right
+	applymovement SSANNE2F_RIVAL, SSAnne2FRivalDown3Movement
+	turnobject PLAYER, UP
+	sjumpfwd .battle
+
+.right
+	applymovement SSANNE2F_RIVAL, SSAnne2FRivalDown4Movement
+	turnobject SSANNE2F_RIVAL, RIGHT
+	turnobject PLAYER, LEFT
+.battle
+	showtext SSAnne2FRivalText
+	winlosstext SSAnne2FRivalDefeatedText, SSAnne2FRivalVictoryText
+	loadtrainer BLUE_RIVAL2, RIVAL2_SS_ANNE
+	startbattle
+	reloadmapafterbattle
+	showtext SSAnne2FRivalCutMasterText
+	playmusic MUSIC_LOOK_RIVAL_ALT_START_RBY
+	readvar VAR_XCOORD
+	ifequalfwd 37, .exit_down
+	applymovement SSANNE2F_RIVAL, SSAnne2FRivalWalkAroundMovement
+	sjumpfwd .exited
+
+.exit_down
+	applymovement SSANNE2F_RIVAL, SSAnne2FRivalDown4Movement
+.exited
+	disappear SSANNE2F_RIVAL
+	setscene SCENE_SSANNE2F_NOOP
+	special RestartMapMusic
+	end
+
 SSAnne2FRivalScript:
-; TODO(yellow): scripted in Yellow (SSAnne2FRivalText): text .Text; text SSAnne2FRivalDefeatedText; call SaveEndBattleTextPointers; text _SSAnne2FRivalText
-	jumptext SSAnne2FRivalText
+	faceplayer
+	jumptext SSAnne2FRivalCutMasterText
+
+SSAnne2FRivalWalkAroundMovement:
+	step_right
+	step_down
+SSAnne2FRivalDown4Movement:
+	step_down
+SSAnne2FRivalDown3Movement:
+	step_down
+	step_down
+	step_down
+	step_end
 
 SSAnne2FWaiterText:
 	text "This ship, she is"
@@ -79,7 +128,7 @@ SSAnne2FRivalVictoryText:
 
 	para "You should shape"
 	line "up, pal!"
-	prompt
+	done
 
 SSAnne2FRivalCutMasterText:
 	text "<RIVAL>: I heard"

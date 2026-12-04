@@ -1,4 +1,3 @@
-; yellow-import: generated sha1 711a559f926a9328a48e6a6ac14776250aac8a7e (edit freely; any edit keeps --apply from overwriting it)
 SilphCo1F_MapScriptHeader:
 	def_scene_scripts
 

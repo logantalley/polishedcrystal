@@ -3,4 +3,4 @@ SafariGameBattleScript::
 	randomwildmon
 	startbattle
 	reloadmapafterbattle
-	end
+	farsjump YellowSafariAfterBattleScript ; yellow area4: out of Safari Balls

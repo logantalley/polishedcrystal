@@ -1,9 +1,8 @@
-; yellow-import: generated sha1 04418e15dbbefb15b9bdf2d20b2042f4e05fd17e (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 SilphCo5F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, SilphCo5FCardKeyDoorsCallback
 
 	def_warp_events
 	warp_event 24,  0, SILPH_CO_6F, 2
@@ -17,10 +16,16 @@ SilphCo5F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event  7,  4, BGEVENT_IFNOTSET, SilphCo5FDoor1Script
+	bg_event  7,  5, BGEVENT_IFNOTSET, SilphCo5FDoor1Script
+	bg_event  7, 12, BGEVENT_IFNOTSET, SilphCo5FDoor2Script
+	bg_event  7, 13, BGEVENT_IFNOTSET, SilphCo5FDoor2Script
+	bg_event 15, 10, BGEVENT_IFNOTSET, SilphCo5FDoor3Script
+	bg_event 15, 11, BGEVENT_IFNOTSET, SilphCo5FDoor3Script
 	bg_event 12,  3, BGEVENT_ITEM + ELIXIR, EVENT_SILPH_CO_5F_HIDDEN_ELIXIR
 
 	def_object_events
-	object_event 13,  9, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo5FSilphWorkerMThatsYouRightText, -1
+	object_event 13,  9, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo5FSilphWorkerMThatsYouRightScript, -1
 	object_event  8, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerSilphCo5FRocket1, EVENT_TOGGLE_SILPH_CO_5F_1
 	object_event  8,  3, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSilphCo5FScientist, EVENT_TOGGLE_SILPH_CO_5F_2
 	object_event 18, 10, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSilphCo5FRocker, EVENT_TOGGLE_SILPH_CO_5F_3
@@ -45,7 +50,52 @@ SilphCo5F_MapScriptHeader:
 	const SILPHCO5F_POKEMON_REPORT2
 	const SILPHCO5F_POKEMON_REPORT3
 
-; yellow: SilphCo5F_Script also calls: SilphCo5FGateCallbackScript
+SilphCo5FSilphWorkerMThatsYouRightScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo5FSilphWorkerMYoureOurHeroText
+	jumptextfaceplayer SilphCo5FSilphWorkerMThatsYouRightText
+
+SilphCo5FCardKeyDoorsCallback:
+	checkevent EVENT_SILPH_CO_5_UNLOCKED_DOOR1
+	iftruefwd .door2
+	changeblock 6, 4, $5f ; locked door
+.door2
+	checkevent EVENT_SILPH_CO_5_UNLOCKED_DOOR2
+	iftruefwd .door3
+	changeblock 6, 12, $5f ; locked door
+.door3
+	checkevent EVENT_SILPH_CO_5_UNLOCKED_DOOR3
+	iftruefwd .done
+	changeblock 14, 10, $5f ; locked door
+.done
+	endcallback
+
+SilphCo5FDoor1Script:
+	dw EVENT_SILPH_CO_5_UNLOCKED_DOOR1
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 6, 4, $0e
+	setevent EVENT_SILPH_CO_5_UNLOCKED_DOOR1
+	refreshmap
+	end
+
+SilphCo5FDoor2Script:
+	dw EVENT_SILPH_CO_5_UNLOCKED_DOOR2
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 6, 12, $0e
+	setevent EVENT_SILPH_CO_5_UNLOCKED_DOOR2
+	refreshmap
+	end
+
+SilphCo5FDoor3Script:
+	dw EVENT_SILPH_CO_5_UNLOCKED_DOOR3
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 14, 10, $0e
+	setevent EVENT_SILPH_CO_5_UNLOCKED_DOOR3
+	refreshmap
+	end
 
 GenericTrainerSilphCo5FRocket1:
 	generictrainer GRUNTM, MARCO, EVENT_BEAT_SILPH_CO_5F_TRAINER_0, .SeenText, .BeatenText

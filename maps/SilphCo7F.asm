@@ -1,9 +1,10 @@
-; yellow-import: generated sha1 6e22b61473fa86a6c657fa7006447a162e424dea (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 6 item(s); see utils/yellow/README.md
 SilphCo7F_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_SILPHCO7F_RIVAL
+	scene_const SCENE_SILPHCO7F_NOOP
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, SilphCo7FCardKeyDoorsCallback
 
 	def_warp_events
 	warp_event 16,  0, SILPH_CO_8F, 2
@@ -14,19 +15,27 @@ SilphCo7F_MapScriptHeader:
 	warp_event 21, 15, SILPH_CO_5F, 4
 
 	def_coord_events
+	coord_event  3,  2, SCENE_SILPHCO7F_RIVAL, SilphCo7FRivalEncounter1Script
+	coord_event  3,  3, SCENE_SILPHCO7F_RIVAL, SilphCo7FRivalEncounter2Script
 
 	def_bg_events
+	bg_event 10,  6, BGEVENT_IFNOTSET, SilphCo7FDoor1Script
+	bg_event 11,  6, BGEVENT_IFNOTSET, SilphCo7FDoor1Script
+	bg_event 20,  4, BGEVENT_IFNOTSET, SilphCo7FDoor2Script
+	bg_event 21,  4, BGEVENT_IFNOTSET, SilphCo7FDoor2Script
+	bg_event 20, 12, BGEVENT_IFNOTSET, SilphCo7FDoor3Script
+	bg_event 21, 12, BGEVENT_IFNOTSET, SilphCo7FDoor3Script
 
 	def_object_events
-	object_event  1,  5, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo7FSilphWorkerM1HaveThisPokemonText, -1
-	object_event 13, 13, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo7FSilphWorkerM2AfterTheMasterBallText, -1
-	object_event  7, 10, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo7FSilphWorkerM3ItWouldBeBadText, -1
-	object_event 10,  8, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo7FSilphWorkerM4ItsReallyDangerousHereText, -1
+	object_event  1,  5, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo7FSilphWorkerM1Script, -1
+	object_event 13, 13, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo7FSilphWorkerM2AfterTheMasterBallScript, -1
+	object_event  7, 10, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo7FSilphWorkerM3ItWouldBeBadScript, -1
+	object_event 10,  8, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo7FSilphWorkerM4ItsReallyDangerousHereScript, -1
 	object_event 13,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSilphCo7FRocket1, EVENT_TOGGLE_SILPH_CO_7F_1
 	object_event  2, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo7FScientist, EVENT_TOGGLE_SILPH_CO_7F_2
 	object_event 20,  2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo7FRocket2, EVENT_TOGGLE_SILPH_CO_7F_3
 	object_event 19, 14, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSilphCo7FRocket3, EVENT_TOGGLE_SILPH_CO_7F_4
-	object_event  3,  7, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo7FRivalText, EVENT_TOGGLE_SILPH_CO_7F_RIVAL
+	object_event  3,  7, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo7FRivalScript, EVENT_TOGGLE_SILPH_CO_7F_RIVAL
 	itemball_event  1,  9, CALCIUM, 1, EVENT_SILPH_CO_7F_CALCIUM
 	tmhmball_event 24, 11, TM_SWORDS_DANCE, EVENT_SILPH_CO_7F_TM_SWORDS_DANCE
 
@@ -43,7 +52,154 @@ SilphCo7F_MapScriptHeader:
 	const SILPHCO7F_CALCIUM
 	const SILPHCO7F_TM_SWORDS_DANCE
 
-; yellow: SilphCo7F_Script also calls: SilphCo7F_GateCallbackScript
+SilphCo7FRivalScript:
+	jumptextfaceplayer SilphCo7FRivalText
+
+SilphCo7FRivalEncounter1Script:
+	scall SilphCo7FRivalComesUpScript
+	applymovement SILPHCO7F_RIVAL, SilphCo7FRivalUp4Movement
+	scall SilphCo7FRivalBattleScript
+	applymovement SILPHCO7F_RIVAL, SilphCo7FRivalExitRightMovement
+	sjumpfwd SilphCo7FRivalLeavesScript
+
+SilphCo7FRivalEncounter2Script:
+	scall SilphCo7FRivalComesUpScript
+	applymovement SILPHCO7F_RIVAL, SilphCo7FRivalUp3Movement
+	scall SilphCo7FRivalBattleScript
+	applymovement SILPHCO7F_RIVAL, SilphCo7FRivalWalkAroundPlayerMovement
+SilphCo7FRivalLeavesScript:
+	disappear SILPHCO7F_RIVAL
+	setscene SCENE_SILPHCO7F_NOOP
+	playmapmusic
+	end
+
+SilphCo7FRivalComesUpScript:
+	turnobject PLAYER, DOWN
+	playmusic MUSIC_LOOK_RIVAL_RBY
+	showtext SilphCo7FRivalText
+	end
+
+SilphCo7FRivalBattleScript:
+	showtext SilphCo7FRivalWaitedHereText
+	setlasttalked SILPHCO7F_RIVAL
+	winlosstext SilphCo7FRivalDefeatedText, SilphCo7FRivalVictoryText
+	; Yellow: OPP_RIVAL2, wTrainerNo = 4 + wRivalStarter
+	readmem wRivalStarter
+	ifequalfwd 2, .flareon
+	ifequalfwd 3, .vaporeon
+	loadtrainer BLUE_RIVAL2, RIVAL2_SILPH_JOLTEON
+	sjumpfwd .battle
+.flareon
+	loadtrainer BLUE_RIVAL2, RIVAL2_SILPH_FLAREON
+	sjumpfwd .battle
+.vaporeon
+	loadtrainer BLUE_RIVAL2, RIVAL2_SILPH_VAPOREON
+.battle
+	startbattle
+	dontrestartmapmusic
+	reloadmapafterbattle
+	setevent EVENT_BEAT_SILPH_CO_RIVAL
+	turnobject PLAYER, DOWN
+	turnobject SILPHCO7F_RIVAL, UP
+	playmusic MUSIC_LOOK_RIVAL_ALT_START_RBY
+	showtext SilphCo7FRivalGoodLuckToYouText
+	end
+
+SilphCo7FRivalUp4Movement:
+	step_up
+SilphCo7FRivalUp3Movement:
+	step_up
+	step_up
+	step_up
+	step_end
+
+SilphCo7FRivalExitRightMovement:
+	step_right
+	step_right
+	step_end
+
+SilphCo7FRivalWalkAroundPlayerMovement:
+	step_left
+	step_up
+	step_up
+	step_right
+	step_right
+	step_right
+	step_down
+	step_end
+
+SilphCo7FSilphWorkerM1Script:
+	checkevent EVENT_GOT_LAPRAS
+	iffalsefwd .GiveLapras
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo7FSilphWorkerM1SavedText
+	jumptextfaceplayer SilphCo7FSilphWorkerM1IsOurPresidentOkText
+
+.GiveLapras:
+	faceplayer
+	opentext
+	writetext SilphCo7FSilphWorkerM1HaveThisPokemonText
+	givepoke LAPRAS, 15
+	iffalse_endtext
+	setevent EVENT_GOT_LAPRAS
+	jumptext SilphCo7FSilphWorkerM1LaprasDescriptionText
+
+SilphCo7FSilphWorkerM4ItsReallyDangerousHereScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo7FSilphWorkerM4SafeAtLastText
+	jumptextfaceplayer SilphCo7FSilphWorkerM4ItsReallyDangerousHereText
+
+SilphCo7FSilphWorkerM3ItWouldBeBadScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo7FSilphWorkerM3YouChasedOffTeamRocketText
+	jumptextfaceplayer SilphCo7FSilphWorkerM3ItWouldBeBadText
+
+SilphCo7FSilphWorkerM2AfterTheMasterBallScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo7FSilphWorkerM2CancelledMasterBallText
+	jumptextfaceplayer SilphCo7FSilphWorkerM2AfterTheMasterBallText
+
+SilphCo7FCardKeyDoorsCallback:
+	checkevent EVENT_SILPH_CO_7_UNLOCKED_DOOR1
+	iftruefwd .door2
+	changeblock 10, 6, $54 ; locked door
+.door2
+	checkevent EVENT_SILPH_CO_7_UNLOCKED_DOOR2
+	iftruefwd .door3
+	changeblock 20, 4, $54 ; locked door
+.door3
+	checkevent EVENT_SILPH_CO_7_UNLOCKED_DOOR3
+	iftruefwd .done
+	changeblock 20, 12, $54 ; locked door
+.done
+	endcallback
+
+SilphCo7FDoor1Script:
+	dw EVENT_SILPH_CO_7_UNLOCKED_DOOR1
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 10, 6, $0e
+	setevent EVENT_SILPH_CO_7_UNLOCKED_DOOR1
+	refreshmap
+	end
+
+SilphCo7FDoor2Script:
+	dw EVENT_SILPH_CO_7_UNLOCKED_DOOR2
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 20, 4, $0e
+	setevent EVENT_SILPH_CO_7_UNLOCKED_DOOR2
+	refreshmap
+	end
+
+SilphCo7FDoor3Script:
+	dw EVENT_SILPH_CO_7_UNLOCKED_DOOR3
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 20, 12, $0e
+	setevent EVENT_SILPH_CO_7_UNLOCKED_DOOR3
+	refreshmap
+	end
 
 GenericTrainerSilphCo7FRocket1:
 	generictrainer GRUNTM, OTTO, EVENT_BEAT_SILPH_CO_7F_TRAINER_0, .SeenText, .BeatenText
@@ -225,7 +381,7 @@ SilphCo7FRivalDefeatedText:
 	text "Oh-oh!"
 	line "So, you are ready"
 	cont "for Boss Rocket!"
-	prompt
+	done
 
 SilphCo7FRivalVictoryText:
 	text "<RIVAL>: How can"
@@ -234,7 +390,7 @@ SilphCo7FRivalVictoryText:
 	para "You're not good"
 	line "enough to play"
 	cont "with us big boys!"
-	prompt
+	done
 
 SilphCo7FRivalGoodLuckToYouText:
 	text "Well, <PLAYER>!"

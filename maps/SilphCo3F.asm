@@ -1,9 +1,8 @@
-; yellow-import: generated sha1 4f50fc0198f4fb7eb63a49ed14b5394247835a45 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 SilphCo3F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, SilphCo3FCardKeyDoorsCallback
 
 	def_warp_events
 	warp_event 26,  0, SILPH_CO_2F, 2
@@ -20,9 +19,13 @@ SilphCo3F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event  9,  8, BGEVENT_IFNOTSET, SilphCo3FDoor1Script
+	bg_event  9,  9, BGEVENT_IFNOTSET, SilphCo3FDoor1Script
+	bg_event 17,  8, BGEVENT_IFNOTSET, SilphCo3FDoor2Script
+	bg_event 17,  9, BGEVENT_IFNOTSET, SilphCo3FDoor2Script
 
 	def_object_events
-	object_event 24,  8, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FSilphWorkerMWhatShouldIDoText, -1
+	object_event 24,  8, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo3FSilphWorkerMWhatShouldIDoScript, -1
 	object_event 20,  7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSilphCo3FRocket, EVENT_TOGGLE_SILPH_CO_3F_1
 	object_event  7,  9, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo3FScientist, EVENT_TOGGLE_SILPH_CO_3F_2
 	itemball_event  8,  5, HYPER_POTION, 1, EVENT_SILPH_CO_3F_HYPER_POTION
@@ -33,7 +36,39 @@ SilphCo3F_MapScriptHeader:
 	const SILPHCO3F_SCIENTIST
 	const SILPHCO3F_HYPER_POTION
 
-; yellow: SilphCo3F_Script also calls: SilphCo3FGateCallbackScript
+SilphCo3FSilphWorkerMWhatShouldIDoScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo3FSilphWorkerMYouSavedUsText
+	jumptextfaceplayer SilphCo3FSilphWorkerMWhatShouldIDoText
+
+SilphCo3FCardKeyDoorsCallback:
+	checkevent EVENT_SILPH_CO_3_UNLOCKED_DOOR1
+	iftruefwd .door2
+	changeblock 8, 8, $5f ; locked door
+.door2
+	checkevent EVENT_SILPH_CO_3_UNLOCKED_DOOR2
+	iftruefwd .done
+	changeblock 16, 8, $5f ; locked door
+.done
+	endcallback
+
+SilphCo3FDoor1Script:
+	dw EVENT_SILPH_CO_3_UNLOCKED_DOOR1
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 8, 8, $0e
+	setevent EVENT_SILPH_CO_3_UNLOCKED_DOOR1
+	refreshmap
+	end
+
+SilphCo3FDoor2Script:
+	dw EVENT_SILPH_CO_3_UNLOCKED_DOOR2
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 16, 8, $0e
+	setevent EVENT_SILPH_CO_3_UNLOCKED_DOOR2
+	refreshmap
+	end
 
 GenericTrainerSilphCo3FRocket:
 	generictrainer GRUNTM, KIRK, EVENT_BEAT_SILPH_CO_3F_TRAINER_0, .SeenText, .BeatenText

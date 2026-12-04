@@ -24,6 +24,8 @@ DEF NPCTRADE_STRUCT_LENGTH EQU _RS
 	const NPC_TRADE_JACQUES ; 6
 	const NPC_TRADE_HARI    ; 7
 	const NPC_TRADE_JEEVES  ; 8
+	const NPC_TRADE_GURIO   ; 9 (Yellow TRADE_FOR_GURIO, Route 11 gate)
+	const NPC_TRADE_SPIKE   ; 10 (Yellow TRADE_FOR_SPIKE, Route 18 gate)
 DEF NUM_NPC_TRADES EQU const_value
 
 ; trade gender limits

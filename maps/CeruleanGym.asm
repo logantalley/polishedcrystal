@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 23a2d702648e21a982525df11c2aff8ec2109635 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 5 item(s); see utils/yellow/README.md
 CeruleanGym_MapScriptHeader:
 	def_scene_scripts
 
@@ -12,14 +10,14 @@ CeruleanGym_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  3, 11, BGEVENT_READ, CeruleanGymHiddenGymStatuesScript
-	bg_event  6, 11, BGEVENT_READ, CeruleanGymHiddenGymStatues_2Script
+	bg_event  3, 11, BGEVENT_READ, CeruleanGymStatue
+	bg_event  6, 11, BGEVENT_READ, CeruleanGymStatue
 
 	def_object_events
 	object_event  4,  2, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanGymMistyScript, -1 ; trainer MISTY, 1
 	object_event  2,  3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerCeruleanGymCooltrainerF, -1
 	object_event  8,  7, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerCeruleanGymSwimmer, -1
-	object_event  7, 10, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeruleanGymGymGuideChampInMakingText, -1
+	object_event  7, 10, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanGymGymGuideScript, -1
 
 	object_const_def
 	const CERULEANGYM_MISTY
@@ -30,8 +28,35 @@ CeruleanGym_MapScriptHeader:
 ; yellow: CeruleanGym_Script also calls: .LoadNames
 
 CeruleanGymMistyScript:
-; TODO(yellow): scripted in Yellow (CeruleanGymMistyText): checks EVENT_BEAT_MISTY; checks EVENT_GOT_TM11; call CeruleanGymReceiveTM11; call DisableWaitingAfterTextDisplay; text .TM11ExplanationText; text .PreBattleText; text CeruleanGymMistyReceivedCascadeBadgeText; call SaveE…
-	jumptext CeruleanGymMistyPreBattleText
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_MISTY
+	iftruefwd .FightDone
+	writetext CeruleanGymMistyPreBattleText
+	waitbutton
+	closetext
+	winlosstext CeruleanGymMistyReceivedCascadeBadgeText, 0
+	loadtrainer MISTY, 1
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_MISTY
+	setevent EVENT_BEAT_CERULEAN_GYM_TRAINER_0
+	setevent EVENT_BEAT_CERULEAN_GYM_TRAINER_1
+	opentext
+	givebadge CASCADEBADGE
+.FightDone:
+	checkevent EVENT_GOT_TM11
+	iftrue_jumpopenedtext CeruleanGymMistyTM11ExplanationText
+	writetext CeruleanGymMistyCascadeBadgeInfoText
+	promptbutton
+	verbosegivetmhm TM_WATER_PULSE ; Yellow: TM11 Bubblebeam
+	setevent EVENT_GOT_TM11
+	endtext
+
+CeruleanGymGymGuideScript:
+	checkevent EVENT_BEAT_MISTY
+	iftrue_jumptextfaceplayer CeruleanGymGymGuideBeatMistyText
+	jumptextfaceplayer CeruleanGymGymGuideChampInMakingText
 
 GenericTrainerCeruleanGymCooltrainerF:
 	generictrainer JR_TRAINER_F, CRISSY, EVENT_BEAT_CERULEAN_GYM_TRAINER_0, .SeenText, .BeatenText
@@ -76,13 +101,13 @@ GenericTrainerCeruleanGymSwimmer:
 	line "can't be!"
 	done
 
-CeruleanGymHiddenGymStatuesScript:
-; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
-	end
-
-CeruleanGymHiddenGymStatues_2Script:
-; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
-	end
+CeruleanGymStatue:
+	gettrainername MISTY, 1, STRING_BUFFER_4
+	checkflag ENGINE_CASCADEBADGE
+	iftruefwd .Beaten
+	jumpstd gymstatue1
+.Beaten:
+	jumpstd gymstatue2
 
 CeruleanGymMistyPreBattleText:
 	text "Hi, you're a new"
@@ -124,8 +149,8 @@ CeruleanGymGymGuideChampInMakingText:
 	done
 
 CeruleanGymMistyTM11ExplanationText:
-	text "TM11 teaches"
-	line "Bubblebeam!"
+	text "TM63 teaches"
+	line "Water Pulse!"
 
 	para "Use it on an"
 	line "aquatic #mon!"
@@ -151,16 +176,6 @@ CeruleanGymMistyCascadeBadgeInfoText:
 	line "my favorite TM!"
 	done
 
-CeruleanGymMistyReceivedTM11Text:
-	text "<PLAYER> received"
-	line "TM11!@"
-	text_end
-
-CeruleanGymMistyTM11NoRoomText:
-	text "You better make"
-	line "room for this!"
-	done
-
 CeruleanGymMistyReceivedCascadeBadgeText:
 	text "I can't"
 	line "believe I lost!"
@@ -170,7 +185,7 @@ CeruleanGymMistyReceivedCascadeBadgeText:
 	para "You can have the"
 	line "Cascadebadge to"
 	cont "show you beat me!"
-	prompt
+	done
 
 CeruleanGymGymGuideBeatMistyText:
 	text "You beat Misty!"

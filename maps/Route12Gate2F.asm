@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 7581945661b26938307e75ee0bb93b50e0b3549b (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 Route12Gate2F_MapScriptHeader:
 	def_scene_scripts
 
@@ -11,24 +9,30 @@ Route12Gate2F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  2, BGEVENT_READ, Route12Gate2FLeftBinocularsScript
-	bg_event  6,  2, BGEVENT_READ, Route12Gate2FRightBinocularsScript
+	bg_event  1,  2, BGEVENT_UP, Route12Gate2FLeftBinocularsScript
+	bg_event  6,  2, BGEVENT_UP, Route12Gate2FRightBinocularsScript
 
 	def_object_events
-	object_event  3,  4, SPRITE_PICNICKER, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route12Gate2FBrunetteGirlYouCanHaveThisText, -1
+	object_event  3,  4, SPRITE_PICNICKER, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route12Gate2FBrunetteGirlScript, -1
 
 	object_const_def
 	const ROUTE12GATE2F_BRUNETTE_GIRL
 
-; yellow: Route12Gate2F_Script also calls: DisableAutoTextBoxDrawing
-
 Route12Gate2FLeftBinocularsScript:
-; TODO(yellow): scripted in Yellow (Route12Gate2FLeftBinocularsText): text .Text; jp GateUpstairsScript_PrintIfFacingUp; text _Route12Gate2FLeftBinocularsText
 	jumptext Route12Gate2FLeftBinocularsText
 
 Route12Gate2FRightBinocularsScript:
-; TODO(yellow): scripted in Yellow (Route12Gate2FRightBinocularsText): text .Text; jp GateUpstairsScript_PrintIfFacingUp; text _Route12Gate2FRightBinocularsText
 	jumptext Route12Gate2FRightBinocularsText
+
+Route12Gate2FBrunetteGirlScript:
+	checkevent EVENT_GOT_TM39
+	iftrue_jumptextfaceplayer Route12Gate2FBrunetteGirlTM39ExplanationText
+	faceplayer
+	opentext
+	writetext Route12Gate2FBrunetteGirlYouCanHaveThisText
+	verbosegivetmhm TM_SWIFT
+	setevent EVENT_GOT_TM39
+	endtext
 
 Route12Gate2FBrunetteGirlYouCanHaveThisText:
 	text "My #mon's"
@@ -54,11 +58,6 @@ Route12Gate2FRightBinocularsText:
 	para "It's #mon Tower!"
 	done
 
-Route12Gate2FBrunetteGirlReceivedTM39Text:
-	text "<PLAYER> received"
-	line "TM39!@"
-	text_end
-
 Route12Gate2FBrunetteGirlTM39ExplanationText:
 	text "TM39 is a move"
 	line "called Swift."
@@ -67,9 +66,4 @@ Route12Gate2FBrunetteGirlTM39ExplanationText:
 	line "so use it during"
 	cont "battles you can't"
 	cont "afford to lose."
-	done
-
-Route12Gate2FBrunetteGirlTM39NoRoomText:
-	text "You don't have"
-	line "room for this."
 	done

@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 6a3e71ef87a905b7ae584d56504f809d708e122d (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 SSAnneKitchen_MapScriptHeader:
 	def_scene_scripts
 
@@ -22,7 +20,7 @@ SSAnneKitchen_MapScriptHeader:
 	object_event 13,  6, SPRITE_BAKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SSAnneKitchenCook4Text, -1
 	object_event 13,  8, SPRITE_BAKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SSAnneKitchenCook5Text, -1
 	object_event 13, 10, SPRITE_BAKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SSAnneKitchenCook6Text, -1
-	object_event 11, 13, SPRITE_BAKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SSAnneKitchenCook7MainCourseIsText, -1
+	object_event 11, 13, SPRITE_BAKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SSAnneKitchenCook7Script, -1
 
 	object_const_def
 	const SSANNEKITCHEN_COOK1
@@ -74,12 +72,28 @@ SSAnneKitchenCook6Text:
 	cont "Snivel..."
 	done
 
+SSAnneKitchenCook7Script:
+	faceplayer
+	opentext
+	writetext SSAnneKitchenCook7MainCourseIsText
+	promptbutton
+	random 4
+	ifequalfwd 2, .eels
+	ifequalfwd 3, .beef
+	jumpopenedtext SSAnneKitchenCook7SalmonDuSaladText
+
+.eels
+	jumpopenedtext SSAnneKitchenCook7EelsAuBarbecueText
+
+.beef
+	jumpopenedtext SSAnneKitchenCook7PrimeBeefSteakText
+
 SSAnneKitchenCook7MainCourseIsText:
 	text "Er-hem! Indeed I"
 	line "am le Chef!"
 
 	para "Le main course is"
-	prompt
+	done
 
 SSAnneKitchenCook7SalmonDuSaladText:
 	text "Salade de Salmon!"

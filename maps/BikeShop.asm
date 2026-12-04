@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 50970167fa0a899c1b82a08d17e6285ef6fb5b1e (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 8 item(s); see utils/yellow/README.md
 BikeShop_MapScriptHeader:
 	def_scene_scripts
 
@@ -12,50 +10,70 @@ BikeShop_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  0, BGEVENT_READ, BikeShopHiddenPrintNewBikeTextScript
-	bg_event  2,  1, BGEVENT_READ, BikeShopHiddenPrintNewBikeText_2Script
-	bg_event  1,  2, BGEVENT_READ, BikeShopHiddenPrintNewBikeText_3Script
-	bg_event  3,  2, BGEVENT_READ, BikeShopHiddenPrintNewBikeText_4Script
-	bg_event  0,  4, BGEVENT_READ, BikeShopHiddenPrintNewBikeText_5Script
-	bg_event  1,  5, BGEVENT_READ, BikeShopHiddenPrintNewBikeText_6Script
+	bg_event  1,  0, BGEVENT_JUMPTEXT, BikeShopNewBicycleText
+	bg_event  2,  1, BGEVENT_JUMPTEXT, BikeShopNewBicycleText
+	bg_event  1,  2, BGEVENT_JUMPTEXT, BikeShopNewBicycleText
+	bg_event  3,  2, BGEVENT_JUMPTEXT, BikeShopNewBicycleText
+	bg_event  0,  4, BGEVENT_JUMPTEXT, BikeShopNewBicycleText
+	bg_event  1,  5, BGEVENT_JUMPTEXT, BikeShopNewBicycleText
 
 	def_object_events
-	object_event  6,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, BikeShopClerkTodoText, -1
+	object_event  6,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BikeShopClerkScript, -1
 	object_event  5,  6, SPRITE_MATRON, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, BikeShopMiddleAgedWomanText, -1
-	object_event  1,  3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, BikeShopYoungsterTheseBikesAreExpensiveText, -1
+	object_event  1,  3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BikeShopYoungsterScript, -1
 
 	object_const_def
 	const BIKESHOP_CLERK
 	const BIKESHOP_MIDDLE_AGED_WOMAN
 	const BIKESHOP_YOUNGSTER
 
-BikeShopHiddenPrintNewBikeTextScript:
-; TODO(yellow): hidden event PrintNewBikeText, ANY_FACING
-	end
+BikeShopClerkScript:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_BICYCLE
+	iftrue_jumpopenedtext BikeShopClerkHowDoYouLikeYourBicycleText
+	checkkeyitem BIKE_VOUCHER
+	iftruefwd .Voucher
+	writetext BikeShopClerkWelcomeText
+	loadmenu .MenuHeader
+	writetext BikeShopClerkDoYouLikeItText
+	verticalmenu
+	closewindow
+	ifnotequal 1, .Cancel
+	writetext BikeShopCantAffordText
+.Cancel:
+	jumpopenedtext BikeShopComeAgainText
 
-BikeShopHiddenPrintNewBikeText_2Script:
-; TODO(yellow): hidden event PrintNewBikeText, ANY_FACING
-	end
+.Voucher:
+	writetext BikeShopClerkOhThatsAVoucherText
+	takekeyitem BIKE_VOUCHER
+	givekeyitem BICYCLE
+	setevent EVENT_GOT_BICYCLE
+	writetext BikeShopExchangedVoucherText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	waitendtext
 
-BikeShopHiddenPrintNewBikeText_3Script:
-; TODO(yellow): hidden event PrintNewBikeText, ANY_FACING
-	end
+.MenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 0, 15, 5
+	dw .MenuData
+	db 1 ; default option
 
-BikeShopHiddenPrintNewBikeText_4Script:
-; TODO(yellow): hidden event PrintNewBikeText, ANY_FACING
-	end
+.MenuData:
+	db STATICMENU_CURSOR
+	db 2 ; items
+	db "Bicycle ¥1000000@"
+	db "Cancel@"
 
-BikeShopHiddenPrintNewBikeText_5Script:
-; TODO(yellow): hidden event PrintNewBikeText, ANY_FACING
-	end
+BikeShopYoungsterScript:
+	checkevent EVENT_GOT_BICYCLE
+	iftrue_jumptextfaceplayer BikeShopYoungsterCoolBikeText
+	jumptextfaceplayer BikeShopYoungsterTheseBikesAreExpensiveText
 
-BikeShopHiddenPrintNewBikeText_6Script:
-; TODO(yellow): hidden event PrintNewBikeText, ANY_FACING
-	end
-
-BikeShopClerkTodoText:
-	; TODO(yellow): placeholder; checks EVENT_GOT_BICYCLE; text BikeShopClerkHowDoYouLikeYourBicycleText; jp .Done; checks bag for ?; text BikeShopClerkOhThatsAVoucherText; gives BICYCLE, 1; farcall RemoveItemByID; sets EVENT_GOT_BICYCLE; text BikeShop…
-	text "…"
+BikeShopNewBicycleText:
+	text "A shiny new"
+	line "Bicycle!"
 	done
 
 BikeShopMiddleAgedWomanText:
@@ -69,7 +87,7 @@ BikeShopMiddleAgedWomanText:
 	done
 
 BikeShopYoungsterTheseBikesAreExpensiveText:
-	text "These BIKEs are"
+	text "These Bikes are"
 	line "cool, but they're"
 	cont "way expensive!"
 	done

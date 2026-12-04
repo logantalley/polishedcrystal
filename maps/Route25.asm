@@ -1,9 +1,9 @@
-; yellow-import: generated sha1 86478b352743a7704672d4e5fcf12707fff711e4 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route25_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, Route25ToggleBillsCallback
+	callback MAPCALLBACK_TILES, Route25CutTreeCallback
 
 	def_warp_events
 	warp_event 45,  3, BILLS_HOUSE, 1
@@ -26,6 +26,7 @@ Route25_MapScriptHeader:
 	object_event 23,  9, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute25Hiker2, -1
 	object_event 13,  7, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute25Hiker3, -1
 	tmhmball_event 22,  2, TM_DRAIN_PUNCH, EVENT_ROUTE_25_TM_DRAIN_PUNCH
+	cuttree_event 26,  3, -1
 
 	object_const_def
 	const ROUTE25_YOUNGSTER1
@@ -38,6 +39,31 @@ Route25_MapScriptHeader:
 	const ROUTE25_HIKER2
 	const ROUTE25_HIKER3
 	const ROUTE25_TM_SEISMIC_TOSS
+	const ROUTE25_CUT_TREE
+
+Route25ToggleBillsCallback:
+	checkevent EVENT_LEFT_BILLS_HOUSE_AFTER_HELPING
+	iftruefwd .done
+	checkevent EVENT_MET_BILL_2
+	iftruefwd .met_bill
+	clearevent EVENT_BILL_SAID_USE_CELL_SEPARATOR
+	clearevent EVENT_TOGGLE_BILL_POKEMON
+	endcallback
+
+.met_bill
+	checkevent EVENT_GOT_SS_TICKET
+	iffalsefwd .done
+	setevent EVENT_LEFT_BILLS_HOUSE_AFTER_HELPING
+	setevent EVENT_TOGGLE_NUGGET_BRIDGE_GUY
+	setevent EVENT_TOGGLE_BILL_1
+	clearevent EVENT_TOGGLE_BILL_2
+.done
+	endcallback
+
+Route25CutTreeCallback:
+	; Yellow swaps the cut tree's block; PC uses a cut tree object on the cut block
+	changeblock 26, 2, $6e
+	endcallback
 
 ; yellow: Route25_Script also calls: Route25ToggleBillsScript
 
