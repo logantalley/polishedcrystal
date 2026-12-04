@@ -95,8 +95,9 @@ PokemonFanClubChairmanScript:
 	jumpopenedtext PokemonFanClubExplainBikeVoucherText
 
 .photo
-	; Yellow prints a photo of a party #mon on the Game Boy Printer.
-	; TODO(yellow): Game Boy Printer photo (PrintFanClubPortrait)
+	; Yellow prints a photo of a party #mon on the Game Boy Printer
+	; (PrintFanClubPortrait). Won't fix: this port has no printer support;
+	; a Yes gets Yellow's "won't print this now" line.
 	writetext FanClubChairPrintText1
 	yesorno
 	iffalse_jumpopenedtext FanClubChairPrintText2
