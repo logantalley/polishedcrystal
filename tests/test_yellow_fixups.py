@@ -232,3 +232,23 @@ def test_ss_anne_snorlax_gentleman_shows_dex(emu):
     assert seen(), 'Snorlax not marked seen (no Pokédex entry)'
     mash(emu, button='b', n=10, until=lambda: not emu['wScriptRunning'])
     assert not emu.crashes
+
+
+FLAREON = 136
+
+
+def test_bills_pc_pokemon_list(emu):
+    emu.restore(emu.party)
+    set_event(emu, 'EVENT_LEFT_BILLS_HOUSE_AFTER_HELPING')
+    state = emu.snapshot()
+    enter(emu, 'BILLS_HOUSE', 1, 5, state=state)
+    emu.press('up', hold=2, after=12)
+    b, a = emu.sym['wPokedexSeen']
+    seen = lambda: emu.m[b, a + (FLAREON - 1) // 8] >> ((FLAREON - 1) % 8) & 1
+    for k in ('a', 'a', 'down', 'a'):
+        emu.press(k, hold=6, after=50)
+    emu.wait(120)
+    assert seen(), 'no Flareon Pokédex entry from Bill\'s PC'
+    mash(emu, button='b', n=10, until=lambda: not emu['wScriptRunning'])
+    assert not emu['wScriptRunning']
+    assert not emu.crashes
