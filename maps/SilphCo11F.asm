@@ -4,6 +4,7 @@ SilphCo11F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, SilphCo11FCardKeyDoorsCallback
 
 	def_warp_events
 	warp_event  9,  0, SILPH_CO_10F, 2
@@ -14,6 +15,8 @@ SilphCo11F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event  6, 13, BGEVENT_IFNOTSET, SilphCo11FDoor1Script
+	bg_event  7, 13, BGEVENT_IFNOTSET, SilphCo11FDoor1Script
 	bg_event 10, 12, BGEVENT_JUMPSTD, pcscript
 
 	def_object_events
@@ -31,6 +34,22 @@ SilphCo11F_MapScriptHeader:
 	const SILPHCO11F_JAMES
 	const SILPHCO11F_ROCKET
 	const SILPHCO11F_JESSIE
+
+SilphCo11FCardKeyDoorsCallback:
+	checkevent EVENT_SILPH_CO_11_UNLOCKED_DOOR
+	iftruefwd .done
+	changeblock 6, 12, $20 ; locked door
+.done
+	endcallback
+
+SilphCo11FDoor1Script:
+	dw EVENT_SILPH_CO_11_UNLOCKED_DOOR
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 6, 12, $03
+	setevent EVENT_SILPH_CO_11_UNLOCKED_DOOR
+	refreshmap
+	end
 
 ; yellow: SilphCo11F_Script also calls: SilphCo11FGateCallbackScript
 

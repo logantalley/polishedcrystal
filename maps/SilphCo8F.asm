@@ -4,6 +4,7 @@ SilphCo8F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, SilphCo8FCardKeyDoorsCallback
 
 	def_warp_events
 	warp_event 16,  0, SILPH_CO_9F, 2
@@ -17,6 +18,8 @@ SilphCo8F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event  7,  8, BGEVENT_IFNOTSET, SilphCo8FDoor1Script
+	bg_event  7,  9, BGEVENT_IFNOTSET, SilphCo8FDoor1Script
 
 	def_object_events
 	object_event  4,  2, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo8FSilphWorkerMSilphIsFinishedText, -1
@@ -29,6 +32,22 @@ SilphCo8F_MapScriptHeader:
 	const SILPHCO8F_ROCKET1
 	const SILPHCO8F_SCIENTIST
 	const SILPHCO8F_ROCKET2
+
+SilphCo8FCardKeyDoorsCallback:
+	checkevent EVENT_SILPH_CO_8_UNLOCKED_DOOR
+	iftruefwd .done
+	changeblock 6, 8, $5f ; locked door
+.done
+	endcallback
+
+SilphCo8FDoor1Script:
+	dw EVENT_SILPH_CO_8_UNLOCKED_DOOR
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 6, 8, $0e
+	setevent EVENT_SILPH_CO_8_UNLOCKED_DOOR
+	refreshmap
+	end
 
 ; yellow: SilphCo8F_Script also calls: SilphCo8FGateCallbackScript
 

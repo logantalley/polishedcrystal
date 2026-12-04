@@ -4,6 +4,7 @@ SilphCo6F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, SilphCo6FCardKeyDoorsCallback
 
 	def_warp_events
 	warp_event 16,  0, SILPH_CO_7F, 2
@@ -15,6 +16,8 @@ SilphCo6F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event  5, 12, BGEVENT_IFNOTSET, SilphCo6FDoor1Script
+	bg_event  5, 13, BGEVENT_IFNOTSET, SilphCo6FDoor1Script
 
 	def_object_events
 	object_event 10,  6, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo6FSilphWorkerM1TookOverTheBuildingText, -1
@@ -39,6 +42,22 @@ SilphCo6F_MapScriptHeader:
 	const SILPHCO6F_ROCKET2
 	const SILPHCO6F_HP_UP
 	const SILPHCO6F_X_ACCURACY
+
+SilphCo6FCardKeyDoorsCallback:
+	checkevent EVENT_SILPH_CO_6_UNLOCKED_DOOR
+	iftruefwd .done
+	changeblock 4, 12, $5f ; locked door
+.done
+	endcallback
+
+SilphCo6FDoor1Script:
+	dw EVENT_SILPH_CO_6_UNLOCKED_DOOR
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 4, 12, $0e
+	setevent EVENT_SILPH_CO_6_UNLOCKED_DOOR
+	refreshmap
+	end
 
 ; yellow: SilphCo6F_Script also calls: SilphCo6F_GateCallbackScript
 

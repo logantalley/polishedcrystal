@@ -4,6 +4,7 @@ SilphCo5F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, SilphCo5FCardKeyDoorsCallback
 
 	def_warp_events
 	warp_event 24,  0, SILPH_CO_6F, 2
@@ -17,6 +18,12 @@ SilphCo5F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event  7,  4, BGEVENT_IFNOTSET, SilphCo5FDoor1Script
+	bg_event  7,  5, BGEVENT_IFNOTSET, SilphCo5FDoor1Script
+	bg_event  7, 12, BGEVENT_IFNOTSET, SilphCo5FDoor2Script
+	bg_event  7, 13, BGEVENT_IFNOTSET, SilphCo5FDoor2Script
+	bg_event 15, 10, BGEVENT_IFNOTSET, SilphCo5FDoor3Script
+	bg_event 15, 11, BGEVENT_IFNOTSET, SilphCo5FDoor3Script
 	bg_event 12,  3, BGEVENT_ITEM + ELIXIR, EVENT_SILPH_CO_5F_HIDDEN_ELIXIR
 
 	def_object_events
@@ -44,6 +51,48 @@ SilphCo5F_MapScriptHeader:
 	const SILPHCO5F_POKEMON_REPORT1
 	const SILPHCO5F_POKEMON_REPORT2
 	const SILPHCO5F_POKEMON_REPORT3
+
+SilphCo5FCardKeyDoorsCallback:
+	checkevent EVENT_SILPH_CO_5_UNLOCKED_DOOR1
+	iftruefwd .door2
+	changeblock 6, 4, $5f ; locked door
+.door2
+	checkevent EVENT_SILPH_CO_5_UNLOCKED_DOOR2
+	iftruefwd .door3
+	changeblock 6, 12, $5f ; locked door
+.door3
+	checkevent EVENT_SILPH_CO_5_UNLOCKED_DOOR3
+	iftruefwd .done
+	changeblock 14, 10, $5f ; locked door
+.done
+	endcallback
+
+SilphCo5FDoor1Script:
+	dw EVENT_SILPH_CO_5_UNLOCKED_DOOR1
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 6, 4, $0e
+	setevent EVENT_SILPH_CO_5_UNLOCKED_DOOR1
+	refreshmap
+	end
+
+SilphCo5FDoor2Script:
+	dw EVENT_SILPH_CO_5_UNLOCKED_DOOR2
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 6, 12, $0e
+	setevent EVENT_SILPH_CO_5_UNLOCKED_DOOR2
+	refreshmap
+	end
+
+SilphCo5FDoor3Script:
+	dw EVENT_SILPH_CO_5_UNLOCKED_DOOR3
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 14, 10, $0e
+	setevent EVENT_SILPH_CO_5_UNLOCKED_DOOR3
+	refreshmap
+	end
 
 ; yellow: SilphCo5F_Script also calls: SilphCo5FGateCallbackScript
 

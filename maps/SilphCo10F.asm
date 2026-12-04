@@ -4,6 +4,7 @@ SilphCo10F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, SilphCo10FCardKeyDoorsCallback
 
 	def_warp_events
 	warp_event  8,  0, SILPH_CO_9F, 1
@@ -16,6 +17,8 @@ SilphCo10F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event 10,  8, BGEVENT_IFNOTSET, SilphCo10FDoor1Script
+	bg_event 11,  8, BGEVENT_IFNOTSET, SilphCo10FDoor1Script
 
 	def_object_events
 	object_event  1,  9, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo10FRocket, EVENT_TOGGLE_SILPH_CO_10F_1
@@ -32,6 +35,22 @@ SilphCo10F_MapScriptHeader:
 	const SILPHCO10F_TM_EARTHQUAKE
 	const SILPHCO10F_RARE_CANDY
 	const SILPHCO10F_CARBOS
+
+SilphCo10FCardKeyDoorsCallback:
+	checkevent EVENT_SILPH_CO_10_UNLOCKED_DOOR
+	iftruefwd .done
+	changeblock 10, 8, $54 ; locked door
+.done
+	endcallback
+
+SilphCo10FDoor1Script:
+	dw EVENT_SILPH_CO_10_UNLOCKED_DOOR
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 10, 8, $0e
+	setevent EVENT_SILPH_CO_10_UNLOCKED_DOOR
+	refreshmap
+	end
 
 ; yellow: SilphCo10F_Script also calls: SilphCo10FGateCallbackScript
 

@@ -4,6 +4,7 @@ SilphCo3F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, SilphCo3FCardKeyDoorsCallback
 
 	def_warp_events
 	warp_event 26,  0, SILPH_CO_2F, 2
@@ -20,6 +21,10 @@ SilphCo3F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event  9,  8, BGEVENT_IFNOTSET, SilphCo3FDoor1Script
+	bg_event  9,  9, BGEVENT_IFNOTSET, SilphCo3FDoor1Script
+	bg_event 17,  8, BGEVENT_IFNOTSET, SilphCo3FDoor2Script
+	bg_event 17,  9, BGEVENT_IFNOTSET, SilphCo3FDoor2Script
 
 	def_object_events
 	object_event 24,  8, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FSilphWorkerMWhatShouldIDoText, -1
@@ -32,6 +37,35 @@ SilphCo3F_MapScriptHeader:
 	const SILPHCO3F_ROCKET
 	const SILPHCO3F_SCIENTIST
 	const SILPHCO3F_HYPER_POTION
+
+SilphCo3FCardKeyDoorsCallback:
+	checkevent EVENT_SILPH_CO_3_UNLOCKED_DOOR1
+	iftruefwd .door2
+	changeblock 8, 8, $5f ; locked door
+.door2
+	checkevent EVENT_SILPH_CO_3_UNLOCKED_DOOR2
+	iftruefwd .done
+	changeblock 16, 8, $5f ; locked door
+.done
+	endcallback
+
+SilphCo3FDoor1Script:
+	dw EVENT_SILPH_CO_3_UNLOCKED_DOOR1
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 8, 8, $0e
+	setevent EVENT_SILPH_CO_3_UNLOCKED_DOOR1
+	refreshmap
+	end
+
+SilphCo3FDoor2Script:
+	dw EVENT_SILPH_CO_3_UNLOCKED_DOOR2
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 16, 8, $0e
+	setevent EVENT_SILPH_CO_3_UNLOCKED_DOOR2
+	refreshmap
+	end
 
 ; yellow: SilphCo3F_Script also calls: SilphCo3FGateCallbackScript
 

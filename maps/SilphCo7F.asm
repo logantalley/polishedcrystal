@@ -4,6 +4,7 @@ SilphCo7F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, SilphCo7FCardKeyDoorsCallback
 
 	def_warp_events
 	warp_event 16,  0, SILPH_CO_8F, 2
@@ -16,6 +17,12 @@ SilphCo7F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event 10,  6, BGEVENT_IFNOTSET, SilphCo7FDoor1Script
+	bg_event 11,  6, BGEVENT_IFNOTSET, SilphCo7FDoor1Script
+	bg_event 20,  4, BGEVENT_IFNOTSET, SilphCo7FDoor2Script
+	bg_event 21,  4, BGEVENT_IFNOTSET, SilphCo7FDoor2Script
+	bg_event 20, 12, BGEVENT_IFNOTSET, SilphCo7FDoor3Script
+	bg_event 21, 12, BGEVENT_IFNOTSET, SilphCo7FDoor3Script
 
 	def_object_events
 	object_event  1,  5, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo7FSilphWorkerM1HaveThisPokemonText, -1
@@ -42,6 +49,48 @@ SilphCo7F_MapScriptHeader:
 	const SILPHCO7F_RIVAL
 	const SILPHCO7F_CALCIUM
 	const SILPHCO7F_TM_SWORDS_DANCE
+
+SilphCo7FCardKeyDoorsCallback:
+	checkevent EVENT_SILPH_CO_7_UNLOCKED_DOOR1
+	iftruefwd .door2
+	changeblock 10, 6, $54 ; locked door
+.door2
+	checkevent EVENT_SILPH_CO_7_UNLOCKED_DOOR2
+	iftruefwd .door3
+	changeblock 20, 4, $54 ; locked door
+.door3
+	checkevent EVENT_SILPH_CO_7_UNLOCKED_DOOR3
+	iftruefwd .done
+	changeblock 20, 12, $54 ; locked door
+.done
+	endcallback
+
+SilphCo7FDoor1Script:
+	dw EVENT_SILPH_CO_7_UNLOCKED_DOOR1
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 10, 6, $0e
+	setevent EVENT_SILPH_CO_7_UNLOCKED_DOOR1
+	refreshmap
+	end
+
+SilphCo7FDoor2Script:
+	dw EVENT_SILPH_CO_7_UNLOCKED_DOOR2
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 20, 4, $0e
+	setevent EVENT_SILPH_CO_7_UNLOCKED_DOOR2
+	refreshmap
+	end
+
+SilphCo7FDoor3Script:
+	dw EVENT_SILPH_CO_7_UNLOCKED_DOOR3
+	farscall CardKeyDoorScript
+	iffalse DoNothingScript
+	changeblock 20, 12, $0e
+	setevent EVENT_SILPH_CO_7_UNLOCKED_DOOR3
+	refreshmap
+	end
 
 ; yellow: SilphCo7F_Script also calls: SilphCo7F_GateCallbackScript
 
