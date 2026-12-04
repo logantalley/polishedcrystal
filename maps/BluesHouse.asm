@@ -1,9 +1,8 @@
-; yellow-import: generated sha1 7a1352e9058705724d6a6f74fdab008100c8a599 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 BluesHouse_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, BluesHouseEnteredCallback
 
 	def_warp_events
 	warp_event  2,  7, PALLET_TOWN, 2
@@ -17,7 +16,7 @@ BluesHouse_MapScriptHeader:
 	bg_event  7,  1, BGEVENT_JUMPSTD, difficultbookshelf
 
 	def_object_events
-	object_event  2,  3, SPRITE_DAISY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, BluesHouseDaisySittingTodoText, EVENT_TOGGLE_DAISY_SITTING
+	object_event  2,  3, SPRITE_DAISY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BluesHouseDaisySittingScript, EVENT_TOGGLE_DAISY_SITTING
 	object_event  6,  4, SPRITE_DAISY, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, BluesHouseDaisyWalkingText, EVENT_TOGGLE_DAISY_WALKING
 	object_event  3,  3, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, BluesHouseTownMapText, EVENT_TOGGLE_TOWN_MAP
 
@@ -26,10 +25,25 @@ BluesHouse_MapScriptHeader:
 	const BLUESHOUSE_DAISY2
 	const BLUESHOUSE_TOWN_MAP
 
-BluesHouseDaisySittingTodoText:
-	; TODO(yellow): placeholder; checks EVENT_GOT_TOWN_MAP; checks EVENT_GOT_POKEDEX; text BluesHouseDaisyRivalAtLabText; text BluesHouseDaisyOfferMapText; gives TOWN_MAP, 1; hideobject TOGGLE_TOWN_MAP; text GotMapText; sets EVENT_GOT_TOWN_MAP; text Bl…
-	text "…"
-	done
+BluesHouseEnteredCallback:
+	setevent EVENT_ENTERED_BLUES_HOUSE
+	endcallback
+
+BluesHouseDaisySittingScript:
+	faceplayer
+	checkevent EVENT_GOT_TOWN_MAP
+	iftrue_jumptext BluesHouseDaisyUseMapText
+	checkevent EVENT_GOT_POKEDEX
+	iffalse_jumptext BluesHouseDaisyRivalAtLabText
+	opentext
+	writetext BluesHouseDaisyOfferMapText
+	; Yellow's Town Map is PC's Map Card (special item)
+	givespecialitem MAP_CARD
+	setflag ENGINE_MAP_CARD
+	closetext
+	disappear BLUESHOUSE_TOWN_MAP
+	setevent EVENT_GOT_TOWN_MAP
+	end
 
 BluesHouseDaisyWalkingText:
 	text "Spending time"
@@ -55,14 +69,6 @@ BluesHouseDaisyOfferMapText:
 	cont "Here, this will"
 	cont "help you!"
 	prompt
-
-GotMapText:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text "<PLAYER> got a"
-	line "@"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
 
 BluesHouseDaisyBagFullText:
 	text "You have too much"

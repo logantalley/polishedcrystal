@@ -81,7 +81,11 @@ def test_new_game_start(emu):
 
 
 def test_pallet_route1_viridian_connections(emu):
-    enter(emu, 'PALLET_TOWN', 10, 2)
+    # past Oak's intro: SCENE_PALLETTOWN_NOOP, so his north-exit stop (the
+    # Pikachu cutscene, tests/test_yellow_story_area1.py) stays out of the way
+    emu.restore(emu.home)
+    emu['wPalletTownSceneID'] = 1
+    enter(emu, 'PALLET_TOWN', 10, 2, state=emu.snapshot())
     assert emu.walk('up', 4, lambda: emu.cur_map() == emu.ids['ROUTE_1']), emu.cur_map()
     enter(emu, 'ROUTE_1', 10, 3)
     assert emu.walk('up', 5, lambda: emu.cur_map() == emu.ids['VIRIDIAN_CITY']), emu.cur_map()

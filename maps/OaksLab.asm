@@ -1,7 +1,10 @@
-; yellow-import: generated sha1 df4464d2d0d3756a77648df6e5740311cac2d5f1 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 8 item(s); see utils/yellow/README.md
 OaksLab_MapScriptHeader:
 	def_scene_scripts
+	scene_script DoNothingScript
+	scene_script OaksLabOakEntersScene
+	scene_script DoNothingScript
+	scene_script DoNothingScript
+	scene_script DoNothingScript
 
 	def_callbacks
 
@@ -10,17 +13,21 @@ OaksLab_MapScriptHeader:
 	warp_event  5, 11, PALLET_TOWN, 3
 
 	def_coord_events
+	coord_event  4,  6, SCENE_OAKSLAB_CANT_LEAVE, OaksLabDontGoAwayScript
+	coord_event  5,  6, SCENE_OAKSLAB_CANT_LEAVE, OaksLabDontGoAwayScript
+	coord_event  4,  6, SCENE_OAKSLAB_RIVAL_CHALLENGE, OaksLabRivalChallengeScript
+	coord_event  5,  6, SCENE_OAKSLAB_RIVAL_CHALLENGE, OaksLabRivalChallengeScript
 
 	def_bg_events
-	bg_event  4,  0, BGEVENT_READ, OaksLabHiddenDisplayOakLabLeftPosterScript
-	bg_event  5,  0, BGEVENT_READ, OaksLabHiddenDisplayOakLabRightPosterScript
-	bg_event  0,  1, BGEVENT_READ, OaksLabHiddenDisplayOakLabEmailTextScript
-	bg_event  1,  1, BGEVENT_READ, OaksLabHiddenDisplayOakLabEmailText_2Script
+	bg_event  4,  0, BGEVENT_JUMPTEXT, OaksLabPushStartText
+	bg_event  5,  0, BGEVENT_READ, OaksLabRightPosterScript
+	bg_event  0,  1, BGEVENT_JUMPTEXT, OaksLabEmailText
+	bg_event  1,  1, BGEVENT_JUMPTEXT, OaksLabEmailText
 
 	def_object_events
-	object_event  4,  3, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, OaksLabRivalScript, EVENT_TOGGLE_OAKS_LAB_RIVAL ; trainer BLUE_RIVAL1, RIVAL1_OAKS_LAB
-	object_event  7,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_COMMAND, jumptext, OaksLabThatsAPokeball, EVENT_TOGGLE_STARTER_BALL_1
-	object_event  5,  2, SPRITE_OAK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, OaksLabOak1GoAheadItsYours, EVENT_TOGGLE_OAKS_LAB_OAK_1
+	object_event  4,  3, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, OaksLabRivalScript, EVENT_TOGGLE_OAKS_LAB_RIVAL
+	object_event  7,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_SCRIPT, 0, OaksLabEeveePokeBallScript, EVENT_TOGGLE_STARTER_BALL_1
+	object_event  5,  2, SPRITE_OAK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, OaksLabOakScript, EVENT_TOGGLE_OAKS_LAB_OAK_1
 	object_event  2,  1, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, OaksLabPokedexText, EVENT_TOGGLE_POKEDEX_1
 	object_event  3,  1, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, OaksLabPokedexText, EVENT_TOGGLE_POKEDEX_2
 	object_event  5, 10, SPRITE_OAK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, OaksLabOak2Text, EVENT_TOGGLE_OAKS_LAB_OAK_2
@@ -39,27 +46,368 @@ OaksLab_MapScriptHeader:
 	const OAKSLAB_SCIENTIST1
 	const OAKSLAB_SCIENTIST2
 
-; yellow: OaksLab_Script also calls: OaksLabLoadTextPointers2Script
+; Oak walks in ahead of you (Yellow OAK_ENTERS_LAB .. OAK_CHOOSE_MON_SPEECH)
+OaksLabOakEntersScene:
+	sdefer .Script
+	end
+
+.Script:
+	appear OAKSLAB_OAK2
+	applymovement OAKSLAB_OAK2, OaksLabOakEntryMovement
+	disappear OAKSLAB_OAK2
+	appear OAKSLAB_OAK1
+	turnobject OAKSLAB_RIVAL, DOWN
+	applymovement PLAYER, OaksLabPlayerEntryMovement
+	setevent EVENT_FOLLOWED_OAK_INTO_LAB
+	setevent EVENT_FOLLOWED_OAK_INTO_LAB_2
+	turnobject OAKSLAB_RIVAL, UP
+	playmapmusic
+	setevent EVENT_OAK_ASKED_TO_CHOOSE_MON
+	showtext OaksLabRivalFedUpWithWaitingText
+	showtext OaksLabOakChooseMonText
+	turnobject OAKSLAB_RIVAL, UP
+	showtext OaksLabRivalWhatAboutMeText
+	showtext OaksLabOakBePatientText
+	setscene SCENE_OAKSLAB_CANT_LEAVE
+	end
+
+OaksLabDontGoAwayScript:
+	turnobject OAKSLAB_OAK1, DOWN
+	turnobject OAKSLAB_RIVAL, DOWN
+	showtext OaksLabOakDontGoAwayYetText
+	applyonemovement PLAYER, step_up
+	end
 
 OaksLabRivalScript:
-; TODO(yellow): scripted in Yellow (OaksLabRivalText): checks EVENT_FOLLOWED_OAK_INTO_LAB_2; text .GrampsIsntAroundText; checks EVENT_GOT_STARTER; text .MyPokemonLooksStrongerText; text _OaksLabRivalGrampsIsntAroundText; text _OaksLabRivalIllGetABetterPokemonThanYou; text _…
-	jumptext OaksLabRivalGrampsIsntAroundText
+	checkevent EVENT_FOLLOWED_OAK_INTO_LAB_2
+	iffalse_jumptextfaceplayer OaksLabRivalGrampsIsntAroundText
+	checkevent EVENT_GOT_STARTER
+	iffalse_jumptextfaceplayer OaksLabRivalIllGetABetterPokemonThanYou
+	jumptextfaceplayer OaksLabRivalMyPokemonLooksStrongerText
 
-OaksLabHiddenDisplayOakLabLeftPosterScript:
-; TODO(yellow): hidden event DisplayOakLabLeftPoster, SPRITE_FACING_UP
+OaksLabEeveePokeBallScript:
+	checkevent EVENT_OAK_ASKED_TO_CHOOSE_MON
+	iffalse_jumptext OaksLabThatsAPokeball
+	; Blue snatches the Eevee ball (Yellow CHOSE_STARTER .. RIVAL_TAKES_POKEBALL)
+	showemote EMOTE_SHOCK, OAKSLAB_RIVAL, 15
+	applymovement OAKSLAB_RIVAL, OaksLabRivalRushesToBallMovement
+	readvar VAR_YCOORD
+	ifnotequal 4, .not_in_the_way
+	applymovement PLAYER, OaksLabPlayerPushedAsideMovement
+.not_in_the_way
+	applyonemovement OAKSLAB_RIVAL, big_step_right
+	turnobject OAKSLAB_RIVAL, UP
+	disappear OAKSLAB_EEVEE_POKE_BALL
+	opentext
+	writetext OaksLabRivalTakesText1
+	writetext OaksLabRivalTakesText2
+	playsound SFX_KEY_ITEM
+	waitsfx
+	writetext OaksLabRivalTakesText3
+	writetext OaksLabRivalTakesText4
+	writetext OaksLabRivalTakesText5
+	waitbutton
+	closetext
+	loadmem wRivalStarter, RIVAL_STARTER_JOLTEON
+	readvar VAR_YCOORD
+	ifnotequal 4, .step_left
+	applymovement PLAYER, OaksLabPlayerWalksToOakMovement
+	sjumpfwd .give_pikachu
+.step_left
+	applyonemovement PLAYER, step_left
+.give_pikachu
+	turnobject PLAYER, UP
+	; Yellow PLAYER_RECEIVES_PIKACHU
+	opentext
+	writetext OaksLabOakGivesText
+	; the starter Pikachu: level 5, your own OT, no item (Yellow sets its catch
+	; rate byte to LIGHT_BALL_GSC for Gen 2 trades; not ported). Later code finds
+	; it the way Yellow does: species PIKACHU with the player's OT name and ID.
+	givepoke PIKACHU, 5
+	closetext
+	setevent EVENT_GOT_STARTER
+	setscene SCENE_OAKSLAB_RIVAL_CHALLENGE
 	end
 
-OaksLabHiddenDisplayOakLabRightPosterScript:
-; TODO(yellow): hidden event DisplayOakLabRightPoster, SPRITE_FACING_UP
+OaksLabRivalChallengeScript:
+	turnobject PLAYER, UP
+	turnobject OAKSLAB_RIVAL, DOWN
+	playmusic MUSIC_LOOK_RIVAL_RBY
+	showtext OaksLabRivalIllTakeYouOnText
+	readvar VAR_XCOORD
+	ifequalfwd 4, .left
+	applymovement OAKSLAB_RIVAL, OaksLabRivalToPlayerRightMovement
+	sjumpfwd .battle
+.left
+	applymovement OAKSLAB_RIVAL, OaksLabRivalToPlayerLeftMovement
+.battle
+	turnobject OAKSLAB_RIVAL, DOWN
+	turnobject PLAYER, UP
+	winlosstext OaksLabRivalIPickedTheWrongPokemonText, OaksLabRivalAmIGreatOrWhatText
+	setlasttalked OAKSLAB_RIVAL
+	loadtrainer BLUE_RIVAL1, RIVAL1_OAKS_LAB
+	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+	startbattle
+	dontrestartmapmusic
+	reloadmap
+	; Yellow: beat him here -> Flareon (Jolteon if you also win on Route 22);
+	; lose -> Vaporeon
+	iftruefwd .lost
+	loadmem wRivalStarter, RIVAL_STARTER_FLAREON
+	sjumpfwd .after_battle
+.lost
+	loadmem wRivalStarter, RIVAL_STARTER_VAPOREON
+.after_battle
+	special HealParty
+	setevent EVENT_BATTLED_RIVAL_IN_OAKS_LAB
+	pause 20
+	showtext OaksLabRivalSmellYouLaterText
+	playmusic MUSIC_LOOK_RIVAL_ALT_START_RBY
+	readvar VAR_XCOORD
+	ifequalfwd 4, .exit_right
+	applyonemovement OAKSLAB_RIVAL, step_left
+	sjumpfwd .exit
+.exit_right
+	applyonemovement OAKSLAB_RIVAL, step_right
+.exit
+	turnobject PLAYER, DOWN
+	applymovement OAKSLAB_RIVAL, OaksLabRivalExitMovement
+	disappear OAKSLAB_RIVAL
+	playmapmusic
+	; Yellow PIKACHU_ESCAPES_POKEBALL / PIKACHU_DISLIKES_POKEBALLS
+	; TODO(pikachu): Pikachu pops out of its ball and starts following you here.
+	turnobject PLAYER, UP
+	cry PIKACHU
+	waitsfx
+	showtext OaksLabPikachuDislikesPokeballsText1
+	showtext OaksLabPikachuDislikesPokeballsText2
+	setscene SCENE_OAKSLAB_NOOP
 	end
 
-OaksLabHiddenDisplayOakLabEmailTextScript:
-; TODO(yellow): hidden event DisplayOakLabEmailText, SPRITE_FACING_UP
+OaksLabOakScript:
+	faceplayer
+	opentext
+	checkevent EVENT_PALLET_AFTER_GETTING_POKEBALLS
+	iftruefwd .dex_rating
+	special YellowCountDexOwned
+	ifgreater 1, .dex_rating
+	checkitem POKE_BALL
+	iftruefwd .come_see_me
+	checkevent EVENT_BEAT_ROUTE22_RIVAL_1ST_BATTLE
+	iftruefwd .give_poke_balls
+	checkevent EVENT_GOT_POKEDEX
+	iftruefwd .around_the_world
+	checkevent EVENT_BATTLED_RIVAL_IN_OAKS_LAB
+	iftruefwd .check_parcel
+	checkevent EVENT_GOT_STARTER
+	iftruefwd .can_fight
+	writetext OaksLabOak1GoAheadItsYours
+	waitendtext
+
+.can_fight
+	writetext OaksLabOak1YourPokemonCanFightText
+	waitendtext
+
+.check_parcel
+	checkkeyitem OAKS_PARCEL
+	iftruefwd .deliver_parcel
+	writetext OaksLabOak1YouShouldTalkToIt
+	waitendtext
+
+.around_the_world
+	writetext OaksLabOak1PokemonAroundTheWorldText
+	waitendtext
+
+.give_poke_balls
+	checkevent EVENT_GOT_POKEBALLS_FROM_OAK
+	iftruefwd .come_see_me
+	setevent EVENT_GOT_POKEBALLS_FROM_OAK
+	giveitems_unsafe POKE_BALL, 5
+	writetext OaksLabOak1ReceivedPokeballsText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	writetext OaksLabGivePokeballsExplanationText
+	waitendtext
+
+.come_see_me
+	writetext OaksLabOak1ComeSeeMeSometimesText
+	waitendtext
+
+.dex_rating
+	writetext OaksLabOak1HowIsYourPokedexComingText
+	special ProfOaksPCBoot
+	endtext
+
+.deliver_parcel
+	writetext OaksLabOak1DeliverParcelText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	takekeyitem OAKS_PARCEL
+	writetext OaksLabOak1ParcelThanksText
+	waitbutton
+	closetext
+	; Yellow RIVAL_ARRIVES_AT_OAKS_REQUEST .. RIVAL_LEAVES_WITH_POKEDEX
+	playmusic MUSIC_LOOK_RIVAL_ALT_START_RBY
+	showtext OaksLabRivalGrampsText
+	moveobject OAKSLAB_RIVAL, 4, 7
+	appear OAKSLAB_RIVAL
+	applymovement OAKSLAB_RIVAL, OaksLabRivalWalksToOakMovement
+	playmapmusic
+	turnobject OAKSLAB_RIVAL, UP
+	turnobject OAKSLAB_OAK1, DOWN
+	showtext OaksLabRivalMyPokemonHasGrownStrongerText
+	showtext OaksLabOakIHaveARequestText
+	showtext OaksLabOakMyInventionPokedexText
+	opentext
+	writetext OaksLabOakGotPokedexText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	waitbutton
+	closetext
+	disappear OAKSLAB_POKEDEX1
+	disappear OAKSLAB_POKEDEX2
+	setflag ENGINE_POKEDEX
+	showtext OaksLabOakThatWasMyDreamText
+	turnobject OAKSLAB_RIVAL, RIGHT
+	showtext OaksLabRivalLeaveItAllToMeText
+	setevent EVENT_GOT_POKEDEX
+	setmapscene VIRIDIAN_CITY, SCENE_VIRIDIANCITY_AFTER_POKEDEX
+	setevent EVENT_OAK_GOT_PARCEL
+	setevent EVENT_TOGGLE_LYING_OLD_MAN
+	clearevent EVENT_TOGGLE_OLD_MAN_2
+	playmusic MUSIC_LOOK_RIVAL_ALT_START_RBY
+	applymovement OAKSLAB_RIVAL, OaksLabRivalLeavesMovement
+	disappear OAKSLAB_RIVAL
+	playmapmusic
+	setevent EVENT_1ST_ROUTE22_RIVAL_BATTLE
+	clearevent EVENT_2ND_ROUTE22_RIVAL_BATTLE
+	setevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE
+	clearevent EVENT_TOGGLE_ROUTE_22_RIVAL_1
 	end
 
-OaksLabHiddenDisplayOakLabEmailText_2Script:
-; TODO(yellow): hidden event DisplayOakLabEmailText, SPRITE_FACING_UP
-	end
+OaksLabRightPosterScript:
+	special YellowCountDexOwned
+	ifgreater 1, .strengths
+	jumptext OaksLabSaveOptionText
+
+.strengths
+	jumptext OaksLabStrengthsAndWeaknessesText
+
+OaksLabOakEntryMovement:
+	step_up
+	step_up
+	step_up
+	step_end
+
+OaksLabPlayerEntryMovement:
+rept 8
+	step_up
+endr
+	step_end
+
+OaksLabRivalRushesToBallMovement:
+	step_down
+	big_step_right
+	big_step_right
+	step_end
+
+OaksLabPlayerPushedAsideMovement:
+	turn_head_left
+	fix_facing
+	big_step_right
+	big_step_right
+	remove_fixed_facing
+	step_end
+
+OaksLabPlayerWalksToOakMovement:
+	step_left
+	step_down
+	step_left
+	step_left
+	step_left
+	step_up
+	step_up
+	step_end
+
+OaksLabRivalToPlayerLeftMovement:
+	step_down
+	step_left
+	step_left
+	step_left
+	step_end
+
+OaksLabRivalToPlayerRightMovement:
+	step_down
+	step_left
+	step_left
+	step_end
+
+OaksLabRivalExitMovement:
+	step_down
+	big_step_down
+	big_step_down
+	big_step_down
+	big_step_down
+	big_step_down
+	step_end
+
+OaksLabRivalWalksToOakMovement:
+	step_up
+	step_up
+	step_up
+	step_up
+	step_end
+
+OaksLabRivalLeavesMovement:
+rept 8
+	step_down
+endr
+	step_end
+
+OaksLabPushStartText:
+	text "Push START to"
+	line "open the MENU!"
+	done
+
+OaksLabSaveOptionText:
+	text "The SAVE option is"
+	line "on the MENU"
+	cont "screen."
+	done
+
+OaksLabStrengthsAndWeaknessesText:
+	text "All #mon types"
+	line "have strong and"
+	cont "weak points"
+	cont "against others."
+	done
+
+OaksLabEmailText:
+	text "There's an e-mail"
+	line "message here!"
+
+	para "…"
+
+	para "Calling all"
+	line "#mon trainers!"
+
+	para "The elite trainers"
+	line "of #mon League"
+	cont "are ready to take"
+	cont "on all comers!"
+
+	para "Bring your best"
+	line "#mon and see"
+	cont "how you rate as a"
+	cont "trainer!"
+
+	para "#mon League HQ"
+	line "Indigo Plateau"
+
+	para "PS: Prof.Oak,"
+	line "please visit us!"
+	cont "…"
+	done
 
 OaksLabRivalGrampsIsntAroundText:
 	text "<RIVAL>: Yo"
@@ -313,14 +661,6 @@ OaksLabOakGivesText:
 	cont "not tame yet."
 	prompt
 
-OaksLabReceivedText:
-	; TODO(yellow): text_ram wNameBuffer -> wStringBuffer1 (verify)
-	text "<PLAYER> received"
-	line "a @"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
-
 OaksLabOakDontGoAwayYetText:
 	text "Oak: Hey! Don't go"
 	line "away yet!"
@@ -341,12 +681,12 @@ OaksLabRivalIPickedTheWrongPokemonText:
 	line "Unbelievable!"
 	cont "I picked the"
 	cont "wrong #mon!"
-	prompt
+	done
 
 OaksLabRivalAmIGreatOrWhatText:
 	text "<RIVAL>: Yeah! Am"
 	line "I great or what?"
-	prompt
+	done
 
 OaksLabRivalSmellYouLaterText:
 	text "<RIVAL>: Okay!"

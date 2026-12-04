@@ -629,7 +629,7 @@ ProfElmSpeech:
 	call FadeToBlack
 	call ClearTileMap
 
-	ld e, MUSIC_ROUTE_30
+	ld e, MUSIC_NUGGET_BRIDGE_HGSS ; yellow: MUSIC_ROUTES2
 	call PlayMusic
 
 	ld c, 31
@@ -653,10 +653,10 @@ if !DEF(DEBUG)
 	call FadeToWhite
 	call ClearTileMap
 
-	ld a, LOW(GLACEON)
+	ld a, LOW(PIKACHU)
 	ld [wCurSpecies], a
 	ld [wCurPartySpecies], a
-	ld a, HIGH(GLACEON) << MON_EXTSPECIES_F
+	ld a, HIGH(PIKACHU) << MON_EXTSPECIES_F
 	ld [wCurForm], a
 	ld [wTempMonForm], a
 	call GetBaseData
@@ -677,23 +677,6 @@ if !DEF(DEBUG)
 	ld hl, ElmText2
 	call PrintText
 	ld hl, ElmText4
-	call PrintText
-	ld c, 15
-	call FadeToWhite
-	call ClearTileMap
-
-	xor a
-	ld [wCurPartySpecies], a
-	ld a, PROF_OAK
-	ld [wTrainerClass], a
-	call Intro_PrepTrainerPic
-
-	ld a, CGB_INTRO_PALS
-	call GetCGBLayout
-	call InitIntroGradient
-	call Intro_RotatePalettesLeftFrontpic
-
-	ld hl, ElmText5
 	call PrintText
 endc
 
@@ -718,6 +701,55 @@ endc
 	call Intro_RotatePalettesLeftFrontpic
 
 	ld hl, ElmText7
+	call PrintText
+
+; yellow: introduce and name the rival
+	ld c, 15
+	call FadeToWhite
+	call ClearTileMap
+	xor a
+	ld [wCurPartySpecies], a
+	ld a, BLUE_RIVAL1
+	ld [wTrainerClass], a
+	call Intro_PrepTrainerPic
+	ld a, CGB_INTRO_PALS
+	call GetCGBLayout
+	call InitIntroGradient
+	call Intro_RotatePalettesLeftFrontpic
+	ld hl, IntroduceRivalText
+	call PrintText
+	ld b, $2 ; rival
+	ld de, wRivalName
+	farcall NamingScreen
+	ld hl, wRivalName
+	ld de, DefaultRivalName
+	call InitName
+	call ClearTileMap
+	call LoadFrame
+	xor a
+	ld [wCurPartySpecies], a
+	ld a, BLUE_RIVAL1
+	ld [wTrainerClass], a
+	call Intro_PrepTrainerPic
+	call ApplyTilemapInVBlank
+	ld a, CGB_INTRO_PALS
+	call GetCGBLayout
+	call InitIntroGradient
+	call Intro_RotatePalettesLeftFrontpic
+	ld hl, HisNameIsText
+	call PrintText
+
+	ld c, 15
+	call FadeToWhite
+	call ClearTileMap
+	call LoadFrame
+	call ApplyTilemapInVBlank
+	call DrawIntroPlayerPic
+	ld a, CGB_INTRO_PALS
+	call GetCGBLayout
+	call InitIntroGradient
+	call Intro_RotatePalettesLeftFrontpic
+	ld hl, OakSpeechText3
 	jmp PrintText
 
 ElmText1:
@@ -734,12 +766,19 @@ ElmText3:
 	text_farend Text_Waitbutton_2
 ElmText4:
 	text_farend _ElmText4
-ElmText5:
-	text_farend _ElmText5
 ElmText6:
 	text_farend _ElmText6
 ElmText7:
 	text_farend _ElmText7
+DefaultRivalName:
+	rawchar "Blue@"
+
+IntroduceRivalText:
+	text_farend _IntroduceRivalText
+HisNameIsText:
+	text_farend _HisNameIsText
+OakSpeechText3:
+	text_farend _OakSpeechText3
 InitGender:
 	ld c, 15
 	call FadeToWhite
@@ -1237,7 +1276,7 @@ TitleScreenEntrance:
 	call CloseSRAM
 
 ; Play the title screen music.
-	ld e, MUSIC_TITLE
+	ld e, MUSIC_TITLE_RBY
 	ld a, [wSaveFileExists]
 	and a
 	jr z, .ok

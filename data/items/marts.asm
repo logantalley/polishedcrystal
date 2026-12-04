@@ -284,31 +284,24 @@ IndigoPlateauMart:
 	db EXP_SHARE
 	db -1
 
-ViridianMart:
-	db 11 ; # items
-	db ULTRA_BALL
-	db NET_BALL
-	db HYPER_POTION
+ViridianMart: ; yellow
+	db 5 ; # items
+	db POKE_BALL
+	db POTION
 	db ANTIDOTE
 	db PARALYZEHEAL
-	db AWAKENING
 	db BURN_HEAL
-	db FULL_HEAL
-	db MAX_REPEL
-	db REVIVE
-	db FLOWER_MAIL
 	db -1
 
-PewterMart:
-	db 8 ; # items
-	db GREAT_BALL
-	db DUSK_BALL
-	db SUPER_POTION
-	db SUPER_REPEL
+PewterMart: ; yellow
+	db 7 ; # items
+	db POKE_BALL
+	db POTION
+	db ESCAPE_ROPE
 	db ANTIDOTE
-	db PARALYZEHEAL
-	db AWAKENING
 	db BURN_HEAL
+	db AWAKENING
+	db PARALYZEHEAL
 	db -1
 
 MtMoonMart:

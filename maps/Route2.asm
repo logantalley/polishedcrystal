@@ -1,5 +1,4 @@
-; yellow-import: generated sha1 51fe988a6d2e5fe554eb4270947bc37d5b4f7e52 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
+; Yellow's Route2_Script only enables auto text boxes: nothing more to port.
 Route2_MapScriptHeader:
 	def_scene_scripts
 
