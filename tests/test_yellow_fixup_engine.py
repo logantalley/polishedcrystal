@@ -109,7 +109,7 @@ def test_ghost_marowak_cannot_be_caught(emu):
         emu.press('b', after=40)
     emu.wait(120)
     # Bag -> Balls pocket -> Poké Ball -> Use
-    for k in ('down', 'a', 'right', 'right', 'a', 'a'):
+    for k in ('up', 'left', 'down', 'a', 'right', 'right', 'a', 'a'):
         emu.press(k, after=40)
     emu.wait(120)
     for _ in range(6):
@@ -230,4 +230,135 @@ def test_cycling_road_gates_force_the_bike(emu, gate, x, y, step, route, bike):
     emu.wait(60)
     assert emu.cur_map() == emu.ids[route]
     assert (emu['wPlayerState'] == 2) == bike  # PLAYER_BIKE
+    assert not emu.crashes
+
+
+# -- field moves need Gen 1's badges --------------------------------------
+BOULDER, CASCADE, THUNDER, RAINBOW, SOUL = (1 << i for i in range(5))
+
+
+def move(name):
+    return const_index('constants/move_constants.asm', name)
+
+
+def teach(e, *names):
+    a = e.addr('wPartyMon1Moves')
+    for i, n in enumerate(names):
+        e.m[1, a + i] = move(n)
+
+
+def script_var(e):
+    return e.m[e.addr('hScriptVar')]
+
+
+@pytest.mark.parametrize('func,mv,badge', [
+    ('HasCutAvailable', 'CUT', CASCADE),
+    ('TryStrengthOW', 'STRENGTH', RAINBOW),
+])
+def test_field_move_badge_check(emu, func, mv, badge):
+    enter(emu, 'PALLET_TOWN', 5, 6)
+    teach(emu, mv)
+    for badges, available in ((0xff & ~badge, False), (badge, True)):
+        emu['wKantoBadges'] = badges
+        emu.m[emu.addr('hScriptVar')] = 0x55
+        assert emu.farcall(func, frames=2)
+        # HasCutAvailable: 0 = yes; TryStrengthOW: 1 = can't
+        assert (script_var(emu) != 1) == available, (func, badges, script_var(emu))
+
+
+@pytest.mark.parametrize('badges,surfs', [(0xff & ~SOUL, False), (SOUL, True)])
+def test_surf_needs_soul_badge(emu, badges, surfs):
+    enter(emu, 'PALLET_TOWN', 4, 13)  # the pond is just south
+    teach(emu, 'SURF')
+    emu['wKantoBadges'] = badges
+    emu.press('down', hold=2, after=20)
+    for _ in range(8):
+        emu.press('a', after=40)
+    assert (emu['wPlayerState'] in (4, 5)) == surfs  # PLAYER_SURF(_PIKA)
+    assert not emu.crashes
+
+
+@pytest.mark.parametrize('badges,lit', [(0xff & ~BOULDER, False), (BOULDER, True)])
+def test_flash_needs_boulder_badge(emu, badges, lit):
+    enter(emu, 'ROCK_TUNNEL_1F', 15, 3)
+    teach(emu, 'FLASH')
+    emu['wKantoBadges'] = badges
+    dark = emu['wTimeOfDayPalset']
+    for _ in range(8):
+        emu.press('a', after=40)
+    emu.wait(60)
+    assert (emu['wTimeOfDayPalset'] != dark) == lit
+    assert not emu.crashes
+
+
+@pytest.mark.parametrize('badges,flies', [(0xff & ~THUNDER, False), (THUNDER, True)])
+def test_fly_needs_thunder_badge(emu, badges, flies):
+    enter(emu, 'PALLET_TOWN', 5, 6)
+    teach(emu, 'FLY')
+    emu['wKantoBadges'] = badges
+    shown = []
+    b, a = emu.sym['_FlyMap']
+    emu.pb.hook_register(b, a, lambda _: shown.append(1), None)
+    try:
+        emu.farcall('FlyFunction', frames=60)
+    finally:
+        emu.pb.hook_deregister(b, a)
+    assert bool(shown) == flies
+
+
+EARTH = 1 << 7
+
+
+@pytest.mark.parametrize('traded,badges,over_cap', [
+    (True, 0, True),              # traded L80, no badge: cap 10
+    (True, CASCADE, True),        # cap 30
+    (True, 0xff & ~EARTH, True),  # Marsh Badge: cap 70
+    (True, 0xff, False),          # Earth Badge: obeys at any level
+    (False, 0, False),            # own Pokémon always obey
+])
+def test_obedience_caps(emu, traded, badges, over_cap):
+    """Gen 1 caps (no badge 10, Cascade 30, Rainbow 50, Marsh 70, Earth any):
+    an over-cap traded mon reaches the disobedience roll."""
+    emu.restore(emu.party)  # Pikachu L80
+    give_key_items(emu, 'SILPHSCOPE2')  # the ghost Marowak becomes a plain wild battle
+    teach(emu, 'THUNDERSHOCK')
+    if traded:
+        a = emu.addr('wPartyMon1ID')
+        emu.m[1, a] ^= 0xff
+    emu['wKantoBadges'] = badges
+    g, n = emu.ids['POKEMON_TOWER_6F']
+    emu.warp(g, n, 11, 16)
+    emu.walk('left', 1)
+    assert mash(emu, lambda: emu['wBattleMode'] != 0)
+    rolled = []
+    b, a = emu.sym['BattleCommand_checkobedience.rand1']
+    emu.pb.hook_register(b, a, lambda _: rolled.append(1), None)
+    try:
+        # Fight -> first move, a few turns
+        mash(emu, lambda: bool(rolled) or emu['wBattleMode'] == 0, presses=40, after=40)
+    finally:
+        emu.pb.hook_deregister(b, a)
+    assert bool(rolled) == over_cap
+    assert not emu.crashes
+
+
+def test_poke_flute_wakes_in_battle(emu):
+    emu.restore(emu.party)
+    give_key_items(emu, 'SILPHSCOPE2', 'POKE_FLUTE')
+    teach(emu, 'SPLASH')
+    emu.m[1, emu.addr('wPartyMon1Status')] = 3  # asleep, 3 turns
+    g, n = emu.ids['POKEMON_TOWER_6F']
+    emu.warp(g, n, 11, 16)
+    emu.walk('left', 1)
+    assert mash(emu, lambda: emu['wBattleMode'] != 0)
+    assert mash(emu, lambda: emu['wBattleType'] == 0, button='b', after=40)
+    for _ in range(4):
+        emu.press('b', after=40)
+    emu.wait(120)
+    assert emu['wBattleMonStatus'] & 7, 'Pikachu should start the battle asleep'
+    # Bag -> Key Items pocket (left of Items) -> Poké Flute (2nd) -> Use
+    for k in ('up', 'left', 'down', 'a', 'left', 'down', 'a', 'a'):
+        emu.press(k, after=40)
+    emu.wait(200)
+    assert emu['wBattleMonStatus'] & 7 == 0, 'the Poké Flute did not wake Pikachu'
     assert not emu.crashes
