@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 6cb77defaff509e9c4bc999720acd6455e6ee052 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 CeruleanPokecenter_MapScriptHeader:
 	def_scene_scripts
 
@@ -12,7 +10,7 @@ CeruleanPokecenter_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  4, BGEVENT_READ, CeruleanPokecenterHiddenPrintBenchGuyTextScript
+	bg_event  0,  4, BGEVENT_LEFT, CeruleanPokecenterBenchGuyScript
 	bg_event 13,  3, BGEVENT_JUMPSTD, pcscript
 
 	def_object_events
@@ -20,7 +18,7 @@ CeruleanPokecenter_MapScriptHeader:
 	object_event 10,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeruleanPokecenterSuperNerdText, -1
 	object_event  4,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeruleanPokecenterGentlemanText, -1
 	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeruleanPokecenterLinkReceptionistTodoText, -1
-	pokemon_event  4,  1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, CeruleanPokecenterChanseyTodoText, -1
+	pokemon_event  4,  1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, CeruleanPokecenterChanseyText, -1
 
 	object_const_def
 	const CERULEANPOKECENTER_NURSE
@@ -31,9 +29,15 @@ CeruleanPokecenter_MapScriptHeader:
 
 ; yellow: CeruleanPokecenter_Script also calls: Serial_TryEstablishingExternallyClockedConnection
 
-CeruleanPokecenterHiddenPrintBenchGuyTextScript:
-; TODO(yellow): hidden event PrintBenchGuyText, SPRITE_FACING_LEFT
-	end
+CeruleanPokecenterBenchGuyScript:
+	jumpthistext
+
+	text "Bill has lots of"
+	line "#mon!"
+
+	para "He collects rare"
+	line "ones too!"
+	done
 
 CeruleanPokecenterSuperNerdText:
 	text "That Bill!"
@@ -65,7 +69,7 @@ CeruleanPokecenterLinkReceptionistTodoText:
 	text "…"
 	done
 
-CeruleanPokecenterChanseyTodoText:
-	; TODO(yellow): placeholder; callfar PokecenterChanseyText
-	text "…"
+CeruleanPokecenterChanseyText:
+	text "Chansey: Chaaan"
+	line "sey!"
 	done

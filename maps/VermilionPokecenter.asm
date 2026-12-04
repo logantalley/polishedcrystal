@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 89be812f7574ef50dca5c58ced2f2cc93567ed0b (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 VermilionPokecenter_MapScriptHeader:
 	def_scene_scripts
 
@@ -13,14 +11,14 @@ VermilionPokecenter_MapScriptHeader:
 
 	def_bg_events
 	bg_event 13,  3, BGEVENT_JUMPSTD, pcscript
-	bg_event  0,  4, BGEVENT_READ, VermilionPokecenterHiddenPrintBenchGuyTextScript
+	bg_event  0,  4, BGEVENT_LEFT, VermilionPokecenterBenchGuyScript
 
 	def_object_events
 	pc_nurse_event  3,  1
 	object_event 10,  5, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionPokecenterFishingGuruText, -1
 	object_event  5,  4, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionPokecenterSailorText, -1
 	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionPokecenterLinkReceptionistTodoText, -1
-	pokemon_event  4,  1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, VermilionPokecenterChanseyTodoText, -1
+	pokemon_event  4,  1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, VermilionPokecenterChanseyText, -1
 
 	object_const_def
 	const VERMILIONPOKECENTER_NURSE
@@ -31,9 +29,23 @@ VermilionPokecenter_MapScriptHeader:
 
 ; yellow: VermilionPokecenter_Script also calls: Serial_TryEstablishingExternallyClockedConnection
 
-VermilionPokecenterHiddenPrintBenchGuyTextScript:
-; TODO(yellow): hidden event PrintBenchGuyText, SPRITE_FACING_UP
-	end
+VermilionPokecenterBenchGuyScript:
+	jumpthistext
+
+	text "It is true that a"
+	line "higher level"
+	cont "#mon will be"
+	cont "more powerful..."
+
+	para "But, all #mon"
+	line "will have weak"
+	cont "points against"
+	cont "specific types."
+
+	para "So, there is no"
+	line "universally"
+	cont "strong #mon."
+	done
 
 VermilionPokecenterFishingGuruText:
 	text "Even if they are"
@@ -60,7 +72,7 @@ VermilionPokecenterLinkReceptionistTodoText:
 	text "…"
 	done
 
-VermilionPokecenterChanseyTodoText:
-	; TODO(yellow): placeholder; callfar PokecenterChanseyText
-	text "…"
+VermilionPokecenterChanseyText:
+	text "Chansey: Chaaan"
+	line "sey!"
 	done
