@@ -596,3 +596,8 @@ INCLUDE "engine/events/yellow/safari_zone.asm"
 SECTION "Pikachu Follower", ROMX
 
 INCLUDE "engine/pikachu/follower.asm"
+
+
+SECTION "Pikachu Portraits", ROMX
+
+INCLUDE "gfx/pikachu_portraits.asm"

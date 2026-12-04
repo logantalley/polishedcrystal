@@ -59,6 +59,12 @@ PikachuGetEmotion:
 	add hl, de
 	ld a, [hl]
 .done
+	ld [wPikachuEmotion], a
+	; hScriptVar = the emote bubble for it
+	ld hl, PikachuPortraits + 4
+	ld bc, 5
+	rst AddNTimes
+	ld a, [hl]
 	ldh [hScriptVar], a
 	ret
 
@@ -81,7 +87,9 @@ PikachuGetEmotion:
 	db 255, PIKAEMO_MAD,        PIKAEMO_MAD,        PIKAEMO_2_HEARTS,   PIKAEMO_LOVE,      PIKAEMO_LOVE
 
 PikachuShowEmotion:
-; special: show emotion hScriptVar (text box already open): text and cry.
+; special: show emotion wPikachuEmotion (text box already open):
+; portrait (Yellow's 2-frame animation), text and cry.
+	call PikachuShowPortrait
 	call FindStarterPikachu
 	jr nc, .no_name
 	ld hl, wPartyMonNicknames
@@ -93,7 +101,7 @@ PikachuShowEmotion:
 	ld bc, 8
 	rst CopyBytes
 .got_name
-	ldh a, [hScriptVar]
+	ld a, [wPikachuEmotion]
 	cp NUM_PIKAEMOS
 	jr c, .ok
 	ld a, PIKAEMO_BLINK
@@ -264,3 +272,166 @@ PikachuShowEmotion:
 	text " is"
 	line "trembling…"
 	done
+
+; Portraits
+
+PikachuShowPortrait:
+; Only on Gen 1 tilesets: they leave VRAM bank 1 free (docs/yellow/tilesets.md).
+	ld a, [wMapTileset]
+	cp TILESET_GEN1_OVERWORLD
+	ret c
+	ld a, 1
+	ld [wPikachuPortraitShown], a
+	call BackupSprites
+	call PikachuClearSpritesUnderPortrait
+	ld hl, PikachuPortraitMenuHeader
+	call CopyMenuHeader
+	call MenuBox
+	call UpdateSprites
+	ld a, LOW(PIKACHU)
+	ld [wCurPartySpecies], a
+	ld a, PLAIN_FORM
+	ld [wCurForm], a
+	ld de, wBGPals1 palette PAL_BG_TEXT + 2
+	farcall LoadPokemonPalette
+	call UpdateTimePals
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+	xor a ; frame 1
+	call PikachuLoadPortraitFrame
+	ld a, [wMenuBorderTopCoord]
+	inc a
+	ld b, a
+	ld a, [wMenuBorderLeftCoord]
+	inc a
+	ld c, a
+	call Coord2Tile
+	push hl
+	xor a ; tile 0 of VRAM bank 1 (vTiles5)
+	ldh [hGraphicStartTile], a
+	ld [wBoxAlignment], a
+	lb bc, 5, 5
+	farcall PlaceGraphic
+	; the portrait tiles are in VRAM bank 1
+	pop hl
+	ld de, wAttrmap - wTilemap
+	add hl, de
+	ld c, 5
+.attr_row
+	ld b, 5
+	push hl
+.attr_col
+	set B_BG_BANK1, [hl]
+	inc hl
+	dec b
+	jr nz, .attr_col
+	pop hl
+	ld de, SCREEN_WIDTH
+	add hl, de
+	dec c
+	jr nz, .attr_row
+	ld b, MAPS_COPY_SET_PALS
+	call SafeCopyTilemapAtOnce
+	; Yellow's pic animations alternate two frames
+	ld b, 4
+.anim
+	push bc
+	ld c, 12
+	call DelayFrames
+	pop bc
+	push bc
+	ld a, b
+	and 1
+	xor 1
+	call PikachuLoadPortraitFrame
+	pop bc
+	dec b
+	jr nz, .anim
+	ret
+
+PikachuLoadPortraitFrame:
+; a = 0 (frame 1) or 1 (frame 2) of wPikachuEmotion's portrait
+	add a
+	ld e, a
+	ld a, [wPikachuEmotion]
+	cp NUM_PIKAEMOS
+	jr c, .ok
+	ld a, PIKAEMO_BLINK
+.ok
+	ld hl, PikachuPortraits
+	ld bc, 5
+	rst AddNTimes
+	ld d, 0
+	add hl, de
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld de, vTiles5
+	lb bc, BANK(PikachuPortraitsGFX), 5 * 5
+	ld a, 1
+	ldh [rVBK], a
+	call DecompressRequest2bpp
+	xor a
+	ldh [rVBK], a
+	ret
+
+PikachuClosePortrait:
+; special
+	ld hl, wPikachuPortraitShown
+	ld a, [hl]
+	and a
+	ret z
+	ld [hl], 0
+	ld hl, PikachuPortraitMenuHeader
+	call CopyMenuHeader
+	call ClearMenuBoxInterior
+	call GetMemCGBLayout
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+	call LoadMapPart
+	call RestoreSprites
+	call UpdateSprites
+	ld b, MAPS_COPY_SET_PALS
+	call SafeCopyTilemapAtOnce
+	ret
+
+PikachuPortraitMenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 7, 3, 13, 9
+	dw NULL
+	db 1 ; default option
+
+PikachuClearSpritesUnderPortrait:
+; hide OAM entries inside the portrait box (rows 3-9, columns 7-13)
+	ld hl, wShadowOAMSprite00
+	ld c, OAM_COUNT
+.loop
+	ld a, [hl]
+	cp 4 * TILE_WIDTH + 1
+	jr c, .next
+	cp 12 * TILE_WIDTH
+	jr nc, .next
+	inc hl
+	ld a, [hld]
+	cp 7 * TILE_WIDTH + 1
+	jr c, .next
+	cp 15 * TILE_WIDTH
+	jr nc, .next
+	ld [hl], OAM_YCOORD_HIDDEN
+.next
+	ld de, OBJ_SIZE
+	add hl, de
+	dec c
+	jr nz, .loop
+	ldh a, [hOAMUpdate]
+	push af
+	ld a, TRUE
+	ldh [hOAMUpdate], a
+	call DelayFrame
+	pop af
+	ldh [hOAMUpdate], a
+	ret
+
+INCLUDE "engine/pikachu/portraits.asm"

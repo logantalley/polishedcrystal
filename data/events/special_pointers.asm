@@ -141,3 +141,4 @@ SpecialsPointers::
 	add_special CheckPikachuHappiness
 	add_special PikachuGetEmotion
 	add_special PikachuShowEmotion
+	add_special PikachuClosePortrait

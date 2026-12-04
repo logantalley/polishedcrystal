@@ -170,10 +170,14 @@ def test_talk_to_pikachu(emu):
                                      (120, 0x80, 'PIKAEMO_BLINK'), (255, 0xff, 'PIKAEMO_LOVE')):
         e.m[1, e.addr('wPartyMon1Happiness')] = happiness
         e['wPikachuMood'] = mood
-        e.press('a', after=90)
+        e.press('a', after=150)
         assert e['wScriptRunning'], 'talking should start the Pikachu script'
-        assert e['hScriptVar'] == const_index('constants/pikachu_constants.asm', emotion)
-        e.press('a', after=40)
+        assert e['wPikachuPortraitShown']
+        assert e['wPikachuEmotion'] == const_index('constants/pikachu_constants.asm', emotion)
+        for _ in range(6):
+            e.press('a', after=40)
+            if not e['wScriptRunning']:
+                break
         assert not e['wScriptRunning']
     assert not e.crashes
 

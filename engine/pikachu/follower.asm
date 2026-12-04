@@ -470,11 +470,28 @@ PikachuRefusesEvoStone::
 
 PikachuTalkScript::
 	faceplayer
-	special PikachuGetEmotion
+	special PikachuGetEmotion ; wPikachuEmotion; hScriptVar = emote or -1
+	ifequalfwd -1, .no_emote
+	loademote EMOTE_FROM_MEM
+	applymovementlasttalked .ShowEmote
+	pause 20
+	applymovementlasttalked .HideEmote
+.no_emote
 	opentext
 	special PikachuShowEmotion
 	waitbutton
+	special PikachuClosePortrait
 	closetext
 	end
+
+.ShowEmote:
+	show_emote
+	step_sleep_1
+	step_end
+
+.HideEmote:
+	hide_emote
+	step_sleep_1
+	step_end
 
 INCLUDE "engine/pikachu/emotions.asm"
