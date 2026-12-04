@@ -96,6 +96,7 @@ CinnabarGymQuiz1Script:
 	closetext
 	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_1
 	iftrue .done
+	; TODO(pikachu): Yellow also steps the follower Pikachu aside here
 	applymovement CINNABARGYM_SUPER_NERD2, CinnabarGymNerdLeftMovement
 	turnobject PLAYER, RIGHT
 	sjump CinnabarGymSuperNerd2BattleScript
@@ -126,6 +127,7 @@ CinnabarGymQuiz2Script:
 	closetext
 	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_2
 	iftrue .done
+	; TODO(pikachu): Yellow also steps the follower Pikachu aside here
 	applymovement CINNABARGYM_SUPER_NERD3, CinnabarGymNerdLeftAndUpMovement
 	turnobject PLAYER, DOWN
 	sjump CinnabarGymSuperNerd3BattleScript
@@ -156,6 +158,7 @@ CinnabarGymQuiz3Script:
 	closetext
 	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_3
 	iftrue .done
+	; TODO(pikachu): Yellow also steps the follower Pikachu aside here
 	applymovement CINNABARGYM_SUPER_NERD4, CinnabarGymNerdLeftMovement
 	turnobject PLAYER, RIGHT
 	sjump CinnabarGymSuperNerd4BattleScript
@@ -186,6 +189,7 @@ CinnabarGymQuiz4Script:
 	closetext
 	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_4
 	iftrue .done
+	; TODO(pikachu): Yellow also steps the follower Pikachu aside here
 	applymovement CINNABARGYM_SUPER_NERD5, CinnabarGymNerdLeftMovement
 	turnobject PLAYER, RIGHT
 	sjump CinnabarGymSuperNerd5BattleScript
@@ -216,6 +220,7 @@ CinnabarGymQuiz5Script:
 	closetext
 	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_5
 	iftrue .done
+	; TODO(pikachu): Yellow also steps the follower Pikachu aside here
 	applymovement CINNABARGYM_SUPER_NERD6, CinnabarGymNerdLeftMovement
 	turnobject PLAYER, RIGHT
 	sjump CinnabarGymSuperNerd6BattleScript
@@ -246,6 +251,7 @@ CinnabarGymQuiz6Script:
 	closetext
 	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_6
 	iftrue .done
+	; TODO(pikachu): Yellow also steps the follower Pikachu aside here
 	applymovement CINNABARGYM_SUPER_NERD7, CinnabarGymNerdLeftMovement
 	turnobject PLAYER, RIGHT
 	sjump CinnabarGymSuperNerd7BattleScript
