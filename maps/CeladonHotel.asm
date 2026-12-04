@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 d776e7ccdf28f1a377ceac9e02cde3d61bee555e (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 CeladonHotel_MapScriptHeader:
 	def_scene_scripts
 
@@ -12,7 +10,7 @@ CeladonHotel_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  4, BGEVENT_READ, CeladonHotelHiddenPrintBenchGuyTextScript
+	bg_event  0,  4, BGEVENT_LEFT, CeladonHotelBenchGuyScript
 
 	def_object_events
 	object_event  3,  1, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonHotelGrannyText, -1
@@ -24,9 +22,12 @@ CeladonHotel_MapScriptHeader:
 	const CELADONHOTEL_BEAUTY
 	const CELADONHOTEL_SUPER_NERD
 
-CeladonHotelHiddenPrintBenchGuyTextScript:
-; TODO(yellow): hidden event PrintBenchGuyText, SPRITE_FACING_LEFT
-	end
+CeladonHotelBenchGuyScript:
+	jumpthistext
+
+	text "My sis brought me"
+	line "on this vacation!"
+	done
 
 CeladonHotelGrannyText:
 	text "#mon? No, this"

@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 735280dce9c1695b0c27797e34ed856ae705b5f7 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 CeladonCity_MapScriptHeader:
 	def_scene_scripts
 
@@ -40,7 +38,7 @@ CeladonCity_MapScriptHeader:
 	object_event 11, 28, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonCityGramps1Text, -1
 	object_event 14, 19, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonCityGirlText, -1
 	object_event 25, 22, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonCityGramps2Text, -1
-	object_event 22, 16, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonCityGramps3Text, -1
+	object_event 22, 16, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCityGramps3Script, -1
 	object_event 32, 12, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonCityFisherText, -1
 	pokemon_event 30, 12, POLIWRATH, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_RED, CeladonCityPoliwrathText, -1
 	object_event 32, 29, SPRITE_ROCKET, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonCityRocket1Text, -1
@@ -91,6 +89,17 @@ CeladonCityGramps2Text:
 	cont "coins for prizes!"
 	done
 
+CeladonCityGramps3Script:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_TM41
+	iftrue_jumpopenedtext CeladonCityGramps3TM41ExplanationText
+	writetext CeladonCityGramps3Text
+	promptbutton
+	verbosegivetmhm TM_ROOST
+	setevent EVENT_GOT_TM41
+	jumpopenedtext CeladonCityGramps3TM41ExplanationText
+
 CeladonCityGramps3Text:
 	text "Hello, there!"
 
@@ -100,7 +109,7 @@ CeladonCityGramps3Text:
 
 	para "Here's a gift for"
 	line "dropping by!"
-	prompt
+	done
 
 CeladonCityFisherText:
 	text "This is my trusted"
@@ -193,26 +202,12 @@ CeladonCityGameCornerSignText:
 	cont "for grownups!"
 	done
 
-CeladonCityGramps3ReceivedTM41Text:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text "<PLAYER> received"
-	line "@"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
-
 CeladonCityGramps3TM41ExplanationText:
-	text "TM41 teaches"
-	line "Softboiled!"
+	; Yellow's TM41 Softboiled is TM_ROOST here (item_map.json)
+	text "That TM teaches"
+	line "Roost!"
 
-	para "Only one #mon"
-	line "can use it!"
-
-	para "That #mon is"
-	line "Chansey!"
+	para "It restores half"
+	line "a #mon's HP!"
 	done
 
-CeladonCityGramps3TM41NoRoomText:
-	text "Oh, your pack is"
-	line "full of items!"
-	done

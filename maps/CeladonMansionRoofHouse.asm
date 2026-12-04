@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 fdbd4a478093aa03d822753059c9e8e89dfa8e8d (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 CeladonMansionRoofHouse_MapScriptHeader:
 	def_scene_scripts
 
@@ -12,29 +10,62 @@ CeladonMansionRoofHouse_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  3,  0, BGEVENT_READ, CeladonMansionRoofHouseHiddenPrintBlackboardLinkCableTextScript
-	bg_event  4,  0, BGEVENT_READ, CeladonMansionRoofHouseHiddenPrintBlackboardLinkCableText_2Script
-	bg_event  3,  4, BGEVENT_READ, CeladonMansionRoofHouseHiddenPrintNotebookTextScript
+	bg_event  3,  0, BGEVENT_UP, CeladonMansionRoofHouseBlackboardScript
+	bg_event  4,  0, BGEVENT_UP, CeladonMansionRoofHouseBlackboardScript
+	bg_event  3,  4, BGEVENT_JUMPTEXT, TMNotebook
 
 	def_object_events
 	object_event  2,  2, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMansionRoofHouseHikerText, -1
-	object_event  4,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_COMMAND, jumptext, CeladonMansionRoofHouseEeveePokeballTodoText, EVENT_TOGGLE_CELADON_MANSION_EEVEE_GIFT
+	object_event  4,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_SCRIPT, 0, CeladonMansionRoofHouseEeveeScript, EVENT_TOGGLE_CELADON_MANSION_EEVEE_GIFT
 
 	object_const_def
 	const CELADONMANSION_ROOF_HOUSE_HIKER
 	const CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL
 
-CeladonMansionRoofHouseHiddenPrintBlackboardLinkCableTextScript:
-; TODO(yellow): hidden event PrintBlackboardLinkCableText, LinkCableHelp
+CeladonMansionRoofHouseBlackboardScript:
+	; Yellow's LinkCableHelp lets you pick a heading; here they are read in turn
+	opentext
+	writetext CeladonMansionRoofHouseLinkCableHelpText
+	writetext CeladonMansionRoofHouseLinkCableInfoText1
+	writetext CeladonMansionRoofHouseLinkCableInfoText2
+	writetext CeladonMansionRoofHouseLinkCableInfoText3
+	endtext
+
+CeladonMansionRoofHouseEeveeScript:
+	givepoke EEVEE, 25
+	iffalsefwd .no_room
+	disappear CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL
+.no_room
 	end
 
-CeladonMansionRoofHouseHiddenPrintBlackboardLinkCableText_2Script:
-; TODO(yellow): hidden event PrintBlackboardLinkCableText, LinkCableHelp
-	end
+CeladonMansionRoofHouseLinkCableHelpText:
+	text "Trainer Tips"
 
-CeladonMansionRoofHouseHiddenPrintNotebookTextScript:
-; TODO(yellow): hidden event PrintNotebookText, TMNotebook
-	jumptext TMNotebook
+	para "Using a Game Link"
+	line "Cable"
+	prompt
+
+CeladonMansionRoofHouseLinkCableInfoText1:
+	text "When you have"
+	line "linked your Game"
+	cont "Boy with another"
+	cont "Game Boy, talk to"
+	cont "the attendant on"
+	cont "the right in any"
+	cont "#mon Center."
+	prompt
+
+CeladonMansionRoofHouseLinkCableInfoText2:
+	text "Colosseum lets"
+	line "you play against"
+	cont "a friend."
+	prompt
+
+CeladonMansionRoofHouseLinkCableInfoText3:
+	text "Trade Center is"
+	line "used for trading"
+	cont "#mon."
+	prompt
 
 CeladonMansionRoofHouseHikerText:
 	text "I know everything"
@@ -45,11 +76,6 @@ CeladonMansionRoofHouseHikerText:
 	para "Get together with"
 	line "your friends and"
 	cont "trade #mon!"
-	done
-
-CeladonMansionRoofHouseEeveePokeballTodoText:
-	; TODO(yellow): placeholder; gives mon EEVEE, 25; hideobject TOGGLE_CELADON_MANSION_EEVEE_GIFT
-	text "…"
 	done
 
 TMNotebook:
@@ -65,7 +91,5 @@ TMNotebook:
 	line "HMs that can be"
 	cont "used repeatedly."
 
-	para "Silph Co.@"
-	text_end
-	text_promptbutton
-	text_end
+	para "Silph Co."
+	done

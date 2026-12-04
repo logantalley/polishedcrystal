@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 669b03395e984ab664203d0330ff18ba7e78db1a (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 CeladonMart3F_MapScriptHeader:
 	def_scene_scripts
 
@@ -27,7 +25,7 @@ CeladonMart3F_MapScriptHeader:
 	bg_event 10,  1, BGEVENT_JUMPTEXT, CeladonMart3FPokemonPosterText
 
 	def_object_events
-	object_event 16,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMart3FClerkTM18PreReceiveText, -1
+	object_event 16,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonMart3FClerkScript, -1
 	object_event 11,  6, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMart3FGameBoyKid1Text, -1
 	object_event  7,  2, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMart3FGameBoyKid2Text, -1
 	object_event  8,  2, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMart3FGameBoyKid3Text, -1
@@ -40,6 +38,17 @@ CeladonMart3F_MapScriptHeader:
 	const CELADONMART3F_GAMEBOY_KID3
 	const CELADONMART3F_LITTLE_BOY
 
+CeladonMart3FClerkScript:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_TM18
+	iftrue_jumpopenedtext CeladonMart3FClerkTM18ExplanationText
+	writetext CeladonMart3FClerkTM18PreReceiveText
+	promptbutton
+	verbosegivetmhm TM_BULK_UP
+	setevent EVENT_GOT_TM18
+	jumpopenedtext CeladonMart3FClerkTM18ExplanationText
+
 CeladonMart3FClerkTM18PreReceiveText:
 	text "Oh, hi! I finally"
 	line "finished #mon!"
@@ -47,7 +56,7 @@ CeladonMart3FClerkTM18PreReceiveText:
 	para "Not done yet?"
 	line "This might be"
 	cont "useful!"
-	prompt
+	done
 
 CeladonMart3FGameBoyKid1Text:
 	text "Captured #mon"
@@ -121,22 +130,11 @@ CeladonMart3FPokemonPosterText:
 	line "Both are #mon!"
 	done
 
-CeladonMart3FClerkReceivedTM18Text:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text "<PLAYER> received"
-	line "@"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
-
 CeladonMart3FClerkTM18ExplanationText:
-	text "TM18 is Counter!"
-	line "Not like the one"
-	cont "I'm leaning on,"
-	cont "mind you!"
+	; Yellow's TM18 Counter is TM_BULK_UP here (item_map.json)
+	text "That TM is Bulk"
+	line "Up! It raises"
+	cont "Attack and"
+	cont "Defense!"
 	done
 
-CeladonMart3FClerkTM18NoRoomText:
-	text "Your pack is full"
-	line "of items!"
-	done

@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 622a6e3611af1584cddb4fd0c80b8a4455289fe2 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 LavenderMart_MapScriptHeader:
 	def_scene_scripts
 
@@ -16,7 +14,7 @@ LavenderMart_MapScriptHeader:
 	def_object_events
 	object_event  0,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, pokemart, MARTTYPE_STANDARD, MART_LAVENDER_MART, -1
 	object_event  3,  4, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, LavenderMartBaldingGuyText, -1
-	object_event  7,  2, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, LavenderMartCooltrainerMReviveText, -1
+	object_event  7,  2, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, LavenderMartCooltrainerMReviveScript, -1
 
 	object_const_def
 	const LAVENDERMART_CLERK
@@ -38,6 +36,11 @@ LavenderMartBaldingGuyText:
 	para "Do you know where"
 	line "I can get them?"
 	done
+
+LavenderMartCooltrainerMReviveScript:
+	checkevent EVENT_RESCUED_MR_FUJI
+	iftrue_jumptextfaceplayer LavenderMartCooltrainerMNuggetText
+	jumpthistextfaceplayer
 
 LavenderMartCooltrainerMReviveText:
 	text "You know Revive?"

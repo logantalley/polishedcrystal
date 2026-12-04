@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 042c5ed5c91766ffd14e294ddfa5e5ca4bf97a5a (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 LavenderCuboneHouse_MapScriptHeader:
 	def_scene_scripts
 
@@ -15,7 +13,7 @@ LavenderCuboneHouse_MapScriptHeader:
 
 	def_object_events
 	pokemon_event  3,  5, CUBONE, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, LavenderCuboneHouseCuboneText, -1
-	object_event  2,  4, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, LavenderCuboneHouseBrunetteGirlPoorCubonesMotherText, -1
+	object_event  2,  4, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, LavenderCuboneHouseBrunetteGirlPoorCubonesMotherScript, -1
 
 	object_const_def
 	const LAVENDERCUBONEHOUSE_CUBONE
@@ -24,6 +22,11 @@ LavenderCuboneHouse_MapScriptHeader:
 LavenderCuboneHouseCuboneText:
 	text "Cubone: Kyarugoo!@"
 	text_end
+
+LavenderCuboneHouseBrunetteGirlPoorCubonesMotherScript:
+	checkevent EVENT_RESCUED_MR_FUJI
+	iftrue_jumptextfaceplayer LavenderCuboneHouseBrunetteGirlGhostIsGoneText
+	jumpthistextfaceplayer
 
 LavenderCuboneHouseBrunetteGirlPoorCubonesMotherText:
 	text "I hate those"

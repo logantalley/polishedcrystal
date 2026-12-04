@@ -575,7 +575,14 @@ CheckGhostMap:
 	ret
 
 GhostMaps:
-; TODO (wave 2): add Pokémon Tower floors
+; Yellow: wild Pokémon in Pokémon Tower are unidentified Ghosts without the Silph Scope
+	map_id POKEMON_TOWER_1F
+	map_id POKEMON_TOWER_2F
+	map_id POKEMON_TOWER_3F
+	map_id POKEMON_TOWER_4F
+	map_id POKEMON_TOWER_5F
+	map_id POKEMON_TOWER_6F
+	map_id POKEMON_TOWER_7F
 	db 0 ; end
 
 CheckOnWater:

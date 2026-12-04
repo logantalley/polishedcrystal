@@ -84,14 +84,10 @@ SilphCo7FRivalBattleScript:
 	setlasttalked SILPHCO7F_RIVAL
 	winlosstext SilphCo7FRivalDefeatedText, SilphCo7FRivalVictoryText
 	; Yellow: OPP_RIVAL2, wTrainerNo = 4 + wRivalStarter
-	; TODO(yellow): define YELLOW_RIVAL_STARTER once wRivalStarter exists (area 1)
-IF DEF(YELLOW_RIVAL_STARTER)
 	readmem wRivalStarter
 	ifequalfwd 2, .flareon
 	ifequalfwd 3, .vaporeon
-ENDC
 	loadtrainer BLUE_RIVAL2, RIVAL2_SILPH_JOLTEON
-IF DEF(YELLOW_RIVAL_STARTER)
 	sjumpfwd .battle
 .flareon
 	loadtrainer BLUE_RIVAL2, RIVAL2_SILPH_FLAREON
@@ -99,7 +95,6 @@ IF DEF(YELLOW_RIVAL_STARTER)
 .vaporeon
 	loadtrainer BLUE_RIVAL2, RIVAL2_SILPH_VAPOREON
 .battle
-ENDC
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle

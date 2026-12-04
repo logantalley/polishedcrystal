@@ -571,6 +571,10 @@ SECTION "Text decoder", ROMX
 INCLUDE "engine/text/compressed_text.asm"
 
 
+SECTION "Yellow Spinners", ROMX
+
+INCLUDE "engine/events/yellow/spinners.asm"
+
 SECTION "Yellow Area 4 Events", ROMX
 
 INCLUDE "engine/events/yellow/dex_signs.asm"
