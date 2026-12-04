@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 073cc4a79de433a7112b27a5c62f0494275935d0 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 8 item(s); see utils/yellow/README.md
 FightingDojo_MapScriptHeader:
 	def_scene_scripts
 
@@ -10,12 +8,13 @@ FightingDojo_MapScriptHeader:
 	warp_event  5, 11, SAFFRON_CITY, 2
 
 	def_coord_events
+	coord_event  4,  3, SCENE_ALWAYS, FightingDojoMasterSpotsPlayerScript
 
 	def_bg_events
-	bg_event  3,  9, BGEVENT_READ, FightingDojoHiddenPrintFightingDojoTextScript
-	bg_event  6,  9, BGEVENT_READ, FightingDojoHiddenPrintFightingDojoText_2Script
-	bg_event  4,  0, BGEVENT_READ, FightingDojoHiddenPrintFightingDojoText2Script
-	bg_event  5,  0, BGEVENT_READ, FightingDojoHiddenPrintFightingDojoText3Script
+	bg_event  3,  9, BGEVENT_UP, FightingDojoSignScript
+	bg_event  6,  9, BGEVENT_UP, FightingDojoSignScript
+	bg_event  4,  0, BGEVENT_UP, FightingDojoEnemiesScript
+	bg_event  5,  0, BGEVENT_UP, FightingDojoWhatGoesAroundScript
 
 	def_object_events
 	object_event  5,  3, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, FightingDojoKarateMasterScript, -1 ; trainer BLACKBELT_T, BLACKBELT_T_TROY
@@ -23,8 +22,8 @@ FightingDojo_MapScriptHeader:
 	object_event  3,  6, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerFightingDojoBlackbelt2, -1
 	object_event  5,  5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerFightingDojoBlackbelt3, -1
 	object_event  5,  7, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerFightingDojoBlackbelt4, -1
-	object_event  4,  1, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_COMMAND, jumptext, FightingDojoHitmonleePokeBallText, EVENT_TOGGLE_FIGHTING_DOJO_GIFT_1
-	object_event  5,  1, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_COMMAND, jumptext, FightingDojoHitmonchanPokeBallText, EVENT_TOGGLE_FIGHTING_DOJO_GIFT_2
+	object_event  4,  1, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_SCRIPT, 0, FightingDojoHitmonleePokeBallScript, EVENT_TOGGLE_FIGHTING_DOJO_GIFT_1
+	object_event  5,  1, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_SCRIPT, 0, FightingDojoHitmonchanPokeBallScript, EVENT_TOGGLE_FIGHTING_DOJO_GIFT_2
 
 	object_const_def
 	const FIGHTINGDOJO_KARATE_MASTER
@@ -35,9 +34,85 @@ FightingDojo_MapScriptHeader:
 	const FIGHTINGDOJO_HITMONLEE_POKE_BALL
 	const FIGHTINGDOJO_HITMONCHAN_POKE_BALL
 
+FightingDojoMasterSpotsPlayerScript:
+	checkevent EVENT_BEAT_KARATE_MASTER
+	iftrue DoNothingScript
+	turnobject PLAYER, RIGHT
+	turnobject FIGHTINGDOJO_KARATE_MASTER, LEFT
 FightingDojoKarateMasterScript:
-; TODO(yellow): scripted in Yellow (FightingDojoKarateMasterText): checks EVENT_DEFEATED_FIGHTING_DOJO; jp .defeated_dojo; checks EVENT_BEAT_KARATE_MASTER; jp .defeated_master; text .Text; text .DefeatedText; call SaveEndBattleTextPointers; call EngageMapTrainer; call InitBattleEnemyPa…
-	jumptext FightingDojoKarateMasterText
+	checkevent EVENT_DEFEATED_FIGHTING_DOJO
+	iftrue_jumptextfaceplayer FightingDojoKarateMasterStayAndTrainWithUsText
+	checkevent EVENT_BEAT_KARATE_MASTER
+	iftrue_jumptextfaceplayer FightingDojoKarateMasterIWillGiveYouAPokemonText
+	showtextfaceplayer FightingDojoKarateMasterText
+	winlosstext FightingDojoKarateMasterDefeatedText, 0
+	loadtrainer BLACKBELT_T, BLACKBELT_T_TROY
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_KARATE_MASTER
+	setevent EVENT_BEAT_FIGHTING_DOJO_TRAINER_0
+	setevent EVENT_BEAT_FIGHTING_DOJO_TRAINER_1
+	setevent EVENT_BEAT_FIGHTING_DOJO_TRAINER_2
+	setevent EVENT_BEAT_FIGHTING_DOJO_TRAINER_3
+	jumptextfaceplayer FightingDojoKarateMasterIWillGiveYouAPokemonText
+
+FightingDojoHitmonleePokeBallScript:
+	checkevent EVENT_GOT_HITMONLEE
+	iftrue_jumptext FightingDojoBetterNotGetGreedyText
+	checkevent EVENT_GOT_HITMONCHAN
+	iftrue_jumptext FightingDojoBetterNotGetGreedyText
+	setmonval HITMONLEE
+	special Special_YellowShowDexEntry
+	opentext
+	writetext FightingDojoHitmonleePokeBallText
+	yesorno
+	iffalse_endtext
+	givepoke HITMONLEE, 30
+	iffalse_endtext
+	closetext
+	disappear FIGHTINGDOJO_HITMONLEE_POKE_BALL
+	setevent EVENT_GOT_HITMONLEE
+	setevent EVENT_DEFEATED_FIGHTING_DOJO
+	end
+
+FightingDojoHitmonchanPokeBallScript:
+	checkevent EVENT_GOT_HITMONLEE
+	iftrue_jumptext FightingDojoBetterNotGetGreedyText
+	checkevent EVENT_GOT_HITMONCHAN
+	iftrue_jumptext FightingDojoBetterNotGetGreedyText
+	setmonval HITMONCHAN
+	special Special_YellowShowDexEntry
+	opentext
+	writetext FightingDojoHitmonchanPokeBallText
+	yesorno
+	iffalse_endtext
+	givepoke HITMONCHAN, 30
+	iffalse_endtext
+	closetext
+	disappear FIGHTINGDOJO_HITMONCHAN_POKE_BALL
+	setevent EVENT_GOT_HITMONCHAN
+	setevent EVENT_DEFEATED_FIGHTING_DOJO
+	end
+
+FightingDojoSignScript:
+	jumpthistext
+
+	text "Fighting Dojo"
+	done
+
+FightingDojoEnemiesScript:
+	jumpthistext
+
+	text "Enemies on every"
+	line "side!"
+	done
+
+FightingDojoWhatGoesAroundScript:
+	jumpthistext
+
+	text "What goes around"
+	line "comes around!"
+	done
 
 GenericTrainerFightingDojoBlackbelt1:
 	generictrainer BLACKBELT_T, BLACKBELT_T_VERN, EVENT_BEAT_FIGHTING_DOJO_TRAINER_0, .SeenText, .BeatenText
@@ -118,22 +193,6 @@ GenericTrainerFightingDojoBlackbelt4:
 	line "I give up!"
 	done
 
-FightingDojoHiddenPrintFightingDojoTextScript:
-; TODO(yellow): hidden event PrintFightingDojoText, SPRITE_FACING_UP
-	end
-
-FightingDojoHiddenPrintFightingDojoText_2Script:
-; TODO(yellow): hidden event PrintFightingDojoText, SPRITE_FACING_UP
-	end
-
-FightingDojoHiddenPrintFightingDojoText2Script:
-; TODO(yellow): hidden event PrintFightingDojoText2, SPRITE_FACING_UP
-	end
-
-FightingDojoHiddenPrintFightingDojoText3Script:
-; TODO(yellow): hidden event PrintFightingDojoText3, SPRITE_FACING_UP
-	end
-
 FightingDojoKarateMasterText:
 	text "Grunt!"
 
@@ -163,7 +222,7 @@ FightingDojoHitmonchanPokeBallText:
 FightingDojoKarateMasterDefeatedText:
 	text "Hwa!"
 	line "Arrgh! Beaten!"
-	prompt
+	done
 
 FightingDojoKarateMasterIWillGiveYouAPokemonText:
 	text "Indeed, I have"
