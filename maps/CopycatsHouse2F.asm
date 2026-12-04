@@ -43,7 +43,7 @@ CopycatsHouse2FCopycatScript:
 
 CopycatsHouse2FPCScript:
 	readvar VAR_FACING
-	ifequal UP, .facing_up
+	ifequalfwd UP, .facing_up
 	jumptext CopycatsHouse2FPCCantSeeText
 
 .facing_up
