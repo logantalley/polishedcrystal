@@ -1,4 +1,3 @@
-; yellow-import: generated sha1 f6a8c1ec4786faa0f760a011140abb95b2f3e80c (edit freely; any edit keeps --apply from overwriting it)
 PewterSpeechHouse_MapScriptHeader:
 	def_scene_scripts
 
