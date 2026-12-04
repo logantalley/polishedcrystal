@@ -2402,15 +2402,8 @@ PlayVictoryMusic:
 ; These functions check if the current opponent is a gym leader or one of a
 ; few other special trainers.
 
-; Note: KantoGymLeaders is a subset of JohtoGymLeaders. If you wish to
-; differentiate between the two, call IsKantoGymLeader first.
-
-IsKantoGymLeader:
-	ld hl, KantoGymLeaders
-	jr IsBossTrainerCommon
-
-IsJohtoGymLeader:
-	ld hl, JohtoGymLeaders
+IsGymLeader:
+	ld hl, GymLeaders
 	jr IsBossTrainerCommon
 
 IsBossTrainer:
@@ -2755,7 +2748,7 @@ FinalPkmnMusicAndAnimation:
 	; ...play the final Pokémon music...
 	ld a, COND_FINAL_MON
 	call SetVariableBattleMusicCondition
-	call IsJohtoGymLeader
+	call IsGymLeader
 	jr nc, .no_music
 	push de
 	ld e, MUSIC_NONE

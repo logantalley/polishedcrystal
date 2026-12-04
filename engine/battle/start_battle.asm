@@ -110,7 +110,7 @@ PlayBattleMusic:
 
 
 	ld e, MUSIC_KANTO_GYM_LEADER_BATTLE
-	farcall IsKantoGymLeader
+	farcall IsGymLeader
 	jr c, .done
 
 	ld a, [wLinkMode]

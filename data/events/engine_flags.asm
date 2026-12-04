@@ -130,46 +130,6 @@ EngineFlags:
 
 
 
-	engine_flag wPokemonJournals, FALKNER_JOURNAL
-	engine_flag wPokemonJournals, BUGSY_JOURNAL
-	engine_flag wPokemonJournals, WHITNEY_JOURNAL
-	engine_flag wPokemonJournals, MORTY_JOURNAL
-	engine_flag wPokemonJournals, CHUCK_JOURNAL
-	engine_flag wPokemonJournals, JASMINE_JOURNAL
-	engine_flag wPokemonJournals, PRYCE_JOURNAL
-	engine_flag wPokemonJournals, CLAIR_JOURNAL
-	engine_flag wPokemonJournals, BROCK_JOURNAL
-	engine_flag wPokemonJournals, MISTY_JOURNAL
-	engine_flag wPokemonJournals, LT_SURGE_JOURNAL
-	engine_flag wPokemonJournals, ERIKA_JOURNAL
-	engine_flag wPokemonJournals, JANINE_JOURNAL
-	engine_flag wPokemonJournals, SABRINA_JOURNAL
-	engine_flag wPokemonJournals, BLAINE_JOURNAL
-	engine_flag wPokemonJournals, BLUE_JOURNAL
-	engine_flag wPokemonJournals, WILL_JOURNAL
-	engine_flag wPokemonJournals, KOGA_JOURNAL
-	engine_flag wPokemonJournals, BRUNO_JOURNAL
-	engine_flag wPokemonJournals, KAREN_JOURNAL
-	engine_flag wPokemonJournals, LANCE_JOURNAL
-	engine_flag wPokemonJournals, RED_JOURNAL
-	engine_flag wPokemonJournals, GREEN_JOURNAL
-	engine_flag wPokemonJournals, PROF_OAK_JOURNAL
-	engine_flag wPokemonJournals, PROF_ELM_JOURNAL
-	engine_flag wPokemonJournals, PROF_IVY_JOURNAL
-	engine_flag wPokemonJournals, PROF_WESTWOOD_JOURNAL
-	engine_flag wPokemonJournals, GIOVANNI_JOURNAL
-	engine_flag wPokemonJournals, LORELEI_JOURNAL
-	engine_flag wPokemonJournals, AGATHA_JOURNAL
-	engine_flag wPokemonJournals, BILL_JOURNAL
-	engine_flag wPokemonJournals, KURT_JOURNAL
-	engine_flag wPokemonJournals, MR_FUJI_JOURNAL
-	engine_flag wPokemonJournals, PROF_WILLOW_JOURNAL
-	engine_flag wPokemonJournals, STEVEN_JOURNAL
-	engine_flag wPokemonJournals, CYNTHIA_JOURNAL
-	engine_flag wPokemonJournals, WALKER_JOURNAL
-	engine_flag wPokemonJournals, KIYO_JOURNAL
-	engine_flag wPokemonJournals, PALMER_JOURNAL
-	engine_flag wPokemonJournals, THORTON_JOURNAL
 
 	engine_flag wStatusFlags3, STATUSFLAGS3_JUDGE_MACHINE_F
 

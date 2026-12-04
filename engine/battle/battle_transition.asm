@@ -585,7 +585,7 @@ StartTrainerBattle_LoadPokeBallGraphics:
 	jr nz, .loop1
 
 	ld a, [wOtherTrainerClass]
-	farcall IsJohtoGymLeader
+	farcall IsGymLeader
 	ld de, GymLeaderTransition
 	jr c, .got_transition
 	ld a, [wOtherTrainerClass]
