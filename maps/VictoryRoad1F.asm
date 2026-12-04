@@ -1,9 +1,9 @@
-; yellow-import: generated sha1 47d6dfa2154bb4d03955c35446f14840763f33de (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 VictoryRoad1F_MapScriptHeader:
 	def_scene_scripts
+	scene_script VictoryRoad1FBoulderSwitchScene, SCENE_VICTORYROAD1F_DEFAULT
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, VictoryRoad1FSwitchBlocksCallback
 
 	def_warp_events
 	warp_event  8, 17, ROUTE_23, 3
@@ -32,7 +32,28 @@ VictoryRoad1F_MapScriptHeader:
 	const VICTORYROAD1F_BOULDER2
 	const VICTORYROAD1F_BOULDER3
 
-; yellow: VictoryRoad1F_Script also calls: .next
+VictoryRoad1FBoulderSwitchScene:
+; Yellow: CheckBoulderCoords on the floor switch(es)
+	checkevent EVENT_VICTORY_ROAD_1_BOULDER_ON_SWITCH
+	iftruefwd .not0
+	callasm YellowCheckBoulderAt
+	db 17, 13
+	iffalsefwd .not0
+	setevent EVENT_VICTORY_ROAD_1_BOULDER_ON_SWITCH
+	playsound SFX_STRENGTH
+	changeblock 8, 12, $1d
+	refreshmap
+.not0:
+	end
+
+VictoryRoad1FSwitchBlocksCallback:
+	checkevent EVENT_VICTORY_ROAD_1_BOULDER_ON_SWITCH
+	iffalsefwd .off0
+	changeblock 8, 12, $1d
+.off0:
+	endcallback
+
+
 
 GenericTrainerVictoryRoad1FCooltrainerF:
 	generictrainer COOLTRAINERF, EDIE, EVENT_BEAT_VICTORY_ROAD_1_TRAINER_0, .SeenText, .BeatenText

@@ -1,9 +1,10 @@
-; yellow-import: generated sha1 fba2948e942cd4363b744e0658b0424c8369a4c3 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 VictoryRoad2F_MapScriptHeader:
 	def_scene_scripts
+	scene_script VictoryRoad2FBoulderSwitchScene, SCENE_VICTORYROAD2F_DEFAULT
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, VictoryRoad2FResetSwitchCallback
+	callback MAPCALLBACK_TILES, VictoryRoad2FSwitchBlocksCallback
 
 	def_warp_events
 	warp_event  0,  8, VICTORY_ROAD_1F, 3
@@ -13,6 +14,7 @@ VictoryRoad2F_MapScriptHeader:
 	warp_event 25, 14, VICTORY_ROAD_3F, 3
 	warp_event 27,  7, VICTORY_ROAD_3F, 2
 	warp_event  1,  1, VICTORY_ROAD_3F, 4
+	warp_event 22, 16, VICTORY_ROAD_3F, 5 ; landing spot of the 3F hole
 
 	def_coord_events
 
@@ -50,7 +52,46 @@ VictoryRoad2F_MapScriptHeader:
 	const VICTORYROAD2F_BOULDER2
 	const VICTORYROAD2F_BOULDER3
 
-; yellow: VictoryRoad2F_Script also calls: VictoryRoad2FResetBoulderEventScript, VictoryRoad2FCheckBoulderEventScript
+VictoryRoad2FResetSwitchCallback:
+	clearevent EVENT_VICTORY_ROAD_1_BOULDER_ON_SWITCH
+	endcallback
+
+VictoryRoad2FBoulderSwitchScene:
+; Yellow: CheckBoulderCoords on the floor switch(es)
+	checkevent EVENT_VICTORY_ROAD_2_BOULDER_ON_SWITCH1
+	iftruefwd .not0
+	callasm YellowCheckBoulderAt
+	db 1, 16
+	iffalsefwd .not0
+	setevent EVENT_VICTORY_ROAD_2_BOULDER_ON_SWITCH1
+	playsound SFX_STRENGTH
+	changeblock 6, 8, $15
+	refreshmap
+.not0:
+	checkevent EVENT_VICTORY_ROAD_2_BOULDER_ON_SWITCH2
+	iftruefwd .not1
+	callasm YellowCheckBoulderAt
+	db 9, 16
+	iffalsefwd .not1
+	setevent EVENT_VICTORY_ROAD_2_BOULDER_ON_SWITCH2
+	playsound SFX_STRENGTH
+	changeblock 22, 14, $1d
+	refreshmap
+.not1:
+	end
+
+VictoryRoad2FSwitchBlocksCallback:
+	checkevent EVENT_VICTORY_ROAD_2_BOULDER_ON_SWITCH1
+	iffalsefwd .off0
+	changeblock 6, 8, $15
+.off0:
+	checkevent EVENT_VICTORY_ROAD_2_BOULDER_ON_SWITCH2
+	iffalsefwd .off1
+	changeblock 22, 14, $1d
+.off1:
+	endcallback
+
+
 
 GenericTrainerVictoryRoad2FHiker:
 	generictrainer BLACKBELT_T, BLACKBELT_T_EDDIE, EVENT_BEAT_VICTORY_ROAD_2_TRAINER_0, .SeenText, .BeatenText

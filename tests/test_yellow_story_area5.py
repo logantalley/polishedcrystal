@@ -186,3 +186,32 @@ def test_route23_badge_check(emu):
     emu.walk('up', 1)
     assert emu.xy()[1] < 136, emu.xy()
     assert not emu.crashes
+
+
+# -- Victory Road --------------------------------------------------------------
+
+OBJECT_LENGTH, OBJECT_MOVEMENT_TYPE, OBJECT_MAP_X, OBJECT_MAP_Y = 34, 3, 0x10, 0x11
+SPRITEMOVEDATA_STRENGTH_BOULDER = 0x13
+
+
+def boulders(e):
+    base = e.addr('wPlayerStruct')
+    b = e._bank('wPlayerStruct')
+    return [(b, base + i * OBJECT_LENGTH) for i in range(13)
+            if e.m[b, base + i * OBJECT_LENGTH] and
+            e.m[b, base + i * OBJECT_LENGTH + OBJECT_MOVEMENT_TYPE] == SPRITEMOVEDATA_STRENGTH_BOULDER]
+
+
+def put_boulder(e, x, y):
+    b, a = boulders(e)[0]
+    e.m[b, a + OBJECT_MAP_X] = x + 4
+    e.m[b, a + OBJECT_MAP_Y] = y + 4
+
+
+def test_victory_road_1f_boulder_switch(emu):
+    enter(emu, 'VICTORY_ROAD_1F', 8, 17)
+    assert not ev(emu, 'EVENT_VICTORY_ROAD_1_BOULDER_ON_SWITCH')
+    put_boulder(emu, 17, 13)
+    emu.wait(60)
+    assert ev(emu, 'EVENT_VICTORY_ROAD_1_BOULDER_ON_SWITCH')
+    assert not emu.crashes
