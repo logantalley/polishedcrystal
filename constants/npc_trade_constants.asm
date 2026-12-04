@@ -26,6 +26,9 @@ DEF NPCTRADE_STRUCT_LENGTH EQU _RS
 	const NPC_TRADE_JEEVES  ; 8
 	const NPC_TRADE_GURIO   ; 9 (Yellow TRADE_FOR_GURIO, Route 11 gate)
 	const NPC_TRADE_SPIKE   ; 10 (Yellow TRADE_FOR_SPIKE, Route 18 gate)
+	const NPC_TRADE_BUFFY   ; Yellow TRADE_FOR_BUFFY, Cinnabar Lab trade room
+	const NPC_TRADE_CEZANNE ; Yellow TRADE_FOR_CEZANNE, Cinnabar Lab trade room
+	const NPC_TRADE_STICKY  ; Yellow TRADE_FOR_STICKY, Cinnabar Lab fossil room
 DEF NUM_NPC_TRADES EQU const_value
 
 ; trade gender limits

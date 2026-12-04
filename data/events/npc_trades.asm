@@ -88,4 +88,28 @@ NPCTrades:
 	db $EE, $EE, $EE, NAT_ATK_UP_SATK_DOWN,  POKE_BALL,    NO_ITEM
 	dw 41377
 	rawchar "Trainer", $00
+; NPC_TRADE_BUFFY in Cinnabar Lab Trade Room (Yellow)
+	db TRADE_DIALOGSET_NEWBIE
+	dp GOLDUCK, NO_FORM   ; wants
+	dp RHYDON, MALE       ; gives
+	rawchar "Buffy@@@@@@"
+	db $EE, $EE, $EE, NAT_ATK_UP_SATK_DOWN,  POKE_BALL,    NO_ITEM
+	dw 18027
+	rawchar "Trainer", $00
+; NPC_TRADE_CEZANNE in Cinnabar Lab Trade Room (Yellow)
+	db TRADE_DIALOGSET_HAPPY
+	dp GROWLITHE, NO_FORM ; wants
+	dp DEWGONG, MALE      ; gives
+	rawchar "Cezanne@@@@"
+	db $EE, $EE, $EE, NAT_SATK_UP_ATK_DOWN,  POKE_BALL,    NO_ITEM
+	dw 50271
+	rawchar "Trainer", $00
+; NPC_TRADE_STICKY in Cinnabar Lab Fossil Room (Yellow)
+	db TRADE_DIALOGSET_HAPPY
+	dp KANGASKHAN, NO_FORM ; wants
+	dp MUK, MALE           ; gives
+	rawchar "Sticky@@@@@"
+	db $EE, $EE, $EE, NAT_DEF_UP_ATK_DOWN,   POKE_BALL,    NO_ITEM
+	dw 31734
+	rawchar "Trainer", $00
 	assert_table_length NUM_NPC_TRADES

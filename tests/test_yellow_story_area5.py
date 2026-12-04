@@ -308,3 +308,34 @@ def test_blaine_battle_badge_tm(emu):
     assert ev(emu, 'EVENT_BEAT_BLAINE')
     assert ev(emu, 'EVENT_BEAT_CINNABAR_GYM_TRAINER_6')
     assert not emu.crashes
+
+
+# -- Cinnabar Lab ----------------------------------------------------------------
+
+def talk_to(e, direction, tries=20):
+    # face an NPC (that may wander) and press A until a script runs
+    for _ in range(tries):
+        e.press(direction, hold=2, after=4)
+        e.press('a', after=20)
+        if e['wScriptRunning']:
+            return True
+    return False
+
+
+def test_fossil_revived_after_walk(emu):
+    enter(emu, 'CINNABAR_LAB_FOSSIL_ROOM', 5, 4,
+          flags=('EVENT_GAVE_FOSSIL_TO_LAB', 'EVENT_LAB_REVIVING_DOME_FOSSIL'))
+    n = emu['wPartyCount']
+    assert talk_to(emu, 'up')
+    assert mash_until(emu, lambda: emu['wPartyCount'] == n + 1, 80, 30, 'b'), 'no Kabuto'
+    mash_until(emu, lambda: not emu['wScriptRunning'], 60, 30, 'b')
+    assert not ev(emu, 'EVENT_GAVE_FOSSIL_TO_LAB')
+    assert not ev(emu, 'EVENT_LAB_REVIVING_DOME_FOSSIL')
+    assert not emu.crashes
+
+
+def test_lab_trade_dialog(emu):
+    enter(emu, 'CINNABAR_LAB_TRADE_ROOM', 1, 5)
+    assert talk_to(emu, 'up')
+    mash_until(emu, lambda: not emu['wScriptRunning'], 60, 30, 'b')
+    assert not emu.crashes

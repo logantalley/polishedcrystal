@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 bd7dbb6e6fad066fd204232f14ac8247c352a534 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 CinnabarLabTradeRoom_MapScriptHeader:
 	def_scene_scripts
 
@@ -15,8 +13,8 @@ CinnabarLabTradeRoom_MapScriptHeader:
 
 	def_object_events
 	object_event  3,  2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CinnabarLabTradeRoomSuperNerdText, -1
-	object_event  1,  4, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CinnabarLabTradeRoomGrampsTodoText, -1
-	object_event  5,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CinnabarLabTradeRoomBeautyTodoText, -1
+	object_event  1,  4, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarLabTradeRoomGrampsScript, -1
+	object_event  5,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarLabTradeRoomBeautyScript, -1
 
 	object_const_def
 	const CINNABARLABTRADEROOM_SUPER_NERD
@@ -33,12 +31,14 @@ CinnabarLabTradeRoomSuperNerdText:
 	cont "#mon!"
 	done
 
-CinnabarLabTradeRoomGrampsTodoText:
-	; TODO(yellow): placeholder; code (no recognisable calls)
-	text "…"
-	done
+CinnabarLabTradeRoomGrampsScript:
+	faceplayer
+	opentext
+	trade NPC_TRADE_BUFFY
+	waitendtext
 
-CinnabarLabTradeRoomBeautyTodoText:
-	; TODO(yellow): placeholder; code (no recognisable calls)
-	text "…"
-	done
+CinnabarLabTradeRoomBeautyScript:
+	faceplayer
+	opentext
+	trade NPC_TRADE_CEZANNE
+	waitendtext
