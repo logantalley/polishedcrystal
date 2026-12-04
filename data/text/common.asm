@@ -2191,84 +2191,78 @@ _InitialOptionsText::
 
 SECTION "_ElmText1", ROMX
 _ElmText1::
-	text "Hello! Sorry to"
-	line "keep you waiting!"
+	text "Hello there!"
+	line "Welcome to the"
+	cont "world of #mon!"
 
-if !DEF(DEBUG)
-	para "Welcome to the"
-	line "world of #mon!"
-
-	para "My name is Oak."
-
-	para "People call me the"
-	line "#mon Prof."
-endc
+	para "My name is Oak!"
+	line "People call me"
+	cont "the #mon Prof!"
 	prompt
 
 SECTION "_ElmText2", ROMX
 _ElmText2::
-	text "This world is in-"
-	line "habited by crea-"
-	cont "tures that we call"
-	cont "#mon.@"
+	text "This world is"
+	line "inhabited by"
+	cont "creatures called"
+	cont "#mon!@"
 	text_end
 
 SECTION "_ElmText4", ROMX
 _ElmText4::
-	text "People and #mon"
-	line "live together by"
+	text "For some people,"
+	line "#mon are"
+	cont "pets. Others use"
+	cont "them for fights."
 
-	para "supporting each"
-	line "other."
+	para "Myself…"
 
-	para "Some people play"
-	line "with #mon, some"
-	cont "battle with them."
-	prompt
-
-SECTION "_ElmText5", ROMX
-_ElmText5::
-	text "But we don't know"
-	line "everything about"
-	cont "#mon yet."
-
-	para "There are still"
-	line "many mysteries to"
-	cont "solve."
-
-	para "That's why I study"
-	line "#mon every day."
+	para "I study #mon"
+	line "as a profession."
 	prompt
 
 SECTION "_ElmText6", ROMX
 _ElmText6::
-	text "Please tell me"
-	line "your name."
+	text "First, what is"
+	line "your name?"
 	prompt
 
 SECTION "_ElmText7", ROMX
 _ElmText7::
-	text "<PLAYER>, are you"
-	line "ready?"
+	text "Right! So your"
+	line "name is <PLAYER>!"
+	prompt
 
-if !DEF(DEBUG)
+SECTION "_IntroduceRivalText", ROMX
+_IntroduceRivalText::
+	text "This is my grand-"
+	line "son. He's been"
+	cont "your rival since"
+	cont "you were a baby."
+
+	para "…Erm, what is"
+	line "his name again?"
+	prompt
+
+SECTION "_HisNameIsText", ROMX
+_HisNameIsText::
+	text "That's right! I"
+	line "remember now! His"
+	cont "name is <RIVAL>!"
+	prompt
+
+SECTION "_OakSpeechText3", ROMX
+_OakSpeechText3::
+	text "<PLAYER>!"
+
 	para "Your very own"
-	line "#mon story is"
-	cont "about to unfold."
-
-	para "You'll face fun"
-	line "times and tough"
-	cont "challenges."
+	line "#mon legend is"
+	cont "about to unfold!"
 
 	para "A world of dreams"
 	line "and adventures"
-
-	para "with #mon"
-	line "awaits! Let's go!"
-endc
-
-	para "I'll be seeing you"
-	line "later!"
+	cont "with #mon"
+	cont "awaits! Let's go!"
 	done
 
 SECTION "_WarnVBAText", ROMX

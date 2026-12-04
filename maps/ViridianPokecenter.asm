@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 9307153c1cd5e2f367fc81cd16df151fdf4fb62a (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 ViridianPokecenter_MapScriptHeader:
 	def_scene_scripts
 
@@ -12,7 +10,7 @@ ViridianPokecenter_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  4, BGEVENT_READ, ViridianPokecenterHiddenPrintBenchGuyTextScript
+	bg_event  0,  4, BGEVENT_LEFT, ViridianPokecenterBenchGuyScript
 	bg_event 13,  3, BGEVENT_JUMPSTD, pcscript
 
 	def_object_events
@@ -29,11 +27,14 @@ ViridianPokecenter_MapScriptHeader:
 	const VIRIDIANPOKECENTER_LINK_RECEPTIONIST
 	const VIRIDIANPOKECENTER_CHANSEY
 
-; yellow: ViridianPokecenter_Script also calls: Serial_TryEstablishingExternallyClockedConnection
+ViridianPokecenterBenchGuyScript:
+	jumpthistext
 
-ViridianPokecenterHiddenPrintBenchGuyTextScript:
-; TODO(yellow): hidden event PrintBenchGuyText, SPRITE_FACING_LEFT
-	end
+	text "#mon Centers"
+	line "heal your tired,"
+	cont "hurt or fainted"
+	cont "#mon!"
+	done
 
 ViridianPokecenterGentlemanText:
 	text "You can use that"
@@ -53,11 +54,15 @@ ViridianPokecenterCooltrainerMText:
 	done
 
 ViridianPokecenterLinkReceptionistTodoText:
-	; TODO(yellow): placeholder; cable club receptionist (PC: link is on Pokecenter 2F)
-	text "…"
+	; TODO(yellow): link battles/trades live on PC's Pokecenter 2F, which
+	; Yellow's Pokecenters have no stairs to; this is Yellow's "not linked" line
+	text "This area is"
+	line "reserved for 2"
+	cont "friends who are"
+	cont "linked by cable."
 	done
 
 ViridianPokeCenterChanseyTodoText:
-	; TODO(yellow): placeholder; callfar PokecenterChanseyText
-	text "…"
+	text "Chansey: Chaaan"
+	line "sey!"
 	done

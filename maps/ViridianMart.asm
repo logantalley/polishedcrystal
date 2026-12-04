@@ -1,9 +1,10 @@
-; yellow-import: generated sha1 421c5ba310cccad71872c7e374b5f5be1c4908b5 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 ViridianMart_MapScriptHeader:
 	def_scene_scripts
+	scene_script ViridianMartOaksParcelScene
+	scene_script DoNothingScript
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, ViridianMartSpawnOldManCallback
 
 	def_warp_events
 	warp_event  3,  7, VIRIDIAN_CITY, 2
@@ -14,31 +15,57 @@ ViridianMart_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  0,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianMartObject1TodoText, -1
-	object_event  5,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianMartObject2TodoText, -1
-	object_event  3,  3, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianMartObject3TodoText, -1
+	object_event  0,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianMartClerkScript, -1
+	object_event  5,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianMartYoungsterText, -1
+	object_event  3,  3, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianMartCooltrainerMText, -1
 
 	object_const_def
 	const VIRIDIANMART_CLERK
 	const VIRIDIANMART_YOUNGSTER
 	const VIRIDIANMART_COOLTRAINER_M
 
-; yellow: ViridianMart_Script also calls: ViridianMartCheckParcelDeliveredScript
+ViridianMartSpawnOldManCallback:
+	; Yellow ViridianMartScript2: the old man from the catching demo moves up
+	checkevent EVENT_COMPLETED_CATCH_TRAINING
+	iffalsefwd .done
+	checkevent EVENT_SPAWNED_OLD_MAN_1
+	iftruefwd .done
+	setevent EVENT_SPAWNED_OLD_MAN_1
+	setevent EVENT_TOGGLE_OLD_MAN_2
+	clearevent EVENT_TOGGLE_OLD_MAN_1
+.done
+	endcallback
 
-ViridianMartObject1TodoText:
-	; TODO(yellow): placeholder; no text pointer
-	text "…"
-	done
+ViridianMartOaksParcelScene:
+	sdefer .Script
+	end
 
-ViridianMartObject2TodoText:
-	; TODO(yellow): placeholder; no text pointer
-	text "…"
-	done
+.Script:
+	showtext ViridianMartClerkYouCameFromPalletTownText
+	applymovement PLAYER, ViridianMartPlayerToCounterMovement
+	opentext
+	writetext ViridianMartClerkParcelQuestText
+	givekeyitem OAKS_PARCEL
+	playsound SFX_KEY_ITEM
+	waitsfx
+	waitbutton
+	closetext
+	setevent EVENT_GOT_OAKS_PARCEL
+	setscene SCENE_VIRIDIANMART_NOOP
+	end
 
-ViridianMartObject3TodoText:
-	; TODO(yellow): placeholder; no text pointer
-	text "…"
-	done
+ViridianMartClerkScript:
+	checkevent EVENT_OAK_GOT_PARCEL
+	iffalse_jumptextfaceplayer ViridianMartClerkSayHiToOakText
+	faceplayer
+	pokemart MARTTYPE_STANDARD, MART_VIRIDIAN
+	end
+
+ViridianMartPlayerToCounterMovement:
+	step_up
+	step_up
+	step_left
+	step_end
 
 ViridianMartClerkSayHiToOakText:
 	text "Okay! Say hi to"

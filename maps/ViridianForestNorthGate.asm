@@ -1,4 +1,3 @@
-; yellow-import: generated sha1 da6fd6a28526456090d4bc150cb2a93c69eab378 (edit freely; any edit keeps --apply from overwriting it)
 ViridianForestNorthGate_MapScriptHeader:
 	def_scene_scripts
 

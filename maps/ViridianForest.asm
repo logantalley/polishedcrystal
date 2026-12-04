@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 d35a573e59b87bb43ccdefc55b5010e5b1c73790 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 6 item(s); see utils/yellow/README.md
 ViridianForest_MapScriptHeader:
 	def_scene_scripts
 
@@ -16,12 +14,12 @@ ViridianForest_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event 24, 40, BGEVENT_READ, ViridianForestTrainerTips1Script
-	bg_event 16, 32, BGEVENT_READ, ViridianForestUseAntidoteSignScript
-	bg_event 26, 17, BGEVENT_READ, ViridianForestTrainerTips2Script
-	bg_event  4, 24, BGEVENT_READ, ViridianForestTrainerTips3Script
-	bg_event 18, 45, BGEVENT_READ, ViridianForestTrainerTips4Script
-	bg_event  2,  1, BGEVENT_READ, ViridianForestLeavingSignScript
+	bg_event 24, 40, BGEVENT_JUMPTEXT, ViridianForestTrainerTips1Text
+	bg_event 16, 32, BGEVENT_JUMPTEXT, ViridianForestUseAntidoteSignText
+	bg_event 26, 17, BGEVENT_JUMPTEXT, ViridianForestTrainerTips2Text
+	bg_event  4, 24, BGEVENT_JUMPTEXT, ViridianForestTrainerTips3Text
+	bg_event 18, 45, BGEVENT_JUMPTEXT, ViridianForestTrainerTips4Text
+	bg_event  2,  1, BGEVENT_JUMPTEXT, ViridianForestLeavingSignText
 	bg_event  1, 18, BGEVENT_ITEM + POTION, EVENT_VIRIDIAN_FOREST_HIDDEN_POTION
 	bg_event 16, 42, BGEVENT_ITEM + ANTIDOTE, EVENT_VIRIDIAN_FOREST_HIDDEN_ANTIDOTE
 
@@ -148,30 +146,6 @@ GenericTrainerViridianForestYoungster5:
 	text "After"
 	line "all I did..."
 	done
-
-ViridianForestTrainerTips1Script:
-; TODO(yellow): scripted in Yellow (ViridianForestTrainerTips1Text): text ViridianForestPrintTrainerTips1Text; jp ViridianForestSign_Common
-	end
-
-ViridianForestUseAntidoteSignScript:
-; TODO(yellow): scripted in Yellow (ViridianForestUseAntidoteSignText): text ViridianForestPrintUseAntidoteSignText; jp ViridianForestSign_Common
-	end
-
-ViridianForestTrainerTips2Script:
-; TODO(yellow): scripted in Yellow (ViridianForestTrainerTips2Text): text ViridianForestPrintTrainerTips2Text; jp ViridianForestSign_Common
-	end
-
-ViridianForestTrainerTips3Script:
-; TODO(yellow): scripted in Yellow (ViridianForestTrainerTips3Text): text ViridianForestPrintTrainerTips3Text; jp ViridianForestSign_Common
-	end
-
-ViridianForestTrainerTips4Script:
-; TODO(yellow): scripted in Yellow (ViridianForestTrainerTips4Text): text ViridianForestPrintTrainerTips4Text; jp ViridianForestSign_Common
-	end
-
-ViridianForestLeavingSignScript:
-; TODO(yellow): scripted in Yellow (ViridianForestLeavingSignText): text ViridianForestPrintTrainerTips1Text
-	end
 
 ViridianForestYoungster1Text:
 	text "I came here with"

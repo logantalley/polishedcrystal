@@ -1,7 +1,7 @@
-; yellow-import: generated sha1 9c993eb7f7d41cb5039eedbe8680af3dbc995d8d (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 5 item(s); see utils/yellow/README.md
 Museum1F_MapScriptHeader:
 	def_scene_scripts
+	scene_script Museum1FNoopScene ; SCENE_MUSEUM1F_TICKET
+	scene_script Museum1FNoopScene ; SCENE_MUSEUM1F_NOOP
 
 	def_callbacks
 
@@ -13,15 +13,18 @@ Museum1F_MapScriptHeader:
 	warp_event  7,  7, MUSEUM_2F, 1
 
 	def_coord_events
+	; Yellow Museum1FDefaultScript: the clerk stops you at the gate
+	coord_event  9,  4, SCENE_MUSEUM1F_TICKET, Museum1FTicketGateScript
+	coord_event 10,  4, SCENE_MUSEUM1F_TICKET, Museum1FTicketGateScript
 
 	def_bg_events
 	bg_event  2,  3, BGEVENT_READ, Museum1FHiddenAerodactylFossilScript
 	bg_event  2,  6, BGEVENT_READ, Museum1FHiddenKabutopsFossilScript
 
 	def_object_events
-	object_event 12,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum1FScientist1ComeAgainText, -1
+	object_event 12,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Museum1FScientist1Script, -1
 	object_event  1,  4, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum1FGamblerText, -1
-	object_event 15,  2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum1FScientist2TakeThisToAPokemonLabText, -1
+	object_event 15,  2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Museum1FScientist2Script, -1
 	object_event 17,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum1FScientist3Text, -1
 	object_event 16,  2, SPRITE_ICE_BOULDER_FOSSILS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, Museum1FOldAmberText, EVENT_TOGGLE_OLD_AMBER
 
@@ -32,13 +35,108 @@ Museum1F_MapScriptHeader:
 	const MUSEUM1F_SCIENTIST3
 	const MUSEUM1F_OLD_AMBER
 
-Museum1FHiddenAerodactylFossilScript:
-; TODO(yellow): hidden event AerodactylFossil, SPRITE_FACING_UP
+Museum1FNoopScene:
 	end
 
+; Yellow shows the fossil skeleton pictures (FossilAerodactylPic /
+; FossilKabutopsPic); PC has no such pics, so the #mon's own pic stands in.
+Museum1FHiddenAerodactylFossilScript:
+	pokepic AERODACTYL
+	waitbutton
+	closepokepic
+	jumptext Museum1FAerodactylFossilText
+
 Museum1FHiddenKabutopsFossilScript:
-; TODO(yellow): hidden event KabutopsFossil, SPRITE_FACING_UP
+	pokepic KABUTOPS
+	waitbutton
+	closepokepic
+	jumptext Museum1FKabutopsFossilText
+
+Museum1FTicketGateScript:
+	turnobject PLAYER, RIGHT
+	sjumpfwd Museum1FBuyTicketScript
+
+; Yellow Museum1FPrintScientist1Text
+Museum1FScientist1Script:
+	faceplayer
+	readvar VAR_YCOORD
+	ifnotequal 4, .not_at_counter
+	readvar VAR_XCOORD
+	ifequalfwd 13, Museum1FBehindCounterScript
+	checkevent EVENT_BOUGHT_MUSEUM_TICKET
+	iftrue_jumptext Museum1FScientist1TakePlentyOfTimeText
+	sjumpfwd Museum1FBuyTicketScript
+
+.not_at_counter
+	ifnotequal 3, .front
+	readvar VAR_XCOORD
+	ifequalfwd 12, Museum1FBehindCounterScript
+.front
+	checkevent EVENT_BOUGHT_MUSEUM_TICKET
+	iftrue_jumptext Museum1FScientist1TakePlentyOfTimeText
+	jumptext Museum1FScientist1GoToOtherSideText
+
+Museum1FBuyTicketScript:
+	opentext
+	special PlaceMoneyTopRight
+	writetext Museum1FScientist1WouldYouLikeToComeInText
+	yesorno
+	iffalsefwd .deny
+	checkmoney YOUR_MONEY, 50
+	ifequalfwd HAVE_LESS, .not_enough
+	writetext Museum1FScientist1ThankYouText
+	takemoney YOUR_MONEY, 50
+	setevent EVENT_BOUGHT_MUSEUM_TICKET
+	special PlaceMoneyTopRight
+	playsound SFX_TRANSACTION
+	waitsfx
+	waitbutton
+	closetext
+	setscene SCENE_MUSEUM1F_NOOP
 	end
+
+.not_enough
+	writetext Museum1FScientist1DontHaveEnoughMoneyText
+.deny
+	writetext Museum1FScientist1ComeAgainText
+	waitbutton
+	closetext
+	applyonemovement PLAYER, step_down
+	end
+
+Museum1FBehindCounterScript:
+	opentext
+	writetext Museum1FScientist1DoYouKnowWhatAmberIsText
+	yesorno
+	iffalsefwd .explain
+	jumpopenedtext Museum1FScientist1TheresALabSomewhereText
+
+.explain
+	jumpopenedtext Museum1FScientist1AmberIsFossilizedTreeSapText
+
+; Yellow Museum1FPrintScientist2Text
+Museum1FScientist2Script:
+	faceplayer
+	checkevent EVENT_GOT_OLD_AMBER
+	iftrue_jumptext Museum1FScientist2GetTheOldAmberCheckText
+	opentext
+	writetext Museum1FScientist2TakeThisToAPokemonLabText
+	verbosegiveitem OLD_AMBER, iffalse_jumpopenedtext Museum1FScientist2YouDontHaveSpaceText
+	setevent EVENT_GOT_OLD_AMBER
+	disappear MUSEUM1F_OLD_AMBER
+	endtext
+
+Museum1FAerodactylFossilText:
+	text "Aerodactyl Fossil"
+	line "A primitive and"
+	cont "rare #mon."
+	done
+
+Museum1FKabutopsFossilText:
+	text "Kabutops Fossil"
+	line "A primitive and"
+	cont "rare #mon."
+	done
 
 Museum1FScientist1ComeAgainText:
 	text "Come again!"
@@ -133,11 +231,6 @@ Museum1FScientist1TakePlentyOfTimeText:
 	text "Take plenty of"
 	line "time to look!"
 	done
-
-Museum1FScientist2ReceivedOldAmberText:
-	text "<PLAYER> received"
-	line "Old Amber!@"
-	text_end
 
 Museum1FScientist2GetTheOldAmberCheckText:
 	text "Ssh! Get the Old"

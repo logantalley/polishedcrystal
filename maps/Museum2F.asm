@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 8f608c703b2d4dc1541c48627e7b11acd4fdb01a (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Museum2F_MapScriptHeader:
 	def_scene_scripts
 
@@ -19,7 +17,7 @@ Museum2F_MapScriptHeader:
 	object_event  0,  5, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum2FGrampsText, -1
 	object_event  7,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum2FScientistText, -1
 	object_event 11,  5, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum2FBrunetteGirlText, -1
-	object_event 12,  5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum2FHikerTodoText, -1
+	object_event 12,  5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum2FHikerText1, -1 ; TODO(pikachu): Yellow picks Text2/Text3 when Pikachu follows (by happiness)
 
 	object_const_def
 	const MUSEUM2F_YOUNGSTER
@@ -56,11 +54,6 @@ Museum2FBrunetteGirlText:
 
 	para "I asked my Daddy"
 	line "to catch me one!"
-	done
-
-Museum2FHikerTodoText:
-	; TODO(yellow): placeholder; code (no recognisable calls)
-	text "…"
 	done
 
 Museum2FSpaceShuttleSignText:

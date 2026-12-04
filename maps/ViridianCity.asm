@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 b95860d40bb5993dffea7ec7cb6e4f5b9a9f60fc (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 9 item(s); see utils/yellow/README.md
 ViridianCity_MapScriptHeader:
 	def_scene_scripts
 
@@ -14,6 +12,9 @@ ViridianCity_MapScriptHeader:
 	warp_event 32,  7, VIRIDIAN_GYM, 1
 
 	def_coord_events
+	coord_event 19,  9, SCENE_VIRIDIANCITY_DEFAULT, ViridianCitySleepyOldManBlocksScript
+	coord_event 19,  9, SCENE_VIRIDIANCITY_AFTER_POKEDEX, ViridianCityOldManWaitingScript
+	coord_event 32,  8, SCENE_ALWAYS, ViridianCityGymDoorScript
 
 	def_bg_events
 	bg_event 17, 17, BGEVENT_JUMPTEXT, ViridianCitySignText
@@ -26,13 +27,13 @@ ViridianCity_MapScriptHeader:
 
 	def_object_events
 	object_event 13, 20, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityYoungster1Text, -1
-	object_event 30,  8, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityGambler1GymAlwaysClosedText, -1
-	object_event 30, 25, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityYoungster2YouWantToKnowAboutText, -1
-	object_event 17,  9, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityGirlHasntHadHisCoffeeYetText, -1
-	object_event 18,  9, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityOldManSleepyPrivatePropertyText, EVENT_TOGGLE_LYING_OLD_MAN
-	object_event  6, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityFisherYouCanHaveThisText, -1
-	object_event 17,  5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityOldManWantMeToShowYouAgainText, EVENT_TOGGLE_OLD_MAN_1
-	object_event 18,  9, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityOldManHadMyCoffeeNowText, EVENT_TOGGLE_OLD_MAN_2
+	object_event 30,  8, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityGambler1Script, -1
+	object_event 30, 25, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityYoungster2Script, -1
+	object_event 17,  9, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityGirlScript, -1
+	object_event 18,  9, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, ViridianCityOldManSleepyPrivatePropertyText, EVENT_TOGGLE_LYING_OLD_MAN
+	object_event  6, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityFisherScript, -1
+	object_event 17,  5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityOldManScript, EVENT_TOGGLE_OLD_MAN_1
+	object_event 18,  9, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityOldMan2Script, EVENT_TOGGLE_OLD_MAN_2
 
 	object_const_def
 	const VIRIDIANCITY_YOUNGSTER1
@@ -47,6 +48,145 @@ ViridianCity_MapScriptHeader:
 ViridianCityFlyPoint:
 	setflag ENGINE_FLYPOINT_VIRIDIAN
 	endcallback
+
+ViridianCitySleepyOldManBlocksScript:
+	showtext ViridianCityOldManSleepyPrivatePropertyText
+	applyonemovement PLAYER, step_down
+	end
+
+ViridianCityGymDoorScript:
+	checkevent EVENT_VIRIDIAN_GYM_OPEN
+	iftruefwd .done
+	; Yellow: the gym opens once you hold the other seven badges
+	readvar VAR_BADGES
+	ifgreater 6, .open
+	showtext ViridianCityGymLockedText
+	applyonemovement PLAYER, step_down
+.done
+	end
+
+.open
+	setevent EVENT_VIRIDIAN_GYM_OPEN
+	end
+
+ViridianCityOldManWaitingScript:
+	checkevent EVENT_COMPLETED_CATCH_TRAINING
+	iftruefwd .done
+	turnobject VIRIDIANCITY_OLD_MAN2, RIGHT
+	turnobject PLAYER, LEFT
+	sjumpfwd ViridianCityOldManInitialTrainingScript
+.done
+	end
+
+ViridianCityOldMan2Script:
+	faceplayer
+	checkevent EVENT_COMPLETED_CATCH_TRAINING
+	iftrue_jumptext ViridianCityOldManLosingMyTouchText
+ViridianCityOldManInitialTrainingScript:
+	showtext ViridianCityOldManHadMyCoffeeNowText
+	scall ViridianCityOldManCatchDemoScript
+	setevent EVENT_COMPLETED_CATCH_TRAINING
+	showtext ViridianCityOldManLosingMyTouchText
+	; TODO(pikachu): Yellow moves the following Pikachu out of the way here
+	readvar VAR_XCOORD
+	ifequalfwd 19, .walk_down
+	applyonemovement VIRIDIANCITY_OLD_MAN2, step_right
+.walk_down
+	applymovement VIRIDIANCITY_OLD_MAN2, ViridianCityOldManLeavesMovement
+	disappear VIRIDIANCITY_OLD_MAN2
+	end
+
+ViridianCityOldManScript:
+	faceplayer
+	opentext
+	writetext ViridianCityOldManWantMeToShowYouAgainText
+	yesorno
+	iffalse_jumpopenedtext ViridianCityOldManNotGoodEnoughForYouText
+	writetext ViridianCityOldManWatchCloselyText
+	waitbutton
+	closetext
+	scall ViridianCityOldManCatchDemoScript
+	setevent EVENT_COMPLETED_CATCH_TRAINING_AGAIN
+	jumptext ViridianCityOldManYouNeedToWeakenTheTargetText
+
+; Yellow's BATTLE_TYPE_OLD_MAN demo (the old man throws a ball at a wild
+; Rattata and misses) as a cutscene
+ViridianCityOldManCatchDemoScript:
+	pause 15
+	pokepic RATTATA
+	cry RATTATA
+	waitsfx
+	pause 30
+	closepokepic
+	showtext ViridianCityWildRattataAppearedText
+	opentext
+	writetext ViridianCityOldManUsedPokeBallText
+	playsound SFX_THROW_BALL
+	waitsfx
+	playsound SFX_BALL_POOF
+	waitsfx
+	writetext ViridianCityRattataBrokeFreeText
+	waitbutton
+	closetext
+	end
+
+ViridianCityOldManLeavesMovement:
+	step_down
+	step_down
+	step_down
+	step_down
+	step_down
+	step_down
+	step_end
+
+ViridianCityGambler1Script:
+	readvar VAR_BADGES
+	ifgreater 6, .returned
+	checkevent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
+	iftruefwd .returned
+	jumptextfaceplayer ViridianCityGambler1GymAlwaysClosedText
+
+.returned
+	jumptextfaceplayer ViridianCityGambler1GymLeaderReturnedText
+
+ViridianCityYoungster2Script:
+	faceplayer
+	opentext
+	writetext ViridianCityYoungster2YouWantToKnowAboutText
+	yesorno
+	iffalse_jumpopenedtext ViridianCityYoungster2OkThenText
+	jumpopenedtext ViridianCityYoungster2CaterpieAndWeedleDescriptionText
+
+ViridianCityGirlScript:
+	checkevent EVENT_GOT_POKEDEX
+	iftrue_jumptextfaceplayer ViridianCityGirlWhenIGoShopText
+	jumptextfaceplayer ViridianCityGirlHasntHadHisCoffeeYetText
+
+ViridianCityFisherScript:
+	faceplayer
+	checkevent EVENT_GOT_TM42
+	iftrue_jumptext ViridianCityFisherTM42ExplanationText
+	opentext
+	writetext ViridianCityFisherYouCanHaveThisText
+	; Yellow TM42 Dream Eater -> PC TM Shadow Ball (item_map.json)
+	verbosegivetmhm TM_SHADOW_BALL
+	setevent EVENT_GOT_TM42
+	jumpopenedtext ViridianCityFisherTM42ExplanationText
+
+ViridianCityWildRattataAppearedText:
+	text "Wild Rattata"
+	line "appeared!"
+	done
+
+ViridianCityOldManUsedPokeBallText:
+	text "Old Man used"
+	line "# Ball!"
+	done
+
+ViridianCityRattataBrokeFreeText:
+	text "Darn! The #mon"
+	line "broke free!"
+	done
 
 ViridianCityYoungster1Text:
 	text "Those # BALLs"
@@ -213,20 +353,10 @@ ViridianCityGirlWhenIGoShopText:
 	cont "Viridian Forest."
 	done
 
-ViridianCityFisherReceivedTM42Text:
-	text "<PLAYER> received"
-	line "TM42!@"
-	text_end
-
 ViridianCityFisherTM42ExplanationText:
-	text "TM42 contains"
-	line "Dream Eater..."
+	text "That TM contains"
+	line "Shadow Ball..."
 	cont "...Snore..."
-	done
-
-ViridianCityFisherTM42NoRoomText:
-	text "You have too much"
-	line "stuff already."
 	done
 
 ViridianCityOldManWatchCloselyText:

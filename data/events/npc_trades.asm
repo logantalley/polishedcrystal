@@ -8,14 +8,14 @@ NPCTrades:
 	db $EE, $EE, $EE, HIDDEN_ABILITY | NAT_ATK_UP_SATK_DOWN,  LEVEL_BALL,   SITRUS_BERRY
 	dw 37460
 	rawchar "Mike@@@", $00
-; NPC_TRADE_KYLE in Violet City
-	db TRADE_DIALOGSET_COLLECTOR
-	dp POLIWAG, NO_FORM ; wants
-	dp VOLTORB, MALE    ; gives
-	rawchar "Mimic@@@@@@"
-	db $EE, $EE, $EE, HIDDEN_ABILITY | NAT_SPE_UP_DEF_DOWN,   PREMIER_BALL, PERSIM_BERRY
-	dw 48926
-	rawchar "Kyle@@@", $00
+; NPC_TRADE_MILES in Route 2 trade house (yellow; slot was Kyle)
+	db TRADE_DIALOGSET_NEWBIE
+	dp CLEFAIRY, NO_FORM ; wants
+	dp MR__MIME, MALE    ; gives
+	rawchar "Miles@@@@@@"
+	db $EE, $EE, $EE, ABILITY_1 | NAT_SATK_UP_ATK_DOWN,   POKE_BALL,    NO_ITEM
+	dw 23516
+	rawchar "Trainer", $00
 ; NPC_TRADE_TIM in Olivine City
 	db TRADE_DIALOGSET_HAPPY
 	dp STEELIX, NO_FORM ; wants
