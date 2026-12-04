@@ -246,6 +246,10 @@ class Importer:
         self.tileset_map = load_json(self.maps_dir / 'tileset_map.json')
         self.sprite_map = load_json(self.maps_dir / 'sprite_map.json')
         self.music_map = load_json(self.maps_dir / 'music_map.json')
+        add = load_json(self.maps_dir / 'music_additions.json')
+        if self.music_map is not None and add:
+            # the music agent's converted/reused tracks win over placeholders
+            self.music_map['tracks'].update(add.get('tracks', {}))
         self.class_map = load_json(self.maps_dir / 'trainer_class_map.json')
         self.species_map = load_json(self.maps_dir / 'species_map.json')
         self.item_map = load_json(self.maps_dir / 'item_map.json')

@@ -1,5 +1,5 @@
 {
- "_comment": "Yellow MUSIC_* -> PC MUSIC_*. Owner: importer. 'todo' marks Yellow tracks PC lacks (placeholder used); wave 4 imports those tracks. 'maps' overrides the track for single maps (Yellow map const -> PC music).",
+ "_comment": "Yellow MUSIC_* -> PC MUSIC_*. Owner: importer. 'todo' marks Yellow tracks PC lacks (placeholder used); wave 4 imports those tracks. 'maps' overrides the track for single maps (Yellow map const -> PC music). Tracks in music_additions.json (music agent) override these.",
  "tracks": {
   "MUSIC_PALLET_TOWN": {
    "pc": "MUSIC_PALLET_TOWN"
@@ -11,7 +11,7 @@
    "pc": "MUSIC_CERULEAN_CITY_HGSS"
   },
   "MUSIC_LAVENDER": {
-   "pc": "MUSIC_LAVENDER_TOWN"
+   "pc": "MUSIC_LAVENDER_TOWN_RBY"
   },
   "MUSIC_VERMILION": {
    "pc": "MUSIC_VERMILION_CITY"
@@ -89,7 +89,6 @@
   "VICTORY_ROAD_1F": "MUSIC_VICTORY_ROAD",
   "VICTORY_ROAD_2F": "MUSIC_VICTORY_ROAD",
   "VICTORY_ROAD_3F": "MUSIC_VICTORY_ROAD",
-  "POWER_PLANT": "MUSIC_POWER_PLANT_XY",
-  "OAKS_LAB": "MUSIC_PROF_OAK"
+  "POWER_PLANT": "MUSIC_POWER_PLANT_XY"
  }
 }
