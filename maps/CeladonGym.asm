@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 043248715bdfbd4328ff347042dc55a64695f3ea (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 5 item(s); see utils/yellow/README.md
 CeladonGym_MapScriptHeader:
 	def_scene_scripts
 
@@ -12,11 +10,11 @@ CeladonGym_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  3, 15, BGEVENT_READ, CeladonGymHiddenGymStatuesScript
-	bg_event  6, 15, BGEVENT_READ, CeladonGymHiddenGymStatues_2Script
+	bg_event  3, 15, BGEVENT_UP, CeladonGymStatueScript
+	bg_event  6, 15, BGEVENT_UP, CeladonGymStatueScript
 
 	def_object_events
-	object_event  4,  3, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGymErikaScript, -1 ; trainer ERIKA, 1
+	object_event  4,  3, SPRITE_ERIKA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGymErikaScript, -1
 	object_event  2, 11, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerCeladonGymCooltrainerF1, -1
 	object_event  7, 10, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerCeladonGymBeauty1, -1
 	object_event  9,  5, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerCeladonGymCooltrainerF2, -1
@@ -35,11 +33,42 @@ CeladonGym_MapScriptHeader:
 	const CELADONGYM_BEAUTY3
 	const CELADONGYM_COOLTRAINER_F4
 
-; yellow: CeladonGym_Script also calls: .LoadNames
 
 CeladonGymErikaScript:
-; TODO(yellow): scripted in Yellow (CeladonGymErikaText): checks EVENT_BEAT_ERIKA; checks EVENT_GOT_TM21; call CeladonGymReceiveTM21; call DisableWaitingAfterTextDisplay; text .PostBattleAdviceText; text .PreBattleText; text .ReceivedRainbowBadgeText; call SaveEndBattleTextPoi…
-	jumptext CeladonGymErikaPreBattleText
+	faceplayer
+	opentext
+	checkflag ENGINE_RAINBOWBADGE
+	iftruefwd .FightDone
+	writetext CeladonGymErikaPreBattleText
+	waitbutton
+	closetext
+	winlosstext CeladonGymErikaReceivedRainbowBadgeText, 0
+	loadtrainer ERIKA, 1
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_CELADON_GYM_TRAINER_0
+	setevent EVENT_BEAT_CELADON_GYM_TRAINER_1
+	setevent EVENT_BEAT_CELADON_GYM_TRAINER_2
+	setevent EVENT_BEAT_CELADON_GYM_TRAINER_3
+	setevent EVENT_BEAT_CELADON_GYM_TRAINER_4
+	setevent EVENT_BEAT_CELADON_GYM_TRAINER_5
+	setevent EVENT_BEAT_CELADON_GYM_TRAINER_6
+	opentext
+	givebadge RAINBOWBADGE
+	writetext CeladonGymRainbowBadgeInfoText
+	promptbutton
+	verbosegivetmhm TM_GIGA_DRAIN
+	setevent EVENT_GOT_TM21
+	jumpopenedtext TM21ExplanationText
+
+.FightDone:
+	checkevent EVENT_GOT_TM21
+	iftrue_jumpopenedtext CeladonGymErikaPostBattleAdviceText
+	writetext CeladonGymRainbowBadgeInfoText
+	promptbutton
+	verbosegivetmhm TM_GIGA_DRAIN
+	setevent EVENT_GOT_TM21
+	jumpopenedtext TM21ExplanationText
 
 GenericTrainerCeladonGymCooltrainerF1:
 	generictrainer LASS, MICHELLE, EVENT_BEAT_CELADON_GYM_TRAINER_0, .SeenText, .BeatenText
@@ -189,13 +218,14 @@ GenericTrainerCeladonGymCooltrainerF4:
 	line "Beaten!"
 	done
 
-CeladonGymHiddenGymStatuesScript:
-; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
-	end
-
-CeladonGymHiddenGymStatues_2Script:
-; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
-	end
+CeladonGymStatueScript:
+	; Polished Crystal's gym statue text
+	gettrainername ERIKA, 1, STRING_BUFFER_4
+	checkflag ENGINE_RAINBOWBADGE
+	iftruefwd .Beaten
+	jumpstd gymstatue1
+.Beaten:
+	jumpstd gymstatue2
 
 CeladonGymErikaPreBattleText:
 	text "Hello. Lovely"
@@ -233,7 +263,7 @@ CeladonGymErikaReceivedRainbowBadgeText:
 
 	para "I must confer you"
 	line "the Rainbowbadge."
-	prompt
+	done
 
 CeladonGymErikaPostBattleAdviceText:
 	text "You are cataloging"
@@ -260,19 +290,10 @@ CeladonGymRainbowBadgeInfoText:
 	line "this with you."
 	done
 
-CeladonGymReceivedTM21Text:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text "<PLAYER> received"
-	line "@"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
-
 TM21ExplanationText:
-	text ""
-
-	para "TM21 contains"
-	line "Mega Drain."
+	; Yellow's TM21 Mega Drain is TM_GIGA_DRAIN here (item_map.json)
+	text "That TM contains"
+	line "Giga Drain."
 
 	para "Half the damage"
 	line "it inflicts is"
@@ -280,7 +301,3 @@ TM21ExplanationText:
 	cont "your #mon!"
 	done
 
-CeladonGymTM21NoRoomText:
-	text "You should make"
-	line "room for this."
-	done
