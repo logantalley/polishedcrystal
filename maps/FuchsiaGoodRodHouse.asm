@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 942a3eb8d1f95700a0241223a383522f709356cf (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 FuchsiaGoodRodHouse_MapScriptHeader:
 	def_scene_scripts
 
@@ -15,10 +13,22 @@ FuchsiaGoodRodHouse_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, FuchsiaGoodRodHouseFishingGuruText, -1
+	object_event  5,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaGoodRodHouseFishingGuruScript, -1
 
 	object_const_def
 	const FUCHSIAGOODRODHOUSE_FISHING_GURU
+
+FuchsiaGoodRodHouseFishingGuruScript:
+	checkkeyitem GOOD_ROD
+	iftrue_jumptextfaceplayer FuchsiaGoodRodHouseFishingGuruHowAreTheFishText
+	faceplayer
+	opentext
+	writetext FuchsiaGoodRodHouseFishingGuruText
+	yesorno
+	iffalse_jumpopenedtext FuchsiaGoodRodHouseFishingGuruThatsSoDisappointingText
+	writetext FuchsiaGoodRodHouseFishingGuruReceivedGoodRodText
+	verbosegivekeyitem GOOD_ROD
+	endtext
 
 FuchsiaGoodRodHouseFishingGuruText:
 	text "I'm the Fishing"
@@ -33,18 +43,12 @@ FuchsiaGoodRodHouseFishingGuruText:
 	done
 
 FuchsiaGoodRodHouseFishingGuruReceivedGoodRodText:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
 	text "Grand! I like"
 	line "your style!"
 
 	para "Take this and"
 	line "fish, young one!"
-
-	para "<PLAYER> received"
-	line "a @"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
+	prompt
 
 FuchsiaGoodRodHouseFishingGuruThatsSoDisappointingText:
 	text "Oh... That's so"
@@ -57,11 +61,4 @@ FuchsiaGoodRodHouseFishingGuruHowAreTheFishText:
 
 	para "How are the fish"
 	line "biting?"
-	done
-
-FuchsiaGoodRodHouseFishingGuruNoRoomText:
-	text "Oh no!"
-
-	para "You have no room"
-	line "for my gift!"
 	done

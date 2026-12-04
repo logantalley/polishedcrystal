@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 911223278f1609173b81b85c2e9a09c62771b754 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route12SuperRodHouse_MapScriptHeader:
 	def_scene_scripts
 
@@ -14,10 +12,22 @@ Route12SuperRodHouse_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  2,  4, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route12SuperRodHouseFishingGuruDoYouLikeToFishText, -1
+	object_event  2,  4, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route12SuperRodHouseFishingGuruScript, -1
 
 	object_const_def
 	const ROUTE12SUPERRODHOUSE_FISHING_GURU
+
+Route12SuperRodHouseFishingGuruScript:
+	checkkeyitem SUPER_ROD
+	iftrue_jumptextfaceplayer Route12SuperRodHouseFishingGuruTryFishingText
+	faceplayer
+	opentext
+	writetext Route12SuperRodHouseFishingGuruDoYouLikeToFishText
+	yesorno
+	iffalse_jumpopenedtext Route12SuperRodHouseFishingGuruThatsDisappointingText
+	writetext Route12SuperRodHouseFishingGuruReceivedSuperRodText
+	verbosegivekeyitem SUPER_ROD
+	jumpopenedtext Route12SuperRodHouseFishingGuruFishingWayOfLifeText
 
 Route12SuperRodHouseFishingGuruDoYouLikeToFishText:
 	text "I'm the Fishing"
@@ -31,23 +41,15 @@ Route12SuperRodHouseFishingGuruDoYouLikeToFishText:
 	done
 
 Route12SuperRodHouseFishingGuruReceivedSuperRodText:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
 	text "Grand! I like"
 	line "your style!"
 
 	para "Take this and"
 	line "fish, young one!"
-
-	para "<PLAYER> received"
-	line "a @"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
+	prompt
 
 Route12SuperRodHouseFishingGuruFishingWayOfLifeText:
-	text ""
-
-	para "Fishing is a way"
+	text "Fishing is a way"
 	line "of life!"
 
 	para "From the seas to"
@@ -73,12 +75,4 @@ Route12SuperRodHouseFishingGuruTryFishingText:
 
 	para "Try fishing"
 	line "wherever you can!"
-	done
-
-Route12SuperRodHouseFishingGuruNoRoomText:
-	text "Oh no!"
-
-	para "I had a gift for"
-	line "you, but you have"
-	cont "no room for it!"
 	done
