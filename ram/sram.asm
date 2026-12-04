@@ -110,30 +110,6 @@ sMailbox{d:n}Backup:: mailmsg sMailbox{d:n}Backup
 endr
 
 
-SECTION "SRAM Battle Tower", SRAM
-
-; Battle Tower data must be in SRAM because you can reset between battles
-sBattleTowerChallengeState:: db ; current challenge progress status
-
-sBattleTower::
-sBT_CurTrainerAndSwap:: db
-
-; Battle Tower trainers are saved here, so nobody appears more than once
-sBTTrainers:: ds BATTLETOWER_STREAK_LENGTH
-
-UNION
-sBT_PartySelections:: ds PARTY_LENGTH
-NEXTU
-sBT_MonParty:: ds BATTLETOWER_PARTYDATA_SIZE
-ENDU
-
-; Repeat prevention
-sBT_OTMonParties::
-sBT_OTMonParty1:: ds BATTLETOWER_PARTYDATA_SIZE ; oldest
-sBT_OTMonParty2:: ds BATTLETOWER_PARTYDATA_SIZE ; trainer before prev
-sBT_OTMonParty3:: ds BATTLETOWER_PARTYDATA_SIZE ; previous trainer
-
-
 SECTION "Box metadata", SRAM
 
 for n, 1, NUM_BOXES + 1
