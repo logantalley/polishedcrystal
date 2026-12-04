@@ -217,3 +217,18 @@ def test_no_wild_battle_zones(emu, const, x, y, flag, expect):
     mash(emu, button='b', n=6, after=30)
     assert emu.xy() == (x, y)
     assert no_wild_battle_here(emu) is expect
+
+
+SNORLAX = 143
+
+
+def test_ss_anne_snorlax_gentleman_shows_dex(emu):
+    enter(emu, 'SS_ANNE_2F_ROOMS', 1, 3, state=emu.party)
+    emu.press('up', hold=2, after=12)
+    b, a = emu.sym['wPokedexSeen']
+    seen = lambda: emu.m[b, a + (SNORLAX - 1) // 8] >> ((SNORLAX - 1) % 8) & 1
+    assert not seen()
+    mash(emu, n=10, until=seen)
+    assert seen(), 'Snorlax not marked seen (no Pokédex entry)'
+    mash(emu, button='b', n=10, until=lambda: not emu['wScriptRunning'])
+    assert not emu.crashes
