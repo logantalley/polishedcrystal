@@ -116,6 +116,9 @@ SpecialsPointers::
 	add_special GetCurBoxName
 	add_special CountCaught
 	add_special CountSeen
+	add_special Special_YellowShowDexEntry ; yellow area4
+	add_special Special_YellowStartSafariGame ; yellow area4
+	add_special Special_YellowEndSafariGame ; yellow area4
 	add_special ShowItemIcon
 	add_special ShowKeyItemIcon
 	add_special ShowTMHMIcon

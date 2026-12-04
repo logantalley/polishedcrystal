@@ -569,3 +569,10 @@ INCLUDE "engine/text/weekday.asm"
 SECTION "Text decoder", ROMX
 
 INCLUDE "engine/text/compressed_text.asm"
+
+
+SECTION "Yellow Area 4 Events", ROMX
+
+INCLUDE "engine/events/yellow/dex_signs.asm"
+INCLUDE "engine/events/yellow/card_key.asm"
+INCLUDE "engine/events/yellow/safari_zone.asm"

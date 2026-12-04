@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 9d3a7936171f5d1ded4fd4842dbe589aa386bbeb (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 7 item(s); see utils/yellow/README.md
 FuchsiaCity_MapScriptHeader:
 	def_scene_scripts
 
@@ -64,28 +62,53 @@ FuchsiaCityFlyPoint:
 	endcallback
 
 FuchsiaCityChanseySignScript:
-; TODO(yellow): scripted in Yellow (FuchsiaCityChanseySignText): text .Text; call DisplayPokedex; text _FuchsiaCityChanseySignText
-	jumptext FuchsiaCityChanseySignText
+	showtext FuchsiaCityChanseySignText
+	setmonval CHANSEY
+	special Special_YellowShowDexEntry
+	end
 
 FuchsiaCityVoltorbSignScript:
-; TODO(yellow): scripted in Yellow (FuchsiaCityVoltorbSignText): text .Text; call DisplayPokedex; text _FuchsiaCityVoltorbSignText
-	jumptext FuchsiaCityVoltorbSignText
+	showtext FuchsiaCityVoltorbSignText
+	setmonval VOLTORB
+	special Special_YellowShowDexEntry
+	end
 
 FuchsiaCityKangaskhanSignScript:
-; TODO(yellow): scripted in Yellow (FuchsiaCityKangaskhanSignText): text .Text; call DisplayPokedex; text _FuchsiaCityKangaskhanSignText
-	jumptext FuchsiaCityKangaskhanSignText
+	showtext FuchsiaCityKangaskhanSignText
+	setmonval KANGASKHAN
+	special Special_YellowShowDexEntry
+	end
 
 FuchsiaCitySlowpokeSignScript:
-; TODO(yellow): scripted in Yellow (FuchsiaCitySlowpokeSignText): text .Text; call DisplayPokedex; text _FuchsiaCitySlowpokeSignText
-	jumptext FuchsiaCitySlowpokeSignText
+	showtext FuchsiaCitySlowpokeSignText
+	setmonval SLOWPOKE
+	special Special_YellowShowDexEntry
+	end
 
 FuchsiaCityLaprasSignScript:
-; TODO(yellow): scripted in Yellow (FuchsiaCityLaprasSignText): text .Text; call DisplayPokedex; text _FuchsiaCityLaprasSignText
-	jumptext FuchsiaCityLaprasSignText
+	showtext FuchsiaCityLaprasSignText
+	setmonval LAPRAS
+	special Special_YellowShowDexEntry
+	end
 
 FuchsiaCityFossilSignScript:
-; TODO(yellow): scripted in Yellow (FuchsiaCityFossilSignText): checks EVENT_GOT_DOME_FOSSIL; checks EVENT_GOT_HELIX_FOSSIL; text .UndeterminedText; text .OmanyteText; text .KabutoText; call DisplayPokedex; text _FuchsiaCityFossilSignOmanyteText; text _FuchsiaCityFossilSignKabutoTex…
-	jumptext FuchsiaCityFossilSignOmanyteText
+	checkevent EVENT_GOT_DOME_FOSSIL
+	iftruefwd .Omanyte
+	checkevent EVENT_GOT_HELIX_FOSSIL
+	iftruefwd .Kabuto
+	jumptext FuchsiaCityFossilSignUndeterminedText
+
+.Omanyte:
+	showtext FuchsiaCityFossilSignOmanyteText
+	setmonval OMANYTE
+	special Special_YellowShowDexEntry
+	end
+
+.Kabuto:
+	showtext FuchsiaCityFossilSignKabutoText
+	setmonval KABUTO
+	special Special_YellowShowDexEntry
+	end
 
 FuchsiaCityYoungster1Text:
 	text "Did you try the"
@@ -155,14 +178,14 @@ FuchsiaCityChanseySignText:
 
 	para "Catching one is"
 	line "all up to chance."
-	prompt
+	done
 
 FuchsiaCityVoltorbSignText:
 	text "Name: Voltorb"
 
 	para "The very image of"
 	line "a # Ball."
-	prompt
+	done
 
 FuchsiaCityKangaskhanSignText:
 	text "Name: Kangaskhan"
@@ -171,21 +194,21 @@ FuchsiaCityKangaskhanSignText:
 	line "that raises its"
 	cont "young in a pouch"
 	cont "on its belly."
-	prompt
+	done
 
 FuchsiaCitySlowpokeSignText:
 	text "Name: Slowpoke"
 
 	para "Friendly and very"
 	line "slow moving."
-	prompt
+	done
 
 FuchsiaCityLaprasSignText:
 	text "Name: Lapras"
 
 	para "A.K.A. the king"
 	line "of the seas."
-	prompt
+	done
 
 FuchsiaCityFossilSignOmanyteText:
 	text "Name: Omanyte"
@@ -193,7 +216,7 @@ FuchsiaCityFossilSignOmanyteText:
 	para "A #mon that"
 	line "was resurrected"
 	cont "from a fossil."
-	prompt
+	done
 
 FuchsiaCityFossilSignKabutoText:
 	text "Name: Kabuto"
@@ -201,7 +224,7 @@ FuchsiaCityFossilSignKabutoText:
 	para "A #mon that"
 	line "was resurrected"
 	cont "from a fossil."
-	prompt
+	done
 
 FuchsiaCityFossilSignUndeterminedText:
 	text "..."
