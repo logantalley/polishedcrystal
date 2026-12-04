@@ -1,21 +1,76 @@
 # Yellow importer (`utils/yellow/import.py`)
 
 Reads the pokeyellow source tree and writes Polished Crystal-format maps,
-events, text, wild data and the Kanto landmark/spawn/fly tables. The output is
-**staged** in `utils/yellow/out/` (committed so later waves can diff it) and is
-not wired into the build yet.
+events, text, wild data and the Kanto landmark/spawn/fly tables. Since wave 2
+the output is **live**: `--apply` installs it into the build (see "Live
+build"). `utils/yellow/out/` keeps the last run (committed so it can be diffed).
 
 ```sh
-python3 utils/yellow/import.py /home/user/pokeyellow --out utils/yellow/out [--update-readme]
-python3 utils/yellow/check_asm.py            # assemble every generated file in isolation
-python3 -m pytest -q tests/test_yellow_import.py
+python3 utils/yellow/import.py /home/user/pokeyellow --out utils/yellow/out --apply [--update-readme]
+make -j4
+python3 -m pytest -q tests/        # incl. test_yellow_import (live tree is current) and test_yellow_maps
 ```
 
-The importer is deterministic and re-runnable. It only deletes what it writes
-(`out/maps`, `out/constants`, `out/data`, `out/report.json`, `out/TODO.md`);
-`out/` also holds the trainers agent's files (`trainer_index.json`,
-`parties.asm`, ...), which it reads. `--update-readme` rewrites the generated
-section at the end of this file.
+The importer is deterministic and re-runnable. In `out/` it only deletes what
+it writes (`maps`, `constants`, `data`, `ram`, `gfx`, `report.json`, `TODO.md`,
+`yellow_event_flags.asm`); `out/trainer_index.json` (trainers agent) is an
+input. `--update-readme` rewrites the generated section at the end of this file.
+
+## Live build (`--apply`, `live.py`)
+
+Re-run workflow: change the importer, a mapping file, `templates/` or
+`live_config.json`, then `import.py ... --apply`, `make`, run the tests, commit
+the live files together with `out/`. `tests/test_yellow_import.py::test_live_tree_is_current`
+fails if the live tables are stale.
+
+What `--apply` writes:
+
+- **Always overwritten** (pure output; never hand-edit them, change the
+  importer instead): `live.APPLY_FILES` — `constants/map_constants.asm`,
+  `constants/landmark_constants.asm`, `constants/yellow_{fish,mart}_constants.asm`,
+  `data/maps/{maps,attributes,blocks,scripts,roofs,scenes,landmarks,spawn_points,flypoints}.asm`,
+  `data/wild/{yellow_grass,yellow_water,fishmon_maps,yellow_fish_groups,yellow_fish}.asm`,
+  `data/items/yellow_mart{_pointers,s}.asm`, `data/events/yellow_initial_events.asm`,
+  `ram/map_scenes.asm`, `gfx/tilesets/roofs{,_overcast}.pal`, and every `maps/*.ablk`.
+  Their macro headers come from `templates/*.asm`.
+- **Protected:** `maps/<Name>.asm` starts with
+  `; yellow-import: generated sha1 <hash> ...`. `--apply` overwrites the file only
+  while the hash still matches its contents. **Any edit makes the file
+  hand-written** and re-runs keep it (they print "hand-edited (kept)"); the fresh
+  generated version is still in `out/maps/<Name>.asm` to diff against. Removing
+  the marker line has the same effect. Untouched generated files for maps the
+  importer no longer emits are deleted.
+- **Merged:** Yellow's event flags (`out/yellow_event_flags.asm`) go into
+  `constants/event_flags.asm`: a flag already defined keeps its slot (the PC
+  duplicates such as `EVENT_BEAT_BROCK` are shared, PC's slot wins), new ones
+  take the first free `const_skip` after the 8 temporary flags and are tagged
+  `; yellow`; tagged flags no longer emitted turn back into `const_skip`. So slots
+  are stable across re-runs. `--prune-pc-flags` also turns untagged PC flags that
+  no `.asm` references into `const_skip` (done once in wave 2: 559 freed).
+- **Hand-written includes** (edit freely): `live_config.json` (PC maps kept:
+  Pokecenter 2F, Trade Center, Colosseum as the last group; their
+  `maps/*.asm` stay PC's; extra block labels; extra scene maps; scene byte
+  budget), the hand files that `INCLUDE` the generated ones
+  (`data/items/marts.asm`, `data/wild/fish.asm`, `constants/mart_constants.asm`,
+  `constants/map_data_constants.asm`, `data/events/initialize_events.asm`,
+  `engine/overworld/wildmons.asm`, `ram/wramx.asm`).
+
+### Scene variables
+
+Every map whose Yellow script has story states (Yellow `*_ScriptPointers`
+beyond the trainer defaults) already has a scene byte `w<MapName>SceneID`
+(62 now) in `ram/map_scenes.asm`, registered in `data/maps/scenes.asm`. To add
+one for another map: put its name in `live_config.json` `"scene_maps"` and
+re-run `--apply`. The bytes sit in a fixed block of `scene_bytes` (96) so
+adding one does not shift the save layout. Then use `scene_script` /
+`setscene` / `setmapscene` in the map file as usual.
+
+### Trainers
+
+The staged parties are live (`data/trainers/parties.asm`,
+`constants/trainer_constants.asm`). `convert_parties.py` is frozen (it reads
+PC's pre-port maps for names); `out/trainer_index.json` is still the importer's
+input.
 
 ## Files
 
@@ -47,24 +102,11 @@ Placeholders: Yellow key items PC lacks (`kind: missing`) are emitted as
 Parcel and Poké Flute are also missing in PC but are only given by scripts
 (they appear in the work queue as script summaries, not as objects).
 
-## Outputs (`out/`)
+## Outputs (`out/`, installed by `--apply`)
 
-| Output | Replaces / merges into (wave 2) |
-|---|---|
-| `constants/map_constants.asm` | the `newgroup`/`map_const` list (keep PC's macro header) |
-| `data/maps/maps.asm` | `MapGroupPointers` + `MapGroupN` tables (keep the `map` macro) |
-| `data/maps/attributes.asm` | `map_attributes`/`connection` list (keep macros) |
-| `data/maps/blocks.asm`, `maps/*.ablk` | block data (186 .ablk; shared where data is identical after patches) |
-| `data/maps/scripts.asm`, `maps/*.asm` | map scripts; sections split to fit a bank (checked) |
-| `data/maps/roofs.asm` | `MapGroupRoofs` (all -1, Yellow roof named per group: TODO) |
-| `constants/event_flags.asm` | Yellow `EVENT_*` (names kept) + generated flags |
-| `data/events/init_events.asm` | `setevent` for toggleable objects that start hidden |
-| `constants/landmark_constants.asm`, `data/maps/landmarks.asm` | Kanto landmarks from Yellow's town map |
-| `constants/spawn_constants.asm`, `data/maps/spawn_points.asm`, `data/maps/flypoints.asm` | Kanto spawns/fly points from Yellow fly warps |
-| `data/wild/yellow_grass.asm`, `yellow_water.asm` | `kanto_grass.asm`/`kanto_water.asm` |
-| `data/wild/yellow_fish.asm` | new `FISHGROUP_YELLOW_*` consts, `FishGroups` rows, `FishMonMaps` |
-| `data/items/yellow_marts.asm` | `MART_*` consts + `Marts` rows + mart lists |
-| `report.json`, `TODO.md` | counts, unmapped names, work queue |
+Paths under `out/` mirror the live tree (see "Live build"), plus
+`yellow_event_flags.asm` (merged, not copied), `report.json` and `TODO.md`
+(counts, unmapped names, work queue).
 
 ## Conversion rules
 
@@ -143,15 +185,16 @@ Parcel and Poké Flute are also missing in PC but are only given by scripts
   Route 10 = Rock Tunnel) + SPAWN_HOME at Red's room. Fly maps get a
   `MAPCALLBACK_NEWMAP` setting `ENGINE_FLYPOINT_*`.
 
-## Notes for wave 2
+## Notes for wave 3
 
-- Event flags that also exist in PC (keep one): EVENT_BEAT_BLAINE/BROCK/
-  ERIKA/MISTY/SABRINA, EVENT_GOT_BICYCLE, EVENT_GOT_ITEMFINDER,
-  EVENT_GOT_OLD_AMBER.
-- Trade Center/Colosseum: Yellow versions clash with PC's link maps; keep
-  PC's and drop the Link group, or replace.
-- PC's link receptionist lives on Pokecenter 2F; Yellow's are TODO stubs.
+- Link: Yellow's Trade Center/Colosseum are not imported; PC's link rooms are
+  kept (group `Link`). Yellow's Pokécenter link receptionists are TODO stubs:
+  script them to `warp POKECENTER_2F` or reuse PC's receptionist scripts.
 - `SPRITE_GAMBLER_ASLEEP` (Viridian's lying old man) has no PC sprite.
+- Gym-leader map palettes, the Vermilion sign hack and other PC per-map
+  special cases were removed with PC's maps.
+- Text `text_decimal`/`text_bcd` on Yellow RAM PC lacks reads
+  `wStringBuffer2` (TODO comments in the map files).
 
 <!-- BEGIN GENERATED -->
 
