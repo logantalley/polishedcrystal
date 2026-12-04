@@ -155,3 +155,18 @@ def test_safari_no_money_fourth_time_free(emu):
         assert let_in == (attempt == 3), f'attempt {attempt + 1}'
         state = emu.snapshot()
     assert emu['wSafariBallsRemaining'] == 1
+
+
+def test_day_care_deposit_and_withdraw(emu):
+    emu.restore(emu.party)
+    emu.give_mon(CUBONE, 10)
+    state = emu.snapshot()
+    enter(emu, 'DAYCARE', 3, 3, state=state)
+    emu.press('left', hold=2, after=12)
+    mash(emu, n=14, until=lambda: emu['wPartyCount'] == 1 and not emu['wScriptRunning'])
+    assert emu['wPartyCount'] == 1 and emu['wDayCareMan'] & 1, 'no deposit'
+    b, a = emu.sym['wMoney']
+    emu.m[b, a + 1] = 10
+    mash(emu, n=14, until=lambda: emu['wPartyCount'] == 2 and not emu['wScriptRunning'])
+    assert emu['wPartyCount'] == 2 and not emu['wDayCareMan'] & 1, 'no withdrawal'
+    assert not emu.crashes
