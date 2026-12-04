@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 8757b301fbae0e70d25e7d78f6cb3aecd4ca6535 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Daycare_MapScriptHeader:
 	def_scene_scripts
 
@@ -14,10 +12,19 @@ Daycare_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  2,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, DaycareGentlemanIntroText, -1
+	object_event  2,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, DaycareGentlemanScript, -1
 
 	object_const_def
 	const DAYCARE_GENTLEMAN
+
+DaycareGentlemanScript:
+	; Yellow's Day Care raises one #mon for a fee; PC's Day-Care Man does
+	; the same (with PC's own dialogue), so the Yellow texts below are unused.
+	; TODO(yellow): use Yellow's Day Care dialogue
+	faceplayer
+	opentext
+	special Special_DayCareMan
+	waitendtext
 
 DaycareGentlemanIntroText:
 	text "I run a Daycare."
@@ -32,7 +39,6 @@ DaycareGentlemanWhichMonText:
 	prompt
 
 DaycareGentlemanWillLookAfterMonText:
-	; TODO(yellow): text_ram wNameBuffer -> wStringBuffer1 (verify)
 	text "Fine, I'll look"
 	line "after @"
 	text_ram wStringBuffer1
@@ -45,7 +51,6 @@ DaycareGentlemanComeSeeMeInAWhileText:
 	done
 
 DaycareGentlemanMonHasGrownText:
-	; TODO(yellow): text_ram wNameBuffer -> wStringBuffer1 (verify)
 	; TODO(yellow): text_decimal wDayCareNumLevelsGrown (verify RAM label)
 	text "Your @"
 	text_ram wStringBuffer1
@@ -76,7 +81,6 @@ DaycareGentlemanGotMonBackText:
 	done
 
 DaycareGentlemanMonNeedsMoreTimeText:
-	; TODO(yellow): text_ram wNameBuffer -> wStringBuffer1 (verify)
 	text "Back already?"
 	line "Your @"
 	text_ram wStringBuffer1
