@@ -363,3 +363,19 @@ def test_mansion_3f_hole(emu):
     assert emu.cur_map() == emu.ids['POKEMON_MANSION_1F'], emu.cur_map()
     assert emu.xy() == (16, 14), emu.xy()
     assert not emu.crashes
+
+
+# -- Legendary statics -------------------------------------------------------------
+
+@pytest.mark.parametrize('const,x,y,species', [
+    ('POWER_PLANT', 4, 10, 145),         # Zapdos
+    ('CERULEAN_CAVE_B1F', 27, 14, 150),  # Mewtwo
+    ('VICTORY_ROAD_2F', 11, 6, 146),     # Moltres
+    ('SEAFOAM_ISLANDS_B4F', 6, 2, 144),  # Articuno
+])
+def test_legendary_static_battle(emu, const, x, y, species):
+    enter(emu, const, x, y)
+    emu.press('up', hold=2, after=10)
+    assert mash_until(emu, lambda: emu['wBattleMode'] == 1, 30, 30), 'no wild battle'
+    assert emu['wEnemyMonSpecies'] == species
+    assert not emu.crashes
