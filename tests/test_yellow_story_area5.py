@@ -145,3 +145,24 @@ def test_champion_hall_of_fame_credits_continue(emu):
     # Hall of Fame, credits, reset, title, Continue -> Pallet Town (Yellow)
     assert mash_until(emu, lambda: emu.cur_map() == emu.ids['PALLET_TOWN'], 60 * 60 * 6 // 30, after=26)
     assert not emu.crashes
+
+
+# -- Viridian Gym --------------------------------------------------------------
+
+def test_viridian_gym_spinner(emu):
+    enter(emu, 'VIRIDIAN_GYM', 19, 12, flags=tuple(f'EVENT_BEAT_VIRIDIAN_GYM_TRAINER_{i}' for i in range(8)))
+    emu.walk('up', 1)
+    emu.wait(200)
+    assert emu.xy() == (19, 2), emu.xy()
+    assert not emu.crashes
+
+
+def test_giovanni_gym_battle(emu):
+    enter(emu, 'VIRIDIAN_GYM', 2, 2, flags=tuple(f'EVENT_BEAT_VIRIDIAN_GYM_TRAINER_{i}' for i in range(8)))
+    emu.walk('up', 1)
+    assert mash_until(emu, lambda: emu['wBattleMode'] == 2, 40, 30), 'Giovanni did not battle'
+    assert win_battle(emu)
+    assert mash_until(emu, lambda: ev(emu, 'EVENT_GOT_TM27') and not emu['wScriptRunning'], 60, 30)
+    assert ev(emu, 'EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI')
+    assert not ev(emu, 'EVENT_TOGGLE_ROUTE_22_RIVAL_2')
+    assert not emu.crashes

@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 9f29f299f7b8f7042ffb1ce51637eb8d6d79840c (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 7 item(s); see utils/yellow/README.md
 ViridianGym_MapScriptHeader:
 	def_scene_scripts
 
@@ -10,13 +8,25 @@ ViridianGym_MapScriptHeader:
 	warp_event 17, 17, VIRIDIAN_CITY, 5
 
 	def_coord_events
+	coord_event 19, 11, SCENE_ALWAYS, ViridianGymSpinner1Script
+	coord_event 19,  1, SCENE_ALWAYS, ViridianGymSpinner2Script
+	coord_event 18,  2, SCENE_ALWAYS, ViridianGymSpinner3Script
+	coord_event 11,  2, SCENE_ALWAYS, ViridianGymSpinner4Script
+	coord_event 16, 10, SCENE_ALWAYS, ViridianGymSpinner5Script
+	coord_event  4,  6, SCENE_ALWAYS, ViridianGymSpinner6Script
+	coord_event  5, 13, SCENE_ALWAYS, ViridianGymSpinner7Script
+	coord_event  4, 14, SCENE_ALWAYS, ViridianGymSpinner8Script
+	coord_event  0, 15, SCENE_ALWAYS, ViridianGymSpinner9Script
+	coord_event  1, 15, SCENE_ALWAYS, ViridianGymSpinner10Script
+	coord_event 13, 16, SCENE_ALWAYS, ViridianGymSpinner11Script
+	coord_event 13, 17, SCENE_ALWAYS, ViridianGymSpinner12Script
 
 	def_bg_events
-	bg_event 15, 15, BGEVENT_READ, ViridianGymHiddenGymStatuesScript
-	bg_event 18, 15, BGEVENT_READ, ViridianGymHiddenGymStatues_2Script
+	bg_event 15, 15, BGEVENT_UP, ViridianGymStatueScript
+	bg_event 18, 15, BGEVENT_UP, ViridianGymStatueScript
 
 	def_object_events
-	object_event  2,  1, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianGymGiovanniScript, EVENT_TOGGLE_VIRIDIAN_GYM_GIOVANNI ; trainer GIOVANNI, GIOVANNI_GYM
+	object_event  2,  1, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianGymGiovanniScript, EVENT_TOGGLE_VIRIDIAN_GYM_GIOVANNI
 	object_event 12,  7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerViridianGymCooltrainerM1, -1
 	object_event 11, 11, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerViridianGymHiker1, -1
 	object_event 10,  7, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerViridianGymRocker1, -1
@@ -25,7 +35,7 @@ ViridianGym_MapScriptHeader:
 	object_event 10,  1, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerViridianGymHiker3, -1
 	object_event  2, 16, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerViridianGymRocker2, -1
 	object_event  6,  5, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerViridianGymCooltrainerM3, -1
-	object_event 16, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianGymGymGuideTodoText, -1
+	object_event 16, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianGymGymGuideScript, -1
 	itemball_event 16,  9, REVIVE, 1, EVENT_VIRIDIAN_GYM_REVIVE
 
 	object_const_def
@@ -41,11 +51,186 @@ ViridianGym_MapScriptHeader:
 	const VIRIDIANGYM_GYM_GUIDE
 	const VIRIDIANGYM_REVIVE
 
-; yellow: ViridianGym_Script also calls: LoadGymLeaderAndCityName
+ViridianGymSpinner1Script:
+	applymovement PLAYER, .Movement
+	end
+
+.Movement:
+rept 9
+	slide_step_up
+endr
+	step_end
+
+ViridianGymSpinner2Script:
+	applymovement PLAYER, .Movement
+	end
+
+.Movement:
+rept 8
+	slide_step_left
+endr
+	step_end
+
+ViridianGymSpinner3Script:
+	applymovement PLAYER, .Movement
+	end
+
+.Movement:
+rept 9
+	slide_step_down
+endr
+	step_end
+
+ViridianGymSpinner4Script:
+	applymovement PLAYER, .Movement
+	end
+
+.Movement:
+rept 6
+	slide_step_right
+endr
+	step_end
+
+ViridianGymSpinner5Script:
+	applymovement PLAYER, .Movement
+	end
+
+.Movement:
+rept 2
+	slide_step_down
+endr
+	step_end
+
+ViridianGymSpinner6Script:
+	applymovement PLAYER, .Movement
+	end
+
+.Movement:
+rept 7
+	slide_step_down
+endr
+	step_end
+
+ViridianGymSpinner7Script:
+	applymovement PLAYER, .Movement
+	end
+
+.Movement:
+rept 8
+	slide_step_right
+endr
+	step_end
+
+ViridianGymSpinner8Script:
+	applymovement PLAYER, .Movement
+	end
+
+.Movement:
+rept 9
+	slide_step_right
+endr
+	step_end
+
+ViridianGymSpinner9Script:
+	applymovement PLAYER, .Movement
+	end
+
+.Movement:
+rept 8
+	slide_step_up
+endr
+	step_end
+
+ViridianGymSpinner10Script:
+	applymovement PLAYER, .Movement
+	end
+
+.Movement:
+rept 6
+	slide_step_up
+endr
+	step_end
+
+ViridianGymSpinner11Script:
+	applymovement PLAYER, .Movement
+	end
+
+.Movement:
+rept 6
+	slide_step_left
+endr
+	step_end
+
+ViridianGymSpinner12Script:
+	applymovement PLAYER, .Movement
+	end
+
+.Movement:
+rept 12
+	slide_step_left
+endr
+	step_end
 
 ViridianGymGiovanniScript:
-; TODO(yellow): scripted in Yellow (ViridianGymGiovanniText): checks EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI; checks EVENT_GOT_TM27; call ViridianGymReceiveTM27; call DisableWaitingAfterTextDisplay; text .PostBattleAdviceText; hideobject TOGGLE_VIRIDIAN_GYM_GIOVANNI; text .PreBattleText;…
-	jumptext ViridianGymGiovanniPreBattleText
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
+	iftruefwd .Beaten
+	writetext ViridianGymGiovanniPreBattleText
+	waitbutton
+	closetext
+	winlosstext ViridianGymGiovanniReceivedEarthBadgeText, 0
+	loadtrainer GIOVANNI, GIOVANNI_GYM
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
+	opentext
+	givebadge EARTHBADGE
+	; deactivate gym trainers
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_0
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_1
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_2
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_3
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_4
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_5
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_6
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_7
+	; the rival now waits on Route 22
+	clearevent EVENT_TOGGLE_ROUTE_22_RIVAL_2
+	setevent EVENT_2ND_ROUTE22_RIVAL_BATTLE
+	setevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE
+.GiveTM:
+	writetext ViridianGymGiovanniEarthBadgeInfoText
+	promptbutton
+	verbosegivetmhm TM_BULLDOZE ; Yellow: TM27 Fissure
+	setevent EVENT_GOT_TM27
+	jumpopenedtext ViridianGymGiovanniTM27ExplanationText
+
+.Beaten:
+	checkevent EVENT_GOT_TM27
+	iffalse .GiveTM
+	writetext ViridianGymGiovanniPostBattleAdviceText
+	waitbutton
+	closetext
+	special FadeOutPalettes
+	disappear VIRIDIANGYM_GIOVANNI
+	pause 3
+	special FadeInPalettes
+	end
+
+ViridianGymGymGuideScript:
+	checkevent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
+	iftrue_jumptextfaceplayer ViridianGymGuidePostBattleText
+	jumptextfaceplayer ViridianGymGuidePreBattleText
+
+ViridianGymStatueScript:
+	; Polished Crystal's gym statue text
+	gettrainername GIOVANNI, GIOVANNI_GYM, STRING_BUFFER_4
+	checkflag ENGINE_EARTHBADGE
+	iftruefwd .Beaten
+	jumpstd gymstatue1
+.Beaten:
+	jumpstd gymstatue2
 
 GenericTrainerViridianGymCooltrainerM1:
 	generictrainer COOLTRAINERM, COOLTRAINERM_VAN, EVENT_BEAT_VIRIDIAN_GYM_TRAINER_0, .SeenText, .BeatenText
@@ -194,14 +379,6 @@ GenericTrainerViridianGymCooltrainerM3:
 	line "was beaten?"
 	done
 
-ViridianGymHiddenGymStatuesScript:
-; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
-	end
-
-ViridianGymHiddenGymStatues_2Script:
-; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
-	end
-
 ViridianGymGiovanniPreBattleText:
 	text "Fwahahaha! This is"
 	line "my hideout!"
@@ -220,11 +397,6 @@ ViridianGymGiovanniPreBattleText:
 	line "shall face"
 	cont "Giovanni, the"
 	cont "greatest trainer!"
-	done
-
-ViridianGymGymGuideTodoText:
-	; TODO(yellow): placeholder; checks EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI; text ViridianGymGuidePreBattleText; text ViridianGymGuidePostBattleText
-	text "…"
 	done
 
 ViridianGymGiovanniReceivedEarthBadgeText:
@@ -270,18 +442,13 @@ ViridianGymGiovanniEarthBadgeInfoText:
 	cont "League challenge!"
 	done
 
-ViridianGymGiovanniReceivedTM27Text:
-	text "<PLAYER> received"
-	line "TM27!@"
-	text_end
-
 ViridianGymGiovanniTM27ExplanationText:
-	text ""
+	text "That TM is"
+	line "Bulldoze!"
 
-	para "TM27 is Fissure!"
-	line "It will take out"
-	cont "#mon with just"
-	cont "one hit!"
+	para "It shakes the"
+	line "ground and slows"
+	cont "#mon down!"
 
 	para "I made it when I"
 	line "ran the Gym here,"
