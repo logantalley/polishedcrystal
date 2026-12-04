@@ -1,9 +1,8 @@
-; yellow-import: generated sha1 3a117bf74e9444d2a2643a05088900a301cd2702 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 56 item(s); see utils/yellow/README.md
 GameCorner_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, GameCornerHideoutDoorCallback
 
 	def_warp_events
 	warp_event 15, 17, CELADON_CITY, 8
@@ -14,67 +13,67 @@ GameCorner_MapScriptHeader:
 
 	def_bg_events
 	bg_event  9,  4, BGEVENT_READ, GameCornerPosterScript
-	bg_event 18, 15, BGEVENT_READ, GameCornerHiddenStartSlotMachineScript
-	bg_event 18, 14, BGEVENT_READ, GameCornerHiddenStartSlotMachine_2Script
-	bg_event 18, 13, BGEVENT_READ, GameCornerHiddenStartSlotMachine_3Script
-	bg_event 18, 12, BGEVENT_READ, GameCornerHiddenStartSlotMachine_4Script
-	bg_event 18, 11, BGEVENT_READ, GameCornerHiddenStartSlotMachine_5Script
-	bg_event 18, 10, BGEVENT_READ, GameCornerHiddenStartSlotMachine_6Script
-	bg_event 13, 10, BGEVENT_READ, GameCornerHiddenStartSlotMachine_7Script
-	bg_event 13, 11, BGEVENT_READ, GameCornerHiddenStartSlotMachine_8Script
-	bg_event 13, 12, BGEVENT_READ, GameCornerHiddenStartSlotMachine_9Script
-	bg_event 13, 13, BGEVENT_READ, GameCornerHiddenStartSlotMachine_10Script
-	bg_event 13, 14, BGEVENT_READ, GameCornerHiddenStartSlotMachine_11Script
-	bg_event 13, 15, BGEVENT_READ, GameCornerHiddenStartSlotMachine_12Script
-	bg_event 12, 15, BGEVENT_READ, GameCornerHiddenStartSlotMachine_13Script
-	bg_event 12, 14, BGEVENT_READ, GameCornerHiddenStartSlotMachine_14Script
-	bg_event 12, 13, BGEVENT_READ, GameCornerHiddenStartSlotMachine_15Script
-	bg_event 12, 12, BGEVENT_READ, GameCornerHiddenStartSlotMachine_16Script
-	bg_event 12, 11, BGEVENT_READ, GameCornerHiddenStartSlotMachine_17Script
-	bg_event 12, 10, BGEVENT_READ, GameCornerHiddenStartSlotMachine_18Script
-	bg_event  7, 10, BGEVENT_READ, GameCornerHiddenStartSlotMachine_19Script
-	bg_event  7, 11, BGEVENT_READ, GameCornerHiddenStartSlotMachine_20Script
-	bg_event  7, 12, BGEVENT_READ, GameCornerHiddenStartSlotMachine_21Script
-	bg_event  7, 13, BGEVENT_READ, GameCornerHiddenStartSlotMachine_22Script
-	bg_event  7, 14, BGEVENT_READ, GameCornerHiddenStartSlotMachine_23Script
-	bg_event  7, 15, BGEVENT_READ, GameCornerHiddenStartSlotMachine_24Script
-	bg_event  6, 15, BGEVENT_READ, GameCornerHiddenStartSlotMachine_25Script
-	bg_event  6, 14, BGEVENT_READ, GameCornerHiddenStartSlotMachine_26Script
-	bg_event  6, 13, BGEVENT_READ, GameCornerHiddenStartSlotMachine_27Script
-	bg_event  6, 12, BGEVENT_READ, GameCornerHiddenStartSlotMachine_28Script
-	bg_event  6, 11, BGEVENT_READ, GameCornerHiddenStartSlotMachine_29Script
-	bg_event  6, 10, BGEVENT_READ, GameCornerHiddenStartSlotMachine_30Script
-	bg_event  1, 10, BGEVENT_READ, GameCornerHiddenStartSlotMachine_31Script
-	bg_event  1, 11, BGEVENT_READ, GameCornerHiddenStartSlotMachine_32Script
-	bg_event  1, 12, BGEVENT_READ, GameCornerHiddenStartSlotMachine_33Script
-	bg_event  1, 13, BGEVENT_READ, GameCornerHiddenStartSlotMachine_34Script
-	bg_event  1, 14, BGEVENT_READ, GameCornerHiddenStartSlotMachine_35Script
-	bg_event  1, 15, BGEVENT_READ, GameCornerHiddenStartSlotMachine_36Script
-	bg_event  0,  8, BGEVENT_READ, GameCornerHiddenHiddenCoinsScript
-	bg_event  1, 16, BGEVENT_READ, GameCornerHiddenHiddenCoins_2Script
-	bg_event  3, 11, BGEVENT_READ, GameCornerHiddenHiddenCoins_3Script
-	bg_event  3, 14, BGEVENT_READ, GameCornerHiddenHiddenCoins_4Script
-	bg_event  4, 12, BGEVENT_READ, GameCornerHiddenHiddenCoins_5Script
-	bg_event  9, 12, BGEVENT_READ, GameCornerHiddenHiddenCoins_6Script
-	bg_event  9, 15, BGEVENT_READ, GameCornerHiddenHiddenCoins_7Script
-	bg_event 16, 14, BGEVENT_READ, GameCornerHiddenHiddenCoins_8Script
-	bg_event 10, 16, BGEVENT_READ, GameCornerHiddenHiddenCoins_9Script
-	bg_event 11,  7, BGEVENT_READ, GameCornerHiddenHiddenCoins_10Script
-	bg_event 15,  8, BGEVENT_READ, GameCornerHiddenHiddenCoins_11Script
-	bg_event 12, 15, BGEVENT_READ, GameCornerHiddenHiddenCoins_12Script
+	bg_event 18, 15, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 18, 14, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 18, 13, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 18, 12, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 18, 11, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 18, 10, BGEVENT_READ, GameCornerSomeonesKeysScript
+	bg_event 13, 10, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 13, 11, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 13, 12, BGEVENT_READ, GameCornerOutToLunchScript
+	bg_event 13, 13, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 13, 14, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 13, 15, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 12, 15, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 12, 14, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 12, 13, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 12, 12, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 12, 11, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event 12, 10, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  7, 10, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  7, 11, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  7, 12, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  7, 13, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  7, 14, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  7, 15, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  6, 15, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  6, 14, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  6, 13, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  6, 12, BGEVENT_READ, GameCornerOutOfOrderScript
+	bg_event  6, 11, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  6, 10, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  1, 10, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  1, 11, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  1, 12, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  1, 13, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  1, 14, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  1, 15, BGEVENT_READ, GameCornerSlotMachineScript
+	bg_event  0,  8, BGEVENT_READ, GameCornerHiddenCoins1Script
+	bg_event  1, 16, BGEVENT_READ, GameCornerHiddenCoins2Script
+	bg_event  3, 11, BGEVENT_READ, GameCornerHiddenCoins3Script
+	bg_event  3, 14, BGEVENT_READ, GameCornerHiddenCoins4Script
+	bg_event  4, 12, BGEVENT_READ, GameCornerHiddenCoins5Script
+	bg_event  9, 12, BGEVENT_READ, GameCornerHiddenCoins6Script
+	bg_event  9, 15, BGEVENT_READ, GameCornerHiddenCoins7Script
+	bg_event 16, 14, BGEVENT_READ, GameCornerHiddenCoins8Script
+	bg_event 10, 16, BGEVENT_READ, GameCornerHiddenCoins9Script
+	bg_event 11,  7, BGEVENT_READ, GameCornerHiddenCoins10Script
+	bg_event 15,  8, BGEVENT_READ, GameCornerHiddenCoins11Script
+	bg_event 12, 15, BGEVENT_READ, GameCornerHiddenCoins12Script
 
 	def_object_events
 	object_event  2,  6, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GameCornerBeauty1Text, -1
-	object_event  5,  6, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GameCornerClerkDoYouNeedSomeGameCoinsText, -1
+	object_event  5,  6, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, GameCornerClerkScript, -1
 	object_event  2, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GameCornerMiddleAgedMan1Text, -1
 	object_event  2, 13, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GameCornerBeauty2Text, -1
-	object_event  5, 11, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GameCornerFishingGuru1WantToPlayText, -1
+	object_event  5, 11, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, GameCornerFishingGuru1Script, -1
 	object_event  8, 11, SPRITE_MATRON, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GameCornerMiddleAgedWomanText, -1
-	object_event  8, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GameCornerGymGuideTodoText, -1
+	object_event  8, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, GameCornerGymGuideScript, -1
 	object_event 11, 15, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GameCornerGamblerText, -1
-	object_event 14, 11, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GameCornerMiddleAgedMan2WantSomeCoinsText, -1
-	object_event 17, 13, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GameCornerFishingGuru2ThrowingMeOffText, -1
-	object_event  9,  5, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, GameCornerRocketScript, EVENT_TOGGLE_GAME_CORNER_ROCKET ; trainer GRUNTM, GRUNTM_DOUG
+	object_event 14, 11, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, GameCornerMiddleAgedMan2Script, -1
+	object_event 17, 13, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, GameCornerFishingGuru2Script, -1
+	object_event  9,  5, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, GameCornerRocketScript, EVENT_TOGGLE_GAME_CORNER_ROCKET
 
 	object_const_def
 	const GAMECORNER_BEAUTY1
@@ -89,207 +88,377 @@ GameCorner_MapScriptHeader:
 	const GAMECORNER_FISHING_GURU2
 	const GAMECORNER_ROCKET
 
-; yellow: GameCorner_Script also calls: GameCornerSelectLuckySlotMachine, GameCornerSetRocketHideoutDoorTile
+
+GameCornerHideoutDoorCallback:
+	checkevent EVENT_FOUND_ROCKET_HIDEOUT
+	iftruefwd .done
+	changeblock 16, 4, $2a ; wall over the hideout stairs
+.done
+	endcallback
 
 GameCornerRocketScript:
-; TODO(yellow): scripted in Yellow (GameCornerRocketText): text .ImGuardingThisPosterText; text .BattleEndText; call SaveEndBattleTextPointers; call EngageMapTrainer; call InitBattleEnemyParameters; text _GameCornerRocketImGuardingThisPosterText; text _GameCornerRocketBattleEnd…
-	jumptext GameCornerRocketImGuardingThisPosterText
+	faceplayer
+	showtext GameCornerRocketImGuardingThisPosterText
+	winlosstext GameCornerRocketBattleEndText, 0
+	loadtrainer GRUNTM, GRUNTM_DOUG
+	startbattle
+	reloadmapafterbattle
+	showtext GameCornerRocketAfterBattleText
+	readvar VAR_YCOORD
+	ifequalfwd 6, .direct
+	readvar VAR_XCOORD
+	ifequalfwd 8, .direct
+	; TODO(pikachu): Yellow moves Pikachu out of the way here
+	applymovement GAMECORNER_ROCKET, GameCornerRocketWalkAroundPlayerMovement
+	sjumpfwd .gone
+.direct
+	applymovement GAMECORNER_ROCKET, GameCornerRocketWalkDirectMovement
+.gone
+	disappear GAMECORNER_ROCKET
+	end
+
+GameCornerRocketWalkAroundPlayerMovement:
+	step_down
+	step_right
+	step_right
+	step_right
+	step_up
+	step_right
+	step_right
+	step_right
+	step_end
+
+GameCornerRocketWalkDirectMovement:
+	step_right
+	step_right
+	step_right
+	step_right
+	step_right
+	step_end
 
 GameCornerPosterScript:
-; TODO(yellow): scripted in Yellow (GameCornerPosterText): text .SwitchBehindPosterText; call WaitForSoundToFinish; call PlaySound; sets EVENT_FOUND_ROCKET_HIDEOUT; predef ReplaceTileBlock; text _GameCornerPosterSwitchBehindPosterText
-	jumptext GameCornerPosterSwitchBehindPosterText
-
-GameCornerHiddenStartSlotMachineScript:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
+	checkevent EVENT_FOUND_ROCKET_HIDEOUT
+	iftruefwd .done
+	opentext
+	writetext GameCornerPosterSwitchBehindPosterText
+	playsound SFX_PUSH_BUTTON
+	waitsfx
+	closetext
+	playsound SFX_ENTER_DOOR
+	waitsfx
+	setevent EVENT_FOUND_ROCKET_HIDEOUT
+	changeblock 16, 4, $43 ; hideout stairs
+	refreshmap
+.done
 	end
 
-GameCornerHiddenStartSlotMachine_2Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
+GameCornerSlotMachineScript:
+	; Yellow picks one lucky machine per visit; PC's slots use a 1-in-6 lucky roll
+	random 6
+	ifequalfwd 0, .lucky
+	reanchormap
+	setval 0
+	special Special_SlotMachine
+	endtext
+
+.lucky
+	reanchormap
+	setval 1
+	special Special_SlotMachine
+	endtext
+
+GameCornerOutOfOrderScript:
+	jumpthistext
+
+	text "Out of Order"
+	line "This is broken."
+	done
+
+GameCornerOutToLunchScript:
+	jumpthistext
+
+	text "Out to Lunch"
+	line "This is reserved."
+	done
+
+GameCornerSomeonesKeysScript:
+	jumpthistext
+
+	text "Someone's keys!"
+	line "They'll be back."
+	done
+
+GameCornerClerkScript:
+	faceplayer
+	opentext
+	special Special_DisplayMoneyAndCoinBalance
+	writetext GameCornerClerkDoYouNeedSomeGameCoinsText
+	yesorno
+	iffalse_jumpopenedtext GameCornerClerkPleaseComePlaySometimeText
+	checkkeyitem COIN_CASE
+	iffalse_jumpopenedtext GameCornerClerkDontHaveCoinCaseText
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .full
+	checkmoney YOUR_MONEY, 1000
+	ifequalfwd HAVE_LESS, .cant_afford
+	takemoney YOUR_MONEY, 1000
+	givecoins 50
+	playsound SFX_TRANSACTION
+	special Special_DisplayMoneyAndCoinBalance
+	jumpopenedtext GameCornerClerkThanksHereAre50CoinsText
+
+.full
+	jumpopenedtext GameCornerClerkCoinCaseIsFullText
+
+.cant_afford
+	jumpopenedtext GameCornerClerkCantAffordTheCoinsText
+
+GameCornerGymGuideScript:
+	checkflag ENGINE_RAINBOWBADGE
+	iftrue_jumptextfaceplayer GameCornerGymGuideTheyOfferRarePokemonText
+	jumptextfaceplayer GameCornerGymGuideChampInMakingText
+
+GameCornerFishingGuru1Script:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_10_COINS
+	iftrue_jumpopenedtext GameCornerFishingGuru1WinsComeAndGoText
+	writetext GameCornerFishingGuru1WantToPlayText
+	checkkeyitem COIN_CASE
+	iffalse_jumpopenedtext GameCornerOopsForgotCoinCaseText
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .full
+	givecoins 10
+	setevent EVENT_GOT_10_COINS
+	writetext GameCornerFishingGuru1Received10CoinsText
+	playsound SFX_ITEM
+	waitsfx
+	endtext
+
+.full
+	jumpopenedtext GameCornerFishingGuru1DontNeedMyCoinsText
+
+GameCornerMiddleAgedMan2Script:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_20_COINS_2
+	iftrue_jumpopenedtext GameCornerMiddleAgedMan2INeedMoreCoinsText
+	writetext GameCornerMiddleAgedMan2WantSomeCoinsText
+	checkkeyitem COIN_CASE
+	iffalse_jumpopenedtext GameCornerOopsForgotCoinCaseText
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .full
+	givecoins 20
+	setevent EVENT_GOT_20_COINS_2
+	writetext GameCornerMiddleAgedMan2Received20CoinsText
+	playsound SFX_ITEM
+	waitsfx
+	endtext
+
+.full
+	jumpopenedtext GameCornerMiddleAgedMan2YouHaveLotsOfCoinsText
+
+GameCornerFishingGuru2Script:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_20_COINS
+	iftrue_jumpopenedtext GameCornerFishingGuru2CloselyWatchTheReelsText
+	writetext GameCornerFishingGuru2ThrowingMeOffText
+	checkkeyitem COIN_CASE
+	iffalse_jumpopenedtext GameCornerOopsForgotCoinCaseText
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .full
+	givecoins 20
+	setevent EVENT_GOT_20_COINS
+	writetext GameCornerFishingGuru2Received20CoinsText
+	playsound SFX_ITEM
+	waitsfx
+	endtext
+
+.full
+	jumpopenedtext GameCornerFishingGuru2YouGotYourOwnCoinsText
+
+GameCornerHiddenCoins1Script:
+	checkevent EVENT_GAME_CORNER_HIDDEN_COINS_1
+	iftruefwd .done
+	checkkeyitem COIN_CASE
+	iffalsefwd .done
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .done
+	givecoins 10
+	setevent EVENT_GAME_CORNER_HIDDEN_COINS_1
+	setval 10
+	sjump GameCornerFoundCoinsScript
+.done
 	end
 
-GameCornerHiddenStartSlotMachine_3Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
+GameCornerHiddenCoins2Script:
+	checkevent EVENT_GAME_CORNER_HIDDEN_COINS_2
+	iftruefwd .done
+	checkkeyitem COIN_CASE
+	iffalsefwd .done
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .done
+	givecoins 10
+	setevent EVENT_GAME_CORNER_HIDDEN_COINS_2
+	setval 10
+	sjump GameCornerFoundCoinsScript
+.done
 	end
 
-GameCornerHiddenStartSlotMachine_4Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
+GameCornerHiddenCoins3Script:
+	checkevent EVENT_GAME_CORNER_HIDDEN_COINS_3
+	iftruefwd .done
+	checkkeyitem COIN_CASE
+	iffalsefwd .done
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .done
+	givecoins 20
+	setevent EVENT_GAME_CORNER_HIDDEN_COINS_3
+	setval 20
+	sjump GameCornerFoundCoinsScript
+.done
 	end
 
-GameCornerHiddenStartSlotMachine_5Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
+GameCornerHiddenCoins4Script:
+	checkevent EVENT_GAME_CORNER_HIDDEN_COINS_4
+	iftruefwd .done
+	checkkeyitem COIN_CASE
+	iffalsefwd .done
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .done
+	givecoins 10
+	setevent EVENT_GAME_CORNER_HIDDEN_COINS_4
+	setval 10
+	sjump GameCornerFoundCoinsScript
+.done
 	end
 
-GameCornerHiddenStartSlotMachine_6Script:
-; TODO(yellow): hidden event StartSlotMachine, SLOTS_SOMEONESKEYS
+GameCornerHiddenCoins5Script:
+	checkevent EVENT_GAME_CORNER_HIDDEN_COINS_5
+	iftruefwd .done
+	checkkeyitem COIN_CASE
+	iffalsefwd .done
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .done
+	givecoins 10
+	setevent EVENT_GAME_CORNER_HIDDEN_COINS_5
+	setval 10
+	sjump GameCornerFoundCoinsScript
+.done
 	end
 
-GameCornerHiddenStartSlotMachine_7Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
+GameCornerHiddenCoins6Script:
+	checkevent EVENT_GAME_CORNER_HIDDEN_COINS_6
+	iftruefwd .done
+	checkkeyitem COIN_CASE
+	iffalsefwd .done
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .done
+	givecoins 20
+	setevent EVENT_GAME_CORNER_HIDDEN_COINS_6
+	setval 20
+	sjump GameCornerFoundCoinsScript
+.done
 	end
 
-GameCornerHiddenStartSlotMachine_8Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
+GameCornerHiddenCoins7Script:
+	checkevent EVENT_GAME_CORNER_HIDDEN_COINS_7
+	iftruefwd .done
+	checkkeyitem COIN_CASE
+	iffalsefwd .done
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .done
+	givecoins 10
+	setevent EVENT_GAME_CORNER_HIDDEN_COINS_7
+	setval 10
+	sjump GameCornerFoundCoinsScript
+.done
 	end
 
-GameCornerHiddenStartSlotMachine_9Script:
-; TODO(yellow): hidden event StartSlotMachine, SLOTS_OUTTOLUNCH
+GameCornerHiddenCoins8Script:
+	checkevent EVENT_GAME_CORNER_HIDDEN_COINS_8
+	iftruefwd .done
+	checkkeyitem COIN_CASE
+	iffalsefwd .done
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .done
+	givecoins 10
+	setevent EVENT_GAME_CORNER_HIDDEN_COINS_8
+	setval 10
+	sjump GameCornerFoundCoinsScript
+.done
 	end
 
-GameCornerHiddenStartSlotMachine_10Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
+GameCornerHiddenCoins9Script:
+	checkevent EVENT_GAME_CORNER_HIDDEN_COINS_9
+	iftruefwd .done
+	checkkeyitem COIN_CASE
+	iffalsefwd .done
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .done
+	givecoins 10
+	setevent EVENT_GAME_CORNER_HIDDEN_COINS_9
+	setval 10
+	sjump GameCornerFoundCoinsScript
+.done
 	end
 
-GameCornerHiddenStartSlotMachine_11Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
+GameCornerHiddenCoins10Script:
+	checkevent EVENT_GAME_CORNER_HIDDEN_COINS_10
+	iftruefwd .done
+	checkkeyitem COIN_CASE
+	iffalsefwd .done
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .done
+	givecoins 40
+	setevent EVENT_GAME_CORNER_HIDDEN_COINS_10
+	setval 40
+	sjump GameCornerFoundCoinsScript
+.done
 	end
 
-GameCornerHiddenStartSlotMachine_12Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
+GameCornerHiddenCoins11Script:
+	checkevent EVENT_GAME_CORNER_HIDDEN_COINS_11
+	iftruefwd .done
+	checkkeyitem COIN_CASE
+	iffalsefwd .done
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .done
+	givecoins 100
+	setevent EVENT_GAME_CORNER_HIDDEN_COINS_11
+	setval 100
+	sjump GameCornerFoundCoinsScript
+.done
 	end
 
-GameCornerHiddenStartSlotMachine_13Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
+GameCornerHiddenCoins12Script:
+	checkevent EVENT_GAME_CORNER_HIDDEN_COINS_12
+	iftruefwd .done
+	checkkeyitem COIN_CASE
+	iffalsefwd .done
+	checkcoins 9990
+	ifnotequal HAVE_LESS, .done
+	givecoins 10
+	setevent EVENT_GAME_CORNER_HIDDEN_COINS_12
+	setval 10
+	sjump GameCornerFoundCoinsScript
+.done
 	end
 
-GameCornerHiddenStartSlotMachine_14Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
+GameCornerFoundCoinsScript:
+	opentext
+	writetext GameCornerFoundCoinsText
+	playsound SFX_ITEM
+	waitsfx
+	endtext
 
-GameCornerHiddenStartSlotMachine_15Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_16Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_17Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_18Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_19Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_20Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_21Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_22Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_23Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_24Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_25Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_26Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_27Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_28Script:
-; TODO(yellow): hidden event StartSlotMachine, SLOTS_OUTOFORDER
-	end
-
-GameCornerHiddenStartSlotMachine_29Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_30Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_31Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_32Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_33Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_34Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_35Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenStartSlotMachine_36Script:
-; TODO(yellow): hidden event StartSlotMachine, ANY_FACING
-	end
-
-GameCornerHiddenHiddenCoinsScript:
-; TODO(yellow): hidden event HiddenCoins, COIN+10
-	end
-
-GameCornerHiddenHiddenCoins_2Script:
-; TODO(yellow): hidden event HiddenCoins, COIN+10
-	end
-
-GameCornerHiddenHiddenCoins_3Script:
-; TODO(yellow): hidden event HiddenCoins, COIN+20
-	end
-
-GameCornerHiddenHiddenCoins_4Script:
-; TODO(yellow): hidden event HiddenCoins, COIN+10
-	end
-
-GameCornerHiddenHiddenCoins_5Script:
-; TODO(yellow): hidden event HiddenCoins, COIN+10
-	end
-
-GameCornerHiddenHiddenCoins_6Script:
-; TODO(yellow): hidden event HiddenCoins, COIN+20
-	end
-
-GameCornerHiddenHiddenCoins_7Script:
-; TODO(yellow): hidden event HiddenCoins, COIN+10
-	end
-
-GameCornerHiddenHiddenCoins_8Script:
-; TODO(yellow): hidden event HiddenCoins, COIN+10
-	end
-
-GameCornerHiddenHiddenCoins_9Script:
-; TODO(yellow): hidden event HiddenCoins, COIN+10
-	end
-
-GameCornerHiddenHiddenCoins_10Script:
-; TODO(yellow): hidden event HiddenCoins, COIN+40
-	end
-
-GameCornerHiddenHiddenCoins_11Script:
-; TODO(yellow): hidden event HiddenCoins, COIN+100
-	end
-
-GameCornerHiddenHiddenCoins_12Script:
-; TODO(yellow): hidden event HiddenCoins, COIN+10
-	end
+GameCornerFoundCoinsText:
+	text "<PLAYER> found"
+	line "@"
+	text_decimal hScriptVar, 1, 3
+	text " coins!"
+	done
 
 GameCornerBeauty1Text:
 	text "Welcome!"
@@ -329,16 +498,11 @@ GameCornerBeauty2Text:
 GameCornerFishingGuru1WantToPlayText:
 	text "Kid, do you want"
 	line "to play?"
-	prompt
+	done
 
 GameCornerMiddleAgedWomanText:
 	text "I'm having a"
 	line "wonderful time!"
-	done
-
-GameCornerGymGuideTodoText:
-	; TODO(yellow): placeholder; checks EVENT_BEAT_ERIKA; text GameCornerGymGuideChampInMakingText; text GameCornerGymGuideTheyOfferRarePokemonText
-	text "…"
 	done
 
 GameCornerGamblerText:
@@ -350,14 +514,14 @@ GameCornerGamblerText:
 GameCornerMiddleAgedMan2WantSomeCoinsText:
 	text "What's up? Want"
 	line "some coins?"
-	prompt
+	done
 
 GameCornerFishingGuru2ThrowingMeOffText:
 	text "Hey, what? You're"
 	line "throwing me off!"
 	cont "Here are some"
 	cont "coins, shoo!"
-	prompt
+	done
 
 GameCornerRocketImGuardingThisPosterText:
 	text "I'm guarding this"
@@ -370,8 +534,8 @@ GameCornerPosterSwitchBehindPosterText:
 
 	para "A switch behind"
 	line "the poster!?"
-	cont "Let's push it!@"
-	text_end
+	cont "Let's push it!"
+	done
 
 GameCornerClerkThanksHereAre50CoinsText:
 	text "Thanks! Here are"
@@ -400,8 +564,8 @@ GameCornerClerkDontHaveCoinCaseText:
 
 GameCornerFishingGuru1Received10CoinsText:
 	text "<PLAYER> received"
-	line "10 coins!@"
-	text_end
+	line "10 coins!"
+	done
 
 GameCornerFishingGuru1DontNeedMyCoinsText:
 	text "You don't need my"
@@ -442,8 +606,8 @@ GameCornerGymGuideTheyOfferRarePokemonText:
 
 GameCornerMiddleAgedMan2Received20CoinsText:
 	text "<PLAYER> received"
-	line "20 coins!@"
-	text_end
+	line "20 coins!"
+	done
 
 GameCornerMiddleAgedMan2YouHaveLotsOfCoinsText:
 	text "You have lots of"
@@ -458,8 +622,8 @@ GameCornerMiddleAgedMan2INeedMoreCoinsText:
 
 GameCornerFishingGuru2Received20CoinsText:
 	text "<PLAYER> received"
-	line "20 coins!@"
-	text_end
+	line "20 coins!"
+	done
 
 GameCornerFishingGuru2YouGotYourOwnCoinsText:
 	text "You've got your"
@@ -474,7 +638,7 @@ GameCornerFishingGuru2CloselyWatchTheReelsText:
 
 GameCornerRocketBattleEndText:
 	text "Dang!"
-	prompt
+	done
 
 GameCornerRocketAfterBattleText:
 	text "Our hideout might"

@@ -577,3 +577,7 @@ INCLUDE "engine/events/yellow/pokecenter.asm"
 INCLUDE "engine/events/yellow/league.asm"
 INCLUDE "engine/events/yellow/boulders.asm"
 INCLUDE "engine/events/yellow/seafoam.asm"
+
+SECTION "Yellow Spinners", ROMX
+
+INCLUDE "engine/events/yellow/spinners.asm"

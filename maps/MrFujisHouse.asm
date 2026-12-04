@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 064db1823a22433d572e5027e6097d32f1280b09 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 5 item(s); see utils/yellow/README.md
 MrFujisHouse_MapScriptHeader:
 	def_scene_scripts
 
@@ -17,11 +15,11 @@ MrFujisHouse_MapScriptHeader:
 	bg_event  7,  1, BGEVENT_JUMPSTD, magazinebookshelf
 
 	def_object_events
-	object_event  3,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, MrFujisHouseSuperNerdMrFujiIsntHereText, -1
-	object_event  6,  3, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, MrFujisHouseLittleGirlThisIsMrFujisHouseText, -1
+	object_event  3,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MrFujisHouseSuperNerdScript, -1
+	object_event  6,  3, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MrFujisHouseLittleGirlScript, -1
 	pokemon_event  6,  4, PSYDUCK, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_YELLOW, MrFujisHousePsyduckText, -1
 	pokemon_event  1,  3, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, MrFujisHouseNidorinoText, -1
-	object_event  3,  1, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, MrFujisHouseMrFujiIThinkThisMayHelpYourQuestText, EVENT_TOGGLE_MR_FUJIS_HOUSE_MR_FUJI
+	object_event  3,  1, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MrFujisHouseMrFujiScript, EVENT_TOGGLE_MR_FUJIS_HOUSE_MR_FUJI
 	object_event  3,  3, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, MrFujisHouseMrFujiPokedexText, -1
 
 	object_const_def
@@ -32,11 +30,21 @@ MrFujisHouse_MapScriptHeader:
 	const MRFUJISHOUSE_MR_FUJI
 	const MRFUJISHOUSE_POKEDEX
 
+MrFujisHouseSuperNerdScript:
+	checkevent EVENT_RESCUED_MR_FUJI
+	iftrue_jumptextfaceplayer MrFujisHouseSuperNerdMrFujiHadBeenPrayingText
+	jumpthistextfaceplayer
+
 MrFujisHouseSuperNerdMrFujiIsntHereText:
 	text "That's odd, Mr.Fuji"
 	line "isn't here."
 	cont "Where'd he go?"
 	done
+
+MrFujisHouseLittleGirlScript:
+	checkevent EVENT_RESCUED_MR_FUJI
+	iftrue_jumptextfaceplayer MrFujisHouseLittleGirlPokemonAreNiceToHugText
+	jumpthistextfaceplayer
 
 MrFujisHouseLittleGirlThisIsMrFujisHouseText:
 	text "This is really"
@@ -56,6 +64,17 @@ MrFujisHousePsyduckText:
 MrFujisHouseNidorinoText:
 	text "Nidorino: Gaoo!@"
 	text_end
+
+MrFujisHouseMrFujiScript:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_POKE_FLUTE
+	iftrue_jumpopenedtext MrFujisHouseMrFujiHasMyFluteHelpedYouText
+	writetext MrFujisHouseMrFujiIThinkThisMayHelpYourQuestText
+	verbosegivekeyitem POKE_FLUTE
+	iffalse_jumpopenedtext MrFujisHouseMrFujiPokeFluteNoRoomText
+	setevent EVENT_GOT_POKE_FLUTE
+	jumpopenedtext MrFujisHouseMrFujiPokeFluteExplanationText
 
 MrFujisHouseMrFujiIThinkThisMayHelpYourQuestText:
 	text "Mr.Fuji: <PLAYER>."
@@ -93,18 +112,8 @@ MrFujisHouseLittleGirlPokemonAreNiceToHugText:
 	cont "nice to hug!"
 	done
 
-MrFujisHouseMrFujiReceivedPokeFluteText:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text "<PLAYER> received"
-	line "a @"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
-
 MrFujisHouseMrFujiPokeFluteExplanationText:
-	text ""
-
-	para "Upon hearing #"
+	text "Upon hearing #"
 	line "Flute, sleeping"
 	cont "#mon will"
 	cont "spring awake."

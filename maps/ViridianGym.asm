@@ -8,18 +8,18 @@ ViridianGym_MapScriptHeader:
 	warp_event 17, 17, VIRIDIAN_CITY, 5
 
 	def_coord_events
-	coord_event 19, 11, SCENE_ALWAYS, ViridianGymSpinner1Script
-	coord_event 19,  1, SCENE_ALWAYS, ViridianGymSpinner2Script
-	coord_event 18,  2, SCENE_ALWAYS, ViridianGymSpinner3Script
-	coord_event 11,  2, SCENE_ALWAYS, ViridianGymSpinner4Script
-	coord_event 16, 10, SCENE_ALWAYS, ViridianGymSpinner5Script
-	coord_event  4,  6, SCENE_ALWAYS, ViridianGymSpinner6Script
-	coord_event  5, 13, SCENE_ALWAYS, ViridianGymSpinner7Script
-	coord_event  4, 14, SCENE_ALWAYS, ViridianGymSpinner8Script
-	coord_event  0, 15, SCENE_ALWAYS, ViridianGymSpinner9Script
-	coord_event  1, 15, SCENE_ALWAYS, ViridianGymSpinner10Script
-	coord_event 13, 16, SCENE_ALWAYS, ViridianGymSpinner11Script
-	coord_event 13, 17, SCENE_ALWAYS, ViridianGymSpinner12Script
+	coord_event 19, 11, SCENE_ALWAYS, ViridianGymSpinnerScript
+	coord_event 19,  1, SCENE_ALWAYS, ViridianGymSpinnerScript
+	coord_event 18,  2, SCENE_ALWAYS, ViridianGymSpinnerScript
+	coord_event 11,  2, SCENE_ALWAYS, ViridianGymSpinnerScript
+	coord_event 16, 10, SCENE_ALWAYS, ViridianGymSpinnerScript
+	coord_event  4,  6, SCENE_ALWAYS, ViridianGymSpinnerScript
+	coord_event  5, 13, SCENE_ALWAYS, ViridianGymSpinnerScript
+	coord_event  4, 14, SCENE_ALWAYS, ViridianGymSpinnerScript
+	coord_event  0, 15, SCENE_ALWAYS, ViridianGymSpinnerScript
+	coord_event  1, 15, SCENE_ALWAYS, ViridianGymSpinnerScript
+	coord_event 13, 16, SCENE_ALWAYS, ViridianGymSpinnerScript
+	coord_event 13, 17, SCENE_ALWAYS, ViridianGymSpinnerScript
 
 	def_bg_events
 	bg_event 15, 15, BGEVENT_UP, ViridianGymStatueScript
@@ -51,125 +51,14 @@ ViridianGym_MapScriptHeader:
 	const VIRIDIANGYM_GYM_GUIDE
 	const VIRIDIANGYM_REVIVE
 
-ViridianGymSpinner1Script:
-	applymovement PLAYER, .Movement
+ViridianGymSpinnerScript:
+	; Yellow's arrow tiles (engine/events/yellow/spinners.asm)
+	special YellowSpinnerArrow
+	iffalsefwd .done
+	playsound SFX_SQUEAK
+	applymovement PLAYER, wMovementBuffer
+.done
 	end
-
-.Movement:
-rept 9
-	slide_step_up
-endr
-	step_end
-
-ViridianGymSpinner2Script:
-	applymovement PLAYER, .Movement
-	end
-
-.Movement:
-rept 8
-	slide_step_left
-endr
-	step_end
-
-ViridianGymSpinner3Script:
-	applymovement PLAYER, .Movement
-	end
-
-.Movement:
-rept 9
-	slide_step_down
-endr
-	step_end
-
-ViridianGymSpinner4Script:
-	applymovement PLAYER, .Movement
-	end
-
-.Movement:
-rept 6
-	slide_step_right
-endr
-	step_end
-
-ViridianGymSpinner5Script:
-	applymovement PLAYER, .Movement
-	end
-
-.Movement:
-rept 2
-	slide_step_down
-endr
-	step_end
-
-ViridianGymSpinner6Script:
-	applymovement PLAYER, .Movement
-	end
-
-.Movement:
-rept 7
-	slide_step_down
-endr
-	step_end
-
-ViridianGymSpinner7Script:
-	applymovement PLAYER, .Movement
-	end
-
-.Movement:
-rept 8
-	slide_step_right
-endr
-	step_end
-
-ViridianGymSpinner8Script:
-	applymovement PLAYER, .Movement
-	end
-
-.Movement:
-rept 9
-	slide_step_right
-endr
-	step_end
-
-ViridianGymSpinner9Script:
-	applymovement PLAYER, .Movement
-	end
-
-.Movement:
-rept 8
-	slide_step_up
-endr
-	step_end
-
-ViridianGymSpinner10Script:
-	applymovement PLAYER, .Movement
-	end
-
-.Movement:
-rept 6
-	slide_step_up
-endr
-	step_end
-
-ViridianGymSpinner11Script:
-	applymovement PLAYER, .Movement
-	end
-
-.Movement:
-rept 6
-	slide_step_left
-endr
-	step_end
-
-ViridianGymSpinner12Script:
-	applymovement PLAYER, .Movement
-	end
-
-.Movement:
-rept 12
-	slide_step_left
-endr
-	step_end
 
 ViridianGymGiovanniScript:
 	faceplayer

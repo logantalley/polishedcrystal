@@ -491,6 +491,9 @@ class Importer:
         if env in ('TOWN', 'ROUTE', 'ISOLATED'):
             return 'PALETTE_NITE' if ym.tileset == 'FOREST' else 'PALETTE_AUTO'
         if env == 'CAVE':
+            # Yellow's only dark maps (needs Flash): PC's IN_DARKNESS bit
+            if ym.const in ('ROCK_TUNNEL_1F', 'ROCK_TUNNEL_B1F'):
+                return 'PALETTE_NITE | IN_DARKNESS'
             return 'PALETTE_NITE'
         return 'PALETTE_DAY'
 
