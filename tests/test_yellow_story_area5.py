@@ -166,3 +166,23 @@ def test_giovanni_gym_battle(emu):
     assert ev(emu, 'EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI')
     assert not ev(emu, 'EVENT_TOGGLE_ROUTE_22_RIVAL_2')
     assert not emu.crashes
+
+
+# -- Route 23 ------------------------------------------------------------------
+
+def test_route23_badge_check(emu):
+    # no Cascade Badge: stepping onto the guard's row pushes the player back
+    enter(emu, 'ROUTE_23', 6, 137)
+    emu.walk('up', 1)
+    mash_until(emu, lambda: not emu['wScriptRunning'] and emu.xy() == (6, 137), 30, 30)
+    assert emu.xy() == (6, 137), emu.xy()
+    assert not ev(emu, 'EVENT_PASSED_CASCADEBADGE_CHECK')
+    # with it: passed
+    enter(emu, 'ROUTE_23', 6, 137)
+    emu['wKantoBadges'] = 0xff
+    emu.walk('up', 1)
+    mash_until(emu, lambda: ev(emu, 'EVENT_PASSED_CASCADEBADGE_CHECK') and not emu['wScriptRunning'], 30, 30)
+    assert ev(emu, 'EVENT_PASSED_CASCADEBADGE_CHECK')
+    emu.walk('up', 1)
+    assert emu.xy()[1] < 136, emu.xy()
+    assert not emu.crashes
