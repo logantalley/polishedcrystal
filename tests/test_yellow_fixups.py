@@ -124,3 +124,34 @@ def test_cerulean_cave_guard(emu, after_hof):
     in_cave = emu.cur_map() == emu.ids['CERULEAN_CAVE_1F']
     assert in_cave == after_hof, 'cave guard should block until the Hall of Fame and step aside after'
     assert not emu.crashes
+
+
+def safari_try(emu, state, money):
+    enter(emu, 'SAFARI_ZONE_GATE', 4, 3, state=state)
+    emu['wMoney'] = 0
+    b, a = emu.sym['wMoney']
+    emu.m[b, a + 1], emu.m[b, a + 2] = money >> 8, money & 0xff
+    emu.walk('up', 1)
+    gate = emu.ids['SAFARI_ZONE_GATE']
+    # A answers Yes; the Safari Zone or the gate's south half ends it
+    mash(emu, n=30, after=40, until=lambda: emu.cur_map() != gate or (
+        not emu['wScriptRunning'] and emu.xy()[1] >= 3))
+    emu.wait(200)
+    assert not emu.crashes
+    return emu.cur_map() != gate or emu.xy()[1] <= 1
+
+
+def test_safari_low_cost_admission(emu):
+    assert safari_try(emu, emu.party, 100), 'not let in with ¥100'
+    assert emu['wSafariBallsRemaining'] == 100 // 23 + 1
+    b, a = emu.sym['wMoney']
+    assert [emu.m[b, a + i] for i in range(3)] == [0, 0, 0]
+
+
+def test_safari_no_money_fourth_time_free(emu):
+    state = emu.party
+    for attempt in range(4):
+        let_in = safari_try(emu, state, 0)
+        assert let_in == (attempt == 3), f'attempt {attempt + 1}'
+        state = emu.snapshot()
+    assert emu['wSafariBallsRemaining'] == 1

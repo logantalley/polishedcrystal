@@ -133,3 +133,7 @@ SpecialsPointers::
 
 ; Yellow
 	add_special YellowSpinnerArrow
+
+; Yellow fixup-maps
+	add_special Special_YellowSafariPayWhatYouHave
+	add_special Special_YellowSafariNoMoney
