@@ -6,12 +6,12 @@ Tests: `tests/test_yellow_story_area4.py` (set `YELLOW_SLOW=1` to also run the s
 | Map | Status | Left / notes |
 |---|---|---|
 | SaffronCity | done | Team Rocket / civilian toggles flipped by Silph 11F (see below); Pidgeot cry comes from the `pokemon_event` |
-| SaffronGym | done | Sabrina (PC sprite), Marsh Badge, TM46 → TM_DAZZLINGLEAM; gym guide, statue; warp panels untested |
+| SaffronGym | done | Sabrina (PC sprite), Marsh Badge, TM46 → TM_DAZZLINGLEAM; gym guide, statue; warp panels tested (test_yellow_fixup_engine.py) |
 | SaffronPokecenter, FuchsiaPokecenter | done | bench guy (Silph-dependent in Saffron); link receptionist only explains the Cable Club |
 | SaffronMart, SaffronPidgeyHouse, MrPsychicsHouse, CopycatsHouse1F/2F | done | Mr. Psychic TM29 → TM_PSYCHIC; Copycat Poké Doll → TM31 = TM_PROTECT; Copycat PC only from below |
 | FightingDojo | done | Karate Master spots the player; Hitmonlee/Hitmonchan choice (Lv30) |
 | SilphCo1F | done | link receptionist shown after Giovanni |
-| SilphCo2F–11F | done | card-key doors (callback + `CardKeyDoorScript`), worker before/after texts, 2F TM36 → TM_VOLT_SWITCH, 7F Lapras gift (`EVENT_GOT_LAPRAS`), 9F nurse heal; teleport pads untested |
+| SilphCo2F–11F | done | card-key doors (callback + `CardKeyDoorScript`), worker before/after texts, 2F TM36 → TM_VOLT_SWITCH, 7F Lapras gift (`EVENT_GOT_LAPRAS`), 9F nurse heal; teleport pads tested |
 | SilphCo7F | done | rival from `wRivalStarter` |
 | SilphCo11F | done | Jessie & James (3 columns), Giovanni (2 spots), Master Ball; Team Rocket leaves Saffron/Silph |
 | SilphCoElevator | done | PC `elevator`, 11 floors |

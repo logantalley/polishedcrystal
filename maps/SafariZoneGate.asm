@@ -63,7 +63,10 @@ SafariZoneGateWouldYouLikeToJoinScript:
 	setevent EVENT_IN_SAFARI_ZONE
 	clearevent EVENT_SAFARI_GAME_OVER
 	setscene SCENE_SAFARIZONEGATE_LEAVING
-	applymovement PLAYER, SafariZoneGateUp3Movement
+	; walk onto the north warp and take it (Yellow simulates the joypad;
+	; a script movement doesn't trigger PC's edge warps)
+	applymovement PLAYER, SafariZoneGateUp2Movement
+	warpfacing UP, SAFARI_ZONE_CENTER, 15, 25
 	end
 
 ; TODO(yellow): Yellow's low-cost admission (SafariZoneLowCostText*) for
@@ -123,8 +126,7 @@ SafariZoneGateLeavingScript:
 	setscene SCENE_SAFARIZONEGATE_DEFAULT
 	end
 
-SafariZoneGateUp3Movement:
-	step_up
+SafariZoneGateUp2Movement:
 	step_up
 	step_up
 	step_end

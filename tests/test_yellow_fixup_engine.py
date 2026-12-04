@@ -150,3 +150,84 @@ def test_town_map_from_the_bag(emu):
         emu.press(k, after=60)
     assert emu.cur_map() == emu.ids['PALLET_TOWN']
     assert not emu.crashes
+
+
+@pytest.mark.parametrize('const,x,y,step,dest', [
+    ('SAFFRON_GYM', 1, 4, 'up', (15, 5)),          # warp 3 -> warp 23
+    ('SILPH_CO_5F', 27, 4, 'up', ('SILPH_CO_7F', None)),
+    ('SILPH_CO_5F', 9, 14, 'down', ('SILPH_CO_9F', (17, 15))),
+    ('SILPH_CO_9F', 9, 4, 'up', ('SILPH_CO_3F', None)),
+])
+def test_warp_panels(emu, const, x, y, step, dest):
+    enter(emu, const, x, y)
+    emu.walk(step, 1)
+    emu.wait(120)
+    if isinstance(dest[0], str):
+        assert emu.cur_map() == emu.ids[dest[0]]
+        if dest[1]:
+            assert emu.xy() == dest[1]
+    else:
+        assert emu.cur_map() == emu.ids[const]
+        assert emu.xy() == dest
+    assert not emu.crashes
+
+
+def safari_enter(e):
+    """Pay at the gate and walk in; returns with the player in the Safari Zone."""
+    enter(e, 'SAFARI_ZONE_GATE', 4, 3)
+    m = e.addr('wMoney')
+    e.m[1, m], e.m[1, m + 1], e.m[1, m + 2] = 0, 0x27, 0x10  # ¥10000
+    e.walk('up', 1)
+    assert mash(e, lambda: e.cur_map() == e.ids['SAFARI_ZONE_CENTER'], presses=40, after=40), \
+        'the gate script did not take the player into the Safari Zone'
+    assert e['wSafariBallsRemaining'] == 30
+    e.wait(60)
+
+
+def back_at_gate(e):
+    return e.cur_map() == e.ids['SAFARI_ZONE_GATE'] and not e['wScriptRunning'] and e.xy()[1] >= 3
+
+
+def test_safari_step_limit_game_over(emu):
+    safari_enter(emu)
+    t = emu.addr('wSafariTimeRemaining')
+    emu.m[1, t], emu.m[1, t + 1] = 3, 0
+    emu.walk('up', 4)
+    assert mash(emu, lambda: back_at_gate(emu), presses=30, after=40), 'not sent back to the gate'
+    assert emu['wSafariBallsRemaining'] == 0
+    assert not flag(emu, 'EVENT_IN_SAFARI_ZONE')
+    assert not emu.crashes
+
+
+def test_safari_last_ball_game_over(emu):
+    safari_enter(emu)
+    emu['wSafariBallsRemaining'] = 1
+    emu.walk('up', 2)
+    emu.walk('left', 3)  # into the grass
+    for i in range(300):
+        emu.walk('left' if i % 2 else 'right', 1)
+        if emu['wBattleMode']:
+            break
+    assert emu['wBattleMode'] == 1, 'no wild battle in the Safari Zone grass'
+    # throw the last Safari Ball; caught or not, the game is over afterwards
+    assert mash(emu, lambda: emu.cur_map() == emu.ids['SAFARI_ZONE_GATE'], presses=80, after=40)
+    assert mash(emu, lambda: back_at_gate(emu), presses=30, after=40)
+    assert emu['wSafariBallsRemaining'] == 0
+    assert not emu.crashes
+
+
+@pytest.mark.parametrize('gate,x,y,step,route,bike', [
+    ('ROUTE_16_GATE_1F', 1, 8, 'left', 'ROUTE_16', True),    # Cycling Road side
+    ('ROUTE_16_GATE_1F', 1, 2, 'left', 'ROUTE_16', False),   # north path to Celadon
+    ('ROUTE_16_GATE_1F', 6, 8, 'right', 'ROUTE_16', False),
+    ('ROUTE_18_GATE_1F', 1, 4, 'left', 'ROUTE_18', True),
+    ('ROUTE_18_GATE_1F', 6, 4, 'right', 'ROUTE_18', False),
+])
+def test_cycling_road_gates_force_the_bike(emu, gate, x, y, step, route, bike):
+    enter(emu, gate, x, y)
+    give_key_items(emu, 'BICYCLE')
+    emu.walk(step, 2)
+    emu.wait(60)
+    assert emu.cur_map() == emu.ids[route]
+    assert (emu['wPlayerState'] == 2) == bike  # PLAYER_BIKE
+    assert not emu.crashes
