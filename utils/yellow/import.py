@@ -158,7 +158,7 @@ LANDMARKS = [
     ('ROUTE_18', 80, 108), ('FUCHSIA_CITY', 92, 108), ('SAFARI_ZONE', 92, 100),
     ('ROUTE_19', 92, 120), ('ROUTE_20', 80, 132), ('SEAFOAM_ISLANDS', 68, 132),
     ('CINNABAR_ISLAND', 52, 132), ('POKEMON_MANSION', 50, 130), ('ROUTE_21', 52, 116),
-    ('ROUTE_22', 40, 76), ('POKEMON_LEAGUE', 28, 76), ('ROUTE_23', 28, 64),
+    ('ROUTE_22', 40, 76), ('POKEMON_LEAGUE', 28, 36), ('ROUTE_23', 28, 64),
     ('VICTORY_ROAD', 28, 52), ('INDIGO_PLATEAU', 28, 36),
 ]
 
@@ -439,7 +439,7 @@ class Importer:
         for const, px, py in LANDMARKS:
             lab = by_const[const]
             base = lab[:-4]
-            display = tc.recase(self.y.place_names.get(lab, base)).replace('#', 'Poké')
+            display = tc.recase(self.y.place_names.get(lab, base)).replace('#', 'Poké').replace('<PKMN>', 'Pokémon')
             if len(display) > 11 and ' ' in display:
                 display = display.replace(' ', '¯', 1)
             self.landmarks.append((const, lab, px, py, display, coords[lab]))
