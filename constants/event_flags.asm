@@ -1178,7 +1178,7 @@
 ; Psychic
 	const EVENT_POKEMON_MANSION_B1F_TM_BLIZZARD ; yellow
 	const_skip ; was EVENT_BEAT_PSYCHIC_FRANKLIN
-	const EVENT_GAVE_SAFFRON_GUARDS_DRINK ; owned by area3: drop on merge
+	const_skip
 	const_skip ; was EVENT_BEAT_PSYCHIC_FIDEL
 	const EVENT_POKEMON_MANSION_B1F_TM_SOLAR_BEAM ; yellow
 	const EVENT_POKEMON_MANSION_B1F_SECRET_KEY ; yellow
