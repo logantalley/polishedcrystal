@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 5d4000411ab5b094a3f6d2303a6a29c45a59ef17 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 6 item(s); see utils/yellow/README.md
 PewterGym_MapScriptHeader:
 	def_scene_scripts
 
@@ -16,20 +14,51 @@ PewterGym_MapScriptHeader:
 	bg_event  6, 10, BGEVENT_READ, PewterGymHiddenGymStatues_2Script
 
 	def_object_events
-	object_event  4,  1, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterGymBrockScript, -1 ; trainer BROCK, 1
+	object_event  4,  1, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterGymBrockScript, -1
 	object_event  3,  6, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 5, GenericTrainerPewterGymCooltrainerM, -1
-	object_event  7, 10, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PewterGymGuideTodoText, -1
+	object_event  7, 10, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterGymGuideScript, -1
 
 	object_const_def
 	const PEWTERGYM_BROCK
 	const PEWTERGYM_COOLTRAINER_M
 	const PEWTERGYM_GYM_GUIDE
 
-; yellow: PewterGym_Script also calls: .LoadNames
-
 PewterGymBrockScript:
-; TODO(yellow): scripted in Yellow (PewterGymBrockText): checks EVENT_BEAT_BROCK; checks EVENT_GOT_TM34; call PewterGymScriptReceiveTM34; call DisableWaitingAfterTextDisplay; text .PostBattleAdviceText; text .PreBattleText; text PewterGymBrockReceivedBoulderBadgeText; call Sa…
-	jumptext PewterGymBrockPreBattleText
+	faceplayer
+	checkevent EVENT_BEAT_BROCK
+	iffalsefwd .battle
+	checkevent EVENT_GOT_TM34
+	iftrue_jumptext PewterGymBrockPostBattleAdviceText
+	opentext
+	sjumpfwd PewterGymBrockGiveTM34Script
+
+.battle
+	showtext PewterGymBrockPreBattleText
+	winlosstext PewterGymBrockITookYouForGrantedText, 0
+	loadtrainer BROCK, 1
+	startbattle
+	reloadmapafterbattle
+	; Yellow PewterGymBrockPostBattle / gymVictory
+	setevent EVENT_BEAT_BROCK
+	opentext
+	givebadge BOULDERBADGE
+	writetext PewterGymBrockBoulderBadgeInfoText
+	waitbutton
+	; deactivate gym trainers
+	setevent EVENT_BEAT_PEWTER_GYM_TRAINER_0
+	; the Pewter gym kid goes home, and Blue leaves Route 22 for now
+	setevent EVENT_TOGGLE_GYM_GUY
+	setevent EVENT_TOGGLE_ROUTE_22_RIVAL_1
+	clearevent EVENT_1ST_ROUTE22_RIVAL_BATTLE
+	clearevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE
+	setmapscene PEWTER_CITY, SCENE_PEWTERCITY_NOOP
+PewterGymBrockGiveTM34Script:
+	writetext PewterGymBrockWaitTakeThisText
+	promptbutton
+	; Yellow TM34 Bide -> PC TM Light Screen (item_map.json)
+	verbosegivetmhm TM_LIGHT_SCREEN
+	setevent EVENT_GOT_TM34
+	jumpopenedtext TM34ExplanationText
 
 GenericTrainerPewterGymCooltrainerM:
 	generictrainer JR_TRAINER_M, JR_TRAINER_M_ROBBY, EVENT_BEAT_PEWTER_GYM_TRAINER_0, .SeenText, .BeatenText
@@ -56,13 +85,53 @@ GenericTrainerPewterGymCooltrainerM:
 	cont "distance!"
 	done
 
+; Yellow GymStatues (only read facing up)
 PewterGymHiddenGymStatuesScript:
-; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
+PewterGymHiddenGymStatues_2Script:
+	readvar VAR_FACING
+	ifnotequal UP, .done
+	checkflag ENGINE_BOULDERBADGE
+	iftrue_jumptext PewterGymStatueWonText
+	jumptext PewterGymStatueText
+.done
 	end
 
-PewterGymHiddenGymStatues_2Script:
-; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
-	end
+PewterGymStatueText:
+	text "Pewter City"
+	line "#mon Gym"
+	cont "Leader: Brock"
+
+	para "Winning Trainers:"
+	line "<RIVAL>"
+	done
+
+PewterGymStatueWonText:
+	text "Pewter City"
+	line "#mon Gym"
+	cont "Leader: Brock"
+
+	para "Winning Trainers:"
+	line "<RIVAL>"
+	cont "<PLAYER>"
+	done
+
+; Yellow PewterGymGuideText
+PewterGymGuideScript:
+	faceplayer
+	checkevent EVENT_BEAT_BROCK
+	iftrue_jumptext PewterGymGuidePostBattleText
+	opentext
+	writetext PewterGymGuidePreAdviceText
+	yesorno
+	iffalsefwd .free_service
+	; TODO(pikachu): Yellow prints PewterGymGuyPikachuText instead when the
+	; starter Pikachu is following you (BIT_PIKACHU_SPAWN_STARTER)
+	writetext PewterGymGuideBeginAdviceText
+	sjumpfwd .advice
+.free_service
+	writetext PewterGymGuideFreeServiceText
+.advice
+	jumpopenedtext PewterGymGuideAdviceText
 
 PewterGymBrockPreBattleText:
 	text "I'm Brock!"
@@ -81,11 +150,6 @@ PewterGymBrockPreBattleText:
 	line "to challenge me?"
 	cont "Fine then! Show"
 	cont "me your best!"
-	done
-
-PewterGymGuideTodoText:
-	; TODO(yellow): placeholder; text PewterGymGuidePreAdviceText; yes/no; jp .pikachuIsFollowing; text PewterGymGuideBeginAdviceText; text PewterGymGuideFreeServiceText; text PewterGymGuideAdviceText; text PewterGymGuidePostBattleText; text PewterGymG…
-	text "…"
 	done
 
 PewterGymBrockPostBattleAdviceText:
@@ -114,15 +178,8 @@ PewterGymBrockWaitTakeThisText:
 	line "with you!"
 	done
 
-PewterGymReceivedTM34Text:
-	text "<PLAYER> received"
-	line "TM34!@"
-	text_end
-
 TM34ExplanationText:
-	text ""
-
-	para "A TM contains a"
+	text "A TM contains a"
 	line "technique that"
 	cont "can be taught to"
 	cont "#mon!"
@@ -134,36 +191,26 @@ TM34ExplanationText:
 	cont "pick the #mon"
 	cont "carefully!"
 
-	para "TM34 contains"
-	line "Bide!"
+	para "That TM contains"
+	line "Light Screen!"
 
-	para "Your #mon will"
-	line "absorb damage in"
-	cont "battle then pay"
-	cont "it back double!"
+	para "It raises the"
+	line "Special Defense"
+	cont "of your side of"
+	cont "the field!"
 	done
 
-PewterGymTM34NoRoomText:
-	text "You don't have"
-	line "room for this!"
-	done
-
-PewterGymBrockReceivedBoulderBadgeText:
+PewterGymBrockITookYouForGrantedText:
 	text "I took"
 	line "you for granted."
 
 	para "As proof of your"
 	line "victory, here's"
 	cont "the Boulderbadge!"
-
-	para "<PLAYER> received"
-	line "the Boulderbadge!@"
-	text_end
+	done
 
 PewterGymBrockBoulderBadgeInfoText:
-	text ""
-
-	para "That's an official"
+	text "That's an official"
 	line "#mon League"
 	cont "Badge!"
 
@@ -174,7 +221,7 @@ PewterGymBrockBoulderBadgeInfoText:
 	para "The technique"
 	line "Flash can now be"
 	cont "used anytime!"
-	prompt
+	done
 
 PewterGymGuidePreAdviceText:
 	text "Hiya! I can tell"
