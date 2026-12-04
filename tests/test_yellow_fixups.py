@@ -170,3 +170,50 @@ def test_day_care_deposit_and_withdraw(emu):
     mash(emu, n=14, until=lambda: emu['wPartyCount'] == 2 and not emu['wScriptRunning'])
     assert emu['wPartyCount'] == 2 and not emu['wDayCareMan'] & 1, 'no withdrawal'
     assert not emu.crashes
+
+
+def no_wild_battle_here(emu):
+    """Run YellowNoWildBattleHere from the overworld loop; True if it set carry."""
+    bank, addr = emu.sym['YellowNoWildBattleHere']
+    at_bank, at_addr = emu.sym['HandleMap']
+    state = {'called': False, 'carry': None}
+
+    def hook(_):
+        rf = emu.pb.register_file
+        if not state['called']:
+            state['called'] = True
+            rf.SP = (rf.SP - 2) & 0xffff
+            emu.m[rf.SP] = at_addr & 0xff
+            emu.m[rf.SP + 1] = at_addr >> 8
+            rf.A = bank
+            rf.HL = addr
+            rf.PC = emu.sym['FarCall_hl'][1]
+        elif state['carry'] is None:
+            state['carry'] = bool(rf.F & 0x10)
+    emu.pb.hook_register(at_bank, at_addr, hook, None)
+    for _ in range(600):
+        emu.wait(1)
+        if state['carry'] is not None:
+            break
+    emu.pb.hook_deregister(at_bank, at_addr)
+    return state['carry']
+
+
+@pytest.mark.parametrize('const,x,y,flag,expect', [
+    ('MT_MOON_B2F', 12, 6, None, False),
+    ('MT_MOON_B2F', 12, 6, 'EVENT_BEAT_MT_MOON_EXIT_SUPER_NERD', True),
+    ('MT_MOON_B2F', 16, 6, 'EVENT_BEAT_MT_MOON_EXIT_SUPER_NERD', False),
+    ('POKEMON_TOWER_5F', 10, 8, None, True),
+    ('POKEMON_TOWER_5F', 11, 9, None, True),
+    ('POKEMON_TOWER_5F', 12, 9, None, False),
+])
+def test_no_wild_battle_zones(emu, const, x, y, flag, expect):
+    emu.restore(emu.party)
+    if flag:
+        set_event(emu, flag)
+    state = emu.snapshot()
+    enter(emu, const, x, y, state=state)
+    emu.wait(60)
+    mash(emu, button='b', n=6, after=30)
+    assert emu.xy() == (x, y)
+    assert no_wild_battle_here(emu) is expect
