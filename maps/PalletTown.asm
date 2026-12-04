@@ -37,6 +37,15 @@ PalletTownFlyPoint:
 	setevent EVENT_PALLET_AFTER_GETTING_POKEBALLS
 	setevent EVENT_PALLET_AFTER_GETTING_POKEBALLS_2
 .done
+	; Yellow PalletTownDaisyScript: once you have the Town Map, Daisy gets up
+	checkevent EVENT_DAISY_WALKING
+	iftruefwd .daisy_done
+	checkevent EVENT_GOT_TOWN_MAP
+	iffalsefwd .daisy_done
+	setevent EVENT_DAISY_WALKING
+	setevent EVENT_TOGGLE_DAISY_SITTING
+	clearevent EVENT_TOGGLE_DAISY_WALKING
+.daisy_done
 	endcallback
 
 PalletTownOakStopsPlayerRightScript:
