@@ -1,4 +1,3 @@
-; yellow-import: generated sha1 32a4a80fa97faefc2d5cc6c566f33dfc0ca8c2a2 (edit freely; any edit keeps --apply from overwriting it)
 CeruleanCave2F_MapScriptHeader:
 	def_scene_scripts
 

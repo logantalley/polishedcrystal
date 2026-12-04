@@ -1,4 +1,3 @@
-; yellow-import: generated sha1 78a6ef87491478b6a9066247746fa970edecd4ca (edit freely; any edit keeps --apply from overwriting it)
 PowerPlant_MapScriptHeader:
 	def_scene_scripts
 

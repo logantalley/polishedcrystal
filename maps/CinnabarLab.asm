@@ -1,4 +1,3 @@
-; yellow-import: generated sha1 b954433f9d342d55f34c8f501adedc2c623742d1 (edit freely; any edit keeps --apply from overwriting it)
 CinnabarLab_MapScriptHeader:
 	def_scene_scripts
 

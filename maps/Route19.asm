@@ -1,4 +1,3 @@
-; yellow-import: generated sha1 67295d1be4684b8ffd10be18d05d9a1205d32e33 (edit freely; any edit keeps --apply from overwriting it)
 Route19_MapScriptHeader:
 	def_scene_scripts
 
