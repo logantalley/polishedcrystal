@@ -7,7 +7,7 @@ Champion → Hall of Fame → credits → Continue run.
 
 | Map | Status | Left / notes |
 |---|---|---|
-| Route19, Route21 | done | trainers only; cut trees not handled |
+| Route19, Route21 | done | trainers only (no cut trees in Yellow) |
 | Route20 | done | Seafoam boulder reset callback (Yellow Route20BoulderScript) |
 | Route23 | done | 7 badge-check rows (coord events), guards re-check on talk; resets the Victory Road switches |
 | SeafoamIslands1F–B4F | done | boulders down holes (stone tables), player holes, B3F/B4F currents until both boulders are down, current warps; Articuno static |
