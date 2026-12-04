@@ -1,5 +1,7 @@
 SilphCo7F_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_SILPHCO7F_RIVAL
+	scene_const SCENE_SILPHCO7F_NOOP
 
 	def_callbacks
 	callback MAPCALLBACK_TILES, SilphCo7FCardKeyDoorsCallback
@@ -13,6 +15,8 @@ SilphCo7F_MapScriptHeader:
 	warp_event 21, 15, SILPH_CO_5F, 4
 
 	def_coord_events
+	coord_event  3,  2, SCENE_SILPHCO7F_RIVAL, SilphCo7FRivalEncounter1Script
+	coord_event  3,  3, SCENE_SILPHCO7F_RIVAL, SilphCo7FRivalEncounter2Script
 
 	def_bg_events
 	bg_event 10,  6, BGEVENT_IFNOTSET, SilphCo7FDoor1Script
@@ -31,7 +35,7 @@ SilphCo7F_MapScriptHeader:
 	object_event  2, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo7FScientist, EVENT_TOGGLE_SILPH_CO_7F_2
 	object_event 20,  2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo7FRocket2, EVENT_TOGGLE_SILPH_CO_7F_3
 	object_event 19, 14, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSilphCo7FRocket3, EVENT_TOGGLE_SILPH_CO_7F_4
-	object_event  3,  7, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo7FRivalText, EVENT_TOGGLE_SILPH_CO_7F_RIVAL
+	object_event  3,  7, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo7FRivalScript, EVENT_TOGGLE_SILPH_CO_7F_RIVAL
 	itemball_event  1,  9, CALCIUM, 1, EVENT_SILPH_CO_7F_CALCIUM
 	tmhmball_event 24, 11, TM_SWORDS_DANCE, EVENT_SILPH_CO_7F_TM_SWORDS_DANCE
 
@@ -47,6 +51,87 @@ SilphCo7F_MapScriptHeader:
 	const SILPHCO7F_RIVAL
 	const SILPHCO7F_CALCIUM
 	const SILPHCO7F_TM_SWORDS_DANCE
+
+SilphCo7FRivalScript:
+	jumptextfaceplayer SilphCo7FRivalText
+
+SilphCo7FRivalEncounter1Script:
+	scall SilphCo7FRivalComesUpScript
+	applymovement SILPHCO7F_RIVAL, SilphCo7FRivalUp4Movement
+	scall SilphCo7FRivalBattleScript
+	applymovement SILPHCO7F_RIVAL, SilphCo7FRivalExitRightMovement
+	sjumpfwd SilphCo7FRivalLeavesScript
+
+SilphCo7FRivalEncounter2Script:
+	scall SilphCo7FRivalComesUpScript
+	applymovement SILPHCO7F_RIVAL, SilphCo7FRivalUp3Movement
+	scall SilphCo7FRivalBattleScript
+	applymovement SILPHCO7F_RIVAL, SilphCo7FRivalWalkAroundPlayerMovement
+SilphCo7FRivalLeavesScript:
+	disappear SILPHCO7F_RIVAL
+	setscene SCENE_SILPHCO7F_NOOP
+	playmapmusic
+	end
+
+SilphCo7FRivalComesUpScript:
+	turnobject PLAYER, DOWN
+	playmusic MUSIC_LOOK_RIVAL_RBY
+	showtext SilphCo7FRivalText
+	end
+
+SilphCo7FRivalBattleScript:
+	showtext SilphCo7FRivalWaitedHereText
+	setlasttalked SILPHCO7F_RIVAL
+	winlosstext SilphCo7FRivalDefeatedText, SilphCo7FRivalVictoryText
+	; Yellow: OPP_RIVAL2, wTrainerNo = 4 + wRivalStarter
+	; TODO(yellow): define YELLOW_RIVAL_STARTER once wRivalStarter exists (area 1)
+IF DEF(YELLOW_RIVAL_STARTER)
+	readmem wRivalStarter
+	ifequalfwd 2, .flareon
+	ifequalfwd 3, .vaporeon
+ENDC
+	loadtrainer BLUE_RIVAL2, RIVAL2_SILPH_JOLTEON
+IF DEF(YELLOW_RIVAL_STARTER)
+	sjumpfwd .battle
+.flareon
+	loadtrainer BLUE_RIVAL2, RIVAL2_SILPH_FLAREON
+	sjumpfwd .battle
+.vaporeon
+	loadtrainer BLUE_RIVAL2, RIVAL2_SILPH_VAPOREON
+.battle
+ENDC
+	startbattle
+	dontrestartmapmusic
+	reloadmapafterbattle
+	setevent EVENT_BEAT_SILPH_CO_RIVAL
+	turnobject PLAYER, DOWN
+	turnobject SILPHCO7F_RIVAL, UP
+	playmusic MUSIC_LOOK_RIVAL_ALT_START_RBY
+	showtext SilphCo7FRivalGoodLuckToYouText
+	end
+
+SilphCo7FRivalUp4Movement:
+	step_up
+SilphCo7FRivalUp3Movement:
+	step_up
+	step_up
+	step_up
+	step_end
+
+SilphCo7FRivalExitRightMovement:
+	step_right
+	step_right
+	step_end
+
+SilphCo7FRivalWalkAroundPlayerMovement:
+	step_left
+	step_up
+	step_up
+	step_right
+	step_right
+	step_right
+	step_down
+	step_end
 
 SilphCo7FSilphWorkerM1Script:
 	checkevent EVENT_GOT_LAPRAS
@@ -301,7 +386,7 @@ SilphCo7FRivalDefeatedText:
 	text "Oh-oh!"
 	line "So, you are ready"
 	cont "for Boss Rocket!"
-	prompt
+	done
 
 SilphCo7FRivalVictoryText:
 	text "<RIVAL>: How can"
@@ -310,7 +395,7 @@ SilphCo7FRivalVictoryText:
 	para "You're not good"
 	line "enough to play"
 	cont "with us big boys!"
-	prompt
+	done
 
 SilphCo7FRivalGoodLuckToYouText:
 	text "Well, <PLAYER>!"
