@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 c737dc3b397df083e8055bad31f33588b4192f6c (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 RocketHideoutB2F_MapScriptHeader:
 	def_scene_scripts
 
@@ -13,6 +11,49 @@ RocketHideoutB2F_MapScriptHeader:
 	warp_event 25, 19, ROCKET_HIDEOUT_ELEVATOR, 2
 
 	def_coord_events
+	coord_event  4,  9, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  4, 11, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  4, 15, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  4, 16, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  4, 19, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  4, 22, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  5, 14, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  6, 22, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  6, 24, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  8,  9, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  8, 12, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  8, 15, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  8, 19, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  8, 23, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  9, 14, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event  9, 22, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 10,  9, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 10, 10, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 10, 15, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 10, 17, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 10, 19, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 10, 25, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 11, 14, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 11, 16, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 11, 18, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 12,  9, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 12, 11, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 12, 13, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 12, 17, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 13, 10, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 13, 12, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 13, 16, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 13, 18, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 13, 19, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 13, 22, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 13, 23, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 14, 17, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 15, 16, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 16, 14, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 16, 16, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 16, 18, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 17, 10, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
+	coord_event 17, 11, SCENE_ALWAYS, RocketHideoutB2FSpinnerScript
 
 	def_bg_events
 
@@ -49,3 +90,12 @@ GenericTrainerRocketHideoutB2FRocket:
 	text "I"
 	line "surrender!"
 	done
+
+RocketHideoutB2FSpinnerScript:
+	; Yellow's arrow tiles (engine/events/yellow/spinners.asm)
+	special YellowSpinnerArrow
+	iffalsefwd .done
+	playsound SFX_SQUEAK
+	applymovement PLAYER, wMovementBuffer
+.done
+	end

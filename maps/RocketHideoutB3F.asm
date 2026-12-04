@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 15d3bea1811044ed1e55e7b01150d2f25f316e23 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 RocketHideoutB3F_MapScriptHeader:
 	def_scene_scripts
 
@@ -10,6 +8,22 @@ RocketHideoutB3F_MapScriptHeader:
 	warp_event 19, 18, ROCKET_HIDEOUT_B4F, 1
 
 	def_coord_events
+	coord_event 10, 13, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 10, 19, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 11, 18, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 12, 11, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 12, 17, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 12, 20, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 13, 16, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 14, 11, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 14, 15, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 14, 17, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 14, 19, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 15, 16, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 15, 18, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 16, 13, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 17, 12, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
+	coord_event 18, 16, SCENE_ALWAYS, RocketHideoutB3FSpinnerScript
 
 	def_bg_events
 	bg_event 27, 17, BGEVENT_ITEM + NUGGET, EVENT_ROCKET_HIDEOUT_B3F_HIDDEN_NUGGET
@@ -65,3 +79,12 @@ GenericTrainerRocketHideoutB3FRocket2:
 	text "What?"
 	line "I lost? No!"
 	done
+
+RocketHideoutB3FSpinnerScript:
+	; Yellow's arrow tiles (engine/events/yellow/spinners.asm)
+	special YellowSpinnerArrow
+	iffalsefwd .done
+	playsound SFX_SQUEAK
+	applymovement PLAYER, wMovementBuffer
+.done
+	end
