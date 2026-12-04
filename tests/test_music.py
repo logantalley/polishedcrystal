@@ -129,12 +129,14 @@ def test_song_plays(ylabel):
 	const = pc_label_to_const()[ylabel]
 	mid = music_ids()[const]
 	periods = gen1_periods(ylabel)
-	looping = all(p is not None for p in periods.values())
-	frames = 60 * 20 if not looping else min(MAX_FRAMES, 2 * max(periods.values()) + 900)
+	looping = any(p is not None for p in periods.values())
+	frames = 60 * 20 if not looping else min(MAX_FRAMES, 2 * max(p for p in periods.values() if p) + 900)
 	audio, jumps = play(rom, mid, frames, sum(1 for p in periods.values() if p))
 	assert audio.size and np.abs(audio.astype(int) - int(np.median(audio))).max() > 0, 'silent'
 	if looping:
 		for ch, period in periods.items():
+			if period is None:
+				continue
 			pc = jumps.get(ch, [])
 			assert len(pc) >= 2, 'channel %d never looped twice' % ch
 			assert pc[1] - pc[0] == period, 'channel %d: loop %d frames, Gen 1 %d' % (ch, pc[1] - pc[0], period)
@@ -145,8 +147,8 @@ if __name__ == '__main__':
 	ids = music_ids()
 	for ylabel, const in pc_label_to_const().items():
 		periods = gen1_periods(ylabel)
-		looping = all(p is not None for p in periods.values())
-		frames = 60 * 20 if not looping else min(MAX_FRAMES, 2 * max(periods.values()) + 900)
+		looping = any(p is not None for p in periods.values())
+		frames = 60 * 20 if not looping else min(MAX_FRAMES, 2 * max(p for p in periods.values() if p) + 900)
 		audio, jumps = play(rom, ids[const], frames, sum(1 for p in periods.values() if p))
 		peak = int(np.abs(audio.astype(int) - int(np.median(audio))).max()) if audio.size else 0
 		pcp = {ch: (v[1] - v[0] if len(v) > 1 else None) for ch, v in sorted(jumps.items())}
