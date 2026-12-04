@@ -60,3 +60,13 @@ def cut_and_walk(e, const, x, y, direction, state):
 def test_cut_tree(emu, const, x, y, tree):
     assert cut_and_walk(emu, const, x, y, 'up', emu.party) == (x, y), 'tree did not block without Cut'
     assert cut_and_walk(emu, const, x, y, 'up', emu.cutter) == tree, 'tree was not cut'
+
+
+@pytest.mark.parametrize('const', ['VIRIDIAN_POKECENTER', 'CERULEAN_POKECENTER', 'SAFFRON_POKECENTER'])
+def test_link_receptionist_leads_upstairs(emu, const):
+    enter(emu, const, 11, 3, state=emu.party)
+    set_event(emu, 'EVENT_GOT_POKEDEX')
+    emu.press('up', hold=2, after=12)
+    target = emu.ids['POKECENTER_2F']
+    assert mash(emu, n=16, until=lambda: emu.cur_map() == target), 'receptionist did not take the player to the 2F'
+    assert not emu.crashes

@@ -17,7 +17,7 @@ ViridianPokecenter_MapScriptHeader:
 	pc_nurse_event  3,  1
 	object_event 10,  5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianPokecenterGentlemanText, -1
 	object_event  4,  3, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianPokecenterCooltrainerMText, -1
-	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianPokecenterLinkReceptionistTodoText, -1
+	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianPokecenterLinkReceptionistScript, -1
 	pokemon_event  4,  1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, ViridianPokeCenterChanseyTodoText, -1
 
 	object_const_def
@@ -53,14 +53,8 @@ ViridianPokecenterCooltrainerMText:
 	line "any money either!"
 	done
 
-ViridianPokecenterLinkReceptionistTodoText:
-	; TODO(yellow): link battles/trades live on PC's Pokecenter 2F, which
-	; Yellow's Pokecenters have no stairs to; this is Yellow's "not linked" line
-	text "This area is"
-	line "reserved for 2"
-	cont "friends who are"
-	cont "linked by cable."
-	done
+ViridianPokecenterLinkReceptionistScript:
+	farsjump YellowLinkReceptionistScript
 
 ViridianPokeCenterChanseyTodoText:
 	text "Chansey: Chaaan"

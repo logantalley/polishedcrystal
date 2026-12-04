@@ -17,7 +17,7 @@ PewterPokecenter_MapScriptHeader:
 	pc_nurse_event  3,  1
 	object_event 11,  7, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PewterPokecenterGentlemanText, -1
 	object_event  1,  3, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, JIGGLYPUFF, -1, PAL_MON_PINK, OBJECTTYPE_SCRIPT, NO_FORM, PewterPokecenterJigglypuffScript, -1
-	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PewterPokecenterLinkReceptionistTodoText, -1
+	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterPokecenterLinkReceptionistScript, -1
 	object_event  4,  3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PewterPokecenterText3, -1
 	pokemon_event  4,  1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, PewterPokecenterChanseyTodoText, -1
 
@@ -66,14 +66,8 @@ PewterPokecenterJigglypuffText:
 	line "pupuu!"
 	done
 
-PewterPokecenterLinkReceptionistTodoText:
-	; TODO(yellow): link battles/trades live on PC's Pokecenter 2F, which
-	; Yellow's Pokecenters have no stairs to; this is Yellow's "not linked" line
-	text "This area is"
-	line "reserved for 2"
-	cont "friends who are"
-	cont "linked by cable."
-	done
+PewterPokecenterLinkReceptionistScript:
+	farsjump YellowLinkReceptionistScript
 
 PewterPokecenterText3:
 	text "#mon Centers"

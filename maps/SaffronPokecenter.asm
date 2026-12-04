@@ -17,7 +17,7 @@ SaffronPokecenter_MapScriptHeader:
 	pc_nurse_event  3,  1
 	object_event  5,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronPokecenterBeautyText, -1
 	object_event  8,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronPokecenterGentlemanText, -1
-	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronPokecenterLinkReceptionistText, -1
+	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronPokecenterLinkReceptionistScript, -1
 	pokemon_event  4,  1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, SaffronPokecenterChanseyText, -1
 
 	object_const_def
@@ -45,14 +45,8 @@ SaffronPokecenterGentlemanText:
 	cont "Team Rocket!"
 	done
 
-SaffronPokecenterLinkReceptionistText:
-	; Yellow CableClubNPC without a link partner (PC's link rooms are on
-	; Pokecenter 2F, which Yellow's centers lack)
-	text "Welcome to the"
-	line "Cable Club!"
-
-	para "Please come again!"
-	done
+SaffronPokecenterLinkReceptionistScript:
+	farsjump YellowLinkReceptionistScript
 
 SaffronPokecenterChanseyText:
 	text "Chansey: Chaaan"
