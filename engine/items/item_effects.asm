@@ -562,6 +562,10 @@ EvoStoneEffect:
 	cp EVERSTONE
 	jmp z, WontHaveAnyEffectMessage
 
+	; yellow: the starter Pikachu refuses the Thunder Stone
+	farcall PikachuRefusesEvoStone
+	jmp c, ItemNotUsed_ExitMenu
+
 .force_evolution
 	ld a, PARTYMENUACTION_CHOOSE_POKEMON
 	ld [wPartyMenuActionText], a

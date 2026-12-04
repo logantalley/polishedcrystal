@@ -4,8 +4,10 @@
 PikachuGetEmotion:
 ; special: hScriptVar = PIKAEMO_* for the starter Pikachu.
 	call FindStarterPikachu
+	jr c, .found
 	ld a, PIKAEMO_BLINK
-	jr nc, .done
+	jr .done
+.found
 	ld [wCurPartyMon], a
 	ld hl, wPartyMon1Status
 	call GetPartyLocation

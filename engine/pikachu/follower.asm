@@ -336,8 +336,10 @@ CheckPikachuHappiness:
 ; special: hScriptVar = the starter Pikachu's happiness (0 if it is not in
 ; the party). Yellow's wPikachuHappiness thresholds work unchanged.
 	call FindStarterPikachu
-	ld a, 0
-	jr nc, .done
+	jr c, .found
+	xor a
+	jr .done
+.found
 	ld hl, wPartyMon1Happiness
 	call GetPartyLocation
 	ld a, [hl]
@@ -428,6 +430,41 @@ PikachuMoodFromHappinessEvent::
 	db HAPPINESS_POISONFAINT,       $62
 	db HAPPINESS_STEP,              PIKACHU_MOOD_NEUTRAL
 	db -1
+
+; Pikachu-specific rules
+
+PikachuRefusesEvoStone::
+; Called from EvoStoneEffect for wCurPartyMon and wCurItem.
+; Return carry (after Yellow's "is refusing!") for the starter Pikachu and a
+; Thunder Stone.
+	ld a, [wCurItem]
+	cp THUNDERSTONE
+	jr nz, .no
+	ld a, [wCurPartyMon]
+	call IsPartyMonStarterPikachu
+	ret nc
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMonNicknames
+	call GetNickname
+	ld c, LOW(PIKACHU)
+	ld b, PLAIN_FORM
+	call PlayMonCry
+	ld hl, .RefusingText
+	call PrintText
+	ld a, $82 ; Yellow's mood after refusing
+	ld [wPikachuMood], a
+	scf
+	ret
+
+.no
+	and a
+	ret
+
+.RefusingText:
+	text_ram wStringBuffer1
+	text_start
+	line "is refusing!"
+	prompt
 
 ; Talking
 
