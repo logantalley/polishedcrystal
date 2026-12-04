@@ -1,9 +1,8 @@
-; yellow-import: generated sha1 9317952958f087a6ed36a0d7ef9ef0be2cd2dc78 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route17_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, Route17CyclingRoadCallback
 
 	def_warp_events
 
@@ -45,6 +44,12 @@ Route17_MapScriptHeader:
 	const ROUTE17_BIKER8
 	const ROUTE17_BIKER9
 	const ROUTE17_BIKER10
+
+Route17CyclingRoadCallback:
+; Yellow ForcedBikeOrSurfMaps: Cycling Road side of the gate
+	setflag ENGINE_DOWNHILL
+	setflag ENGINE_ALWAYS_ON_BIKE
+	endcallback
 
 GenericTrainerRoute17Biker1:
 	generictrainer ROUGHNECK, BRIAN, EVENT_BEAT_ROUTE_17_TRAINER_0, .SeenText, .BeatenText

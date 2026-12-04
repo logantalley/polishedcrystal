@@ -1,9 +1,8 @@
-; yellow-import: generated sha1 296614702405a5d73731c51335fde1ab6a681bf3 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 Route16_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, Route16CyclingRoadCallback
 
 	def_warp_events
 	warp_event 17, 10, ROUTE_16_GATE_1F, 1
@@ -39,6 +38,16 @@ Route16_MapScriptHeader:
 	const ROUTE16_BIKER5
 	const ROUTE16_BIKER6
 	const ROUTE16_SNORLAX
+
+Route16CyclingRoadCallback:
+; Yellow ForcedBikeOrSurfMaps: Cycling Road side of the gate
+	readvar VAR_XCOORD
+	ifgreater 17, .done
+	readvar VAR_YCOORD
+	ifless 8, .done
+	setflag ENGINE_ALWAYS_ON_BIKE
+.done
+	endcallback
 
 GenericTrainerRoute16Biker1:
 	generictrainer BIKER, BIKER_BRENT, EVENT_BEAT_ROUTE_16_TRAINER_0, .SeenText, .BeatenText

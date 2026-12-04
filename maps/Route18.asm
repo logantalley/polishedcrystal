@@ -1,9 +1,8 @@
-; yellow-import: generated sha1 be338aa5e0e184bedbcf664f50d23742d747ee4d (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route18_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, Route18CyclingRoadCallback
 
 	def_warp_events
 	warp_event 33,  8, ROUTE_18_GATE_1F, 1
@@ -26,6 +25,14 @@ Route18_MapScriptHeader:
 	const ROUTE18_COOLTRAINER_M1
 	const ROUTE18_COOLTRAINER_M2
 	const ROUTE18_COOLTRAINER_M3
+
+Route18CyclingRoadCallback:
+; Yellow ForcedBikeOrSurfMaps: Cycling Road side of the gate
+	readvar VAR_XCOORD
+	ifgreater 33, .done
+	setflag ENGINE_ALWAYS_ON_BIKE
+.done
+	endcallback
 
 GenericTrainerRoute18CooltrainerM1:
 	generictrainer BIRD_KEEPER, BORIS, EVENT_BEAT_ROUTE_18_TRAINER_0, .SeenText, .BeatenText
