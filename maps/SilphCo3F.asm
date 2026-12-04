@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 4f50fc0198f4fb7eb63a49ed14b5394247835a45 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 SilphCo3F_MapScriptHeader:
 	def_scene_scripts
 
@@ -27,7 +25,7 @@ SilphCo3F_MapScriptHeader:
 	bg_event 17,  9, BGEVENT_IFNOTSET, SilphCo3FDoor2Script
 
 	def_object_events
-	object_event 24,  8, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FSilphWorkerMWhatShouldIDoText, -1
+	object_event 24,  8, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo3FSilphWorkerMWhatShouldIDoScript, -1
 	object_event 20,  7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSilphCo3FRocket, EVENT_TOGGLE_SILPH_CO_3F_1
 	object_event  7,  9, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo3FScientist, EVENT_TOGGLE_SILPH_CO_3F_2
 	itemball_event  8,  5, HYPER_POTION, 1, EVENT_SILPH_CO_3F_HYPER_POTION
@@ -37,6 +35,11 @@ SilphCo3F_MapScriptHeader:
 	const SILPHCO3F_ROCKET
 	const SILPHCO3F_SCIENTIST
 	const SILPHCO3F_HYPER_POTION
+
+SilphCo3FSilphWorkerMWhatShouldIDoScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo3FSilphWorkerMYouSavedUsText
+	jumptextfaceplayer SilphCo3FSilphWorkerMWhatShouldIDoText
 
 SilphCo3FCardKeyDoorsCallback:
 	checkevent EVENT_SILPH_CO_3_UNLOCKED_DOOR1
@@ -66,8 +69,6 @@ SilphCo3FDoor2Script:
 	setevent EVENT_SILPH_CO_3_UNLOCKED_DOOR2
 	refreshmap
 	end
-
-; yellow: SilphCo3F_Script also calls: SilphCo3FGateCallbackScript
 
 GenericTrainerSilphCo3FRocket:
 	generictrainer GRUNTM, KIRK, EVENT_BEAT_SILPH_CO_3F_TRAINER_0, .SeenText, .BeatenText

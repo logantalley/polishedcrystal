@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 6e22b61473fa86a6c657fa7006447a162e424dea (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 6 item(s); see utils/yellow/README.md
 SilphCo7F_MapScriptHeader:
 	def_scene_scripts
 
@@ -25,10 +23,10 @@ SilphCo7F_MapScriptHeader:
 	bg_event 21, 12, BGEVENT_IFNOTSET, SilphCo7FDoor3Script
 
 	def_object_events
-	object_event  1,  5, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo7FSilphWorkerM1HaveThisPokemonText, -1
-	object_event 13, 13, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo7FSilphWorkerM2AfterTheMasterBallText, -1
-	object_event  7, 10, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo7FSilphWorkerM3ItWouldBeBadText, -1
-	object_event 10,  8, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo7FSilphWorkerM4ItsReallyDangerousHereText, -1
+	object_event  1,  5, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo7FSilphWorkerM1Script, -1
+	object_event 13, 13, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo7FSilphWorkerM2AfterTheMasterBallScript, -1
+	object_event  7, 10, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo7FSilphWorkerM3ItWouldBeBadScript, -1
+	object_event 10,  8, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo7FSilphWorkerM4ItsReallyDangerousHereScript, -1
 	object_event 13,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSilphCo7FRocket1, EVENT_TOGGLE_SILPH_CO_7F_1
 	object_event  2, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo7FScientist, EVENT_TOGGLE_SILPH_CO_7F_2
 	object_event 20,  2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo7FRocket2, EVENT_TOGGLE_SILPH_CO_7F_3
@@ -49,6 +47,37 @@ SilphCo7F_MapScriptHeader:
 	const SILPHCO7F_RIVAL
 	const SILPHCO7F_CALCIUM
 	const SILPHCO7F_TM_SWORDS_DANCE
+
+SilphCo7FSilphWorkerM1Script:
+	checkevent EVENT_GOT_LAPRAS
+	iffalsefwd .GiveLapras
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo7FSilphWorkerM1SavedText
+	jumptextfaceplayer SilphCo7FSilphWorkerM1IsOurPresidentOkText
+
+.GiveLapras:
+	faceplayer
+	opentext
+	writetext SilphCo7FSilphWorkerM1HaveThisPokemonText
+	givepoke LAPRAS, 15
+	iffalse_endtext
+	setevent EVENT_GOT_LAPRAS
+	jumptext SilphCo7FSilphWorkerM1LaprasDescriptionText
+
+SilphCo7FSilphWorkerM4ItsReallyDangerousHereScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo7FSilphWorkerM4SafeAtLastText
+	jumptextfaceplayer SilphCo7FSilphWorkerM4ItsReallyDangerousHereText
+
+SilphCo7FSilphWorkerM3ItWouldBeBadScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo7FSilphWorkerM3YouChasedOffTeamRocketText
+	jumptextfaceplayer SilphCo7FSilphWorkerM3ItWouldBeBadText
+
+SilphCo7FSilphWorkerM2AfterTheMasterBallScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo7FSilphWorkerM2CancelledMasterBallText
+	jumptextfaceplayer SilphCo7FSilphWorkerM2AfterTheMasterBallText
 
 SilphCo7FCardKeyDoorsCallback:
 	checkevent EVENT_SILPH_CO_7_UNLOCKED_DOOR1
@@ -91,8 +120,6 @@ SilphCo7FDoor3Script:
 	setevent EVENT_SILPH_CO_7_UNLOCKED_DOOR3
 	refreshmap
 	end
-
-; yellow: SilphCo7F_Script also calls: SilphCo7F_GateCallbackScript
 
 GenericTrainerSilphCo7FRocket1:
 	generictrainer GRUNTM, OTTO, EVENT_BEAT_SILPH_CO_7F_TRAINER_0, .SeenText, .BeatenText

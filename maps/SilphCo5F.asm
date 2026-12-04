@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 04418e15dbbefb15b9bdf2d20b2042f4e05fd17e (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 SilphCo5F_MapScriptHeader:
 	def_scene_scripts
 
@@ -27,7 +25,7 @@ SilphCo5F_MapScriptHeader:
 	bg_event 12,  3, BGEVENT_ITEM + ELIXIR, EVENT_SILPH_CO_5F_HIDDEN_ELIXIR
 
 	def_object_events
-	object_event 13,  9, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo5FSilphWorkerMThatsYouRightText, -1
+	object_event 13,  9, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo5FSilphWorkerMThatsYouRightScript, -1
 	object_event  8, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerSilphCo5FRocket1, EVENT_TOGGLE_SILPH_CO_5F_1
 	object_event  8,  3, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSilphCo5FScientist, EVENT_TOGGLE_SILPH_CO_5F_2
 	object_event 18, 10, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSilphCo5FRocker, EVENT_TOGGLE_SILPH_CO_5F_3
@@ -51,6 +49,11 @@ SilphCo5F_MapScriptHeader:
 	const SILPHCO5F_POKEMON_REPORT1
 	const SILPHCO5F_POKEMON_REPORT2
 	const SILPHCO5F_POKEMON_REPORT3
+
+SilphCo5FSilphWorkerMThatsYouRightScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo5FSilphWorkerMYoureOurHeroText
+	jumptextfaceplayer SilphCo5FSilphWorkerMThatsYouRightText
 
 SilphCo5FCardKeyDoorsCallback:
 	checkevent EVENT_SILPH_CO_5_UNLOCKED_DOOR1
@@ -93,8 +96,6 @@ SilphCo5FDoor3Script:
 	setevent EVENT_SILPH_CO_5_UNLOCKED_DOOR3
 	refreshmap
 	end
-
-; yellow: SilphCo5F_Script also calls: SilphCo5FGateCallbackScript
 
 GenericTrainerSilphCo5FRocket1:
 	generictrainer GRUNTM, MARCO, EVENT_BEAT_SILPH_CO_5F_TRAINER_0, .SeenText, .BeatenText

@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 a75e28b945b5612ff02622e2c6e8a14a379643e8 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 6 item(s); see utils/yellow/README.md
 SilphCo6F_MapScriptHeader:
 	def_scene_scripts
 
@@ -20,11 +18,11 @@ SilphCo6F_MapScriptHeader:
 	bg_event  5, 13, BGEVENT_IFNOTSET, SilphCo6FDoor1Script
 
 	def_object_events
-	object_event 10,  6, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo6FSilphWorkerM1TookOverTheBuildingText, -1
-	object_event 20,  6, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo6FSilphWorkerMHelpMePleaseText, -1
-	object_event 21,  6, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo6FSilphWorkerF1SuchACowardText, -1
-	object_event 11, 10, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo6FSilphWorkerF2TeamRocketConquerWorldText, -1
-	object_event 18, 13, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo6FSilphWorkerM3TargetedSilphText, -1
+	object_event 10,  6, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo6FSilphWorkerM1TookOverTheBuildingScript, -1
+	object_event 20,  6, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo6FSilphWorkerMHelpMePleaseScript, -1
+	object_event 21,  6, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo6FSilphWorkerF1SuchACowardScript, -1
+	object_event 11, 10, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo6FSilphWorkerF2TeamRocketConquerWorldScript, -1
+	object_event 18, 13, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo6FSilphWorkerM3TargetedSilphScript, -1
 	object_event 17,  3, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSilphCo6FRocket1, EVENT_TOGGLE_SILPH_CO_6F_1
 	object_event  7,  8, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo6FScientist, EVENT_TOGGLE_SILPH_CO_6F_2
 	object_event 14, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSilphCo6FRocket2, EVENT_TOGGLE_SILPH_CO_6F_3
@@ -43,6 +41,31 @@ SilphCo6F_MapScriptHeader:
 	const SILPHCO6F_HP_UP
 	const SILPHCO6F_X_ACCURACY
 
+SilphCo6FSilphWorkerM3TargetedSilphScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo6FSilphWorkerM3WorkForSilphText
+	jumptextfaceplayer SilphCo6FSilphWorkerM3TargetedSilphText
+
+SilphCo6FSilphWorkerF2TeamRocketConquerWorldScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo6FSilphWorkerF2TeamRocketRanText
+	jumptextfaceplayer SilphCo6FSilphWorkerF2TeamRocketConquerWorldText
+
+SilphCo6FSilphWorkerF1SuchACowardScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo6FSilphWorkerF1HaveToMarryHimText
+	jumptextfaceplayer SilphCo6FSilphWorkerF1SuchACowardText
+
+SilphCo6FSilphWorkerMHelpMePleaseScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo6FSilphWorkerMWeGotEngagedText
+	jumptextfaceplayer SilphCo6FSilphWorkerMHelpMePleaseText
+
+SilphCo6FSilphWorkerM1TookOverTheBuildingScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo6FSilphWorkerM1BackToWorkText
+	jumptextfaceplayer SilphCo6FSilphWorkerM1TookOverTheBuildingText
+
 SilphCo6FCardKeyDoorsCallback:
 	checkevent EVENT_SILPH_CO_6_UNLOCKED_DOOR
 	iftruefwd .done
@@ -58,8 +81,6 @@ SilphCo6FDoor1Script:
 	setevent EVENT_SILPH_CO_6_UNLOCKED_DOOR
 	refreshmap
 	end
-
-; yellow: SilphCo6F_Script also calls: SilphCo6F_GateCallbackScript
 
 GenericTrainerSilphCo6FRocket1:
 	generictrainer GRUNTM, GRUNTM_NED, EVENT_BEAT_SILPH_CO_6F_TRAINER_0, .SeenText, .BeatenText

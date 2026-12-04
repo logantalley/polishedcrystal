@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 9df5b56fd231a12df60f7ede2eca719d511624e2 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 SilphCo10F_MapScriptHeader:
 	def_scene_scripts
 
@@ -23,7 +21,7 @@ SilphCo10F_MapScriptHeader:
 	def_object_events
 	object_event  1,  9, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSilphCo10FRocket, EVENT_TOGGLE_SILPH_CO_10F_1
 	object_event 10,  2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSilphCo10FScientist, EVENT_TOGGLE_SILPH_CO_10F_2
-	object_event  9, 15, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo10FSilphWorkerFImScaredText, EVENT_TOGGLE_SILPH_CO_10F_3
+	object_event  9, 15, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo10FSilphWorkerFImScaredScript, EVENT_TOGGLE_SILPH_CO_10F_3
 	tmhmball_event  2, 12, TM_EARTHQUAKE, EVENT_SILPH_CO_10F_TM_EARTHQUAKE
 	itemball_event  4, 14, RARE_CANDY, 1, EVENT_SILPH_CO_10F_RARE_CANDY
 	itemball_event  5, 11, CARBOS, 1, EVENT_SILPH_CO_10F_CARBOS
@@ -35,6 +33,11 @@ SilphCo10F_MapScriptHeader:
 	const SILPHCO10F_TM_EARTHQUAKE
 	const SILPHCO10F_RARE_CANDY
 	const SILPHCO10F_CARBOS
+
+SilphCo10FSilphWorkerFImScaredScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer SilphCo10FSilphWorkerFQuietAboutMyCryingText
+	jumptextfaceplayer SilphCo10FSilphWorkerFImScaredText
 
 SilphCo10FCardKeyDoorsCallback:
 	checkevent EVENT_SILPH_CO_10_UNLOCKED_DOOR
@@ -51,8 +54,6 @@ SilphCo10FDoor1Script:
 	setevent EVENT_SILPH_CO_10_UNLOCKED_DOOR
 	refreshmap
 	end
-
-; yellow: SilphCo10F_Script also calls: SilphCo10FGateCallbackScript
 
 GenericTrainerSilphCo10FRocket:
 	generictrainer GRUNTM, RUSS, EVENT_BEAT_SILPH_CO_10F_TRAINER_0, .SeenText, .BeatenText
