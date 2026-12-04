@@ -1612,6 +1612,7 @@ wDexAreaMonsEnd::
 wDexAreaValidGroups::
 UNION
 wDexAreaValidFishGroups:: ds NUM_FISHGROUPS
+	ds 16 ; was PC's Johto fish groups (keeps the alignment below)
 NEXTU
 wDexAreaValidTreeGroups:: ds NUM_TREEMON_SETS
 ENDU
