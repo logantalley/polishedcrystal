@@ -199,6 +199,12 @@ ROMX $49
 ROMX $4A
 	"Dynamic Pals System"
 
+; Pinned away from "bank4" (start menu) and "Crystal Features 1" (main menu),
+; whose far calls to these would otherwise warn when the linker puts them together.
+ROMX $7F
+	"Options Menus"
+	"Music Player"
+
 VRAM $0
 	"VRAM0"
 
