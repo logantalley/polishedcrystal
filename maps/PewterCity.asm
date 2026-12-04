@@ -4,6 +4,7 @@ PewterCity_MapScriptHeader:
 	scene_script PewterCityNoopScene ; SCENE_PEWTERCITY_NOOP
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, PewterCityCutTreeCallback
 	callback MAPCALLBACK_NEWMAP, PewterCityFlyPoint
 
 	def_warp_events
@@ -37,6 +38,7 @@ PewterCity_MapScriptHeader:
 	object_event 27, 17, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterCitySuperNerd1Script, EVENT_TOGGLE_MUSEUM_GUY
 	object_event 26, 25, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterCitySuperNerd2Script, -1
 	object_event 35, 16, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterCityYoungsterScript, EVENT_TOGGLE_GYM_GUY
+	cuttree_event 26,  4, -1
 
 	object_const_def
 	const PEWTERCITY_COOLTRAINER_F
@@ -44,6 +46,7 @@ PewterCity_MapScriptHeader:
 	const PEWTERCITY_SUPER_NERD1
 	const PEWTERCITY_SUPER_NERD2
 	const PEWTERCITY_YOUNGSTER
+	const PEWTERCITY_CUT_TREE1
 
 PewterCityNoopScene:
 	end
@@ -375,3 +378,8 @@ PewterCityYoungsterGoTakeOnBrockText:
 	line "right stuff, go"
 	cont "take on Brock!"
 	done
+
+PewterCityCutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock 26,  4, $6f
+	endcallback

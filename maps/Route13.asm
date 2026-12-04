@@ -2,6 +2,7 @@ Route13_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, Route13CutTreeCallback
 
 	def_warp_events
 
@@ -25,6 +26,7 @@ Route13_MapScriptHeader:
 	object_event 32,  6, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute13Beauty2, -1
 	object_event 10,  7, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute13Biker, -1
 	object_event  7, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute13CooltrainerM3, -1
+	cuttree_event 34,  4, -1
 
 	object_const_def
 	const ROUTE13_COOLTRAINER_M1
@@ -37,6 +39,7 @@ Route13_MapScriptHeader:
 	const ROUTE13_BEAUTY2
 	const ROUTE13_BIKER
 	const ROUTE13_COOLTRAINER_M3
+	const ROUTE13_CUT_TREE1
 
 GenericTrainerRoute13CooltrainerM1:
 	generictrainer BIRD_KEEPER, PERRY, EVENT_BEAT_ROUTE_13_TRAINER_0, .SeenText, .BeatenText
@@ -237,3 +240,8 @@ Route13SignText:
 	line "North to Silence"
 	cont "Bridge"
 	done
+
+Route13CutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock 34,  4, $6f
+	endcallback
