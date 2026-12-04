@@ -577,6 +577,7 @@ INCLUDE "engine/events/yellow/pokecenter.asm"
 INCLUDE "engine/events/yellow/league.asm"
 INCLUDE "engine/events/yellow/boulders.asm"
 INCLUDE "engine/events/yellow/seafoam.asm"
+INCLUDE "engine/events/yellow/mansion.asm"
 
 INCLUDE "engine/events/yellow/area2.asm"
 

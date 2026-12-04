@@ -1,20 +1,22 @@
-; yellow-import: generated sha1 00a782fc3758937f0336d846002b445e8a046aa1 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 PokemonMansion3F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, PokemonMansion3FSwitchCallback
 
 	def_warp_events
 	warp_event  7, 10, POKEMON_MANSION_2F, 2
 	warp_event  6,  1, POKEMON_MANSION_2F, 4
 	warp_event 25, 14, POKEMON_MANSION_2F, 3
+	warp_event 16, 14, POKEMON_MANSION_1F, 9 ; Yellow hole
+	warp_event 17, 14, POKEMON_MANSION_1F, 9 ; Yellow hole
+	warp_event 19, 14, POKEMON_MANSION_2F, 5 ; Yellow hole
 
 	def_coord_events
 
 	def_bg_events
 	bg_event  1,  9, BGEVENT_ITEM + MAX_REVIVE, EVENT_POKEMON_MANSION_3F_HIDDEN_MAX_REVIVE
-	bg_event 10,  5, BGEVENT_READ, PokemonMansion3FHiddenMansion3Script_SwitchesScript
+	bg_event 10,  5, BGEVENT_UP, PokemonMansion3FSwitchScript
 
 	def_object_events
 	object_event  5, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerPokemonMansion3FSuperNerd, -1
@@ -30,7 +32,30 @@ PokemonMansion3F_MapScriptHeader:
 	const POKEMONMANSION3F_IRON
 	const POKEMONMANSION3F_DIARY
 
-; yellow: PokemonMansion3F_Script also calls: Mansion3CheckReplaceSwitchDoorBlocks
+PokemonMansion3FSwitchCallback:
+	scall PokemonMansion3FSwitchBlocks
+	endcallback
+
+PokemonMansion3FSwitchScript:
+	farscall PokemonMansionSwitchScript
+	iffalsefwd .done
+	scall PokemonMansion3FSwitchBlocks
+	refreshmap
+.done
+	end
+
+PokemonMansion3FSwitchBlocks:
+	checkevent EVENT_MANSION_SWITCH_ON
+	iftruefwd .on
+	changeblock 14, 4, $0e
+	changeblock 14, 10, $5f
+	end
+
+.on
+	changeblock 14, 4, $5f
+	changeblock 14, 10, $0e
+	end
+
 
 GenericTrainerPokemonMansion3FSuperNerd:
 	generictrainer BURGLAR, BURGLAR_JAY, EVENT_BEAT_MANSION_3_TRAINER_0, .SeenText, .BeatenText
@@ -65,10 +90,6 @@ GenericTrainerPokemonMansion3FScientist:
 	text "Whew!"
 	line "Overwhelming!"
 	done
-
-PokemonMansion3FHiddenMansion3Script_SwitchesScript:
-; TODO(yellow): hidden event Mansion3Script_Switches, SPRITE_FACING_UP
-	end
 
 PokemonMansion3FDiaryText:
 	text "Diary: Feb. 6"

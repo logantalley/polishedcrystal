@@ -1,9 +1,8 @@
-; yellow-import: generated sha1 db89d48ddc13148c10a37e9cf4500bcbc73bd4a1 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 PokemonMansion1F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, PokemonMansion1FSwitchCallback
 
 	def_warp_events
 	warp_event  4, 27, CINNABAR_ISLAND, 1
@@ -14,12 +13,13 @@ PokemonMansion1F_MapScriptHeader:
 	warp_event 21, 23, POKEMON_MANSION_B1F, 1
 	warp_event 26, 27, CINNABAR_ISLAND, 1
 	warp_event 27, 27, CINNABAR_ISLAND, 1
+	warp_event 16, 14, POKEMON_MANSION_3F, 4 ; landing from the 3F holes
 
 	def_coord_events
 
 	def_bg_events
 	bg_event  8, 16, BGEVENT_ITEM + MOON_STONE, EVENT_POKEMON_MANSION_1F_HIDDEN_MOON_STONE
-	bg_event  2,  5, BGEVENT_READ, PokemonMansion1FHiddenMansion1Script_SwitchesScript
+	bg_event  2,  5, BGEVENT_UP, PokemonMansion1FSwitchScript
 
 	def_object_events
 	object_event 17, 17, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPokemonMansion1FScientist, -1
@@ -31,7 +31,34 @@ PokemonMansion1F_MapScriptHeader:
 	const POKEMONMANSION1F_ESCAPE_ROPE
 	const POKEMONMANSION1F_CARBOS
 
-; yellow: PokemonMansion1F_Script also calls: Mansion1CheckReplaceSwitchDoorBlocks
+PokemonMansion1FSwitchCallback:
+	scall PokemonMansion1FSwitchBlocks
+	endcallback
+
+PokemonMansion1FSwitchScript:
+	farscall PokemonMansionSwitchScript
+	iffalsefwd .done
+	scall PokemonMansion1FSwitchBlocks
+	refreshmap
+.done
+	end
+
+PokemonMansion1FSwitchBlocks:
+	checkevent EVENT_MANSION_SWITCH_ON
+	iftruefwd .on
+	changeblock 24, 12, $0e
+	changeblock 16, 6, $2d
+	changeblock 20, 16, $2d
+	changeblock 26, 26, $2d
+	end
+
+.on
+	changeblock 24, 12, $2d
+	changeblock 16, 6, $0e
+	changeblock 20, 16, $0e
+	changeblock 26, 26, $0e
+	end
+
 
 GenericTrainerPokemonMansion1FScientist:
 	generictrainer SCIENTIST, SCIENTIST_KYLE, EVENT_BEAT_MANSION_1_TRAINER_0, .SeenText, .BeatenText
@@ -49,22 +76,4 @@ GenericTrainerPokemonMansion1FScientist:
 
 .BeatenText:
 	text "Ouch!"
-	done
-
-PokemonMansion1FHiddenMansion1Script_SwitchesScript:
-; TODO(yellow): hidden event Mansion1Script_Switches, SPRITE_FACING_UP
-	end
-
-PokemonMansion1FSwitchText:
-	text "A secret switch!"
-
-	para "Press it?"
-	done
-
-PokemonMansion1FSwitchPressedText:
-	text "Who wouldn't?"
-	prompt
-
-PokemonMansion1FSwitchNotPressedText:
-	text "Not quite yet!"
 	done

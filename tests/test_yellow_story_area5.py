@@ -339,3 +339,27 @@ def test_lab_trade_dialog(emu):
     assert talk_to(emu, 'up')
     mash_until(emu, lambda: not emu['wScriptRunning'], 60, 30, 'b')
     assert not emu.crashes
+
+
+# -- Pokémon Mansion -------------------------------------------------------------
+
+def test_mansion_switch_toggles_gates(emu):
+    enter(emu, 'POKEMON_MANSION_1F', 2, 6)
+    assert block(emu, 12, 6) == 0x0e and block(emu, 8, 3) == 0x2d
+    emu.walk('up', 1)
+    assert mash_until(emu, lambda: ev(emu, 'EVENT_MANSION_SWITCH_ON'), 30, 30)  # YES
+    mash_until(emu, lambda: not emu['wScriptRunning'], 30, 30, 'b')
+    assert block(emu, 12, 6) == 0x2d and block(emu, 8, 3) == 0x0e
+    # leaving the Mansion for Cinnabar Island turns it off again
+    enter(emu, 'CINNABAR_ISLAND', 6, 4, state=emu.snapshot())
+    assert not ev(emu, 'EVENT_MANSION_SWITCH_ON')
+    assert not emu.crashes
+
+
+def test_mansion_3f_hole(emu):
+    enter(emu, 'POKEMON_MANSION_3F', 16, 13)
+    emu.walk('down', 1)
+    emu.wait(240)
+    assert emu.cur_map() == emu.ids['POKEMON_MANSION_1F'], emu.cur_map()
+    assert emu.xy() == (16, 14), emu.xy()
+    assert not emu.crashes

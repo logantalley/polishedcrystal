@@ -1,9 +1,8 @@
-; yellow-import: generated sha1 ebdeda26d239e5b22458c6b576b3d60884cd8071 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 PokemonMansionB1F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, PokemonMansionB1FSwitchCallback
 
 	def_warp_events
 	warp_event 23, 22, POKEMON_MANSION_1F, 6
@@ -12,8 +11,8 @@ PokemonMansionB1F_MapScriptHeader:
 
 	def_bg_events
 	bg_event  1,  9, BGEVENT_ITEM + RARE_CANDY, EVENT_POKEMON_MANSION_B1F_HIDDEN_RARE_CANDY
-	bg_event 20,  3, BGEVENT_READ, PokemonMansionB1FHiddenMansion4Script_SwitchesScript
-	bg_event 18, 25, BGEVENT_READ, PokemonMansionB1FHiddenMansion4Script_Switches_2Script
+	bg_event 20,  3, BGEVENT_UP, PokemonMansionB1FSwitchScript
+	bg_event 18, 25, BGEVENT_UP, PokemonMansionB1FSwitchScript
 
 	def_object_events
 	object_event 16, 23, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerPokemonMansionB1FBurglar, -1
@@ -35,7 +34,34 @@ PokemonMansionB1F_MapScriptHeader:
 	const POKEMONMANSIONB1F_DIARY
 	const POKEMONMANSIONB1F_SECRET_KEY
 
-; yellow: PokemonMansionB1F_Script also calls: MansionB1FCheckReplaceSwitchDoorBlocks
+PokemonMansionB1FSwitchCallback:
+	scall PokemonMansionB1FSwitchBlocks
+	endcallback
+
+PokemonMansionB1FSwitchScript:
+	farscall PokemonMansionSwitchScript
+	iffalsefwd .done
+	scall PokemonMansionB1FSwitchBlocks
+	refreshmap
+.done
+	end
+
+PokemonMansionB1FSwitchBlocks:
+	checkevent EVENT_MANSION_SWITCH_ON
+	iftruefwd .on
+	changeblock 26, 16, $0e
+	changeblock 12, 22, $0e
+	changeblock 8, 6, $5f
+	changeblock 16, 16, $54
+	end
+
+.on
+	changeblock 26, 16, $2d
+	changeblock 12, 22, $5f
+	changeblock 8, 6, $0e
+	changeblock 16, 16, $0e
+	end
+
 
 GenericTrainerPokemonMansionB1FBurglar:
 	generictrainer BURGLAR, BURGLAR_KEN, EVENT_BEAT_MANSION_4_TRAINER_0, .SeenText, .BeatenText
@@ -70,14 +96,6 @@ GenericTrainerPokemonMansionB1FScientist:
 	text "What"
 	line "was that for?"
 	done
-
-PokemonMansionB1FHiddenMansion4Script_SwitchesScript:
-; TODO(yellow): hidden event Mansion4Script_Switches, SPRITE_FACING_UP
-	end
-
-PokemonMansionB1FHiddenMansion4Script_Switches_2Script:
-; TODO(yellow): hidden event Mansion4Script_Switches, SPRITE_FACING_UP
-	end
 
 PokemonMansionB1FDiaryText:
 	text "Diary, Sept. 1"
