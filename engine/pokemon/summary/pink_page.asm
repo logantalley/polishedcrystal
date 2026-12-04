@@ -213,15 +213,7 @@ SummaryScreen_PinkPage:
 	ret
 
 .PlaceOTInfo:
-	; for rental mons, replace the whole thing with "Rental #mon"
-	farcall BT_InRentalMode
 	hlbgcoord 0, 4, wSummaryScreenWindowBuffer
-	jr nz, .not_rental_mon
-	ld de, .Rental_OT
-	rst PlaceString
-	ret
-
-.not_rental_mon
 	ld de, .OTStr
 	rst PlaceString
 	ld de, .IDStr
@@ -254,11 +246,6 @@ INCLUDE "gfx/stats/pink_page.pal"
 
 .IDStr
 	text "<ID>№."
-	done
-
-.Rental_OT:
-	text  "Rental"
-	next1 "  #mon"
 	done
 
 .ExpPointStr:

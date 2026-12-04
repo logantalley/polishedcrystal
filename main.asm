@@ -316,8 +316,6 @@ INCLUDE "engine/pokemon/abilities.asm"
 SECTION "Crystal Features 2", ROMX
 
 INCLUDE "engine/gfx/player_gfx.asm"
-INCLUDE "engine/events/battle_tower/battle_tower.asm"
-INCLUDE "engine/events/battle_tower/trainer_text.asm"
 INCLUDE "engine/events/item_maniacs.asm"
 
 
@@ -468,10 +466,6 @@ SECTION "Diploma", ROMX
 INCLUDE "engine/events/diploma.asm"
 
 
-SECTION "Battle Tower Text", ROMX
-
-INCLUDE "data/battle_tower/trainer_text.asm"
-
 
 
 SECTION "Unique Wild Moves", ROMX
@@ -512,10 +506,6 @@ SECTION "Move Names", ROMX
 
 INCLUDE "data/moves/names.asm"
 
-
-SECTION "Crystal Events", ROMX
-
-INCLUDE "engine/events/battle_tower/load_trainer.asm"
 
 
 

@@ -571,10 +571,8 @@ Script__2dmenu:
 	ret
 
 Script_battletowertext:
-	call SetUpTextbox
-	call GetScriptByte
-	ld c, a
-	farjp BattleTowerText
+; unused: the Battle Tower is cut (skips its parameter)
+	jmp GetScriptByte
 
 Script_verbosegiveitem:
 	call Script_giveitem

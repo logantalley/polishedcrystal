@@ -150,7 +150,6 @@ ROMX $2F
 ROMX $30
 
 ROMX $31
-	"Battle Tower Text"
 
 ROMX $32
 	"bank32"

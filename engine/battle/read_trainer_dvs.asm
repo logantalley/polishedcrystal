@@ -10,7 +10,7 @@ rept 5
 endr
 
 	ld a, [hli] ; EVs
-	farcall DivideModernEVs
+	call DivideModernEVs
 rept 6 ; reuse EV value for all six stats
 	ld [de], a
 	inc de
@@ -52,3 +52,18 @@ endr
 	ret
 
 INCLUDE "data/trainers/dvs.asm"
+
+DivideModernEVs:
+; Divides a by 3 if modern EVs are enabled. Intended to be run on a classical
+; EV input. 252 -> 84, a single stat point below the 510 limit (close enough).
+	push bc
+	ld b, a
+	ld a, [wInitialOptions2]
+	and EV_OPTMASK
+	cp EVS_OPT_MODERN
+	ld a, b
+	ld c, 3
+	call z, SimpleDivide
+	ld a, b ; Quotient if zero, otherwise a no-op.
+	pop bc
+	ret
