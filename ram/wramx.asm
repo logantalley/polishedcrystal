@@ -1116,6 +1116,7 @@ wTMsHMsEnd::
 
 wKeyItems:: ds NUM_KEY_ITEMS + 1
 wKeyItemsEnd::
+	ds 16 ; unused (was Johto key items)
 
 wNumItems:: db
 wItems:: ds MAX_ITEMS * 2 + 1

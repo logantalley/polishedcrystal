@@ -37,9 +37,8 @@ BluesHouseDaisySittingScript:
 	iffalse_jumptext BluesHouseDaisyRivalAtLabText
 	opentext
 	writetext BluesHouseDaisyOfferMapText
-	; Yellow's Town Map is PC's Map Card (special item)
-	givespecialitem MAP_CARD
-	setflag ENGINE_MAP_CARD
+	; Yellow's Town Map: a key item that shows the Kanto map from the bag
+	verbosegivekeyitem TOWN_MAP
 	closetext
 	disappear BLUESHOUSE_TOWN_MAP
 	setevent EVENT_GOT_TOWN_MAP

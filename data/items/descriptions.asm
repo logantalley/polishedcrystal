@@ -269,26 +269,10 @@ KeyItemDescriptions:
 	dw CandyJarDesc
 	dw TypeChartDesc
 	dw GBCSoundsDesc
-	dw BlueCardDesc
-	dw SquirtBottleDesc
 	dw SilphScope2Desc
-	dw MysteryEggDesc
-	dw SecretPotionDesc
-	dw GoGogglesDesc
-	dw RedScaleDesc
 	dw CardKeyDesc
-	dw BasementKeyDesc
-	dw LostItemDesc
-	dw MachinePartDesc
-	dw RainbowWingDesc
-	dw SilverWingDesc
-	dw ClearBellDesc
-	dw GSBallDesc
 	dw SSTicketDesc
-	dw PassDesc
-	dw OrangeTicketDesc
-	dw MysticTicketDesc
-	dw OldSeaMapDesc
+	dw TownMapDesc
 	dw LiftKeyDesc
 	dw HarshLureDesc
 	dw PotentLureDesc
@@ -1556,38 +1540,9 @@ ItemfinderDesc:
 	next "items in the area."
 	done
 
-MysteryEggDesc:
-	text "An Egg obtained"
-	next "from Mr.#mon."
-	done
-
-SquirtBottleDesc:
-	text "A bottle used for"
-	next "watering plants."
-	done
-
-GoGogglesDesc:
-	text "Nifty goggles for"
-	next "sand or hail."
-	done
-
-SecretPotionDesc:
-	text "Fully heals any"
-	next "#mon."
-	done
-
-RedScaleDesc:
-	text "A scale from the"
-	next "red Gyarados."
-	done
-
 CardKeyDesc:
 	text "Opens shutters in"
 	next "the Radio Tower."
-	done
-
-BasementKeyDesc:
-	text "Opens doors."
 	done
 
 SSTicketDesc:
@@ -1595,60 +1550,14 @@ SSTicketDesc:
 	next "S.S.Aqua."
 	done
 
-PassDesc:
-	text "A ticket for the"
-	next "Magnet Train."
-	done
-
-MachinePartDesc:
-	text "A machine part for"
-	next "the Power Plant."
-	done
-
-LostItemDesc:
-	text "The # Doll lost"
-	next "by the Copycat."
-	done
-
-RainbowWingDesc:
-	text "A mystical feather"
-	next "of rainbow colors."
-	done
-
-SilverWingDesc:
-	text "A strange, silver-"
-	next "colored feather."
-	done
-
-ClearBellDesc:
-	text "Makes a gentle"
-	next "ringing."
-	done
-
-GSBallDesc:
-	text "The mysterious"
-	next "Ball."
-	done
-
 GBCSoundsDesc:
 	text "A music player"
 	next "filled with songs."
 	done
 
-BlueCardDesc:
-	text "Card to save"
-	next "points."
-	done
-
-OrangeTicketDesc:
-MysticTicketDesc:
-	text "A ticket for the"
-	next "Seagallop Ferry."
-	done
-
-OldSeaMapDesc:
-	text "A faded sea chart"
-	next "of a small island."
+TownMapDesc:
+	text "A map of the"
+	next "Kanto region."
 	done
 
 HarshLureDesc:

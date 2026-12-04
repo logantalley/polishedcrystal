@@ -175,6 +175,10 @@ def test_daisy_gives_town_map(emu):
     emu.press('a', after=30)
     assert finish(emu, 40, after=30)
     assert flag(emu, 'EVENT_GOT_TOWN_MAP')
+    # Yellow's Town Map is a key item (usable from the bag)
+    town_map = const_index('constants/item_constants.asm', 'TOWN_MAP')
+    keys = emu.addr('wKeyItems')
+    assert town_map in [emu.m[1, keys + i] for i in range(8)]
 
 
 def test_viridian_old_man_catching_demo(emu):

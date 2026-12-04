@@ -719,62 +719,14 @@ CoinCaseIcon:: INCBIN "gfx/items/coin_case.2bpp.lzp"
 SECTION "ItemfinderIcon", ROMX
 ItemfinderIcon:: INCBIN "gfx/items/itemfinder.2bpp.lzp"
 
-SECTION "MysteryEggIcon", ROMX
-MysteryEggIcon:: INCBIN "gfx/items/mystery_egg.2bpp.lzp"
-
-SECTION "SquirtBottleIcon", ROMX
-SquirtBottleIcon:: INCBIN "gfx/items/squirtbottle.2bpp.lzp"
-
-SECTION "SecretPotionIcon", ROMX
-SecretPotionIcon:: INCBIN "gfx/items/secretpotion.2bpp.lzp"
-
-SECTION "GoGogglesIcon", ROMX
-GoGogglesIcon:: INCBIN "gfx/items/go_goggles.2bpp.lzp"
-
-SECTION "RedScaleIcon", ROMX
-RedScaleIcon:: INCBIN "gfx/items/red_scale.2bpp.lzp"
-
 SECTION "CardKeyIcon", ROMX
 CardKeyIcon:: INCBIN "gfx/items/card_key.2bpp.lzp"
-
-SECTION "BasementKeyIcon", ROMX
-BasementKeyIcon:: INCBIN "gfx/items/basement_key.2bpp.lzp"
 
 SECTION "SSTicketIcon", ROMX
 SSTicketIcon:: INCBIN "gfx/items/s_s_ticket.2bpp.lzp"
 
-SECTION "PassIcon", ROMX
-PassIcon:: INCBIN "gfx/items/pass.2bpp.lzp"
-
-SECTION "MachinePartIcon", ROMX
-MachinePartIcon:: INCBIN "gfx/items/machine_part.2bpp.lzp"
-
-SECTION "LostItemIcon", ROMX
-LostItemIcon:: INCBIN "gfx/items/lost_item.2bpp.lzp"
-
-SECTION "RainbowWingIcon", ROMX
-RainbowWingIcon:: INCBIN "gfx/items/rainbow_wing.2bpp.lzp"
-
-SECTION "SilverWingIcon", ROMX
-SilverWingIcon:: INCBIN "gfx/items/silver_wing.2bpp.lzp"
-
-SECTION "ClearBellIcon", ROMX
-ClearBellIcon:: INCBIN "gfx/items/clear_bell.2bpp.lzp"
-
-SECTION "GSBallIcon", ROMX
-GSBallIcon:: INCBIN "gfx/items/gs_ball.2bpp.lzp"
-
-SECTION "BlueCardIcon", ROMX
-BlueCardIcon:: INCBIN "gfx/items/blue_card.2bpp.lzp"
-
-SECTION "OrangeTicketIcon", ROMX
-OrangeTicketIcon:: INCBIN "gfx/items/orangeticket.2bpp.lzp"
-
-SECTION "MysticTicketIcon", ROMX
-MysticTicketIcon:: INCBIN "gfx/items/mysticticket.2bpp.lzp"
-
-SECTION "OldSeaMapIcon", ROMX
-OldSeaMapIcon:: INCBIN "gfx/items/old_sea_map.2bpp.lzp"
+SECTION "TownMapIcon", ROMX
+TownMapIcon:: INCBIN "gfx/items/old_sea_map.2bpp.lzp"
 
 SECTION "ShinyCharmIcon", ROMX
 ShinyCharmIcon:: INCBIN "gfx/items/shiny_charm.2bpp.lzp"

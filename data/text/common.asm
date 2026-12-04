@@ -3075,14 +3075,6 @@ Text_RepelUsedEarlierIsStillInEffect::
 	cont "in effect."
 	prompt
 
-SECTION "_BlueCardBalanceText", ROMX
-_BlueCardBalanceText::
-	text "You now have"
-	line ""
-	text_decimal wBlueCardBalance, 1, 2
-	text " points."
-	done
-
 SECTION "_CoinCaseCountText", ROMX
 _CoinCaseCountText::
 	text "Coins:"

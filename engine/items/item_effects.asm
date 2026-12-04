@@ -73,11 +73,9 @@ DoKeyItemEffect::
 	dw CandyJar           ; KEYITEMEFFECT_CANDY_JAR
 	dw TypeChart          ; KEYITEMEFFECT_TYPE_CHART
 	dw GBCSounds          ; KEYITEMEFFECT_GBC_SOUNDS
-	dw BlueCard           ; KEYITEMEFFECT_BLUE_CARD
-	dw IsntTheTimeMessage ; KEYITEMEFFECT_SQUIRTBOTTLE
 	dw IsntTheTimeMessage ; KEYITEMEFFECT_CARD_KEY
-	dw IsntTheTimeMessage ; KEYITEMEFFECT_BASEMENT_KEY
 	dw PokeFlute          ; KEYITEMEFFECT_POKE_FLUTE
+	dw TownMap            ; KEYITEMEFFECT_TOWN_MAP
 	assert_table_length NUM_KEY_ITEM_EFFECTS
 
 PokeBallEffect:
@@ -1591,12 +1589,6 @@ XItemHappiness:
 	ld c, HAPPINESS_USEDXITEM
 	farjp ChangeHappiness
 
-BlueCard:
-	ld hl, .bluecardtext
-	jmp MenuTextboxWaitButton
-
-.bluecardtext
-	text_farend _BlueCardBalanceText
 WingCase_MonSelected:
 ; Runs when a mon has been selected.
 	; What wing does the player want to choose?
@@ -2347,6 +2339,12 @@ GBCSounds:
 	call FadeToMenu
 	farcall MusicPlayer
 	call ReturnToMapFromSubmenu
+	jr _FinishFullscreenItem
+
+TownMap:
+; Yellow: the Town Map is a key item that shows the Kanto map
+	call FadeToMenu
+	farcall _TownMap
 	jr _FinishFullscreenItem
 
 TypeChart:
