@@ -1,9 +1,10 @@
-; yellow-import: generated sha1 60afe422867e75bd461566c9cb0f7a537aa235cf (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 BrunosRoom_MapScriptHeader:
 	def_scene_scripts
+	scene_script BrunosRoomEntranceScene, SCENE_BRUNOSROOM_DEFAULT
+	scene_const SCENE_BRUNOSROOM_NOOP
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, BrunosRoomExitBlockCallback
 
 	def_warp_events
 	warp_event  4, 11, LORELEIS_ROOM, 3
@@ -12,24 +13,67 @@ BrunosRoom_MapScriptHeader:
 	warp_event  5,  0, AGATHAS_ROOM, 2
 
 	def_coord_events
+	coord_event  4, 10, SCENE_ALWAYS, BrunosRoomDontRunAwayScript
+	coord_event  5, 10, SCENE_ALWAYS, BrunosRoomDontRunAwayScript
 
 	def_bg_events
 
 	def_object_events
-	object_event  5,  2, SPRITE_BRUNO, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerBrunosRoomBruno, -1
+	object_event  5,  2, SPRITE_BRUNO, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BrunosRoomBrunoScript, -1
 
 	object_const_def
 	const BRUNOSROOM_BRUNO
 
-; yellow: BrunosRoom_Script also calls: BrunoShowOrHideExitBlock
+BrunosRoomExitBlockCallback:
+; Yellow's BrunoShowOrHideExitBlock: the exit opens once Bruno is beaten
+	checkevent EVENT_BEAT_BRUNOS_ROOM_TRAINER_0
+	iftruefwd .open
+	changeblock 4, 0, $24
+	endcallback
 
-GenericTrainerBrunosRoomBruno:
-	generictrainer BRUNO, 1, EVENT_BEAT_BRUNOS_ROOM_TRAINER_0, .SeenText, .BeatenText
+.open:
+	changeblock 4, 0, $74
+	endcallback
 
+BrunosRoomEntranceScene:
+	sdefer .Script
+	end
+
+.Script:
+; walk six steps into the room (once per challenge)
+	setscene SCENE_BRUNOSROOM_NOOP
+	checkevent EVENT_AUTOWALKED_INTO_BRUNOS_ROOM
+	iftruefwd .done
+	setevent EVENT_AUTOWALKED_INTO_BRUNOS_ROOM
+	applymovement PLAYER, EliteFourWalkIntoRoomMovement
+.done:
+	end
+
+BrunosRoomDontRunAwayScript:
+	showtext BrunosRoomBrunoDontRunAwayText
+	applyonemovement PLAYER, step_up
+	end
+
+BrunosRoomBrunoScript:
+	checkevent EVENT_BEAT_BRUNOS_ROOM_TRAINER_0
+	iftrue_jumptextfaceplayer .AfterText
+	showtextfaceplayer .SeenText
+	winlosstext .BeatenText, 0
+	setlasttalked BRUNOSROOM_BRUNO
+	loadtrainer BRUNO, 1
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_BRUNOS_ROOM_TRAINER_0
+	changeblock 4, 0, $74
+	refreshmap
+	jumptext .AfterText
+
+.AfterText:
 	text "My job is done!"
 	line "Go face your next"
 	cont "challenge!"
 	done
+
 
 .SeenText:
 	text "I am Bruno of"
@@ -52,6 +96,7 @@ GenericTrainerBrunosRoomBruno:
 
 	para "Hoo hah!"
 	done
+
 
 .BeatenText:
 	text "Why?"

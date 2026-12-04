@@ -1,9 +1,10 @@
-; yellow-import: generated sha1 c87d9689d172f4dae4de05f96a00477aa2c961aa (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 AgathasRoom_MapScriptHeader:
 	def_scene_scripts
+	scene_script AgathasRoomEntranceScene, SCENE_AGATHASROOM_DEFAULT
+	scene_const SCENE_AGATHASROOM_NOOP
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, AgathasRoomExitBlockCallback
 
 	def_warp_events
 	warp_event  4, 11, BRUNOS_ROOM, 3
@@ -12,20 +13,64 @@ AgathasRoom_MapScriptHeader:
 	warp_event  5,  0, LANCES_ROOM, 1
 
 	def_coord_events
+	coord_event  4, 10, SCENE_ALWAYS, AgathasRoomDontRunAwayScript
+	coord_event  5, 10, SCENE_ALWAYS, AgathasRoomDontRunAwayScript
 
 	def_bg_events
 
 	def_object_events
-	object_event  5,  2, SPRITE_AGATHA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerAgathasRoomAgatha, -1
+	object_event  5,  2, SPRITE_AGATHA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, AgathasRoomAgathaScript, -1
 
 	object_const_def
 	const AGATHASROOM_AGATHA
 
-; yellow: AgathasRoom_Script also calls: AgathaShowOrHideExitBlock
+AgathasRoomExitBlockCallback:
+; Yellow's AgathaShowOrHideExitBlock: the exit opens once Agatha is beaten
+	checkevent EVENT_BEAT_AGATHAS_ROOM_TRAINER_0
+	iftruefwd .open
+	changeblock 4, 0, $3b
+	endcallback
 
-GenericTrainerAgathasRoomAgatha:
-	generictrainer AGATHA, 1, EVENT_BEAT_AGATHAS_ROOM_TRAINER_0, .SeenText, .BeatenText
+.open:
+	changeblock 4, 0, $6e
+	endcallback
 
+AgathasRoomEntranceScene:
+	sdefer .Script
+	end
+
+.Script:
+; walk six steps into the room (once per challenge)
+	setscene SCENE_AGATHASROOM_NOOP
+	checkevent EVENT_AUTOWALKED_INTO_AGATHAS_ROOM
+	iftruefwd .done
+	setevent EVENT_AUTOWALKED_INTO_AGATHAS_ROOM
+	applymovement PLAYER, EliteFourWalkIntoRoomMovement
+.done:
+	end
+
+AgathasRoomDontRunAwayScript:
+	showtext AgathasRoomAgathaDontRunAwayText
+	applyonemovement PLAYER, step_up
+	end
+
+AgathasRoomAgathaScript:
+	checkevent EVENT_BEAT_AGATHAS_ROOM_TRAINER_0
+	iftrue_jumptextfaceplayer .AfterText
+	showtextfaceplayer .SeenText
+	winlosstext .BeatenText, 0
+	setlasttalked AGATHASROOM_AGATHA
+	loadtrainer AGATHA, 1
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_AGATHAS_ROOM_TRAINER_0
+	; Yellow: beating Agatha arms the champion's room entrance
+	setmapscene CHAMPIONS_ROOM, SCENE_CHAMPIONSROOM_PLAYER_ENTERS
+	changeblock 4, 0, $6e
+	refreshmap
+	jumptext .AfterText
+
+.AfterText:
 	text "You win! I see"
 	line "what the old duff"
 	cont "sees in you now!"
@@ -34,6 +79,7 @@ GenericTrainerAgathasRoomAgatha:
 	line "else to say! Run"
 	cont "along now, child!"
 	done
+
 
 .SeenText:
 	text "I am Agatha of"
@@ -58,6 +104,7 @@ GenericTrainerAgathasRoomAgatha:
 	line "you how a real"
 	cont "trainer fights!"
 	done
+
 
 .BeatenText:
 	text "Woo-hoo!"

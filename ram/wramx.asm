@@ -1049,7 +1049,8 @@ wMap{d:n}Object:: map_object wMap{d:n}
 endr
 wMapObjectsEnd::
 
-	ds 21 ; unused
+wRivalStarter:: db ; Yellow: RIVAL_STARTER_* (which Eevee evolution the rival uses)
+	ds 20 ; unused
 
 wObjectMasks:: ds NUM_OBJECTS
 

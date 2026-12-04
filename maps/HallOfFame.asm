@@ -1,7 +1,7 @@
-; yellow-import: generated sha1 85c11d2d2ef03d608a1f93c4a3d1289c5089b750 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 HallOfFame_MapScriptHeader:
 	def_scene_scripts
+	scene_script HallOfFameEnterScene, SCENE_HALLOFFAME_DEFAULT
+	scene_const SCENE_HALLOFFAME_NOOP
 
 	def_callbacks
 
@@ -18,6 +18,36 @@ HallOfFame_MapScriptHeader:
 
 	object_const_def
 	const HALLOFFAME_OAK
+
+HallOfFameEnterScene:
+	sdefer .Script
+	end
+
+.Script:
+	applymovement PLAYER, .EntryMovement
+	turnobject HALLOFFAME_OAK, LEFT
+	turnobject PLAYER, RIGHT
+	showtext HallOfFameOakText
+	; Yellow: the guard in front of Cerulean Cave leaves
+	setevent EVENT_TOGGLE_CERULEAN_CAVE_GUY
+	setevent EVENT_BEAT_ELITE_FOUR
+	; Yellow's HallOfFameResetEventsAndSaveScript: reset the League
+	farscall IndigoPlateauResetLeagueScript
+	clearevent EVENT_BEAT_CHAMPION_RIVAL
+	setmapscene CHAMPIONS_ROOM, SCENE_CHAMPIONSROOM_PLAYER_ENTERS
+	; Yellow: wLastBlackoutMap = PALLET_TOWN; continuing puts the player
+	; in Pallet Town (SpawnAfterE4)
+	blackoutmod PALLET_TOWN
+	halloffame
+	end
+
+.EntryMovement:
+	step_up
+	step_up
+	step_up
+	step_up
+	step_up
+	step_end
 
 HallOfFameOakText:
 	text "Oak: Er-hem!"

@@ -1,9 +1,8 @@
-; yellow-import: generated sha1 32ecb82779da53854e1b48f2182e9f30d1bb91da (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 IndigoPlateauLobby_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, IndigoPlateauLobbyResetCallback
 
 	def_warp_events
 	warp_event  7, 11, INDIGO_PLATEAU, 1
@@ -20,8 +19,8 @@ IndigoPlateauLobby_MapScriptHeader:
 	object_event  4,  9, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, IndigoPlateauLobbyGymGuideText, -1
 	object_event  5,  1, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, IndigoPlateauLobbyCooltrainerFText, -1
 	object_event  0,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, pokemart, MARTTYPE_STANDARD, MART_INDIGO_PLATEAU_LOBBY, -1
-	object_event 13,  6, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, IndigoPlateauLobbyLinkReceptionistTodoText, -1
-	pokemon_event  8,  5, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, IndigoPlateauLobbyChanseyTodoText, -1
+	object_event 13,  6, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, IndigoPlateauLobbyLinkReceptionistScript, -1
+	pokemon_event  8,  5, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, IndigoPlateauLobbyChanseyText, -1
 
 	object_const_def
 	const INDIGOPLATEAULOBBY_NURSE
@@ -31,7 +30,14 @@ IndigoPlateauLobby_MapScriptHeader:
 	const INDIGOPLATEAULOBBY_LINK_RECEPTIONIST
 	const INDIGOPLATEAULOBBY_CHANSEY
 
-; yellow: IndigoPlateauLobby_Script also calls: Serial_TryEstablishingExternallyClockedConnection
+IndigoPlateauLobbyResetCallback:
+	clearevent EVENT_VICTORY_ROAD_1_BOULDER_ON_SWITCH
+	; Yellow resets the Elite Four when the player comes back to the lobby
+	farscall IndigoPlateauResetLeagueScript
+	endcallback
+
+IndigoPlateauLobbyLinkReceptionistScript:
+	farsjump YellowLinkReceptionistScript
 
 IndigoPlateauLobbyGymGuideText:
 	text "Yo! Champ in"
@@ -59,12 +65,7 @@ IndigoPlateauLobbyCooltrainerFText:
 	cont "Good luck!"
 	done
 
-IndigoPlateauLobbyLinkReceptionistTodoText:
-	; TODO(yellow): placeholder; cable club receptionist (PC: link is on Pokecenter 2F)
-	text "…"
-	done
-
-IndigoPlateauLobbyChanseyTodoText:
-	; TODO(yellow): placeholder; callfar PokecenterChanseyText
-	text "…"
+IndigoPlateauLobbyChanseyText:
+	text "Chansey: Chaaan"
+	line "sey!"
 	done

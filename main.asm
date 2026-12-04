@@ -574,3 +574,4 @@ INCLUDE "engine/text/compressed_text.asm"
 SECTION "Yellow Area 5 Events", ROMX
 
 INCLUDE "engine/events/yellow/pokecenter.asm"
+INCLUDE "engine/events/yellow/league.asm"

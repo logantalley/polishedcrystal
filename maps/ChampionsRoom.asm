@@ -1,7 +1,7 @@
-; yellow-import: generated sha1 307219112822c518dadc91f2ea529f8e01ff2915 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 ChampionsRoom_MapScriptHeader:
 	def_scene_scripts
+	scene_script ChampionsRoomPlayerEntersScene, SCENE_CHAMPIONSROOM_PLAYER_ENTERS
+	scene_const SCENE_CHAMPIONSROOM_NOOP
 
 	def_callbacks
 
@@ -16,12 +16,97 @@ ChampionsRoom_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  4,  2, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ChampionsRoomRivalIntroText, -1
+	object_event  4,  2, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ChampionsRoomRivalScript, -1
 	object_event  3,  7, SPRITE_OAK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ChampionsRoomOakText, EVENT_TOGGLE_CHAMPIONS_ROOM_OAK
 
 	object_const_def
 	const CHAMPIONSROOM_RIVAL
 	const CHAMPIONSROOM_OAK
+
+ChampionsRoomPlayerEntersScene:
+	sdefer .Script
+	end
+
+.Script:
+	setscene SCENE_CHAMPIONSROOM_NOOP
+	applymovement PLAYER, .WalkInMovement
+	showtext ChampionsRoomRivalIntroText
+	winlosstext RivalDefeatedText, RivalVictoryText
+	setlasttalked CHAMPIONSROOM_RIVAL
+	; Yellow: OPP_RIVAL3, party = wRivalStarter + 0
+	readmem wRivalStarter
+	ifequalfwd RIVAL_STARTER_FLAREON, .Flareon
+	ifequalfwd RIVAL_STARTER_VAPOREON, .Vaporeon
+	loadtrainer BLUE_CHAMPION, CHAMPION_JOLTEON
+	sjumpfwd .Battle
+
+.Flareon:
+	loadtrainer BLUE_CHAMPION, CHAMPION_FLAREON
+	sjumpfwd .Battle
+
+.Vaporeon:
+	loadtrainer BLUE_CHAMPION, CHAMPION_VAPOREON
+.Battle:
+	startbattle
+	dontrestartmapmusic
+	reloadmapafterbattle
+	setevent EVENT_BEAT_CHAMPION_RIVAL
+	showtext ChampionsRoomRivalAfterBattleText
+	; Yellow: Music_Cities1AlternateTempo
+	playmusic MUSIC_VIRIDIAN_CITY
+	showtext ChampionsRoomOakText
+	appear CHAMPIONSROOM_OAK
+	applymovement CHAMPIONSROOM_OAK, .OakEntersMovement
+	turnobject PLAYER, LEFT
+	turnobject CHAMPIONSROOM_RIVAL, LEFT
+	turnobject CHAMPIONSROOM_OAK, DOWN
+	; Yellow: wPlayerStarter is always Pikachu
+	getmonname PIKACHU, STRING_BUFFER_3
+	showtext ChampionsRoomOakCongratulatesPlayerText
+	turnobject CHAMPIONSROOM_OAK, RIGHT
+	showtext ChampionsRoomOakDisappointedWithRivalText
+	turnobject CHAMPIONSROOM_OAK, DOWN
+	showtext ChampionsRoomOakComeWithMeText
+	applymovement CHAMPIONSROOM_OAK, .OakExitsMovement
+	disappear CHAMPIONSROOM_OAK
+	applymovement PLAYER, .PlayerFollowsOakMovement
+	playsound SFX_EXIT_BUILDING
+	special FadeOutPalettes
+	waitsfx
+	warpfacing UP, HALL_OF_FAME, 4, 7
+	end
+
+.WalkInMovement:
+	step_up
+	step_right
+	step_up
+	step_up
+	step_up
+	step_end
+
+.OakEntersMovement:
+	step_up
+	step_up
+	step_up
+	step_up
+	step_up
+	step_end
+
+.OakExitsMovement:
+	step_up
+	step_up
+	step_end
+
+.PlayerFollowsOakMovement:
+	step_up
+	step_up
+	step_up
+	step_end
+
+ChampionsRoomRivalScript:
+	checkevent EVENT_BEAT_CHAMPION_RIVAL
+	iftrue_jumptextfaceplayer ChampionsRoomRivalAfterBattleText
+	jumptextfaceplayer ChampionsRoomRivalIntroText
 
 ChampionsRoomRivalIntroText:
 	text "<RIVAL>: Hey!"
@@ -76,7 +161,7 @@ RivalDefeatedText:
 	para "My reign is over"
 	line "already?"
 	cont "It's not fair!"
-	prompt
+	done
 
 RivalVictoryText:
 	text "Hahaha!"
@@ -92,7 +177,7 @@ RivalVictoryText:
 
 	para "Nice try, loser!"
 	line "Hahaha!"
-	prompt
+	done
 
 ChampionsRoomRivalAfterBattleText:
 	text "Why?"
@@ -111,8 +196,7 @@ ChampionsRoomRivalAfterBattleText:
 	done
 
 ChampionsRoomOakCongratulatesPlayerText:
-	; TODO(yellow): text_ram wNameBuffer -> wStringBuffer1 (verify)
-	text "Oak: So, you won!"
+		text "Oak: So, you won!"
 	line "Congratulations!"
 	cont "You're the new"
 	cont "#mon League"
@@ -122,7 +206,7 @@ ChampionsRoomOakCongratulatesPlayerText:
 	line "much since you"
 	cont "first left with"
 	cont "@"
-	text_ram wStringBuffer1
+	text_ram wStringBuffer3
 	text "!"
 
 	para "<PLAYER>, you have"

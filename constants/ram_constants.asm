@@ -550,3 +550,9 @@ DEF LCDC_DEFAULT EQU LCDC_ON | LCDC_WIN_9C00 | LCDC_WIN_ON | LCDC_BLOCK21 | LCDC
 	const TEXTSTOP_NONE  ; 0
 	const TEXTSTOP_END   ; 1: end the current text command loop
 	const TEXTSTOP_PAUSE ; 2: stop a nonblocking preview, including its callers
+
+; wRivalStarter:: (Yellow: which Eevee evolution the rival raises)
+	const_def 1
+	const RIVAL_STARTER_JOLTEON ; 1
+	const RIVAL_STARTER_FLAREON ; 2
+	const RIVAL_STARTER_VAPOREON ; 3
