@@ -111,3 +111,16 @@ def test_npc_trades_match_yellow():
     consts = re.findall(r'const (NPC_TRADE_\w+)', (ROOT / 'constants/npc_trade_constants.asm').read_text())
     for c in consts:
         assert re.search(rf'trade {c}\b', '\n'.join(p.read_text() for p in (ROOT / 'maps').glob('*.asm'))), f'{c} unused'
+
+
+@pytest.mark.parametrize('after_hof', [False, True])
+def test_cerulean_cave_guard(emu, after_hof):
+    emu.restore(emu.party)
+    set_event(emu, 'EVENT_TOGGLE_CERULEAN_CAVE_GUY', after_hof)
+    state = emu.snapshot()
+    enter(emu, 'CERULEAN_CITY', 4, 13, state=state)
+    emu.walk('up', 3)
+    emu.wait(120)
+    in_cave = emu.cur_map() == emu.ids['CERULEAN_CAVE_1F']
+    assert in_cave == after_hof, 'cave guard should block until the Hall of Fame and step aside after'
+    assert not emu.crashes
