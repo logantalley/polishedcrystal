@@ -30,8 +30,9 @@ CeruleanMelaniesHouseMelanieScript:
 	iftruefwd .GotBulbasaur
 	writetext MelanieText1
 	waitbutton
-	; TODO(pikachu): Yellow only offers Bulbasaur when Pikachu's happiness
-	; is at least 147; this takes the happy branch.
+	; Yellow only offers Bulbasaur when Pikachu's happiness is at least 147
+	special CheckPikachuHappiness
+	ifless 147, .NotYet
 	writetext MelanieText2
 	yesorno
 	iffalsefwd .Refused
@@ -42,6 +43,10 @@ CeruleanMelaniesHouseMelanieScript:
 	opentext
 	writetext MelanieText3
 	waitendtext
+
+.NotYet:
+	closetext
+	end
 
 .Refused:
 	writetext MelanieText5

@@ -12,6 +12,7 @@ RATTATA = 19
 PIKACHU_FOLLOWER_MAPOBJ = 20
 OBJECT_LENGTH = 0x22
 PLAYER_BIKE = 2
+ASLEEP = 1 << 4  # PIKAFOLLOW_ASLEEP_F
 
 
 @pytest.fixture(scope='module')
@@ -197,4 +198,47 @@ def test_thunder_stone_refused(emu):
     e.m[1, e.addr('wPartyMon1ID')] ^= 0xff
     assert e.farcall('PikachuRefusesEvoStone', frames=60)
     assert e['wPikachuMood'] == 0x80
+    assert not e.crashes
+
+
+def test_happiness_and_following_specials(emu):
+    e = emu
+    enter(e, 'ROUTE_1', 11, 10)
+    step(e, 'up')
+    e.m[1, e.addr('wPartyMon1Happiness')] = 150
+    e.farcall('CheckPikachuHappiness', frames=0); e.wait(2)
+    assert e['hScriptVar'] == 150
+    e.farcall('CheckPikachuFollowing', frames=0); e.wait(2)
+    assert e['hScriptVar'] == 1
+    e['wPartyCount'] = 0
+    e.farcall('CheckPikachuHappiness', frames=0); e.wait(2)
+    assert e['hScriptVar'] == 0
+    e.farcall('CheckPikachuFollowing', frames=0); e.wait(2)
+    assert e['hScriptVar'] == 0
+
+
+def test_pikachu_falls_asleep_and_wakes(emu):
+    e = emu
+    enter(e, 'ROUTE_1', 11, 10)
+    step(e, 'up', 2)
+    e.farcall('PikachuFallAsleep', frames=0)
+    assert e['hScriptVar'] == 1
+    e.wait(2)
+    assert e['wPikachuFollowFlags'] & ASLEEP
+    px, py = player_xy(e)
+    step(e, 'up', 2)
+    assert follower(e)[:2] == (px, py + 1)  # stays where it fell asleep
+    # walk back down next to it, face it and talk: it wakes up
+    step(e, 'down', 2)
+    assert player_xy(e) == (px, py)
+    e.press('a', after=150)
+    assert e['wPikachuEmotion'] == const_index('constants/pikachu_constants.asm', 'PIKAEMO_WAKE_UP')
+    for _ in range(6):
+        e.press('a', after=40)
+        if not e['wScriptRunning']:
+            break
+    e.wait(5)
+    assert not e['wPikachuFollowFlags'] & ASLEEP
+    px, py = player_xy(e)
+    assert follower(e) == (px, py, True)  # back at the player's side
     assert not e.crashes

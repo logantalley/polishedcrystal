@@ -108,7 +108,8 @@ GameCornerRocketScript:
 	ifequalfwd 6, .direct
 	readvar VAR_XCOORD
 	ifequalfwd 8, .direct
-	; TODO(pikachu): Yellow moves Pikachu out of the way here
+	; Yellow moves the following Pikachu out of the way here
+	special PikachuFollowerHide
 	applymovement GAMECORNER_ROCKET, GameCornerRocketWalkAroundPlayerMovement
 	sjumpfwd .gone
 .direct

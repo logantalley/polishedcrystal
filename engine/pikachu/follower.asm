@@ -82,6 +82,7 @@ PikachuFollower_Validate:
 	ld hl, wPikachuFollowFlags
 	res PIKAFOLLOW_ACTIVE_F, [hl]
 	res PIKAFOLLOW_HIDDEN_F, [hl]
+	res PIKAFOLLOW_ASLEEP_F, [hl]
 	jr PikachuFollower_ClearMapObject
 
 PikachuFollower_Spawn:
@@ -327,6 +328,50 @@ CheckPikachuFollowing:
 	call ShouldPikachuFollow
 	ld a, FALSE
 	jr nc, .done
+	inc a ; TRUE
+.done
+	ldh [hScriptVar], a
+	ret
+
+PikachuFallAsleep:
+; special: Jigglypuff's song (Pewter Pokécenter). A visible follower falls
+; asleep where it stands until you talk to it or leave the map.
+; hScriptVar = TRUE if it did.
+	call PikachuFollower_Validate
+	ld hl, wPikachuFollowFlags
+	xor a
+	bit PIKAFOLLOW_ACTIVE_F, [hl]
+	jr z, .done
+	bit PIKAFOLLOW_HIDDEN_F, [hl]
+	jr nz, .done
+	set PIKAFOLLOW_ASLEEP_F, [hl]
+	ld a, PIKACHU_FOLLOWER_MAPOBJ
+	ldh [hLastTalked], a
+	ld a, TRUE
+.done
+	ldh [hScriptVar], a
+	ret
+
+CheckPikachuShown:
+; special: hScriptVar = TRUE if the follower is out and visible now
+	call PikachuFollower_Validate
+	ld a, [wPikachuFollowFlags]
+	and (1 << PIKAFOLLOW_ACTIVE_F) | (1 << PIKAFOLLOW_HIDDEN_F)
+	cp 1 << PIKAFOLLOW_ACTIVE_F
+	ld a, FALSE
+	jr nz, .done
+	inc a ; TRUE
+.done
+	ldh [hScriptVar], a
+	ret
+
+CheckPikachuAsleep:
+; special: hScriptVar = TRUE while the follower sleeps (Yellow's
+; CheckPikachuFollowingPlayer in the Pewter Pokécenter)
+	ld a, [wPikachuFollowFlags]
+	bit PIKAFOLLOW_ASLEEP_F, a
+	ld a, FALSE
+	jr z, .done
 	inc a ; TRUE
 .done
 	ldh [hScriptVar], a

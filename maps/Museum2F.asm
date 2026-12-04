@@ -17,7 +17,7 @@ Museum2F_MapScriptHeader:
 	object_event  0,  5, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum2FGrampsText, -1
 	object_event  7,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum2FScientistText, -1
 	object_event 11,  5, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum2FBrunetteGirlText, -1
-	object_event 12,  5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum2FHikerText1, -1 ; TODO(pikachu): Yellow picks Text2/Text3 when Pikachu follows (by happiness)
+	object_event 12,  5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Museum2FHikerScript, -1
 
 	object_const_def
 	const MUSEUM2F_YOUNGSTER
@@ -66,6 +66,18 @@ Museum2FMoonStoneSignText:
 	line "fell on Mt.Moon."
 	cont "(Moon Stone?)"
 	done
+
+Museum2FHikerScript:
+	; Yellow: with Pikachu following, the text depends on its happiness
+	faceplayer
+	special CheckPikachuFollowing
+	iffalse_jumptext Museum2FHikerText1
+	special CheckPikachuHappiness
+	ifless 101, .Unhappy
+	jumptext Museum2FHikerText3
+
+.Unhappy:
+	jumptext Museum2FHikerText2
 
 Museum2FHikerText1:
 	text "Yeah, a Pikachu"

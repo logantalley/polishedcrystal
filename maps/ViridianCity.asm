@@ -87,7 +87,8 @@ ViridianCityOldManInitialTrainingScript:
 	scall ViridianCityOldManCatchDemoScript
 	setevent EVENT_COMPLETED_CATCH_TRAINING
 	showtext ViridianCityOldManLosingMyTouchText
-	; TODO(pikachu): Yellow moves the following Pikachu out of the way here
+	; Yellow moves the following Pikachu out of the way here
+	special PikachuFollowerHide
 	readvar VAR_XCOORD
 	ifequalfwd 19, .walk_down
 	applyonemovement VIRIDIANCITY_OLD_MAN2, step_right

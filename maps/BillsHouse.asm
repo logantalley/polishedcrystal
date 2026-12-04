@@ -22,8 +22,8 @@ BillsHouse_MapScriptHeader:
 	const BILLSHOUSE_BILL1
 	const BILLSHOUSE_BILL2
 
-; TODO(pikachu): Yellow's Pikachu reacts to Bill (confused, watches the
-; player, follows Bill into the Cell Separator).
+; Yellow's Pikachu reacts to Bill (confused) and gets out of his way; its
+; walk into the Cell Separator is not ported.
 
 BillsHouseBillPokemonScript:
 	faceplayer
@@ -36,6 +36,12 @@ BillsHouseBillPokemonScript:
 	writetext BillsHouseBillUseSeparationSystemText
 	waitbutton
 	closetext
+	special CheckPikachuShown
+	iffalsefwd .no_pikachu
+	showemote EMOTE_QUESTION, PIKACHU_FOLLOWER_MAPOBJ, 30
+	special PikachuFollowerHide
+.no_pikachu
+	setlasttalked BILLSHOUSE_BILL_POKEMON
 	readvar VAR_FACING
 	ifequalfwd DOWN, .WalkAround
 	applymovement BILLSHOUSE_BILL_POKEMON, BillsHouseBillToCellSeparatorMovement

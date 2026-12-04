@@ -9,6 +9,16 @@ PikachuGetEmotion:
 	jr .done
 .found
 	ld [wCurPartyMon], a
+	; Yellow's Pewter Pokécenter: talking wakes a sleeping Pikachu up
+	ld hl, wPikachuFollowFlags
+	bit PIKAFOLLOW_ASLEEP_F, [hl]
+	jr z, .awake
+	res PIKAFOLLOW_ASLEEP_F, [hl]
+	set PIKAFOLLOW_RESET_F, [hl] ; back to the player's side after the talk
+	ld a, PIKAEMO_WAKE_UP
+	jr .done
+.awake
+	ld a, [wCurPartyMon]
 	ld hl, wPartyMon1Status
 	call GetPartyLocation
 	ld a, [hl]
@@ -145,6 +155,7 @@ PikachuShowEmotion:
 	dw .SleepText
 	dw .CryText
 	dw .ScaredText
+	dw .WakeUpText
 	assert_table_length NUM_PIKAEMOS
 
 .AngryBoltText:
@@ -271,6 +282,12 @@ PikachuShowEmotion:
 	text_ram wStringBuffer1
 	text " is"
 	line "trembling…"
+	done
+
+.WakeUpText:
+	text_ram wStringBuffer1
+	text " woke"
+	line "up with a start!"
 	done
 
 ; Portraits

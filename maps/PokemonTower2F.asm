@@ -72,7 +72,8 @@ PokemonTower2FRivalBattleScript:
 	playmusic MUSIC_LOOK_RIVAL_ALT_START_RBY
 	checkevent EVENT_POKEMON_TOWER_RIVAL_ON_LEFT
 	iftruefwd .rival_on_left
-	; TODO(pikachu): Yellow moves Pikachu out of the way here
+	; Yellow moves the following Pikachu out of the way here
+	special PikachuFollowerHide
 	applymovement POKEMONTOWER2F_RIVAL, PokemonTower2FRivalRightThenDownMovement
 	sjumpfwd .exited
 .rival_on_left

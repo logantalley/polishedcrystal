@@ -22,7 +22,9 @@ YellowLinkReceptionistScript::
 	writetext .WelcomeText
 	waitbutton
 	; Yellow: "We're making preparations" until the player has the Pokédex
-	; TODO(pikachu): Yellow also refuses while Pikachu is asleep/not following
+	; ... or while Pikachu sleeps (Jigglypuff, Pewter Pokécenter)
+	special CheckPikachuAsleep
+	iftruefwd .NotReady
 	checkevent EVENT_GOT_POKEDEX
 	iffalsefwd .NotReady
 	writetext .ApplyHereText

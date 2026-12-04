@@ -142,3 +142,6 @@ SpecialsPointers::
 	add_special PikachuGetEmotion
 	add_special PikachuShowEmotion
 	add_special PikachuClosePortrait
+	add_special PikachuFallAsleep
+	add_special CheckPikachuAsleep
+	add_special CheckPikachuShown

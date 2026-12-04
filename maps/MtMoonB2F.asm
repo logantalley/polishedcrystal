@@ -100,7 +100,8 @@ MtMoonB2FDomeFossilScript:
 	closetext
 	disappear MTMOONB2F_DOME_FOSSIL
 	setevent EVENT_GOT_DOME_FOSSIL
-	; TODO(pikachu): Pikachu steps aside when it stands below the Dome Fossil
+	; Yellow: Pikachu steps aside when it stands below the Dome Fossil
+	special PikachuFollowerHide
 	applymovement MTMOONB2F_SUPER_NERD, MtMoonB2FSuperNerdToHelixMovement
 	sjumpfwd MtMoonB2FSuperNerdTakesOtherFossil
 
@@ -118,7 +119,8 @@ MtMoonB2FHelixFossilScript:
 	closetext
 	disappear MTMOONB2F_HELIX_FOSSIL
 	setevent EVENT_GOT_HELIX_FOSSIL
-	; TODO(pikachu): Pikachu steps aside when it stands below the Helix Fossil
+	; Yellow: Pikachu steps aside when it stands below the Helix Fossil
+	special PikachuFollowerHide
 	applyonemovement MTMOONB2F_SUPER_NERD, step_up
 MtMoonB2FSuperNerdTakesOtherFossil:
 	opentext

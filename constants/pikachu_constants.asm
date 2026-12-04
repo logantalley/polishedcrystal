@@ -12,6 +12,7 @@ DEF PIKACHU_QUEUE_LENGTH EQU 8
 	const PIKAFOLLOW_HIDDEN_F       ; 1: spawned on the player's tile, invisible
 	const PIKAFOLLOW_SPAWN_BEHIND_F ; 2: next spawn goes behind the player (map connection)
 	const PIKAFOLLOW_RESET_F        ; 3: queue overflowed; respawn at the next idle frame
+	const PIKAFOLLOW_ASLEEP_F       ; 4: asleep where it stands (Jigglypuff in Pewter)
 
 ; wPikachuMood: Yellow's neutral mood
 DEF PIKACHU_MOOD_NEUTRAL EQU $80
@@ -39,4 +40,5 @@ DEF PIKACHU_MOOD_NEUTRAL EQU $80
 	const PIKAEMO_SLEEP      ; 12
 	const PIKAEMO_CRY        ; 13
 	const PIKAEMO_SCARED     ; 14
+	const PIKAEMO_WAKE_UP    ; 15
 DEF NUM_PIKAEMOS EQU const_value

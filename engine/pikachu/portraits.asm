@@ -46,4 +46,6 @@ PikachuPortraits:
 	db EMOTE_SAD ; PIKAEMO_CRY
 	dw PikachuScared1Portrait, PikachuScared2Portrait
 	db EMOTE_SHOCK ; PIKAEMO_SCARED
+	dw PikachuWakeUp1Portrait, PikachuWakeUp2Portrait
+	db EMOTE_SHOCK ; PIKAEMO_WAKE_UP
 	assert_table_length NUM_PIKAEMOS

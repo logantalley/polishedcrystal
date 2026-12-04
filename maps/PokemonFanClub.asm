@@ -29,7 +29,8 @@ PokemonFanClub_MapScriptHeader:
 	const POKEMONFANCLUB_CHAIRMAN
 	const POKEMONFANCLUB_RECEPTIONIST
 
-; TODO(pikachu): in Yellow, Pikachu sometimes runs over to the Clefairy.
+; Yellow: Pikachu sometimes runs over to the Clefairy; here it shows a heart
+; when you talk to the Clefairy's fan (the run is not ported).
 
 PokemonFanClubPicture1Script:
 	pokepic RAPIDASH
@@ -51,6 +52,11 @@ PokemonFanClubPicture2Script:
 
 PokemonFanClubClefairyFanScript:
 	faceplayer
+	special CheckPikachuShown
+	iffalsefwd .no_pikachu
+	showemote EMOTE_HEART, PIKACHU_FOLLOWER_MAPOBJ, 20
+	setlasttalked POKEMONFANCLUB_CLEFAIRY_FAN
+.no_pikachu
 	checkevent EVENT_LEFT_FANCLUB_AFTER_BIKE_VOUCHER
 	iftrue_jumptext PokemonFanClubClefairyFanText
 	checkevent EVENT_PIKACHU_FAN_BOAST

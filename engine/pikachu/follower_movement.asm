@@ -11,6 +11,8 @@ QueuePikachuStep:
 	ld a, [wPikachuFollowFlags]
 	bit PIKAFOLLOW_ACTIVE_F, a
 	ret z
+	bit PIKAFOLLOW_ASLEEP_F, a
+	ret nz
 	ld a, e
 	cp movement_step_sleep_1
 	ret z
