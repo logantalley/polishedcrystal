@@ -912,6 +912,10 @@ CountStep:
 	and a
 	jr nz, .done
 
+	; Yellow Safari Game step counter (yellow area4)
+	farcall YellowSafariStep
+	jr c, .doscript
+
 	; If Repel wore off, don't count the step.
 	call DoRepelStep
 	jr c, .doscript

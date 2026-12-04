@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 8f049044fcdd9b1d11095654f18ae630f7ded073 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 Route16FlyHouse_MapScriptHeader:
 	def_scene_scripts
 
@@ -14,12 +12,22 @@ Route16FlyHouse_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  2,  3, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route16FlyHouseBrunetteGirlText, -1
+	object_event  2,  3, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route16FlyHouseBrunetteGirlScript, -1
 	pokemon_event  6,  4, FEAROW, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, Route16FlyHouseFearowText, -1
 
 	object_const_def
 	const ROUTE16FLYHOUSE_BRUNETTE_GIRL
 	const ROUTE16FLYHOUSE_FEAROW
+
+Route16FlyHouseBrunetteGirlScript:
+	checkevent EVENT_GOT_HM02
+	iftrue_jumptextfaceplayer Route16FlyHouseBrunetteGirlHM02ExplanationText
+	faceplayer
+	opentext
+	writetext Route16FlyHouseBrunetteGirlText
+	verbosegivetmhm HM_FLY
+	setevent EVENT_GOT_HM02
+	endtext
 
 Route16FlyHouseBrunetteGirlText:
 	text "Oh, you found my"
@@ -35,11 +43,6 @@ Route16FlyHouseFearowText:
 	text "Fearow: Kyueen!"
 	done
 
-Route16FlyHouseBrunetteGirlReceivedHM02Text:
-	text "<PLAYER> received"
-	line "HM02!@"
-	text_end
-
 Route16FlyHouseBrunetteGirlHM02ExplanationText:
 	text "HM02 is Fly."
 	line "It will take you"
@@ -47,9 +50,4 @@ Route16FlyHouseBrunetteGirlHM02ExplanationText:
 
 	para "Put it to good"
 	line "use!"
-	done
-
-Route16FlyHouseBrunetteGirlHM02NoRoomText:
-	text "You don't have any"
-	line "room for this."
 	done

@@ -1,9 +1,8 @@
-; yellow-import: generated sha1 296614702405a5d73731c51335fde1ab6a681bf3 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 Route16_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, Route16CyclingRoadCallback
 
 	def_warp_events
 	warp_event 17, 10, ROUTE_16_GATE_1F, 1
@@ -29,7 +28,7 @@ Route16_MapScriptHeader:
 	object_event  9, 11, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute16Biker4, -1
 	object_event  6, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute16Biker5, -1
 	object_event  3, 12, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute16Biker6, -1
-	object_event 26, 10, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route16Text7, EVENT_TOGGLE_ROUTE_16_SNORLAX
+	object_event 26, 10, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_SNORLAX, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route16SnorlaxScript, EVENT_TOGGLE_ROUTE_16_SNORLAX
 
 	object_const_def
 	const ROUTE16_BIKER1
@@ -39,6 +38,16 @@ Route16_MapScriptHeader:
 	const ROUTE16_BIKER5
 	const ROUTE16_BIKER6
 	const ROUTE16_SNORLAX
+
+Route16CyclingRoadCallback:
+; Yellow ForcedBikeOrSurfMaps: Cycling Road side of the gate
+	readvar VAR_XCOORD
+	ifgreater 17, .done
+	readvar VAR_YCOORD
+	ifless 8, .done
+	setflag ENGINE_ALWAYS_ON_BIKE
+.done
+	endcallback
 
 GenericTrainerRoute16Biker1:
 	generictrainer BIKER, BIKER_BRENT, EVENT_BEAT_ROUTE_16_TRAINER_0, .SeenText, .BeatenText
@@ -143,6 +152,23 @@ GenericTrainerRoute16Biker6:
 	text "Don't make"
 	line "me mad!"
 	done
+
+Route16SnorlaxScript:
+	opentext
+	special SpecialSnorlaxAwake ; Poké Flute played at it
+	iffalse_jumpopenedtext Route16Text7
+	writetext Route16SnorlaxWokeUpText
+	pause 15
+	cry SNORLAX
+	closetext
+	loadwildmon SNORLAX, 30
+	startbattle
+	reloadmapafterbattle
+	disappear ROUTE16_SNORLAX
+	setevent EVENT_BEAT_ROUTE16_SNORLAX
+	special CheckBattleCaughtResult
+	iftrue DoNothingScript
+	jumptext Route16SnorlaxReturnedToMountainsText
 
 Route16Text7:
 	text "A sleeping #mon"

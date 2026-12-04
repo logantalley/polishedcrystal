@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 f51289f150d3d0967bc068574426f9363e9b0ada (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 Route16Gate1F_MapScriptHeader:
 	def_scene_scripts
 
@@ -17,15 +15,61 @@ Route16Gate1F_MapScriptHeader:
 	warp_event  6, 12, ROUTE_16_GATE_2F, 1
 
 	def_coord_events
+	coord_event  4,  7, SCENE_ALWAYS, Route16Gate1FStopPlayer1Script
+	coord_event  4,  8, SCENE_ALWAYS, Route16Gate1FStopPlayer2Script
+	coord_event  4,  9, SCENE_ALWAYS, Route16Gate1FStopPlayer3Script
+	coord_event  4, 10, SCENE_ALWAYS, Route16Gate1FStopPlayer4Script
 
 	def_bg_events
 
 	def_object_events
-	object_event  4,  5, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route16Gate1FGuardNoPedestriansAllowedText, -1
+	object_event  4,  5, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route16Gate1FGuardScript, -1
 	object_event  4,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route16Gate1FGamblerText, -1
 
 	object_const_def
 	const ROUTE16GATE1F_GUARD
+
+Route16Gate1FGuardScript:
+	checkkeyitem BICYCLE
+	iftrue_jumptextfaceplayer Route16Gate1FGuardCyclingRoadExplanationText
+	jumptextfaceplayer Route16Gate1FGuardNoPedestriansAllowedText
+
+Route16Gate1FStopPlayer1Script:
+	checkkeyitem BICYCLE
+	iftrue DoNothingScript
+	showtext Route16Gate1FGuardWaitUpText
+	sjumpfwd Route16Gate1FGuardStopsPlayerScript
+
+Route16Gate1FStopPlayer2Script:
+	checkkeyitem BICYCLE
+	iftrue DoNothingScript
+	showtext Route16Gate1FGuardWaitUpText
+	applyonemovement PLAYER, step_up
+	sjumpfwd Route16Gate1FGuardStopsPlayerScript
+
+Route16Gate1FStopPlayer3Script:
+	checkkeyitem BICYCLE
+	iftrue DoNothingScript
+	showtext Route16Gate1FGuardWaitUpText
+	applymovement PLAYER, Route16Gate1FUp2Movement
+	sjumpfwd Route16Gate1FGuardStopsPlayerScript
+
+Route16Gate1FStopPlayer4Script:
+	checkkeyitem BICYCLE
+	iftrue DoNothingScript
+	showtext Route16Gate1FGuardWaitUpText
+	applymovement PLAYER, Route16Gate1FUp3Movement
+Route16Gate1FGuardStopsPlayerScript:
+	showtext Route16Gate1FGuardNoPedestriansAllowedText
+	applyonemovement PLAYER, step_right
+	end
+
+Route16Gate1FUp3Movement:
+	step_up
+Route16Gate1FUp2Movement:
+	step_up
+	step_up
+	step_end
 	const ROUTE16GATE1F_GAMBLER
 
 Route16Gate1FGuardNoPedestriansAllowedText:

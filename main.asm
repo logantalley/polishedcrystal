@@ -576,3 +576,9 @@ INCLUDE "engine/events/yellow/area2.asm"
 SECTION "Yellow Spinners", ROMX
 
 INCLUDE "engine/events/yellow/spinners.asm"
+
+SECTION "Yellow Area 4 Events", ROMX
+
+INCLUDE "engine/events/yellow/dex_signs.asm"
+INCLUDE "engine/events/yellow/card_key.asm"
+INCLUDE "engine/events/yellow/safari_zone.asm"

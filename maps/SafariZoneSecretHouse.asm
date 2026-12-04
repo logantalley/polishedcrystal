@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 1d0996f8893c25eb4118b8cab5cb26b44989a093 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 SafariZoneSecretHouse_MapScriptHeader:
 	def_scene_scripts
 
@@ -14,10 +12,20 @@ SafariZoneSecretHouse_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  3,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SafariZoneSecretHouseFishingGuruYouHaveWonText, -1
+	object_event  3,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SafariZoneSecretHouseFishingGuruScript, -1
 
 	object_const_def
 	const SAFARIZONESECRETHOUSE_FISHING_GURU
+
+SafariZoneSecretHouseFishingGuruScript:
+	checkevent EVENT_GOT_HM03
+	iftrue_jumptextfaceplayer SafariZoneSecretHouseFishingGuruHM03ExplanationText
+	faceplayer
+	opentext
+	writetext SafariZoneSecretHouseFishingGuruYouHaveWonText
+	verbosegivetmhm HM_SURF
+	setevent EVENT_GOT_HM03
+	endtext
 
 SafariZoneSecretHouseFishingGuruYouHaveWonText:
 	text "Ah! Finally!"
@@ -35,14 +43,6 @@ SafariZoneSecretHouseFishingGuruYouHaveWonText:
 	line "You have won!"
 	prompt
 
-SafariZoneSecretHouseFishingGuruReceivedHM03Text:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text "<PLAYER> received"
-	line "@"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
-
 SafariZoneSecretHouseFishingGuruHM03ExplanationText:
 	text "HM03 is Surf!"
 
@@ -57,11 +57,5 @@ SafariZoneSecretHouseFishingGuruHM03ExplanationText:
 
 	para "You're super lucky"
 	line "for winning this"
-	cont "fabulous prize!"
-	done
-
-SafariZoneSecretHouseFishingGuruHM03NoRoomText:
-	text "You don't have"
-	line "room for this"
 	cont "fabulous prize!"
 	done

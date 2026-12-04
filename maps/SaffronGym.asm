@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 975206911df502adf4355c70855a79a755011a65 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 SaffronGym_MapScriptHeader:
 	def_scene_scripts
 
@@ -42,10 +40,10 @@ SaffronGym_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  9, 15, BGEVENT_READ, SaffronGymHiddenGymStatuesScript
+	bg_event  9, 15, BGEVENT_UP, SaffronGymStatueScript
 
 	def_object_events
-	object_event  9,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronGymSabrinaScript, -1 ; trainer SABRINA, 1
+	object_event  9,  8, SPRITE_SABRINA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronGymSabrinaScript, -1
 	object_event 10,  1, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSaffronGymChanneler1, -1
 	object_event 17,  1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSaffronGymYoungster1, -1
 	object_event  3,  7, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSaffronGymChanneler2, -1
@@ -53,7 +51,7 @@ SaffronGym_MapScriptHeader:
 	object_event  3, 13, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSaffronGymChanneler3, -1
 	object_event 17, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSaffronGymYoungster3, -1
 	object_event  3,  1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSaffronGymYoungster4, -1
-	object_event 10, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronGymGuideChampInMakingText, -1
+	object_event 10, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronGymGymGuideScript, -1
 
 	object_const_def
 	const SAFFRONGYM_SABRINA
@@ -66,11 +64,42 @@ SaffronGym_MapScriptHeader:
 	const SAFFRONGYM_YOUNGSTER4
 	const SAFFRONGYM_GYM_GUIDE
 
-; yellow: SaffronGym_Script also calls: .LoadNames
-
 SaffronGymSabrinaScript:
-; TODO(yellow): scripted in Yellow (SaffronGymSabrinaText): checks EVENT_BEAT_SABRINA; checks EVENT_GOT_TM46; call SaffronGymSabrinaReceiveTM46Script; call DisableWaitingAfterTextDisplay; text .PostBattleAdviceText; text .Text; text .ReceivedMarshBadgeText; call SaveEndBattleTex…
-	jumptext SaffronGymSabrinaText
+	checkevent EVENT_BEAT_SABRINA
+	iftrue_jumptextfaceplayer SaffronGymSabrinaPostBattleAdviceText
+	showtextfaceplayer SaffronGymSabrinaText
+	winlosstext SaffronGymSabrinaReceivedMarshBadgeText, 0
+	loadtrainer SABRINA, 1
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_SABRINA
+	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_0
+	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_1
+	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_2
+	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_3
+	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_4
+	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_5
+	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_6
+	opentext
+	givebadge MARSHBADGE
+	writetext SaffronGymSabrinaMarshBadgeInfoText
+	promptbutton
+	verbosegivetmhm TM_DAZZLINGLEAM
+	setevent EVENT_GOT_TM46
+	jumpopenedtext SaffronGymSabrinaTMExplanationText
+
+SaffronGymGymGuideScript:
+	checkevent EVENT_BEAT_SABRINA
+	iftrue_jumptextfaceplayer SaffronGymGuideBeatSabrinaText
+	jumptextfaceplayer SaffronGymGuideChampInMakingText
+
+SaffronGymStatueScript:
+	gettrainername SABRINA, 1, STRING_BUFFER_4
+	checkevent EVENT_BEAT_SABRINA
+	iftruefwd .Beaten
+	jumpstd gymstatue1
+.Beaten:
+	jumpstd gymstatue2
 
 GenericTrainerSaffronGymChanneler1:
 	generictrainer CHANNELER, JUNE, EVENT_BEAT_SAFFRON_GYM_TRAINER_0, .SeenText, .BeatenText
@@ -223,10 +252,6 @@ GenericTrainerSaffronGymYoungster4:
 	text "Arrrgh!"
 	done
 
-SaffronGymHiddenGymStatuesScript:
-; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
-	end
-
 SaffronGymSabrinaText:
 	text "I had a vision of"
 	line "your arrival!"
@@ -301,23 +326,14 @@ SaffronGymSabrinaMarshBadgeInfoText:
 	line "this TM with you!"
 	done
 
-SaffronGymSabrinaReceivedTM46Text:
-	text "<PLAYER> received"
-	line "TM46!@"
-	text_end
+SaffronGymSabrinaTMExplanationText:
+	; Yellow: TM46 Psywave
+	text "That TM is"
+	line "Dazzling Gleam!"
 
-TM46ExplanationText:
-	text ""
-
-	para "TM46 is Psywave!"
-	line "It uses powerful"
-	cont "psychic waves to"
-	cont "inflict damage!"
-	done
-
-SaffronGymSabrinaTM46NoRoomText:
-	text "Your pack is full"
-	line "of other items!"
+	para "It uses a power-"
+	line "ful flash of light"
+	cont "to inflict damage!"
 	done
 
 SaffronGymGuideBeatSabrinaText:

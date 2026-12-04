@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 6eee7225a8cfd8a4edcbd0279b43e33539320b8f (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 SaffronPidgeyHouse_MapScriptHeader:
 	def_scene_scripts
 
