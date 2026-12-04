@@ -1156,7 +1156,7 @@ wTMHMPocketCursor::
 wPlayerState:: db
 
 wHallOfFameCount:: dw
-wTradeFlags:: flag_array PARTY_LENGTH
+wTradeFlags:: flag_array NUM_NPC_TRADES
 
 wMooMooBerries:: db
 

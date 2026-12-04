@@ -70,3 +70,44 @@ def test_link_receptionist_leads_upstairs(emu, const):
     target = emu.ids['POKECENTER_2F']
     assert mash(emu, n=16, until=lambda: emu.cur_map() == target), 'receptionist did not take the player to the 2F'
     assert not emu.crashes
+
+
+CUBONE, MACHOKE = 104, 67
+
+
+def test_ricky_trade(emu):
+    """Underground Path Route 5 entrance: Cubone for Machoke "Ricky"."""
+    emu.restore(emu.party)
+    emu.give_mon(CUBONE, 10)
+    assert emu['wPartyCount'] == 2
+    state = emu.snapshot()
+    enter(emu, 'UNDERGROUND_PATH_ROUTE_5', 2, 4, state=state)
+    emu.press('up', hold=2, after=12)
+    b, a = emu.sym['wPartyMon2Species']
+    mash(emu, n=4, after=60)  # intro, "would you trade", Yes -> party menu
+    emu.press('down', after=20)  # PC's party menu: pick Cubone
+    mash(emu, n=40, after=60, until=lambda: emu.m[b, a] == MACHOKE)
+    assert emu.m[b, a] == MACHOKE, 'no Machoke from the Ricky trade'
+    assert not emu.crashes
+
+
+def test_npc_trades_match_yellow():
+    """Every Yellow trade used by a map is in NPCTrades with Yellow's species and nickname."""
+    import re
+    from pathlib import Path
+    from emu import ROOT
+    yellow = Path('/home/user/pokeyellow/data/events/trades.asm')
+    if not yellow.exists():
+        pytest.skip('no pokeyellow checkout')
+    want = {nick.lower(): (give, get) for give, get, nick, use in re.findall(
+        r'npctrade (\w+),\s*(\w+),\s*\w+,\s*"(\w+)"\s*; (\w+)', yellow.read_text()) if use == 'used'}
+    pc = (ROOT / 'data/events/npc_trades.asm').read_text()
+    have = {nick.lower(): (wants, gives) for wants, gives, nick in re.findall(
+        r'dp (\w+), \w+\s*; wants\n\tdp (\w+), [\w |]+; gives\n\trawchar "(\w+)@', pc)}
+    assert set(want) <= set(have), f'missing trades: {set(want) - set(have)}'
+    for nick, pair in want.items():
+        pair = tuple(s.replace('MR_MIME', 'MR__MIME') for s in pair)
+        assert have[nick] == pair, f'{nick}: Yellow {pair}, PC {have[nick]}'
+    consts = re.findall(r'const (NPC_TRADE_\w+)', (ROOT / 'constants/npc_trade_constants.asm').read_text())
+    for c in consts:
+        assert re.search(rf'trade {c}\b', '\n'.join(p.read_text() for p in (ROOT / 'maps').glob('*.asm'))), f'{c} unused'
