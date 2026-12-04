@@ -34,7 +34,7 @@ ChampionsRoomPlayerEntersScene:
 	winlosstext RivalDefeatedText, RivalVictoryText
 	setlasttalked CHAMPIONSROOM_RIVAL
 	; Yellow: OPP_RIVAL3, party = wRivalStarter + 0
-	readmem wRivalStarter
+	special YellowGetRivalStarter ; area 1: wRivalStarter, unset counts as Jolteon
 	ifequalfwd RIVAL_STARTER_FLAREON, .Flareon
 	ifequalfwd RIVAL_STARTER_VAPOREON, .Vaporeon
 	loadtrainer BLUE_CHAMPION, CHAMPION_JOLTEON
