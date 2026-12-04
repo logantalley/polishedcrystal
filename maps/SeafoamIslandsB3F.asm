@@ -89,12 +89,12 @@ SeafoamIslandsB3FCurrentScene:
 	readmem wYCoord
 	ifnotequal 7, .done
 	readmem wXCoord
-	ifequal 18, .landed
+	ifequalfwd 18, .landed
 	ifnotequal 19, .done
 .landed:
 	readmem wPlayerState
-	ifequal PLAYER_SURF, .surfing
-	ifequal PLAYER_SURF_PIKA, .surfing
+	ifequalfwd PLAYER_SURF, .surfing
+	ifequalfwd PLAYER_SURF_PIKA, .surfing
 	callasm YellowForceSurf
 .surfing:
 	checkevent EVENT_SEAFOAM3_BOULDER1_DOWN_HOLE
@@ -108,11 +108,11 @@ SeafoamIslandsB3FCurrentScene:
 	readmem wXCoord
 	ifequalfwd 19, .right
 	applymovement PLAYER, .NearLeftBoulderMovement
-	sjump SeafoamIslandsB3FCurrentWarpLeftScript
+	sjumpfwd SeafoamIslandsB3FCurrentWarpLeftScript
 
 .right:
 	applymovement PLAYER, .NearRightBoulderMovement
-	sjump SeafoamIslandsB3FCurrentWarpLeftScript
+	sjumpfwd SeafoamIslandsB3FCurrentWarpLeftScript
 
 .NearLeftBoulderMovement:
 	step_down

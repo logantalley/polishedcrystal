@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 e67669c4fb746497a55a7c618d5aedc93ea67605 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 CinnabarIsland_MapScriptHeader:
 	def_scene_scripts
 
@@ -14,6 +12,7 @@ CinnabarIsland_MapScriptHeader:
 	warp_event 15, 11, CINNABAR_MART, 1
 
 	def_coord_events
+	coord_event 18,  4, SCENE_ALWAYS, CinnabarIslandGymDoorScript
 
 	def_bg_events
 	bg_event  9,  5, BGEVENT_JUMPTEXT, CinnabarIslandSignText
@@ -32,6 +31,8 @@ CinnabarIsland_MapScriptHeader:
 
 CinnabarIslandFlyPoint:
 	setflag ENGINE_FLYPOINT_CINNABAR
+	clearevent EVENT_MANSION_SWITCH_ON
+	clearevent EVENT_LAB_STILL_REVIVING_FOSSIL
 	endcallback
 
 CinnabarIslandGirlText:
@@ -71,3 +72,13 @@ CinnabarIslandDoorIsLockedText:
 	text "The door is"
 	line "locked..."
 	done
+
+CinnabarIslandGymDoorScript:
+; Yellow: the Gym is locked until the player has the Secret Key
+	checkkeyitem SECRET_KEY
+	iftruefwd .open
+	turnobject PLAYER, UP
+	showtext CinnabarIslandDoorIsLockedText
+	applyonemovement PLAYER, step_down
+.open:
+	end

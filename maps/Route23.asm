@@ -187,16 +187,16 @@ Route23Guard1Script:
 Route23EarthBadgeCheckScript:
 ; Yellow's Route23DefaultScript: stepping on row 35 until the check is passed
 	checkevent EVENT_PASSED_EARTHBADGE_CHECK
-	iftrue .done
+	iftruefwd .done
 .check:
 	getstring .BadgeName, STRING_BUFFER_3
 	checkflag ENGINE_EARTHBADGE
 	iftruefwd .have
-	sjump Route23NoBadgeScript
+	sjumpfwd Route23NoBadgeScript
 
 .have:
 	setevent EVENT_PASSED_EARTHBADGE_CHECK
-	sjump Route23HaveBadgeScript
+	sjumpfwd Route23HaveBadgeScript
 
 .done:
 	end
@@ -211,16 +211,16 @@ Route23Guard2Script:
 Route23VolcanoBadgeCheckScript:
 ; Yellow's Route23DefaultScript: stepping on row 56 until the check is passed
 	checkevent EVENT_PASSED_VOLCANOBADGE_CHECK
-	iftrue .done
+	iftruefwd .done
 .check:
 	getstring .BadgeName, STRING_BUFFER_3
 	checkflag ENGINE_VOLCANOBADGE
 	iftruefwd .have
-	sjump Route23NoBadgeScript
+	sjumpfwd Route23NoBadgeScript
 
 .have:
 	setevent EVENT_PASSED_VOLCANOBADGE_CHECK
-	sjump Route23HaveBadgeScript
+	sjumpfwd Route23HaveBadgeScript
 
 .done:
 	end
@@ -235,16 +235,16 @@ Route23Swimmer1Script:
 Route23MarshBadgeCheckScript:
 ; Yellow's Route23DefaultScript: stepping on row 85 until the check is passed
 	checkevent EVENT_PASSED_MARSHBADGE_CHECK
-	iftrue .done
+	iftruefwd .done
 .check:
 	getstring .BadgeName, STRING_BUFFER_3
 	checkflag ENGINE_MARSHBADGE
 	iftruefwd .have
-	sjump Route23NoBadgeScript
+	sjumpfwd Route23NoBadgeScript
 
 .have:
 	setevent EVENT_PASSED_MARSHBADGE_CHECK
-	sjump Route23HaveBadgeScript
+	sjumpfwd Route23HaveBadgeScript
 
 .done:
 	end
@@ -259,16 +259,16 @@ Route23Swimmer2Script:
 Route23SoulBadgeCheckScript:
 ; Yellow's Route23DefaultScript: stepping on row 96 until the check is passed
 	checkevent EVENT_PASSED_SOULBADGE_CHECK
-	iftrue .done
+	iftruefwd .done
 .check:
 	getstring .BadgeName, STRING_BUFFER_3
 	checkflag ENGINE_SOULBADGE
 	iftruefwd .have
-	sjump Route23NoBadgeScript
+	sjumpfwd Route23NoBadgeScript
 
 .have:
 	setevent EVENT_PASSED_SOULBADGE_CHECK
-	sjump Route23HaveBadgeScript
+	sjumpfwd Route23HaveBadgeScript
 
 .done:
 	end
@@ -283,16 +283,16 @@ Route23Guard3Script:
 Route23RainbowBadgeCheckScript:
 ; Yellow's Route23DefaultScript: stepping on row 105 until the check is passed
 	checkevent EVENT_PASSED_RAINBOWBADGE_CHECK
-	iftrue .done
+	iftruefwd .done
 .check:
 	getstring .BadgeName, STRING_BUFFER_3
 	checkflag ENGINE_RAINBOWBADGE
 	iftruefwd .have
-	sjump Route23NoBadgeScript
+	sjumpfwd Route23NoBadgeScript
 
 .have:
 	setevent EVENT_PASSED_RAINBOWBADGE_CHECK
-	sjump Route23HaveBadgeScript
+	sjumpfwd Route23HaveBadgeScript
 
 .done:
 	end
@@ -307,16 +307,16 @@ Route23Guard4Script:
 Route23ThunderBadgeCheckScript:
 ; Yellow's Route23DefaultScript: stepping on row 119 until the check is passed
 	checkevent EVENT_PASSED_THUNDERBADGE_CHECK
-	iftrue .done
+	iftruefwd .done
 .check:
 	getstring .BadgeName, STRING_BUFFER_3
 	checkflag ENGINE_THUNDERBADGE
 	iftruefwd .have
-	sjump Route23NoBadgeScript
+	sjumpfwd Route23NoBadgeScript
 
 .have:
 	setevent EVENT_PASSED_THUNDERBADGE_CHECK
-	sjump Route23HaveBadgeScript
+	sjumpfwd Route23HaveBadgeScript
 
 .done:
 	end
@@ -331,16 +331,16 @@ Route23Guard5Script:
 Route23CascadeBadgeCheckScript:
 ; Yellow's Route23DefaultScript: stepping on row 136 until the check is passed
 	checkevent EVENT_PASSED_CASCADEBADGE_CHECK
-	iftrue .done
+	iftruefwd .done
 .check:
 	getstring .BadgeName, STRING_BUFFER_3
 	checkflag ENGINE_CASCADEBADGE
 	iftruefwd .have
-	sjump Route23NoBadgeScript
+	sjumpfwd Route23NoBadgeScript
 
 .have:
 	setevent EVENT_PASSED_CASCADEBADGE_CHECK
-	sjump Route23HaveBadgeScript
+	sjumpfwd Route23HaveBadgeScript
 
 .done:
 	end
