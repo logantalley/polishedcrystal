@@ -1865,8 +1865,8 @@
 	const_skip ; was EVENT_LAKE_OF_RAGE_LANCE
 	const_skip ; was EVENT_MAHOGANY_MART_LANCE_AND_DRAGONITE
 	const EVENT_GOT_LAPRAS
-	const_skip ; was EVENT_TEAM_ROCKET_BASE_B3F_LANCE_PASSWORDS
-	const_skip ; was EVENT_DRAGONS_DEN_CLAIR
+	const EVENT_PIKACHU_OUT_OF_BALL ; pikachu: the starter follows the player
+	const EVENT_PIKACHU_HIDDEN ; pikachu: scripts hide the follower for a scene
 	const_skip ; was EVENT_TEAM_ROCKET_BASE_SECURITY_GRUNTS
 	const_skip ; was EVENT_TEAM_ROCKET_BASE_POPULATION
 	const_skip ; was EVENT_TEAM_ROCKET_BASE_B3F_PETREL

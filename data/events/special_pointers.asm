@@ -133,3 +133,11 @@ SpecialsPointers::
 
 ; Yellow
 	add_special YellowSpinnerArrow
+
+; Yellow: Pikachu
+	add_special PikachuFollowerAppear
+	add_special PikachuFollowerHide
+	add_special CheckPikachuFollowing
+	add_special CheckPikachuHappiness
+	add_special PikachuGetEmotion
+	add_special PikachuShowEmotion

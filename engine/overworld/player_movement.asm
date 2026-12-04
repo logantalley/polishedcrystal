@@ -741,6 +741,18 @@ endc
 ; Find an object struct with coordinates equal to d,e
 	farcall IsNPCAtCoord ; returns carry if there is an NPC at the coord
 	ret nc
+; yellow: the player may walk onto the Pikachu follower (they swap places)
+	ld hl, OBJECT_MAP_OBJECT_INDEX
+	add hl, bc
+	ld a, [hl]
+	cp PIKACHU_FOLLOWER_MAPOBJ
+	jr nz, .not_pikachu
+	ld a, [wPikachuFollowFlags]
+	bit PIKAFOLLOW_ACTIVE_F, a
+	jr z, .not_pikachu
+	and a
+	ret
+.not_pikachu
 ; There is an object in front, so return carry, but update if it's a Strength boulder
 	ld hl, wOWState
 	bit OWSTATE_STRENGTH, [hl]

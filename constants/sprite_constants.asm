@@ -221,6 +221,7 @@
 	const SPRITE_CAMPFIRE ; d9
 	const SPRITE_CABLE_CAR ; da
 	const SPRITE_LILYPAD ; db
+	const SPRITE_PIKACHU ; dc (Yellow's follower)
 DEF NUM_OVERWORLD_SPRITES EQU const_value - 1
 
 ; special GetMonSprite values (see engine/overworld/overworld.asm)

@@ -100,6 +100,7 @@ MapSetupScript_Connection:
 	mapsetup DecompressMetatiles
 	mapsetup DisableDynPalUpdates
 	mapsetup LoadMapObjects_Connection
+	mapsetup PikachuFollowerConnection
 	mapsetup FadeToMapMusic
 	mapsetup LoadMapPalettes
 	mapsetup ClearSavedObjPals

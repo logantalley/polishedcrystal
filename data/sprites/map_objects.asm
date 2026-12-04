@@ -474,4 +474,12 @@ SpriteMovementData::
 	db LOW_PRIORITY ; flags2
 	db BG_ALIGNED ; palette flags
 
+; SPRITEMOVEDATA_PIKACHU
+	db SPRITEMOVEFN_PIKACHU ; movement function
+	db DOWN ; facing
+	db OBJECT_ACTION_STAND ; action
+	db WONT_DELETE ; flags1
+	db 0 ; flags2
+	db 0 ; palette flags
+
 	assert_table_length NUM_SPRITEMOVEDATA

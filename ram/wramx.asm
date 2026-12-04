@@ -1049,7 +1049,12 @@ wMap{d:n}Object:: map_object wMap{d:n}
 endr
 wMapObjectsEnd::
 
-	ds 21 ; unused
+; Yellow's Pikachu (docs/yellow/pikachu.md); was 21 unused bytes, so old saves read 0
+wPikachuMood:: db ; 0 = never set (read as PIKACHU_MOOD_NEUTRAL)
+wPikachuFollowFlags:: db
+wPikachuQueueLength:: db
+wPikachuQueue:: ds PIKACHU_QUEUE_LENGTH
+	ds 21 - 3 - PIKACHU_QUEUE_LENGTH ; unused
 
 wObjectMasks:: ds NUM_OBJECTS
 

@@ -178,6 +178,7 @@ DEF MAPOBJECT_SCREEN_HEIGHT EQU (SCREEN_HEIGHT / 2) + 2
 	const SPRITEMOVEDATA_PAGODA_RIGHT         ; 38
 	const SPRITEMOVEDATA_RADIO_DISH           ; 39
 	const SPRITEMOVEDATA_LILYPAD              ; 3a
+	const SPRITEMOVEDATA_PIKACHU              ; 3b
 DEF NUM_SPRITEMOVEDATA EQU const_value
 
 ; StepFunction_FromMovement.Pointers indexes (see engine/overworld/map_objects.asm)
@@ -214,6 +215,7 @@ DEF NUM_SPRITEMOVEDATA EQU const_value
 	const SPRITEMOVEFN_TINY_WINDOWS          ; 1d
 	const SPRITEMOVEFN_BIG_HO_OH             ; 1e
 	const SPRITEMOVEFN_BIG_LUGIA             ; 1f
+	const SPRITEMOVEFN_PIKACHU               ; 20
 DEF NUM_SPRITEMOVEFN EQU const_value
 
 ; _HandleStepType.StepTypesJumptable indexes (see engine/overworld/map_objects.asm)
