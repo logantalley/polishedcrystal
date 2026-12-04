@@ -1,25 +1,108 @@
-; yellow-import: generated sha1 8560dc7ab9a1d0dedce061d7c297139d92db5ddc (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 PokemonTower2F_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_POKEMONTOWER2F_RIVAL
+	scene_const SCENE_POKEMONTOWER2F_NOOP
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, PokemonTower2FRivalCallback
 
 	def_warp_events
 	warp_event  3,  9, POKEMON_TOWER_3F, 1
 	warp_event 18,  9, POKEMON_TOWER_1F, 3
 
 	def_coord_events
+	coord_event 15,  5, SCENE_POKEMONTOWER2F_RIVAL, PokemonTower2FRivalOnLeftScript
+	coord_event 14,  6, SCENE_POKEMONTOWER2F_RIVAL, PokemonTower2FRivalAboveScript
 
 	def_bg_events
 
 	def_object_events
-	object_event 14,  5, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonTower2FRivalWhatBringsYouHereText, EVENT_TOGGLE_POKEMON_TOWER_2F_RIVAL
+	object_event 14,  5, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonTower2FRivalTalkScript, EVENT_TOGGLE_POKEMON_TOWER_2F_RIVAL
 	object_event  3,  7, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonTower2FChannelerText, -1
 
 	object_const_def
 	const POKEMONTOWER2F_RIVAL
 	const POKEMONTOWER2F_CHANNELER
+
+PokemonTower2FRivalCallback:
+	checkevent EVENT_BEAT_POKEMON_TOWER_RIVAL
+	iffalsefwd .done
+	setscene SCENE_POKEMONTOWER2F_NOOP
+.done
+	endcallback
+
+PokemonTower2FRivalTalkScript:
+	checkevent EVENT_BEAT_POKEMON_TOWER_RIVAL
+	iftrue_jumptextfaceplayer PokemonTower2FRivalHowsYourDexText
+	faceplayer
+	sjumpfwd PokemonTower2FRivalBattleScript
+
+PokemonTower2FRivalOnLeftScript:
+	setevent EVENT_POKEMON_TOWER_RIVAL_ON_LEFT
+	turnobject PLAYER, LEFT
+	turnobject POKEMONTOWER2F_RIVAL, RIGHT
+	sjumpfwd PokemonTower2FRivalBattleScript
+
+PokemonTower2FRivalAboveScript:
+	clearevent EVENT_POKEMON_TOWER_RIVAL_ON_LEFT
+	turnobject PLAYER, UP
+	turnobject POKEMONTOWER2F_RIVAL, DOWN
+PokemonTower2FRivalBattleScript:
+	playmusic MUSIC_LOOK_RIVAL_RBY
+	showtext PokemonTower2FRivalWhatBringsYouHereText
+	winlosstext PokemonTower2FRivalDefeatedText, PokemonTower2FRivalVictoryText
+	; Yellow: trainer number 1 + wRivalStarter
+	readmem wRivalStarter
+	ifequalfwd 2, .flareon
+	ifequalfwd 3, .vaporeon
+	loadtrainer BLUE_RIVAL2, RIVAL2_TOWER_JOLTEON
+	sjumpfwd .battle
+.flareon
+	loadtrainer BLUE_RIVAL2, RIVAL2_TOWER_FLAREON
+	sjumpfwd .battle
+.vaporeon
+	loadtrainer BLUE_RIVAL2, RIVAL2_TOWER_VAPOREON
+.battle
+	startbattle
+	dontrestartmapmusic
+	reloadmapafterbattle
+	setevent EVENT_BEAT_POKEMON_TOWER_RIVAL
+	setscene SCENE_POKEMONTOWER2F_NOOP
+	showtext PokemonTower2FRivalHowsYourDexText
+	playmusic MUSIC_LOOK_RIVAL_ALT_START_RBY
+	checkevent EVENT_POKEMON_TOWER_RIVAL_ON_LEFT
+	iftruefwd .rival_on_left
+	; TODO(pikachu): Yellow moves Pikachu out of the way here
+	applymovement POKEMONTOWER2F_RIVAL, PokemonTower2FRivalRightThenDownMovement
+	sjumpfwd .exited
+.rival_on_left
+	applymovement POKEMONTOWER2F_RIVAL, PokemonTower2FRivalDownThenRightMovement
+.exited
+	disappear POKEMONTOWER2F_RIVAL
+	playmapmusic
+	end
+
+PokemonTower2FRivalRightThenDownMovement:
+	step_right
+	step_down
+	step_down
+	step_right
+	step_down
+	step_down
+	step_right
+	step_right
+	step_end
+
+PokemonTower2FRivalDownThenRightMovement:
+	step_down
+	step_down
+	step_right
+	step_right
+	step_right
+	step_right
+	step_down
+	step_down
+	step_end
 
 PokemonTower2FRivalWhatBringsYouHereText:
 	text "<RIVAL>: Hey,"
@@ -49,7 +132,7 @@ PokemonTower2FRivalDefeatedText:
 
 	para "I took it easy on"
 	line "you too!"
-	prompt
+	done
 
 PokemonTower2FRivalVictoryText:
 	text "<RIVAL>: Well,"
@@ -58,7 +141,7 @@ PokemonTower2FRivalVictoryText:
 
 	para "Toughen them up a"
 	line "bit more!"
-	prompt
+	done
 
 PokemonTower2FRivalHowsYourDexText:
 	text "How's your #Dex"

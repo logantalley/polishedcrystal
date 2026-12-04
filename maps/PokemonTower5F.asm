@@ -1,7 +1,7 @@
-; yellow-import: generated sha1 0ccf2fc98953a534b62b8a5a8a6201eae7b52241 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 PokemonTower5F_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_POKEMONTOWER5F_DEFAULT
+	scene_const SCENE_POKEMONTOWER5F_IN_PURIFIED_ZONE
 
 	def_callbacks
 
@@ -10,6 +10,22 @@ PokemonTower5F_MapScriptHeader:
 	warp_event 18,  9, POKEMON_TOWER_6F, 1
 
 	def_coord_events
+	coord_event 10,  8, SCENE_POKEMONTOWER5F_DEFAULT, PokemonTower5FPurifiedZoneScript
+	coord_event 11,  8, SCENE_POKEMONTOWER5F_DEFAULT, PokemonTower5FPurifiedZoneScript
+	coord_event 10,  9, SCENE_POKEMONTOWER5F_DEFAULT, PokemonTower5FPurifiedZoneScript
+	coord_event 11,  9, SCENE_POKEMONTOWER5F_DEFAULT, PokemonTower5FPurifiedZoneScript
+	coord_event  9,  7, SCENE_POKEMONTOWER5F_IN_PURIFIED_ZONE, PokemonTower5FLeftPurifiedZoneScript
+	coord_event 10,  7, SCENE_POKEMONTOWER5F_IN_PURIFIED_ZONE, PokemonTower5FLeftPurifiedZoneScript
+	coord_event 11,  7, SCENE_POKEMONTOWER5F_IN_PURIFIED_ZONE, PokemonTower5FLeftPurifiedZoneScript
+	coord_event 12,  7, SCENE_POKEMONTOWER5F_IN_PURIFIED_ZONE, PokemonTower5FLeftPurifiedZoneScript
+	coord_event  9,  8, SCENE_POKEMONTOWER5F_IN_PURIFIED_ZONE, PokemonTower5FLeftPurifiedZoneScript
+	coord_event 12,  8, SCENE_POKEMONTOWER5F_IN_PURIFIED_ZONE, PokemonTower5FLeftPurifiedZoneScript
+	coord_event  9,  9, SCENE_POKEMONTOWER5F_IN_PURIFIED_ZONE, PokemonTower5FLeftPurifiedZoneScript
+	coord_event 12,  9, SCENE_POKEMONTOWER5F_IN_PURIFIED_ZONE, PokemonTower5FLeftPurifiedZoneScript
+	coord_event  9, 10, SCENE_POKEMONTOWER5F_IN_PURIFIED_ZONE, PokemonTower5FLeftPurifiedZoneScript
+	coord_event 10, 10, SCENE_POKEMONTOWER5F_IN_PURIFIED_ZONE, PokemonTower5FLeftPurifiedZoneScript
+	coord_event 11, 10, SCENE_POKEMONTOWER5F_IN_PURIFIED_ZONE, PokemonTower5FLeftPurifiedZoneScript
+	coord_event 12, 10, SCENE_POKEMONTOWER5F_IN_PURIFIED_ZONE, PokemonTower5FLeftPurifiedZoneScript
 
 	def_bg_events
 	bg_event  4, 12, BGEVENT_ITEM + ELIXIR, EVENT_POKEMON_TOWER_5F_HIDDEN_ELIXIR
@@ -102,6 +118,14 @@ PokemonTower5FChanneler1Text:
 	para "You can rest here!"
 	done
 
+PokemonTower5FPurifiedZoneScript:
+	; Yellow also blocks trainer battles while inside the zone
+	setscene SCENE_POKEMONTOWER5F_IN_PURIFIED_ZONE
+	special HealParty
+	special FadeOutPalettes
+	special FadeInPalettes
+	jumpthistext
+
 PokemonTower5FPurifiedZoneText:
 	text "Entered purified,"
 	line "protected zone!"
@@ -109,3 +133,7 @@ PokemonTower5FPurifiedZoneText:
 	para "<PLAYER>'s #mon"
 	line "are fully healed!"
 	done
+
+PokemonTower5FLeftPurifiedZoneScript:
+	setscene SCENE_POKEMONTOWER5F_DEFAULT
+	end
