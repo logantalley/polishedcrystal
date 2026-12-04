@@ -1,9 +1,9 @@
-; yellow-import: generated sha1 0013689b2848286b71fb22a5867888cb98951f4c (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 20 item(s); see utils/yellow/README.md
 VermilionGym_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, VermilionGymTrashCansCallback
+	callback MAPCALLBACK_TILES, VermilionGymDoorCallback
 
 	def_warp_events
 	warp_event  4, 17, VERMILION_CITY, 4
@@ -12,31 +12,31 @@ VermilionGym_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  3, 14, BGEVENT_READ, VermilionGymHiddenGymStatuesScript
-	bg_event  6, 14, BGEVENT_READ, VermilionGymHiddenGymStatues_2Script
+	bg_event  3, 14, BGEVENT_READ, VermilionGymStatue
+	bg_event  6, 14, BGEVENT_READ, VermilionGymStatue
 	bg_event  6,  1, BGEVENT_JUMPSTD, trashcan
-	bg_event  1,  7, BGEVENT_READ, VermilionGymHiddenGymTrashScriptScript
-	bg_event  1,  9, BGEVENT_READ, VermilionGymHiddenGymTrashScript_2Script
-	bg_event  1, 11, BGEVENT_READ, VermilionGymHiddenGymTrashScript_3Script
-	bg_event  3,  7, BGEVENT_READ, VermilionGymHiddenGymTrashScript_4Script
-	bg_event  3,  9, BGEVENT_READ, VermilionGymHiddenGymTrashScript_5Script
-	bg_event  3, 11, BGEVENT_READ, VermilionGymHiddenGymTrashScript_6Script
-	bg_event  5,  7, BGEVENT_READ, VermilionGymHiddenGymTrashScript_7Script
-	bg_event  5,  9, BGEVENT_READ, VermilionGymHiddenGymTrashScript_8Script
-	bg_event  5, 11, BGEVENT_READ, VermilionGymHiddenGymTrashScript_9Script
-	bg_event  7,  7, BGEVENT_READ, VermilionGymHiddenGymTrashScript_10Script
-	bg_event  7,  9, BGEVENT_READ, VermilionGymHiddenGymTrashScript_11Script
-	bg_event  7, 11, BGEVENT_READ, VermilionGymHiddenGymTrashScript_12Script
-	bg_event  9,  7, BGEVENT_READ, VermilionGymHiddenGymTrashScript_13Script
-	bg_event  9,  9, BGEVENT_READ, VermilionGymHiddenGymTrashScript_14Script
-	bg_event  9, 11, BGEVENT_READ, VermilionGymHiddenGymTrashScript_15Script
+	bg_event  1,  7, BGEVENT_READ, VermilionGymTrashCan0
+	bg_event  1,  9, BGEVENT_READ, VermilionGymTrashCan1
+	bg_event  1, 11, BGEVENT_READ, VermilionGymTrashCan2
+	bg_event  3,  7, BGEVENT_READ, VermilionGymTrashCan3
+	bg_event  3,  9, BGEVENT_READ, VermilionGymTrashCan4
+	bg_event  3, 11, BGEVENT_READ, VermilionGymTrashCan5
+	bg_event  5,  7, BGEVENT_READ, VermilionGymTrashCan6
+	bg_event  5,  9, BGEVENT_READ, VermilionGymTrashCan7
+	bg_event  5, 11, BGEVENT_READ, VermilionGymTrashCan8
+	bg_event  7,  7, BGEVENT_READ, VermilionGymTrashCan9
+	bg_event  7,  9, BGEVENT_READ, VermilionGymTrashCan10
+	bg_event  7, 11, BGEVENT_READ, VermilionGymTrashCan11
+	bg_event  9,  7, BGEVENT_READ, VermilionGymTrashCan12
+	bg_event  9,  9, BGEVENT_READ, VermilionGymTrashCan13
+	bg_event  9, 11, BGEVENT_READ, VermilionGymTrashCan14
 
 	def_object_events
 	object_event  5,  1, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionGymLTSurgeScript, -1 ; trainer LT_SURGE, 1
 	object_event  9,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerVermilionGymGentleman, -1
 	object_event  3,  8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerVermilionGymSuperNerd, -1
 	object_event  0, 10, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerVermilionGymSailor, -1
-	object_event  4, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionGymGymGuideChampInMakingText, -1
+	object_event  4, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionGymGymGuideScript, -1
 
 	object_const_def
 	const VERMILIONGYM_LT_SURGE
@@ -45,11 +45,197 @@ VermilionGym_MapScriptHeader:
 	const VERMILIONGYM_SAILOR
 	const VERMILIONGYM_GYM_GUIDE
 
-; yellow: VermilionGym_Script also calls: .LoadNames, VermilionGymSetDoorTile
+VermilionGymTrashCansCallback:
+; Yellow samples the first can when Vermilion City loads; the cans live in
+; WRAM, so sample on entering the gym and start the locks over.
+	checkevent EVENT_2ND_LOCK_OPENED
+	iftruefwd .done
+	clearevent EVENT_1ST_LOCK_OPENED
+	callasm VermilionGymSampleFirstTrashCan
+.done
+	endcallback
+
+VermilionGymDoorCallback:
+	checkevent EVENT_2ND_LOCK_OPENED
+	iftruefwd .open
+	changeblock 4, 4, $24 ; double door
+.open
+	endcallback
 
 VermilionGymLTSurgeScript:
-; TODO(yellow): scripted in Yellow (VermilionGymLTSurgeText): checks EVENT_BEAT_LT_SURGE; checks EVENT_GOT_TM24; call VermilionGymLTSurgeReceiveTM24Script; call DisableWaitingAfterTextDisplay; text .PostBattleAdviceText; text .PreBattleText; text VermilionGymLTSurgeReceivedThunder…
-	jumptext VermilionGymLTSurgePreBattleText
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_LT_SURGE
+	iftruefwd .FightDone
+	writetext VermilionGymLTSurgePreBattleText
+	waitbutton
+	closetext
+	winlosstext VermilionGymLTSurgeReceivedThunderBadgeText, 0
+	loadtrainer LT_SURGE, 1
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_LT_SURGE
+	setevent EVENT_BEAT_VERMILION_GYM_TRAINER_0
+	setevent EVENT_BEAT_VERMILION_GYM_TRAINER_1
+	setevent EVENT_BEAT_VERMILION_GYM_TRAINER_2
+	opentext
+	givebadge THUNDERBADGE
+.FightDone:
+	checkevent EVENT_GOT_TM24
+	iftrue_jumpopenedtext VermilionGymLTSurgePostBattleAdviceText
+	writetext VermilionGymLTSurgeThunderBadgeInfoText
+	promptbutton
+	verbosegivetmhm TM_THUNDERBOLT
+	setevent EVENT_GOT_TM24
+	jumpopenedtext TM24ExplanationText
+
+VermilionGymGymGuideScript:
+	checkevent EVENT_BEAT_LT_SURGE
+	iftrue_jumptextfaceplayer VermilionGymGymGuideBeatLTSurgeText
+	jumptextfaceplayer VermilionGymGymGuideChampInMakingText
+
+VermilionGymStatue:
+	gettrainername LT_SURGE, 1, STRING_BUFFER_4
+	checkflag ENGINE_THUNDERBADGE
+	iftruefwd .Beaten
+	jumpstd gymstatue1
+.Beaten:
+	jumpstd gymstatue2
+
+VermilionGymTrashCan0:
+	setval 0
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan1:
+	setval 1
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan2:
+	setval 2
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan3:
+	setval 3
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan4:
+	setval 4
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan5:
+	setval 5
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan6:
+	setval 6
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan7:
+	setval 7
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan8:
+	setval 8
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan9:
+	setval 9
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan10:
+	setval 10
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan11:
+	setval 11
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan12:
+	setval 12
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan13:
+	setval 13
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan14:
+	setval 14
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCanScript:
+	callasm VermilionGymCheckTrashCan
+	ifequalfwd 1, .FirstLock
+	ifequalfwd 2, .SecondLock
+	ifequalfwd 3, .Reset
+	jumptext VermilionGymTrashText
+
+.FirstLock:
+	opentext
+	writetext VermilionGymFoundSwitchText
+	playsound SFX_PUSH_BUTTON
+	waitsfx
+	writetext VermilionGymFirstLockText
+	waitendtext
+
+.SecondLock:
+	opentext
+	writetext VermilionGymFoundSwitchText2
+	playsound SFX_PUSH_BUTTON
+	waitsfx
+	writetext VermilionGymSecondLockText
+	waitbutton
+	closetext
+	playsound SFX_ENTER_DOOR
+	changeblock 4, 4, $05
+	refreshmap
+	waitsfx
+	end
+
+.Reset:
+	opentext
+	writetext VermilionGymTrashFailText
+	playsound SFX_WRONG
+	waitsfx
+	waitendtext
+
+VermilionGymTrashText:
+	text "Nope, there's"
+	line "only trash here."
+	done
+
+VermilionGymFoundSwitchText:
+	text "Hey! There's a"
+	line "switch under the"
+	cont "trash!"
+	cont "Turn it on!"
+	done
+
+VermilionGymFirstLockText:
+	text "The 1st electric"
+	line "lock opened!"
+	done
+
+VermilionGymFoundSwitchText2:
+	text "Hey! There's"
+	line "another switch"
+	cont "under the trash!"
+	cont "Turn it on!"
+	done
+
+VermilionGymSecondLockText:
+	text "The 2nd electric"
+	line "lock opened!"
+
+	para "The motorized door"
+	line "opened!"
+	done
+
+VermilionGymTrashFailText:
+	text "Nope! There's"
+	line "only trash here."
+	cont "Hey! The electric"
+	cont "locks were reset!"
+	done
 
 GenericTrainerVermilionGymGentleman:
 	generictrainer GENTLEMAN, GREGORY, EVENT_BEAT_VERMILION_GYM_TRAINER_0, .SeenText, .BeatenText
@@ -114,74 +300,6 @@ GenericTrainerVermilionGymSailor:
 	text "Wow!"
 	line "Surprised me!"
 	done
-
-VermilionGymHiddenGymStatuesScript:
-; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
-	end
-
-VermilionGymHiddenGymStatues_2Script:
-; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
-	end
-
-VermilionGymHiddenGymTrashScriptScript:
-; TODO(yellow): hidden event GymTrashScript, 0
-	end
-
-VermilionGymHiddenGymTrashScript_2Script:
-; TODO(yellow): hidden event GymTrashScript, 1
-	end
-
-VermilionGymHiddenGymTrashScript_3Script:
-; TODO(yellow): hidden event GymTrashScript, 2
-	end
-
-VermilionGymHiddenGymTrashScript_4Script:
-; TODO(yellow): hidden event GymTrashScript, 3
-	end
-
-VermilionGymHiddenGymTrashScript_5Script:
-; TODO(yellow): hidden event GymTrashScript, 4
-	end
-
-VermilionGymHiddenGymTrashScript_6Script:
-; TODO(yellow): hidden event GymTrashScript, 5
-	end
-
-VermilionGymHiddenGymTrashScript_7Script:
-; TODO(yellow): hidden event GymTrashScript, 6
-	end
-
-VermilionGymHiddenGymTrashScript_8Script:
-; TODO(yellow): hidden event GymTrashScript, 7
-	end
-
-VermilionGymHiddenGymTrashScript_9Script:
-; TODO(yellow): hidden event GymTrashScript, 8
-	end
-
-VermilionGymHiddenGymTrashScript_10Script:
-; TODO(yellow): hidden event GymTrashScript, 9
-	end
-
-VermilionGymHiddenGymTrashScript_11Script:
-; TODO(yellow): hidden event GymTrashScript, 10
-	end
-
-VermilionGymHiddenGymTrashScript_12Script:
-; TODO(yellow): hidden event GymTrashScript, 11
-	end
-
-VermilionGymHiddenGymTrashScript_13Script:
-; TODO(yellow): hidden event GymTrashScript, 12
-	end
-
-VermilionGymHiddenGymTrashScript_14Script:
-; TODO(yellow): hidden event GymTrashScript, 13
-	end
-
-VermilionGymHiddenGymTrashScript_15Script:
-; TODO(yellow): hidden event GymTrashScript, 14
-	end
 
 VermilionGymLTSurgePreBattleText:
 	text "Ten-hut! Welcome"
@@ -256,27 +374,12 @@ VermilionGymLTSurgeThunderBadgeInfoText:
 	line "kid! Take this!"
 	done
 
-VermilionGymLTSurgeReceivedTM24Text:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text "<PLAYER> received "
-	line "@"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
-
 TM24ExplanationText:
-	text ""
-
-	para "TM24 contains"
+	text "TM24 contains"
 	line "Thunderbolt!"
 
 	para "Teach it to an"
 	line "electric #mon!"
-	done
-
-VermilionGymLTSurgeTM24NoRoomText:
-	text "Yo kid, make room"
-	line "in your pack!"
 	done
 
 VermilionGymLTSurgeReceivedThunderBadgeText:
@@ -287,7 +390,7 @@ VermilionGymLTSurgeReceivedThunderBadgeText:
 
 	para "Fine then, take"
 	line "the Thunderbadge!"
-	prompt
+	done
 
 VermilionGymGymGuideBeatLTSurgeText:
 	text "Whew! That match"
