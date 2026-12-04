@@ -1,0 +1,62 @@
+"""Wave-4 map/data fix-ups (cut trees, link receptionists, trades, ...), headless."""
+
+import pytest
+
+from emu import Emu, map_ids
+from test_yellow_maps import PIKACHU, enter, event_index, event_set
+
+CUT = 0x0f
+
+
+@pytest.fixture(scope='module')
+def emu():
+    e = Emu()
+    ids = map_ids()
+    assert e.boot_to_overworld(ids['REDS_HOUSE_2F']), f'never reached REDS_HOUSE_2F; on {e.cur_map()}'
+    e.ids = ids
+    e.home = e.snapshot()
+    e.give_mon(PIKACHU, 30)
+    assert e['wPartyCount'] == 1
+    e.party = e.snapshot()
+    e['wPartyMon1Moves'] = CUT
+    e['wKantoBadges'] = 0xff
+    e.cutter = e.snapshot()
+    yield e
+    e.close()
+
+
+def set_event(e, flag, value=True):
+    i = event_index(flag)
+    b, a = e.sym['wEventFlags']
+    v = e.m[b, a + i // 8]
+    bit = 1 << (i % 8)
+    e.m[b, a + i // 8] = (v | bit) if value else (v & ~bit)
+
+
+def mash(e, button='a', n=12, after=40, until=None):
+    for _ in range(n):
+        e.press(button, hold=6, after=after)
+        if until and until():
+            return True
+    return bool(until and until())
+
+
+def cut_and_walk(e, const, x, y, direction, state):
+    """Stand at (x, y), face the tree, answer the Cut prompt, step onto it."""
+    enter(e, const, x, y, state=state)
+    e.press(direction, hold=2, after=12)
+    assert e.xy() == (x, y)
+    mash(e)
+    e.walk(direction, 1)
+    assert not e.crashes
+    return e.xy()
+
+
+@pytest.mark.parametrize('const,x,y,tree', [
+    ('ROUTE_9', 5, 9, (5, 8)),
+    ('CELADON_GYM', 2, 5, (2, 4)),
+    ('ROUTE_2', 5, 11, (5, 10)),
+])
+def test_cut_tree(emu, const, x, y, tree):
+    assert cut_and_walk(emu, const, x, y, 'up', emu.party) == (x, y), 'tree did not block without Cut'
+    assert cut_and_walk(emu, const, x, y, 'up', emu.cutter) == tree, 'tree was not cut'
