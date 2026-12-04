@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 9e31f6be5dad36e8288f0d851612715ff4bc6918 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 4 item(s); see utils/yellow/README.md
 CeladonMansion1F_MapScriptHeader:
 	def_scene_scripts
 
@@ -19,9 +17,9 @@ CeladonMansion1F_MapScriptHeader:
 
 	def_object_events
 	pokemon_event  0,  5, MEOWTH, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_YELLOW, CeladonMansion1FMeowthText, -1
-	object_event  1,  5, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMansion1FGrannyTodoText, -1
+	object_event  1,  5, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMansion1Text2, -1
 	pokemon_event  1,  8, CLEFAIRY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, CeladonMansion1FClefairyText, -1
-	pokemon_event  4,  4, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, CeladonMansion1FNidoranFText, -1
+	pokemon_event  4,  4, NIDORAN_F, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, CeladonMansion1FNidoranFText, -1
 
 	object_const_def
 	const CELADONMANSION1F_MEOWTH
@@ -32,11 +30,6 @@ CeladonMansion1F_MapScriptHeader:
 CeladonMansion1FMeowthText:
 	text "Meowth: Meow!@"
 	text_end
-
-CeladonMansion1FGrannyTodoText:
-	; TODO(yellow): placeholder; farcall CeladonMansion1FPrintGrannyText; callfar PlayPikachuSoundClip; callfar IsStarterPikachuAliveInOurParty; call GetPikachuHappinessText
-	text "…"
-	done
 
 CeladonMansion1FClefairyText:
 	text "Clefairy: Pi"
@@ -53,6 +46,8 @@ CeladonMansion1FManagersSuiteSignText:
 	line "Manager's Suite"
 	done
 
+; TODO(pikachu): with Pikachu in the party Yellow adds CeladonMansion1Text6
+; and a happiness comment (Text7-Text12)
 CeladonMansion1Text2:
 	text "My dear #mon"
 	line "keep me company."
