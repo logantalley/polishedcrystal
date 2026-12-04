@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 001e86d076b1f80617404ec98648ab5be219e9ca (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 CeladonDiner_MapScriptHeader:
 	def_scene_scripts
 
@@ -18,7 +16,7 @@ CeladonDiner_MapScriptHeader:
 	object_event  7,  2, SPRITE_MATRON, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonDinerMiddleAgedWomanText, -1
 	object_event  1,  4, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonDinerMiddleAgedManText, -1
 	object_event  5,  3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonDinerFisherText, -1
-	object_event  0,  1, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonDinerGymGuideImFlatOutBustedText, -1
+	object_event  0,  1, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonDinerGymGuideScript, -1
 
 	object_const_def
 	const CELADONDINER_COOK
@@ -55,6 +53,17 @@ CeladonDinerFisherText:
 	cont "at the slots."
 	done
 
+CeladonDinerGymGuideScript:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_COIN_CASE
+	iftrue_jumpopenedtext CeladonDinerGymGuideWinItBackText
+	writetext CeladonDinerGymGuideImFlatOutBustedText
+	verbosegivekeyitem COIN_CASE
+	iffalse_jumpopenedtext CeladonDinerGymGuideCoinCaseNoRoomText
+	setevent EVENT_GOT_COIN_CASE
+	endtext
+
 CeladonDinerGymGuideImFlatOutBustedText:
 	text "Go ahead! Laugh!"
 
@@ -69,14 +78,6 @@ CeladonDinerGymGuideImFlatOutBustedText:
 	line "needing this any-"
 	cont "more!"
 	prompt
-
-CeladonDinerGymGuideReceivedCoinCaseText:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text "<PLAYER> received"
-	line "a @"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
 
 CeladonDinerGymGuideCoinCaseNoRoomText:
 	text "Make room for"

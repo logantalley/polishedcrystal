@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 b047c1ecb80942b2562c55e125223898e04042d0 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 LavenderTown_MapScriptHeader:
 	def_scene_scripts
 
@@ -25,7 +23,7 @@ LavenderTown_MapScriptHeader:
 	bg_event 17,  7, BGEVENT_JUMPTEXT, LavenderTownPokemonTowerSignText
 
 	def_object_events
-	object_event 15,  9, SPRITE_TWIN, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, LavenderTownLittleGirlDoYouBelieveInGhostsText, -1
+	object_event 15,  9, SPRITE_TWIN, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavenderTownLittleGirlScript, -1
 	object_event  9, 10, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, LavenderTownCooltrainerMText, -1
 	object_event  8,  7, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, LavenderTownSuperNerdText, -1
 
@@ -37,6 +35,14 @@ LavenderTown_MapScriptHeader:
 LavenderTownFlyPoint:
 	setflag ENGINE_FLYPOINT_LAVENDER
 	endcallback
+
+LavenderTownLittleGirlScript:
+	faceplayer
+	opentext
+	writetext LavenderTownLittleGirlDoYouBelieveInGhostsText
+	yesorno
+	iffalse_jumpopenedtext LavenderTownLittleGirlHaHaGuessNotText
+	jumpopenedtext LavenderTownLittleGirlSoThereAreBelieversText
 
 LavenderTownLittleGirlDoYouBelieveInGhostsText:
 	text "Do you believe in"

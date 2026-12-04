@@ -125,3 +125,6 @@ SpecialsPointers::
 	add_special ItemManiac_SelectQuantity
 	add_special MultiplyMoneyByQuantity
 	add_special TakeItemFromMemWithQuantity
+
+; Yellow
+	add_special YellowSpinnerArrow

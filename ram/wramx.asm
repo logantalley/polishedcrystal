@@ -1271,7 +1271,11 @@ wTimerEventStartDay:: db
 
 wFruitTreeFlags:: flag_array NUM_FRUIT_TREES
 
-	ds 19 ; unused
+; Yellow: the rival's Eevee evolution (1 Jolteon, 2 Flareon, 3 Vaporeon),
+; set by Route 22 / Cerulean; rival trainer IDs are base + this value
+wRivalStarter:: db
+
+	ds 18 ; unused
 
 wHiddenGrottoContents::
 ; dbw content type, content id

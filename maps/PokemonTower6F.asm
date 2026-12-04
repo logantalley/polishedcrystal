@@ -1,15 +1,17 @@
-; yellow-import: generated sha1 1167560cd099df2bdc4b0cd2b5a79fae747abd6f (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 PokemonTower6F_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_POKEMONTOWER6F_MAROWAK
+	scene_const SCENE_POKEMONTOWER6F_NOOP
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, PokemonTower6FMarowakCallback
 
 	def_warp_events
 	warp_event 18,  9, POKEMON_TOWER_5F, 2
 	warp_event  9, 16, POKEMON_TOWER_7F, 1
 
 	def_coord_events
+	coord_event 10, 16, SCENE_POKEMONTOWER6F_MAROWAK, PokemonTower6FMarowakScript
 
 	def_bg_events
 
@@ -75,6 +77,42 @@ GenericTrainerPokemonTower6FChanneler3:
 .BeatenText:
 	text "Keee!"
 	done
+
+PokemonTower6FMarowakCallback:
+	checkevent EVENT_BEAT_GHOST_MAROWAK
+	iffalsefwd .done
+	setscene SCENE_POKEMONTOWER6F_NOOP
+.done
+	endcallback
+
+PokemonTower6FMarowakScript:
+	showtext PokemonTower6FBeGoneText
+	; Yellow's RESTLESS_SOUL: a Marowak that stays an unidentified Ghost
+	; without the Silph Scope (PC's BATTLETYPE_GHOST reveals it with one)
+	loadvar VAR_BATTLETYPE, BATTLETYPE_GHOST
+	loadwildmon MAROWAK, 30
+	startbattle
+	special CheckBattleCaughtResult
+	iftruefwd .departed
+	reloadmapafterbattle
+	readvar VAR_BATTLERESULT
+	ifequalfwd WIN, .departed_reloaded
+	; ran away: Yellow pushes the player back off the stairs' path
+	applyonemovement PLAYER, step_right
+	end
+
+.departed
+	reloadmapafterbattle
+.departed_reloaded
+	setevent EVENT_BEAT_GHOST_MAROWAK
+	setscene SCENE_POKEMONTOWER6F_NOOP
+	opentext
+	writetext PokemonTower6FGhostWasCubonesMotherText
+	cry MAROWAK
+	waitsfx
+	pause 30
+	writetext PokemonTower6FSoulWasCalmedText
+	waitendtext
 
 PokemonTower6FGhostWasCubonesMotherText:
 	text "The Ghost was the"

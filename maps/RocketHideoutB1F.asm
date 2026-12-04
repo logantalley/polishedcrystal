@@ -1,8 +1,8 @@
-; yellow-import: generated sha1 5f4dc94da506da00a05244bf50ce15961ec8aa8b (edit freely; any edit keeps --apply from overwriting it)
 RocketHideoutB1F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, RocketHideoutB1FDoorCallback
 
 	def_warp_events
 	warp_event 23,  2, ROCKET_HIDEOUT_B2F, 1
@@ -35,6 +35,17 @@ RocketHideoutB1F_MapScriptHeader:
 	const ROCKETHIDEOUTB1F_HYPER_POTION
 
 ; yellow: RocketHideoutB1F_Script also calls: RocketHideoutB1FDoorCallbackScript
+
+RocketHideoutB1FDoorCallback:
+	; the door opens once the Rocket guarding it is beaten
+	checkevent EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_4
+	iftruefwd .open
+	changeblock 24, 16, $54 ; door
+	endcallback
+
+.open
+	setevent EVENT_ENTERED_ROCKET_HIDEOUT
+	endcallback
 
 GenericTrainerRocketHideoutB1FRocket1:
 	generictrainer GRUNTM, GRUNTM_SAMMY, EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_0, .SeenText, .BeatenText
@@ -118,10 +129,6 @@ GenericTrainerRocketHideoutB1FRocket5:
 	done
 
 .BeatenText:
-	; TODO(yellow): RocketHideoutB1FRocket5EndBattleText is not plain text (text_asm)
-	text "…"
+	text "Why...?"
 	done
 
-RocketHideoutB1FRocket5EndBattleText:
-	text "Why...?@"
-	text_end

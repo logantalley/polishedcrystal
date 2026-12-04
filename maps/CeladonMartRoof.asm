@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 f415961719dfa05acb5d1a8b4450536a77ce42c5 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 CeladonMartRoof_MapScriptHeader:
 	def_scene_scripts
 
@@ -18,7 +16,7 @@ CeladonMartRoof_MapScriptHeader:
 
 	def_object_events
 	object_event 10,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMartRoofSuperNerdText, -1
-	object_event  5,  5, SPRITE_TWIN, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMartRoofLittleGirlImThirstyText, -1
+	object_event  5,  5, SPRITE_TWIN, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonMartRoofLittleGirlScript, -1
 
 	object_const_def
 	const CELADONMARTROOF_SUPER_NERD
@@ -33,6 +31,80 @@ CeladonMartRoofSuperNerdText:
 	line "immature, she"
 	cont "drives me nuts!"
 	done
+
+CeladonMartRoofLittleGirlScript:
+	faceplayer
+	opentext
+	checkitem FRESH_WATER
+	iftruefwd .has_drink
+	checkitem SODA_POP
+	iftruefwd .has_drink
+	checkitem LEMONADE
+	iffalse_jumpopenedtext CeladonMartRoofLittleGirlImThirstyText
+.has_drink
+	writetext CeladonMartRoofLittleGirlGiveHerADrinkText
+	yesorno
+	iffalsefwd .done
+	writetext CeladonMartRoofLittleGirlGiveHerWhichDrinkText
+	; Yellow lists only the drinks in the bag
+	loadmenu .MenuHeader
+	verticalmenu
+	closewindow
+	ifequalfwd 1, .FreshWater
+	ifequalfwd 2, .SodaPop
+	ifequalfwd 3, .Lemonade
+.done
+	endtext
+
+.FreshWater
+	checkitem FRESH_WATER
+	iffalse_jumpopenedtext CeladonMartRoofLittleGirlImThirstyText
+	checkevent EVENT_GOT_TM13
+	iftrue_jumpopenedtext CeladonMartRoofLittleGirlImNotThirstyText
+	writetext CeladonMartRoofLittleGirlYayFreshWaterText
+	waitbutton
+	takeitem FRESH_WATER
+	verbosegivetmhm TM_ICE_BEAM
+	setevent EVENT_GOT_TM13
+	jumpopenedtext CeladonMartRoofLittleGirlTM13ExplanationText
+
+.SodaPop
+	checkitem SODA_POP
+	iffalse_jumpopenedtext CeladonMartRoofLittleGirlImThirstyText
+	checkevent EVENT_GOT_TM48
+	iftrue_jumpopenedtext CeladonMartRoofLittleGirlImNotThirstyText
+	writetext CeladonMartRoofLittleGirlYaySodaPopText
+	waitbutton
+	takeitem SODA_POP
+	verbosegivetmhm TM_ROCK_SLIDE
+	setevent EVENT_GOT_TM48
+	jumpopenedtext CeladonMartRoofLittleGirlTM48ExplanationText
+
+.Lemonade
+	checkitem LEMONADE
+	iffalse_jumpopenedtext CeladonMartRoofLittleGirlImThirstyText
+	checkevent EVENT_GOT_TM49
+	iftrue_jumpopenedtext CeladonMartRoofLittleGirlImNotThirstyText
+	writetext CeladonMartRoofLittleGirlYayLemonadeText
+	waitbutton
+	takeitem LEMONADE
+	verbosegivetmhm TM_ATTRACT
+	setevent EVENT_GOT_TM49
+	jumpopenedtext CeladonMartRoofLittleGirlTM49ExplanationText
+
+.MenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 13, 11
+	dw .MenuData
+	db 1 ; default option
+
+.MenuData:
+	db $80 ; flags
+	db 4 ; items
+	db "Fresh Water@"
+	db "Soda Pop@"
+	db "Lemonade@"
+	db "Cancel@"
 
 CeladonMartRoofLittleGirlImThirstyText:
 	text "I'm thirsty!"
@@ -58,29 +130,16 @@ CeladonMartRoofLittleGirlYayFreshWaterText:
 	para "Thank you!"
 
 	para "You can have this"
-	line "from me!@"
-	text_end
-
-CeladonMartRoofLittleGirlReceivedTM13Text:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text "<PLAYER> received"
-	line "@"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
+	line "from me!"
+	done
 
 CeladonMartRoofLittleGirlTM13ExplanationText:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text ""
-
-	para "@"
-	text_ram wStringBuffer1
-	text " contains"
+	text "That TM contains"
 	line "Ice Beam!"
 
 	para "It can freeze the"
-	line "target sometimes!@"
-	text_end
+	line "target sometimes!"
+	done
 
 CeladonMartRoofLittleGirlYaySodaPopText:
 	text "Yay!"
@@ -90,26 +149,13 @@ CeladonMartRoofLittleGirlYaySodaPopText:
 	para "Thank you!"
 
 	para "You can have this"
-	line "from me!@"
-	text_end
-
-CeladonMartRoofLittleGirlReceivedTM48Text:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text "<PLAYER> received"
-	line "@"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
+	line "from me!"
+	done
 
 CeladonMartRoofLittleGirlTM48ExplanationText:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text ""
-
-	para "@"
-	text_ram wStringBuffer1
-	text " contains"
-	line "Rock Slide!@"
-	text_end
+	text "That TM contains"
+	line "Rock Slide!"
+	done
 
 CeladonMartRoofLittleGirlYayLemonadeText:
 	text "Yay!"
@@ -119,31 +165,20 @@ CeladonMartRoofLittleGirlYayLemonadeText:
 	para "Thank you!"
 
 	para "You can have this"
-	line "from me!@"
-	text_end
-
-CeladonMartRoofLittleGirlReceivedTM49Text:
-	text "<PLAYER> received"
-	line "TM49!@"
-	text_end
+	line "from me!"
+	done
 
 CeladonMartRoofLittleGirlTM49ExplanationText:
-	text ""
-
-	para "TM49 contains"
-	line "Tri Attack!@"
-	text_end
-
-CeladonMartRoofLittleGirlNoRoomText:
-	text "You don't have"
-	line "space for this!@"
-	text_end
+	; Yellow's TM49 Tri Attack is TM_ATTRACT here (item_map.json)
+	text "That TM contains"
+	line "Attract!"
+	done
 
 CeladonMartRoofLittleGirlImNotThirstyText:
 	text "No thank you!"
 	line "I'm not thirsty"
-	cont "after all!@"
-	text_end
+	cont "after all!"
+	done
 
 CeladonMartRoofLittleGirlGiveHerADrinkText:
 	text "I'm thirsty!"

@@ -572,3 +572,7 @@ INCLUDE "engine/text/compressed_text.asm"
 
 
 INCLUDE "engine/events/yellow/area2.asm"
+
+SECTION "Yellow Spinners", ROMX
+
+INCLUDE "engine/events/yellow/spinners.asm"
