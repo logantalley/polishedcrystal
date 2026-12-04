@@ -1124,6 +1124,13 @@ GivePoke::
 	pop af
 	pop bc
 	jr nz, .skip_nickname
+	; Yellow: Oak's Pikachu comes without the nickname prompt
+	push bc
+	ld de, EVENT_GIFT_MON_NO_NICKNAME
+	ld b, CHECK_FLAG
+	call EventFlagAction
+	pop bc
+	jr nz, .skip_nickname
 	push bc
 	farcall GiveANickname_YesNo
 	pop bc

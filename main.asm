@@ -591,3 +591,7 @@ SECTION "Yellow Area 4 Events", ROMX
 INCLUDE "engine/events/yellow/dex_signs.asm"
 INCLUDE "engine/events/yellow/card_key.asm"
 INCLUDE "engine/events/yellow/safari_zone.asm"
+
+SECTION "Yellow Fixup Engine", ROMX
+
+INCLUDE "engine/events/yellow/fixup_engine.asm"

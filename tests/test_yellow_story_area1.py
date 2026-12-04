@@ -117,6 +117,11 @@ def test_oaks_lab_blue_takes_eevee_and_player_gets_pikachu(emu):
     assert emu['wPartyMon1Species'] == PIKACHU
     assert emu['wPartyMon1Level'] == 5
     assert flag(emu, 'EVENT_GOT_STARTER')
+    # Yellow gives Oak's Pikachu without a nickname prompt (mashing A would
+    # otherwise have typed a nickname)
+    nick = emu.addr('wPartyMonNicknames')
+    assert [emu.m[1, nick + i] for i in range(3)] == [0x8f, 0xa8, 0xaa]  # "Pik"
+    assert not flag(emu, 'EVENT_GIFT_MON_NO_NICKNAME')
     assert emu['wRivalStarter'] == 1  # RIVAL_STARTER_JOLTEON
     assert emu['wOaksLabSceneID'] == scene('SCENE_OAKSLAB_RIVAL_CHALLENGE')
     emu.lab_after_pikachu = emu.snapshot()

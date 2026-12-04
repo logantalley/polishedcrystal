@@ -1398,7 +1398,7 @@
 	const_skip ; was EVENT_BEAT_BLACKBELT_YOSHI
 	const_skip ; was EVENT_BEAT_BLACKBELT_LAO
 	const_skip ; was EVENT_BEAT_BLACKBELT_NOB
-	const_skip ; was EVENT_BEAT_BLACKBELT_LUNG
+	const EVENT_GIFT_MON_NO_NICKNAME ; fixup-engine: givepoke skips the nickname prompt (Oak's Pikachu)
 	const_skip ; was EVENT_BEAT_BLACKBELT_WAI
 	const_skip ; was EVENT_BEAT_BLACKBELT_INIGO
 	const_skip ; was EVENT_BEAT_BLACKBELT_MANFORD

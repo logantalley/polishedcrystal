@@ -123,7 +123,10 @@ OaksLabEeveePokeBallScript:
 	; the starter Pikachu: level 5, your own OT, no item (Yellow sets its catch
 	; rate byte to LIGHT_BALL_GSC for Gen 2 trades; not ported). Later code finds
 	; it the way Yellow does: species PIKACHU with the player's OT name and ID.
+	; Yellow asks for no nickname here
+	setevent EVENT_GIFT_MON_NO_NICKNAME
 	givepoke PIKACHU, 5
+	clearevent EVENT_GIFT_MON_NO_NICKNAME
 	closetext
 	setevent EVENT_GOT_STARTER
 	setscene SCENE_OAKSLAB_RIVAL_CHALLENGE

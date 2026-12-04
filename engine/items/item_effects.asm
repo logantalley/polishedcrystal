@@ -95,6 +95,11 @@ PokeBallEffect:
 	cp BATTLETYPE_GHOST
 	jmp z, Ball_MonCantBeCaughtMessage
 
+	; Yellow: the ghost Marowak on Pokémon Tower 6F can't be caught even
+	; after the Silph Scope unveils it (no wild Marowak lives there)
+	farcall YellowIsTowerGhostMarowak
+	jmp z, Ball_MonCantBeCaughtMessage
+
 	; Everything below this are regular wild battles
 
 	ld a, [wEnemySubStatus3] ; BATTLE_VARS_SUBSTATUS3_OPP
