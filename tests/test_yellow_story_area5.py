@@ -71,6 +71,12 @@ def win_battle(e, limit=6000):
     for _ in range(limit):
         if not e['wBattleMode']:
             return True
+        # keep the player's mon topped up (big-endian HP) so long fights end
+        b, a = e.sym['wBattleMonHP']
+        e.m[b, a], e.m[b, a + 1] = 1, 0x00
+        b, a = e.sym['wBattleMonPP']
+        for i in range(4):
+            e.m[b, a + i] = max(e.m[b, a + i] & 0x3f, 10) | (e.m[b, a + i] & 0xc0)
         e.press('a', after=20)
     return False
 
@@ -258,3 +264,47 @@ def test_seafoam_b3f_no_current_when_blocked(emu):
     assert emu.cur_map() == emu.ids['SEAFOAM_ISLANDS_B3F']
     assert emu.xy() == (18, 7)
     assert emu['wPlayerState'] == 4  # PLAYER_SURF
+
+
+# -- Cinnabar Gym ----------------------------------------------------------------
+
+def block(e, bx, by):
+    w = e['wMapWidth'] + 6
+    return e.m[0, e.addr('wOverworldMapBlocks') + (by + 3) * w + bx + 3]
+
+
+def test_cinnabar_gym_quiz_correct_opens_gate(emu):
+    enter(emu, 'CINNABAR_GYM', 15, 8)
+    assert block(emu, 9, 3) == 0x54, 'gate 1 not locked on entry'
+    emu.walk('up', 1)
+    # intro, question, YES (the default), correct
+    assert mash_until(emu, lambda: ev(emu, 'EVENT_CINNABAR_GYM_GATE1_UNLOCKED'), 80, 30)
+    mash_until(emu, lambda: not emu['wScriptRunning'], 20, 30, 'b')
+    assert ev(emu, 'EVENT_CINNABAR_GYM_GATE1_UNLOCKED')
+    assert block(emu, 9, 3) == 0x0e
+    assert not emu['wBattleMode']
+    assert not emu.crashes
+
+
+def test_cinnabar_gym_quiz_wrong_starts_battle(emu):
+    # question 2's answer is NO; YES (the default) is wrong
+    enter(emu, 'CINNABAR_GYM', 10, 2)
+    emu.walk('up', 1)
+    assert mash_until(emu, lambda: emu['wBattleMode'] == 2, 40, 40), 'no battle after a wrong answer'
+    assert win_battle(emu)
+    mash_until(emu, lambda: not emu['wScriptRunning'], 40, 30, 'b')
+    assert ev(emu, 'EVENT_BEAT_CINNABAR_GYM_TRAINER_2')
+    assert ev(emu, 'EVENT_CINNABAR_GYM_GATE2_UNLOCKED')
+    assert block(emu, 6, 3) == 0x0e
+    assert not emu.crashes
+
+
+def test_blaine_battle_badge_tm(emu):
+    enter(emu, 'CINNABAR_GYM', 3, 4)
+    emu.walk('up', 1)
+    assert mash_until(emu, lambda: emu['wBattleMode'] == 2, 40, 30), 'Blaine did not battle'
+    assert win_battle(emu)
+    assert mash_until(emu, lambda: ev(emu, 'EVENT_GOT_TM38') and not emu['wScriptRunning'], 60, 30)
+    assert ev(emu, 'EVENT_BEAT_BLAINE')
+    assert ev(emu, 'EVENT_BEAT_CINNABAR_GYM_TRAINER_6')
+    assert not emu.crashes

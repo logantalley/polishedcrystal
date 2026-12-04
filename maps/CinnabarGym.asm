@@ -1,9 +1,8 @@
-; yellow-import: generated sha1 cfa0ed66dfd39c0ec7c0bbe965ac22b1c854e745 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 17 item(s); see utils/yellow/README.md
 CinnabarGym_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, CinnabarGymGatesCallback
 
 	def_warp_events
 	warp_event 16, 17, CINNABAR_ISLAND, 2
@@ -12,24 +11,24 @@ CinnabarGym_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event 17, 13, BGEVENT_READ, CinnabarGymHiddenGymStatuesScript
-	bg_event 15,  7, BGEVENT_READ, CinnabarGymHiddenPrintCinnabarQuizScript
-	bg_event 10,  1, BGEVENT_READ, CinnabarGymHiddenPrintCinnabarQuiz_2Script
-	bg_event  9,  7, BGEVENT_READ, CinnabarGymHiddenPrintCinnabarQuiz_3Script
-	bg_event  9, 13, BGEVENT_READ, CinnabarGymHiddenPrintCinnabarQuiz_4Script
-	bg_event  1, 13, BGEVENT_READ, CinnabarGymHiddenPrintCinnabarQuiz_5Script
-	bg_event  1,  7, BGEVENT_READ, CinnabarGymHiddenPrintCinnabarQuiz_6Script
+	bg_event 17, 13, BGEVENT_UP, CinnabarGymStatueScript
+	bg_event 15,  7, BGEVENT_UP, CinnabarGymQuiz1Script
+	bg_event 10,  1, BGEVENT_UP, CinnabarGymQuiz2Script
+	bg_event  9,  7, BGEVENT_UP, CinnabarGymQuiz3Script
+	bg_event  9, 13, BGEVENT_UP, CinnabarGymQuiz4Script
+	bg_event  1, 13, BGEVENT_UP, CinnabarGymQuiz5Script
+	bg_event  1,  7, BGEVENT_UP, CinnabarGymQuiz6Script
 
 	def_object_events
-	object_event  3,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymBlaineScript, -1 ; trainer BLAINE, 1
-	object_event 17,  2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymSuperNerd1Script, -1 ; trainer SUPER_NERD, ORSON
-	object_event 17,  8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymSuperNerd2Script, -1 ; trainer BURGLAR, BURGLAR_FRED
-	object_event 11,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymSuperNerd3Script, -1 ; trainer SUPER_NERD, PHIL
-	object_event 11,  8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymSuperNerd4Script, -1 ; trainer BURGLAR, BURGLAR_GIL
-	object_event 11, 14, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymSuperNerd5Script, -1 ; trainer SUPER_NERD, SUPER_NERD_ROY
-	object_event  3, 14, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymSuperNerd6Script, -1 ; trainer BURGLAR, BURGLAR_HAL
-	object_event  3,  8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymSuperNerd7Script, -1 ; trainer SUPER_NERD, TAD
-	object_event 16, 13, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CinnabarGymGymGuideChampInMakingText, -1
+	object_event  3,  3, SPRITE_BLAINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymBlaineScript, -1
+	object_event 17,  2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymSuperNerd1Script, -1
+	object_event 17,  8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymSuperNerd2Script, -1
+	object_event 11,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymSuperNerd3Script, -1
+	object_event 11,  8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymSuperNerd4Script, -1
+	object_event 11, 14, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymSuperNerd5Script, -1
+	object_event  3, 14, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymSuperNerd6Script, -1
+	object_event  3,  8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymSuperNerd7Script, -1
+	object_event 16, 13, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarGymGymGuideScript, -1
 
 	object_const_def
 	const CINNABARGYM_BLAINE
@@ -42,67 +41,536 @@ CinnabarGym_MapScriptHeader:
 	const CINNABARGYM_SUPER_NERD7
 	const CINNABARGYM_GYM_GUIDE
 
-; yellow: CinnabarGym_Script also calls: CinnabarGymSetMapAndTiles
+; Yellow's quiz gates (CinnabarGymGateCoords): gate n is opened by answering
+; quiz n correctly or by beating the trainer behind it (Super Nerd n+1).
+CinnabarGymGatesCallback:
+	checkevent EVENT_CINNABAR_GYM_GATE1_UNLOCKED
+	iftruefwd .gate1
+	changeblock 18, 6, $54
+.gate1
+	checkevent EVENT_CINNABAR_GYM_GATE2_UNLOCKED
+	iftruefwd .gate2
+	changeblock 12, 6, $54
+.gate2
+	checkevent EVENT_CINNABAR_GYM_GATE3_UNLOCKED
+	iftruefwd .gate3
+	changeblock 12, 12, $54
+.gate3
+	checkevent EVENT_CINNABAR_GYM_GATE4_UNLOCKED
+	iftruefwd .gate4
+	changeblock 6, 16, $5f
+.gate4
+	checkevent EVENT_CINNABAR_GYM_GATE5_UNLOCKED
+	iftruefwd .gate5
+	changeblock 4, 12, $54
+.gate5
+	checkevent EVENT_CINNABAR_GYM_GATE6_UNLOCKED
+	iftruefwd .gate6
+	changeblock 4, 6, $54
+.gate6
+	endcallback
 
-CinnabarGymBlaineScript:
-; TODO(yellow): scripted in Yellow (CinnabarGymBlaineText): checks EVENT_BEAT_BLAINE; checks EVENT_GOT_TM38; call CinnabarGymReceiveTM38; call DisableWaitingAfterTextDisplay; text .PostBattleAdviceText; text .PreBattleText; text .ReceivedVolcanoBadgeText; call SaveEndBattleTextP…
-	jumptext CinnabarGymBlainePreBattleText
+CinnabarGymQuiz1Script:
+	opentext
+	writetext CinnabarGymQuizIntroText
+	writetext CinnabarGymQuizQuestion1Text
+	yesorno
+	iffalsefwd .Wrong
+	playsound SFX_ITEM
+	writetext CinnabarGymQuizCorrectText
+	waitbutton
+	closetext
+	checkevent EVENT_CINNABAR_GYM_GATE1_UNLOCKED
+	iftruefwd .done
+	setevent EVENT_CINNABAR_GYM_GATE1_UNLOCKED
+	playsound SFX_ENTER_DOOR
+	changeblock 18, 6, $0e
+	refreshmap
+.done
+	end
+
+.Wrong:
+	playsound SFX_WRONG
+	writetext CinnabarGymQuizIncorrectText
+	waitbutton
+	closetext
+	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_1
+	iftrue .done
+	applymovement CINNABARGYM_SUPER_NERD2, CinnabarGymNerdLeftMovement
+	turnobject PLAYER, RIGHT
+	sjump CinnabarGymSuperNerd2BattleScript
+
+CinnabarGymQuiz2Script:
+	opentext
+	writetext CinnabarGymQuizShortIntroText
+	writetext CinnabarGymQuizQuestion2Text
+	yesorno
+	iftruefwd .Wrong
+	playsound SFX_ITEM
+	writetext CinnabarGymQuizCorrectText
+	waitbutton
+	closetext
+	checkevent EVENT_CINNABAR_GYM_GATE2_UNLOCKED
+	iftruefwd .done
+	setevent EVENT_CINNABAR_GYM_GATE2_UNLOCKED
+	playsound SFX_ENTER_DOOR
+	changeblock 12, 6, $0e
+	refreshmap
+.done
+	end
+
+.Wrong:
+	playsound SFX_WRONG
+	writetext CinnabarGymQuizIncorrectText
+	waitbutton
+	closetext
+	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_2
+	iftrue .done
+	applymovement CINNABARGYM_SUPER_NERD3, CinnabarGymNerdLeftAndUpMovement
+	turnobject PLAYER, DOWN
+	sjump CinnabarGymSuperNerd3BattleScript
+
+CinnabarGymQuiz3Script:
+	opentext
+	writetext CinnabarGymQuizShortIntroText
+	writetext CinnabarGymQuizQuestion3Text
+	yesorno
+	iftruefwd .Wrong
+	playsound SFX_ITEM
+	writetext CinnabarGymQuizCorrectText
+	waitbutton
+	closetext
+	checkevent EVENT_CINNABAR_GYM_GATE3_UNLOCKED
+	iftruefwd .done
+	setevent EVENT_CINNABAR_GYM_GATE3_UNLOCKED
+	playsound SFX_ENTER_DOOR
+	changeblock 12, 12, $0e
+	refreshmap
+.done
+	end
+
+.Wrong:
+	playsound SFX_WRONG
+	writetext CinnabarGymQuizIncorrectText
+	waitbutton
+	closetext
+	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_3
+	iftrue .done
+	applymovement CINNABARGYM_SUPER_NERD4, CinnabarGymNerdLeftMovement
+	turnobject PLAYER, RIGHT
+	sjump CinnabarGymSuperNerd4BattleScript
+
+CinnabarGymQuiz4Script:
+	opentext
+	writetext CinnabarGymQuizShortIntroText
+	writetext CinnabarGymQuizQuestion4Text
+	yesorno
+	iftruefwd .Wrong
+	playsound SFX_ITEM
+	writetext CinnabarGymQuizCorrectText
+	waitbutton
+	closetext
+	checkevent EVENT_CINNABAR_GYM_GATE4_UNLOCKED
+	iftruefwd .done
+	setevent EVENT_CINNABAR_GYM_GATE4_UNLOCKED
+	playsound SFX_ENTER_DOOR
+	changeblock 6, 16, $0e
+	refreshmap
+.done
+	end
+
+.Wrong:
+	playsound SFX_WRONG
+	writetext CinnabarGymQuizIncorrectText
+	waitbutton
+	closetext
+	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_4
+	iftrue .done
+	applymovement CINNABARGYM_SUPER_NERD5, CinnabarGymNerdLeftMovement
+	turnobject PLAYER, RIGHT
+	sjump CinnabarGymSuperNerd5BattleScript
+
+CinnabarGymQuiz5Script:
+	opentext
+	writetext CinnabarGymQuizShortIntroText
+	writetext CinnabarGymQuizQuestion5Text
+	yesorno
+	iffalsefwd .Wrong
+	playsound SFX_ITEM
+	writetext CinnabarGymQuizCorrectText
+	waitbutton
+	closetext
+	checkevent EVENT_CINNABAR_GYM_GATE5_UNLOCKED
+	iftruefwd .done
+	setevent EVENT_CINNABAR_GYM_GATE5_UNLOCKED
+	playsound SFX_ENTER_DOOR
+	changeblock 4, 12, $0e
+	refreshmap
+.done
+	end
+
+.Wrong:
+	playsound SFX_WRONG
+	writetext CinnabarGymQuizIncorrectText
+	waitbutton
+	closetext
+	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_5
+	iftrue .done
+	applymovement CINNABARGYM_SUPER_NERD6, CinnabarGymNerdLeftMovement
+	turnobject PLAYER, RIGHT
+	sjump CinnabarGymSuperNerd6BattleScript
+
+CinnabarGymQuiz6Script:
+	opentext
+	writetext CinnabarGymQuizShortIntroText
+	writetext CinnabarGymQuizQuestion6Text
+	yesorno
+	iftruefwd .Wrong
+	playsound SFX_ITEM
+	writetext CinnabarGymQuizCorrectText
+	waitbutton
+	closetext
+	checkevent EVENT_CINNABAR_GYM_GATE6_UNLOCKED
+	iftruefwd .done
+	setevent EVENT_CINNABAR_GYM_GATE6_UNLOCKED
+	playsound SFX_ENTER_DOOR
+	changeblock 4, 6, $0e
+	refreshmap
+.done
+	end
+
+.Wrong:
+	playsound SFX_WRONG
+	writetext CinnabarGymQuizIncorrectText
+	waitbutton
+	closetext
+	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_6
+	iftrue .done
+	applymovement CINNABARGYM_SUPER_NERD7, CinnabarGymNerdLeftMovement
+	turnobject PLAYER, RIGHT
+	sjump CinnabarGymSuperNerd7BattleScript
 
 CinnabarGymSuperNerd1Script:
-; TODO(yellow): scripted in Yellow (CinnabarGymSuperNerd1): call CinnabarGymSetTrainerHeader; checks EVENT_BEAT_CINNABAR_GYM_TRAINER_0; text .BattleText; text .EndBattleText; call SaveEndBattleTextPointers; jp CinnabarGymStartBattleScript; text .AfterBattleText; text _CinnabarGy…
-	jumptext CinnabarGymSuperNerd1BattleText
+	faceplayer
+	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_0
+	iftruefwd .Beaten
+	sjumpfwd CinnabarGymSuperNerd1BattleScript
+
+.Beaten:
+	jumptext CinnabarGymSuperNerd1AfterBattleText
+
+CinnabarGymSuperNerd1BattleScript:
+	showtext CinnabarGymSuperNerd1BattleText
+	winlosstext CinnabarGymSuperNerd1EndBattleText, 0
+	loadtrainer SUPER_NERD, ORSON
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_0
+	checkevent EVENT_CINNABAR_GYM_GATE0_UNLOCKED
+	iftruefwd .done
+	setevent EVENT_CINNABAR_GYM_GATE0_UNLOCKED
+.done
+	end
 
 CinnabarGymSuperNerd2Script:
-; TODO(yellow): scripted in Yellow (CinnabarGymSuperNerd2): call CinnabarGymSetTrainerHeader; checks EVENT_BEAT_CINNABAR_GYM_TRAINER_1; call CinnabarGymCheckWrongAnswer; checks EVENT_CINNABAR_GYM_GATE1_UNLOCKED; jp CinnabarGymPrintTrainerTextE; text .BattleText; text .EndBattleT…
-	jumptext CinnabarGymSuperNerd2BattleText
+	faceplayer
+	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_1
+	iftruefwd .Beaten
+	checkevent EVENT_CINNABAR_GYM_GATE1_UNLOCKED
+	iftruefwd CinnabarGymSuperNerd2BattleScript
+	jumptext CinnabarGymText_1
+
+.Beaten:
+	jumptext CinnabarGymSuperNerd2AfterBattleText
+
+CinnabarGymSuperNerd2BattleScript:
+	showtext CinnabarGymSuperNerd2BattleText
+	winlosstext CinnabarGymSuperNerd2EndBattleText, 0
+	loadtrainer BURGLAR, BURGLAR_FRED
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_1
+	checkevent EVENT_CINNABAR_GYM_GATE1_UNLOCKED
+	iftruefwd .done
+	setevent EVENT_CINNABAR_GYM_GATE1_UNLOCKED
+	pause 30
+	playsound SFX_ENTER_DOOR
+	changeblock 18, 6, $0e
+	refreshmap
+.done
+	end
 
 CinnabarGymSuperNerd3Script:
-; TODO(yellow): scripted in Yellow (CinnabarGymSuperNerd3): call CinnabarGymSetTrainerHeader; checks EVENT_BEAT_CINNABAR_GYM_TRAINER_2; call CinnabarGymCheckWrongAnswer; checks EVENT_CINNABAR_GYM_GATE2_UNLOCKED; jp CinnabarGymPrintTrainerTextE; text .BattleText; text .EndBattleT…
-	jumptext CinnabarGymSuperNerd3BattleText
+	faceplayer
+	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_2
+	iftruefwd .Beaten
+	checkevent EVENT_CINNABAR_GYM_GATE2_UNLOCKED
+	iftruefwd CinnabarGymSuperNerd3BattleScript
+	jumptext CinnabarGymText_2
+
+.Beaten:
+	jumptext CinnabarGymSuperNerd3AfterBattleText
+
+CinnabarGymSuperNerd3BattleScript:
+	showtext CinnabarGymSuperNerd3BattleText
+	winlosstext CinnabarGymSuperNerd3EndBattleText, 0
+	loadtrainer SUPER_NERD, PHIL
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_2
+	checkevent EVENT_CINNABAR_GYM_GATE2_UNLOCKED
+	iftruefwd .done
+	setevent EVENT_CINNABAR_GYM_GATE2_UNLOCKED
+	pause 30
+	playsound SFX_ENTER_DOOR
+	changeblock 12, 6, $0e
+	refreshmap
+.done
+	end
 
 CinnabarGymSuperNerd4Script:
-; TODO(yellow): scripted in Yellow (CinnabarGymSuperNerd4): call CinnabarGymSetTrainerHeader; checks EVENT_BEAT_CINNABAR_GYM_TRAINER_3; call CinnabarGymCheckWrongAnswer; checks EVENT_CINNABAR_GYM_GATE3_UNLOCKED; jp CinnabarGymPrintTrainerTextE; text .BattleText; text .EndBattleT…
-	jumptext CinnabarGymSuperNerd4BattleText
+	faceplayer
+	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_3
+	iftruefwd .Beaten
+	checkevent EVENT_CINNABAR_GYM_GATE3_UNLOCKED
+	iftruefwd CinnabarGymSuperNerd4BattleScript
+	jumptext CinnabarGymText_3
+
+.Beaten:
+	jumptext CinnabarGymSuperNerd4AfterBattleText
+
+CinnabarGymSuperNerd4BattleScript:
+	showtext CinnabarGymSuperNerd4BattleText
+	winlosstext CinnabarGymSuperNerd4EndBattleText, 0
+	loadtrainer BURGLAR, BURGLAR_GIL
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_3
+	checkevent EVENT_CINNABAR_GYM_GATE3_UNLOCKED
+	iftruefwd .done
+	setevent EVENT_CINNABAR_GYM_GATE3_UNLOCKED
+	pause 30
+	playsound SFX_ENTER_DOOR
+	changeblock 12, 12, $0e
+	refreshmap
+.done
+	end
 
 CinnabarGymSuperNerd5Script:
-; TODO(yellow): scripted in Yellow (CinnabarGymSuperNerd5): call CinnabarGymSetTrainerHeader; checks EVENT_BEAT_CINNABAR_GYM_TRAINER_4; call CinnabarGymCheckWrongAnswer; checks EVENT_CINNABAR_GYM_GATE4_UNLOCKED; jp CinnabarGymPrintTrainerTextE; text .BattleText; text .EndBattleT…
-	jumptext CinnabarGymSuperNerd5BattleText
+	faceplayer
+	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_4
+	iftruefwd .Beaten
+	checkevent EVENT_CINNABAR_GYM_GATE4_UNLOCKED
+	iftruefwd CinnabarGymSuperNerd5BattleScript
+	jumptext CinnabarGymText_4
+
+.Beaten:
+	jumptext CinnabarGymSuperNerd5AfterBattleText
+
+CinnabarGymSuperNerd5BattleScript:
+	showtext CinnabarGymSuperNerd5BattleText
+	winlosstext CinnabarGymSuperNerd5EndBattleText, 0
+	loadtrainer SUPER_NERD, SUPER_NERD_ROY
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_4
+	checkevent EVENT_CINNABAR_GYM_GATE4_UNLOCKED
+	iftruefwd .done
+	setevent EVENT_CINNABAR_GYM_GATE4_UNLOCKED
+	pause 30
+	playsound SFX_ENTER_DOOR
+	changeblock 6, 16, $0e
+	refreshmap
+.done
+	end
 
 CinnabarGymSuperNerd6Script:
-; TODO(yellow): scripted in Yellow (CinnabarGymSuperNerd6): call CinnabarGymSetTrainerHeader; checks EVENT_BEAT_CINNABAR_GYM_TRAINER_5; call CinnabarGymCheckWrongAnswer; checks EVENT_CINNABAR_GYM_GATE5_UNLOCKED; jp CinnabarGymPrintTrainerTextE; text .BattleText; text .EndBattleT…
-	jumptext CinnabarGymSuperNerd6BattleText
+	faceplayer
+	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_5
+	iftruefwd .Beaten
+	checkevent EVENT_CINNABAR_GYM_GATE5_UNLOCKED
+	iftruefwd CinnabarGymSuperNerd6BattleScript
+	jumptext CinnabarGymText_5
+
+.Beaten:
+	jumptext CinnabarGymSuperNerd6AfterBattleText
+
+CinnabarGymSuperNerd6BattleScript:
+	showtext CinnabarGymSuperNerd6BattleText
+	winlosstext CinnabarGymSuperNerd6EndBattleText, 0
+	loadtrainer BURGLAR, BURGLAR_HAL
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_5
+	checkevent EVENT_CINNABAR_GYM_GATE5_UNLOCKED
+	iftruefwd .done
+	setevent EVENT_CINNABAR_GYM_GATE5_UNLOCKED
+	pause 30
+	playsound SFX_ENTER_DOOR
+	changeblock 4, 12, $0e
+	refreshmap
+.done
+	end
 
 CinnabarGymSuperNerd7Script:
-; TODO(yellow): scripted in Yellow (CinnabarGymSuperNerd7): call CinnabarGymSetTrainerHeader; checks EVENT_BEAT_CINNABAR_GYM_TRAINER_6; call CinnabarGymCheckWrongAnswer; checks EVENT_CINNABAR_GYM_GATE6_UNLOCKED; jp CinnabarGymPrintTrainerTextE; text .BattleText; text .EndBattleT…
-	jumptext CinnabarGymSuperNerd7BattleText
+	faceplayer
+	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_6
+	iftruefwd .Beaten
+	checkevent EVENT_CINNABAR_GYM_GATE6_UNLOCKED
+	iftruefwd CinnabarGymSuperNerd7BattleScript
+	jumptext CinnabarGymText_6
 
-CinnabarGymHiddenGymStatuesScript:
-; TODO(yellow): hidden event GymStatues, SPRITE_FACING_UP
+.Beaten:
+	jumptext CinnabarGymSuperNerd7AfterBattleText
+
+CinnabarGymSuperNerd7BattleScript:
+	showtext CinnabarGymSuperNerd7BattleText
+	winlosstext CinnabarGymSuperNerd7EndBattleText, 0
+	loadtrainer SUPER_NERD, TAD
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_6
+	checkevent EVENT_CINNABAR_GYM_GATE6_UNLOCKED
+	iftruefwd .done
+	setevent EVENT_CINNABAR_GYM_GATE6_UNLOCKED
+	pause 30
+	playsound SFX_ENTER_DOOR
+	changeblock 4, 6, $0e
+	refreshmap
+.done
 	end
 
-CinnabarGymHiddenPrintCinnabarQuizScript:
-; TODO(yellow): hidden event PrintCinnabarQuiz, (FALSE << 4) | 1
-	end
+CinnabarGymNerdLeftAndUpMovement:
+	step_left
+	step_up
+	step_end
 
-CinnabarGymHiddenPrintCinnabarQuiz_2Script:
-; TODO(yellow): hidden event PrintCinnabarQuiz, (TRUE  << 4) | 2
-	end
+CinnabarGymNerdLeftMovement:
+	step_left
+	step_end
 
-CinnabarGymHiddenPrintCinnabarQuiz_3Script:
-; TODO(yellow): hidden event PrintCinnabarQuiz, (TRUE  << 4) | 3
-	end
+CinnabarGymBlaineScript:
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_BLAINE
+	iftruefwd .Beaten
+	writetext CinnabarGymBlainePreBattleText
+	waitbutton
+	closetext
+	winlosstext CinnabarGymBlaineReceivedVolcanoBadgeText, 0
+	loadtrainer BLAINE, 1
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_BLAINE
+	opentext
+	givebadge VOLCANOBADGE
+	; deactivate gym trainers
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_0
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_1
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_2
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_3
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_4
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_5
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_6
+.GiveTM:
+	writetext CinnabarGymBlaineVolcanoBadgeInfoText
+	promptbutton
+	verbosegivetmhm TM_FIRE_BLAST ; Yellow: TM38 Fire Blast
+	setevent EVENT_GOT_TM38
+	jumpopenedtext CinnabarGymBlaineTM38ExplanationText
 
-CinnabarGymHiddenPrintCinnabarQuiz_4Script:
-; TODO(yellow): hidden event PrintCinnabarQuiz, (TRUE  << 4) | 4
-	end
+.Beaten:
+	checkevent EVENT_GOT_TM38
+	iffalse .GiveTM
+	jumpopenedtext CinnabarGymBlainePostBattleAdviceText
 
-CinnabarGymHiddenPrintCinnabarQuiz_5Script:
-; TODO(yellow): hidden event PrintCinnabarQuiz, (FALSE << 4) | 5
-	end
+CinnabarGymGymGuideScript:
+	checkevent EVENT_BEAT_BLAINE
+	iftruefwd .Beaten
+	jumptextfaceplayer CinnabarGymGymGuideChampInMakingText
 
-CinnabarGymHiddenPrintCinnabarQuiz_6Script:
-; TODO(yellow): hidden event PrintCinnabarQuiz, (TRUE  << 4) | 6
-	end
+.Beaten:
+	jumptextfaceplayer CinnabarGymGymGuideBeatBlaineText
+
+CinnabarGymStatueScript:
+	; Polished Crystal's gym statue text
+	gettrainername BLAINE, 1, STRING_BUFFER_4
+	checkflag ENGINE_VOLCANOBADGE
+	iftruefwd .Beaten
+	jumpstd gymstatue1
+.Beaten:
+	jumpstd gymstatue2
+
+CinnabarGymQuizIntroText:
+	text "#mon Quiz!"
+
+	para "Get it right and"
+	line "the door opens to"
+	cont "the next room!"
+
+	para "Get it wrong and"
+	line "face the trainer"
+	cont "blocking the way!"
+
+	para "If you want to"
+	line "conserve your"
+	cont "#mon for the"
+	cont "Gym Leader..."
+
+	para "Then get it right!"
+	line "Here we go!"
+	prompt
+
+CinnabarGymQuizShortIntroText:
+	text "#mon Quiz!"
+	line "Test your skill!"
+	prompt
+
+CinnabarGymQuizQuestion1Text:
+	text "Caterpie evolves"
+	line "into Butterfree?"
+	done
+
+CinnabarGymQuizQuestion2Text:
+	text "There are 9"
+	line "certified #mon"
+	cont "League badges?"
+	done
+
+CinnabarGymQuizQuestion3Text:
+	text "Poliwag evolves 3"
+	line "times?"
+	done
+
+CinnabarGymQuizQuestion4Text:
+	text "Are thunder moves"
+	line "effective against"
+	cont "ground element-"
+	cont "type #mon?"
+	done
+
+CinnabarGymQuizQuestion5Text:
+	text "#mon of the"
+	line "same kind and"
+	cont "level are not"
+	cont "identical?"
+	done
+
+CinnabarGymQuizQuestion6Text:
+	text "TM28 contains"
+	line "Tombstoner?"
+	done
+
+CinnabarGymQuizCorrectText:
+	text "You're absolutely"
+	line "correct!"
+
+	para "Go on through!"
+	done
+
+CinnabarGymQuizIncorrectText:
+	text "Sorry! Bad call!"
+	done
 
 CinnabarGymBlainePreBattleText:
 	text "Hah!"
@@ -170,7 +638,7 @@ CinnabarGymGymGuideChampInMakingText:
 	line "with water!"
 
 	para "You better take"
-	line "some Burn HEALs!"
+	line "some Burn Heals!"
 	done
 
 CinnabarGymBlaineReceivedVolcanoBadgeText:
@@ -202,18 +670,8 @@ CinnabarGymBlaineVolcanoBadgeInfoText:
 	line "have this too!"
 	done
 
-CinnabarGymBlaineReceivedTM38Text:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text "<PLAYER> received"
-	line "@"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
-
 CinnabarGymBlaineTM38ExplanationText:
-	text ""
-
-	para "TM38 contains"
+	text "TM38 contains"
 	line "Fire Blast!"
 
 	para "Teach it to fire-"
@@ -232,7 +690,7 @@ CinnabarGymBlaineTM38NoRoomText:
 CinnabarGymSuperNerd1EndBattleText:
 	text "Yow!"
 	line "Hot, hot, hot!"
-	prompt
+	done
 
 CinnabarGymSuperNerd1AfterBattleText:
 	text "Fire, or to be"
@@ -246,7 +704,7 @@ CinnabarGymSuperNerd1AfterBattleText:
 CinnabarGymSuperNerd2EndBattleText:
 	text "I"
 	line "surrender!"
-	prompt
+	done
 
 CinnabarGymSuperNerd2AfterBattleText:
 	text "I can't help"
@@ -257,7 +715,7 @@ CinnabarGymSuperNerd2AfterBattleText:
 CinnabarGymSuperNerd3EndBattleText:
 	text "Waah!"
 	line "My studies!"
-	prompt
+	done
 
 CinnabarGymSuperNerd3AfterBattleText:
 	text "My theories are"
@@ -268,7 +726,7 @@ CinnabarGymSuperNerd3AfterBattleText:
 CinnabarGymSuperNerd4EndBattleText:
 	text "Too hot"
 	line "to handle!"
-	prompt
+	done
 
 CinnabarGymSuperNerd4AfterBattleText:
 	text "I wish there was"
@@ -278,7 +736,7 @@ CinnabarGymSuperNerd4AfterBattleText:
 
 CinnabarGymSuperNerd5EndBattleText:
 	text "Ow!"
-	prompt
+	done
 
 CinnabarGymSuperNerd5AfterBattleText:
 	text "Blaine was lost"
@@ -294,7 +752,7 @@ CinnabarGymSuperNerd5AfterBattleText:
 CinnabarGymSuperNerd6EndBattleText:
 	text "Yowza!"
 	line "Too hot!"
-	prompt
+	done
 
 CinnabarGymSuperNerd6AfterBattleText:
 	text "Us fire #mon"
@@ -305,7 +763,7 @@ CinnabarGymSuperNerd6AfterBattleText:
 CinnabarGymSuperNerd7EndBattleText:
 	text "Oh!"
 	line "Snuffed out!"
-	prompt
+	done
 
 CinnabarGymSuperNerd7AfterBattleText:
 	text "Water beats fire!"
@@ -354,9 +812,4 @@ CinnabarGymText_5:
 CinnabarGymText_6:
 	text "This is the last"
 	line "question."
-	done
-
-CinnabarGymText_7:
-	text "Come on, answer"
-	line "the question!"
 	done
