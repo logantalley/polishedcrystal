@@ -25,7 +25,7 @@ Gen 1 -> PC translation (both engines share most of their design):
     timing frame-exact.
   * toggle_perfect_pitch: Gen 1 adds 1 to the frequency while the flag is set;
     PC's pitch_offset 1 / pitch_offset 0 do the same.  The flag is tracked
-    linearly through each channel.
+    linearly through each channel and reset at entry-point labels.
   * sound_loop 0 -> sound_jump.  PC's sound_loop uses a one-byte backwards
     distance; a loop that cannot be encoded is unrolled.
   * pitch_slide: same encoding, except Gen 1 B_ (pitch 11) which PC's macro
@@ -33,8 +33,13 @@ Gen 1 -> PC translation (both engines share most of their design):
   * noise channel: Gen 1 plays one of 19 fixed noise instruments
     (SFX_Noise_Instrument01-19).  PC's drum kits 0-2 contain those exact
     instruments (kit 0 = 1-12, kit 1 = 8-19, kit 2 = 1, 17-19, 5-12), so each
-    noise channel is given the kit that covers all its instruments, and
-    `toggle_noise` switches are inserted if no single kit does.
+    noise channel starts with `toggle_noise <kit>` for the kit that covers all
+    its instruments; if no single kit does, kit switches are inserted as
+    `db noisesampleset_cmd, <kit>` (a second toggle_noise would turn noise
+    off).  None of the converted songs currently need a switch.
+  * Alternate entry points (Yellow's audio/alternate_tempo.asm, e.g. the
+    rival theme without its first measure) become extra song headers
+    (VARIANTS); each is a separate PC music ID.
   * stereo_panning / execute_music / unknownmusic0xef: not used by Gen 1
     music; dropped with a warning.
 """

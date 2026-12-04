@@ -1,0 +1,268 @@
+{
+ "_comment": "Yellow MUSIC_* -> PC music const for tracks added/reused by the music agent (branch yellow/music). 'added' = new PC music IDs; 'reuse' = Yellow tracks that already have a faithful or equivalent PC track. Orchestrator folds this into music_map.json.",
+ "tracks": {
+  "MUSIC_SS_ANNE": {
+   "pc": "MUSIC_SS_ANNE_RBY"
+  },
+  "MUSIC_MEET_RIVAL": {
+   "pc": "MUSIC_LOOK_RIVAL_RBY"
+  },
+  "MUSIC_MUSEUM_GUY": {
+   "pc": "MUSIC_MUSEUM_GUY_RBY"
+  },
+  "MUSIC_SAFARI_ZONE": {
+   "pc": "MUSIC_SAFARI_ZONE_RBY"
+  },
+  "MUSIC_FINAL_BATTLE": {
+   "pc": "MUSIC_FINAL_BATTLE_RBY"
+  },
+  "MUSIC_TITLE_SCREEN": {
+   "pc": "MUSIC_TITLE_RBY"
+  },
+  "MUSIC_CREDITS": {
+   "pc": "MUSIC_CREDITS_RBY"
+  },
+  "MUSIC_OAKS_LAB": {
+   "pc": "MUSIC_OAKS_LAB_RBY"
+  },
+  "MUSIC_JIGGLYPUFF_SONG": {
+   "pc": "MUSIC_JIGGLYPUFF_SONG"
+  },
+  "MUSIC_YELLOW_INTRO": {
+   "pc": "MUSIC_YELLOW_INTRO"
+  },
+  "MUSIC_DUNGEON3": {
+   "pc": "MUSIC_MT_MOON_RBY"
+  },
+  "MUSIC_SILPH_CO": {
+   "pc": "MUSIC_SILPH_CO_RBY"
+  },
+  "MUSIC_MEET_EVIL_TRAINER": {
+   "pc": "MUSIC_LOOK_EVIL_TRAINER_RBY"
+  },
+  "MUSIC_MEET_FEMALE_TRAINER": {
+   "pc": "MUSIC_LOOK_FEMALE_TRAINER_RBY"
+  },
+  "MUSIC_MEET_MALE_TRAINER": {
+   "pc": "MUSIC_LOOK_MALE_TRAINER_RBY"
+  },
+  "MUSIC_DUNGEON1": {
+   "pc": "MUSIC_CERULEAN_CAVE_RBY"
+  },
+  "MUSIC_DUNGEON2": {
+   "pc": "MUSIC_DIGLETTS_CAVE_RBY"
+  },
+  "MUSIC_CINNABAR_MANSION": {
+   "pc": "MUSIC_CINNABAR_MANSION_RBY"
+  },
+  "MUSIC_POKEMON_TOWER": {
+   "pc": "MUSIC_POKEMON_TOWER_RBY"
+  },
+  "MUSIC_BIKE_RIDING": {
+   "pc": "MUSIC_BICYCLE_RB"
+  },
+  "MUSIC_SURFING": {
+   "pc": "MUSIC_SURF_KANTO"
+  },
+  "MUSIC_SURFING_PIKACHU": {
+   "pc": "MUSIC_SURFING_PIKACHU"
+  },
+  "MUSIC_MEET_JESSIE_JAMES": {
+   "pc": "MUSIC_JESSIE_JAMES_ENCOUNTER"
+  },
+  "MUSIC_INDIGO_PLATEAU": {
+   "pc": "MUSIC_INDIGO_PLATEAU_RBY"
+  },
+  "MUSIC_PKMN_HEALED": {
+   "pc": "MUSIC_HEAL"
+  },
+  "MUSIC_GB_PRINTER": {
+   "pc": "MUSIC_PRINTER"
+  },
+  "MUSIC_MEET_PROF_OAK": {
+   "pc": "MUSIC_PROF_OAK"
+  },
+  "MUSIC_GYM_LEADER_BATTLE": {
+   "pc": "MUSIC_KANTO_GYM_LEADER_BATTLE"
+  },
+  "MUSIC_TRAINER_BATTLE": {
+   "pc": "MUSIC_KANTO_TRAINER_BATTLE"
+  },
+  "MUSIC_WILD_BATTLE": {
+   "pc": "MUSIC_KANTO_WILD_BATTLE"
+  },
+  "MUSIC_DEFEATED_TRAINER": {
+   "pc": "MUSIC_TRAINER_VICTORY"
+  },
+  "MUSIC_DEFEATED_WILD_MON": {
+   "pc": "MUSIC_WILD_VICTORY"
+  },
+  "MUSIC_DEFEATED_GYM_LEADER": {
+   "pc": "MUSIC_GYM_VICTORY"
+  },
+  "MUSIC_HALL_OF_FAME": {
+   "pc": "MUSIC_HALL_OF_FAME"
+  },
+  "MUSIC_GAME_CORNER": {
+   "pc": "MUSIC_GAME_CORNER"
+  }
+ },
+ "added": {
+  "MUSIC_SS_ANNE_RBY": {
+   "yellow": "MUSIC_SS_ANNE",
+   "yellow_label": "SSAnne"
+  },
+  "MUSIC_LOOK_RIVAL_RBY": {
+   "yellow": "MUSIC_MEET_RIVAL",
+   "yellow_label": "MeetRival"
+  },
+  "MUSIC_LOOK_RIVAL_ALT_START_RBY": {
+   "note": "Yellow's Music_RivalAlternateStart (MEET_RIVAL without the first measure; OaksLab, Route22, CeruleanCity, SilphCo7F, PokemonTower2F)"
+  },
+  "MUSIC_LOOK_RIVAL_ALT_TEMPO_RBY": {
+   "note": "Yellow's Music_RivalAlternateTempo (tempo 100; Route22)"
+  },
+  "MUSIC_LOOK_RIVAL_ALT_START_TEMPO_RBY": {
+   "note": "Yellow's Music_RivalAlternateStartAndTempo (Route22)"
+  },
+  "MUSIC_MUSEUM_GUY_RBY": {
+   "yellow": "MUSIC_MUSEUM_GUY",
+   "yellow_label": "MuseumGuy"
+  },
+  "MUSIC_SAFARI_ZONE_RBY": {
+   "yellow": "MUSIC_SAFARI_ZONE",
+   "yellow_label": "SafariZone"
+  },
+  "MUSIC_FINAL_BATTLE_RBY": {
+   "yellow": "MUSIC_FINAL_BATTLE",
+   "yellow_label": "FinalBattle"
+  },
+  "MUSIC_TITLE_RBY": {
+   "yellow": "MUSIC_TITLE_SCREEN",
+   "yellow_label": "TitleScreen",
+   "note": "R/B/Y title screen theme"
+  },
+  "MUSIC_CREDITS_RBY": {
+   "yellow": "MUSIC_CREDITS",
+   "yellow_label": "Credits",
+   "note": "Yellow ending theme; timing was written for Yellow credits engine"
+  },
+  "MUSIC_OAKS_LAB_RBY": {
+   "yellow": "MUSIC_OAKS_LAB",
+   "yellow_label": "OaksLab"
+  },
+  "MUSIC_JIGGLYPUFF_SONG": {
+   "yellow": "MUSIC_JIGGLYPUFF_SONG",
+   "yellow_label": "JigglypuffSong"
+  },
+  "MUSIC_YELLOW_INTRO": {
+   "yellow": "MUSIC_YELLOW_INTRO",
+   "yellow_label": "YellowIntro"
+  },
+  "MUSIC_MT_MOON_RBY": {
+   "yellow": "MUSIC_DUNGEON3",
+   "yellow_label": "Dungeon3"
+  },
+  "MUSIC_SILPH_CO_RBY": {
+   "yellow": "MUSIC_SILPH_CO",
+   "yellow_label": "SilphCo"
+  },
+  "MUSIC_LOOK_EVIL_TRAINER_RBY": {
+   "yellow": "MUSIC_MEET_EVIL_TRAINER",
+   "yellow_label": "MeetEvilTrainer"
+  },
+  "MUSIC_LOOK_FEMALE_TRAINER_RBY": {
+   "yellow": "MUSIC_MEET_FEMALE_TRAINER",
+   "yellow_label": "MeetFemaleTrainer"
+  },
+  "MUSIC_LOOK_MALE_TRAINER_RBY": {
+   "yellow": "MUSIC_MEET_MALE_TRAINER",
+   "yellow_label": "MeetMaleTrainer"
+  },
+  "MUSIC_LAVENDER_TOWN_RBY": {
+   "yellow_label": "Lavender",
+   "note": "existing faithful hand port (audio/music/rby/lavendertown.asm) now included; optional replacement for MUSIC_LAVENDER -> MUSIC_LAVENDER_TOWN (GSC)"
+  }
+ },
+ "reuse": {
+  "MUSIC_DUNGEON1": {
+   "pc": "MUSIC_CERULEAN_CAVE_RBY",
+   "note": "faithful hand port of Gen 1 Dungeon1 (event-for-event identical, only perfect-pitch detune missing)"
+  },
+  "MUSIC_DUNGEON2": {
+   "pc": "MUSIC_DIGLETTS_CAVE_RBY",
+   "note": "faithful hand port of Gen 1 Dungeon2 (same caveat)"
+  },
+  "MUSIC_CINNABAR_MANSION": {
+   "pc": "MUSIC_CINNABAR_MANSION_RBY",
+   "note": "faithful hand port"
+  },
+  "MUSIC_POKEMON_TOWER": {
+   "pc": "MUSIC_POKEMON_TOWER_RBY",
+   "note": "faithful hand port"
+  },
+  "MUSIC_BIKE_RIDING": {
+   "pc": "MUSIC_BICYCLE_RB",
+   "note": "faithful hand port"
+  },
+  "MUSIC_SURFING": {
+   "pc": "MUSIC_SURF_KANTO",
+   "note": "faithful hand port (Music_SurfingRBY)"
+  },
+  "MUSIC_SURFING_PIKACHU": {
+   "pc": "MUSIC_SURFING_PIKACHU",
+   "note": "faithful hand port"
+  },
+  "MUSIC_MEET_JESSIE_JAMES": {
+   "pc": "MUSIC_JESSIE_JAMES_ENCOUNTER",
+   "note": "faithful hand port (Music_LookJessieJames)"
+  },
+  "MUSIC_INDIGO_PLATEAU": {
+   "pc": "MUSIC_INDIGO_PLATEAU_RBY",
+   "note": "faithful hand port"
+  },
+  "MUSIC_PKMN_HEALED": {
+   "pc": "MUSIC_HEAL",
+   "note": "Crystal's copy of the Gen 1 jingle (identical events)"
+  },
+  "MUSIC_GB_PRINTER": {
+   "pc": "MUSIC_PRINTER"
+  },
+  "MUSIC_MEET_PROF_OAK": {
+   "pc": "MUSIC_PROF_OAK",
+   "note": "GSC arrangement"
+  },
+  "MUSIC_GYM_LEADER_BATTLE": {
+   "pc": "MUSIC_KANTO_GYM_LEADER_BATTLE",
+   "note": "GSC arrangement"
+  },
+  "MUSIC_TRAINER_BATTLE": {
+   "pc": "MUSIC_KANTO_TRAINER_BATTLE",
+   "note": "GSC arrangement"
+  },
+  "MUSIC_WILD_BATTLE": {
+   "pc": "MUSIC_KANTO_WILD_BATTLE",
+   "note": "GSC arrangement"
+  },
+  "MUSIC_DEFEATED_TRAINER": {
+   "pc": "MUSIC_TRAINER_VICTORY",
+   "note": "GSC"
+  },
+  "MUSIC_DEFEATED_WILD_MON": {
+   "pc": "MUSIC_WILD_VICTORY",
+   "note": "GSC"
+  },
+  "MUSIC_DEFEATED_GYM_LEADER": {
+   "pc": "MUSIC_GYM_VICTORY",
+   "note": "GSC"
+  },
+  "MUSIC_HALL_OF_FAME": {
+   "pc": "MUSIC_HALL_OF_FAME",
+   "note": "GSC arrangement of the R/B/Y theme"
+  },
+  "MUSIC_GAME_CORNER": {
+   "pc": "MUSIC_GAME_CORNER",
+   "note": "GSC arrangement"
+  }
+ }
+}
