@@ -63,7 +63,7 @@ PokeCenter2FLinkRecordSign:
 
 LinkReceptionistScript_Trade:
 if !DEF(DEBUG)
-	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
+	checkevent EVENT_GOT_POKEDEX ; Yellow: Cable Club opens with the Pokédex
 	iffalsefwd Script_TradeCenterClosed
 endc
 	special FixPlayerEVsAndStats ; no (trivial) cheating
@@ -176,7 +176,7 @@ Script_TradeCenterClosed:
 
 LinkReceptionistScript_Battle:
 if !DEF(DEBUG)
-	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
+	checkevent EVENT_GOT_POKEDEX ; Yellow: Cable Club opens with the Pokédex
 	iffalsefwd .BattleRoomClosed
 endc
 	special FixPlayerEVsAndStats ; no (trivial) cheating

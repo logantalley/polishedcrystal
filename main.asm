@@ -569,3 +569,8 @@ INCLUDE "engine/text/weekday.asm"
 SECTION "Text decoder", ROMX
 
 INCLUDE "engine/text/compressed_text.asm"
+
+
+SECTION "Yellow Area 5 Events", ROMX
+
+INCLUDE "engine/events/yellow/pokecenter.asm"

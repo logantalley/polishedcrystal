@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 816832c42c8996ecb768d869d5b041341692a5ef (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 3 item(s); see utils/yellow/README.md
 CinnabarPokecenter_MapScriptHeader:
 	def_scene_scripts
 
@@ -12,15 +10,15 @@ CinnabarPokecenter_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  4, BGEVENT_READ, CinnabarPokecenterHiddenPrintBenchGuyTextScript
+	bg_event  0,  4, BGEVENT_UP, CinnabarPokecenterBenchGuyScript
 	bg_event 13,  3, BGEVENT_JUMPSTD, pcscript
 
 	def_object_events
 	pc_nurse_event  3,  1
 	object_event  9,  4, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CinnabarPokecenterCooltrainerFText, -1
 	object_event  2,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CinnabarPokecenterGentlemanText, -1
-	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CinnabarPokecenterLinkReceptionistTodoText, -1
-	pokemon_event  4,  1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, CinnabarPokecenterChanseyTodoText, -1
+	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarPokecenterLinkReceptionistScript, -1
+	pokemon_event  4,  1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, CinnabarPokecenterChanseyText, -1
 
 	object_const_def
 	const CINNABARPOKECENTER_NURSE
@@ -29,11 +27,21 @@ CinnabarPokecenter_MapScriptHeader:
 	const CINNABARPOKECENTER_LINK_RECEPTIONIST
 	const CINNABARPOKECENTER_CHANSEY
 
-; yellow: CinnabarPokecenter_Script also calls: Serial_TryEstablishingExternallyClockedConnection
+CinnabarPokecenterBenchGuyScript:
+	jumpthistext
 
-CinnabarPokecenterHiddenPrintBenchGuyTextScript:
-; TODO(yellow): hidden event PrintBenchGuyText, SPRITE_FACING_UP
-	end
+	text "#mon can still"
+	line "learn techniques"
+	cont "after canceling"
+	cont "evolution."
+
+	para "Evolution can wait"
+	line "until new moves"
+	cont "have been learned."
+	done
+
+CinnabarPokecenterLinkReceptionistScript:
+	farsjump YellowLinkReceptionistScript
 
 CinnabarPokecenterCooltrainerFText:
 	text "You can cancel"
@@ -57,12 +65,7 @@ CinnabarPokecenterGentlemanText:
 	line "worth a try!"
 	done
 
-CinnabarPokecenterLinkReceptionistTodoText:
-	; TODO(yellow): placeholder; cable club receptionist (PC: link is on Pokecenter 2F)
-	text "…"
-	done
-
-CinnabarPokecenterChanseyTodoText:
-	; TODO(yellow): placeholder; callfar PokecenterChanseyText
-	text "…"
+CinnabarPokecenterChanseyText:
+	text "Chansey: Chaaan"
+	line "sey!"
 	done
