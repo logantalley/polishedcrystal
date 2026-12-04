@@ -19,6 +19,10 @@ MACRO overcast_map
 	endc
 ENDM
 
+; Yellow port: no map is overcast (Yellow has no weather); GetOvercastIndex
+; (engine/events/overcast.asm) always returns NOT_OVERCAST. To bring PC's
+; random daily overcast back, remove its early return; this list is Yellow's
+; Kanto towns and routes.
 RandomOvercastMaps:
 	const_def
 	overcast_map CELADON_CITY

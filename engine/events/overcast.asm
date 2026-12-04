@@ -1,5 +1,10 @@
 GetOvercastIndex::
-; Some outdoor maps are randomly overcast each day
+; Some outdoor maps are randomly overcast each day.
+; Yellow has no weather: no map is overcast (see data/maps/overcast_maps.asm).
+	xor a ; NOT_OVERCAST
+	ret
+
+; PC's random overcast, kept for reference (unreachable)
 	call CheckGenericOvercast
 	cp GENERIC_OVERCAST
 	ret z
