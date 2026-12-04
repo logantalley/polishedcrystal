@@ -72,4 +72,20 @@ NPCTrades:
 	db $EE, $EE, $EE, HIDDEN_ABILITY | NAT_DEF_UP_ATK_DOWN,   DREAM_BALL,   CHARCOAL
 	dw 08922
 	rawchar "Jeeves@", $00
+; NPC_TRADE_GURIO in Route 11 Gate 2F (Yellow)
+	db TRADE_DIALOGSET_HAPPY
+	dp LICKITUNG, NO_FORM ; wants
+	dp DUGTRIO, MALE      ; gives
+	rawchar "Gurio@@@@@@"
+	db $EE, $EE, $EE, NAT_ATK_UP_SATK_DOWN,  POKE_BALL,    NO_ITEM
+	dw 25643
+	rawchar "Trainer", $00
+; NPC_TRADE_SPIKE in Route 18 Gate 2F (Yellow)
+	db TRADE_DIALOGSET_HAPPY
+	dp TANGELA, NO_FORM   ; wants
+	dp PARASECT, MALE     ; gives
+	rawchar "Spike@@@@@@"
+	db $EE, $EE, $EE, NAT_ATK_UP_SATK_DOWN,  POKE_BALL,    NO_ITEM
+	dw 41377
+	rawchar "Trainer", $00
 	assert_table_length NUM_NPC_TRADES

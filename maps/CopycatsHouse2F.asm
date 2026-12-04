@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 fe12ed42873b782bd15d6085cb081b3135f76ee2 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 CopycatsHouse2F_MapScriptHeader:
 	def_scene_scripts
 
@@ -16,7 +14,7 @@ CopycatsHouse2F_MapScriptHeader:
 	bg_event  1,  1, BGEVENT_ITEM + NUGGET, EVENT_COPYCATS_HOUSE_2F_HIDDEN_NUGGET
 
 	def_object_events
-	object_event  4,  3, SPRITE_PICNICKER, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CopycatsHouse2FCopycatDoYouLikePokemonText, -1
+	object_event  4,  3, SPRITE_PICNICKER, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_SCRIPT, 0, CopycatsHouse2FCopycatScript, -1
 	pokemon_event  4,  6, DODUO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, CopycatsHouse2FDoduoText, -1
 	pokemon_event  5,  1, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, CopycatsHouse2FRareDollText, -1
 	pokemon_event  2,  0, PIDGEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, CopycatsHouse2FRareDollText, -1
@@ -29,8 +27,26 @@ CopycatsHouse2F_MapScriptHeader:
 	const COPYCATSHOUSE2F_BIRD
 	const COPYCATSHOUSE2F_FAIRY
 
+CopycatsHouse2FCopycatScript:
+	checkevent EVENT_GOT_TM31
+	iftrue_jumptextfaceplayer CopycatsHouse2FCopycatTM31Explanation2Text
+	faceplayer
+	opentext
+	writetext CopycatsHouse2FCopycatDoYouLikePokemonText
+	checkitem POKE_DOLL
+	iffalse_endtext
+	writetext CopycatsHouse2FCopycatTM31PreReceiveText
+	verbosegivetmhm TM_PROTECT ; Yellow: TM31 Mimic
+	takeitem POKE_DOLL
+	setevent EVENT_GOT_TM31
+	jumpopenedtext CopycatsHouse2FCopycatTM31Explanation1Text
+
 CopycatsHouse2FPCScript:
-; TODO(yellow): scripted in Yellow (CopycatsHouse2FPCText): text .CantSeeText; text .MySecretsText; text _CopycatsHouse2FPCMySecretsText; text _CopycatsHouse2FPCCantSeeText
+	readvar VAR_FACING
+	ifequal UP, .facing_up
+	jumptext CopycatsHouse2FPCCantSeeText
+
+.facing_up
 	jumptext CopycatsHouse2FPCMySecretsText
 
 CopycatsHouse2FCopycatDoYouLikePokemonText:
@@ -94,27 +110,17 @@ CopycatsHouse2FCopycatTM31PreReceiveText:
 	line "this, then!"
 	prompt
 
-CopycatsHouse2FCopycatReceivedTM31Text:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
-	text "<PLAYER> received"
-	line "@"
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
-
 CopycatsHouse2FCopycatTM31Explanation1Text:
-	text ""
-
-	para "TM31 contains my"
-	line "favorite, Mimic!"
+	text "That TM contains"
+	line "my favorite move!"
 
 	para "Use it on a good"
-	line "#mon!@"
-	text_end
+	line "#mon!"
+	done
 
 CopycatsHouse2FCopycatTM31Explanation2Text:
 	text "<PLAYER>: Hi!"
-	line "Thanks for TM31!"
+	line "Thanks for the TM!"
 
 	para "<PLAYER>: Pardon?"
 
@@ -125,11 +131,6 @@ CopycatsHouse2FCopycatTM31Explanation2Text:
 	para "Copycat: You bet!"
 	line "It's a scream!"
 	done
-
-CopycatsHouse2FCopycatTM31NoRoomText:
-	text "Don't you want"
-	line "this?@"
-	text_end
 
 CopycatsHouse2FPCCantSeeText:
 	text "Huh? Can't see!"
