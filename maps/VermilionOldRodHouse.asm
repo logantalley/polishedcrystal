@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 df5f9ee7d9be9b575892f5b54d1b0b2a821ce940 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 VermilionOldRodHouse_MapScriptHeader:
 	def_scene_scripts
 
@@ -14,10 +12,26 @@ VermilionOldRodHouse_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  2,  4, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionOldRodHouseFishingGuruDoYouLikeToFishText, -1
+	object_event  2,  4, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionOldRodHouseFishingGuruScript, -1
 
 	object_const_def
 	const VERMILIONOLDRODHOUSE_FISHING_GURU
+
+VermilionOldRodHouseFishingGuruScript:
+	faceplayer
+	opentext
+	; Yellow: BIT_GOT_OLD_ROD; the Old Rod is a key item here
+	checkkeyitem OLD_ROD
+	iftrue_jumpopenedtext VermilionOldRodHouseFishingGuruHowAreTheFishBitingText
+	writetext VermilionOldRodHouseFishingGuruDoYouLikeToFishText
+	yesorno
+	iffalse_jumpopenedtext VermilionOldRodHouseFishingGuruThatsSoDisappointingText
+	givekeyitem OLD_ROD
+	writetext VermilionOldRodHouseFishingGuruTakeThisText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	promptbutton
+	jumpopenedtext VermilionOldRodHouseFishingGuruFishingIsAWayOfLifeText
 
 VermilionOldRodHouseFishingGuruDoYouLikeToFishText:
 	text "I'm the Fishing"
@@ -31,7 +45,6 @@ VermilionOldRodHouseFishingGuruDoYouLikeToFishText:
 	done
 
 VermilionOldRodHouseFishingGuruTakeThisText:
-	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
 	text "Grand! I like"
 	line "your style!"
 
@@ -39,15 +52,11 @@ VermilionOldRodHouseFishingGuruTakeThisText:
 	line "fish, young one!"
 
 	para "<PLAYER> received"
-	line "an @"
-	text_ram wStringBuffer1
-	text "!@"
+	line "an Old Rod!@"
 	text_end
 
 VermilionOldRodHouseFishingGuruFishingIsAWayOfLifeText:
-	text ""
-
-	para "Fishing is a way"
+	text "Fishing is a way"
 	line "of life!"
 
 	para "From the seas to"
