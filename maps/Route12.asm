@@ -1,5 +1,3 @@
-; yellow-import: generated sha1 ce1f5c2078098ce12e0e1709b08082dde3c7bde1 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 2 item(s); see utils/yellow/README.md
 Route12_MapScriptHeader:
 	def_scene_scripts
 
@@ -19,7 +17,7 @@ Route12_MapScriptHeader:
 	bg_event  2, 63, BGEVENT_ITEM + HYPER_POTION, EVENT_ROUTE_12_HIDDEN_HYPER_POTION
 
 	def_object_events
-	object_event 10, 62, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route12SnorlaxText, EVENT_TOGGLE_ROUTE_12_SNORLAX
+	object_event 10, 62, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_SNORLAX, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route12SnorlaxScript, EVENT_TOGGLE_ROUTE_12_SNORLAX
 	object_event 14, 31, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute12Fisher1, -1
 	object_event  5, 39, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute12Fisher2, -1
 	object_event 11, 92, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute12CooltrainerM, -1
@@ -167,6 +165,23 @@ GenericTrainerRoute12Fisher5:
 	text "Lost"
 	line "it!"
 	done
+
+Route12SnorlaxScript:
+	opentext
+	special SpecialSnorlaxAwake ; Poké Flute played at it
+	iffalse_jumpopenedtext Route12SnorlaxText
+	writetext Route12SnorlaxWokeUpText
+	pause 15
+	cry SNORLAX
+	closetext
+	loadwildmon SNORLAX, 30
+	startbattle
+	reloadmapafterbattle
+	disappear ROUTE12_SNORLAX
+	setevent EVENT_BEAT_ROUTE12_SNORLAX
+	special CheckBattleCaughtResult
+	iftrue DoNothingScript
+	jumptext Route12SnorlaxCalmedDownText
 
 Route12SnorlaxText:
 	text "A sleeping #mon"
