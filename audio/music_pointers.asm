@@ -195,4 +195,23 @@ Music:
 	dba Music_TrainerBattlePrism
 	dba Music_GymLeaderBattlePrism
 	dba Music_PaletteBattlePrism
+	dba Music_SSAnneRBY
+	dba Music_LookRivalRBY
+	dba Music_LookRivalRBYAltStart
+	dba Music_LookRivalRBYAltTempo
+	dba Music_LookRivalRBYAltStartTempo
+	dba Music_MuseumGuyRBY
+	dba Music_SafariZoneRBY
+	dba Music_FinalBattleRBY
+	dba Music_TitleScreenRBY
+	dba Music_CreditsRBY
+	dba Music_OaksLabRBY
+	dba Music_JigglypuffSong
+	dba Music_YellowIntro
+	dba Music_MtMoonRBY
+	dba Music_SilphCoRBY
+	dba Music_LookEvilTrainerRBY
+	dba Music_LookFemaleTrainerRBY
+	dba Music_LookMaleTrainerRBY
+	dba Music_LavenderTownRBY
 	assert_table_length NUM_MUSIC_SONGS
