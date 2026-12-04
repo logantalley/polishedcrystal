@@ -159,7 +159,7 @@ Parcel and Poké Flute are also missing in PC but are only given by scripts
 
 | Item | Count |
 |---|---|
-| ablk_files | 186 |
+| ablk_files | 184 |
 | ablk_patched_maps | 145 |
 | boulders | 25 |
 | connections | 78 |
@@ -169,34 +169,35 @@ Parcel and Poké Flute are also missing in PC but are only given by scripts
 | event_flags_yellow | 522 |
 | fish_groups | 24 |
 | fish_maps | 31 |
-| generic_trainers | 254 |
+| generic_trainers | 305 |
 | hidden_coins | 12 |
 | hidden_items | 54 |
 | hidden_pcs | 17 |
 | item_balls | 108 |
 | landmarks | 53 |
-| map_groups | 30 |
-| maps | 223 |
+| map_groups | 29 |
+| maps | 221 |
 | mart_clerks | 13 |
 | marts | 13 |
 | mon_npcs | 45 |
-| npc_text | 257 |
+| npc_text | 255 |
 | nurses | 12 |
-| script_only_texts | 709 |
+| scene_vars | 62 |
+| script_only_texts | 556 |
 | signs | 163 |
 | spawn_points | 14 |
 | static_mons | 12 |
 | text_issues | 51 |
-| texts | 1320 |
+| texts | 1165 |
 | todo_bg_script | 37 |
 | todo_coord_trigger | 41 |
 | todo_cut_tree | 38 |
 | todo_elevator | 3 |
-| todo_hidden_event | 132 |
+| todo_hidden_event | 128 |
 | todo_map_script | 59 |
 | todo_npc_script | 185 |
 | todo_spinner | 3 |
-| todo_trainer_script | 75 |
+| todo_trainer_script | 24 |
 | todo_water_warp | 2 |
 | toggle_flags | 125 |
 | trainers | 329 |
@@ -216,11 +217,11 @@ Parcel and Poké Flute are also missing in PC but are only given by scripts
 | `coord_trigger` | 41 |
 | `cut_tree` | 38 |
 | `elevator` | 3 |
-| `hidden_event` | 132 |
+| `hidden_event` | 128 |
 | `map_script` | 59 |
 | `npc_script` | 185 |
 | `spinner` | 3 |
-| `trainer_script` | 75 |
+| `trainer_script` | 24 |
 | `water_warp` | 2 |
 
 ### Unmapped names (need entries in the mapping files)
@@ -358,9 +359,6 @@ what the Yellow routine does (events checked/set, items given, texts).
   - `npc_script` CINNABARPOKECENTER_LINK_RECEPTIONIST: CinnabarPokecenterLinkReceptionistText: cable club receptionist (PC: link is on Pokecenter 2F)
   - `npc_script` CINNABARPOKECENTER_CHANSEY: CinnabarPokecenterChanseyText: callfar PokecenterChanseyText
   - `hidden_event` hidden (0,4): PrintBenchGuyText SPRITE_FACING_UP
-- **Colosseum**
-  - `hidden_event` hidden (5,4): CableClubRightGameboy ANY_FACING
-  - `hidden_event` hidden (4,4): CableClubLeftGameboy ANY_FACING
 - **CopycatsHouse1F**
   - `npc_script` COPYCATSHOUSE1F_CHANSEY: CopycatsHouse1FChanseyText: text _CopycatsHouse1FChanseyText; call PlayCry
 - **CopycatsHouse2F**
@@ -493,19 +491,8 @@ what the Yellow routine does (events checked/set, items given, texts).
   - `npc_script` MRFUJISHOUSE_MR_FUJI: MrFujisHouseMrFujiText: checks EVENT_GOT_POKE_FLUTE; text .IThinkThisMayHelpYourQuestText; gives POKE_FLUTE, 1; text .ReceivedPokeFluteText; sets EVENT_GOT_POKE_FLUTE; text .PokeFluteNoRoomText; text .HasMyFluteHelpedYouText; text _MrFujisHous…
 - **MrPsychicsHouse**
   - `npc_script` MRPSYCHICSHOUSE_MR_PSYCHIC: MrPsychicsHouseMrPsychicText: checks EVENT_GOT_TM29; text .YouWantedThisText; gives TM_PSYCHIC_M, 1; text .ReceivedTM29Text; sets EVENT_GOT_TM29; text .TM29NoRoomText; text .TM29ExplanationText; text _MrPsychicsHouseMrPsychicYouWantedThisText; text …
-- **MtMoon1F**
-  - `trainer_script` MTMOON1F_HIKER: OPP_HIKER #1 (HIKER, MARCOS); MtMoon1FHikerText: code (no recognisable calls)
-  - `trainer_script` MTMOON1F_YOUNGSTER1: OPP_YOUNGSTER #3 (YOUNGSTER, YOUNGSTER_ROBBY); MtMoon1FYoungster1Text: code (no recognisable calls)
-  - `trainer_script` MTMOON1F_COOLTRAINER_F1: OPP_LASS #5 (LASS, MIRIAM); MtMoon1FCooltrainerF1Text: code (no recognisable calls)
-  - `trainer_script` MTMOON1F_SUPER_NERD: OPP_SUPER_NERD #1 (SUPER_NERD, JOVAN); MtMoon1FSuperNerdText: code (no recognisable calls)
-  - `trainer_script` MTMOON1F_COOLTRAINER_F2: OPP_LASS #6 (LASS, IRIS); MtMoon1FCooltrainerF2Text: code (no recognisable calls)
-  - `trainer_script` MTMOON1F_YOUNGSTER2: OPP_BUG_CATCHER #7 (BUG_CATCHER, JOEY); MtMoon1FYoungster2Text: code (no recognisable calls)
-  - `trainer_script` MTMOON1F_YOUNGSTER3: OPP_BUG_CATCHER #8 (BUG_CATCHER, DILLON); MtMoon1FYoungster3Text: code (no recognisable calls)
 - **MtMoonB2F**
   - `trainer_script` MTMOONB2F_SUPER_NERD: OPP_SUPER_NERD #2 (SUPER_NERD, MIGUEL); MtMoonB2FSuperNerdText: checks EVENT_BEAT_MT_MOON_EXIT_SUPER_NERD; checks EVENT_GOT_DOME_FOSSIL; text MtMoonB2fSuperNerdEachTakeOneText; text MtMoonB2FSuperNerdTheyreBothMineText; text MtMoonB2FSuperNerdOkIllShareText; call SaveEndBattleTextPo…
-  - `trainer_script` MTMOONB2F_ROCKET1: OPP_ROCKET #2 (GRUNTM, GRUNTM_GREG); MtMoonB2FRocket1Text: code (no recognisable calls)
-  - `trainer_script` MTMOONB2F_ROCKET2: OPP_ROCKET #3 (GRUNTM, GRUNTM_JOSH); MtMoonB2FRocket2Text: code (no recognisable calls)
-  - `trainer_script` MTMOONB2F_ROCKET3: OPP_ROCKET #1 (GRUNTM, GRUNTM_EDDIE); MtMoonB2FRocket3Text: code (no recognisable calls)
   - `npc_script` MTMOONB2F_DOME_FOSSIL: MtMoonB2FDomeFossilText: text .YouWantText; yes/no; gives DOME_FOSSIL, 1; jp MtMoonB2FYouHaveNoRoomText; call MtMoonB2FReceivedFossilText; hideobject TOGGLE_MT_MOON_B2F_FOSSIL_1; sets EVENT_GOT_DOME_FOSSIL; call MtMoonB2FSetScript; text _MtMoon…
   - `npc_script` MTMOONB2F_HELIX_FOSSIL: MtMoonB2FHelixFossilText: text .YouWantText; yes/no; gives HELIX_FOSSIL, 1; jp MtMoonB2FYouHaveNoRoomText; call MtMoonB2FReceivedFossilText; hideobject TOGGLE_MT_MOON_B2F_FOSSIL_2; sets EVENT_GOT_HELIX_FOSSIL; call MtMoonB2FSetScript; text _MtMo…
   - `map_script` 14 script states: DEFAULT, DEFEATED_SUPER_NERD, MOVE_SUPER_NERD, SUPER_NERD_TAKES_OTHER_FOSSIL, SCRIPT6, SCRIPT7, SCRIPT8, SCRIPT9, SCRIPT10, SCRIPT11, SCRIPT12, SCRIPT13, SCRIPT14, SCRIPT15
@@ -599,14 +586,6 @@ what the Yellow routine does (events checked/set, items given, texts).
 - **RedsHouse2F**
   - `hidden_event` hidden (3,5): PrintRedSNESText ANY_FACING
   - `map_script` 5 script states: DEFAULT0, DEFAULT1, DEFAULT2, DEFAULT3, DEFAULT4
-- **RockTunnel1F**
-  - `trainer_script` ROCKTUNNEL1F_HIKER1: OPP_HIKER #12 (HIKER, SEAMUS); RockTunnel1FHiker1Text: code (no recognisable calls)
-  - `trainer_script` ROCKTUNNEL1F_HIKER2: OPP_HIKER #13 (HIKER, HANK); RockTunnel1FHiker2Text: code (no recognisable calls)
-  - `trainer_script` ROCKTUNNEL1F_HIKER3: OPP_HIKER #14 (HIKER, IRA); RockTunnel1FHiker3Text: code (no recognisable calls)
-  - `trainer_script` ROCKTUNNEL1F_SUPER_NERD: OPP_POKEMANIAC #7 (POKEMANIAC, POKEMANIAC_JACK); RockTunnel1FSuperNerdText: code (no recognisable calls)
-  - `trainer_script` ROCKTUNNEL1F_COOLTRAINER_F1: OPP_JR_TRAINER_F #17 (JR_TRAINER_F, TINA); RockTunnel1FCooltrainerF1Text: code (no recognisable calls)
-  - `trainer_script` ROCKTUNNEL1F_COOLTRAINER_F2: OPP_JR_TRAINER_F #18 (JR_TRAINER_F, UNA); RockTunnel1FCooltrainerF2Text: code (no recognisable calls)
-  - `trainer_script` ROCKTUNNEL1F_COOLTRAINER_F3: OPP_JR_TRAINER_F #19 (JR_TRAINER_F, VERA); RockTunnel1FCooltrainerF3Text: code (no recognisable calls)
 - **RockTunnelPokecenter**
   - `npc_script` ROCKTUNNELPOKECENTER_LINK_RECEPTIONIST: RockTunnelPokecenterLinkReceptionistText: cable club receptionist (PC: link is on Pokecenter 2F)
   - `npc_script` ROCKTUNNELPOKECENTER_CHANSEY: RockTunnelPokecenterChanseyText: callfar PokecenterChanseyText
@@ -649,16 +628,6 @@ what the Yellow routine does (events checked/set, items given, texts).
 - **Route14**
   - `cut_tree` 12 block(s): candidate cut-tree blocks (Yellow CutTreeBlockSwaps ids; most are scenery) at block coords (2,9) (3,9) (4,9) (2,10) (3,10) (4,10) (2,11) (3,11) (4,11) (2,13) (5,16) (1,21); PC needs cuttree_event objects + cut block variants
 - **Route15**
-  - `trainer_script` ROUTE15_COOLTRAINER_F1: OPP_JR_TRAINER_F #20 (JR_TRAINER_F, JR_TRAINER_F_WENDY); Route15CooltrainerF1Text: code (no recognisable calls)
-  - `trainer_script` ROUTE15_COOLTRAINER_F2: OPP_JR_TRAINER_F #21 (JR_TRAINER_F, YOKO); Route15CooltrainerF2Text: code (no recognisable calls)
-  - `trainer_script` ROUTE15_COOLTRAINER_M1: OPP_BIRD_KEEPER #6 (BIRD_KEEPER, BIRD_KEEPER_EDDIE); Route15CooltrainerM1Text: code (no recognisable calls)
-  - `trainer_script` ROUTE15_COOLTRAINER_M2: OPP_BIRD_KEEPER #7 (BIRD_KEEPER, BIRD_KEEPER_GREG); Route15CooltrainerM2Text: code (no recognisable calls)
-  - `trainer_script` ROUTE15_BEAUTY1: OPP_BEAUTY #9 (BEAUTY, BEAUTY_KIM); Route15Beauty1Text: code (no recognisable calls)
-  - `trainer_script` ROUTE15_BEAUTY2: OPP_BEAUTY #10 (BEAUTY, LOLA); Route15Beauty2Text: code (no recognisable calls)
-  - `trainer_script` ROUTE15_BIKER1: OPP_BIKER #3 (BIKER, BIKER_GENE); Route15Biker1Text: code (no recognisable calls)
-  - `trainer_script` ROUTE15_BIKER2: OPP_BIKER #4 (BIKER, BIKER_ANDY); Route15Biker2Text: code (no recognisable calls)
-  - `trainer_script` ROUTE15_COOLTRAINER_F3: OPP_JR_TRAINER_F #22 (JR_TRAINER_F, ZOE); Route15CooltrainerF3Text: code (no recognisable calls)
-  - `trainer_script` ROUTE15_COOLTRAINER_F4: OPP_JR_TRAINER_F #23 (JR_TRAINER_F, JR_TRAINER_F_AMY); Route15CooltrainerF4Text: code (no recognisable calls)
   - `cut_tree` 11 block(s): candidate cut-tree blocks (Yellow CutTreeBlockSwaps ids; most are scenery) at block coords (9,4) (10,4) (11,4) (15,4) (16,4) (17,4) (23,4) (24,4) (26,4) (27,4) (28,4); PC needs cuttree_event objects + cut block variants
 - **Route15Gate2F**
   - `npc_script` ROUTE15GATE2F_OAKS_AIDE: Route15Gate2FOaksAideText: checks EVENT_GOT_EXP_ALL; call GetItemName; call CopyData; predef OaksAideScript; sets EVENT_GOT_EXP_ALL; text .ExpAllText; text _Route15Gate2FOaksAideExpAllText
@@ -689,17 +658,6 @@ what the Yellow routine does (events checked/set, items given, texts).
   - `npc_script` ROUTE18GATE2F_COOK: Route18Gate2FCookText: predef DoInGameTradeDialogue
   - `bg_script` bg TEXT_ROUTE18GATE2F_LEFT_BINOCULARS (1,2): Route18Gate2FLeftBinocularsText: text .Text; jp GateUpstairsScript_PrintIfFacingUp; text _Route18Gate2FLeftBinocularsText
   - `bg_script` bg TEXT_ROUTE18GATE2F_RIGHT_BINOCULARS (6,2): Route18Gate2FRightBinocularsText: text .Text; jp GateUpstairsScript_PrintIfFacingUp; text _Route18Gate2FRightBinocularsText
-- **Route19**
-  - `trainer_script` ROUTE19_COOLTRAINER_M1: OPP_SWIMMER #2 (SWIMMERM, TUCKER); Route19CooltrainerM1Text: code (no recognisable calls)
-  - `trainer_script` ROUTE19_COOLTRAINER_M2: OPP_SWIMMER #3 (SWIMMERM, JEROME); Route19CooltrainerM2Text: code (no recognisable calls)
-  - `trainer_script` ROUTE19_SWIMMER1: OPP_SWIMMER #4 (SWIMMERM, HAROLD); Route19Swimmer1Text: code (no recognisable calls)
-  - `trainer_script` ROUTE19_SWIMMER2: OPP_SWIMMER #5 (SWIMMERM, SWIMMERM_PAUL); Route19Swimmer2Text: code (no recognisable calls)
-  - `trainer_script` ROUTE19_SWIMMER3: OPP_SWIMMER #6 (SWIMMERM, SWIMMERM_QUINN); Route19Swimmer3Text: code (no recognisable calls)
-  - `trainer_script` ROUTE19_SWIMMER4: OPP_SWIMMER #7 (SWIMMERM, SWIMMERM_RAY); Route19Swimmer4Text: code (no recognisable calls)
-  - `trainer_script` ROUTE19_SWIMMER5: OPP_BEAUTY #12 (BEAUTY, NELL); Route19Swimmer5Text: code (no recognisable calls)
-  - `trainer_script` ROUTE19_SWIMMER6: OPP_BEAUTY #13 (BEAUTY, OPAL); Route19Swimmer6Text: code (no recognisable calls)
-  - `trainer_script` ROUTE19_SWIMMER7: OPP_SWIMMER #8 (SWIMMERM, SWIMMERM_REED); Route19Swimmer7Text: code (no recognisable calls)
-  - `trainer_script` ROUTE19_SWIMMER8: OPP_BEAUTY #14 (BEAUTY, PEG); Route19Swimmer8Text: code (no recognisable calls)
 - **Route2**
   - `cut_tree` 29 block(s): candidate cut-tree blocks (Yellow CutTreeBlockSwaps ids; most are scenery) at block coords (0,1) (1,1) (2,1) (3,1) (0,2) (1,2) (2,2) (3,2) (0,3) (1,3) (2,3) (3,3) (6,3) (7,3) (2,5) (0,10) (2,10) (3,10) (7,11) (2,19) (2,24) (3,24) (4,24) (2,25) (3,25) (4,25) (6,26) (6,30) (6,34); PC needs cuttree_event objects + cut block variants
 - **Route20**
@@ -766,15 +724,6 @@ what the Yellow routine does (events checked/set, items given, texts).
   - `map_script` 2 script states: DEFAULT, PLAYER_MOVING
   - `coord_trigger` 2 coords: (2,3) (2,4)
 - **Route9**
-  - `trainer_script` ROUTE9_COOLTRAINER_F1: OPP_JR_TRAINER_F #5 (JR_TRAINER_F, JR_TRAINER_F_IRIS); Route9CooltrainerF1Text: code (no recognisable calls)
-  - `trainer_script` ROUTE9_COOLTRAINER_M1: OPP_YOUNGSTER #14 (YOUNGSTER, DREW); Route9AJText: code (no recognisable calls)
-  - `trainer_script` ROUTE9_COOLTRAINER_M2: OPP_JR_TRAINER_M #8 (JR_TRAINER_M, JR_TRAINER_M_DEREK); Route9CooltrainerM2Text: code (no recognisable calls)
-  - `trainer_script` ROUTE9_COOLTRAINER_F2: OPP_JR_TRAINER_F #6 (JR_TRAINER_F, RELI); Route9CooltrainerF2Text: code (no recognisable calls)
-  - `trainer_script` ROUTE9_HIKER1: OPP_HIKER #11 (HIKER, EOIN); Route9Hiker1Text: code (no recognisable calls)
-  - `trainer_script` ROUTE9_HIKER2: OPP_HIKER #6 (HIKER, CLARKE); Route9Hiker2Text: code (no recognisable calls)
-  - `trainer_script` ROUTE9_YOUNGSTER1: OPP_BUG_CATCHER #13 (BUG_CATCHER, RICK); Route9Youngster1Text: code (no recognisable calls)
-  - `trainer_script` ROUTE9_HIKER3: OPP_HIKER #5 (HIKER, HIKER_DREW); Route9Hiker3Text: code (no recognisable calls)
-  - `trainer_script` ROUTE9_YOUNGSTER2: OPP_BUG_CATCHER #14 (BUG_CATCHER, BUG_CATCHER_DOUG); Route9Youngster2Text: code (no recognisable calls)
   - `cut_tree` 35 block(s): candidate cut-tree blocks (Yellow CutTreeBlockSwaps ids; most are scenery) at block coords (3,1) (4,1) (5,1) (6,1) (7,1) (15,1) (16,1) (3,2) (4,2) (5,2) (6,2) (7,2) (2,4) (28,5) (29,5) (5,8) (6,8) (7,8) (8,8) (9,8) (10,8) (11,8) (14,8) (15,8) (16,8) (17,8) (18,8) (19,8) (20,8) (21,8) (22,8) (23,8) (24,8) (25,8) (26,8); PC needs cuttree_event objects + cut block variants
 - **SSAnne1FRooms**
   - `npc_script` SSANNE1FROOMS_WIGGLYTUFF: SSAnne1FRoomsWigglytuffText: text _SSAnne1FRoomsWigglytuffText; call PlayCry
@@ -875,9 +824,6 @@ what the Yellow routine does (events checked/set, items given, texts).
   - `bg_script` bg TEXT_SUMMERBEACHHOUSE_POSTER2 (7,0): SummerBeachHousePoster2Text: text .SummerBeachHousePoster2Text2; text .SummerBeachHousePoster2Text1; text _SummerBeachHousePoster2Text1; text _SummerBeachHousePoster2Text2
   - `bg_script` bg TEXT_SUMMERBEACHHOUSE_POSTER3 (11,0): SummerBeachHousePoster3Text: text .SummerBeachHousePoster3Text2; text .SummerBeachHousePoster3Text1; text _SummerBeachHousePoster3Text1; text _SummerBeachHousePoster3Text2
   - `bg_script` bg TEXT_SUMMERBEACHHOUSE_PRINTER (13,1): SummerBeachHousePrinterText: text .SummerBeachHousePrinterText2; text .SummerBeachHousePrinterText3; yes/no; jp SummerBeachHousePrintHighScoreScript; call SaveScreenTilesToBuffer2; callfar Printer_PrepareSurfingMinigameHighScoreTileMap; call WaitFo…
-- **TradeCenter**
-  - `hidden_event` hidden (5,4): CableClubRightGameboy ANY_FACING
-  - `hidden_event` hidden (4,4): CableClubLeftGameboy ANY_FACING
 - **UndergroundPathRoute5**
   - `npc_script` UNDERGROUNDPATHROUTE5_LITTLE_GIRL: UndergroundPathRoute5LittleGirlText: predef DoInGameTradeDialogue; text UndergroundPathEntranceRoute5_TextScriptEndingText
 - **VermilionCity**
@@ -937,11 +883,6 @@ what the Yellow routine does (events checked/set, items given, texts).
   - `cut_tree` 3 block(s): candidate cut-tree blocks (Yellow CutTreeBlockSwaps ids; most are scenery) at block coords (7,2) (0,9) (4,11); PC needs cuttree_event objects + cut block variants
   - `map_script` 11 script states: DEFAULT, AFTER_POKEDEX, POST_CATCH_TRAINING, OLD_MAN_START_CATCH_TRAINING, OLD_MAN_END_CATCH_TRAINING, PLAYER_MOVING_DOWN, PLAYER_MOVING_DOWN_POST_TRAINING, OLD_MAN_INITIAL_CATCH_TRAINING, OLD_MAN_END_INITIAL_CATCH_TRAINING, POST_INITIAL_CATCH_TRAINING, OLD_MAN_MOVING_DOWN
 - **ViridianForest**
-  - `trainer_script` VIRIDIANFOREST_YOUNGSTER2: OPP_BUG_CATCHER #1 (BUG_CATCHER, BUG_CATCHER_TROY); ViridianForestYoungster2Text: code (no recognisable calls)
-  - `trainer_script` VIRIDIANFOREST_YOUNGSTER3: OPP_BUG_CATCHER #2 (BUG_CATCHER, VERN); ViridianForestYoungster3Text: code (no recognisable calls)
-  - `trainer_script` VIRIDIANFOREST_YOUNGSTER4: OPP_BUG_CATCHER #3 (BUG_CATCHER, WYATT); ViridianForestYoungster4Text: code (no recognisable calls)
-  - `trainer_script` VIRIDIANFOREST_COOLTRAINER_F: OPP_LASS #19 (LASS, ROSE); ViridianForestCooltrainerFText: code (no recognisable calls)
-  - `trainer_script` VIRIDIANFOREST_YOUNGSTER5: OPP_BUG_CATCHER #15 (BUG_CATCHER, SAMMY); ViridianForestYoungster5Text: code (no recognisable calls)
   - `bg_script` bg TEXT_VIRIDIANFOREST_TRAINER_TIPS1 (24,40): ViridianForestTrainerTips1Text: text ViridianForestPrintTrainerTips1Text; jp ViridianForestSign_Common
   - `bg_script` bg TEXT_VIRIDIANFOREST_USE_ANTIDOTE_SIGN (16,32): ViridianForestUseAntidoteSignText: text ViridianForestPrintUseAntidoteSignText; jp ViridianForestSign_Common
   - `bg_script` bg TEXT_VIRIDIANFOREST_TRAINER_TIPS2 (26,17): ViridianForestTrainerTips2Text: text ViridianForestPrintTrainerTips2Text; jp ViridianForestSign_Common

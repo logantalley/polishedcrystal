@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'utils/yellow'))
 
 import yellow_data as yd  # noqa: E402
-import convert_parties  # noqa: E402
 
 pytestmark = pytest.mark.skipif(not (yd.YELLOW / 'data/trainers/parties.asm').exists(),
                                 reason='needs pokeyellow (set POKEYELLOW)')
@@ -36,7 +35,7 @@ def test_party_count(parties):
     index = load('out/trainer_index.json')
     assert len(index) == 396
     assert set(index) == {f'{p["class"]},{p["index"]}' for p in parties}
-    staged = (HERE / 'out/parties.asm').read_text()
+    staged = (ROOT / 'data/trainers/parties.asm').read_text()
     assert len(re.findall(r'^\t; Yellow \w+ #\d+:', staged, re.M)) == 396
 
 
@@ -89,8 +88,8 @@ def test_every_move_mapped():
 
 def test_index_ids_match_staged_constants():
     index = load('out/trainer_index.json')
-    consts = (HERE / 'out/trainer_constants.asm').read_text()
-    staged = (HERE / 'out/parties.asm').read_text()
+    consts = (ROOT / 'constants/trainer_constants.asm').read_text()
+    staged = (ROOT / 'data/trainers/parties.asm').read_text()
     defined = set(re.findall(r'^\tconst (\w+)', consts, re.M))
     for k, v in index.items():
         if not v['pc_id'].isdigit():
@@ -107,9 +106,10 @@ def test_rival_variants_keep_yellow_order():
         assert index[k]['pc_index'] == int(k.split(',')[1])
 
 
-def test_staged_output_is_current(tmp_path, monkeypatch):
-    """re-running the converter reproduces the committed staged files"""
-    monkeypatch.setattr(convert_parties, 'OUT', tmp_path)
-    convert_parties.main()
-    for f in tmp_path.iterdir():
-        assert f.read_text() == (HERE / 'out' / f.name).read_text(), f.name
+def test_parties_are_wired():
+    """wave 2 wired the staged parties; convert_parties.py is frozen (see its
+    docstring), so the old "staged output is current" check is retired"""
+    live = (ROOT / 'data/trainers/parties.asm').read_text()
+    assert 'STAGED' not in live.splitlines()[0]
+    for f in ('parties.asm', 'trainer_constants.asm'):
+        assert not (HERE / 'out' / f).exists(), f

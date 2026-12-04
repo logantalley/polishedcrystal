@@ -39,7 +39,10 @@ def report(out):
 @pytest.fixture(scope='module')
 def yellow():
     from yellow_source import Yellow
-    return Yellow(YELLOW)
+    y = Yellow(YELLOW)
+    for c in ('TRADE_CENTER', 'COLOSSEUM'):   # PC keeps its own link rooms
+        y.maps.pop(c)
+    return y
 
 
 def parse_warps(path):
@@ -49,10 +52,12 @@ def parse_warps(path):
 
 def test_map_count(out, report, yellow):
     # 249 Yellow map ids - 21 UNUSED_MAP_* - 4 *_COPY maps (no reachable header)
-    assert report['counts']['maps'] == 223 == len(yellow.maps)
-    assert len(list((out / 'maps').glob('*.asm'))) == 223
+    # - Trade Center and Colosseum (PC's link rooms are kept instead)
+    assert report['counts']['maps'] == 221 == len(yellow.maps)
+    assert len(list((out / 'maps').glob('*.asm'))) == 221
     consts = re.findall(r'^\tmap_const (\w+),', (out / 'constants/map_constants.asm').read_text(), re.M)
-    assert len(consts) == len(set(consts)) == 223
+    # + PC's Pokecenter 2F, Trade Center, Colosseum (utils/yellow/live_config.json)
+    assert len(consts) == len(set(consts)) == 224
 
 
 def test_groups_under_limit(out):
@@ -121,3 +126,39 @@ def test_assembles(out):
     r = subprocess.run([sys.executable, str(ROOT / 'utils/yellow/check_asm.py'), '--out', str(out)],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stdout[-4000:]
+
+
+def test_live_tree_is_current(out):
+    """the live tables equal a fresh run (re-run `import.py --apply` after
+    changing the importer or its inputs); map scripts still carrying an
+    untouched generated marker equal the fresh output"""
+    import live
+    for rel in live.APPLY_FILES:
+        assert (ROOT / rel).read_bytes() == (out / rel).read_bytes(), rel
+    for p in (out / 'maps').glob('*'):
+        dst = ROOT / 'maps' / p.name
+        assert dst.exists(), p.name
+        if p.suffix == '.ablk' or live.is_untouched(dst.read_text()):
+            assert dst.read_bytes() == p.read_bytes(), p.name
+
+
+def test_hand_edits_are_protected(tmp_path):
+    import live
+    text = live.mark_generated('Foo_MapScriptHeader:\n\tend\n')
+    assert live.is_untouched(text)
+    assert not live.is_untouched(text.replace('\tend', '\tend ; edited'))
+    assert not live.is_untouched(text.split('\n', 1)[1])
+
+
+def test_event_flag_merge():
+    import live
+    src = '\tconst_def\n' + '\tconst_skip\n' * 9 + '\tconst EVENT_PC\n\tconst EVENT_OLD ; yellow\n\tconst_skip\n'
+    text, st = live.merge_event_flags(src, ['EVENT_PC', 'EVENT_NEW'])
+    lines = text.split('\n')
+    # slots 0-7 are the per-map temporary flags: never used
+    assert lines[9] == '\tconst EVENT_NEW ; yellow'
+    assert '\tconst_skip ; was EVENT_OLD (yellow)' in lines
+    assert st['shared_with_pc'] == 1 and st['added'] == 1
+    # stable: re-merging keeps the slot
+    text2, st2 = live.merge_event_flags(text, ['EVENT_PC', 'EVENT_NEW'])
+    assert text2 == text and st2['kept'] == 1

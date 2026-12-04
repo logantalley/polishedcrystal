@@ -13,6 +13,13 @@ Writes (STAGED, not wired into the build):
   utils/yellow/out/trainer_ids.asm        just the Yellow classes' const lists
   utils/yellow/out/trainer_index.json     (Yellow class, party index) -> PC class, ID, name
 
+WIRED (wave 2): the output now lives in data/trainers/parties.asm and
+constants/trainer_constants.asm (the staged copies were removed); only
+out/trainer_index.json is still read (by import.py). This tool is frozen: it
+reads PC's pre-port Kanto maps for trainer names, so it must be run against
+the pre-wave-2 tree (commit b11b37b) and its output copied over by hand.
+Hand edits to the live parties are fine.
+
 Classes Yellow does not use keep PC's parties and consts. Species and levels
 are Yellow's. Regular trainers get PC's default level-up moves; parties with
 Yellow special movesets and boss parties get tr_moves (Yellow's moves through
