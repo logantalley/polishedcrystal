@@ -439,7 +439,7 @@ class Importer:
         for const, px, py in LANDMARKS:
             lab = by_const[const]
             base = lab[:-4]
-            display = tc.recase(self.y.place_names.get(lab, base)).replace('#', 'Poké')
+            display = tc.recase(self.y.place_names.get(lab, base)).replace('#', 'Poké').replace('<PKMN>', 'Pokémon')
             if len(display) > 11 and ' ' in display:
                 display = display.replace(' ', '¯', 1)
             self.landmarks.append((const, lab, px, py, display, coords[lab]))

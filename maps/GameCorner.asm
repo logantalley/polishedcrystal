@@ -316,7 +316,7 @@ GameCornerHiddenCoins3Script:
 	givecoins 20
 	setevent EVENT_GAME_CORNER_HIDDEN_COINS_3
 	setval 20
-	sjump GameCornerFoundCoinsScript
+	sjumpfwd GameCornerFoundCoinsScript
 .done
 	end
 
@@ -330,7 +330,7 @@ GameCornerHiddenCoins4Script:
 	givecoins 10
 	setevent EVENT_GAME_CORNER_HIDDEN_COINS_4
 	setval 10
-	sjump GameCornerFoundCoinsScript
+	sjumpfwd GameCornerFoundCoinsScript
 .done
 	end
 
@@ -344,7 +344,7 @@ GameCornerHiddenCoins5Script:
 	givecoins 10
 	setevent EVENT_GAME_CORNER_HIDDEN_COINS_5
 	setval 10
-	sjump GameCornerFoundCoinsScript
+	sjumpfwd GameCornerFoundCoinsScript
 .done
 	end
 
@@ -358,7 +358,7 @@ GameCornerHiddenCoins6Script:
 	givecoins 20
 	setevent EVENT_GAME_CORNER_HIDDEN_COINS_6
 	setval 20
-	sjump GameCornerFoundCoinsScript
+	sjumpfwd GameCornerFoundCoinsScript
 .done
 	end
 
@@ -372,7 +372,7 @@ GameCornerHiddenCoins7Script:
 	givecoins 10
 	setevent EVENT_GAME_CORNER_HIDDEN_COINS_7
 	setval 10
-	sjump GameCornerFoundCoinsScript
+	sjumpfwd GameCornerFoundCoinsScript
 .done
 	end
 
@@ -386,7 +386,7 @@ GameCornerHiddenCoins8Script:
 	givecoins 10
 	setevent EVENT_GAME_CORNER_HIDDEN_COINS_8
 	setval 10
-	sjump GameCornerFoundCoinsScript
+	sjumpfwd GameCornerFoundCoinsScript
 .done
 	end
 
@@ -400,7 +400,7 @@ GameCornerHiddenCoins9Script:
 	givecoins 10
 	setevent EVENT_GAME_CORNER_HIDDEN_COINS_9
 	setval 10
-	sjump GameCornerFoundCoinsScript
+	sjumpfwd GameCornerFoundCoinsScript
 .done
 	end
 
@@ -414,7 +414,7 @@ GameCornerHiddenCoins10Script:
 	givecoins 40
 	setevent EVENT_GAME_CORNER_HIDDEN_COINS_10
 	setval 40
-	sjump GameCornerFoundCoinsScript
+	sjumpfwd GameCornerFoundCoinsScript
 .done
 	end
 
@@ -428,7 +428,7 @@ GameCornerHiddenCoins11Script:
 	givecoins 100
 	setevent EVENT_GAME_CORNER_HIDDEN_COINS_11
 	setval 100
-	sjump GameCornerFoundCoinsScript
+	sjumpfwd GameCornerFoundCoinsScript
 .done
 	end
 
@@ -442,7 +442,7 @@ GameCornerHiddenCoins12Script:
 	givecoins 10
 	setevent EVENT_GAME_CORNER_HIDDEN_COINS_12
 	setval 10
-	sjump GameCornerFoundCoinsScript
+	sjumpfwd GameCornerFoundCoinsScript
 .done
 	end
 

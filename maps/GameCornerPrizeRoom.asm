@@ -41,7 +41,7 @@ GameCornerPrizeRoomMon1VendorScript:
 
 .abra
 	checkcoins 230
-	ifequalfwd HAVE_LESS, GameCornerPrizeRoomNotEnoughCoinsScript
+	ifequal HAVE_LESS, GameCornerPrizeRoomNotEnoughCoinsScript
 	getmonname ABRA, STRING_BUFFER_3
 	scall GameCornerPrizeRoomAskBuyScript
 	iffalse_jumpopenedtext GameCornerPrizeRoomComeAgainText
@@ -58,7 +58,7 @@ GameCornerPrizeRoomMon1VendorScript:
 
 .vulpix
 	checkcoins 1000
-	ifequalfwd HAVE_LESS, GameCornerPrizeRoomNotEnoughCoinsScript
+	ifequal HAVE_LESS, GameCornerPrizeRoomNotEnoughCoinsScript
 	getmonname VULPIX, STRING_BUFFER_3
 	scall GameCornerPrizeRoomAskBuyScript
 	iffalse_jumpopenedtext GameCornerPrizeRoomComeAgainText
@@ -75,7 +75,7 @@ GameCornerPrizeRoomMon1VendorScript:
 
 .wigglytuff
 	checkcoins 2680
-	ifequalfwd HAVE_LESS, GameCornerPrizeRoomNotEnoughCoinsScript
+	ifequal HAVE_LESS, GameCornerPrizeRoomNotEnoughCoinsScript
 	getmonname WIGGLYTUFF, STRING_BUFFER_3
 	scall GameCornerPrizeRoomAskBuyScript
 	iffalse_jumpopenedtext GameCornerPrizeRoomComeAgainText
@@ -123,7 +123,7 @@ GameCornerPrizeRoomMon2VendorScript:
 
 .scyther
 	checkcoins 6500
-	ifequalfwd HAVE_LESS, GameCornerPrizeRoomNotEnoughCoinsScript
+	ifequal HAVE_LESS, GameCornerPrizeRoomNotEnoughCoinsScript
 	getmonname SCYTHER, STRING_BUFFER_3
 	scall GameCornerPrizeRoomAskBuyScript
 	iffalse_jumpopenedtext GameCornerPrizeRoomComeAgainText
@@ -140,7 +140,7 @@ GameCornerPrizeRoomMon2VendorScript:
 
 .pinsir
 	checkcoins 6500
-	ifequalfwd HAVE_LESS, GameCornerPrizeRoomNotEnoughCoinsScript
+	ifequal HAVE_LESS, GameCornerPrizeRoomNotEnoughCoinsScript
 	getmonname PINSIR, STRING_BUFFER_3
 	scall GameCornerPrizeRoomAskBuyScript
 	iffalse_jumpopenedtext GameCornerPrizeRoomComeAgainText
@@ -157,7 +157,7 @@ GameCornerPrizeRoomMon2VendorScript:
 
 .porygon
 	checkcoins 9999
-	ifequalfwd HAVE_LESS, GameCornerPrizeRoomNotEnoughCoinsScript
+	ifequal HAVE_LESS, GameCornerPrizeRoomNotEnoughCoinsScript
 	getmonname PORYGON, STRING_BUFFER_3
 	scall GameCornerPrizeRoomAskBuyScript
 	iffalse_jumpopenedtext GameCornerPrizeRoomComeAgainText
