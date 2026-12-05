@@ -89,6 +89,8 @@ ViridianCityOldMan2Script:
 	iftrue_jumptext ViridianCityOldManLosingMyTouchText
 ViridianCityOldManInitialTrainingScript:
 	showtext ViridianCityOldManHadMyCoffeeNowText
+	; the first time the Rattata breaks free (Yellow's EVENT_INITIAL_CATCH_TRAINING)
+	loadmem wCatchTutorialTrainer, CATCHTUTORIAL_OLD_MAN | 1 << CATCHTUTORIAL_BREAK_FREE_F
 	scall ViridianCityOldManCatchDemoScript
 	setevent EVENT_COMPLETED_CATCH_TRAINING
 	showtext ViridianCityOldManLosingMyTouchText
@@ -111,29 +113,19 @@ ViridianCityOldManScript:
 	writetext ViridianCityOldManWatchCloselyText
 	waitbutton
 	closetext
+	; this time he catches it
+	loadmem wCatchTutorialTrainer, CATCHTUTORIAL_OLD_MAN
 	scall ViridianCityOldManCatchDemoScript
 	setevent EVENT_COMPLETED_CATCH_TRAINING_AGAIN
 	jumptext ViridianCityOldManYouNeedToWeakenTheTargetText
 
-; Yellow's BATTLE_TYPE_OLD_MAN demo (the old man throws a ball at a wild
-; Rattata and misses) as a cutscene
+; Yellow's BATTLE_TYPE_OLD_MAN demo: the old man's back pic throws a Poké Ball
+; at a wild Rattata (PC's catching tutorial battle; wCatchTutorialTrainer is set)
 ViridianCityOldManCatchDemoScript:
 	pause 15
-	pokepic RATTATA
-	cry RATTATA
-	waitsfx
-	pause 30
-	closepokepic
-	showtext ViridianCityWildRattataAppearedText
-	opentext
-	writetext ViridianCityOldManUsedPokeBallText
-	playsound SFX_THROW_BALL
-	waitsfx
-	playsound SFX_BALL_POOF
-	waitsfx
-	writetext ViridianCityRattataBrokeFreeText
-	waitbutton
-	closetext
+	loadwildmon RATTATA, 5
+	catchtutorial BATTLETYPE_TUTORIAL
+	special RestartMapMusic
 	end
 
 ViridianCityOldManLeavesMovement:
@@ -178,21 +170,6 @@ ViridianCityFisherScript:
 	verbosegivetmhm TM_SHADOW_BALL
 	setevent EVENT_GOT_TM42
 	jumpopenedtext ViridianCityFisherTM42ExplanationText
-
-ViridianCityWildRattataAppearedText:
-	text "Wild Rattata"
-	line "appeared!"
-	done
-
-ViridianCityOldManUsedPokeBallText:
-	text "Old Man used"
-	line "# Ball!"
-	done
-
-ViridianCityRattataBrokeFreeText:
-	text "Darn! The #mon"
-	line "broke free!"
-	done
 
 ViridianCityYoungster1Text:
 	text "Those # BALLs"

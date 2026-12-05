@@ -53,6 +53,9 @@ DoBattle:
 
 .player_2
 	call LoadTileMapToTempTileMap
+	ld a, [wBattleType]
+	cp BATTLETYPE_TUTORIAL
+	jr z, .found_mon ; Yellow's Oak catches Pikachu before you have a Pokémon
 	call CheckPlayerPartyForFitPkmn
 	ld a, d
 	and a
@@ -4340,7 +4343,8 @@ BattleMenu_SafariBall:
 	ld a, POKE_BALL
 	ld [wCurItem], a
 	call DoItemEffect
-	jr .UseItem
+	; the tutorial ends after one ball, caught or not (Yellow's old man misses)
+	jmp .run
 
 .safari
 	ld a, SAFARI_BALL
@@ -7776,10 +7780,14 @@ StartBattle:
 ; This check prevents you from entering a battle without any Pokemon.
 ; Those using walk-through-walls to bypass getting a Pokemon experience
 ; the effects of this check.
+	ld a, [wBattleType]
+	cp BATTLETYPE_TUTORIAL
+	jr z, .ok ; Yellow's Oak catches Pikachu before you have a Pokémon
 	ld a, [wPartyCount]
 	and a
 	ret z
 
+.ok
 	ld a, [wTimeOfDayPal]
 	push af
 	farcall ClearWeather
@@ -8509,11 +8517,23 @@ GetTrainerBackpic:
 ; Load the player character's backpic (6x6) into VRAM starting from vTiles2 tile $31.
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
-	jr z, .Lyra
+	jr z, .tutorial
 	farjp GetPlayerBackpic
 
-.Lyra:
+.tutorial
+	ld a, [wCatchTutorialTrainer]
+	and CATCHTUTORIAL_TRAINER_MASK
 	ld hl, LyraBackpic
+	assert CATCHTUTORIAL_LYRA == 0
+	jr z, .got_backpic
+	ld hl, OakBackpic
+	assert CATCHTUTORIAL_OAK == 1
+	dec a
+	jr z, .got_backpic
+	ld hl, OldManBackpic
+.got_backpic
+	assert BANK(LyraBackpic) == BANK(OakBackpic)
+	assert BANK(LyraBackpic) == BANK(OldManBackpic)
 	ld de, vTiles2 tile $31
 	lb bc, BANK("Trainer Backpics"), 6 * 6
 	jmp DecompressRequest2bpp

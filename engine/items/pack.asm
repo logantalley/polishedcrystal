@@ -974,8 +974,14 @@ DrawPackGFX:
 	; place pack gfx
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
+	jr nz, .not_lyra
+	; Yellow's Oak and old man use the player's pack
+	ld a, [wCatchTutorialTrainer]
+	and CATCHTUTORIAL_TRAINER_MASK
+	assert CATCHTUTORIAL_LYRA == 0
 	ld bc, PlayerPackGFX + PLAYER_FEMALE * NUM_POCKETS * 2
 	jr z, .got_pointers
+.not_lyra
 
 	assert NUM_POCKETS * 2 == 12
 	ld a, [wPlayerGender]

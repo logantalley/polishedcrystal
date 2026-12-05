@@ -335,7 +335,16 @@ EnterMapWarp:
 	ld a, c
 	cp TILESET_POKECENTER
 	jr z, .pokecenter_pokecom
+	cp TILESET_GEN1_POKECENTER
+	jr z, .pokecenter_pokecom
 	cp TILESET_POKECOM_CENTER
+	jr z, .pokecenter_pokecom
+	; Yellow's Indigo Plateau lobby has a nurse but a Gen 1 Mart tileset
+	ld a, [wNextMapGroup]
+	cp GROUP_INDIGO_PLATEAU_LOBBY
+	ret nz
+	ld a, [wNextMapNumber]
+	cp MAP_INDIGO_PLATEAU_LOBBY
 	ret nz
 .pokecenter_pokecom
 	ld a, [wPrevMapGroup]

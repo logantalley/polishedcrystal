@@ -802,9 +802,15 @@ INCLUDE "gfx/mart/battle_tower.pal"
 _CGB_PackPals:
 ; pack pals
 	ld a, [wBattleType]
-	ld hl, PackPals + PLAYER_FEMALE * 8 palettes
 	cp BATTLETYPE_TUTORIAL
+	jr nz, .not_lyra
+	; Yellow's Oak and old man use the player's pack
+	ld a, [wCatchTutorialTrainer]
+	and CATCHTUTORIAL_TRAINER_MASK
+	assert CATCHTUTORIAL_LYRA == 0
+	ld hl, PackPals + PLAYER_FEMALE * 8 palettes
 	jr z, .got_gender
+.not_lyra
 
 	ld a, [wPlayerGender]
 	assert NUM_PLAYER_GENDERS <= 4 ; since `rrca :: rrca` only works for up to 2 bits

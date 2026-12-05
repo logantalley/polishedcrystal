@@ -841,7 +841,8 @@ wUsePPUp::
 
 wTempForm:: db
 
-	ds 1 ; unused
+; CATCHTUTORIAL_* trainer | 1 << CATCHTUTORIAL_BREAK_FREE_F; reset after the battle
+wCatchTutorialTrainer:: db
 
 wMonTriedToEvolve:: db
 

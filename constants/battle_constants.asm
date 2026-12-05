@@ -154,6 +154,17 @@ DEF STAT_SKIPTEXT  EQU 1 << STAT_SKIPTEXT_F
 	const BATTLETYPE_NEVER_SHINY
 	const BATTLETYPE_LEGENDARY
 
+; wCatchTutorialTrainer values: who plays BATTLETYPE_TUTORIAL (see engine/events/catch_tutorial.asm)
+	const_def
+	const CATCHTUTORIAL_LYRA    ; 0
+	const CATCHTUTORIAL_OAK     ; 1 (Yellow's BATTLE_TYPE_PIKACHU)
+	const CATCHTUTORIAL_OLD_MAN ; 2 (Yellow's BATTLE_TYPE_OLD_MAN)
+DEF NUM_CATCHTUTORIAL_TRAINERS EQU const_value
+DEF CATCHTUTORIAL_TRAINER_MASK EQU %00000011
+; the Poké Ball shakes three times and the Pokémon breaks free
+; (the old man's first demo in Yellow)
+DEF CATCHTUTORIAL_BREAK_FREE_F EQU 7
+
 ; BattleVarPairs indexes (see home/battle_vars.asm)
 	const_def
 	const BATTLE_VARS_SUBSTATUS1

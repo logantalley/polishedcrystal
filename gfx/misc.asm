@@ -136,6 +136,9 @@ KrisBackpic::  INCBIN "gfx/player/kris_back.2bpp.lzp"
 CrysBackpic::  INCBIN "gfx/player/crys_back.2bpp.lzp"
 BetaBackpic::  INCBIN "gfx/player/beta_back.2bpp.lzp"
 LyraBackpic::  INCBIN "gfx/battle/lyra_back.2bpp.lzp"
+; Yellow's ProfOakPicBack and OldManPicBack, scaled from 4x4 to 6x6 tiles
+OakBackpic::    INCBIN "gfx/battle/oak_back.2bpp.lzp"
+OldManBackpic:: INCBIN "gfx/battle/old_man_back.2bpp.lzp"
 
 
 SECTION "Emote Graphics", ROMX
