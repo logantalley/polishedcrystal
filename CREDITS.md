@@ -103,6 +103,7 @@ Pokémon Polished Crystal would never have been finished without the help of man
 * Pyro for Tamer's sprite.
 * Constantine for Nurse's sprite.
 * Paps for Twins' sprite.
+* dannye and the pokered-gbc contributors (https://github.com/dannye/pokered-gbc) for the trainer pic colours of Blue (the rival), the Channeler and the Gambler.
 * coraldev for the sailboat sprite, and rowboat and sakura petal tiles.
 * MissingNo. Studio for Farigiraf's mini icon.
 * lilbluedemon for some bridge tiles.

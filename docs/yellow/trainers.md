@@ -28,7 +28,11 @@ Tools (re-runnable; read pokeyellow at `$POKEYELLOW`, default
 New classes come after `FIREBREATHER_ASHES` (IDs `$96`-`$9c`;
 `NUM_TRAINER_CLASSES` is now `$9c`, plus 6 pic-only classes). Pics are Yellow's 56x56 PNGs unchanged
 (`gfx/trainers/{jr_trainer_m,jr_trainer_f,channeler,gambler,blue_rival1,blue_rival2,blue_champion}.png`);
-palettes are hand-picked in PC's two-colour format. Base reward = Yellow's
+palettes are in PC's two-colour format: Blue's three (`blue_rival1`, `blue_rival2`,
+`blue_champion`), Channeler's and Gambler's are pokered-gbc's `PAL_GARY1-3`,
+`PAL_CHANNELER` and `PAL_GAMBLER` (Yellow's rival pics are the exact pics pokered-gbc
+uses with those palettes); Jr. Trainer ♂/♀ stay hand-picked (pokered-gbc's green ones
+were drawn for its Gen 2-style pics and tint Yellow's skin shading green). Base reward = Yellow's
 `pic_pointers_money` / 400 (matches PC's scale: Jr. Trainer 2000 → 5 like
 Camper, Champion 9900 → 25). Encounter music: Jr.Trainer♂ youngster, ♀ lass,
 Channeler sage, Gambler hiker, rivals rival.
