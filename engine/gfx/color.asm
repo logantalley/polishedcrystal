@@ -591,10 +591,20 @@ GetPlayerOrMonPalettePointer:
 	and a
 	jr nz, GetMonNormalOrShinyPalettePointer
 
-	ld hl, TrainerPalettes + (LYRA1 - 1) * 2 colors
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
+	jr nz, .not_tutorial
+	ld a, [wCatchTutorialTrainer]
+	and CATCHTUTORIAL_TRAINER_MASK
+	ld hl, TrainerPalettes + (LYRA1 - 1) * 2 colors
 	ret z
+	dec a
+	ld hl, TutorialBackpicPalettes
+	ret z
+	ld hl, TutorialBackpicPalettes + 2 colors
+	ret
+
+.not_tutorial
 
 	; hl = TrainerPalettes + [wPlayerGender] * 2 colors
 	ld a, [wPlayerGender]
@@ -921,6 +931,16 @@ endc
 INCLUDE "data/pokemon/palettes.asm"
 
 INCLUDE "data/trainers/palettes.asm"
+
+TutorialBackpicPalettes:
+; Yellow's Prof. Oak and old man back pics (light, dark; white and black implied)
+if !DEF(MONOCHROME)
+	RGB 27, 27, 25, 14, 11, 09 ; Oak: lab coat; gray-brown hair and trousers
+	RGB 25, 24, 21, 15, 10, 05 ; old man: gray hair; brown coat
+else
+	MONOCHROME_RGB_TWO
+	MONOCHROME_RGB_TWO
+endc
 
 INCLUDE "data/events/paintings/palettes.asm"
 

@@ -31,8 +31,9 @@
 ## Follower design
 
 - **Sprite:** `SPRITE_PIKACHU`, Yellow's `gfx/sprites/pikachu.png` (same 16x96
-  walking layout as PC's sprites), recoloured to PC's NPC palette layout and drawn with
-  the yellow NPC palette.
+  walking layout as PC's sprites), recoloured to PC's NPC palette layout and drawn
+  with its own palette `PAL_OW_PIKACHU` (yellow body, brown stripes and ear marks;
+  time of day, overcast and darkness variants).
 - **Slot:** map object 20 (`PIKACHU_FOLLOWER_MAPOBJ`), movement
   `SPRITEMOVEDATA_PIKACHU` (new `SPRITEMOVEFN_PIKACHU`).
 - **Its own queue:** `wPikachuQueue` (not saved). `ApplyMovementToFollower` gets one

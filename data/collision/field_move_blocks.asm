@@ -15,6 +15,7 @@ CutGrassBlockPointers:
 	dbw TILESET_FOREST, .forest
 	dbw TILESET_PARK, .park
 	dbw TILESET_SAFARI_ZONE, .safari_zone
+	dbw TILESET_GEN1_OVERWORLD, .gen1_overworld
 	db -1
 
 ; Which meta tile are we facing, and which should we replace it with?
@@ -118,6 +119,11 @@ CutGrassBlockPointers:
 	db $2e, $2a ; long
 	db $2f, $2b ; long
 	db $4b, $27
+	db -1
+
+.gen1_overworld
+; Yellow's CutTreeBlockSwaps: the only grass block becomes bare ground
+	db $0b, $0a
 	db -1
 
 WhirlpoolBlockPointers:

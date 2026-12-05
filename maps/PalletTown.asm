@@ -78,25 +78,13 @@ PalletTownOakStopsPlayerScript:
 .face_left
 	turnobject PALLETTOWN_OAK, LEFT
 .pikachu
-	; Yellow's BATTLE_TYPE_PIKACHU (Oak catches the wild Pikachu) as a cutscene
+	; Yellow's BATTLE_TYPE_PIKACHU: a wild Pikachu appears and Oak's back pic
+	; throws a Poké Ball and catches it (PC's catching tutorial battle)
 	pause 15
-	pokepic PIKACHU
-	cry PIKACHU
-	waitsfx
-	pause 30
-	closepokepic
-	showtext PalletTownWildPikachuAppearedText
-	opentext
-	writetext PalletTownOakUsedPokeBallText
-	playsound SFX_THROW_BALL
-	waitsfx
-	playsound SFX_BALL_POOF
-	waitsfx
-	writetext PalletTownPikachuWasCaughtText
-	playsound SFX_CAUGHT_MON
-	waitsfx
-	waitbutton
-	closetext
+	loadmem wCatchTutorialTrainer, CATCHTUTORIAL_OAK
+	loadwildmon PIKACHU, 5
+	catchtutorial BATTLETYPE_TUTORIAL
+	playmusic MUSIC_PROF_OAK
 	showtext PalletTownOakWhewText
 	turnobject PALLETTOWN_OAK, UP
 	showtext PalletTownOakComeWithMe
@@ -151,22 +139,6 @@ PalletTownOakWalksToLabMovement:
 PalletTownOakHeyWaitDontGoOutText:
 	text "Oak: Hey! Wait!"
 	line "Don't go out!"
-	done
-
-PalletTownWildPikachuAppearedText:
-	text "Wild Pikachu"
-	line "appeared!"
-	done
-
-PalletTownOakUsedPokeBallText:
-	text "Oak used"
-	line "# Ball!"
-	done
-
-PalletTownPikachuWasCaughtText:
-	text "All right!"
-	line "Pikachu was"
-	cont "caught!"
 	done
 
 PalletTownGirlText:

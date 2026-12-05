@@ -227,5 +227,5 @@ SpriteHeaders:
 	overworld_sprite CableCarSpriteGFX, STANDING_SPRITE, PAL_OW_CABLE_CAR
 	overworld_sprite LilypadSpriteGFX, STANDING_SPRITE, PAL_OW_COPY_BG_GRASS
 	overworld_sprite GamblerAsleepSpriteGFX, STANDING_SPRITE, PAL_OW_BROWN
-	overworld_sprite PikachuSpriteGFX, WALKING_SPRITE, PAL_NPC_YELLOW - 1
+	overworld_sprite PikachuSpriteGFX, WALKING_SPRITE, PAL_OW_PIKACHU
 	assert_table_length NUM_OVERWORLD_SPRITES
