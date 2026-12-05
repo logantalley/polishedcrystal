@@ -9,8 +9,6 @@ INCLUDE "engine/pokemon/learn.asm"
 INCLUDE "data/items/attributes.asm"
 INCLUDE "engine/overworld/npc_movement.asm"
 INCLUDE "engine/events/happiness_egg.asm"
-INCLUDE "engine/events/bills_grandfather.asm"
-INCLUDE "engine/events/hidden_power_guru.asm"
 INCLUDE "engine/events/haircut_etc.asm"
 
 
@@ -19,6 +17,8 @@ SECTION "Special Events", ROMX
 INCLUDE "engine/events/shiny_ditto.asm"
 INCLUDE "engine/events/mint_tea.asm"
 INCLUDE "engine/events/yellow/area1.asm"
+INCLUDE "engine/events/bills_grandfather.asm" ; moved out of bank1 (pikachu follower)
+INCLUDE "engine/events/hidden_power_guru.asm"
 
 
 SECTION "bank2", ROMX
@@ -585,3 +585,18 @@ INCLUDE "engine/events/yellow/safari_zone.asm"
 SECTION "Yellow Fixup Engine", ROMX
 
 INCLUDE "engine/events/yellow/fixup_engine.asm"
+
+
+SECTION "Yellow Fixup Maps Events", ROMX
+
+INCLUDE "engine/events/yellow/fixup_maps.asm"
+
+
+SECTION "Pikachu Follower", ROMX
+
+INCLUDE "engine/pikachu/follower.asm"
+
+
+SECTION "Pikachu Portraits", ROMX
+
+INCLUDE "gfx/pikachu_portraits.asm"

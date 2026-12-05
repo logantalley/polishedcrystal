@@ -1,9 +1,9 @@
 ; yellow-import: generated sha1 4dc22a0b2312d9655cdf2937961d1e9a3621af03 (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route9_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, Route9CutTreeCallback
 
 	def_warp_events
 
@@ -24,6 +24,7 @@ Route9_MapScriptHeader:
 	object_event 45, 15, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute9Hiker3, -1
 	object_event 40,  8, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute9Youngster2, -1
 	tmhmball_event 10, 15, TM_CALM_MIND, EVENT_ROUTE_9_TM_CALM_MIND
+	cuttree_event  5,  8, -1
 
 	object_const_def
 	const ROUTE9_COOLTRAINER_F1
@@ -36,6 +37,7 @@ Route9_MapScriptHeader:
 	const ROUTE9_HIKER3
 	const ROUTE9_YOUNGSTER2
 	const ROUTE9_TM_TELEPORT
+	const ROUTE9_CUT_TREE1
 
 GenericTrainerRoute9CooltrainerF1:
 	generictrainer JR_TRAINER_F, JR_TRAINER_F_IRIS, EVENT_BEAT_ROUTE_9_TRAINER_0, .SeenText, .BeatenText
@@ -213,3 +215,8 @@ Route9SignText:
 	line "Cerulean City-"
 	cont "Rock Tunnel"
 	done
+
+Route9CutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock  4,  8, $4c
+	endcallback

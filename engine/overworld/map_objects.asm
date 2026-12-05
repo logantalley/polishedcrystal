@@ -599,6 +599,7 @@ endr
 	dw .MovementTinyWindows          ; SPRITEMOVEFN_TINY_WINDOWS
 	dw .MovementBigHoOh              ; SPRITEMOVEFN_BIG_HO_OH
 	dw .MovementBigLugia             ; SPRITEMOVEFN_BIG_LUGIA
+	dw .PikachuFollow                ; SPRITEMOVEFN_PIKACHU
 	assert_table_length NUM_SPRITEMOVEFN
 
 .RandomWalkY:
@@ -662,6 +663,10 @@ endr
 
 .Follow:
 	ld hl, GetFollowerNextMovementByte
+	jmp HandleMovementData
+
+.PikachuFollow:
+	ld hl, GetPikachuNextMovementByte
 	jmp HandleMovementData
 
 .Script:
@@ -1984,7 +1989,12 @@ ContinueReadingMovement:
 
 INCLUDE "engine/overworld/movement.asm"
 
+INCLUDE "engine/pikachu/follower_movement.asm"
+
 ApplyMovementToFollower:
+	push af
+	call QueuePikachuStep
+	pop af
 	ld e, a
 	ld a, [wObjectFollow_Follower]
 	inc a ; -1?
@@ -2630,6 +2640,7 @@ FreezeAllObjects:
 	ret
 
 _UnfreezeFollowerObject::
+	call UnfreezePikachuForPlayer
 	ld a, [wObjectFollow_Leader]
 	cp -1
 	ret z

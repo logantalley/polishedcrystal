@@ -22,8 +22,8 @@ BillsHouse_MapScriptHeader:
 	const BILLSHOUSE_BILL1
 	const BILLSHOUSE_BILL2
 
-; TODO(pikachu): Yellow's Pikachu reacts to Bill (confused, watches the
-; player, follows Bill into the Cell Separator).
+; Yellow's Pikachu reacts to Bill (confused) and gets out of his way; its
+; walk into the Cell Separator is not ported.
 
 BillsHouseBillPokemonScript:
 	faceplayer
@@ -36,6 +36,12 @@ BillsHouseBillPokemonScript:
 	writetext BillsHouseBillUseSeparationSystemText
 	waitbutton
 	closetext
+	special CheckPikachuShown
+	iffalsefwd .no_pikachu
+	showemote EMOTE_QUESTION, PIKACHU_FOLLOWER_MAPOBJ, 30
+	special PikachuFollowerHide
+.no_pikachu
+	setlasttalked BILLSHOUSE_BILL_POKEMON
 	readvar VAR_FACING
 	ifequalfwd DOWN, .WalkAround
 	applymovement BILLSHOUSE_BILL_POKEMON, BillsHouseBillToCellSeparatorMovement
@@ -111,9 +117,54 @@ BillsHouseBillSSTicket:
 	jumpopenedtext BillsHouseBillWhyDontYouGoInsteadOfMeText
 
 BillsHousePokemonList:
-	; TODO(yellow): Yellow then lists Eevee and its evolutions and shows
-	; their Pokédex entries.
-	jumptext BillsHousePokemonListText1
+	; Yellow's BillsHousePokemonList: Eevee and its evolutions' Pokédex entries
+	opentext
+	writetext BillsHousePokemonListText1
+	promptbutton
+.Loop:
+	writetext BillsHousePokemonListText2
+	loadmenu .MenuHeader
+	verticalmenu
+	closewindow
+	ifequalfwd 1, .Eevee
+	ifequalfwd 2, .Flareon
+	ifequalfwd 3, .Jolteon
+	ifequalfwd 4, .Vaporeon
+	endtext
+
+.Eevee:
+	setmonval EEVEE
+	sjumpfwd .Show
+
+.Flareon:
+	setmonval FLAREON
+	sjumpfwd .Show
+
+.Jolteon:
+	setmonval JOLTEON
+	sjumpfwd .Show
+
+.Vaporeon:
+	setmonval VAPOREON
+.Show:
+	special Special_YellowShowDexEntry
+	opentext
+	sjump .Loop
+
+.MenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 0, 10, 11
+	dw .MenuData
+	db 1 ; default option
+
+.MenuData:
+	db STATICMENU_CURSOR
+	db 5 ; items
+	db "Eevee@"
+	db "Flareon@"
+	db "Jolteon@"
+	db "Vaporeon@"
+	db "Cancel@"
 
 BillsHouseBillToCellSeparatorMovement:
 	step_up
@@ -158,6 +209,11 @@ BillsHouseInitiatedText:
 BillsHousePokemonListText1:
 	text "Bill's favorite"
 	line "#mon list!"
+	done
+
+BillsHousePokemonListText2:
+	text "Which #mon do"
+	line "you want to see?"
 	done
 
 BillsHouseBillImNotAPokemonText:

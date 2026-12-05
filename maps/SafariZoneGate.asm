@@ -60,19 +60,54 @@ SafariZoneGateWouldYouLikeToJoinScript:
 	waitbutton
 	closetext
 	special Special_YellowStartSafariGame
+	sjumpfwd .Enter
+
+.NotEnoughMoney:
+	; Yellow's low-cost admission (SafariZoneGate_2.asm)
+	checkmoney YOUR_MONEY, 1
+	ifequalfwd HAVE_LESS, .NoMoney
+	writetext SafariZoneGateSafariZoneWorker1NotEnoughMoneyText
+	promptbutton
+	special Special_YellowSafariPayWhatYouHave
+	special PlaceMoneyTopRight
+	writetext SafariZoneGateLowCostPayWhatYouHaveText
+	waitbutton
+	closetext
+	sjumpfwd .Enter
+
+.NoMoney:
+	special Special_YellowSafariNoMoney
+	ifequalfwd 0, .NoMoney0
+	ifequalfwd 1, .NoMoney1
+	ifequalfwd 2, .NoMoney2
+	writetext SafariZoneGateLowCostReadMyLipsText
+	promptbutton
+	writetext SafariZoneGateLowCostPersistentText
+	playsound SFX_GOT_SAFARI_BALLS
+	waitsfx
+	waitbutton
+	closetext
+.Enter:
 	setevent EVENT_IN_SAFARI_ZONE
 	clearevent EVENT_SAFARI_GAME_OVER
 	setscene SCENE_SAFARIZONEGATE_LEAVING
-	; walk onto the north warp and take it (Yellow simulates the joypad;
-	; a script movement doesn't trigger PC's edge warps)
+	; two steps onto the warp row, then take it: the top warps are edge
+	; warps that only player-controlled steps trigger (a scripted third step
+	; would leave the map at y = -1 and the leaving scene would end the game)
 	applymovement PLAYER, SafariZoneGateUp2Movement
 	warpfacing UP, SAFARI_ZONE_CENTER, 15, 25
 	end
 
-; TODO(yellow): Yellow's low-cost admission (SafariZoneLowCostText*) for
-; players with less than ¥500 is not ported; they are turned away.
-.NotEnoughMoney:
-	writetext SafariZoneGateSafariZoneWorker1NotEnoughMoneyText
+.NoMoney0:
+	writetext SafariZoneGateLowCostHaveToPayText
+	sjumpfwd .WalkDown
+
+.NoMoney1:
+	writetext SafariZoneGateLowCostCantEnterText
+	sjumpfwd .WalkDown
+
+.NoMoney2:
+	writetext SafariZoneGateLowCostNoMoneyNoEntryText
 	sjumpfwd .WalkDown
 
 .PleaseComeAgain:
@@ -231,4 +266,42 @@ SafariZoneGateSafariZoneWorker2SafariZoneExplanationText:
 SafariZoneGateSafariZoneWorker2YoureARegularHereText:
 	text "Sorry, you're a"
 	line "regular here!"
+	done
+
+SafariZoneGateLowCostPayWhatYouHaveText:
+	text "Oh, all right, pay"
+	line "me what you have."
+
+	para "But, I can't give"
+	line "you all 30 Balls."
+	done
+
+SafariZoneGateLowCostPersistentText:
+	text "You're persistent,"
+	line "aren't you?"
+
+	para "OK, you can go in"
+	line "for free, but"
+	cont "just this once!"
+	done
+
+SafariZoneGateLowCostHaveToPayText:
+	text "I'm sorry, but you"
+	line "have to pay to"
+	cont "enter."
+	done
+
+SafariZoneGateLowCostCantEnterText:
+	text "You can't enter"
+	line "without paying!"
+	done
+
+SafariZoneGateLowCostNoMoneyNoEntryText:
+	text "I said, no money,"
+	line "no entry!"
+	done
+
+SafariZoneGateLowCostReadMyLipsText:
+	text "Read my lips, NO!"
+	line "Get it?"
 	done

@@ -133,3 +133,20 @@ SpecialsPointers::
 
 ; Yellow
 	add_special YellowSpinnerArrow
+
+; Yellow fixup-maps
+	add_special Special_YellowSafariPayWhatYouHave
+	add_special Special_YellowSafariNoMoney
+
+; Yellow: Pikachu
+	add_special PikachuFollowerAppear
+	add_special PikachuFollowerHide
+	add_special CheckPikachuFollowing
+	add_special CheckPikachuHappiness
+	add_special PikachuGetEmotion
+	add_special PikachuShowEmotion
+	add_special PikachuClosePortrait
+	add_special PikachuFallAsleep
+	add_special CheckPikachuAsleep
+	add_special CheckPikachuShown
+	add_special CheckPikachuSurfer

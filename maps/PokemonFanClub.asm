@@ -29,7 +29,8 @@ PokemonFanClub_MapScriptHeader:
 	const POKEMONFANCLUB_CHAIRMAN
 	const POKEMONFANCLUB_RECEPTIONIST
 
-; TODO(pikachu): in Yellow, Pikachu sometimes runs over to the Clefairy.
+; Yellow: Pikachu sometimes runs over to the Clefairy; here it shows a heart
+; when you talk to the Clefairy's fan (the run is not ported).
 
 PokemonFanClubPicture1Script:
 	pokepic RAPIDASH
@@ -51,6 +52,11 @@ PokemonFanClubPicture2Script:
 
 PokemonFanClubClefairyFanScript:
 	faceplayer
+	special CheckPikachuShown
+	iffalsefwd .no_pikachu
+	showemote EMOTE_HEART, PIKACHU_FOLLOWER_MAPOBJ, 20
+	setlasttalked POKEMONFANCLUB_CLEFAIRY_FAN
+.no_pikachu
 	checkevent EVENT_LEFT_FANCLUB_AFTER_BIKE_VOUCHER
 	iftrue_jumptext PokemonFanClubClefairyFanText
 	checkevent EVENT_PIKACHU_FAN_BOAST
@@ -95,8 +101,9 @@ PokemonFanClubChairmanScript:
 	jumpopenedtext PokemonFanClubExplainBikeVoucherText
 
 .photo
-	; Yellow prints a photo of a party #mon on the Game Boy Printer.
-	; TODO(yellow): Game Boy Printer photo (PrintFanClubPortrait)
+	; Yellow prints a photo of a party #mon on the Game Boy Printer
+	; (PrintFanClubPortrait). Won't fix: this port has no printer support;
+	; a Yes gets Yellow's "won't print this now" line.
 	writetext FanClubChairPrintText1
 	yesorno
 	iffalse_jumpopenedtext FanClubChairPrintText2

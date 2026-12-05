@@ -19,7 +19,7 @@ MtMoonPokecenter_MapScriptHeader:
 	object_event  7,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, MtMoonPokecenterGentlemanText, -1
 	object_event 10,  6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_SCRIPT, 0, MtMoonPokecenterMagikarpSalesmanScript, -1
 	object_event  7,  2, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, MtMoonPokecenterClipboardText, -1
-	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, MtMoonPokecenterLinkReceptionistTodoText, -1
+	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MtMoonPokecenterLinkReceptionistScript, -1
 	pokemon_event  4,  1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, MtMoonPokecenterChanseyText, -1
 
 	object_const_def
@@ -95,10 +95,8 @@ MtMoonPokecenterClipboardText:
 	text ""
 	done
 
-MtMoonPokecenterLinkReceptionistTodoText:
-	; TODO(yellow): placeholder; cable club receptionist (PC: link is on Pokecenter 2F)
-	text "…"
-	done
+MtMoonPokecenterLinkReceptionistScript:
+	farsjump YellowLinkReceptionistScript
 
 MtMoonPokecenterChanseyText:
 	text "Chansey: Chaaan"

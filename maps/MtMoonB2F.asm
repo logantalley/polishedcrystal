@@ -47,8 +47,9 @@ MtMoonB2F_MapScriptHeader:
 	const MTMOONB2F_HP_UP
 	const MTMOONB2F_TM_MEGA_PUNCH
 
-; TODO(yellow): Yellow turns off wild battles inside the fossil area
-; (11-14, 5-8) once the Super Nerd is beaten.
+; Yellow turns off wild battles inside the fossil area (11-14, 5-8) once
+; the Super Nerd is beaten: engine/events/yellow/fixup_maps.asm
+; (YellowNoWildBattleZones).
 
 MtMoonB2FSuperNerdTrigger:
 	checkevent EVENT_GOT_DOME_FOSSIL
@@ -100,7 +101,8 @@ MtMoonB2FDomeFossilScript:
 	closetext
 	disappear MTMOONB2F_DOME_FOSSIL
 	setevent EVENT_GOT_DOME_FOSSIL
-	; TODO(pikachu): Pikachu steps aside when it stands below the Dome Fossil
+	; Yellow: Pikachu steps aside when it stands below the Dome Fossil
+	special PikachuFollowerHide
 	applymovement MTMOONB2F_SUPER_NERD, MtMoonB2FSuperNerdToHelixMovement
 	sjumpfwd MtMoonB2FSuperNerdTakesOtherFossil
 
@@ -118,7 +120,8 @@ MtMoonB2FHelixFossilScript:
 	closetext
 	disappear MTMOONB2F_HELIX_FOSSIL
 	setevent EVENT_GOT_HELIX_FOSSIL
-	; TODO(pikachu): Pikachu steps aside when it stands below the Helix Fossil
+	; Yellow: Pikachu steps aside when it stands below the Helix Fossil
+	special PikachuFollowerHide
 	applyonemovement MTMOONB2F_SUPER_NERD, step_up
 MtMoonB2FSuperNerdTakesOtherFossil:
 	opentext

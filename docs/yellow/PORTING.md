@@ -32,7 +32,7 @@ it from this work). Build it with `make -j4` there if you need its `.sym`.
   car, Mom's savings, Kurt, Celebi, Unown/Ruins, roamers, Hidden Grottoes, Johto
   and Orange story features. Keep generic systems (Pokédex, PC boxes, bag,
   trainer card, town map/fly, Safari game, Game Corner, day/night).
-- **Pikachu follower:** later phase, not now.
+- **Pikachu follower:** wave 4, see `docs/yellow/pikachu.md`.
 
 ## Shared mapping files (`utils/yellow/`)
 

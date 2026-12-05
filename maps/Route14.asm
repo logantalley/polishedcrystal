@@ -2,6 +2,7 @@ Route14_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, Route14CutTreeCallback
 
 	def_warp_events
 
@@ -21,6 +22,9 @@ Route14_MapScriptHeader:
 	object_event  4, 30, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute14Biker2, -1
 	object_event 15, 30, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute14Biker3, -1
 	object_event  4, 31, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute14Biker4, -1
+	cuttree_event  5, 26, -1
+	cuttree_event 11, 32, -1
+	cuttree_event  3, 42, -1
 
 	object_const_def
 	const ROUTE14_COOLTRAINER_M1
@@ -33,6 +37,9 @@ Route14_MapScriptHeader:
 	const ROUTE14_BIKER2
 	const ROUTE14_BIKER3
 	const ROUTE14_BIKER4
+	const ROUTE14_CUT_TREE1
+	const ROUTE14_CUT_TREE2
+	const ROUTE14_CUT_TREE3
 
 GenericTrainerRoute14CooltrainerM1:
 	generictrainer BIRD_KEEPER, ROY, EVENT_BEAT_ROUTE_14_TRAINER_0, .SeenText, .BeatenText
@@ -227,3 +234,10 @@ Route14SignText:
 	line "West to Fuchsia"
 	cont "City"
 	done
+
+Route14CutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock  4, 26, $4c
+	changeblock 10, 32, $4c
+	changeblock  2, 42, $4c
+	endcallback

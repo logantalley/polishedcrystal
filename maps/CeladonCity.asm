@@ -2,6 +2,7 @@ CeladonCity_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, CeladonCityCutTreeCallback
 	callback MAPCALLBACK_NEWMAP, CeladonCityFlyPoint
 
 	def_warp_events
@@ -43,6 +44,8 @@ CeladonCity_MapScriptHeader:
 	pokemon_event 30, 12, POLIWRATH, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_RED, CeladonCityPoliwrathText, -1
 	object_event 32, 29, SPRITE_ROCKET, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonCityRocket1Text, -1
 	object_event 42, 14, SPRITE_ROCKET, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonCityRocket2Text, -1
+	cuttree_event 47, 20, -1
+	cuttree_event 35, 32, -1
 
 	object_const_def
 	const CELADONCITY_LITTLE_GIRL
@@ -54,6 +57,8 @@ CeladonCity_MapScriptHeader:
 	const CELADONCITY_POLIWRATH
 	const CELADONCITY_ROCKET1
 	const CELADONCITY_ROCKET2
+	const CELADONCITY_CUT_TREE1
+	const CELADONCITY_CUT_TREE2
 
 CeladonCityFlyPoint:
 	setflag ENGINE_FLYPOINT_CELADON
@@ -211,3 +216,8 @@ CeladonCityGramps3TM41ExplanationText:
 	line "a #mon's HP!"
 	done
 
+CeladonCityCutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock 46, 20, $4c
+	changeblock 34, 32, $6d
+	endcallback

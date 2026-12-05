@@ -2,6 +2,7 @@ Route12_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, Route12CutTreeCallback
 
 	def_warp_events
 	warp_event 10, 15, ROUTE_12_GATE_1F, 1
@@ -27,6 +28,8 @@ Route12_MapScriptHeader:
 	object_event  6, 87, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerRoute12Fisher5, -1
 	tmhmball_event 14, 35, TM_THIEF, EVENT_ROUTE_12_TM_THIEF
 	itemball_event  5, 89, IRON, 1, EVENT_ROUTE_12_IRON
+	cuttree_event  7, 88, -1
+	cuttree_event  9, 99, -1
 
 	object_const_def
 	const ROUTE12_SNORLAX
@@ -39,6 +42,8 @@ Route12_MapScriptHeader:
 	const ROUTE12_FISHER5
 	const ROUTE12_TM_PAY_DAY
 	const ROUTE12_IRON
+	const ROUTE12_CUT_TREE1
+	const ROUTE12_CUT_TREE2
 
 GenericTrainerRoute12Fisher1:
 	generictrainer FISHER, KYLE, EVENT_BEAT_ROUTE_12_TRAINER_0, .SeenText, .BeatenText
@@ -210,3 +215,9 @@ Route12SnorlaxCalmedDownText:
 	cont "yawn, it returned"
 	cont "to the mountains!"
 	done
+
+Route12CutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock  6, 88, $4c
+	changeblock  8, 98, $6c
+	endcallback

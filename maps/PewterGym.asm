@@ -124,8 +124,9 @@ PewterGymGuideScript:
 	writetext PewterGymGuidePreAdviceText
 	yesorno
 	iffalsefwd .free_service
-	; TODO(pikachu): Yellow prints PewterGymGuyPikachuText instead when the
-	; starter Pikachu is following you (BIT_PIKACHU_SPAWN_STARTER)
+	; Yellow: different advice while the starter Pikachu follows you
+	special CheckPikachuFollowing
+	iftrue_jumpopenedtext PewterGymGuyPikachuText
 	writetext PewterGymGuideBeginAdviceText
 	sjumpfwd .advice
 .free_service

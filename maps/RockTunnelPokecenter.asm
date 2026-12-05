@@ -17,7 +17,7 @@ RockTunnelPokecenter_MapScriptHeader:
 	pc_nurse_event  3,  1
 	object_event  7,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, RockTunnelPokecenterGentlemanText, -1
 	object_event  2,  5, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, RockTunnelPokecenterFisherText, -1
-	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, RockTunnelPokecenterLinkReceptionistText, -1
+	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RockTunnelPokecenterLinkReceptionistScript, -1
 	pokemon_event  4,  1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, RockTunnelPokecenterChanseyText, -1
 
 	object_const_def
@@ -50,16 +50,8 @@ RockTunnelPokecenterFisherText:
 	line "Nugget for ¥5000!"
 	done
 
-RockTunnelPokecenterLinkReceptionistText:
-	; TODO(yellow): link battles/trades are on PC's Pokecenter 2F (not reachable yet)
-	text "Welcome to the"
-	line "Cable Club!"
-
-	para "This area is"
-	line "reserved for 2"
-	cont "friends who are"
-	cont "linked by cable."
-	done
+RockTunnelPokecenterLinkReceptionistScript:
+	farsjump YellowLinkReceptionistScript
 
 RockTunnelPokecenterChanseyText:
 	text "Chansey: Chaaan"

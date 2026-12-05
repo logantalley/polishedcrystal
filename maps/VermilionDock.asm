@@ -18,8 +18,9 @@ VermilionDock_MapScriptHeader:
 
 ; The S.S. Anne leaves once the player steps off it with HM01. The player can
 ; never come back (the Vermilion sailor turns everyone away afterwards).
-; TODO(yellow): Yellow scrolls the ship away with smoke puffs; here the
-; ship's blocks just turn into water.
+; Yellow scrolls the ship away with smoke puffs (VermilionDock_*Smoke*);
+; here the ship's blocks just turn into water. Won't fix: it needs a
+; background-scroll engine routine for one cutscene.
 
 VermilionDockCheckSSAnneCallback:
 	setscene SCENE_VERMILIONDOCK_NOOP

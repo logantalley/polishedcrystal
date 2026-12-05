@@ -2,6 +2,7 @@ FuchsiaCity_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, FuchsiaCityCutTreeCallback
 	callback MAPCALLBACK_NEWMAP, FuchsiaCityFlyPoint
 
 	def_warp_events
@@ -44,6 +45,10 @@ FuchsiaCity_MapScriptHeader:
 	pokemon_event 30, 12, SLOWPOKE, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, FuchsiaCityPokemonText, -1
 	pokemon_event  8, 17, LAPRAS, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BLUE, FuchsiaCityPokemonText, -1
 	object_event  6,  5, SPRITE_ICE_BOULDER_FOSSILS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, FuchsiaCityPokemonText, -1
+	cuttree_event 22,  7, -1
+	cuttree_event 16, 11, -1
+	cuttree_event 26, 13, -1
+	cuttree_event 18, 19, -1
 
 	object_const_def
 	const FUCHSIACITY_YOUNGSTER1
@@ -56,6 +61,10 @@ FuchsiaCity_MapScriptHeader:
 	const FUCHSIACITY_SLOWPOKE
 	const FUCHSIACITY_LAPRAS
 	const FUCHSIACITY_FOSSIL
+	const FUCHSIACITY_CUT_TREE1
+	const FUCHSIACITY_CUT_TREE2
+	const FUCHSIACITY_CUT_TREE3
+	const FUCHSIACITY_CUT_TREE4
 
 FuchsiaCityFlyPoint:
 	setflag ENGINE_FLYPOINT_FUCHSIA
@@ -229,3 +238,11 @@ FuchsiaCityFossilSignKabutoText:
 FuchsiaCityFossilSignUndeterminedText:
 	text "..."
 	done
+
+FuchsiaCityCutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock 22,  6, $6e
+	changeblock 16, 10, $6e
+	changeblock 26, 12, $6e
+	changeblock 18, 18, $6e
+	endcallback

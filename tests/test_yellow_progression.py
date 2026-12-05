@@ -96,6 +96,9 @@ def badge(e, n):
 
 
 def warp(e, const, x, y, frames=120):
+    # a Repel (the level-100 starter outlevels everything) keeps random
+    # wild encounters out of the scripted walks
+    e['wRepelEffect'] = 255
     g, n = e.ids[const]
     e.warp(g, n, x, y, frames)
     assert e.cur_map() == (g, n)
@@ -181,6 +184,9 @@ def test_01_oak_and_the_starter(run):
     e.walk('down', 3)
     assert play_until(e, lambda: flag(e, 'EVENT_BATTLED_RIVAL_IN_OAKS_LAB'), 400)
     assert e['wRivalStarter'] in (2, 3)  # Flareon (won) / Vaporeon (lost)
+    # after the battle Pikachu leaves its ball and follows the player
+    assert flag(e, 'EVENT_PIKACHU_OUT_OF_BALL'), 'Pikachu stayed in its ball'
+    assert e['wPikachuFollowFlags'] & 1, 'no Pikachu follower'
     boost_starter(e)
     run.done('starter')
 
@@ -448,4 +454,5 @@ def test_19_champion_and_hall_of_fame(run):
     assert mash_until(e, lambda: e.cur_map() == e.ids['HALL_OF_FAME'], 5000)
     assert mash_until(e, lambda: e['wSpawnAfterChampion'] == 1, 150), 'Hall of Fame did not run'
     assert flag(e, 'EVENT_TOGGLE_CERULEAN_CAVE_GUY')
+    assert flag(e, 'EVENT_PIKACHU_OUT_OF_BALL')
     run.done('hall_of_fame')

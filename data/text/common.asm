@@ -650,9 +650,10 @@ _NPCTradeAfterText4::
 
 SECTION "_DayCareManIntroText", ROMX
 _DayCareManIntroText::
-	text "I'm the Day-Care"
-	line "Man. Want me to"
-	cont "raise a #mon?"
+	text "I run a Daycare."
+	line "Would you like me"
+	cont "to raise one of"
+	cont "your #mon?"
 	done
 
 SECTION "_DayCareManIntroEggText", ROMX
@@ -706,14 +707,14 @@ _DayCareLadyIntroEggText::
 
 SECTION "_WhatShouldIRaiseText", ROMX
 _WhatShouldIRaiseText::
-	text "What should I"
-	line "raise for you?"
+	text "Which #mon"
+	line "should I raise?"
 	prompt
 
 SECTION "_OnlyOneMonText", ROMX
 _OnlyOneMonText::
-	text "Oh? But you have"
-	line "just one #mon."
+	text "You only have one"
+	line "#mon with you."
 	prompt
 
 SECTION "_CantAcceptEggText", ROMX
@@ -737,88 +738,82 @@ _LastHealthyMonText::
 
 SECTION "_IllRaiseYourMonText", ROMX
 _IllRaiseYourMonText::
-	text "OK. I'll raise"
-	line "your "
+	text "Fine, I'll look"
+	line "after "
 	text_ram wStringBuffer1
-	text "."
+	cont "for a while."
 	prompt
 
 SECTION "_ComeBackLaterText", ROMX
 _ComeBackLaterText::
-	text "Come back for it"
-	line "later."
+	text "Come see me in"
+	line "a while."
 	done
 
 SECTION "_AreWeGeniusesText", ROMX
 _AreWeGeniusesText::
-	text "Are we geniuses or"
-	line "what? Want to see"
-	cont "your "
+	text "Your "
 	text_ram wStringBuffer1
-	text "?"
-	done
+	line "has grown a lot!"
+
+	para "By level, it's"
+	line "grown by "
+	text_decimal wStringBuffer2 + 1, 1, 3
+	text "!"
+
+	para "Aren't I great?"
+	prompt
 
 SECTION "_YourMonHasGrownText", ROMX
 _YourMonHasGrownText::
-	text "Your "
-	text_ram wStringBuffer1
-	line "has grown a lot."
-
-	para "Its level grew"
-	line "by "
-	text_decimal wStringBuffer2 + 1, 1, 3
-	text "."
-
-	para "If you want your"
-	line "#mon back, it"
-	cont "will cost ¥"
+	text "You owe me ¥"
 	text_decimal wStringBuffer2 + 2, 3, 5
-	text "."
+	line "for the return"
+	cont "of this #mon."
 	done
 
 SECTION "_PerfectHeresYourMonText", ROMX
 _PerfectHeresYourMonText::
-	text "Perfect! Here's"
-	line "your #mon."
+	text "Thank you! Here's"
+	line "your #mon!"
 	prompt
 
 SECTION "_GotBackMonText", ROMX
 _GotBackMonText::
-	text "<PLAYER> got back"
+	text "<PLAYER> got"
 	line ""
 	text_ram wStringBuffer1
-	text "."
+	text " back!"
 	prompt
 
 SECTION "_BackAlreadyText", ROMX
 _BackAlreadyText::
-	text "Huh? Back already?"
+	text "Back already?"
 	line "Your "
 	text_ram wStringBuffer1
+	cont "needs some more"
+	cont "time with me."
 
-	para "needs a little"
-	line "more time with us."
-
-	para "If you want your"
-	line "#mon back, it"
-	cont "will cost ¥100."
+	para "You owe me ¥100"
+	line "for the return"
+	cont "of this #mon."
 	done
 
 SECTION "_HaveNoRoomText", ROMX
 _HaveNoRoomText::
 	text "You have no room"
-	line "for it."
+	line "for this #mon!"
 	prompt
 
 SECTION "_NotEnoughMoneyText", ROMX
 _NotEnoughMoneyText::
-	text "You don't have"
-	line "enough money."
+	text "Hey, you don't"
+	line "have enough ¥!"
 	prompt
 
 SECTION "_OhFineThenText", ROMX
 _OhFineThenText::
-	text "Oh, fine then."
+	text "All right then."
 	prompt
 
 SECTION "_ComeAgainText", ROMX

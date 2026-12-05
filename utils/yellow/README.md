@@ -180,7 +180,8 @@ Paths under `out/` mirror the live tree (see "Live build"), plus
   Super Rod per map (4 × 25%), one `FISHGROUP_YELLOW_n` per distinct table.
 - **Landmarks:** one per Yellow town-map name (53). x/y reuse PC's
   coordinates where the landmark exists in PC, else a linear fit from
-  Yellow's 16×16 grid (TODO: redo with the Yellow town map graphics).
+  Yellow's 16×16 grid; checked on PC's town map in wave 4 (Pokémon League
+  sits on Indigo Plateau, `<PKMN>` spelled out).
 - **Spawns/fly:** Yellow's 13 fly warps (11 towns, Route 4 = Mt. Moon,
   Route 10 = Rock Tunnel) + SPAWN_HOME at Red's room. Fly maps get a
   `MAPCALLBACK_NEWMAP` setting `ENGINE_FLYPOINT_*`.
@@ -188,9 +189,11 @@ Paths under `out/` mirror the live tree (see "Live build"), plus
 ## Notes for wave 3
 
 - Link: Yellow's Trade Center/Colosseum are not imported; PC's link rooms are
-  kept (group `Link`). Yellow's Pokécenter link receptionists are TODO stubs:
-  script them to `warp POKECENTER_2F` or reuse PC's receptionist scripts.
-- `SPRITE_GAMBLER_ASLEEP` (Viridian's lying old man) has no PC sprite.
+  kept (group `Link`). Every Pokécenter's link receptionist runs
+  `farsjump YellowLinkReceptionistScript` (engine/events/yellow/pokecenter.asm).
+- `SPRITE_GAMBLER_ASLEEP` (Viridian's lying old man) is a PC sprite now
+  (`gfx/sprites/gambler_asleep.png`); `sprite_map.json` still says
+  `SPRITE_GRAMPS`, but ViridianCity.asm is hand-written.
 - Gym-leader map palettes, the Vermilion sign hack and other PC per-map
   special cases were removed with PC's maps.
 - Text `text_decimal`/`text_bcd` on Yellow RAM PC lacks reads

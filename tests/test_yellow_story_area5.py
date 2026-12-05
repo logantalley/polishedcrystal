@@ -323,23 +323,21 @@ def talk_to(e, direction, tries=20):
 
 
 def test_fossil_revived_after_walk(emu):
-    enter(emu, 'CINNABAR_LAB_FOSSIL_ROOM', 5, 3,
-          flags=('EVENT_GAVE_FOSSIL_TO_LAB', 'EVENT_LAB_REVIVING_DOME_FOSSIL'))
-    n = emu['wPartyCount']
-    # the scientist wanders left and right along y=2: wait until he's in front
-    def scientist_in_front():
-        return any(emu[f'wObject{i}MapX'] == 5 + 4 and emu[f'wObject{i}MapY'] == 2 + 4
-                   for i in range(1, 13))
-    talked = False
-    for _ in range(60):
-        if scientist_in_front():
-            emu.press('up', hold=2, after=4)
-            emu.press('a', after=20)
+    # the scientist wanders left/right around (5, 2): stand below his start
+    # and retry with different delays until he is in front of the player
+    for delay in range(20):
+        enter(emu, 'CINNABAR_LAB_FOSSIL_ROOM', 5, 3,
+              flags=('EVENT_GAVE_FOSSIL_TO_LAB', 'EVENT_LAB_REVIVING_DOME_FOSSIL'))
+        emu.wait(delay * 13)
+        emu.press('up', hold=2, after=12)
+        for _ in range(3):
+            emu.press('a', after=30)
             if emu['wScriptRunning']:
-                talked = True
                 break
-        emu.wait(10)
-    assert talked
+        if emu['wScriptRunning'] and emu.xy() == (5, 3):
+            break
+    n = emu['wPartyCount']
+    assert emu['wScriptRunning'], 'could not talk to the scientist'
     assert mash_until(emu, lambda: emu['wPartyCount'] == n + 1, 80, 30, 'b'), 'no Kabuto'
     mash_until(emu, lambda: not emu['wScriptRunning'], 60, 30, 'b')
     assert not ev(emu, 'EVENT_GAVE_FOSSIL_TO_LAB')

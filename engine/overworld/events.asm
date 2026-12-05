@@ -211,6 +211,8 @@ PlayerEvents:
 	and a
 	ret nz
 
+	farcall PikachuFollower_Sync ; yellow: Pikachu follower
+
 	call CheckTrainerEvent
 	jr c, .ok
 
@@ -544,6 +546,18 @@ TryObjectEvent:
 	ld a, [hl]
 	ldh [hLastTalked], a
 
+	; yellow: talking to the Pikachu follower
+	cp PIKACHU_FOLLOWER_MAPOBJ
+	jr nz, .not_pikachu
+	ld a, [wPikachuFollowFlags]
+	bit PIKAFOLLOW_ACTIVE_F, a
+	ld a, PIKACHU_FOLLOWER_MAPOBJ
+	jr z, .not_pikachu
+	ld a, BANK(PikachuTalkScript)
+	ld hl, PikachuTalkScript
+	jmp CallScript
+
+.not_pikachu
 	call GetMapObject
 	ld hl, MAPOBJECT_TYPE
 	add hl, bc
@@ -1172,6 +1186,8 @@ TryTileCollisionEvent:
 RandomEncounter::
 ; Random encounter
 	call CheckWildEncounterCooldown
+	jr c, .nope
+	farcall YellowNoWildBattleHere ; Yellow's no-battle zones
 	jr c, .nope
 	call CanUseSweetHoney
 	jr nc, .nope

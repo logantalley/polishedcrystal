@@ -178,8 +178,9 @@ OaksLabRivalChallengeScript:
 	disappear OAKSLAB_RIVAL
 	playmapmusic
 	; Yellow PIKACHU_ESCAPES_POKEBALL / PIKACHU_DISLIKES_POKEBALLS
-	; TODO(pikachu): Pikachu pops out of its ball and starts following you here.
+	; Pikachu pops out of its ball and follows you from now on
 	turnobject PLAYER, UP
+	special PikachuFollowerAppear
 	cry PIKACHU
 	waitsfx
 	showtext OaksLabPikachuDislikesPokeballsText1

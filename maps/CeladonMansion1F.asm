@@ -17,7 +17,7 @@ CeladonMansion1F_MapScriptHeader:
 
 	def_object_events
 	pokemon_event  0,  5, MEOWTH, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_YELLOW, CeladonMansion1FMeowthText, -1
-	object_event  1,  5, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMansion1Text2, -1
+	object_event  1,  5, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonMansion1FGrannyScript, -1
 	pokemon_event  1,  8, CLEFAIRY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, CeladonMansion1FClefairyText, -1
 	pokemon_event  4,  4, NIDORAN_F, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, CeladonMansion1FNidoranFText, -1
 
@@ -46,8 +46,41 @@ CeladonMansion1FManagersSuiteSignText:
 	line "Manager's Suite"
 	done
 
-; TODO(pikachu): with Pikachu in the party Yellow adds CeladonMansion1Text6
-; and a happiness comment (Text7-Text12)
+CeladonMansion1FGrannyScript:
+	; Yellow: with the starter Pikachu in the party she also comments on
+	; how happy it is (CeladonMansion1FPrintGrannyText)
+	faceplayer
+	opentext
+	writetext CeladonMansion1Text2
+	waitbutton
+	special CheckPikachuHappiness
+	iffalse_endtext
+	writetext CeladonMansion1Text6
+	promptbutton
+	ifless 51, .Text7
+	ifless 101, .Text8
+	ifless 131, .Text9
+	ifless 161, .Text10
+	ifless 201, .Text11
+	writetext CeladonMansion1Text12
+	ifless 251, .done
+	pause 50
+	cry PIKACHU
+	waitsfx
+.done
+	waitendtext
+
+.Text7:
+	jumpopenedtext CeladonMansion1Text7
+.Text8:
+	jumpopenedtext CeladonMansion1Text8
+.Text9:
+	jumpopenedtext CeladonMansion1Text9
+.Text10:
+	jumpopenedtext CeladonMansion1Text10
+.Text11:
+	jumpopenedtext CeladonMansion1Text11
+
 CeladonMansion1Text2:
 	text "My dear #mon"
 	line "keep me company."
