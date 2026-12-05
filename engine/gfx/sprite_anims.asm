@@ -115,7 +115,7 @@ AnimSeq_MailCursor:
 	farjp ComposeMail_AnimateCursor
 
 AnimSeq_GameFreakLogo:
-	farjp GameFreakLogoJumper
+	ret
 
 AnimSeq_SlotsGolem:
 	farjp SlotMachine_AnimateGolem

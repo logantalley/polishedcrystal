@@ -1147,10 +1147,10 @@ Intro_PlacePlayerSprite:
 	db 10 * 8 + 4,  9 * 8, 2
 	db 10 * 8 + 4, 10 * 8, 3
 
-CrystalIntroSequence:
+IntroSequence:
+; Yellow: the Game Freak splash always leads into the Pikachu movie.
 	farcall SplashScreen
-	jr c, StartTitleScreen
-	farcall CrystalIntro
+	farcall YellowIntro
 
 StartTitleScreen:
 	ldh a, [rWBK]
@@ -1164,6 +1164,11 @@ StartTitleScreen:
 	call RunTitleScreen
 	jr nc, .loop
 
+	ld a, [wIntroSceneFrameCounter]
+	and a ; start game
+	jr nz, .no_cry
+	farcall YellowTitleScreenStartGame
+.no_cry
 	call ClearSprites
 	call ClearBGPalettes
 
@@ -1197,8 +1202,8 @@ StartTitleScreen:
 .Jumptable
 	dw _MainMenu
 	dw DeleteSaveData
-	dw CrystalIntroSequence
-	dw CrystalIntroSequence
+	dw IntroSequence
+	dw IntroSequence
 	dw ResetClock
 	dw ResetInitialOptions
 
@@ -1207,7 +1212,7 @@ RunTitleScreen:
 	bit 7, a
 	jr nz, .done_title
 	call TitleScreenScene
-	farcall SuicuneFrameIterator
+	farcall YellowTitleScreenBlink
 	call DelayFrame
 	and a
 	ret
@@ -1220,101 +1225,19 @@ TitleScreenScene:
 	call StackJumpTable
 
 .scenes
-	dw TitleScreenEntrance
 	dw TitleScreenTimer
 	dw TitleScreenMain
 	dw TitleScreenEnd
 
-TitleScreenEntrance:
-
-; Animate the logo:
-; Move each line by 4 pixels until our count hits 0.
-	ldh a, [hSCX]
-	and a
-	jr z, .done
-	sub 4
-	ldh [hSCX], a
-
-; Lay out a base (all lines scrolling together).
-	ld e, a
-	ld hl, wLYOverrides
-	ld bc, 8 * 10 ; logo height
-	rst ByteFill
-
-; Reversed signage for every other line's position.
-; This is responsible for the interlaced effect.
-	ld a, e
-	cpl
-	inc a
-
-	ld b, 8 * 10 / 2 ; logo height / 2
-	ld hl, wLYOverrides + 1
-.loop
-	ld [hli], a
-	inc hl
-	dec b
-	jr nz, .loop
-
-	farjp AnimateTitleCrystal
-
-.done
-; Next scene
-	ld hl, wJumptableIndex
-	inc [hl]
-
-	ld hl, rIE
-	res B_IE_STAT, [hl]
-	xor a
-	ldh [hLCDCPointer], a
-
-	ld a, BANK(sPlayerData)
-	call GetSRAMBank
-	ld hl, sPlayerData + wStatusFlags - wPlayerData
-	ld de, wStatusFlags
-	ld a, [hl]
-	ld [de], a
-	call CloseSRAM
-
-; Play the title screen music.
-	ld e, MUSIC_TITLE_RBY
-	ld a, [wSaveFileExists]
-	and a
-	jr z, .ok
-	ld hl, wStatusFlags
-	bit 6, [hl] ; hall of fame
-	jr z, .ok
-	ld e, MUSIC_TITLE_XY
-.ok
-	call PlayMusic
-
-	ld a, $88
-	ldh [hWY], a
-	ret
-
 TitleScreenTimer:
+; _TitleScreen has already run Yellow's logo bounce and started the music.
 
 ; Next scene
 	ld hl, wJumptableIndex
 	inc [hl]
 
-	ld a, BANK(sPlayerData)
-	call GetSRAMBank
-	ld hl, sPlayerData + wStatusFlags - wPlayerData
-	ld de, wStatusFlags
-	ld a, [hl]
-	ld [de], a
-	call CloseSRAM
-
-; Start a timer
-	ld de, 73 * 60 + 36
-	ld a, [wSaveFileExists]
-	and a
-	jr z, .ok
-	ld hl, wStatusFlags
-	bit 6, [hl] ; hall of fame
-	jr z, .ok
-	ld de, 56 * 60
-.ok
+; Start a timer: pokeyellow restarts the intro after $c00 frames
+	ld de, $c00
 	ld hl, wTitleScreenTimer
 	ld a, e
 	ld [hli], a
