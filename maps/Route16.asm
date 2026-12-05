@@ -2,6 +2,7 @@ Route16_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, Route16CutTreeCallback
 	callback MAPCALLBACK_NEWMAP, Route16CyclingRoadCallback
 
 	def_warp_events
@@ -29,6 +30,7 @@ Route16_MapScriptHeader:
 	object_event  6, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute16Biker5, -1
 	object_event  3, 12, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute16Biker6, -1
 	object_event 26, 10, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_SNORLAX, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route16SnorlaxScript, EVENT_TOGGLE_ROUTE_16_SNORLAX
+	cuttree_event 34,  9, -1
 
 	object_const_def
 	const ROUTE16_BIKER1
@@ -38,6 +40,7 @@ Route16_MapScriptHeader:
 	const ROUTE16_BIKER5
 	const ROUTE16_BIKER6
 	const ROUTE16_SNORLAX
+	const ROUTE16_CUT_TREE1
 
 Route16CyclingRoadCallback:
 ; Yellow ForcedBikeOrSurfMaps: Cycling Road side of the gate
@@ -198,3 +201,8 @@ Route16SnorlaxReturnedToMountainsText:
 	line "Snorlax returned"
 	cont "to the mountains!"
 	done
+
+Route16CutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock 34,  8, $6e
+	endcallback

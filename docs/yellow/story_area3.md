@@ -5,22 +5,22 @@ Celadon City, Game Corner, Rocket Hideout. Tests: `tests/test_yellow_story_area3
 
 | Map | Status | Left / notes |
 |---|---|---|
-| Route9, Route10, Route7, Route8 | data only | cut trees (tileset gap: `cuttree_event` + cut block variants) |
-| RockTunnelPokecenter, LavenderPokecenter, CeladonPokecenter | done | link receptionist only explains the Cable Club (no link from 1F) |
+| Route9, Route10, Route7, Route8 | data only | cut trees on 8/9/10 (wave 4); Route 7 has none |
+| RockTunnelPokecenter, LavenderPokecenter, CeladonPokecenter | done | shared link receptionist |
 | RockTunnel1F, RockTunnelB1F | done | dark (`PALETTE_NITE \| IN_DARKNESS`, set by the importer); needs Flash |
 | LavenderTown, LavenderMart, LavenderCuboneHouse | done | |
 | MrFujisHouse | done | Poké Flute |
 | NameRatersHouse | done | uses PC's Name Rater (PC text) |
 | PokemonTower1F/3F/4F | data only | wild Pokémon are Ghosts without the Silph Scope (`GhostMaps`) |
 | PokemonTower2F | done | rival from `wRivalStarter`; TODO(pikachu) step |
-| PokemonTower5F | done | purified zone heals (scene in/out); Yellow's no-battle-in-zone not ported |
+| PokemonTower5F | done | purified zone heals (scene in/out); no wild battles inside it (`YellowNoWildBattleZones`) |
 | PokemonTower6F | done | ghost Marowak blocks the stairs; after the reveal it can be caught (PC ghost battle turns normal) |
 | PokemonTower7F | done | Jessie & James, Mr. Fuji rescue, warp to his house |
 | Route7Gate, Route8Gate | done | drink check (`EVENT_GAVE_SAFFRON_GUARDS_DRINK`) |
 | UndergroundPath* | data only | nothing scripted in Yellow |
-| CeladonCity | done | TM41 → TM_ROOST; cut trees (tileset gap) |
+| CeladonCity | done | TM41 → TM_ROOST; cut trees (wave 4) |
 | CeladonDiner | done | Coin Case |
-| CeladonGym | done | Erika, Rainbow Badge, TM21 → TM_GIGA_DRAIN; PC statue text |
+| CeladonGym | done | Erika, Rainbow Badge, TM21 → TM_GIGA_DRAIN; PC statue text; 3 cut trees (wave 4) |
 | CeladonHotel | done | |
 | CeladonMansion1F/3F/RoofHouse | done | TODO(pikachu) granny; Game Freak room via `CountCaught` 150; Eevee gift; link blackboard reads all headings in turn |
 | CeladonMart1F–5F, Roof, Elevator | done | TM18 → TM_BULK_UP; roof girl menu lists all drinks; elevator = PC `elevator` |

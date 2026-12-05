@@ -1,9 +1,9 @@
 ; yellow-import: generated sha1 b114f213b28455d3f09c13cb69d64c1e419d049d (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route8_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, Route8CutTreeCallback
 
 	def_warp_events
 	warp_event  1,  9, ROUTE_8_GATE, 1
@@ -27,6 +27,8 @@ Route8_MapScriptHeader:
 	object_event 26,  6, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute8CooltrainerF3, -1
 	object_event 46, 13, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute8Gambler2, -1
 	object_event 51, 12, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute8CooltrainerF4, -1
+	cuttree_event 41, 10, -1
+	cuttree_event 29, 12, -1
 
 	object_const_def
 	const ROUTE8_SUPER_NERD1
@@ -38,6 +40,8 @@ Route8_MapScriptHeader:
 	const ROUTE8_COOLTRAINER_F3
 	const ROUTE8_GAMBLER2
 	const ROUTE8_COOLTRAINER_F4
+	const ROUTE8_CUT_TREE1
+	const ROUTE8_CUT_TREE2
 
 GenericTrainerRoute8SuperNerd1:
 	generictrainer SUPER_NERD, SAM, EVENT_BEAT_ROUTE_8_TRAINER_0, .SeenText, .BeatenText
@@ -211,3 +215,9 @@ Route8UndergroundSignText:
 	line "Celadon City -"
 	cont "Lavender Town"
 	done
+
+Route8CutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock 40, 10, $4c
+	changeblock 28, 12, $4c
+	endcallback

@@ -2,6 +2,7 @@ ViridianCity_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, ViridianCityCutTreeCallback
 	callback MAPCALLBACK_NEWMAP, ViridianCityFlyPoint
 
 	def_warp_events
@@ -30,10 +31,12 @@ ViridianCity_MapScriptHeader:
 	object_event 30,  8, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityGambler1Script, -1
 	object_event 30, 25, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityYoungster2Script, -1
 	object_event 17,  9, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityGirlScript, -1
-	object_event 18,  9, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, ViridianCityOldManSleepyPrivatePropertyText, EVENT_TOGGLE_LYING_OLD_MAN
+	object_event 18,  9, SPRITE_GAMBLER_ASLEEP, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, ViridianCityOldManSleepyPrivatePropertyText, EVENT_TOGGLE_LYING_OLD_MAN
 	object_event  6, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityFisherScript, -1
 	object_event 17,  5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityOldManScript, EVENT_TOGGLE_OLD_MAN_1
 	object_event 18,  9, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityOldMan2Script, EVENT_TOGGLE_OLD_MAN_2
+	cuttree_event 14,  4, -1
+	cuttree_event  8, 22, -1
 
 	object_const_def
 	const VIRIDIANCITY_YOUNGSTER1
@@ -44,6 +47,8 @@ ViridianCity_MapScriptHeader:
 	const VIRIDIANCITY_FISHER
 	const VIRIDIANCITY_OLD_MAN
 	const VIRIDIANCITY_OLD_MAN2
+	const VIRIDIANCITY_CUT_TREE1
+	const VIRIDIANCITY_CUT_TREE2
 
 ViridianCityFlyPoint:
 	setflag ENGINE_FLYPOINT_VIRIDIAN
@@ -374,3 +379,9 @@ ViridianCityGymLockedText:
 	text "The Gym's doors"
 	line "are locked..."
 	done
+
+ViridianCityCutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock 14,  4, $6f
+	changeblock  8, 22, $6f
+	endcallback

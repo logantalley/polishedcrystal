@@ -653,5 +653,8 @@ CableCarSpriteGFX:: INCBIN "gfx/sprites/cable_car.2bpp.lzp"
 SECTION "LilypadSpriteGFX", ROMX
 LilypadSpriteGFX:: INCBIN "gfx/sprites/lilypad.2bpp.lzp"
 
+SECTION "GamblerAsleepSpriteGFX", ROMX
+GamblerAsleepSpriteGFX:: INCBIN "gfx/sprites/gambler_asleep.2bpp.lzp"
+
 SECTION "PikachuSpriteGFX", ROMX
 PikachuSpriteGFX:: INCBIN "gfx/sprites/pikachu.2bpp.lzp"

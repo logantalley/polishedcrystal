@@ -181,8 +181,7 @@ DayCare_AskWithdrawBreedMon:
 .grew_at_least_one_level
 	ld a, DAYCARETEXT_GENIUSES
 	call PrintDayCareText
-	call YesNoBox
-	jr c, .refused
+	; Yellow: "Aren't I great?" is not a question (data/text/common.asm)
 	ld a, DAYCARETEXT_ASK_WITHDRAW
 	call PrintDayCareText
 	call YesNoBox

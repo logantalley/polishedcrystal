@@ -13,22 +13,16 @@ DEF NPCTRADE_OT_NAME     rb PLAYER_NAME_LENGTH - 1
                          rb_skip
 DEF NPCTRADE_STRUCT_LENGTH EQU _RS
 
-; NPCTrades indexes (see data/events/npc_trades.asm)
+; NPCTrades indexes (see data/events/npc_trades.asm): Yellow's TRADE_FOR_*
+; order without its three unused entries (Stinger, Bart, Marty)
 	const_def
-	const NPC_TRADE_MIKE    ; 0
-	const NPC_TRADE_MILES   ; 1 (yellow: Route 2 trade house; was Kyle)
-	const NPC_TRADE_TIM     ; 2
-	const NPC_TRADE_EMY     ; 3
-	const NPC_TRADE_CHRIS   ; 4
-	const NPC_TRADE_KIM     ; 5
-	const NPC_TRADE_JACQUES ; 6
-	const NPC_TRADE_HARI    ; 7
-	const NPC_TRADE_JEEVES  ; 8
-	const NPC_TRADE_GURIO   ; 9 (Yellow TRADE_FOR_GURIO, Route 11 gate)
-	const NPC_TRADE_SPIKE   ; 10 (Yellow TRADE_FOR_SPIKE, Route 18 gate)
-	const NPC_TRADE_BUFFY   ; Yellow TRADE_FOR_BUFFY, Cinnabar Lab trade room
-	const NPC_TRADE_CEZANNE ; Yellow TRADE_FOR_CEZANNE, Cinnabar Lab trade room
-	const NPC_TRADE_STICKY  ; Yellow TRADE_FOR_STICKY, Cinnabar Lab fossil room
+	const NPC_TRADE_GURIO   ; Route 11 Gate 2F
+	const NPC_TRADE_MILES   ; Route 2 trade house
+	const NPC_TRADE_STICKY  ; Cinnabar Lab fossil room
+	const NPC_TRADE_SPIKE   ; Route 18 Gate 2F
+	const NPC_TRADE_BUFFY   ; Cinnabar Lab trade room
+	const NPC_TRADE_CEZANNE ; Cinnabar Lab trade room
+	const NPC_TRADE_RICKY   ; Underground Path Route 5 entrance
 DEF NUM_NPC_TRADES EQU const_value
 
 ; trade gender limits

@@ -59,7 +59,7 @@ Landmarks:
 	landmark  50, 130, PokemonMansionName ; Yellow town map (2, 15)
 	landmark  52, 116, Route21Name ; Yellow town map (2, 13)
 	landmark  40,  76, Route22Name ; Yellow town map (0, 8)
-	landmark  28,  76, PokemonLeagueName ; Yellow town map (0, 2)
+	landmark  28,  36, PokemonLeagueName ; Yellow town map (0, 2)
 	landmark  28,  64, Route23Name ; Yellow town map (0, 6)
 	landmark  28,  52, VictoryRoadName ; Yellow town map (0, 4)
 	landmark  28,  36, IndigoPlateauName ; Yellow town map (0, 2)
@@ -112,7 +112,7 @@ Route19Name:           rawchar "Sea¯Route 19@"
 Route20Name:           rawchar "Sea¯Route 20@"
 SeafoamIslandsName:    rawchar "Seafoam¯Islands@"
 CinnabarIslandName:    rawchar "Cinnabar¯Island@"
-PokemonMansionName:    rawchar "<PKMN>¯Mansion@"
+PokemonMansionName:    rawchar "Pokémon¯Mansion@"
 Route21Name:           rawchar "Sea¯Route 21@"
 Route22Name:           rawchar "Route 22@"
 PokemonLeagueName:     rawchar "Pokémon¯League@"

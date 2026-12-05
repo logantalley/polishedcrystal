@@ -365,6 +365,30 @@ CheckPikachuShown:
 	ldh [hScriptVar], a
 	ret
 
+CheckPikachuSurfer:
+; special: hScriptVar = TRUE if the starter Pikachu follows you and knows Surf
+; (Yellow's BIT_PIKACHU_SPAWN_SURFING, Summer Beach House)
+	call ShouldPikachuFollow
+	jr nc, .no
+	call FindStarterPikachu
+	ld hl, wPartyMon1Moves
+	call GetPartyLocation
+	ld b, NUM_MOVES
+.loop
+	ld a, [hli]
+	cp SURF
+	jr z, .yes
+	dec b
+	jr nz, .loop
+.no
+	xor a ; FALSE
+	jr .done
+.yes
+	ld a, TRUE
+.done
+	ldh [hScriptVar], a
+	ret
+
 CheckPikachuAsleep:
 ; special: hScriptVar = TRUE while the follower sleeps (Yellow's
 ; CheckPikachuFollowingPlayer in the Pewter Pokécenter)

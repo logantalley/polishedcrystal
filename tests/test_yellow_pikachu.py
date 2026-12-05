@@ -242,3 +242,15 @@ def test_pikachu_falls_asleep_and_wakes(emu):
     px, py = player_xy(e)
     assert follower(e) == (px, py, True)  # back at the player's side
     assert not e.crashes
+
+
+def test_surfing_pikachu_check(emu):
+    """Summer Beach House: Yellow's 'Pikachu follows and knows Surf'."""
+    e = emu
+    enter(e, 'ROUTE_1', 11, 10)
+    step(e, 'up')
+    e.farcall('CheckPikachuSurfer', frames=0); e.wait(2)
+    assert e['hScriptVar'] == 0
+    e.m[1, e.addr('wPartyMon1Moves') + 3] = const_index('constants/move_constants.asm', 'SURF')
+    e.farcall('CheckPikachuSurfer', frames=0); e.wait(2)
+    assert e['hScriptVar'] == 1

@@ -1187,6 +1187,8 @@ RandomEncounter::
 ; Random encounter
 	call CheckWildEncounterCooldown
 	jr c, .nope
+	farcall YellowNoWildBattleHere ; Yellow's no-battle zones
+	jr c, .nope
 	call CanUseSweetHoney
 	jr nc, .nope
 	ld hl, wStatusFlags2

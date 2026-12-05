@@ -17,7 +17,7 @@ CeruleanPokecenter_MapScriptHeader:
 	pc_nurse_event  3,  1
 	object_event 10,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeruleanPokecenterSuperNerdText, -1
 	object_event  4,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeruleanPokecenterGentlemanText, -1
-	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeruleanPokecenterLinkReceptionistTodoText, -1
+	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanPokecenterLinkReceptionistScript, -1
 	pokemon_event  4,  1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, CeruleanPokecenterChanseyText, -1
 
 	object_const_def
@@ -64,10 +64,8 @@ CeruleanPokecenterGentlemanText:
 	cont "their #mon?"
 	done
 
-CeruleanPokecenterLinkReceptionistTodoText:
-	; TODO(yellow): placeholder; cable club receptionist (PC: link is on Pokecenter 2F)
-	text "…"
-	done
+CeruleanPokecenterLinkReceptionistScript:
+	farsjump YellowLinkReceptionistScript
 
 CeruleanPokecenterChanseyText:
 	text "Chansey: Chaaan"

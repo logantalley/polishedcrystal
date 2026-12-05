@@ -47,8 +47,9 @@ MtMoonB2F_MapScriptHeader:
 	const MTMOONB2F_HP_UP
 	const MTMOONB2F_TM_MEGA_PUNCH
 
-; TODO(yellow): Yellow turns off wild battles inside the fossil area
-; (11-14, 5-8) once the Super Nerd is beaten.
+; Yellow turns off wild battles inside the fossil area (11-14, 5-8) once
+; the Super Nerd is beaten: engine/events/yellow/fixup_maps.asm
+; (YellowNoWildBattleZones).
 
 MtMoonB2FSuperNerdTrigger:
 	checkevent EVENT_GOT_DOME_FOSSIL

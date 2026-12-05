@@ -142,3 +142,7 @@ Not done / limits:
   `EVENT_PIKACHU_OUT_OF_BALL`; Pikachu follows only after it is set.
 
 Tests: `tests/test_yellow_pikachu.py`.
+- **Summer Beach House:** `special CheckPikachuSurfer` (follows and knows Surf)
+  picks Yellow's poster, printer and Surfin' Dude texts. The minigame and its
+  high-score printout are not ported, so the Dude's offer ends with his
+  goodbye line and the printer never has a score.

@@ -132,10 +132,8 @@ SSAnne2FRoomsGentleman3Script:
 	waitbutton
 	closetext
 	; Yellow shows Snorlax's Pokédex entry (DisplayPokedex)
-	pokepic SNORLAX
-	cry SNORLAX
-	waitbutton
-	closepokepic
+	setmonval SNORLAX
+	special Special_YellowShowDexEntry
 	end
 
 SSAnne2FRoomsGentleman3Text:

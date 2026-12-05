@@ -1,9 +1,9 @@
 ; yellow-import: generated sha1 ab9a8092a5294548bef18bc22b3979b717c94d2a (edit freely; any edit keeps --apply from overwriting it)
-; TODO(yellow): scripted — 1 item(s); see utils/yellow/README.md
 Route10_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, Route10CutTreeCallback
 	callback MAPCALLBACK_NEWMAP, Route10FlyPoint
 
 	def_warp_events
@@ -29,6 +29,10 @@ Route10_MapScriptHeader:
 	object_event  7, 25, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute10CooltrainerF1, -1
 	object_event  3, 61, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute10Hiker2, -1
 	object_event  7, 54, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute10CooltrainerF2, -1
+	cuttree_event  9, 18, -1
+	cuttree_event  9, 20, -1
+	cuttree_event  9, 22, -1
+	cuttree_event  9, 24, -1
 
 	object_const_def
 	const ROUTE10_SUPER_NERD1
@@ -37,6 +41,10 @@ Route10_MapScriptHeader:
 	const ROUTE10_COOLTRAINER_F1
 	const ROUTE10_HIKER2
 	const ROUTE10_COOLTRAINER_F2
+	const ROUTE10_CUT_TREE1
+	const ROUTE10_CUT_TREE2
+	const ROUTE10_CUT_TREE3
+	const ROUTE10_CUT_TREE4
 
 Route10FlyPoint:
 	setflag ENGINE_FLYPOINT_ROCK_TUNNEL
@@ -162,3 +170,11 @@ Route10RockTunnelSignText:
 Route10PowerPlantSignText:
 	text "Power Plant"
 	done
+
+Route10CutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock  8, 18, $4c
+	changeblock  8, 20, $4c
+	changeblock  8, 22, $4c
+	changeblock  8, 24, $4c
+	endcallback

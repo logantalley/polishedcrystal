@@ -2,6 +2,7 @@ CeladonGym_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, CeladonGymCutTreeCallback
 
 	def_warp_events
 	warp_event  4, 17, CELADON_CITY, 7
@@ -22,6 +23,9 @@ CeladonGym_MapScriptHeader:
 	object_event  6,  3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerCeladonGymCooltrainerF3, -1
 	object_event  3,  3, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerCeladonGymBeauty3, -1
 	object_event  5,  3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerCeladonGymCooltrainerF4, -1
+	cuttree_event  2,  4, -1
+	cuttree_event  7,  5, -1
+	cuttree_event  5,  7, -1
 
 	object_const_def
 	const CELADONGYM_ERIKA
@@ -32,6 +36,9 @@ CeladonGym_MapScriptHeader:
 	const CELADONGYM_COOLTRAINER_F3
 	const CELADONGYM_BEAUTY3
 	const CELADONGYM_COOLTRAINER_F4
+	const CELADONGYM_CUT_TREE1
+	const CELADONGYM_CUT_TREE2
+	const CELADONGYM_CUT_TREE3
 
 
 CeladonGymErikaScript:
@@ -301,3 +308,9 @@ TM21ExplanationText:
 	cont "your #mon!"
 	done
 
+CeladonGymCutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock  2,  4, $35
+	changeblock  6,  4, $36
+	changeblock  4,  6, $35
+	endcallback

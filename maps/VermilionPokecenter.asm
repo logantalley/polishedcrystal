@@ -17,7 +17,7 @@ VermilionPokecenter_MapScriptHeader:
 	pc_nurse_event  3,  1
 	object_event 10,  5, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionPokecenterFishingGuruText, -1
 	object_event  5,  4, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionPokecenterSailorText, -1
-	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionPokecenterLinkReceptionistTodoText, -1
+	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPokecenterLinkReceptionistScript, -1
 	pokemon_event  4,  1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, VermilionPokecenterChanseyText, -1
 
 	object_const_def
@@ -67,10 +67,8 @@ VermilionPokecenterSailorText:
 	cont "were walking!"
 	done
 
-VermilionPokecenterLinkReceptionistTodoText:
-	; TODO(yellow): placeholder; cable club receptionist (PC: link is on Pokecenter 2F)
-	text "…"
-	done
+VermilionPokecenterLinkReceptionistScript:
+	farsjump YellowLinkReceptionistScript
 
 VermilionPokecenterChanseyText:
 	text "Chansey: Chaaan"

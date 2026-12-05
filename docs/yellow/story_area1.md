@@ -11,14 +11,14 @@ Tests: `tests/test_yellow_story_area1.py` (battle tests are skipped unless `YELL
 | OaksLab | done | Blue takes Eevee; `givepoke PIKACHU, 5` (PC's nickname prompt shows); Eevee battle (can lose) sets `wRivalStarter`; parcel → Pokédex; Poké Balls after Route 22; dex rating; TODO(pikachu) at the "dislikes Poké Balls" beat |
 | BluesHouse | done | Daisy gives the Town Map as PC's Map Card (`givespecialitem MAP_CARD`) |
 | Route1 | done | Potion sample |
-| ViridianCity | done | sleepy old man, catching demo (cutscene), gym door (7 badges), TM42 → TM_SHADOW_BALL |
+| ViridianCity | done | sleepy old man (`SPRITE_GAMBLER_ASLEEP`), cut trees, catching demo (cutscene), gym door (7 badges), TM42 → TM_SHADOW_BALL |
 | ViridianMart | done | Oak's Parcel scene; Yellow stock |
-| ViridianPokecenter, PewterPokecenter | done | link receptionist only explains (TODO); Jigglypuff song in Pewter |
+| ViridianPokecenter, PewterPokecenter | done | shared link receptionist (`YellowLinkReceptionistScript`); Jigglypuff song in Pewter |
 | ViridianSchoolHouse, ViridianNicknameHouse | done | notebook pages, blackboard menu |
-| Route2, Route2Gate, Route2TradeHouse | done | Oak's aide: TM_FLASH for 10 owned; trade Clefairy → Mr. Mime "Miles" (NPC trade slot 1) |
+| Route2, Route2Gate, Route2TradeHouse | done | Oak's aide: TM_FLASH for 10 owned; trade Clefairy → Mr. Mime "Miles" (`NPC_TRADE_MILES`); cut trees (wave 4) |
 | ViridianForest, ViridianForestNorthGate, ViridianForestSouthGate | done | |
 | Route22, Route22Gate | done | both rival battles (team from `wRivalStarter`); gate needs the Boulder Badge |
-| PewterCity | done | gym kid blocks the east exit and leads you to the gym; museum guy leads you to the museum (RLE routes rewritten as `follow` + movements) |
+| PewterCity | done | gym kid blocks the east exit and leads you to the gym; museum guy leads you to the museum (RLE routes rewritten as `follow` + movements); cut tree (wave 4) |
 | Museum1F, Museum2F | done | ¥50 ticket, back-door clerk, Old Amber; fossil displays use the #mon pic (no fossil skeleton pics in PC) |
 | PewterGym | done | Brock, Boulder Badge, TM34 Bide → TM_LIGHT_SCREEN (explanation text says Light Screen); guide TODO(pikachu) |
 | PewterMart, PewterSpeechHouse, PewterNidoranHouse | done | Yellow mart stock |

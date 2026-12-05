@@ -17,7 +17,7 @@ FuchsiaPokecenter_MapScriptHeader:
 	pc_nurse_event  3,  1
 	object_event  4,  3, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, FuchsiaPokecenterRockerText, -1
 	object_event  6,  5, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, FuchsiaPokecenterCooltrainerFText, -1
-	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, FuchsiaPokecenterLinkReceptionistText, -1
+	object_event 11,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaPokecenterLinkReceptionistScript, -1
 	pokemon_event  4,  1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, FuchsiaPokecenterChanseyText, -1
 
 	object_const_def
@@ -51,14 +51,8 @@ FuchsiaPokecenterCooltrainerFText:
 	cont "all trainers."
 	done
 
-FuchsiaPokecenterLinkReceptionistText:
-	; Yellow CableClubNPC without a link partner (PC's link rooms are on
-	; Pokecenter 2F, which Yellow's centers lack)
-	text "Welcome to the"
-	line "Cable Club!"
-
-	para "Please come again!"
-	done
+FuchsiaPokecenterLinkReceptionistScript:
+	farsjump YellowLinkReceptionistScript
 
 FuchsiaPokecenterChanseyText:
 	text "Chansey: Chaaan"
