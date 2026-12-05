@@ -438,28 +438,8 @@ AnimateTurbineTiles:
 INCBIN "gfx/tilesets/animations/turbine.2bpp"
 
 AnimateForestTreeTiles:
-	ld a, [wCelebiEvent]
-	bit CELEBIEVENT_FOREST_IS_RESTLESS_F, a
-	ret z
-
-	ld hl, sp + 0
-	ld b, h
-	ld c, l
-
-	; period 2, offset to 4 tiles (64 bytes)
-	ld a, [wTileAnimationTimer]
-	maskbits 2
-	swap a
-	add a
-	add a
-
-	add LOW(vTiles5 tile $44)
-	ld l, a
-	adc HIGH(vTiles5 tile $44)
-	sub l
-	ld h, a
-
-	jmp WriteFourTilesHLToDE
+; The restless-forest animation was tied to the Celebi event, which is gone.
+	ret
 
 AnimateFlowerTile:
 	ld hl, sp + 0
@@ -506,6 +486,52 @@ AnimateKantoFlowerTile:
 
 .KantoFlowerTileFrames:
 INCBIN "gfx/tilesets/animations/flower_kanto.2bpp"
+
+AnimateGen1WaterTile:
+; Gen 1 water: tile $14 shifted right and back left (see water_gen1.png)
+	ld hl, sp + 0
+	ld b, h
+	ld c, l
+
+	; period 8, offset to 1 tile (16 bytes)
+	ld a, [wTileAnimationTimer]
+	maskbits 8
+	swap a
+
+	add LOW(.Gen1WaterTileFrames)
+	ld l, a
+	adc HIGH(.Gen1WaterTileFrames)
+	sub l
+	ld h, a
+
+	jmp WriteTileHLToDE
+
+.Gen1WaterTileFrames:
+INCBIN "gfx/tilesets/animations/water_gen1.2bpp"
+
+AnimateGen1FlowerTile:
+; Gen 1 flower: tile $03 cycles flower1, flower1, flower2, flower3
+	ld hl, sp + 0
+	ld b, h
+	ld c, l
+
+	; period 4, every 2 frames, offset to 1 tile (16 bytes)
+	ld a, [wTileAnimationTimer]
+	maskbits 4, 1
+	add a
+	add a
+	add a
+
+	add LOW(.Gen1FlowerTileFrames)
+	ld l, a
+	adc HIGH(.Gen1FlowerTileFrames)
+	sub l
+	ld h, a
+
+	jmp WriteTileHLToDE
+
+.Gen1FlowerTileFrames:
+INCBIN "gfx/tilesets/animations/flower_gen1.2bpp"
 
 AnimateLavaBubbleTile1:
 	ld hl, sp + 0

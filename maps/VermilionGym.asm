@@ -2,205 +2,97 @@ VermilionGym_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
-	callback MAPCALLBACK_OBJECTS, VermilionGymDoorsScript
+	callback MAPCALLBACK_NEWMAP, VermilionGymTrashCansCallback
+	callback MAPCALLBACK_TILES, VermilionGymDoorCallback
 
 	def_warp_events
-	warp_event  4, 17, VERMILION_CITY, 7
-	warp_event  5, 17, VERMILION_CITY, 7
+	warp_event  4, 17, VERMILION_CITY, 4
+	warp_event  5, 17, VERMILION_CITY, 4
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  7, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  3,  7, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  5,  7, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  7,  7, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  9,  7, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  1,  9, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  3,  9, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  5,  9, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  7,  9, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  9,  9, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  1, 11, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  3, 11, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  5, 11, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  7, 11, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  9, 11, BGEVENT_READ, VermilionGymTrashCanScript
-	bg_event  3, 15, BGEVENT_READ, VermilionGymStatue
-	bg_event  6, 15, BGEVENT_READ, VermilionGymStatue
+	bg_event  3, 14, BGEVENT_READ, VermilionGymStatue
+	bg_event  6, 14, BGEVENT_READ, VermilionGymStatue
+	bg_event  6,  1, BGEVENT_JUMPSTD, trashcan
+	bg_event  1,  7, BGEVENT_READ, VermilionGymTrashCan0
+	bg_event  1,  9, BGEVENT_READ, VermilionGymTrashCan1
+	bg_event  1, 11, BGEVENT_READ, VermilionGymTrashCan2
+	bg_event  3,  7, BGEVENT_READ, VermilionGymTrashCan3
+	bg_event  3,  9, BGEVENT_READ, VermilionGymTrashCan4
+	bg_event  3, 11, BGEVENT_READ, VermilionGymTrashCan5
+	bg_event  5,  7, BGEVENT_READ, VermilionGymTrashCan6
+	bg_event  5,  9, BGEVENT_READ, VermilionGymTrashCan7
+	bg_event  5, 11, BGEVENT_READ, VermilionGymTrashCan8
+	bg_event  7,  7, BGEVENT_READ, VermilionGymTrashCan9
+	bg_event  7,  9, BGEVENT_READ, VermilionGymTrashCan10
+	bg_event  7, 11, BGEVENT_READ, VermilionGymTrashCan11
+	bg_event  9,  7, BGEVENT_READ, VermilionGymTrashCan12
+	bg_event  9,  9, BGEVENT_READ, VermilionGymTrashCan13
+	bg_event  9, 11, BGEVENT_READ, VermilionGymTrashCan14
 
 	def_object_events
-	object_event  4,  5, SPRITE_ELECTRIC_FENCE_LEFT, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, VermilionGymElectricFenceText, EVENT_VERMILION_GYM_SWITCH_1
-	object_event  5,  5, SPRITE_ELECTRIC_FENCE_RIGHT, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, VermilionGymElectricFenceText, EVENT_VERMILION_GYM_SWITCH_1
-	object_event  4,  4, SPRITE_ELECTRIC_FENCE_LEFT, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, VermilionGymElectricFenceText, EVENT_VERMILION_GYM_SWITCH_2
-	object_event  5,  4, SPRITE_ELECTRIC_FENCE_RIGHT, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, VermilionGymElectricFenceText, EVENT_VERMILION_GYM_SWITCH_2
-	object_event  5,  2, SPRITE_SURGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionGymSurgeScript, -1
-	object_event  8,  8, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerGentlemanGregory, -1
-	object_event  4,  7, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 3, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerGuitaristmVincent, -1
-	object_event  0, 10, SPRITE_JUGGLER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerJugglerHorton, -1
-	object_event  7, 10, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerGuitaristfJanet, -1
-	object_event  7, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 1, VermilionGymGuyScript, -1
+	object_event  5,  1, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionGymLTSurgeScript, -1 ; trainer LT_SURGE, 1
+	object_event  9,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerVermilionGymGentleman, -1
+	object_event  3,  8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerVermilionGymSuperNerd, -1
+	object_event  0, 10, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerVermilionGymSailor, -1
+	object_event  4, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionGymGymGuideScript, -1
 
 	object_const_def
-	const VERMILIONGYM_FENCE_1_LEFT
-	const VERMILIONGYM_FENCE_1_RIGHT
-	const VERMILIONGYM_FENCE_2_LEFT
-	const VERMILIONGYM_FENCE_2_RIGHT
+	const VERMILIONGYM_LT_SURGE
+	const VERMILIONGYM_GENTLEMAN
+	const VERMILIONGYM_SUPER_NERD
+	const VERMILIONGYM_SAILOR
+	const VERMILIONGYM_GYM_GUIDE
 
-VermilionGymDoorsScript:
-	checkevent EVENT_VERMILION_GYM_SWITCH_2
+VermilionGymTrashCansCallback:
+; Yellow samples the first can when Vermilion City loads; the cans live in
+; WRAM, so sample on entering the gym and start the locks over.
+	checkevent EVENT_2ND_LOCK_OPENED
 	iftruefwd .done
-	checkevent EVENT_VERMILION_GYM_SWITCH_1
-	iffalsefwd .resample
-	appear VERMILIONGYM_FENCE_1_LEFT
-	appear VERMILIONGYM_FENCE_1_RIGHT
-.resample
-	callasm SampleVermilionGymTrashCans
+	clearevent EVENT_1ST_LOCK_OPENED
+	callasm VermilionGymSampleFirstTrashCan
 .done
 	endcallback
 
-VermilionGymSurgeScript:
+VermilionGymDoorCallback:
+	checkevent EVENT_2ND_LOCK_OPENED
+	iftruefwd .open
+	changeblock 4, 4, $24 ; double door
+.open
+	endcallback
+
+VermilionGymLTSurgeScript:
 	faceplayer
 	opentext
-	checkflag ENGINE_THUNDERBADGE
+	checkevent EVENT_BEAT_LT_SURGE
 	iftruefwd .FightDone
-	writetext LtSurgeIntroText
+	writetext VermilionGymLTSurgePreBattleText
 	waitbutton
 	closetext
-	winlosstext LtSurgeWinLossText, 0
+	winlosstext VermilionGymLTSurgeReceivedThunderBadgeText, 0
 	loadtrainer LT_SURGE, 1
 	startbattle
 	reloadmapafterbattle
-	setevent EVENT_BEAT_LTSURGE
-	setevent EVENT_BEAT_GENTLEMAN_GREGORY
-	setevent EVENT_BEAT_GUITARISTM_VINCENT
-	setevent EVENT_BEAT_JUGGLER_HORTON
-	setevent EVENT_BEAT_GUITARISTF_JANET
+	setevent EVENT_BEAT_LT_SURGE
+	setevent EVENT_BEAT_VERMILION_GYM_TRAINER_0
+	setevent EVENT_BEAT_VERMILION_GYM_TRAINER_1
+	setevent EVENT_BEAT_VERMILION_GYM_TRAINER_2
 	opentext
-	givebadge THUNDERBADGE, KANTO_REGION
-	callstd kantopostgymevents
+	givebadge THUNDERBADGE
 .FightDone:
-	checkevent EVENT_GOT_TM57_WILD_CHARGE
-	iftrue_jumpopenedtext LtSurgeFightDoneText
-	writetext LtSurgeThunderBadgeText
+	checkevent EVENT_GOT_TM24
+	iftrue_jumpopenedtext VermilionGymLTSurgePostBattleAdviceText
+	writetext VermilionGymLTSurgeThunderBadgeInfoText
 	promptbutton
-	verbosegivetmhm TM_WILD_CHARGE
-	setevent EVENT_GOT_TM57_WILD_CHARGE
-	jumpthisopenedtext
+	verbosegivetmhm TM_THUNDERBOLT
+	setevent EVENT_GOT_TM24
+	jumpopenedtext TM24ExplanationText
 
-	text "That TM contains"
-	line "Wild Charge. Use"
-
-	para "it to go like"
-	line "lightning!"
-	done
-
-GenericTrainerGentlemanGregory:
-	generictrainer GENTLEMAN, GREGORY, EVENT_BEAT_GENTLEMAN_GREGORY, GentlemanGregorySeenText, GentlemanGregoryBeatenText
-
-	text "When I was still"
-	line "in the army, Lt."
-
-	para "Surge saved my"
-	line "life."
-	done
-
-GenericTrainerGuitaristmVincent:
-	generictrainer GUITARISTM, VINCENT, EVENT_BEAT_GUITARISTM_VINCENT, GuitaristmVincentSeenText, GuitaristmVincentBeatenText
-
-	text "Lt.Surge is pro-"
-	line "tected by electric"
-
-	para "fences so you"
-	line "won't underestimate"
-	cont "his strength!"
-	done
-
-GenericTrainerJugglerHorton:
-	generictrainer JUGGLER, HORTON, EVENT_BEAT_JUGGLER_HORTON, JugglerHortonSeenText, JugglerHortonBeatenText
-
-	text "Don't get too com-"
-	line "fortable about"
-
-	para "beating me…"
-	line "Lt.Surge is tough."
-	done
-
-GenericTrainerGuitaristfJanet:
-	generictrainer GUITARISTF, JANET, EVENT_BEAT_GUITARISTF_JANET, GuitaristfJanetSeenText, GuitaristfJanetBeatenText
-
-	text "Lt.Surge hid both"
-	line "switches for the"
-
-	para "electric fences"
-	line "in the trash."
-	done
-
-VermilionGymGuyScript:
-	checkevent EVENT_BEAT_LTSURGE
-	iftrue_jumptextfaceplayer VermilionGymGuyWinText
-	jumpthistextfaceplayer
-
-	text "Yo! Champ in"
-	line "making!"
-
-	para "Lt.Surge is very"
-	line "cautious. He has"
-
-	para "traps set all over"
-	line "the Gym."
-
-	para "But you're good at"
-	line "Gym puzzles by"
-	cont "now, aren't you?"
-
-	para "You'll have no"
-	line "problem getting to"
-	cont "Lt.Surge."
-	done
-
-VermilionGymTrashCanScript:
-	checkevent EVENT_VERMILION_GYM_SWITCH_2
-	iftruefwd .trash_can
-	callasm CheckVermilionGymTrashCan
-	iftruefwd .open_lock
-	checkevent EVENT_VERMILION_GYM_SWITCH_1
-	iftruefwd .reset_switches
-.trash_can
-	jumpstd trashcan
-
-.open_lock
-	opentext
-	writetext VermilionGymFoundSwitchText
-	playsound SFX_PUSH_BUTTON
-	promptbutton
-	checkevent EVENT_VERMILION_GYM_SWITCH_1
-	iftruefwd .second_switch
-	writetext VermilionGymFoundFirstSwitchText
-	playsound SFX_ENTER_DOOR
-	disappear VERMILIONGYM_FENCE_1_LEFT
-	disappear VERMILIONGYM_FENCE_1_RIGHT
-	waitendtext
-
-.second_switch
-	writetext VermilionGymFoundSecondSwitchText
-	playsound SFX_ENTER_DOOR
-	disappear VERMILIONGYM_FENCE_2_LEFT
-	disappear VERMILIONGYM_FENCE_2_RIGHT
-	waitendtext
-
-.reset_switches
-	opentext
-	writetext VermilionGymTrashCanText
-	promptbutton
-	writetext VermilionGymResetSwitchesText
-	playsound SFX_WRONG
-	waitbutton
-	closetext
-	callasm SampleVermilionGymTrashCans
-	appear VERMILIONGYM_FENCE_1_LEFT
-	appear VERMILIONGYM_FENCE_1_RIGHT
-	end
+VermilionGymGymGuideScript:
+	checkevent EVENT_BEAT_LT_SURGE
+	iftrue_jumptextfaceplayer VermilionGymGymGuideBeatLTSurgeText
+	jumptextfaceplayer VermilionGymGymGuideChampInMakingText
 
 VermilionGymStatue:
 	gettrainername LT_SURGE, 1, STRING_BUFFER_4
@@ -210,259 +102,297 @@ VermilionGymStatue:
 .Beaten:
 	jumpstd gymstatue2
 
-LtSurgeIntroText:
-	text "Surge: Hey, you"
-	line "little tyke!"
+VermilionGymTrashCan0:
+	setval 0
+	sjumpfwd VermilionGymTrashCanScript
 
-	para "I have to hand it"
-	line "to you. It may not"
+VermilionGymTrashCan1:
+	setval 1
+	sjumpfwd VermilionGymTrashCanScript
 
-	para "be very smart to"
-	line "challenge me, but"
-	cont "it takes guts!"
+VermilionGymTrashCan2:
+	setval 2
+	sjumpfwd VermilionGymTrashCanScript
 
-	para "When it comes to"
-	line "electric #mon,"
-	cont "I'm number one!"
+VermilionGymTrashCan3:
+	setval 3
+	sjumpfwd VermilionGymTrashCanScript
 
-	para "I've never lost on"
-	line "the battlefield."
+VermilionGymTrashCan4:
+	setval 4
+	sjumpfwd VermilionGymTrashCanScript
 
-	para "I'll zap you just"
-	line "like I did my"
-	cont "enemies in war!"
+VermilionGymTrashCan5:
+	setval 5
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan6:
+	setval 6
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan7:
+	setval 7
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan8:
+	setval 8
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan9:
+	setval 9
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan10:
+	setval 10
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan11:
+	setval 11
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan12:
+	setval 12
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan13:
+	setval 13
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCan14:
+	setval 14
+	sjumpfwd VermilionGymTrashCanScript
+
+VermilionGymTrashCanScript:
+	callasm VermilionGymCheckTrashCan
+	ifequalfwd 1, .FirstLock
+	ifequalfwd 2, .SecondLock
+	ifequalfwd 3, .Reset
+	jumptext VermilionGymTrashText
+
+.FirstLock:
+	opentext
+	writetext VermilionGymFoundSwitchText
+	playsound SFX_PUSH_BUTTON
+	waitsfx
+	writetext VermilionGymFirstLockText
+	waitendtext
+
+.SecondLock:
+	opentext
+	writetext VermilionGymFoundSwitchText2
+	playsound SFX_PUSH_BUTTON
+	waitsfx
+	writetext VermilionGymSecondLockText
+	waitbutton
+	closetext
+	playsound SFX_ENTER_DOOR
+	changeblock 4, 4, $05
+	refreshmap
+	waitsfx
+	end
+
+.Reset:
+	opentext
+	writetext VermilionGymTrashFailText
+	playsound SFX_WRONG
+	waitsfx
+	waitendtext
+
+VermilionGymTrashText:
+	text "Nope, there's"
+	line "only trash here."
 	done
 
-LtSurgeWinLossText:
-	text "Surge: Arrrgh!"
-	line "You are strong!"
-
-	para "OK, kid. You get"
-	line "the Thunder Badge!"
+VermilionGymFoundSwitchText:
+	text "Hey! There's a"
+	line "switch under the"
+	cont "trash!"
+	cont "Turn it on!"
 	done
 
-LtSurgeThunderBadgeText:
-	text "Surge: Consider it"
-	line "proof that you"
-	cont "defeated me."
-
-	para "Looks good on your"
-	line "Trainer Card,"
-	cont "doesn't it?"
-
-	para "You wear it"
-	line "proudly, hear?"
-
-	para "And here's a great"
-	line "TM for you!"
+VermilionGymFirstLockText:
+	text "The 1st electric"
+	line "lock opened!"
 	done
 
-
-LtSurgeFightDoneText:
-	text "Surge: Hey, kid!"
-	line "Still slugging and"
-	cont "chugging away?"
-
-	para "My #mon and I"
-	line "are still at it!"
+VermilionGymFoundSwitchText2:
+	text "Hey! There's"
+	line "another switch"
+	cont "under the trash!"
+	cont "Turn it on!"
 	done
 
-GentlemanGregorySeenText:
-	text "You're here to"
-	line "defeat Lt.Surge?"
+VermilionGymSecondLockText:
+	text "The 2nd electric"
+	line "lock opened!"
 
-	para "Not if I can help"
-	line "it!"
+	para "The motorized door"
+	line "opened!"
 	done
 
-GentlemanGregoryBeatenText:
-	text "Sorry I failed"
-	line "you, Lt.Surge,"
-	cont "sir!"
+VermilionGymTrashFailText:
+	text "Nope! There's"
+	line "only trash here."
+	cont "Hey! The electric"
+	cont "locks were reset!"
 	done
 
-GuitaristmVincentSeenText:
-	text "Lt.Surge recog-"
-	line "nized my potential"
+GenericTrainerVermilionGymGentleman:
+	generictrainer GENTLEMAN, GREGORY, EVENT_BEAT_VERMILION_GYM_TRAINER_0, .SeenText, .BeatenText
 
-	para "with Electric"
-	line "#mon."
+	text "The door won't"
+	line "open?"
 
-	para "Think you can beat"
-	line "me?"
+	para "Lt.Surge always"
+	line "was cautious!"
 	done
 
-GuitaristmVincentBeatenText:
-	text "Ooh, how shocking!"
+.SeenText:
+	text "When I was in the"
+	line "Army, Lt.Surge"
+	cont "was my strict Co!"
 	done
 
-JugglerHortonSeenText:
-	text "I'm going to take"
-	line "you down! Prepare"
-	cont "to be shocked!"
+.BeatenText:
+	text "Stop!"
+	line "You're very good!"
 	done
 
-JugglerHortonBeatenText:
-	text "Gwaaah!"
-	line "I was overpowered…"
+GenericTrainerVermilionGymSuperNerd:
+	generictrainer GUITARISTM, VINCENT, EVENT_BEAT_VERMILION_GYM_TRAINER_1, .SeenText, .BeatenText
+
+	text "OK, I'll talk!"
+
+	para "Lt.Surge said he"
+	line "hid door switches"
+	cont "inside something!"
 	done
 
-GuitaristfJanetSeenText:
+.SeenText:
 	text "I'm a lightweight,"
 	line "but I'm good with"
 	cont "electricity!"
 	done
 
-GuitaristfJanetBeatenText:
+.BeatenText:
 	text "Fried!"
 	done
 
+GenericTrainerVermilionGymSailor:
+	generictrainer SAILOR, SAILOR_OWEN, EVENT_BEAT_VERMILION_GYM_TRAINER_2, .SeenText, .BeatenText
 
-VermilionGymGuyWinText:
-	text "Whew! That was an"
-	line "electrifying bout!"
+	text "Lt.Surge set up"
+	line "double locks!"
+	cont "Here's a hint!"
 
-	para "It sure made me"
-	line "nervous."
+	para "When you open the"
+	line "1st lock, the 2nd"
+	cont "lock is right"
+	cont "next to it!"
 	done
 
-VermilionGymFoundSwitchText:
-	text "A secret switch"
-	line "beneath the trash?"
-
-	para "Better press it."
+.SeenText:
+	text "This is no place"
+	line "for kids!"
 	done
 
-VermilionGymFoundFirstSwitchText:
-	text "The first electric"
-	line "fence unlocked!"
+.BeatenText:
+	text "Wow!"
+	line "Surprised me!"
 	done
 
-VermilionGymFoundSecondSwitchText:
-	text "The second"
-	line "electric fence"
+VermilionGymLTSurgePreBattleText:
+	text "Ten-hut! Welcome"
+	line "to Vermilion Gym!"
 
-	para "unlocked! The"
-	line "path is clear!"
+	para "Will you look at"
+	line "that, a pint-size"
+	cont "challenger!"
+
+	para "Hahaha! You've got"
+	line "big and brassy"
+	cont "nerves to take me"
+	cont "on with your puny"
+	cont "power!"
+
+	para "A #mon battle"
+	line "is war! I'll show"
+	cont "you, civilian!"
+
+	para "I'll shock you"
+	line "into surrender!"
 	done
 
-VermilionGymResetSwitchesText:
-	text "Oh no, the elec-"
-	line "tric fence locked"
-	cont "again!"
+VermilionGymGymGuideChampInMakingText:
+	text "Yo! Champ in"
+	line "making!"
+
+	para "Lt.Surge has a"
+	line "nickname. People"
+	cont "refer to him as"
+	cont "the Lightning"
+	cont "American!"
+
+	para "He's an expert on"
+	line "electric #mon!"
+
+	para "Birds and water"
+	line "#mon are at"
+	cont "risk! Beware of"
+	cont "paralysis too!"
+
+	para "Lt.Surge is very"
+	line "cautious!"
+
+	para "You'll have to"
+	line "break a code to"
+	cont "get to him!"
 	done
 
-VermilionGymTrashCanText:
-	text "Nope! Nothing here"
-	line "but trash."
+VermilionGymLTSurgePostBattleAdviceText:
+	text "A little word of"
+	line "advice, kid!"
+
+	para "Electricity is"
+	line "sure powerful!"
+
+	para "But, it's useless"
+	line "against ground-"
+	cont "type #mon!"
 	done
 
-VermilionGymElectricFenceText:
-	text "An electric fence!"
-	line "Don't touch it!"
+VermilionGymLTSurgeThunderBadgeInfoText:
+	text "The Thunderbadge"
+	line "cranks up your"
+	cont "#mon's Speed!"
+
+	para "It also lets your"
+	line "#mon Fly any-"
+	cont "time, kid!"
+
+	para "You're special,"
+	line "kid! Take this!"
 	done
 
-SampleVermilionGymTrashCans:
-	ldh a, [rWBK]
-	push af
-	ld a, BANK(wVermilionGymTrashCan1)
-	ldh [rWBK], a
-.loop
-	call Random
-	ld e, a
-	swap e
-	and $f
-	jr z, .loop
-	dec a
-	ld [wVermilionGymTrashCan1], a
-	call .GetSecondTrashCan
-	ld [wVermilionGymTrashCan2], a
-	pop af
-	ldh [rWBK], a
-	ret
+TM24ExplanationText:
+	text "TM24 contains"
+	line "Thunderbolt!"
 
-.GetSecondTrashCan:
-	ld hl, .AdjacencyTable
-	add a
-	add a
-	ld c, a
-	ld a, e
-	and %11
-	add c
-	ld c, a
-	ld b, 0
-	add hl, bc
-	ld a, [hl]
-	ret
+	para "Teach it to an"
+	line "electric #mon!"
+	done
 
-.AdjacencyTable:
-	; left, right, up, down
-	db  1,  1,  5,  5 ;  0 ( 1, 7)
-	db  0,  2,  6,  6 ;  1 ( 3, 7)
-	db  1,  3,  7,  7 ;  2 ( 5, 7)
-	db  2,  4,  8,  8 ;  3 ( 7, 7)
-	db  3,  3,  9,  9 ;  4 ( 9, 7)
-	db  6,  6,  0, 10 ;  5 ( 1, 9)
-	db  5,  7,  1, 11 ;  6 ( 3, 9)
-	db  6,  8,  2, 12 ;  7 ( 5, 9)
-	db  7,  9,  3, 13 ;  8 ( 7, 9)
-	db  8,  8,  4, 14 ;  9 ( 9, 9)
-	db 11, 11,  5,  5 ; 10 ( 1,11)
-	db 10, 12,  6,  6 ; 11 ( 3,11)
-	db 11, 13,  7,  7 ; 12 ( 5,11)
-	db 12, 14,  8,  8 ; 13 ( 7,11)
-	db 13, 13,  9,  9 ; 14 ( 9,11)
+VermilionGymLTSurgeReceivedThunderBadgeText:
+	text "Whoa!"
 
-CheckVermilionGymTrashCan:
-	ldh a, [rWBK]
-	push af
-	ld a, BANK(wVermilionGymTrashCan1)
-	ldh [rWBK], a
-	eventflagcheck EVENT_VERMILION_GYM_SWITCH_1
-	jr z, .first
-	ld a, [wVermilionGymTrashCan2]
-	call .CheckTrashCan
-	ld a, TRUE
-	jr z, .done
-	dec a ; FALSE
-.done
-	ldh [hScriptVar], a
-	pop af
-	ldh [rWBK], a
-	ret
+	para "You're the real"
+	line "deal, kid!"
 
-.first:
-	ld a, [wVermilionGymTrashCan1]
-	call .CheckTrashCan
-	jr z, .yes
-	ld a, [wVermilionGymTrashCan2]
-	call .CheckTrashCan
-	ld a, FALSE ; no-optimize a = 0
-	jr nz, .done
-	ld a, [wVermilionGymTrashCan1]
-	ld [wVermilionGymTrashCan2], a
-.yes
-	ld a, TRUE
-	jr .done
+	para "Fine then, take"
+	line "the Thunderbadge!"
+	done
 
-.CheckTrashCan:
-	ld c, a
-	call GetFacingTileCoord
-	call .ConvertCoordsToTrashCan
-	cp c
-	ret
-
-.ConvertCoordsToTrashCan:
-	ld a, d
-	sub 5
-	srl a
-	ld d, a
-	ld a, e
-	sub 11
-	srl a
-	ld e, a
-	add a
-	add a
-	add e
-	add d
-	ret
+VermilionGymGymGuideBeatLTSurgeText:
+	text "Whew! That match"
+	line "was electric!"
+	done

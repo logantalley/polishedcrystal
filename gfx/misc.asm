@@ -23,7 +23,6 @@ SECTION "Overworld Effect Graphics", ROMX
 
 OverworldEffectGFX:: INCBIN "gfx/overworld/overworld.2bpp.lzp"
 HeadbuttTreeGFX::    INCBIN "gfx/overworld/headbutt_tree.2bpp.lzp"
-HeadbuttTree2GFX::   INCBIN "gfx/overworld/headbutt_tree_2.2bpp.lzp"
 
 
 SECTION "Overworld Weather Graphics", ROMX
@@ -137,6 +136,9 @@ KrisBackpic::  INCBIN "gfx/player/kris_back.2bpp.lzp"
 CrysBackpic::  INCBIN "gfx/player/crys_back.2bpp.lzp"
 BetaBackpic::  INCBIN "gfx/player/beta_back.2bpp.lzp"
 LyraBackpic::  INCBIN "gfx/battle/lyra_back.2bpp.lzp"
+; Yellow's ProfOakPicBack and OldManPicBack, scaled from 4x4 to 6x6 tiles
+OakBackpic::    INCBIN "gfx/battle/oak_back.2bpp.lzp"
+OldManBackpic:: INCBIN "gfx/battle/old_man_back.2bpp.lzp"
 
 
 SECTION "Emote Graphics", ROMX
@@ -313,10 +315,7 @@ DexTilemap_Bio::         INCBIN "gfx/pokedex/bio.bin.lzp"
 DexTilemap_Stats::       INCBIN "gfx/pokedex/stats.bin.lzp"
 DexTilemap_Search::      INCBIN "gfx/pokedex/search.bin.lzp"
 DexTilemap_Mode::        INCBIN "gfx/pokedex/mode.bin.lzp"
-DexTilemap_Unown::       INCBIN "gfx/pokedex/unown.bin.lzp"
 DexTilemap_Kanto::       INCBIN "gfx/pokedex/kanto.bin.lzp"
-DexTilemap_Johto::       INCBIN "gfx/pokedex/johto.bin.lzp"
-DexTilemap_Orange::      INCBIN "gfx/pokedex/orange.bin.lzp"
 
 
 SECTION "SGB Border Graphics", ROMX

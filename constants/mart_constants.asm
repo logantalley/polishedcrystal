@@ -60,4 +60,5 @@
 	const MART_BATTLEFACTORY_1
 	const MART_BATTLEFACTORY_2
 	const MART_BATTLEFACTORY_3
+INCLUDE "constants/yellow_mart_constants.asm"
 DEF NUM_MARTS EQU const_value

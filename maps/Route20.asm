@@ -2,286 +2,245 @@ Route20_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, Route20SeafoamBouldersCallback
 
 	def_warp_events
-	warp_event 70,  9, SEAFOAM_ISLANDS_1F, 1
-	warp_event 62,  5, SEAFOAM_ISLANDS_1F, 4
+	warp_event 48,  5, SEAFOAM_ISLANDS_1F, 1
+	warp_event 58,  9, SEAFOAM_ISLANDS_1F, 3
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 69, 11, BGEVENT_JUMPTEXT, CinnabarGymSignText
-	bg_event 65,  7, BGEVENT_JUMPTEXT, SeafoamIslandsSignText
-	bg_event 21, 11, BGEVENT_ITEM + STARDUST, EVENT_ROUTE_20_HIDDEN_STARDUST
+	bg_event 51,  7, BGEVENT_JUMPTEXT, Route20SeafoamIslandsSignText
+	bg_event 57, 11, BGEVENT_JUMPTEXT, Route20SeafoamIslandsSignText
 
 	def_object_events
-	object_event 99, 10, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmerfNicole, -1
-	object_event 78, 13, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmerfLori, -1
-	object_event 32,  4, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmerfMayu, -1
-	object_event 62, 14, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSwimmerfLeona, -1
-	object_event  8,  6, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmermCameron, -1
-	object_event 77,  3, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmermLuis, -1
-	object_event 88,  8, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmermElmo, -1
-	object_event 18, 12, SPRITE_PICNICKER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerPicnickerCheyenne, -1
-	object_event 25, 14, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 5, GenericTrainerPicnickerAdrian, -1
-	object_event 13, 14, SPRITE_CAMPER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerCamperPedro, -1
-	object_event 46,  9, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerBird_keeperBert, -1
-	object_event 69,  5, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBird_keeperErnie, -1
-	itemball_event 72,  3, BIG_PEARL, 1, EVENT_ROUTE_20_BIG_PEARL
+	object_event 87,  8, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute20Swimmer1, -1
+	object_event 68, 11, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute20Swimmer2, -1
+	object_event 45, 10, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute20Swimmer3, -1
+	object_event 55, 14, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute20Swimmer4, -1
+	object_event 38, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute20Swimmer5, -1
+	object_event 87, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute20Swimmer6, -1
+	object_event 34,  9, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute20CooltrainerM, -1
+	object_event 25,  7, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute20Swimmer7, -1
+	object_event 24, 12, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute20Swimmer8, -1
+	object_event 15,  8, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute20Swimmer9, -1
 
-GenericTrainerSwimmerfNicole:
-	generictrainer SWIMMERF, NICOLE, EVENT_BEAT_SWIMMERF_NICOLE, SwimmerfNicoleSeenText, SwimmerfNicoleBeatenText
+	object_const_def
+	const ROUTE20_SWIMMER1
+	const ROUTE20_SWIMMER2
+	const ROUTE20_SWIMMER3
+	const ROUTE20_SWIMMER4
+	const ROUTE20_SWIMMER5
+	const ROUTE20_SWIMMER6
+	const ROUTE20_COOLTRAINER_M
+	const ROUTE20_SWIMMER7
+	const ROUTE20_SWIMMER8
+	const ROUTE20_SWIMMER9
 
-	text "Swimming exercises"
-	line "your full body."
+; yellow: Route20_Script also calls: Route20BoulderScript
 
-	para "It's really good"
-	line "for you."
-	done
+Route20SeafoamBouldersCallback:
+; Yellow's Route20BoulderScript: leaving Seafoam resets the solved boulders
+	checkevent EVENT_IN_SEAFOAM_ISLANDS
+	iffalsefwd .done
+	clearevent EVENT_IN_SEAFOAM_ISLANDS
+	checkevent EVENT_SEAFOAM3_BOULDER1_DOWN_HOLE
+	iffalsefwd .next
+	checkevent EVENT_SEAFOAM3_BOULDER2_DOWN_HOLE
+	iffalsefwd .next
+	clearevent EVENT_TOGGLE_SEAFOAM_ISLANDS_1F_BOULDER_1
+	clearevent EVENT_TOGGLE_SEAFOAM_ISLANDS_1F_BOULDER_2
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B1F_BOULDER_1
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B1F_BOULDER_2
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B2F_BOULDER_1
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B2F_BOULDER_2
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_3
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_4
+.next:
+	checkevent EVENT_SEAFOAM4_BOULDER1_DOWN_HOLE
+	iffalsefwd .done
+	checkevent EVENT_SEAFOAM4_BOULDER2_DOWN_HOLE
+	iffalsefwd .done
+	clearevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_1
+	clearevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_2
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B4F_BOULDER_1
+	setevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B4F_BOULDER_2
+.done:
+	endcallback
 
-SwimmerfNicoleSeenText:
-	text "I feel so much"
-	line "lighter in water."
-	done
+GenericTrainerRoute20Swimmer1:
+	generictrainer SWIMMERM, FRANKIE, EVENT_BEAT_ROUTE_20_TRAINER_0, .SeenText, .BeatenText
 
-SwimmerfNicoleBeatenText:
-	text "Oh, no!"
-	done
-
-GenericTrainerSwimmerfLori:
-	generictrainer SWIMMERF, LORI, EVENT_BEAT_SWIMMERF_LORI, SwimmerfLoriSeenText, SwimmerfLoriBeatenText
-
-	text "Surf is no longer"
-	line "the only HM move"
-	cont "you use in water."
-	done
-
-SwimmerfLoriSeenText:
-	text "What an impressive"
-	line "collection of Gym"
-
-	para "Badges. We should"
-	line "battle!"
-	done
-
-SwimmerfLoriBeatenText: ; text > text
-	text "No!"
-	done
-
-GenericTrainerSwimmerfMayu:
-	generictrainer SWIMMERF, MAYU, EVENT_BEAT_SWIMMERF_MAYU, .SeenText, .BeatenText
-
-	text "I was trying to"
-	line "see how long I"
-
-	para "could hold my"
-	line "breath!"
+	text "I wish I could"
+	line "ride my #mon."
 	done
 
 .SeenText:
-	text "Mmph? Mmmph"
-	line "mmmmphh?"
-
-	para "Mmmmph"
-	line "mmmmmppphh!"
+	text "The water is"
+	line "shallow here."
 	done
 
 .BeatenText:
-	text "Pwah!"
+	text "Splash!"
 	done
 
-GenericTrainerSwimmerfLeona:
-	generictrainer SWIMMERF, LEONA, EVENT_BEAT_SWIMMERF_LEONA, .SeenText, .BeatenText
+GenericTrainerRoute20Swimmer2:
+	generictrainer BEAUTY, RAE, EVENT_BEAT_ROUTE_20_TRAINER_1, .SeenText, .BeatenText
 
-	text "Your #mon--are"
-	line "you following the"
-
-	para "latest trend in"
-	line "teams?"
+	text "There's a huge"
+	line "cavern underneath"
+	cont "this island."
 	done
 
 .SeenText:
-	text "Look! It's my very"
-	line "best swimsuit and"
-
-	para "my very best"
-	line "#mon!"
+	text "Seafoam is a"
+	line "quiet getaway!"
 	done
 
 .BeatenText:
-	text "Ohhh!"
+	text "Quit it!"
 	done
 
-GenericTrainerSwimmermCameron:
-	generictrainer SWIMMERM, CAMERON, EVENT_BEAT_SWIMMERM_CAMERON, SwimmermCameronSeenText, SwimmermCameronBeatenText
+GenericTrainerRoute20Swimmer3:
+	generictrainer BEAUTY, BEAUTY_HOPE, EVENT_BEAT_ROUTE_20_TRAINER_2, .SeenText, .BeatenText
 
-	text "Besides the sea, I"
-	line "can also swim in"
-	cont "ponds and rivers."
-	done
-
-SwimmermCameronSeenText:
-	text "I guess it's im-"
-	line "possible to swim"
-
-	para "all the way to"
-	line "Johto."
-	done
-
-SwimmermCameronBeatenText:
-	text "Aiyah!"
-	done
-
-GenericTrainerSwimmermLuis:
-	generictrainer SWIMMERM, SWIMMERM_LUIS, EVENT_BEAT_SWIMMERM_LUIS, .SeenText, .BeatenText
-
-	text "All right! Next"
-	line "time I'll wear"
-	cont "party swim trunks!"
+	text "Want to float"
+	line "with me?"
 	done
 
 .SeenText:
-	text "I've worn my best"
-	line "swim trunks today!"
+	text "I love floating"
+	line "with the fishes!"
 	done
 
 .BeatenText:
-	text "Even with my best"
-	line "pants, I just"
-	cont "didn't win."
+	text "Yowch!"
 	done
 
-GenericTrainerSwimmermElmo:
-	generictrainer SWIMMERM, ELMO, EVENT_BEAT_SWIMMERM_ELMO, .SeenText, .BeatenText
+GenericTrainerRoute20Swimmer4:
+	generictrainer JR_TRAINER_F, BETH, EVENT_BEAT_ROUTE_20_TRAINER_3, .SeenText, .BeatenText
 
-	text "Maybe I should go"
-	line "back to fishing…"
-	done
-
-.SeenText:
-	text "I used to be a"
-	line "Fisherman."
-
-	para "I've grown to love"
-	line "swimming so much,"
-
-	para "I'm always in my"
-	line "swim trunks!"
-	done
-
-.BeatenText: ; text > text
-	text "Ulp…"
-	done
-
-GenericTrainerPicnickerCheyenne:
-	generictrainer PICNICKER, CHEYENNE, EVENT_BEAT_PICNICKER_CHEYENNE, .SeenText, .BeatenText
-
-	text "If I'm with #-"
-	line "mon, I don't mind"
-	cont "losing so much!"
+	text "Seafoam used to"
+	line "be one island!"
 	done
 
 .SeenText:
-	text "When I was a kid,"
-	line "I only played in-"
-	cont "side the house."
-
-	para "Now I love playing"
-	line "outside with #-"
-	cont "mon!"
+	text "Are you on"
+	line "vacation too?"
 	done
 
 .BeatenText:
-	text "Argh!"
+	text "No"
+	line "mercy at all!"
 	done
 
-GenericTrainerPicnickerAdrian:
-	generictrainer PICNICKER, ADRIAN, EVENT_BEAT_PICNICKER_ADRIAN, .SeenText, .BeatenText
+GenericTrainerRoute20Swimmer5:
+	generictrainer SWIMMERM, LUIS, EVENT_BEAT_ROUTE_20_TRAINER_4, .SeenText, .BeatenText
 
-	text "Even though I"
-	line "lost, I had fun!"
-	done
-
-.SeenText:
-	text "Are you in a"
-	line "hurry?"
-
-	para "How about a quick"
-	line "battle break?"
-	done
-
-.BeatenText:
-	text "Aaahh… that's it."
-	done
-
-GenericTrainerCamperPedro:
-	generictrainer CAMPER, PEDRO, EVENT_BEAT_CAMPER_PEDRO, .SeenText, .BeatenText
-
-	text "If you forget your"
-	line "blanket, you can"
-
-	para "snuggle up to a"
-	line "warm #mon!"
+	text "I should've been"
+	line "buffing up my"
+	cont "#mon, not me!"
 	done
 
 .SeenText:
-	text "Have you ever gone"
-	line "camping with #-"
-	cont "mon?"
+	text "Check out my buff"
+	line "physique!"
 	done
 
 .BeatenText:
-	text "You're strong!"
+	text "Wimpy!"
 	done
 
-GenericTrainerBird_keeperBert:
-	generictrainer BIRD_KEEPER, BERT, EVENT_BEAT_BIRD_KEEPER_BERT, .SeenText, .BeatenText
+GenericTrainerRoute20Swimmer6:
+	generictrainer SWIMMERM, ELMO, EVENT_BEAT_ROUTE_20_TRAINER_5, .SeenText, .BeatenText
 
-	text "That was an in-"
-	line "credible battle!"
-
-	para "I've got goose"
-	line "bumps!"
+	text "Riding a #mon"
+	line "sure looks fun!"
 	done
 
 .SeenText:
-	text "Found it! A"
-	line "trainer that I can"
-	cont "enjoy fighting!"
+	text "Why are you"
+	line "riding a #mon?"
+	cont "Can't you swim?"
 	done
 
 .BeatenText:
-	text "I lost with all my"
-	line "strength!"
+	text "Ouch!"
+	line "Torpedoed!"
 	done
 
-GenericTrainerBird_keeperErnie:
-	generictrainer BIRD_KEEPER, ERNIE, EVENT_BEAT_BIRD_KEEPER_ERNIE, .SeenText, .BeatenText
+GenericTrainerRoute20CooltrainerM:
+	generictrainer BIRD_KEEPER, BERT, EVENT_BEAT_ROUTE_20_TRAINER_6, .SeenText, .BeatenText
 
-	text "You're something"
-	line "special!"
+	text "My birds can't"
+	line "Fly me back!"
 	done
 
 .SeenText:
-	text "Hey, hey. Will you"
-	line "battle me?"
+	text "I rode my bird"
+	line "#mon here!"
 	done
 
 .BeatenText:
-	text "That was pretty"
-	line "incredible."
+	text "Oh"
+	line "no!"
 	done
 
-CinnabarGymSignText:
-	text "Seafoam Islands"
+GenericTrainerRoute20Swimmer7:
+	generictrainer BEAUTY, IVY, EVENT_BEAT_ROUTE_20_TRAINER_7, .SeenText, .BeatenText
 
-	para "…What does this"
-	line "notice say?"
-
-	para "Cinnabar Gym"
-	line "Leader: Blaine"
+	text "Will my pearls"
+	line "grow bigger"
+	cont "inside Cloyster?"
 	done
 
-SeafoamIslandsSignText:
+.SeenText:
+	text "My boy friend gave"
+	line "me big pearls!"
+	done
+
+.BeatenText:
+	text "Don't"
+	line "touch my pearls!"
+	done
+
+GenericTrainerRoute20Swimmer8:
+	generictrainer JR_TRAINER_F, SUE, EVENT_BEAT_ROUTE_20_TRAINER_8, .SeenText, .BeatenText
+
+	text "#mon have"
+	line "taken over an"
+	cont "abandoned mansion"
+	cont "on Cinnabar!"
+	done
+
+.SeenText:
+	text "I swam here from"
+	line "Cinnabar Island!"
+	done
+
+.BeatenText:
+	text "I'm"
+	line "so disappointed!"
+	done
+
+GenericTrainerRoute20Swimmer9:
+	generictrainer BEAUTY, BEAUTY_JILL, EVENT_BEAT_ROUTE_20_TRAINER_9, .SeenText, .BeatenText
+
+	text "Cinnabar is a "
+	line "volcanic island!"
+	done
+
+.SeenText:
+	text "Cinnabar, in the"
+	line "west, has a Lab"
+	cont "for #mon."
+	done
+
+.BeatenText:
+	text "Wait!"
+	done
+
+Route20SeafoamIslandsSignText:
 	text "Seafoam Islands"
 	done

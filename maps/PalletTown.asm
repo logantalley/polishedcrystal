@@ -6,74 +6,201 @@ PalletTown_MapScriptHeader:
 
 	def_warp_events
 	warp_event  5,  5, REDS_HOUSE_1F, 1
-	warp_event 13,  5, BLUES_HOUSE_1F, 1
-	warp_event 12, 11, OAKS_LAB, 1
+	warp_event 13,  5, BLUES_HOUSE, 1
+	warp_event 12, 11, OAKS_LAB, 2
 
 	def_coord_events
+	coord_event 10,  0, SCENE_PALLETTOWN_OAK_STOPS_PLAYER, PalletTownOakStopsPlayerLeftScript
+	coord_event 11,  0, SCENE_PALLETTOWN_OAK_STOPS_PLAYER, PalletTownOakStopsPlayerRightScript
 
 	def_bg_events
+	bg_event 13, 13, BGEVENT_JUMPTEXT, PalletTownOaksLabSignText
 	bg_event  7,  9, BGEVENT_JUMPTEXT, PalletTownSignText
-	bg_event  3,  5, BGEVENT_JUMPTEXT, RedsHouseSignText
-	bg_event 13, 13, BGEVENT_JUMPTEXT, OaksLabSignText
-	bg_event 11,  5, BGEVENT_JUMPTEXT, BluesHouseSignText
+	bg_event  3,  5, BGEVENT_JUMPTEXT, PalletTownPlayersHouseSignText
+	bg_event 11,  5, BGEVENT_JUMPTEXT, PalletTownRivalsHouseSignText
 
 	def_object_events
-	object_event  3,  8, SPRITE_AROMA_LADY, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PalletTownTeacherText, -1
-	object_event 12, 14, SPRITE_FAT_GUY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, PalletTownFisherText, -1
-	object_event 17,  7, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PalletTownYoungsterText, -1
-	fruittree_event 12, 21, FRUITTREE_ROUTE_21, ENIGMA_BERRY, PAL_NPC_BLACK
+	object_event 10,  4, SPRITE_OAK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PalletTownOakWhewText, EVENT_TOGGLE_PALLET_TOWN_OAK
+	object_event  3,  8, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PalletTownGirlText, -1
+	object_event 11, 14, SPRITE_FISHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PalletTownFisherText, -1
+
+	object_const_def
+	const PALLETTOWN_OAK
+	const PALLETTOWN_GIRL
+	const PALLETTOWN_FISHER
 
 PalletTownFlyPoint:
 	setflag ENGINE_FLYPOINT_PALLET
+	; Yellow: Oak rates your Pokédex once you come back with his Poké Balls
+	checkevent EVENT_GOT_POKEBALLS_FROM_OAK
+	iffalsefwd .done
+	setevent EVENT_PALLET_AFTER_GETTING_POKEBALLS
+	setevent EVENT_PALLET_AFTER_GETTING_POKEBALLS_2
+.done
+	; Yellow PalletTownDaisyScript: once you have the Town Map, Daisy gets up
+	checkevent EVENT_DAISY_WALKING
+	iftruefwd .daisy_done
+	checkevent EVENT_GOT_TOWN_MAP
+	iffalsefwd .daisy_done
+	setevent EVENT_DAISY_WALKING
+	setevent EVENT_TOGGLE_DAISY_SITTING
+	clearevent EVENT_TOGGLE_DAISY_WALKING
+.daisy_done
 	endcallback
 
-PalletTownTeacherText:
-	text "I'm raising #-"
-	line "mon too."
+PalletTownOakStopsPlayerRightScript:
+	setevent EVENT_PLAYER_AT_RIGHT_EXIT_TO_PALLET_TOWN
+	sjumpfwd PalletTownOakStopsPlayerScript
 
-	para "They serve as my"
-	line "private guards."
+PalletTownOakStopsPlayerLeftScript:
+	clearevent EVENT_PLAYER_AT_RIGHT_EXIT_TO_PALLET_TOWN
+PalletTownOakStopsPlayerScript:
+	playmusic MUSIC_PROF_OAK
+	setevent EVENT_OAK_APPEARED_IN_PALLET
+	turnobject PLAYER, UP
+	showtext PalletTownOakHeyWaitDontGoOutText
+	showemote EMOTE_SHOCK, PLAYER, 15
+	turnobject PLAYER, DOWN
+	appear PALLETTOWN_OAK
+	checkevent EVENT_PLAYER_AT_RIGHT_EXIT_TO_PALLET_TOWN
+	iftruefwd .oak_walks_right
+	applymovement PALLETTOWN_OAK, PalletTownOakWalksUpLeftMovement
+	sjumpfwd .oak_arrived
+.oak_walks_right
+	applymovement PALLETTOWN_OAK, PalletTownOakWalksUpRightMovement
+.oak_arrived
+	showtext PalletTownOakThatWasCloseText
+	; Oak turns to the grass beside you, where a wild Pikachu is hiding
+	checkevent EVENT_PLAYER_AT_RIGHT_EXIT_TO_PALLET_TOWN
+	iftruefwd .face_left
+	turnobject PALLETTOWN_OAK, RIGHT
+	sjumpfwd .pikachu
+.face_left
+	turnobject PALLETTOWN_OAK, LEFT
+.pikachu
+	; Yellow's BATTLE_TYPE_PIKACHU: a wild Pikachu appears and Oak's back pic
+	; throws a Poké Ball and catches it (PC's catching tutorial battle)
+	pause 15
+	loadmem wCatchTutorialTrainer, CATCHTUTORIAL_OAK
+	loadwildmon PIKACHU, 5
+	catchtutorial BATTLETYPE_TUTORIAL
+	playmusic MUSIC_PROF_OAK
+	showtext PalletTownOakWhewText
+	turnobject PALLETTOWN_OAK, UP
+	showtext PalletTownOakComeWithMe
+	playmusic MUSIC_MUSEUM_GUY_RBY
+	checkevent EVENT_PLAYER_AT_RIGHT_EXIT_TO_PALLET_TOWN
+	iffalsefwd .walk_to_lab
+	applyonemovement PALLETTOWN_OAK, step_left
+	applyonemovement PLAYER, step_left
+.walk_to_lab
+	follow PALLETTOWN_OAK, PLAYER
+	applymovement PALLETTOWN_OAK, PalletTownOakWalksToLabMovement
+	stopfollow
+	disappear PALLETTOWN_OAK
+	setscene SCENE_PALLETTOWN_NOOP
+	setmapscene OAKS_LAB, SCENE_OAKSLAB_OAK_ENTERS
+	playsound SFX_ENTER_DOOR
+	warpfacing UP, OAKS_LAB, 5, 11
+	end
+
+PalletTownOakWalksUpLeftMovement:
+	step_up
+	step_up
+	step_up
+	step_end
+
+PalletTownOakWalksUpRightMovement:
+	step_up
+	step_up
+	step_right
+	step_up
+	step_end
+
+PalletTownOakWalksToLabMovement:
+	step_down
+	step_down
+	step_down
+	step_down
+	step_down
+	step_down
+	step_left
+	step_down
+	step_down
+	step_down
+	step_down
+	step_down
+	step_right
+	step_right
+	step_right
+	step_up
+	step_end
+
+PalletTownOakHeyWaitDontGoOutText:
+	text "Oak: Hey! Wait!"
+	line "Don't go out!"
+	done
+
+PalletTownGirlText:
+	text "I'm raising"
+	line "#mon too!"
+
+	para "When they get"
+	line "strong, they can"
+	cont "protect me!"
 	done
 
 PalletTownFisherText:
 	text "Technology is"
 	line "incredible!"
 
-	para "You can now make"
-	line "games just by"
-
-	para "writing code in-"
-	line "stead of editing"
-	cont "binary data."
+	para "You can now store"
+	line "and recall items"
+	cont "and #mon as"
+	cont "data via PC!"
 	done
 
-PalletTownYoungsterText:
-	text "Smell ya later!"
-
-	para "…People started"
-	line "saying that around"
-	cont "here, but it's"
-
-	para "kinda weird if you"
-	line "think about it."
-	done
-
-PalletTownSignText:
-	text "Pallet Town"
-
-	para "A Tranquil Setting"
-	line "of Peace & Purity"
-	done
-
-RedsHouseSignText:
-	text "Red's House"
-	done
-
-OaksLabSignText:
+PalletTownOaksLabSignText:
 	text "Oak #mon"
 	line "Research Lab"
 	done
 
-BluesHouseSignText:
-	text "Blue's House"
+PalletTownSignText:
+	text "Pallet Town"
+	line "Shades of your"
+	cont "journey await!"
+	done
+
+PalletTownPlayersHouseSignText:
+	text "<PLAYER>'s house "
+	done
+
+PalletTownRivalsHouseSignText:
+	text "<RIVAL>'s house "
+	done
+
+PalletTownOakThatWasCloseText:
+	text "Oak: That was"
+	line "close!"
+
+	para "Wild #mon live"
+	line "in tall grass!"
+	done
+
+PalletTownOakWhewText:
+	text "Oak: Whew..."
+	done
+
+PalletTownOakComeWithMe:
+	text "Oak: A #mon can"
+	line "appear anytime in"
+	cont "tall grass."
+
+	para "You need your own"
+	line "#mon for your"
+	cont "protection."
+	cont "I know!"
+
+	para "Here, come with"
+	line "me!"
 	done

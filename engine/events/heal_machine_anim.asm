@@ -8,6 +8,16 @@ HealMachineAnim:
 	; 1: Left (Elm's Lab)
 	; 2: Up (Hall of Fame)
 	ldh a, [hScriptVar]
+	and a ; HEALMACHINE_POKECENTER
+	jr nz, .got_type
+	; Yellow's Pokécenters (and the Indigo Plateau lobby) use Gen 1 tilesets,
+	; whose healing machine sits left of the nurse, not up and left
+	ld a, [wMapTileset]
+	cp TILESET_GEN1_OVERWORLD
+	ld a, HEALMACHINE_POKECENTER
+	jr c, .got_type
+	ld a, HEALMACHINE_GEN1_POKECENTER
+.got_type
 	ld [wHealMachineAnimType], a
 	ldh a, [rOBP1]
 	ld [wHealMachineTempOBP1], a
@@ -34,23 +44,28 @@ HealMachineAnim:
 	ld [wHealMachineAnimState], a
 	add hl, de
 	ld a, [hl]
-	cp 5
+	cp -1
 	ret z
 	ld hl, .Jumptable
 	call JumpTable
 	jr .jumptable_loop
 
 .Pointers:
+	table_width 2
 	dw .Pokecenter
 	dw .ElmLab
 	dw .HallOfFame
+	dw .Gen1Pokecenter
+	assert_table_length NUM_HEALMACHINE_ANIMS
 
 .Pokecenter:
-	db 0, 1, 3, 5
+	db 0, 1, 3, -1
 .ElmLab:
-	db 0, 1, 3, 5
+	db 0, 1, 3, -1
 .HallOfFame:
-	db 0, 2, 4, 5
+	db 0, 2, 4, -1
+.Gen1Pokecenter:
+	db 0, 5, 3, -1
 
 .Jumptable:
 	dw .LoadPalettes
@@ -58,11 +73,19 @@ HealMachineAnim:
 	dw .HOF_LoadBallsOntoMachine
 	dw .PlayHealMusic
 	dw .HOF_PlaySFX
+	dw .Gen1_LoadBallsOntoMachine
 
 .PC_LoadBallsOntoMachine:
 	ld hl, wShadowOAM
 	ld de, .PC_ElmsLab_OAM
 	call .PlaceHealingMachineTile
+	call .PlaceHealingMachineTile
+	jr .LoadBallsOntoMachine
+
+.Gen1_LoadBallsOntoMachine:
+	; Yellow's monitor flash, then one ball per party Pokémon
+	ld hl, wShadowOAM
+	ld de, .Gen1_OAM
 	call .PlaceHealingMachineTile
 	jr .LoadBallsOntoMachine
 
@@ -195,6 +218,19 @@ HealMachineAnim:
 	dsprite   5, 3,   5, 0, $79, 7 | OAM_XFLIP
 	dsprite   6, 0,   4, 0, $79, 7
 	dsprite   6, 0,   5, 0, $79, 7 | OAM_XFLIP
+
+.Gen1_OAM:
+; pokeyellow's PokeCenterOAMData (engine/overworld/healing_machine.asm),
+; at the same place relative to the player, who stands below the nurse
+	; heal machine monitor
+	dsprite   4, 4,   6, 4, $78, 7
+	; poke balls 1-6
+	dsprite   5, 3,   6, 0, $79, 7
+	dsprite   5, 3,   7, 0, $79, 7 | OAM_XFLIP
+	dsprite   6, 0,   6, 0, $79, 7
+	dsprite   6, 0,   7, 0, $79, 7 | OAM_XFLIP
+	dsprite   6, 5,   6, 0, $79, 7
+	dsprite   6, 5,   7, 0, $79, 7 | OAM_XFLIP
 
 .HOF_OAM:
 	dsprite   7, 4,  10, 1, $79, 7

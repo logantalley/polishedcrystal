@@ -1,460 +1,313 @@
 VermilionCity_MapScriptHeader:
 	def_scene_scripts
-	scene_script LawrenceIntroScript, SCENE_VERMILIONCITY_LAWRENCE_INTRO
-	scene_const SCENE_VERMILIONCITY_NOOP
+	scene_script VermilionCityDefaultScene, SCENE_VERMILIONCITY_DEFAULT
+	scene_script VermilionCityExitShipScene, SCENE_VERMILIONCITY_EXIT_SHIP
 
 	def_callbacks
-	callback MAPCALLBACK_OBJECTS, VermilionCitySetupLawrenceCallback
-	callback MAPCALLBACK_TILES, VermilionCitySetupBattleFactoryCallback
-	callback MAPCALLBACK_CMDQUEUE, VermilionCitySetUpPaletteSwap
+	callback MAPCALLBACK_NEWMAP, VermilionCityFlyPoint
+	callback MAPCALLBACK_TILES, VermilionCityCutTreeCallback
 
 	def_warp_events
-	warp_event  5,  3, VERMILION_HOUSE_FISHING_SPEECH_HOUSE, 1
-	warp_event  9,  3, VERMILION_POKECENTER_1F, 1
-	warp_event  7, 13, POKEMON_FAN_CLUB, 1
-	warp_event 13, 13, VERMILION_MAGNET_TRAIN_SPEECH_HOUSE, 1
-	warp_event 21, 13, VERMILION_MART, 2
-	warp_event 21, 17, VERMILION_HOUSE_DIGLETTS_CAVE_SPEECH_HOUSE, 1
-	warp_event  8, 19, VERMILION_GYM, 1
-	warp_event 18, 31, VERMILION_PORT, 1
-	warp_event 19, 31, VERMILION_PORT, 3
-	warp_event 38, 13, DIGLETTS_CAVE, 1
-	warp_event 28, 31, SEAGALLOP_FERRY_VERMILION_GATE, 1
-	warp_event 29, 31, SEAGALLOP_FERRY_VERMILION_GATE, 1
-	warp_event 13,  3, VERMILION_POLLUTION_SPEECH_HOUSE, 1
-	warp_event 19,  3, VERMILION_S_S_ANNE_SPEECH_HOUSE, 1
-	warp_event 28,  7, BATTLE_FACTORY_1F, 1
+	warp_event 11,  3, VERMILION_POKECENTER, 1
+	warp_event  9, 13, POKEMON_FAN_CLUB, 1
+	warp_event 23, 13, VERMILION_MART, 1
+	warp_event 12, 19, VERMILION_GYM, 1
+	warp_event 23, 19, VERMILION_PIDGEY_HOUSE, 1
+	warp_event 18, 31, VERMILION_DOCK, 1
+	warp_event 19, 31, VERMILION_DOCK, 1
+	warp_event 15, 13, VERMILION_TRADE_HOUSE, 1
+	warp_event  7,  3, VERMILION_OLD_ROD_HOUSE, 1
 
 	def_coord_events
+	coord_event 18, 30, SCENE_VERMILIONCITY_DEFAULT, VermilionCityTicketCheckTrigger
 
 	def_bg_events
-	bg_event 15,  6, BGEVENT_JUMPTEXT, VermilionCitySignText
-	bg_event  9, 19, BGEVENT_JUMPTEXT, VermilionGymSignText
-	bg_event  5, 13, BGEVENT_JUMPTEXT, PokemonFanClubSignText
-	bg_event 35, 13, BGEVENT_JUMPTEXT, VermilionCityDiglettsCaveSignText
-	bg_event 27, 15, BGEVENT_JUMPTEXT, VermilionCityPortSignText
-	bg_event 27, 24, BGEVENT_JUMPTEXT, VermilionCityPierSignText
-	bg_event 22,  7, BGEVENT_JUMPTEXT, VermilionCityBattleFactorySignText
-	bg_event 12, 22, BGEVENT_JUMPTEXT, VermilionCityAdvancedTipsSignText
-	bg_event 12, 19, BGEVENT_ITEM + FULL_HEAL, EVENT_VERMILION_CITY_HIDDEN_FULL_HEAL
-	bg_event 32,  4, BGEVENT_ITEM + MAX_ETHER, EVENT_VERMILION_CITY_HIDDEN_MAX_ETHER
+	bg_event 27,  3, BGEVENT_JUMPTEXT, VermilionCitySignText
+	bg_event 37, 13, BGEVENT_JUMPTEXT, VermilionCityNoticeSignText
+	bg_event 24, 13, BGEVENT_JUMPSTD, martsign
+	bg_event 12,  3, BGEVENT_JUMPSTD, pokecentersign
+	bg_event  7, 13, BGEVENT_JUMPTEXT, VermilionCityPokemonFanClubSignText
+	bg_event  7, 19, BGEVENT_JUMPTEXT, VermilionCityGymSignText
+	bg_event 29, 15, BGEVENT_JUMPTEXT, VermilionCityHarborSignText
+	bg_event 14, 11, BGEVENT_ITEM + MAX_ETHER, EVENT_VERMILION_CITY_HIDDEN_MAX_ETHER
 
 	def_object_events
-	object_event 37, 14, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_SNORLAX, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionSnorlax, EVENT_VERMILION_CITY_SNORLAX
-	object_event 18, 27, SPRITE_LAWRENCE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LAWRENCE_VERMILION_CITY
-	object_event 18, 10, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_WANDER, 1, 1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionCityTeacherText, -1
-	object_event 20,  6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionMachokeOwnerScript, -1
-	pokemon_event 21,  6, MACHOKE, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_GRAY, VermilionMachokeText, -1
-	object_event 16, 16, SPRITE_ROCKER, SPRITEMOVEDATA_WANDER, 1, 1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionCitySuperNerdText, -1
-	object_event 31, 10, SPRITE_POKEMANIAC, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VermilionCitySuperNerd2Script, -1
-	object_event 11,  6, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 3, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionCitySailorText, -1
-	object_event  5, 22, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, VermilionGymBadgeGuy, -1
-	object_event 28,  8, SPRITE_OFFICER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionCityOfficerFText, EVENT_RESTORED_POWER_TO_KANTO
-	object_event 30,  1, SPRITE_PEARL, SPRITEMOVEDATA_ARCH_TREE_LEFT, 0, 0, -1, PAL_NPC_COPY_BG_GREEN, OBJECTTYPE_COMMAND, end, NULL, -1
-	object_event 26,  1, SPRITE_PEARL, SPRITEMOVEDATA_ARCH_TREE_RIGHT, 0, 0, -1, PAL_NPC_COPY_BG_GREEN, OBJECTTYPE_COMMAND, end, NULL, -1
-	object_event 27, 32, SPRITE_BIG_LAPRAS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_COPY_BG_WATER, OBJECTTYPE_COMMAND, end, NULL, -1
-	object_event 30, 32, SPRITE_BIG_LAPRAS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_COPY_BG_WATER, OBJECTTYPE_COMMAND, end, NULL, -1
+	object_event 19,  7, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionCityBeautyText, -1
+	object_event 14,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionCityGambler1Script, -1
+	object_event 19, 30, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionCitySailor1Script, -1
+	object_event 30,  7, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionCityGambler2Text, -1
+	pokemon_event 29,  9, MACHOP, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_GRAY, VermilionCityMachopText, -1
+	object_event 25, 27, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, VermilionCitySailor2Text, -1
+	object_event 19, 15, SPRITE_OFFICER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionCityOfficerJennyScript, -1
+	cuttree_event 15, 18, -1
 
 	object_const_def
-	const VERMILIONCITY_BIG_SNORLAX
-	const VERMILIONCITY_LAWRENCE
+	const VERMILIONCITY_BEAUTY
+	const VERMILIONCITY_GAMBLER1
+	const VERMILIONCITY_SAILOR1
+	const VERMILIONCITY_GAMBLER2
+	const VERMILIONCITY_MACHOP
+	const VERMILIONCITY_SAILOR2
+	const VERMILIONCITY_OFFICER_JENNY
+	const VERMILIONCITY_CUT_TREE
 
-VermilionCitySetupLawrenceCallback:
-	checkscene
-	iftruefwd .done
-	readvar VAR_XCOORD
-	ifequalfwd 18, .done
-	disappear VERMILIONCITY_LAWRENCE
-	moveobject VERMILIONCITY_LAWRENCE, 19, 27
-	appear VERMILIONCITY_LAWRENCE
-.done
-	endcallback
+; yellow: VermilionCity_Script also calls: VermilionCityLeftSSAnneCallbackScript, .setFirstLockTrashCanIndex, .checkLeftFanClubAfterBikeVoucher
 
-VermilionCitySetupBattleFactoryCallback:
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftruefwd .done
-	changeblock 28, 6, $f7
-.done
-	endcallback
-
-VermilionCitySetUpPaletteSwap:
-	usepaletteswap .PaletteSwap
-	endcallback
-
-.PaletteSwap:
-	paletteswap 0, 15, 5, 17, PAL_BG_GREEN, PAL_BG_GREEN, PokemonFanClubRoofPalettes
-	paletteswap 21, 36, 27, 39, PAL_BG_ROOF, GROUP_VERMILION_CITY, SeagallopFerryRoofPalettes
-	db -1 ; end
-
-LawrenceIntroScript:
-	turnobject PLAYER, UP
-	showemote EMOTE_SHOCK, PLAYER, 15
-	special Special_FadeOutMusic
-	pause 15
-	showtext LawrenceOverheardText
-	applymovement VERMILIONCITY_LAWRENCE, LawrenceApproachMovementData
-	playsound SFX_TACKLE
-	applymovement VERMILIONCITY_LAWRENCE, LawrenceBumpMovementData
-	showemote EMOTE_SHOCK, VERMILIONCITY_LAWRENCE, 15
-	pause 15
-	readvar VAR_XCOORD
-	ifequalfwd 18, .left
-	applymovement VERMILIONCITY_LAWRENCE, LawrenceWalkAroundRightMovementData
-	turnobject PLAYER, LEFT
-	sjumpfwd .continue
-
-.left
-	applymovement VERMILIONCITY_LAWRENCE, LawrenceWalkAroundLeftMovementData
-	turnobject PLAYER, RIGHT
-.continue
-	playmusic MUSIC_ZINNIA_ENCOUNTER_ORAS
-	showtext LawrenceIntroText
-	applymovement VERMILIONCITY_LAWRENCE, LawrenceWalkAwayMovementData
-	disappear VERMILIONCITY_LAWRENCE
-	setscene SCENE_VERMILIONCITY_NOOP
-	setevent EVENT_TELEPORT_GUY
+VermilionCityFlyPoint:
 	setflag ENGINE_FLYPOINT_VERMILION
-	special RestartMapMusic
+	; Yellow: walking around Vermilion after getting the Bike Voucher
+	; means the Fan Club chairman's story is finished
+	checkevent EVENT_GOT_BIKE_VOUCHER
+	iffalsefwd .no_voucher
+	setevent EVENT_LEFT_FANCLUB_AFTER_BIKE_VOUCHER
+.no_voucher
+	; walk the player away from the dock once after the S.S. Anne left
+	checkevent EVENT_SS_ANNE_LEFT
+	iffalsefwd .done
+	checkevent EVENT_WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT
+	iftruefwd .done
+	setevent EVENT_WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT
+	setscene SCENE_VERMILIONCITY_EXIT_SHIP
+.done
+	endcallback
+
+VermilionCityCutTreeCallback:
+	; Yellow swaps the cut tree's block; PC uses a cut tree object on the cut block
+	changeblock 14, 18, $4c
+	endcallback
+
+VermilionCityDefaultScene:
 	end
 
-LawrenceWalkAwayMovementData:
-	step_down
-	step_down
-LawrenceApproachMovementData:
-	step_down
-	step_down
-	step_down
+VermilionCityExitShipScene:
+	sdefer .Walk
+	end
+
+.Walk:
+	applymovement PLAYER, VermilionCityExitShipMovement
+	setscene SCENE_VERMILIONCITY_DEFAULT
+	end
+
+VermilionCityExitShipMovement:
+	step_up
+	step_up
 	step_end
 
-LawrenceBumpMovementData:
-	fix_facing
-	run_step_up
-	remove_fixed_facing
-	step_sleep_8
-	step_sleep_8
-	step_end
-
-LawrenceWalkAroundLeftMovementData:
-	step_right
-	step_down
-	step_down
-	turn_head_left
-	step_end
-
-LawrenceWalkAroundRightMovementData:
-	step_left
-	step_down
-	step_down
-	turn_head_right
-	step_end
-
-VermilionSnorlax:
+VermilionCityTicketCheckTrigger:
+	readvar VAR_FACING
+	ifnotequal DOWN, .done
+	checkevent EVENT_SS_ANNE_LEFT
+	iftruefwd .departed
 	opentext
-	special SpecialSnorlaxAwake
-	iftruefwd .Awake
-	jumpthisopenedtext
-
-	text "Snorlax is snoring"
-	line "peacefully…"
-	done
-
-.Awake:
-	writetext VermilionCityRadioNearSnorlaxText
-	pause 15
-	cry SNORLAX
+	writetext VermilionCitySailor1DoYouHaveATicketText
+	checkkeyitem S_S_TICKET
+	iftruefwd .ticket
+	writetext VermilionCitySailor1YouNeedATicketText
+	waitbutton
 	closetext
-	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
-	loadwildmon SNORLAX, 60
-	startbattle
-	disappear VERMILIONCITY_BIG_SNORLAX
-	setevent EVENT_FOUGHT_SNORLAX
-	reloadmapafterbattle
+	applyonemovement PLAYER, step_up
+.done
 	end
 
-VermilionGymBadgeGuy:
-	checkevent EVENT_GOT_BOTTLE_CAP_FROM_VERMILION_GUY
-	iftrue_jumptextfaceplayer VermilionCityBadgeGuyBattleEdgeText
-	readvar VAR_BADGES
-	ifequalfwd 16, .AllBadges
-	ifgreater 13, .MostBadges
-	ifgreater 9, .SomeBadges
-	jumpthistextfaceplayer
+.ticket
+	jumpopenedtext VermilionCitySailor1FlashedTicketText
 
-	text "Skilled trainers"
-	line "gather in Kanto."
+.departed
+	showtext VermilionCitySailor1ShipSetSailText
+	applyonemovement PLAYER, step_up
+	end
 
-	para "Gym Leaders are"
-	line "especially strong."
+VermilionCitySailor1Script:
+	faceplayer
+	checkevent EVENT_SS_ANNE_LEFT
+	iftrue_jumptext VermilionCitySailor1ShipSetSailText
+	jumptext VermilionCitySailor1WelcomeToSSAnneText
 
-	para "They won't be easy"
-	line "to defeat."
-	done
+VermilionCityGambler1Script:
+	checkevent EVENT_SS_ANNE_LEFT
+	iftrue_jumptextfaceplayer VermilionCityGambler1SSAnneDepartedText
+	jumptextfaceplayer VermilionCityGambler1DidYouSeeText
 
-.SomeBadges:
-	jumpthistextfaceplayer
-
-	text "You've started to"
-	line "collect Kanto Gym"
-	cont "Badges?"
-
-	para "Don't you agree"
-	line "that the trainers"
-	cont "here are tough?"
-	done
-
-.MostBadges:
-	jumpthistextfaceplayer
-
-	text "I guess you'll be"
-	line "finished with your"
-
-	para "conquest of Kanto"
-	line "Gyms soon."
-
-	para "Let me know if"
-	line "you get all eight"
-	cont "Badges."
-	done
-
-.AllBadges:
+VermilionCityOfficerJennyScript:
 	faceplayer
 	opentext
-	writetext VermilionCityBadgeGuyAllBadgesText
-	promptbutton
-	verbosegiveitem BOTTLE_CAP, iffalse_endtext
-	setevent EVENT_GOT_BOTTLE_CAP_FROM_VERMILION_GUY
-	writetext VermilionCityBadgeGuyBattleEdgeText
+	checkevent EVENT_GOT_SQUIRTLE_FROM_OFFICER_JENNY
+	iftrue_jumpopenedtext OfficerJennyText5
+	checkflag ENGINE_THUNDERBADGE
+	iffalse_jumpopenedtext OfficerJennyText1
+	writetext OfficerJennyText2
+	yesorno
+	iffalse_jumpopenedtext OfficerJennyText4
+	givepoke SQUIRTLE, 10
+	iffalse_endtext
+	setevent EVENT_GOT_SQUIRTLE_FROM_OFFICER_JENNY
+	opentext
+	writetext OfficerJennyText3
 	waitendtext
 
-VermilionMachokeOwnerScript:
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue_jumptextfaceplayer VermilionMachokeOwnerText
-	jumpthistextfaceplayer
+VermilionCityBeautyText:
+	text "We're careful"
+	line "about pollution!"
 
-	text "My #mon"
-	line "prepared the land"
-
-	para "to construct that"
-	line "huge building!"
-
-	para "It's quite a shame"
-	line "that the public"
-	cont "can't enter yet…"
+	para "We've heard Grimer"
+	line "multiplies in"
+	cont "toxic sludge!"
 	done
 
-VermilionCitySuperNerd2Script:
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue_jumptextfaceplayer VermilionCitySuperNerd2Text
-	jumpthistextfaceplayer
-
-	text "The Battle Factory"
-	line "is brand-new!"
-
-	para "But it draws a"
-	line "huge amount of"
-	cont "power…"
-
-	para "With the Power"
-	line "Plant offline,"
-	cont "it's useless!"
+VermilionCityGambler1DidYouSeeText:
+	text "Did you see S.S."
+	line "Anne moored in"
+	cont "the harbor?"
 	done
 
-VermilionCityBadgeGuyBattleEdgeText:
-	text "Having a variety"
-	line "of #mon types"
-
-	para "should give you an"
-	line "edge in battle."
-
-	para "I'm sure the Kanto"
-	line "Gym Badges will"
-	cont "help you."
+VermilionCitySailor1WelcomeToSSAnneText:
+	text "Welcome to S.S."
+	line "Anne!"
 	done
 
-LawrenceOverheardText:
-	text "…So the legendary"
-	line "#mon was not"
-	cont "on that island…"
+VermilionCityGambler2Text:
+	text "I'm putting up a"
+	line "building on this"
+	cont "plot of land."
 
-	para "I must continue my"
-	line "search elsewhere…"
+	para "My #mon is"
+	line "tamping the land."
 	done
 
-LawrenceIntroText:
-	text "Lawrence: Please"
-	line "excuse me for"
-	cont "bumping into you."
+VermilionCityMachopText:
+	text "Machop: Guoh!"
+	line "Gogogoh!"
 
-	para "I'm in a hurry to"
-	line "complete my"
-	cont "collection."
-
-	para "My name is"
-	line "Lawrence III."
-
-	para "And you're the"
-	line "League Champion?"
-
-	para "…Well, appearances"
-	line "can be deceiving."
-
-	para "Legendary #mon"
-	line "have always been"
-	cont "my passion."
-
-	para "I took the Seagal-"
-	line "lop Ferry here to"
-
-	para "Shamouti Island,"
-	line "but did not find"
-	cont "the one I sought."
-
-	para "Oh, you've encoun-"
-	line "tered #mon out"
-	cont "of Johto's legends?"
-
-	para "Then our paths may"
-	line "cross again as"
-	cont "fellow collectors."
-
-	para "But I really must"
-	line "be on my way."
-	cont "Farewell!"
+	para "A Machop is"
+	line "stomping the land"
+	cont "flat."
 	done
 
-VermilionCityTeacherText:
-	text "Vermilion Port is"
-	line "Kanto's seaside"
-	cont "gateway."
+VermilionCitySailor2Text:
+	text "S.S.Anne is a"
+	line "famous luxury"
+	cont "cruise ship."
 
-	para "Luxury liners from"
-	line "around the world"
-	cont "dock here."
-	done
-
-VermilionMachokeOwnerText:
-	text "My #mon"
-	line "prepared the land"
-
-	para "to construct that"
-	line "huge building!"
-
-	para "It was a Machop"
-	line "three years ago,"
-
-	para "but the effort"
-	line "made it evolve!"
-	done
-
-VermilionMachokeText:
-	text "Machoke: Guooh"
-	line "gogogoh!"
-	done
-
-VermilionCitySuperNerdText:
-	text "There are eight"
-	line "Gyms in Kanto."
-
-	para "That big building"
-	line "is Vermilion's"
-	cont "#mon Gym."
-	done
-
-VermilionCitySuperNerd2Text:
-	text "The Battle Factory"
-	line "is brand-new, but"
-
-	para "trainers are al-"
-	line "ready arriving"
-
-	para "from distant"
-	line "regions to take"
-	cont "its challenge!"
-	done
-
-VermilionCityOfficerFText:
-	text "Sorry, the Battle"
-	line "Factory is closed"
-
-	para "until the Power"
-	line "Plant is up and"
-	cont "running again."
-	done
-
-VermilionCitySailorText:
-	text "Nothing beats"
-	line "good sea air!"
-	done
-
-VermilionCityRadioNearSnorlaxText:
-	text "The #gear was"
-	line "placed near the"
-	cont "sleeping Snorlax…"
-
-	para "…"
-
-	para "Snorlax woke up!"
-	done
-
-VermilionCityBadgeGuyAllBadgesText:
-	text "Congratulations!"
-
-	para "You got all the"
-	line "Kanto Gym Badges."
-
-	para "I've got a reward"
-	line "for your efforts."
+	para "We visit Vermilion"
+	line "once a year."
 	done
 
 VermilionCitySignText:
 	text "Vermilion City"
-
-	para "The Port of"
-	line "Exquisite Sunsets"
+	line "The Port of"
+	cont "Exquisite Sunsets"
 	done
 
-VermilionGymSignText:
+VermilionCityNoticeSignText:
+	text "Notice!"
+
+	para "Route 12 may be"
+	line "blocked off by a"
+	cont "sleeping #mon."
+
+	para "Detour through"
+	line "Rock Tunnel to"
+	cont "Lavender Town."
+
+	para "Vermilion Police"
+	done
+
+VermilionCityPokemonFanClubSignText:
+	text "#mon Fan Club"
+	line "All #mon fans"
+	cont "welcome!"
+	done
+
+VermilionCityGymSignText:
 	text "Vermilion City"
 	line "#mon Gym"
 	cont "Leader: Lt.Surge"
 
-	para "The Lightning"
-	line "American"
+	para "The Lightning "
+	line "American!"
 	done
 
-PokemonFanClubSignText:
-	text "#mon Fan Club"
-
-	para "All #mon Fans"
-	line "Welcome!"
+VermilionCityHarborSignText:
+	text "Vermilion Harbor"
 	done
 
-VermilionCityDiglettsCaveSignText:
-	text "Diglett's Cave"
+VermilionCityGambler1SSAnneDepartedText:
+	text "So, S.S.Anne has"
+	line "departed!"
+
+	para "She'll be back in"
+	line "about a year."
 	done
 
-VermilionCityPortSignText:
-	text "Vermilion Port"
-	line "Entrance"
+VermilionCitySailor1DoYouHaveATicketText:
+	text "Welcome to S.S."
+	line "Anne!"
+
+	para "Excuse me, do you"
+	line "have a ticket?"
+	prompt
+
+VermilionCitySailor1FlashedTicketText:
+	text "<PLAYER> flashed"
+	line "the S.S.Ticket!"
+
+	para "Great! Welcome to"
+	line "S.S.Anne!"
 	done
 
-VermilionCityPierSignText:
-	; '◀' and '▼' are not compressible
-	assert '◀' > HUFFMAN_LAST_SHIFTED_CHAR && '◀' >= HUFFMAN_FIRST_SHIFTED_TOKEN
-	assert '▼' > HUFFMAN_LAST_SHIFTED_CHAR && '▼' >= HUFFMAN_FIRST_SHIFTED_TOKEN
-	db "◀ S.S.Aqua<LINE>▼ Seagallop Ferry<DONE>"
+VermilionCitySailor1YouNeedATicketText:
+	text "<PLAYER> doesn't"
+	line "have the needed"
+	cont "S.S.Ticket."
 
-VermilionCityAdvancedTipsSignText:
-	text "Advanced Tips!"
+	para "Sorry!"
 
-	para "Your Trainer Card"
-	line "has room to show"
-	cont "sixteen Badges!"
+	para "You need a ticket"
+	line "to get aboard."
 	done
 
-VermilionCityBattleFactorySignText:
-	text "Battle Factory"
+VermilionCitySailor1ShipSetSailText:
+	text "The ship set sail."
+	done
 
-	para "Win it All with"
-	line "Rental #mon!"
+OfficerJennyText1:
+	text "I just caught a"
+	line "Squirtle that was"
+	cont "always getting"
+	cont "into mischief."
+
+	para "I think it needs a"
+	line "good trainer to"
+	cont "set it straight."
+	done
+
+OfficerJennyText2:
+	text "You have the"
+	line "Thunderbadge!?"
+
+	para "You must be a"
+	line "good trainer!"
+
+	para "I just caught a"
+	line "Squirtle that was"
+	cont "always getting"
+	cont "into mischief."
+
+	para "Would you take"
+	line "good care of it?"
+	done
+
+OfficerJennyText3:
+	text "OK! Please treat"
+	line "Squirtle right!@"
+	text_end
+
+OfficerJennyText4:
+	text "Oh... What am I"
+	line "to do now?"
+	done
+
+OfficerJennyText5:
+	text "How is Squirtle"
+	line "doing?"
 	done

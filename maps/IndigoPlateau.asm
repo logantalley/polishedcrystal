@@ -5,13 +5,14 @@ IndigoPlateau_MapScriptHeader:
 	callback MAPCALLBACK_NEWMAP, IndigoPlateauFlyPoint
 
 	def_warp_events
-	warp_event 11,  5, INDIGO_PLATEAU_POKECENTER_1F, 1
-	warp_event 12,  5, INDIGO_PLATEAU_POKECENTER_1F, 2
+	warp_event  9,  5, INDIGO_PLATEAU_LOBBY, 1
+	warp_event 10,  5, INDIGO_PLATEAU_LOBBY, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 13,  7, BGEVENT_JUMPTEXT, IndigoPlateauSignText
+	bg_event  8, 13, BGEVENT_UP, IndigoPlateauHQSignScript
+	bg_event 11, 13, BGEVENT_UP, IndigoPlateauHQSignScript
 
 	def_object_events
 
@@ -19,11 +20,9 @@ IndigoPlateauFlyPoint:
 	setflag ENGINE_FLYPOINT_INDIGO_PLATEAU
 	endcallback
 
-IndigoPlateauSignText:
+IndigoPlateauHQSignScript:
+	jumpthistext
+
 	text "Indigo Plateau"
-
-	para "The Ultimate Goal"
-	line "for Trainers!"
-
-	para "#mon League HQ"
+	line "#mon League HQ"
 	done

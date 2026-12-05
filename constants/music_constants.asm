@@ -195,6 +195,25 @@
 	const MUSIC_TRAINER_BATTLE_PRISM           ; bf ; unused
 	const MUSIC_GYM_LEADER_BATTLE_PRISM        ; c0 ; unused
 	const MUSIC_PALETTE_BATTLE_PRISM           ; c1 ; unused
+	const MUSIC_SS_ANNE_RBY                  ; c2
+	const MUSIC_LOOK_RIVAL_RBY               ; c3
+	const MUSIC_LOOK_RIVAL_ALT_START_RBY     ; c4
+	const MUSIC_LOOK_RIVAL_ALT_TEMPO_RBY     ; c5
+	const MUSIC_LOOK_RIVAL_ALT_START_TEMPO_RBY ; c6
+	const MUSIC_MUSEUM_GUY_RBY               ; c7
+	const MUSIC_SAFARI_ZONE_RBY              ; c8
+	const MUSIC_FINAL_BATTLE_RBY             ; c9
+	const MUSIC_TITLE_RBY                    ; ca
+	const MUSIC_CREDITS_RBY                  ; cb
+	const MUSIC_OAKS_LAB_RBY                 ; cc
+	const MUSIC_JIGGLYPUFF_SONG              ; cd
+	const MUSIC_YELLOW_INTRO                 ; ce
+	const MUSIC_MT_MOON_RBY                  ; cf
+	const MUSIC_SILPH_CO_RBY                 ; d0
+	const MUSIC_LOOK_EVIL_TRAINER_RBY        ; d1
+	const MUSIC_LOOK_FEMALE_TRAINER_RBY      ; d2
+	const MUSIC_LOOK_MALE_TRAINER_RBY        ; d3
+	const MUSIC_LAVENDER_TOWN_RBY            ; d4
 DEF NUM_MUSIC_SONGS EQU const_value
 
 ; GetMapMusic picks music for these values (see data/maps/alternate_music.asm)

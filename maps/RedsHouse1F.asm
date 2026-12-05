@@ -6,58 +6,80 @@ RedsHouse1F_MapScriptHeader:
 	def_warp_events
 	warp_event  2,  7, PALLET_TOWN, 1
 	warp_event  3,  7, PALLET_TOWN, 1
-	warp_event  7,  0, REDS_HOUSE_2F, 1
+	warp_event  7,  1, REDS_HOUSE_2F, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  5,  1, BGEVENT_UP, RedsHouse1FTVScript
+	bg_event  3,  1, BGEVENT_READ, RedsHouse1FTVScript
 
 	def_object_events
-	object_event  5,  3, SPRITE_REDS_MOM, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RedsMom, -1
+	object_event  5,  4, SPRITE_REDS_MOM, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RedsHouse1FMomScript, -1
 
-RedsMom:
-	checkevent EVENT_MET_REDS_MOM
-	iftrue_jumptextfaceplayer .Text2
-	setevent EVENT_MET_REDS_MOM
-	jumpthistextfaceplayer
+	object_const_def
+	const REDSHOUSE1F_MOM
 
-	text "Hi!"
-
-	para "Red's been away"
-	line "for a long time."
-
-	para "He hasn't called"
-	line "either, so I have"
-
-	para "no idea where he"
-	line "is or what he's"
-	cont "been doing."
-
-	para "They say that no"
-	line "word is proof that"
-
-	para "he's doing fine,"
-	line "but I do worry"
-	cont "about him."
-	done
-
-.Text2:
-	text "I worry about Red"
-	line "getting hurt or"
-
-	para "sick, but he's a"
-	line "boy. I'm proud"
-
-	para "that he is doing"
-	line "what he wants to"
-	cont "do."
-	done
+RedsHouse1FMomScript:
+	faceplayer
+	checkevent EVENT_GOT_STARTER
+	iffalse_jumptext RedsHouse1FMomWakeUpText
+	showtext RedsHouse1FMomYouShouldRestText
+	special Special_FadeBlackQuickly
+	special Special_ReloadSpritesNoPalettes
+	playmusic MUSIC_HEAL
+	special HealParty
+	pause 60
+	special Special_FadeInQuickly
+	special RestartMapMusic
+	jumptext RedsHouse1FMomLookingGreatText
 
 RedsHouse1FTVScript:
-	jumpthistext
+	readvar VAR_FACING
+	ifequalfwd UP, .Movie
+	jumptext RedsHouse1FTVWrongSideText
 
-	text "They have programs"
-	line "that aren't shown"
-	cont "in Johto…"
+.Movie:
+	jumptext RedsHouse1FTVStandByMeMovieText
+
+RedsHouse1FMomWakeUpText:
+	text "Mom: Right."
+	line "All boys leave"
+	cont "home someday."
+	cont "It said so on TV."
+
+	para "Prof.Oak, next"
+	line "door, is looking"
+	cont "for you."
+	done
+
+RedsHouse1FTVStandByMeMovieText:
+	text "There's a movie"
+	line "on TV. Four boys"
+	cont "are walking on"
+	cont "railroad tracks."
+
+	para "I better go too."
+	done
+
+RedsHouse1FMomYouShouldRestText:
+	text "Mom: <PLAYER>, if"
+	line "you drive your"
+	cont "#mon too hard,"
+	cont "they'll dislike"
+	cont "you."
+
+	para "You should take a"
+	line "rest."
+	done
+
+RedsHouse1FMomLookingGreatText:
+	text "Mom: Oh good!"
+	line "You and your"
+	cont "#mon are"
+	cont "looking great!"
+	cont "Take care now!"
+	done
+
+RedsHouse1FTVWrongSideText:
+	text "Oops, wrong side."
 	done

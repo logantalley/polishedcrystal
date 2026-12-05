@@ -4,25 +4,20 @@ RocketHideoutElevator_MapScriptHeader:
 	def_callbacks
 
 	def_warp_events
-	warp_event  2,  0, ROCKET_HIDEOUT_B1F, -1
+	warp_event  2,  1, ROCKET_HIDEOUT_B1F, -1
+	warp_event  3,  1, ROCKET_HIDEOUT_B1F, -1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  0, BGEVENT_READ, RocketHideoutElevatorButton
+	bg_event  1,  1, BGEVENT_READ, RocketHideoutElevatorScript
 
 	def_object_events
 
-RocketHideoutElevatorButton:
-	opentext
+RocketHideoutElevatorScript:
 	checkkeyitem LIFT_KEY
-	iftruefwd .UseElevator
-	writetext .AppearsToNeedKeyText
-	waitbutton
-	closetext
-	end
-
-.UseElevator
+	iffalse_jumptext RocketHideoutElevatorAppearsToNeedKeyText
+	opentext
 	elevator .Floors
 	closetext
 	iffalse DoNothingScript
@@ -39,8 +34,7 @@ RocketHideoutElevatorButton:
 	elevfloor FLOOR_B4F, 3, ROCKET_HIDEOUT_B4F
 	db -1 ; end
 
-.AppearsToNeedKeyText
+RocketHideoutElevatorAppearsToNeedKeyText:
 	text "It appears to"
-	line "need a key to"
-	cont "operate."
+	line "need a key."
 	done

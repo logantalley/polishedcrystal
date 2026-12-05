@@ -1,253 +1,223 @@
+; yellow-import: generated sha1 b114f213b28455d3f09c13cb69d64c1e419d049d (edit freely; any edit keeps --apply from overwriting it)
 Route8_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, Route8CutTreeCallback
 
 	def_warp_events
-	warp_event  4, 10, ROUTE_8_SAFFRON_GATE, 3
-	warp_event  4, 11, ROUTE_8_SAFFRON_GATE, 4
+	warp_event  1,  9, ROUTE_8_GATE, 1
+	warp_event  1, 10, ROUTE_8_GATE, 1
+	warp_event  8,  9, ROUTE_8_GATE, 3
+	warp_event  8, 10, ROUTE_8_GATE, 3
+	warp_event 13,  3, UNDERGROUND_PATH_ROUTE_8, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  8,  8, BGEVENT_JUMPTEXT, Route8UndergroundPathSignText
-	bg_event 10,  7, BGEVENT_JUMPTEXT, Route7LockedDoorText
+	bg_event 17,  3, BGEVENT_JUMPTEXT, Route8UndergroundSignText
 
 	def_object_events
-	object_event 12, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 5, TrainerBikerDwayne, EVENT_ROUTE_8_KANTO_POKEMON_FEDERATION
-	object_event 12, 11, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 5, TrainerBikerHarris, EVENT_ROUTE_8_KANTO_POKEMON_FEDERATION
-	object_event 12, 12, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_DARK_BLUE, OBJECTTYPE_TRAINER, 5, TrainerBikerZeke, EVENT_ROUTE_8_KANTO_POKEMON_FEDERATION
-	object_event 19,  9, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSupernerdSam, -1
-	object_event 34,  9, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSupernerdTom, -1
-	object_event 43, 14, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerGentlemanMilton, -1
-	object_event 23,  4, SPRITE_COOL_DUDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerCoupleMoeandlulu1, -1
-	object_event 24,  4, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerCoupleMoeandlulu2, -1
-	object_event 31,  4, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerLassMeadow, -1
-	cuttree_event 23, 14, EVENT_ROUTE_8_CUT_TREE_1
-	cuttree_event 34, 12, EVENT_ROUTE_8_CUT_TREE_2
-	fruittree_event 45,  7, FRUITTREE_ROUTE_8, SALAC_BERRY, PAL_NPC_GREEN
-	object_event  8,  9, SPRITE_BIKER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route8BikerDwayneProtestText, EVENT_ROUTE_8_PROTESTORS
-	object_event  9, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route8BikerHarrisProtestText, EVENT_ROUTE_8_PROTESTORS
-	object_event  8, 11, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_DARK_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route8BikerZekeProtestText, EVENT_ROUTE_8_PROTESTORS
+	object_event  8,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute8SuperNerd1, -1
+	object_event 13,  9, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute8Gambler1, -1
+	object_event 42,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute8SuperNerd2, -1
+	object_event 26,  3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute8CooltrainerF1, -1
+	object_event 26,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute8SuperNerd3, -1
+	object_event 26,  5, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute8CooltrainerF2, -1
+	object_event 26,  6, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute8CooltrainerF3, -1
+	object_event 46, 13, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute8Gambler2, -1
+	object_event 51, 12, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute8CooltrainerF4, -1
+	cuttree_event 41, 10, -1
+	cuttree_event 29, 12, -1
 
-TrainerBikerDwayne:
-	trainer BIKER, DWAYNE, EVENT_BEAT_BIKER_DWAYNE, BikerDwayneSeenText, BikerDwayneBeatenText, 0, .Script, TRAINERPAL_BIKER_DWAYNE
+	object_const_def
+	const ROUTE8_SUPER_NERD1
+	const ROUTE8_GAMBLER1
+	const ROUTE8_SUPER_NERD2
+	const ROUTE8_COOLTRAINER_F1
+	const ROUTE8_SUPER_NERD3
+	const ROUTE8_COOLTRAINER_F2
+	const ROUTE8_COOLTRAINER_F3
+	const ROUTE8_GAMBLER2
+	const ROUTE8_COOLTRAINER_F4
+	const ROUTE8_CUT_TREE1
+	const ROUTE8_CUT_TREE2
 
-.Script:
-	endifjustbattled
-	jumpthistextfaceplayer
+GenericTrainerRoute8SuperNerd1:
+	generictrainer SUPER_NERD, SAM, EVENT_BEAT_ROUTE_8_TRAINER_0, .SeenText, .BeatenText
 
-	text "The Kanto #mon"
-	line "Federation will"
-	cont "never fall!"
+	text "I am better at"
+	line "school than this!"
 	done
 
-TrainerBikerHarris:
-	trainer BIKER, HARRIS, EVENT_BEAT_BIKER_HARRIS, BikerHarrisSeenText, BikerHarrisBeatenText, 0, .Script, TRAINERPAL_BIKER_HARRIS
-
-.Script:
-	endifjustbattled
-	jumpthistextfaceplayer
-
-	text "Wiped out by some"
-	line "punk from Johto…"
+.SeenText:
+	text "You look good at"
+	line "#mon, but"
+	cont "how's your chem?"
 	done
 
-TrainerBikerZeke:
-	trainer BIKER, ZEKE, EVENT_BEAT_BIKER_ZEKE, BikerZekeSeenText, BikerZekeBeatenText, 0, .Script, TRAINERPAL_BIKER_ZEKE
-
-.Script:
-	endifjustbattled
-	jumpthistextfaceplayer
-
-	text "We'll try not to"
-	line "disturb anyone"
-	cont "from now on…"
+.BeatenText:
+	text "Ow!"
+	line "Meltdown!"
 	done
 
-GenericTrainerSupernerdSam:
-	generictrainer SUPER_NERD, SAM, EVENT_BEAT_SUPER_NERD_SAM, SupernerdSamSeenText, SupernerdSamBeatenText
+GenericTrainerRoute8Gambler1:
+	generictrainer GAMBLER, GAMBLER_RAY, EVENT_BEAT_ROUTE_8_TRAINER_1, .SeenText, .BeatenText
 
-	text "The power of mag-"
-	line "nets is awesome!"
+	text "Lady Luck's not"
+	line "with me today!"
 	done
 
-GenericTrainerSupernerdTom:
-	generictrainer SUPER_NERD, TOM, EVENT_BEAT_SUPER_NERD_TOM, SupernerdTomSeenText, SupernerdTomBeatenText
-
-	text "Gym Badges are"
-	line "proof of your"
-	cont "skill at battles."
+.SeenText:
+	text "All right! Let's"
+	line "roll the dice!"
 	done
 
-GenericTrainerGentlemanMilton:
-	generictrainer GENTLEMAN, MILTON, EVENT_BEAT_GENTLEMAN_MILTON, GentlemanMiltonSeenText, GentlemanMiltonBeatenText
-
-	text "Stopping in the"
-	line "road for a battle"
-	cont "isn't rude."
-
-	para "No matter what,"
-	line "I am a gentleman"
-	cont "first!"
+.BeatenText:
+	text "Drat!"
+	line "Came up short!"
 	done
 
-GenericTrainerCoupleMoeandlulu1:
-	generictrainer COUPLE, MOEANDLULU1, EVENT_BEAT_COUPLE_MOE_AND_LULU, CoupleMoeandlulu1SeenText, CoupleMoeandlulu1BeatenText
+GenericTrainerRoute8SuperNerd2:
+	generictrainer SUPER_NERD, TYRONE, EVENT_BEAT_ROUTE_8_TRAINER_2, .SeenText, .BeatenText
 
-	text "Moe: In short,"
-	line "you're just too"
-	cont "strong…"
+	text "Go with Grimer"
+	line "first...and..."
+	cont "...and...then..."
 	done
 
-GenericTrainerCoupleMoeandlulu2:
-	generictrainer COUPLE, MOEANDLULU2, EVENT_BEAT_COUPLE_MOE_AND_LULU, CoupleMoeandlulu2SeenText, CoupleMoeandlulu2BeatenText
-
-	text "Lulu: It's not that"
-	line "Moe's weak, it's"
-
-	para "that you're too"
-	line "strong!"
+.SeenText:
+	text "You need strategy"
+	line "to win at this!"
 	done
 
-GenericTrainerLassMeadow:
-	generictrainer LASS, MEADOW, EVENT_BEAT_LASS_MEADOW, LassMeadowSeenText, LassMeadowBeatenText
-
-	text "Oh well, I'm more"
-	line "worried about"
-
-	para "having fun than"
-	line "being competitive."
+.BeatenText:
+	text "It's"
+	line "not logical!"
 	done
 
-Route8BikerDwayneProtestText:
-	text "We're the Kanto"
-	line "#mon Federation"
-	cont "trainer group."
+GenericTrainerRoute8CooltrainerF1:
+	generictrainer LASS, MEADOW, EVENT_BEAT_ROUTE_8_TRAINER_3, .SeenText, .BeatenText
 
-	para "We're holding a"
-	line "protest!"
+	text "When #mon grow"
+	line "up they get ugly!"
+	cont "They shouldn't"
+	cont "evolve!"
 	done
 
-Route8BikerZekeProtestText:
-	text "We're the Kanto"
-	line "#mon Federa-"
-	cont "tion!"
-
-	para "The cops can't"
-	line "stop us from"
-
-	para "using the Under-"
-	line "ground Path!"
+.SeenText:
+	text "I like Nidoran, so"
+	line "I collect them!"
 	done
 
-BikerDwayneSeenText:
-	text "We're the Kanto"
-	line "#mon Federation"
-	cont "trainer group."
-
-	para "We'll drive you"
-	line "under our wheels!"
+.BeatenText:
+	text "Why? Why??"
 	done
 
-BikerDwayneBeatenText:
-	text "S-sorry!"
+GenericTrainerRoute8SuperNerd3:
+	generictrainer SUPER_NERD, KARL, EVENT_BEAT_ROUTE_8_TRAINER_4, .SeenText, .BeatenText
+
+	text "We're stuck here"
+	line "because of the"
+	cont "gates at Saffron."
 	done
 
-Route8BikerHarrisProtestText:
-BikerHarrisSeenText:
-	text "The cops shut down"
-	line "our Underground"
-
-	para "Path! That really"
-	line "fries me!"
+.SeenText:
+	text "School is fun, but"
+	line "so are #mon."
 	done
 
-BikerHarrisBeatenText:
-	text "F-forgive me!"
+.BeatenText:
+	text "I'll"
+	line "stay with school."
 	done
 
-BikerZekeSeenText:
-	text "We're the Kanto"
-	line "#mon Federa-"
-	cont "tion!"
-	cont "Right on!"
+GenericTrainerRoute8CooltrainerF2:
+	generictrainer LASS, MONA, EVENT_BEAT_ROUTE_8_TRAINER_5, .SeenText, .BeatenText
+
+	text "I think Pidgey"
+	line "and Rattata"
+	cont "are cute too!"
 	done
 
-BikerZekeBeatenText:
-	text "Yikes! Sorry!"
+.SeenText:
+	text "Meowth is so cute,"
+	line "meow, meow, meow!"
 	done
 
-SupernerdSamSeenText:
-	text "How does the Mag-"
-	line "net Train work?"
+.BeatenText:
+	text "Meow!"
 	done
 
-SupernerdSamBeatenText:
-	text "I just want to see"
-	line "the Magnet Train…"
+GenericTrainerRoute8CooltrainerF3:
+	generictrainer LASS, NORA, EVENT_BEAT_ROUTE_8_TRAINER_6, .SeenText, .BeatenText
+
+	text "Saffron's gate-"
+	line "keeper won't let"
+	cont "us through."
+	cont "He's so mean!"
 	done
 
-SupernerdTomSeenText:
-	text "Hm… You've got"
-	line "many Gym Badges."
+.SeenText:
+	text "We must look"
+	line "silly standing"
+	cont "here like this!"
 	done
 
-SupernerdTomBeatenText:
-	text "Just as I thought…"
-	line "You're tough!"
+.BeatenText:
+	text "Look what"
+	line "you did!"
 	done
 
-GentlemanMiltonSeenText:
-	text "Would you care to"
-	line "join me in a"
-	cont "quick contest?"
+GenericTrainerRoute8Gambler2:
+	generictrainer GAMBLER, GAMBLER_ROD, EVENT_BEAT_ROUTE_8_TRAINER_7, .SeenText, .BeatenText
+
+	text "Gambling and"
+	line "#mon are like"
+	cont "eating peanuts!"
+	cont "Just can't stop!"
 	done
 
-GentlemanMiltonBeatenText:
-	text "You were very"
-	line "skillful."
+.SeenText:
+	text "I'm a rambling,"
+	line "gambling dude!"
 	done
 
-CoupleMoeandlulu1SeenText:
-	text "Moe: Do I look"
-	line "weak? Don't make"
-	cont "me laugh!"
-
-	para "When I'm with Lulu,"
-	line "I've got a hundred"
-	cont "times the courage!"
+.BeatenText:
+	text "Missed"
+	line "the big score!"
 	done
 
-CoupleMoeandlulu1BeatenText:
-	text "Moe: Uwaaaahhh…"
+GenericTrainerRoute8CooltrainerF4:
+	generictrainer LASS, ORA, EVENT_BEAT_ROUTE_8_TRAINER_8, .SeenText, .BeatenText
+
+	text "I heard that"
+	line "Clefairy evolves"
+	cont "when it's exposed"
+	cont "to a Moon Stone."
 	done
 
-CoupleMoeandlulu2SeenText:
-	text "Lulu: Moe and I"
-	line "make a great pair!"
-
-	para "You should prepare"
-	line "yourself!"
+.SeenText:
+	text "What's a cute,"
+	line "round and fluffy"
+	cont "#mon?"
 	done
 
-CoupleMoeandlulu2BeatenText:
-	text "Lulu: Eeek!"
+.BeatenText:
+	text "Stop!"
+
+	para "Don't be so mean"
+	line "to my Clefairy!"
 	done
 
-LassMeadowSeenText:
-	text "I like skirts!"
-	line "They're cute and"
-	cont "comfy to wear!"
+Route8UndergroundSignText:
+	text "Underground Path"
+	line "Celadon City -"
+	cont "Lavender Town"
 	done
 
-LassMeadowBeatenText:
-	text "Oh my!"
-	done
-
-Route8UndergroundPathSignText:
-	text "The flyer's torn."
-
-	para "It's impossible to"
-	line "read…"
-	done
+Route8CutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock 40, 10, $4c
+	changeblock 28, 12, $4c
+	endcallback

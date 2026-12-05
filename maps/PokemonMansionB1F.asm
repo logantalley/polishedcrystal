@@ -2,78 +2,107 @@ PokemonMansionB1F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, PokemonMansionB1FSwitchCallback
 
 	def_warp_events
-	warp_event 25, 24, POKEMON_MANSION_1F, 3
+	warp_event 23, 22, POKEMON_MANSION_1F, 6
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 26,  4, BGEVENT_ITEM + MAX_ELIXIR, EVENT_POKEMON_MANSION_B1F_HIDDEN_MAX_ELIXIR
-	bg_event  8, 13, BGEVENT_ITEM + RARE_CANDY, EVENT_POKEMON_MANSION_B1F_HIDDEN_RARE_CANDY
-	bg_event 20, 27, BGEVENT_ITEM + BERSERK_GENE, EVENT_POKEMON_MANSION_B1F_HIDDEN_BERSERK_GENE
-	bg_event 20, 27, BGEVENT_JUMPTEXT, PokemonMansion1FMewtwoStatueText
-	bg_event 22,  5, BGEVENT_JUMPTEXT, PokemonMansion1FMewtwoStatueText
-	bg_event  8, 13, BGEVENT_JUMPTEXT, PokemonMansion1FFlowerPotText
-	bg_event  9, 13, BGEVENT_JUMPTEXT, PokemonMansion1FFlowerPotText
-	bg_event  4, 17, BGEVENT_JUMPTEXT, PokemonMansion1FFlowerPotText
-	bg_event  5, 17, BGEVENT_JUMPTEXT, PokemonMansion1FFlowerPotText
-	bg_event  8, 17, BGEVENT_JUMPTEXT, PokemonMansion1FFlowerPotText
-	bg_event  9, 17, BGEVENT_JUMPTEXT, PokemonMansion1FFlowerPotText
+	bg_event  1,  9, BGEVENT_ITEM + RARE_CANDY, EVENT_POKEMON_MANSION_B1F_HIDDEN_RARE_CANDY
+	bg_event 20,  3, BGEVENT_UP, PokemonMansionB1FSwitchScript
+	bg_event 18, 25, BGEVENT_UP, PokemonMansionB1FSwitchScript
 
 	def_object_events
-	object_event 18,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerScientistBraydon, -1
-	object_event 18, 22, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, PokemonMansionDiaryText, -1
-	itemball_event 13,  5, CARBOS, 1, EVENT_POKEMON_MANSION_B1F_CARBOS
-	itemball_event  7,  6, CALCIUM, 1, EVENT_POKEMON_MANSION_B1F_CALCIUM
-	itemball_event 16, 27, HP_UP, 1, EVENT_POKEMON_MANSION_B1F_HP_UP
-	keyitemball_event  4, 23, OLD_SEA_MAP, EVENT_POKEMON_MANSION_B1F_OLD_SEA_MAP
+	object_event 16, 23, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerPokemonMansionB1FBurglar, -1
+	object_event 27, 11, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPokemonMansionB1FScientist, -1
+	itemball_event 10,  2, RARE_CANDY, 1, EVENT_POKEMON_MANSION_B1F_RARE_CANDY
+	itemball_event  1, 22, FULL_RESTORE, 1, EVENT_POKEMON_MANSION_B1F_FULL_RESTORE
+	tmhmball_event 19, 25, TM_BLIZZARD, EVENT_POKEMON_MANSION_B1F_TM_BLIZZARD
+	tmhmball_event  5,  4, TM_SOLAR_BEAM, EVENT_POKEMON_MANSION_B1F_TM_SOLAR_BEAM
+	object_event 16, 20, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, PokemonMansionB1FDiaryText, -1
+	keyitemball_event  5, 13, SECRET_KEY, EVENT_POKEMON_MANSION_B1F_SECRET_KEY
 
-GenericTrainerScientistBraydon:
-	generictrainer SCIENTIST, BRAYDON, EVENT_BEAT_SCIENTIST_BRAYDON, ScientistBraydonSeenText, ScientistBraydonBeatenText
+	object_const_def
+	const POKEMONMANSIONB1F_BURGLAR
+	const POKEMONMANSIONB1F_SCIENTIST
+	const POKEMONMANSIONB1F_RARE_CANDY
+	const POKEMONMANSIONB1F_FULL_RESTORE
+	const POKEMONMANSIONB1F_TM_BLIZZARD
+	const POKEMONMANSIONB1F_TM_SOLARBEAM
+	const POKEMONMANSIONB1F_DIARY
+	const POKEMONMANSIONB1F_SECRET_KEY
 
-	text "This place was"
-	line "once the site of"
+PokemonMansionB1FSwitchCallback:
+	scall PokemonMansionB1FSwitchBlocks
+	endcallback
 
-	para "serious #mon"
-	line "research."
+PokemonMansionB1FSwitchScript:
+	farscall PokemonMansionSwitchScript
+	iffalsefwd .done
+	scall PokemonMansionB1FSwitchBlocks
+	refreshmap
+.done
+	end
+
+PokemonMansionB1FSwitchBlocks:
+	checkevent EVENT_MANSION_SWITCH_ON
+	iftruefwd .on
+	changeblock 26, 16, $0e
+	changeblock 12, 22, $0e
+	changeblock 8, 6, $5f
+	changeblock 16, 16, $54
+	end
+
+.on
+	changeblock 26, 16, $2d
+	changeblock 12, 22, $5f
+	changeblock 8, 6, $0e
+	changeblock 16, 16, $0e
+	end
+
+
+GenericTrainerPokemonMansionB1FBurglar:
+	generictrainer BURGLAR, BURGLAR_KEN, EVENT_BEAT_MANSION_4_TRAINER_0, .SeenText, .BeatenText
+
+	text "You can find stuff"
+	line "lying around."
 	done
 
-ScientistBraydonSeenText:
-	text "I miss the old"
-	line "Cinnabar Lab…"
+.SeenText:
+	text "Uh-oh. Where am"
+	line "I now?"
 	done
 
-ScientistBraydonBeatenText:
-	text "Whew!"
-	line "Overwhelming!"
+.BeatenText:
+	text "Awooh!"
 	done
 
-PokemonMansionDiaryText:
-	text "Diary: July 5"
+GenericTrainerPokemonMansionB1FScientist:
+	generictrainer SCIENTIST, BRAYDON, EVENT_BEAT_MANSION_4_TRAINER_1, .SeenText, .BeatenText
 
-	para "A new #mon was"
-	line "discovered deep in"
-	cont "the jungle."
+	text "I like it here!"
+	line "It's conducive to"
+	cont "my studies!"
+	done
 
-	para "Diary: July 10"
+.SeenText:
+	text "This place is"
+	line "ideal for a lab."
+	done
 
-	para "We christened the"
-	line "newly discovered"
-	cont "#mon, Mew."
+.BeatenText:
+	text "What"
+	line "was that for?"
+	done
 
-	para "Diary: Feb. 6"
-
-	para "Mew gave birth."
-	line "We named the"
-	cont "newborn Mewtwo."
-
-	para "Diary: Sept. 1"
-
-	para "Mewtwo is far"
-	line "too powerful."
+PokemonMansionB1FDiaryText:
+	text "Diary, Sept. 1"
+	line "Mewtwo is far too"
+	cont "powerful."
 
 	para "We have failed to"
 	line "curb its vicious"
-	cont "tendencies…"
+	cont "tendencies..."
 	done

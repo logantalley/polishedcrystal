@@ -15,6 +15,20 @@ GetPokeBallWobble:
 	jr .critical_shake
 
 .no_critical
+	; Yellow's old man misses on his first try: three shakes, then it breaks free
+	ld a, [wBattleType]
+	cp BATTLETYPE_TUTORIAL
+	jr nz, .not_break_free
+	ld a, [wCatchTutorialTrainer]
+	bit CATCHTUTORIAL_BREAK_FREE_F, a
+	jr z, .not_break_free
+	ld a, [wThrownBallWobbleCount]
+	cp 3
+	ld c, 2 ; escaped
+	ret nc
+	jr .ok
+
+.not_break_free
 	ld hl, .WobbleProbabilities
 	ld a, [wFinalCatchRate]
 

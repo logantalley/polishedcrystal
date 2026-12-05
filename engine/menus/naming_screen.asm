@@ -114,8 +114,9 @@ NamingScreen:
 	jr .PlaceNameAndStoreSpriteIconParams
 
 .Rival:
-	ld hl, RivalSpriteGFX
-	lb bc, BANK(RivalSpriteGFX), SPRITE_ANIM_INDEX_RED_WALK
+	; yellow: the rival is Blue (his overworld sprite and palette)
+	ld hl, BlueSpriteGFX
+	lb bc, BANK(BlueSpriteGFX), SPRITE_ANIM_INDEX_BLUE_WALK
 	call .LoadSprite
 	ld de, .RivalNameString
 	jr .PlaceNameAndStoreSpriteIconParams

@@ -2,172 +2,133 @@ RocketHideoutB1F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
-	callback MAPCALLBACK_TILES, RocketHideoutB1FDoorScript
+	callback MAPCALLBACK_TILES, RocketHideoutB1FDoorCallback
 
 	def_warp_events
-	warp_event 15,  2, ROCKET_HIDEOUT_B2F, 1
-	warp_event 13,  2, CELADON_GAME_CORNER, 3
-	warp_event 16, 19, ROCKET_HIDEOUT_ELEVATOR, 1
-	warp_event 13, 24, ROCKET_HIDEOUT_B2F, 4
-	warp_event 17, 19, ROCKET_HIDEOUT_ELEVATOR, 1
+	warp_event 23,  2, ROCKET_HIDEOUT_B2F, 1
+	warp_event 21,  2, GAME_CORNER, 3
+	warp_event 24, 19, ROCKET_HIDEOUT_ELEVATOR, 1
+	warp_event 21, 24, ROCKET_HIDEOUT_B2F, 4
+	warp_event 25, 19, ROCKET_HIDEOUT_ELEVATOR, 2
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 13, 15, BGEVENT_ITEM + MAX_REVIVE, EVENT_ROCKET_HIDEOUT_B1F_HIDDEN_MAX_REVIVE
+	bg_event 21, 15, BGEVENT_ITEM + PP_UP, EVENT_ROCKET_HIDEOUT_B1F_HIDDEN_PP_UP
 
 	def_object_events
-	object_event 20, 18, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 4, RocketHideoutB1FBlackBeltRylan, -1
-	object_event  4,  6, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, RocketHideoutB1FScientistSanders, -1
-	object_event 18,  8, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, RocketHideoutB1FPicnickerZane, -1
-	object_event 12, 19, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, RocketHideoutB1FBattleGirlSasha, -1
-	object_event  7, 23, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, RocketHideoutB1FLassMavis, -1
-	itemball_event  1, 17, MOON_STONE, 1, EVENT_ROCKET_HIDEOUT_B1F_MOON_STONE
-	itemball_event  3, 14, ZINC, 1, EVENT_ROCKET_HIDEOUT_B1F_ZINC
+	object_event 26,  8, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRocketHideoutB1FRocket1, -1
+	object_event 12,  6, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRocketHideoutB1FRocket2, -1
+	object_event 18, 17, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRocketHideoutB1FRocket3, -1
+	object_event 15, 25, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRocketHideoutB1FRocket4, -1
+	object_event 28, 18, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRocketHideoutB1FRocket5, -1
+	itemball_event 11, 14, ESCAPE_ROPE, 1, EVENT_ROCKET_HIDEOUT_B1F_ESCAPE_ROPE
+	itemball_event  9, 17, HYPER_POTION, 1, EVENT_ROCKET_HIDEOUT_B1F_HYPER_POTION
 
-RocketHideoutB1FDoorScript:
-	checkevent EVENT_BEAT_BLACKBELT_RYLAN
-	iftruefwd .DoorOpen
-	changeblock 16, 16, $06
-.DoorOpen
+	object_const_def
+	const ROCKETHIDEOUTB1F_ROCKET1
+	const ROCKETHIDEOUTB1F_ROCKET2
+	const ROCKETHIDEOUTB1F_ROCKET3
+	const ROCKETHIDEOUTB1F_ROCKET4
+	const ROCKETHIDEOUTB1F_ROCKET5
+	const ROCKETHIDEOUTB1F_ESCAPE_ROPE
+	const ROCKETHIDEOUTB1F_HYPER_POTION
+
+; yellow: RocketHideoutB1F_Script also calls: RocketHideoutB1FDoorCallbackScript
+
+RocketHideoutB1FDoorCallback:
+	; the door opens once the Rocket guarding it is beaten
+	checkevent EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_4
+	iftruefwd .open
+	changeblock 24, 16, $54 ; door
 	endcallback
 
-RocketHideoutB1FBlackBeltRylan:
-	trainer BLACKBELT_T, RYLAN, EVENT_BEAT_BLACKBELT_RYLAN, .SeenText, .BeatenText, 0, .AfterScript
+.open
+	setevent EVENT_ENTERED_ROCKET_HIDEOUT
+	endcallback
 
-.Script:
-	checkevent EVENT_BEAT_BLACKBELT_RYLAN
-	iftruefwd .AfterScript
-	jumpthistextfaceplayer
+GenericTrainerRocketHideoutB1FRocket1:
+	generictrainer GRUNTM, GRUNTM_SAMMY, EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_0, .SeenText, .BeatenText
 
-.SeenText:
-	text "In Team Valor, we"
-	line "push our limits."
-
-	para "Strength is all"
-	line "that matters!"
-	done
-
-.AfterScript
-	checkjustbattled
-	iffalsefwd .AfterText
-	changeblock 16, 16, $0d
-	playsound SFX_ENTER_DOOR
-	waitsfx
-	refreshmap
-	special RestartMapMusic
-	end
-
-.AfterText
-	jumptextfaceplayer .Text
-	end
-
-.Text
-	text "You've got guts…"
-
-	para "Perhaps you should"
-	line "join Team Valor."
-	done
-
-.BeatenText:
-	text "Your strength is"
-	line "superior…"
-	done
-
-RocketHideoutB1FScientistSanders:
-	generictrainer SCIENTIST, SANDERS, EVENT_BEAT_SCIENTIST_SANDERS, .SeenText, .BeatenText
-
-	text "Leader Blanche ex-"
-	line "cels in strategy."
-
-	para "They decide where"
-	line "we are stationed."
+	text "Are you dissing"
+	line "Team Rocket?"
 	done
 
 .SeenText:
-	text "Team Mystic"
-	line "values strategy."
-
-	para "Only a strong mind"
-	line "could win here."
+	text "Who are you? How"
+	line "did you get here?"
 	done
 
 .BeatenText:
-	text "Your tactics are"
-	line "flawless!"
+	text "Oww!"
+	line "Beaten!"
 	done
 
-RocketHideoutB1FPicnickerZane:
-	generictrainer PICNICKER, ZANE, EVENT_BEAT_PICNICKER_ZANE, .SeenText, .BeatenText
+GenericTrainerRocketHideoutB1FRocket2:
+	generictrainer GRUNTM, GRUNTM_ROBBY, EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_1, .SeenText, .BeatenText
 
-	text "Spark would be"
-	line "impressed."
-
-	para "Let's see if you"
-	line "can keep going!"
+	text "You're not going"
+	line "to get away with"
+	cont "this, brat!"
 	done
 
 .SeenText:
-	text "Team Instinct is"
-	line "all about trusting"
-	cont "your gut."
-
-	para "No time to think,"
-	line "just act!"
+	text "You broke into"
+	line "our operation?"
 	done
 
 .BeatenText:
-	text "You've got that"
-	line "“spark”, alright."
-
-	para "Keep it alive!"
+	text "Burnt!"
 	done
 
-RocketHideoutB1FBattleGirlSasha:
-	generictrainer BATTLE_GIRL, SASHA, EVENT_BEAT_BATTLE_GIRL_SASHA, .SeenText, .BeatenText
+GenericTrainerRocketHideoutB1FRocket3:
+	generictrainer GRUNTM, GRUNTM_GENE, EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_2, .SeenText, .BeatenText
 
-	text "The flame of Valor"
-	line "burns within you."
-
-	para "Candela's trial"
-	line "will test your"
-	cont "limits."
+	text "Silph Scope?"
+	line "I don't know"
+	cont "where it is!"
 	done
 
 .SeenText:
-	text "Team Valor's all"
-	line "about passion and"
-	cont "taking risks."
-
-	para "Think you can"
-	line "match my in-"
-	cont "tensity?"
+	text "Intruder alert!"
 	done
 
 .BeatenText:
-	text "Your flame…"
-	line "Too bright!"
+	text "I"
+	line "can't do it!"
 	done
 
-RocketHideoutB1FLassMavis:
-	generictrainer LASS, MAVIS, EVENT_BEAT_LASS_MAVIS, .SeenText, .BeatenText
+GenericTrainerRocketHideoutB1FRocket4:
+	generictrainer GRUNTM, GRUNTM_ANDY, EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_3, .SeenText, .BeatenText
 
-	text "Spark's battles"
-	line "are unpredictable."
-
-	para "Thats why I mix"
-	line "things up!"
+	text "OK, I'll talk!"
+	line "Take the elevator"
+	cont "to see my Boss!"
 	done
 
 .SeenText:
-	text "My strategy?"
-
-	para "Pure instinct and"
-	line "nothing more!"
+	text "Why did you come"
+	line "here?"
 	done
 
 .BeatenText:
-	text "I guess your in-"
-	line "stinct is better"
-	cont "than mine."
+	text "This"
+	line "won't do!"
 	done
+
+GenericTrainerRocketHideoutB1FRocket5:
+	generictrainer GRUNTM, GRUNTM_BRENT, EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_4, .SeenText, .BeatenText
+
+	text "Uh-oh, that fight"
+	line "opened the door!"
+	done
+
+.SeenText:
+	text "Are you lost, you"
+	line "little rat?"
+	done
+
+.BeatenText:
+	text "Why...?"
+	done
+

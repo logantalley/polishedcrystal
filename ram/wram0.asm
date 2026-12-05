@@ -711,22 +711,10 @@ SECTION UNION "Misc 404", WRAM0
 ; pokegear
 	ds 132
 
-wRadioCompressedText:: ds 2 * SCREEN_WIDTH
-
-wPokegearPhoneLoadNameBuffer:: db
-wPokegearPhoneCursorPosition:: db
-wPokegearPhoneScrollPosition:: db
-wPokegearPhoneSelectedPerson:: db
-wPokegearPhoneSubmenuCursor:: db
 wPokegearMapCursorObjectPointer:: dw
 wPokegearMapCursorLandmark:: db
 wPokegearMapPlayerIconLandmark:: db
-wPokegearRadioChannelBank:: db
-wPokegearRadioChannelAddr:: dw
-wPokegearRadioMusicPlaying:: db
-wPokegearNumberBuffer:: db
 wPokegearMapCursorSpawnpoint:: db
-wPokegearPhoneMaxContact:: db
 
 
 SECTION UNION "Misc 404", WRAM0
@@ -1002,6 +990,36 @@ wPrinterOpcode:: db
 SECTION UNION "Misc 1300", WRAM0
 
 wMPNotes:: ds 3 * 256
+
+
+SECTION UNION "Misc 1300", WRAM0
+
+; Yellow's splash, intro and title screen (engine/movie/yellow_intro.asm)
+wYIAnimatedObjectsData::
+wYIAnimatedObjectStructs:: ds 10 * $10
+wYINumLoadedAnimatedObjects:: db
+wYIOAMBufferOffset:: db
+wYICurOAMAttributes:: db
+wYICurVTileOffset:: db
+wYICurXCoord:: db
+wYICurYCoord:: db
+wYICurXOffset:: db
+wYICurYOffset:: db
+wYIAnimatedObjectsDataEnd::
+wYIScene:: db
+wYISceneTimer:: db
+wYIObjectPointer:: dw
+wYISurfWaveFrame:: db
+; DMG palette registers, turned into CGB colors from four base palettes
+wYIBGP:: db
+wYIOBP0:: db
+wYIOBP1:: db
+wYIBasePals:: ds 4 palettes
+; the Game Freak splash
+wYIMoveDownSmallStarsCount:: db
+; the title screen
+wYITitleBlinkScene:: db
+wYITitleBlinkTimer:: db
 
 
 SECTION "WRAM 0", WRAM0

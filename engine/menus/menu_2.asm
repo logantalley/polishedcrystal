@@ -85,15 +85,6 @@ PlaceMenuTMHMName:
 	rst PlaceString
 	ret
 
-PlaceMenuApricornQuantity:
-	ld a, [wMenuSelection]
-	ld [wCurItem], a
-	and a
-	ret nz
-	ld l, e
-	ld h, d
-	jr _PlaceMenuQuantity
-
 PlaceMenuItemQuantity:
 	ld a, [wMenuSelection]
 	ld [wCurItem], a
@@ -210,63 +201,3 @@ MoneyString:
 	db "Money@"
 CoinString:
 	db "Coin@"
-
-StartMenu_DrawBugContestStatusBox:
-	hlcoord 0, 0
-	lb bc, 5, 17
-	jmp Textbox
-
-StartMenu_PrintBugContestStatus:
-	ld hl, wOptions1
-	ld a, [hl]
-	push af
-	set NO_TEXT_SCROLL, [hl]
-	call StartMenu_DrawBugContestStatusBox
-	hlcoord 1, 5
-	ld de, .Balls
-	rst PlaceString
-	hlcoord 8, 5
-	ld de, wParkBallsRemaining
-	lb bc, PRINTNUM_LEFTALIGN | 1, 2
-	call PrintNum
-	hlcoord 1, 1
-	ld de, .Caught
-	rst PlaceString
-	ld a, [wContestMonSpecies]
-	and a
-	ld de, .None
-	jr z, .no_contest_mon
-	ld [wNamedObjectIndex], a
-	ld a, [wContestMonForm]
-	ld [wNamedObjectIndex+1], a
-	call GetPokemonName
-
-.no_contest_mon
-	hlcoord 8, 1
-	rst PlaceString
-	ld a, [wContestMon]
-	and a
-	jr z, .skip_level
-	hlcoord 1, 3
-	ld de, .Level
-	rst PlaceString
-	ld a, [wContestMonLevel]
-	ld h, b
-	ld l, c
-	inc hl
-	ld c, 3
-	call Print8BitNumRightAlign
-
-.skip_level
-	pop af
-	ld [wOptions1], a
-	ret
-
-.Caught:
-	db "Caught@"
-.Balls:
-	db "Balls:@"
-.None:
-	db "None@"
-.Level:
-	db "Level@"

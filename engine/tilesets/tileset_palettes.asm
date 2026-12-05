@@ -121,48 +121,17 @@ LoadSpecialBGPalettes:
 PokeCenterSpecialCase:
 	ld hl, PokeCenterPalette
 	call LoadSpecialBGPalettes
-	; Shamouti has the default orange floors
-	call RegionCheck
-	ld a, e
-	cp ORANGE_REGION
-	jr z, .done
 	; Kanto has blue floors
 	ld hl, wBGPals1 palette PAL_BG_WATER
-	dec e ; KANTO_REGION?
-	jr z, .got_roof_pal
-	; Snowtop Mountain has brown floors
-	call GetWorldMapLocation
-	cp SNOWTOP_MOUNTAIN
-	ld hl, wBGPals1 palette PAL_BG_BROWN
-	jr z, .got_roof_pal
-	; Johto has red floors
-	ld hl, wBGPals1 palette PAL_BG_RED
-.got_roof_pal
 	ld de, wBGPals1 palette PAL_BG_ROOF
 	ld bc, 1 palettes
 	call FarCopyColorWRAM
-.done
 	scf
 	ret
 
 MartSpecialCase:
 	ld hl, MartPalette
 	call LoadSpecialBGPalettes
-	ld hl, wMapBlocksBank
-	ld a, [hli]
-	cp BANK(GenericMart_BlockData)
-	jr nz, .not_generic_mart
-	ld a, [hli]
-	cp LOW(GenericMart_BlockData)
-	jr nz, .not_generic_mart
-	ld a, [hl]
-	cp HIGH(GenericMart_BlockData)
-	jr nz, .not_generic_mart
-	ld hl, MartBluePalette
-	ld de, wBGPals1 palette PAL_BG_GREEN
-	ld bc, 1 palettes
-	call FarCopyColorWRAM
-.not_generic_mart
 	scf
 	ret
 
@@ -176,48 +145,6 @@ MagnetTrainSpecialCase:
 	; with the more muted Goldenrod roof palette.
 	ld hl, MartPalette
 	jr LoadSpecialBGPalettes
-
-HiddenGrottoSpecialCase:
-	ld a, [wTimeOfDayPal]
-	and 3
-	cp NITE
-	ld hl, HiddenGrottoPalette
-	jr nz, .got_palette
-	ld hl, HiddenGrottoPalette + 7 palettes
-.got_palette
-	call LoadSpecialBGPalettes
-	ld a, [wBackupMapGroup]
-	ld hl, wBGPals1 palette PAL_BG_RED
-	cp GROUP_BELLCHIME_TRAIL
-	jr nz, .not_bellchime_trail_grotto
-	ld a, [wBackupMapNumber]
-	cp MAP_BELLCHIME_TRAIL
-	jr z, .continue
-.not_bellchime_trail_grotto
-	ld hl, wBGPals1 palette PAL_BG_GRAY
-	cp GROUP_CHERRYGROVE_BAY
-	jr nz, .not_cherrygrove_bay
-	ld a, [wBackupMapNumber]
-	cp MAP_CHERRYGROVE_BAY
-	jr z, .continue
-.not_cherrygrove_bay
-	ld hl, wBGPals1 palette PAL_BG_WATER
-	cp GROUP_YELLOW_FOREST
-	jr nz, .done
-	ld a, [wBackupMapNumber]
-	cp MAP_YELLOW_FOREST
-	jr nz, .done
-.continue
-	ld de, wBGPals1 palette PAL_BG_GREEN
-	ld bc, 1 palettes
-	call FarCopyColorWRAM
-	ld hl, wBGPals1 palette PAL_BG_GREEN color 1
-	ld de, wBGPals1 palette PAL_BG_ROOF color 1
-	ld bc, 3 colors
-	call FarCopyColorWRAM
-.done
-	scf
-	ret
 
 InitializeSpecialPaletteRegisters:
 	; b, c, d, e = [wMapGroup], [wMapNumber], landmark, [wMapTileset]
@@ -357,6 +284,8 @@ LoadMapPals::
 	cp TILESET_SNOWTOP_MOUNTAIN ; covers map_id SNOWTOP_MOUNTAIN_OUTSIDE
 	jr z, .finish
 	cp TILESET_FOREST ; covers map_id YELLOW_FOREST
+	jr z, .finish
+	cp TILESET_GEN1_FOREST ; slot PAL_BG_ROOF holds Yellow's forest tree colors
 	jr z, .finish
 	cp TILESET_FARAWAY_ISLAND ; covers map_id FARAWAY_ISLAND_SOUTH
 	jr z, .finish

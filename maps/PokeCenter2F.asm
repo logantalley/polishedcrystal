@@ -27,21 +27,8 @@ PokeCenter2F_MapScriptHeader:
 	const POKECENTER2F_BATTLE_RECEPTIONIST
 
 PokeCenter2FTileCallback:
-	callasm .CheckKanto
-	iffalsefwd .done
 	changemapblocks KantoPokeCenter2F_BlockData
-.done
 	endcallback
-
-.CheckKanto:
-	call RegionCheck
-	dec e ; KANTO_REGION?
-	ld a, TRUE
-	jr z, .ok
-	dec a ; FALSE
-.ok
-	ldh [hScriptVar], a
-	ret
 
 PokeCenter2FLeaveTradeCenterScene:
 	sdefer .Script
@@ -76,7 +63,7 @@ PokeCenter2FLinkRecordSign:
 
 LinkReceptionistScript_Trade:
 if !DEF(DEBUG)
-	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
+	checkevent EVENT_GOT_POKEDEX ; Yellow: Cable Club opens with the Pokédex
 	iffalsefwd Script_TradeCenterClosed
 endc
 	special FixPlayerEVsAndStats ; no (trivial) cheating
@@ -189,7 +176,7 @@ Script_TradeCenterClosed:
 
 LinkReceptionistScript_Battle:
 if !DEF(DEBUG)
-	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
+	checkevent EVENT_GOT_POKEDEX ; Yellow: Cable Club opens with the Pokédex
 	iffalsefwd .BattleRoomClosed
 endc
 	special FixPlayerEVsAndStats ; no (trivial) cheating

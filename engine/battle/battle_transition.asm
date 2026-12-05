@@ -585,7 +585,7 @@ StartTrainerBattle_LoadPokeBallGraphics:
 	jr nz, .loop1
 
 	ld a, [wOtherTrainerClass]
-	farcall IsJohtoGymLeader
+	farcall IsGymLeader
 	ld de, GymLeaderTransition
 	jr c, .got_transition
 	ld a, [wOtherTrainerClass]
@@ -641,14 +641,6 @@ StartTrainerBattle_LoadPokeBallGraphics:
 	pop bc
 	dec b
 	jr nz, .loop2
-
-	ld hl, .armored_mewtwo_pals
-	ld a, [wOtherTrainerClass]
-	cp GIOVANNI
-	jr nz, .not_armored_mewtwo
-	ld a, [wOtherTrainerID]
-	cp GIOVANNI1
-	jr z, .got_palette
 
 .not_armored_mewtwo
 	ld hl, .timepals

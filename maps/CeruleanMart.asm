@@ -1,40 +1,43 @@
+; yellow-import: generated sha1 ddd27b34231177709d3ae350b28de4bc19a9b118 (edit freely; any edit keeps --apply from overwriting it)
 CeruleanMart_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  2,  7, CERULEAN_CITY, 6
 	warp_event  3,  7, CERULEAN_CITY, 6
+	warp_event  4,  7, CERULEAN_CITY, 6
 
 	def_coord_events
 
 	def_bg_events
 
 	def_object_events
-	mart_clerk_event  1,  3, MARTTYPE_STANDARD, MART_CERULEAN
-	object_event  1,  6, SPRITE_COOL_DUDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeruleanMart_CooltrainerMText, -1
-	object_event  7,  2, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeruleanMart_CooltrainerFText, -1
+	object_event  0,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, pokemart, MARTTYPE_STANDARD, MART_CERULEAN_MART, -1
+	object_event  3,  4, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeruleanMartCooltrainerMText, -1
+	object_event  6,  2, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeruleanMartCooltrainerFText, -1
 
-CeruleanMart_CooltrainerMText:
-	text "You'll run into"
-	line "many trainers on"
+	object_const_def
+	const CERULEANMART_CLERK
+	const CERULEANMART_COOLTRAINER_M
+	const CERULEANMART_COOLTRAINER_F
 
-	para "the way to Ceru-"
-	line "lean Cape."
+CeruleanMartCooltrainerMText:
+	text "Use Repel to keep"
+	line "bugs and weak"
+	cont "#mon away."
 
-	para "They want to see"
-	line "how they stack"
-
-	para "up against other"
-	line "trainers."
+	para "Put your strongest"
+	line "#mon at the"
+	cont "top of the list"
+	cont "for best results!"
 	done
 
-CeruleanMart_CooltrainerFText:
-	text "Misty is about the"
-	line "only person in"
+CeruleanMartCooltrainerFText:
+	text "Have you seen any"
+	line "Rare Candy?"
 
-	para "town who can beat"
-	line "the trainers at"
-	cont "Cerulean Cape."
+	para "It's supposed to"
+	line "make #mon go"
+	cont "up one level!"
 	done

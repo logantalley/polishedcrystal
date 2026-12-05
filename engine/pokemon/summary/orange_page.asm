@@ -55,9 +55,6 @@ INCLUDE "gfx/stats/orange_page.pal"
 	farjp PlaceCaughtTimeOfDayString
 
 .TN_PrintLocation:
-	farcall BT_InRentalMode
-	ld de, .battle_factory
-	jr z, .print
 	ld a, [wTempMonCaughtLocation]
 	and a
 	ret z
@@ -71,9 +68,6 @@ INCLUDE "gfx/stats/orange_page.pal"
 	hlcoord 1, 17
 	rst PlaceString
 	ret
-
-.battle_factory
-	db "Battle Factory@"
 
 .event
 	db "Event #mon@"

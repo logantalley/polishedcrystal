@@ -217,24 +217,11 @@ rept ((NUM_TMS + NUM_HMS) + 7) / 8 - 1
 endr
 	ld [hl], a
 
-	ld [wRoamMon1Species], a
-	ld [wRoamMon2Species], a
-	ld [wRoamMon3Species], a
-	dec a ; -1
-	ld [wRoamMon1MapGroup], a
-	ld [wRoamMon2MapGroup], a
-	ld [wRoamMon3MapGroup], a
-	ld [wRoamMon1MapNumber], a
-	ld [wRoamMon2MapNumber], a
-	ld [wRoamMon3MapNumber], a
-
-	call LoadOrRegenerateLuckyIDNumber
 	call InitializeMagikarpHouse
 
 	xor a
 	ld [wMonType], a
 
-	ld [wJohtoBadges], a
 	ld [wKantoBadges], a
 
 	ld [wCoins], a
@@ -312,32 +299,6 @@ InitializeWorld:
 	farcall InitializeStartDay
 	farjp InitializeEvents
 
-LoadOrRegenerateLuckyIDNumber:
-	ld a, BANK(sLuckyIDNumber)
-	call GetSRAMBank
-	ld a, [wCurDay]
-	inc a
-	ld b, a
-	ld a, [sLuckyNumberDay]
-	cp b
-	ld a, [sLuckyIDNumber + 1]
-	ld c, a
-	ld a, [sLuckyIDNumber]
-	jr z, .skip
-	ld a, b
-	ld [sLuckyNumberDay], a
-	call Random
-	ld c, a
-	call Random
-
-.skip
-	ld [wLuckyIDNumber], a
-	ld [sLuckyIDNumber], a
-	ld a, c
-	ld [wLuckyIDNumber + 1], a
-	ld [sLuckyIDNumber + 1], a
-	jmp CloseSRAM
-
 Continue:
 	farcall TryLoadSaveFile
 	ret c
@@ -365,7 +326,6 @@ Continue:
 	call ClearTileMap
 	farcall ClearSavedObjPals
 	farcall FixPlayerEVsAndStats
-	farcall JumpRoamMons
 	farcall ClockContinue ; time-related
 	jmp FinishContinueFunction
 
@@ -403,7 +363,7 @@ Continue:
 	ret
 
 .SpawnAfterE4:
-	ld a, SPAWN_NEW_BARK
+	ld a, SPAWN_PALLET
 	ld [wDefaultSpawnpoint], a
 	jr PostCreditsSpawn
 
@@ -669,7 +629,7 @@ ProfElmSpeech:
 	call FadeToBlack
 	call ClearTileMap
 
-	ld e, MUSIC_ROUTE_30
+	ld e, MUSIC_NUGGET_BRIDGE_HGSS ; yellow: MUSIC_ROUTES2
 	call PlayMusic
 
 	ld c, 31
@@ -677,7 +637,7 @@ ProfElmSpeech:
 
 	xor a
 	ld [wCurPartySpecies], a
-	ld a, PROF_ELM
+	ld a, PROF_OAK
 	ld [wTrainerClass], a
 	call Intro_PrepTrainerPic
 
@@ -693,10 +653,10 @@ if !DEF(DEBUG)
 	call FadeToWhite
 	call ClearTileMap
 
-	ld a, LOW(GLACEON)
+	ld a, LOW(PIKACHU)
 	ld [wCurSpecies], a
 	ld [wCurPartySpecies], a
-	ld a, HIGH(GLACEON) << MON_EXTSPECIES_F
+	ld a, HIGH(PIKACHU) << MON_EXTSPECIES_F
 	ld [wCurForm], a
 	ld [wTempMonForm], a
 	call GetBaseData
@@ -717,23 +677,6 @@ if !DEF(DEBUG)
 	ld hl, ElmText2
 	call PrintText
 	ld hl, ElmText4
-	call PrintText
-	ld c, 15
-	call FadeToWhite
-	call ClearTileMap
-
-	xor a
-	ld [wCurPartySpecies], a
-	ld a, PROF_ELM
-	ld [wTrainerClass], a
-	call Intro_PrepTrainerPic
-
-	ld a, CGB_INTRO_PALS
-	call GetCGBLayout
-	call InitIntroGradient
-	call Intro_RotatePalettesLeftFrontpic
-
-	ld hl, ElmText5
 	call PrintText
 endc
 
@@ -758,6 +701,50 @@ endc
 	call Intro_RotatePalettesLeftFrontpic
 
 	ld hl, ElmText7
+	call PrintText
+
+; yellow: introduce and name the rival
+	ld c, 15
+	call FadeToWhite
+	call ClearTileMap
+	xor a
+	ld [wCurPartySpecies], a
+	ld a, BLUE_RIVAL1
+	ld [wTrainerClass], a
+	call Intro_PrepTrainerPic
+	ld a, CGB_INTRO_PALS
+	call GetCGBLayout
+	call InitIntroGradient
+	call Intro_RotatePalettesLeftFrontpic
+	ld hl, IntroduceRivalText
+	call PrintText
+	call ChooseRivalName
+	call ClearTileMap
+	call LoadFrame
+	xor a
+	ld [wCurPartySpecies], a
+	ld a, BLUE_RIVAL1
+	ld [wTrainerClass], a
+	call Intro_PrepTrainerPic
+	call ApplyTilemapInVBlank
+	ld a, CGB_INTRO_PALS
+	call GetCGBLayout
+	call InitIntroGradient
+	call Intro_RotatePalettesLeftFrontpic
+	ld hl, HisNameIsText
+	call PrintText
+
+	ld c, 15
+	call FadeToWhite
+	call ClearTileMap
+	call LoadFrame
+	call ApplyTilemapInVBlank
+	call DrawIntroPlayerPic
+	ld a, CGB_INTRO_PALS
+	call GetCGBLayout
+	call InitIntroGradient
+	call Intro_RotatePalettesLeftFrontpic
+	ld hl, OakSpeechText3
 	jmp PrintText
 
 ElmText1:
@@ -774,12 +761,83 @@ ElmText3:
 	text_farend Text_Waitbutton_2
 ElmText4:
 	text_farend _ElmText4
-ElmText5:
-	text_farend _ElmText5
 ElmText6:
 	text_farend _ElmText6
 ElmText7:
 	text_farend _ElmText7
+ChooseRivalName:
+; yellow: move Blue's pic right and offer Yellow's preset names
+; (NEW NAME / BLUE / GARY / JOHN) before the naming screen
+	hlcoord 6, 4
+	lb bc, 7, 7
+	call ClearBox
+	xor a
+	ldh [hGraphicStartTile], a
+	hlcoord 12, 4
+	lb bc, 7, 7
+	farcall PlaceGraphic
+	call ApplyTilemapInVBlank
+.menu
+	ld hl, RivalNameMenuHeader
+	call LoadMenuHeader
+	call VerticalMenu
+	push af
+	ld a, [wMenuCursorY]
+	ld d, a
+	pop af
+	push de
+	call CloseWindow
+	pop de
+	jr c, .menu ; B: Yellow only accepts A here
+	ld a, d
+	sub 2
+	jr c, .new_name
+	ld hl, DefaultRivalNames
+	ld bc, NAME_LENGTH
+	rst AddNTimes
+	ld de, wRivalName
+	ld bc, NAME_LENGTH
+	rst CopyBytes
+	ret
+
+.new_name
+	ld b, $2 ; rival
+	ld de, wRivalName
+	farcall NamingScreen
+	ld hl, wRivalName
+	ld de, DefaultRivalNames
+	jmp InitName
+
+RivalNameMenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 3, 10, 11
+	dw .MenuData
+	db 1 ; default option
+
+.MenuData:
+	db STATICMENU_CURSOR | STATICMENU_NO_TOP_SPACING ; flags
+	db 4
+	db "New Name@"
+	db "Blue@"
+	db "Gary@"
+	db "John@"
+
+DefaultRivalNames:
+; Yellow's DefaultNamesRival (BLUE, GARY, JOHN); the first is also the
+; default for an empty name
+	rawchar "Blue@"
+	ds NAME_LENGTH - 5, '@'
+	rawchar "Gary@"
+	ds NAME_LENGTH - 5, '@'
+	rawchar "John@"
+	ds NAME_LENGTH - 5, '@'
+
+IntroduceRivalText:
+	text_farend _IntroduceRivalText
+HisNameIsText:
+	text_farend _HisNameIsText
+OakSpeechText3:
+	text_farend _OakSpeechText3
 InitGender:
 	ld c, 15
 	call FadeToWhite
@@ -1148,10 +1206,10 @@ Intro_PlacePlayerSprite:
 	db 10 * 8 + 4,  9 * 8, 2
 	db 10 * 8 + 4, 10 * 8, 3
 
-CrystalIntroSequence:
+IntroSequence:
+; Yellow: the Game Freak splash always leads into the Pikachu movie.
 	farcall SplashScreen
-	jr c, StartTitleScreen
-	farcall CrystalIntro
+	farcall YellowIntro
 
 StartTitleScreen:
 	ldh a, [rWBK]
@@ -1165,6 +1223,11 @@ StartTitleScreen:
 	call RunTitleScreen
 	jr nc, .loop
 
+	ld a, [wIntroSceneFrameCounter]
+	and a ; start game
+	jr nz, .no_cry
+	farcall YellowTitleScreenStartGame
+.no_cry
 	call ClearSprites
 	call ClearBGPalettes
 
@@ -1198,8 +1261,8 @@ StartTitleScreen:
 .Jumptable
 	dw _MainMenu
 	dw DeleteSaveData
-	dw CrystalIntroSequence
-	dw CrystalIntroSequence
+	dw IntroSequence
+	dw IntroSequence
 	dw ResetClock
 	dw ResetInitialOptions
 
@@ -1208,7 +1271,7 @@ RunTitleScreen:
 	bit 7, a
 	jr nz, .done_title
 	call TitleScreenScene
-	farcall SuicuneFrameIterator
+	farcall YellowTitleScreenBlink
 	call DelayFrame
 	and a
 	ret
@@ -1221,101 +1284,19 @@ TitleScreenScene:
 	call StackJumpTable
 
 .scenes
-	dw TitleScreenEntrance
 	dw TitleScreenTimer
 	dw TitleScreenMain
 	dw TitleScreenEnd
 
-TitleScreenEntrance:
-
-; Animate the logo:
-; Move each line by 4 pixels until our count hits 0.
-	ldh a, [hSCX]
-	and a
-	jr z, .done
-	sub 4
-	ldh [hSCX], a
-
-; Lay out a base (all lines scrolling together).
-	ld e, a
-	ld hl, wLYOverrides
-	ld bc, 8 * 10 ; logo height
-	rst ByteFill
-
-; Reversed signage for every other line's position.
-; This is responsible for the interlaced effect.
-	ld a, e
-	cpl
-	inc a
-
-	ld b, 8 * 10 / 2 ; logo height / 2
-	ld hl, wLYOverrides + 1
-.loop
-	ld [hli], a
-	inc hl
-	dec b
-	jr nz, .loop
-
-	farjp AnimateTitleCrystal
-
-.done
-; Next scene
-	ld hl, wJumptableIndex
-	inc [hl]
-
-	ld hl, rIE
-	res B_IE_STAT, [hl]
-	xor a
-	ldh [hLCDCPointer], a
-
-	ld a, BANK(sPlayerData)
-	call GetSRAMBank
-	ld hl, sPlayerData + wStatusFlags - wPlayerData
-	ld de, wStatusFlags
-	ld a, [hl]
-	ld [de], a
-	call CloseSRAM
-
-; Play the title screen music.
-	ld e, MUSIC_TITLE
-	ld a, [wSaveFileExists]
-	and a
-	jr z, .ok
-	ld hl, wStatusFlags
-	bit 6, [hl] ; hall of fame
-	jr z, .ok
-	ld e, MUSIC_TITLE_XY
-.ok
-	call PlayMusic
-
-	ld a, $88
-	ldh [hWY], a
-	ret
-
 TitleScreenTimer:
+; _TitleScreen has already run Yellow's logo bounce and started the music.
 
 ; Next scene
 	ld hl, wJumptableIndex
 	inc [hl]
 
-	ld a, BANK(sPlayerData)
-	call GetSRAMBank
-	ld hl, sPlayerData + wStatusFlags - wPlayerData
-	ld de, wStatusFlags
-	ld a, [hl]
-	ld [de], a
-	call CloseSRAM
-
-; Start a timer
-	ld de, 73 * 60 + 36
-	ld a, [wSaveFileExists]
-	and a
-	jr z, .ok
-	ld hl, wStatusFlags
-	bit 6, [hl] ; hall of fame
-	jr z, .ok
-	ld de, 56 * 60
-.ok
+; Start a timer: pokeyellow restarts the intro after $c00 frames
+	ld de, $c00
 	ld hl, wTitleScreenTimer
 	ld a, e
 	ld [hli], a

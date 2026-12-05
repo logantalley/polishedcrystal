@@ -138,9 +138,6 @@ HandleBetweenTurnEffects:
 	ld a, [wLinkMode]
 	and a
 	jr nz, .player_set_mode
-	ld a, [wInBattleTowerBattle]
-	and a
-	jr nz, .player_set_mode
 
 	; Obviously, if we're playing in Set mode, assume Set mode...
 	ld a, [wOptions2]

@@ -55,20 +55,6 @@ ENDU
 wTownMapCanShowFly:: db
 
 NEXTU
-; phone call data
-wPhoneScriptBank:: db
-wPhoneCaller:: dw
-
-NEXTU
-; radio data
-wCurRadioLine:: db
-wNextRadioLine:: db
-wRadioTextDelay:: db
-wNumRadioLinesPrinted:: db
-wOaksPkmnTalkSegmentCounter:: db
-wRadioText:: ds 2 * SCREEN_WIDTH
-
-NEXTU
 ; movement buffer data
 wMovementBufferCount:: db
 wMovementBufferObject:: db
@@ -245,7 +231,6 @@ wJumpStdScriptBuffer:: ds 15
 NEXTU
 ; phone caller contact
 	ds 1
-wCallerContact:: ds PHONE_CONTACT_SIZE
 
 NEXTU
 ; backup menu data
@@ -668,8 +653,6 @@ wPCItemQuantity:: db
 
 NEXTU
 ; kurt
-wKurtApricornCount:: db
-wKurtApricornItems:: ds 10
 
 NEXTU
 ; tree mons
@@ -858,7 +841,8 @@ wUsePPUp::
 
 wTempForm:: db
 
-	ds 1 ; unused
+; CATCHTUTORIAL_* trainer | 1 << CATCHTUTORIAL_BREAK_FREE_F; reset after the battle
+wCatchTutorialTrainer:: db
 
 wMonTriedToEvolve:: db
 
@@ -947,7 +931,9 @@ wEnabledPlayerEvents::
 wScriptMode:: db
 wScriptRunning:: db
 
-	ds 3 ; unused
+wPokeFluteUsed:: db ; set by the Poké Flute, read by SpecialSnorlaxAwake
+
+	ds 2 ; unused
 
 wScriptStackSize:: db
 wScriptStack:: ds 3 * 12
@@ -979,14 +965,8 @@ wMapReentryScriptQueueFlag:: db ; MemScriptFlag
 wMapReentryScriptBank:: db ; MemScriptBank
 wMapReentryScriptAddress:: dw ; MemScriptAddr
 
-wTimeCyclesSinceLastCall:: db
-wReceiveCallDelay_MinsRemaining:: db
-wReceiveCallDelay_StartTime:: ds 3
 
-wBugContestMinsRemaining:: db
-wBugContestSecsRemaining:: db
-
-	ds 2 ; unused
+	ds 4 ; unused
 
 wMapStatusEnd::
 
@@ -1070,7 +1050,14 @@ wMap{d:n}Object:: map_object wMap{d:n}
 endr
 wMapObjectsEnd::
 
-	ds 21 ; unused
+; Yellow's Pikachu (docs/yellow/pikachu.md); was 21 unused bytes, so old saves read 0
+wPikachuMood:: db ; 0 = never set (read as PIKACHU_MOOD_NEUTRAL)
+wPikachuFollowFlags:: db
+wPikachuQueueLength:: db
+wPikachuQueue:: ds PIKACHU_QUEUE_LENGTH
+wPikachuEmotion:: db ; PIKAEMO_* while talking to Pikachu (scratch)
+wPikachuPortraitShown:: db ; scratch
+	ds 21 - 5 - PIKACHU_QUEUE_LENGTH ; unused
 
 wObjectMasks:: ds NUM_OBJECTS
 
@@ -1121,14 +1108,11 @@ wStatusFlags2::
 	db
 
 wMoney:: ds 3
-wMomsMoney:: ds 3
 wMoneyEnd::
-wMomSavingMoney:: db
 
 wCoins:: dw
 
 wBadges::
-wJohtoBadges:: flag_array NUM_JOHTO_BADGES
 wKantoBadges:: flag_array NUM_KANTO_BADGES
 wBadgesEnd::
 
@@ -1140,6 +1124,7 @@ wTMsHMsEnd::
 
 wKeyItems:: ds NUM_KEY_ITEMS + 1
 wKeyItemsEnd::
+	ds 16 ; unused (was Johto key items)
 
 wNumItems:: db
 wItems:: ds MAX_ITEMS * 2 + 1
@@ -1170,7 +1155,6 @@ wPokegearFlags::
 ; bit 3: expn
 ; bit 7: on/off
 	db
-wRadioTuningKnob:: db
 wPokedexMode:: db
 
 wTMHMPocketScrollPosition:: db
@@ -1181,7 +1165,7 @@ wTMHMPocketCursor::
 wPlayerState:: db
 
 wHallOfFameCount:: dw
-wTradeFlags:: flag_array PARTY_LENGTH
+wTradeFlags:: flag_array NUM_NPC_TRADES
 
 wMooMooBerries:: db
 
@@ -1189,127 +1173,10 @@ wFollowInSync:: db
 
 wFarfetchdPosition:: db
 
-; map triggers
-wAlways0SceneID:: db
-wAzaleaTownSceneID:: db
-wBattleFacilitySceneID:: db
-wRoute39RuggedRoadGateSceneID:: db
-wRuggedRoadSouthSceneID:: db
-wSnowtopMountainOutsideSceneID:: db
-wBattleTowerOutsideSceneID:: db
-wBellchimeTrailSceneID:: db
-wBrunosRoomSceneID:: db
-wBurnedTower1FSceneID:: db
-wBurnedTowerB1FSceneID:: db
-wCeruleanCapeSceneID:: db
-wCeruleanCave1FSceneID:: db
-wCeruleanGymSceneID:: db
-wCherrygroveCitySceneID:: db
-wCianwoodCitySceneID:: db
-wCinnabarLabSceneID:: db
-wColosseumSceneID:: db
-wDarkCaveVioletEntranceSceneID:: db
-wDayCareSceneID:: db
-wDragonsDenB1FSceneID:: db
-wDragonShrineSceneID:: db
-wEcruteakGymSceneID:: db
-wEcruteakHouseSceneID:: db
-wRocketHideoutB4FSceneID:: db
-wElmsLabSceneID:: db
-wFarawayIslandSouthSceneID:: db
-wFastShip1FSceneID:: db
-wFastShipB1FSceneID:: db
-wGiovannisCaveSceneID:: db
-wGoldenrodCitySceneID:: db
-wGoldenrodGymSceneID:: db
-wGoldenrodMuseum1FSceneID:: db
-wHallOfFameSceneID:: db
-wIlexForestSceneID:: db
-wKarensRoomSceneID:: db
-wKogasRoomSceneID:: db
-wPlayersHouse1FSceneID:: db
-wLancesRoomSceneID:: db
-wLavenderTownSceneID:: db
-wMahoganyMart1FSceneID:: db
-wMahoganyTownSceneID:: db
-wMountMoon1FSceneID:: db
-wMrPokemonsHouseSceneID:: db
-wMystriStageSceneID:: db
-wNewBarkTownSceneID:: db
-wOlivineCitySceneID:: db
-wOlivinePortSceneID:: db
-wPokecenter2FSceneID:: db
-wPokemonLeagueGateSceneID:: db
-wPowerPlantSceneID:: db
-wRadioTower5FSceneID:: db
-wRoute10NorthSceneID:: db
-wRoute23SceneID:: db
-wRoute24SceneID:: db
-wRoute27SceneID:: db
-wRoute29SceneID:: db
-wRoute32SceneID:: db
-wRoute34SceneID:: db
-wRoute35NationalParkGateSceneID:: db
-wRoute36NationalParkGateSceneID:: db
-wRoute36SceneID:: db
-wRoute42SceneID:: db
-wRoute43GateSceneID:: db
-wRoute47SceneID:: db
-wRoute48SceneID:: db
-wRuinsOfAlphAerodactylChamberSceneID:: db
-wRuinsOfAlphHoOhChamberSceneID:: db
-wRuinsOfAlphInnerChamberSceneID:: db
-wRuinsOfAlphKabutoChamberSceneID:: db
-wRuinsOfAlphOmanyteChamberSceneID:: db
-wRuinsOfAlphOutsideSceneID:: db
-wRuinsOfAlphResearchCenterSceneID:: db
-wSeagallopFerryGatesSceneID:: db
-wCableCarGatesSceneID:: db
-	ds 1 ; unused
-wShamoutiHotelRestaurantSceneID:: db
-wSproutTower3FSceneID:: db
-wTeamRocketBaseB2FSceneID:: db
-wTeamRocketBaseB3FSceneID:: db
-wTinTower1FSceneID:: db
-wTradeCenterSceneID:: db
-wGoldenrodUndergroundSwitchRoomSceneID:: db
-wVermilionCitySceneID:: db
-wVermilionPortSceneID:: db
-wVictoryRoad2FSceneID:: db
-wVioletGymSceneID:: db
-wWillsRoomSceneID:: db
-wWiseTriosRoomSceneID:: db
-wYellowForestSceneID:: db
+; map scene bytes (generated)
+INCLUDE "ram/map_scenes.asm"
 
 ; fight counts
-wJackFightCount::    db
-wBeverlyFightCount:: db ; unused
-wHueyFightCount::    db
-wGavenFightCount::   db
-wBethFightCount::    db
-wJoseFightCount::    db
-wReenaFightCount::   db
-wJoeyFightCount::    db
-wWadeFightCount::    db
-wRalphFightCount::   db
-wLizFightCount::     db
-wAnthonyFightCount:: db
-wToddFightCount::    db
-wGinaFightCount::    db
-wIrwinFightCount::   db ; unused
-wArnieFightCount::   db
-wAlanFightCount::    db
-wDanaFightCount::    db
-wChadFightCount::    db
-wDerekFightCount::   db ; unused
-wTullyFightCount::   db
-wBrentFightCount::   db
-wTiffanyFightCount:: db
-wVanceFightCount::   db
-wWiltonFightCount::  db
-wKenjiFightCount::   db ; unused
-wParryFightCount::   db
-wErinFightCount::    db
 
 wEventFlags:: flag_array NUM_EVENTS
 
@@ -1329,10 +1196,10 @@ wEmotePal:: db
 wOvercastRandomDay:: db
 wOvercastCurIntensity:: db
 wOvercastRandomMaps::
-	overcast_random_map Johto1
-	overcast_random_map Johto2
-	overcast_random_map Kanto1
-	overcast_random_map Kanto2
+	overcast_random_map 1
+	overcast_random_map 2
+	overcast_random_map 3
+	overcast_random_map 4
 
 wNeededMonPalLight:: db ; for SPRITE_MON_ICON two-nybble palettes, stores the light color palette index
 wNeededPalType:: db ; 0 = normal palette, non-zero = mon two-nybble palette
@@ -1366,9 +1233,7 @@ wGeniusWingAmount:: dw
 wCleverWingAmount:: dw
 	assert_table_length NUM_WINGS
 
-wCelebiEvent:: db
 
-wDailyTrainerHouseOpponent:: db
 
 wOWState:: dw
 
@@ -1402,7 +1267,6 @@ wDecoBigDoll:: db
 
 ; Items bought from Mom
 wWhichMomItem:: db
-wWhichMomItemSet:: db
 wMomItemTriggerBalance:: ds 3
 
 wDailyResetTimer:: dw
@@ -1412,12 +1276,15 @@ wDailyFlags3:: db
 wDailyFlags4:: db
 wWeeklyFlags:: db
 wWeeklyFlags2:: db
-wSwarmFlags:: db
 wTimerEventStartDay:: db
 
 wFruitTreeFlags:: flag_array NUM_FRUIT_TREES
 
-	ds 19 ; unused
+; Yellow: the rival's Eevee evolution (1 Jolteon, 2 Flareon, 3 Vaporeon),
+; set by Route 22 / Cerulean; rival trainer IDs are base + this value
+wRivalStarter:: db
+
+	ds 18 ; unused
 
 wHiddenGrottoContents::
 ; dbw content type, content id
@@ -1426,28 +1293,16 @@ wHiddenGrottoContents::
 wLastMapYCoord:: db ; current y coordinate relative to top-left corner of the previous map
 wLastMapXCoord:: db ; current x coordinate relative to top-left corner of previous map
 
-wCurHiddenGrotto:: db
 
-wLuckyNumberDayBuffer:: dw
-wSpecialPhoneCallID:: db
-wBugContestStartTime:: ds 4 ; day, hour, min, sec
 
 wLastPocket:: db
 
-wBuenasPassword:: db
 wBlueCardBalance:: db
 
-wBugContestOfficerPrize:: db
 
 wInPokegear:: db
 wWalkingOnBridge:: db
 
-wDailyRematchFlags:: ds 4
-wDailyPhoneItemFlags:: ds 4
-wDailyPhoneTimeOfDayFlags:: ds 4
-wKenjiBreakTimer:: dw ; Kenji
-wYanmaMapGroup:: db
-wYanmaMapNumber:: db
 
 wVermilionGymTrashCan1:: db
 wVermilionGymTrashCan2:: db
@@ -1458,7 +1313,6 @@ wBattlePointsEnd::
 wStepCount:: db
 wPoisonStepCount:: db
 
-wPhoneList:: flag_array NUM_PHONE_CONTACTS
 wPhoneListEnd::
 
 	ds 1 ; unused
@@ -1467,15 +1321,11 @@ wParkBallsRemaining::
 wSafariBallsRemaining:: db
 wSafariTimeRemaining:: dw
 
-wLuckyNumberShowFlag:: dw
-wLuckyIDNumber:: dw
 
 wRepelEffect:: db ; If a Repel is in use, it contains the nr of steps it's still active
 wRepelType:: db
 
-wBikeStep:: dw
 
-wKurtApricornQuantity:: db
 
 wPlayerDataEnd::
 
@@ -1543,7 +1393,6 @@ wPokedexSeen:: flag_array NUM_UNIQUE_POKEMON
 wEndPokedexSeen::
 wEndPokedexFlags::
 
-wUnlockedUnowns:: db
 
 	ds 2 ; unused
 
@@ -1582,16 +1431,9 @@ wLevelUpMonOT:: ds PLAYER_NAME_LENGTH
 wLevelUpMonExtra:: ds 3
 wLevelUpMon:: breed_struct wLevelUpMon
 
-wBugContestBackupPartyCount:: db
 wContestMon:: party_struct wContestMon
 
-wDunsparceMapGroup:: db
-wDunsparceMapNumber:: db
-wFishingSwarmFlag:: db
 
-wRoamMon1:: roam_struct wRoamMon1
-wRoamMon2:: roam_struct wRoamMon2
-wRoamMon3:: roam_struct wRoamMon3
 
 	ds 4 ; previously used
 
@@ -1747,16 +1589,6 @@ wDexAreaHighlight:: db
 wDexAreaHighlightY:: db
 wDexAreaHighlightX:: db
 
-wDexAreaValidGroups::
-UNION
-wDexAreaValidFishGroups:: ds NUM_FISHGROUPS
-NEXTU
-wDexAreaValidTreeGroups:: ds NUM_TREEMON_SETS
-ENDU
-wDexAreaValidGroupsEnd::
-
-	assert HIGH(wDexAreaValidGroupsEnd) == HIGH(wDexAreaValidGroups)
-
 ; The last location type the player cycled to explicitly.
 ; The game will try to prefer this when changing region/mon/form. Updates when:
 ; * the player presses A, cycling to a different location type
@@ -1770,7 +1602,7 @@ wDexAreaLastMode:: db
 
 	; Used to align wDexAreaMons. Feel free to add more data here, just don't
 	; let wDexAreaMons be misaligned (an assert will tell you if you do).
-	ds 3
+	ds 19
 
 ALIGN 8
 wDexAreaMons::
@@ -1784,6 +1616,19 @@ endr
 wDexAreaMonsTerminator:: db
 wDexAreaMonsEnd::
 
+; after the page-aligned wDexAreaMons so the 40 fish groups stay in one page
+wDexAreaValidGroups::
+UNION
+wDexAreaValidFishGroups:: ds NUM_FISHGROUPS
+	ds 16 ; was PC's Johto fish groups (keeps the alignment below)
+NEXTU
+wDexAreaValidTreeGroups:: ds NUM_TREEMON_SETS
+ENDU
+wDexAreaValidGroupsEnd::
+
+	assert HIGH(wDexAreaValidGroupsEnd) == HIGH(wDexAreaValidGroups)
+
+
 ; Bitflag array of regions with locations for each area type
 wDexAreaRegionLocations:: ds NUM_DEXAREAS
 
@@ -1794,7 +1639,7 @@ wDexAreaModeCopy:: db ; written to from hPokedexAreaMode on screen reload
 
 	; Used to align wDexAreaMons2. Feel free to add more data here, just don't
 	; let wDexAreaMons2 be misaligned (an assert will tell you if you do).
-	ds 43
+	ds 3
 
 ALIGN 8
 wDexAreaMons2:: ds (wDexAreaMonsEnd - wDexAreaMons)
@@ -1902,13 +1747,6 @@ wOBPals2:: ds 8 palettes
 wLYOverrides:: ds SCREEN_HEIGHT_PX
 wLYOverridesEnd::
 
-wMagnetTrain::
-wMagnetTrainDirection:: db
-wMagnetTrainInitPosition:: db
-wMagnetTrainHoldPosition:: db
-wMagnetTrainFinalPosition:: db
-wMagnetTrainPlayerSpriteInitX:: db
-
 wColorVaryDVs:: ds 3
 wColorVarySpecies:: db
 wColorVaryForm:: db
@@ -1924,7 +1762,7 @@ wPalGlowRedAdjustment:: db
 wPalGlowGreenAdjustment:: db
 wPalGlowBlueAdjustment:: db
 
-	ds 94 ; unused
+	ds 99 ; unused
 
 	align 8
 wLYOverridesBackup:: ds SCREEN_HEIGHT_PX

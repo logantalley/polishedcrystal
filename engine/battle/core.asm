@@ -53,6 +53,9 @@ DoBattle:
 
 .player_2
 	call LoadTileMapToTempTileMap
+	ld a, [wBattleType]
+	cp BATTLETYPE_TUTORIAL
+	jr z, .found_mon ; Yellow's Oak catches Pikachu before you have a Pokémon
 	call CheckPlayerPartyForFitPkmn
 	ld a, d
 	and a
@@ -819,13 +822,8 @@ ResolveFaints:
 	; In-game draws count as losses. Sorry.
 	ld a, [wLinkMode]
 	and a
-	jr nz, .draw2
-
-	ld a, [wInBattleTowerBattle]
-	and a
 	jr z, .lost
 
-.draw2
 	ld a, [wWhichMonFaintedFirst]
 	dec a
 	jr z, .lost
@@ -1374,9 +1372,6 @@ endr
 	ld [wEnemyHPAtTimeOfPlayerSwitch + 1], a
 
 	ld a, [wLinkMode]
-	and a
-	jr nz, .enemy_extras_done
-	ld a, [wInBattleTowerBattle]
 	and a
 	jr nz, .enemy_extras_done
 
@@ -2291,24 +2286,6 @@ WinTrainerBattle:
 	ld c, 40
 	call DelayFrames
 
-	ld a, [wInBattleTowerBattle]
-	and a
-	jr z, .not_battle_tower
-
-	call EmptyBattleTextbox
-	ld c, $3
-	farcall BattleTowerText
-	call WaitPressAorB_BlinkCursor
-	ld hl, wPayDayMoney
-	ld a, [hli]
-	or [hl]
-	inc hl
-	or [hl]
-	ret nz
-	call ClearTileMap
-	jmp ClearBGPalettes
-
-.not_battle_tower
 	ld a, [wBattleType]
 	cp BATTLETYPE_CANLOSE
 	jr nz, .skip_heal
@@ -2321,26 +2298,7 @@ WinTrainerBattle:
 	ld a, [wAmuletCoin]
 	and a
 	call nz, .DoubleReward
-	call .CheckMaxedOutMomMoney
-	push af
-	lb bc, 0, $4
-	jr nc, .loop
-	ld a, [wMomSavingMoney]
-	and $7
-	cp $3
-	ld b, a
-	jr nz, .loop
-	inc b
-
-.loop
-	ld a, b
-	and a
-	jr z, .loop2
-	call .SendMoneyToMom
-	dec c
-	dec b
-	jr .loop
-
+	ld c, $4
 .loop2
 	ld a, c
 	and a
@@ -2352,33 +2310,8 @@ WinTrainerBattle:
 .done
 	call .DoubleReward
 	call .DoubleReward
-	pop af
-	jr nc, .KeepItAll
-	ld a, [wMomSavingMoney]
-	and MOM_SAVING_MONEY_MASK
-	jr z, .KeepItAll
-	ld hl, SentToMomTexts
-	dec a
-	ld c, a
-	ld b, 0
-	add hl, bc
-	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	jmp StdBattleTextbox
-
-.KeepItAll:
 	ld hl, GotMoneyForWinningText
 	jmp StdBattleTextbox
-
-.SendMoneyToMom:
-	push bc
-	ld hl, wBattleReward + 2
-	ld de, wMomsMoney + 2
-	call AddBattleMoneyToAccount
-	pop bc
-	ret
 
 .AddMoneyToWallet:
 	push bc
@@ -2401,22 +2334,6 @@ WinTrainerBattle:
 	ld [hli], a
 	ld [hl], a
 	ret
-
-.CheckMaxedOutMomMoney:
-	ld hl, wMomsMoney + 2
-	ld a, [hld]
-	cp LOW(9999999)
-	ld a, [hld]
-	sbc LOW(9999999 / $100)
-	ld a, [hl]
-	sbc LOW(9999999 / $10000)
-	ret
-
-SentToMomTexts:
-	farbank BattleText
-	fardw SentSomeToMomText
-	fardw SentHalfToMomText
-	fardw SentAllToMomText
 
 AddBattleMoneyToAccount:
 	ld c, $3
@@ -2488,15 +2405,8 @@ PlayVictoryMusic:
 ; These functions check if the current opponent is a gym leader or one of a
 ; few other special trainers.
 
-; Note: KantoGymLeaders is a subset of JohtoGymLeaders. If you wish to
-; differentiate between the two, call IsKantoGymLeader first.
-
-IsKantoGymLeader:
-	ld hl, KantoGymLeaders
-	jr IsBossTrainerCommon
-
-IsJohtoGymLeader:
-	ld hl, JohtoGymLeaders
+IsGymLeader:
+	ld hl, GymLeaders
 	jr IsBossTrainerCommon
 
 IsBossTrainer:
@@ -2625,14 +2535,10 @@ LostBattle:
 	ld a, 1
 	ld [wBattleEnded], a
 
-	ld a, [wInBattleTowerBattle]
-	and a
-	jr nz, .battle_tower
-
 	ld hl, wLossTextPointer
 	ld a, [hli]
 	ld h, [hl]
-	and h
+	or h ; yellow: was `and h`, which skipped pointers like $7d82
 	jr z, .no_loss_text
 
 	; wild battles have no loss text
@@ -2657,23 +2563,6 @@ LostBattle:
 	cp BATTLETYPE_CANLOSE
 	ret z
 	jr .no_loss_text
-
-.battle_tower
-; Remove the enemy from the screen.
-	hlcoord 0, 0
-	lb bc, 8, 21
-	call ClearBox
-	call BattleWinSlideInEnemyTrainerFrontpic
-
-	ld c, 40
-	call DelayFrames
-
-	call EmptyBattleTextbox
-	ld c, 2
-	farcall BattleTowerText
-	call WaitPressAorB_BlinkCursor
-	call ClearTileMap
-	jmp ClearBGPalettes
 
 .no_loss_text
 	ld a, [wLinkMode]
@@ -2862,7 +2751,7 @@ FinalPkmnMusicAndAnimation:
 	; ...play the final Pokémon music...
 	ld a, COND_FINAL_MON
 	call SetVariableBattleMusicCondition
-	call IsJohtoGymLeader
+	call IsGymLeader
 	jr nc, .no_music
 	push de
 	ld e, MUSIC_NONE
@@ -4432,9 +4321,6 @@ BattleMenu_SafariBall:
 	and a
 	jr nz, .ItemsCantBeUsed
 
-	ld a, [wInBattleTowerBattle]
-	and a
-	jr nz, .ItemsCantBeUsed
 
 	call LoadStandardMenuHeader
 
@@ -4457,7 +4343,8 @@ BattleMenu_SafariBall:
 	ld a, POKE_BALL
 	ld [wCurItem], a
 	call DoItemEffect
-	jr .UseItem
+	; the tutorial ends after one ball, caught or not (Yellow's old man misses)
+	jmp .run
 
 .safari
 	ld a, SAFARI_BALL
@@ -6061,41 +5948,6 @@ endc
 	xor a
 	ld [hli], a
 
-	; Set roam mon HP
-	ld a, [wBattleType]
-	cp BATTLETYPE_ROAMING
-	jr nz, .Moves
-
-	; Grab HP
-	call GetRoamMonHP
-	ld a, [hl]
-	; Check if it's been initialized again
-	and a
-	jr z, .InitRoamHP
-	; Update from the struct if it has
-	ld a, [hl]
-	ld [wOTPartyMon1HP + 1], a
-	call GetRoamMonStatus
-	ld a, [hl]
-	ld hl, wOTPartyMon1Status
-	ld [hli], a
-	jr .Moves
-
-.InitRoamHP:
-	; HP only uses the lo byte in the RoamMon struct since
-	; Raikou/Entei/Suicune will have < 256 hp at level 40
-	ld a, [wOTPartyMon1HP + 1]
-	ld [hl], a
-	call GetRoamMonStatus
-	xor a
-	ld [hl], a
-	call GetRoamMonDVs
-	ld d, h
-	ld e, l
-	ld hl, wOTPartyMon1DVs
-	ld bc, 5
-	rst CopyBytes
-
 .Moves:
 	farcall CheckUniqueWildMove
 
@@ -6247,23 +6099,6 @@ CheckValidMagikarpLength:
 	jr nc, .redo
 
 .CheckMagikarpArea:
-	ld a, [wMapGroup]
-	cp GROUP_LAKE_OF_RAGE
-	jr nz, .okay
-	ld a, [wMapNumber]
-	cp MAP_LAKE_OF_RAGE
-	jr nz, .okay
-.LakeOfRageMagikarp
-; 40% chance of not flooring
-	ld a, 5
-	call RandomRange
-	cp 2
-	jr c, .okay
-; Try again if length < 1024 mm (i.e. if HIGH(length) < 3 feet)
-	ld a, [wMagikarpLengthMmHi]
-	cp HIGH(1024)
-	jr c, .redo
-
 .okay:
 	and a
 	ret
@@ -6494,9 +6329,6 @@ GiveExperiencePoints:
 	and a
 	ret nz
 
-	ld a, [wInBattleTowerBattle]
-	and a
-	ret nz
 
 	xor a
 	ld [wCurPartyMon], a
@@ -7948,10 +7780,14 @@ StartBattle:
 ; This check prevents you from entering a battle without any Pokemon.
 ; Those using walk-through-walls to bypass getting a Pokemon experience
 ; the effects of this check.
+	ld a, [wBattleType]
+	cp BATTLETYPE_TUTORIAL
+	jr z, .ok ; Yellow's Oak catches Pikachu before you have a Pokémon
 	ld a, [wPartyCount]
 	and a
 	ret z
 
+.ok
 	ld a, [wTimeOfDayPal]
 	push af
 	farcall ClearWeather
@@ -8139,7 +7975,6 @@ InitEnemy:
 ExitBattle:
 	call PostBattleTasks
 	call .HandleEndOfBattle
-	call BattleEnd_HandleRoamMons
 	xor a
 	ld [wLowHealthAlarm], a
 	ld [wBattleMode], a
@@ -8214,11 +8049,7 @@ CheckPayDay:
 	call AddBattleMoneyToAccount
 	ld hl, BattleText_PlayerPickedUpPayDayMoney
 	call StdBattleTextbox
-	ld a, [wInBattleTowerBattle]
-	and a
-	ret z
-	call ClearTileMap
-	jmp ClearBGPalettes
+	ret
 
 ShowLinkBattleParticipantsAfterEnd:
 	ld a, [wCurOTMon]
@@ -8421,78 +8252,6 @@ ReadAndPrintLinkBattleRecord:
 .Total:
 	text "Total  Win Lose Draw"
 	done
-
-BattleEnd_HandleRoamMons:
-	ld a, [wBattleType]
-	cp BATTLETYPE_ROAMING
-	jr nz, .not_roaming
-	ld a, [wBattleResult]
-	and $f
-	jr z, .caught_or_defeated_roam_mon
-	call GetRoamMonHP
-	ld a, [wEnemyMonHP + 1]
-	ld [hl], a
-
-	; copy status, but preserve bad poison as regular poison
-	call GetRoamMonStatus
-	ld a, [wEnemyMonStatus]
-	res TOX, a
-	ld [hl], a
-	jr .update_roam_mons
-
-.caught_or_defeated_roam_mon
-	call GetRoamMonHP
-	ld [hl], $0
-	ld a, wRoamMon1MapGroup - wRoamMon1
-	call DoGetRoamMonData
-	ld [hl], $ff
-	ld a, wRoamMon1MapNumber - wRoamMon1
-	call DoGetRoamMonData
-	ld [hl], $ff
-	xor a ; ld a, wRoamMon1Species - wRoamMon1
-	call DoGetRoamMonData
-	ld [hl], $0
-	ret
-
-.not_roaming
-	call BattleRandom
-	and $f
-	ret nz
-
-.update_roam_mons
-	farjp UpdateRoamMons
-
-GetRoamMonHP:
-; output: hl = wRoamMon#HP
-	ld a, wRoamMon1HP - wRoamMon1
-	jr DoGetRoamMonData
-
-GetRoamMonStatus:
-; output: hl = wRoamMon#Status
-	ld a, wRoamMon1Status - wRoamMon1
-	jr DoGetRoamMonData
-
-GetRoamMonDVs:
-	ld a, wRoamMon1DVs - wRoamMon1
-	; fallthrough
-
-DoGetRoamMonData:
-; output: hl = wRoamMon# + a
-	push de
-	ld d, 0
-	ld e, a
-	ld a, [wTempEnemyMonSpecies]
-	ld hl, wRoamMon1Species
-	cp [hl]
-	jr z, .get_data
-	ld hl, wRoamMon2Species
-	cp [hl]
-	jr z, .get_data
-	ld hl, wRoamMon3Species
-.get_data
-	add hl, de
-	pop de
-	ret
 
 AddLastBattleToLinkRecord:
 	ld hl, wOTPlayerID
@@ -8758,11 +8517,23 @@ GetTrainerBackpic:
 ; Load the player character's backpic (6x6) into VRAM starting from vTiles2 tile $31.
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
-	jr z, .Lyra
+	jr z, .tutorial
 	farjp GetPlayerBackpic
 
-.Lyra:
+.tutorial
+	ld a, [wCatchTutorialTrainer]
+	and CATCHTUTORIAL_TRAINER_MASK
 	ld hl, LyraBackpic
+	assert CATCHTUTORIAL_LYRA == 0
+	jr z, .got_backpic
+	ld hl, OakBackpic
+	assert CATCHTUTORIAL_OAK == 1
+	dec a
+	jr z, .got_backpic
+	ld hl, OldManBackpic
+.got_backpic
+	assert BANK(LyraBackpic) == BANK(OakBackpic)
+	assert BANK(LyraBackpic) == BANK(OldManBackpic)
 	ld de, vTiles2 tile $31
 	lb bc, BANK("Trainer Backpics"), 6 * 6
 	jmp DecompressRequest2bpp
@@ -8911,34 +8682,7 @@ AutomaticBattleWeather:
 	ld a, [wLinkMode]
 	and a
 	ret nz
-	ld a, [wInBattleTowerBattle]
-	and a
-	ret nz
 
-	ld a, [wMapGroup]
-	cp GROUP_SNOWTOP_MOUNTAIN_INSIDE ; aka GROUP_RUGGED_ROAD_SOUTH
-	jr nz, .not_rugged_road_or_snowtop_mountain
-	ld a, [wMapNumber]
-	; Automatic sandstorm on Rugged Road
-	cp MAP_RUGGED_ROAD_SOUTH
-	lb de, WEATHER_SANDSTORM, SANDSTORM
-	ld hl, SandstormBrewedText
-	jr z, .got_weather
-	; Automatic hail on Snowtop Mountain
-	cp MAP_SNOWTOP_MOUNTAIN_INSIDE
-	jr .maybe_hail
-.not_rugged_road_or_snowtop_mountain
-	; Automatic hail on Mt. Silver peak
-	ld a, [wMapGroup]
-	cp GROUP_SILVER_CAVE_ROOM_3
-	jr nz, .not_mt_silver_peak
-	ld a, [wMapNumber]
-	cp MAP_SILVER_CAVE_ROOM_3
-.maybe_hail
-	lb de, WEATHER_HAIL, HAIL
-	ld hl, HailStartedText
-	jr z, .got_weather
-.not_mt_silver_peak
 	; Automatic rain when raining
 	; first check if its overcast conditions
 	farcall GetOvercastIndex
@@ -8978,9 +8722,8 @@ CustomTrainerActions:
 	ret
 
 .maybe_giovanni_armored_mewtwo
-	ld a, [wOtherTrainerID]
-	cp GIOVANNI1
-	ret nz
+	; PC's armored Mewtwo (GIOVANNI1) has no Yellow counterpart
+	ret
 	call SetEnemyTurn
 	ld de, ANIM_SHARPEN
 	call PlayBattleAnimDE

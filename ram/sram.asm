@@ -6,8 +6,7 @@ sWritingBackup:: db ; 1 if we're saving, anything else if not.
 
 sRTCStatusFlags:: ds 8
 
-sLuckyNumberDay:: db
-sLuckyIDNumber:: dw
+	ds 3 ; unused (was the lucky number)
 
 
 SECTION "Save", SRAM
@@ -24,7 +23,7 @@ sGameDataEnd::
 
 sOptions3:: db
 
-	ds 392 ; unused
+	ds $ad0c - $a007 - (@ - sCheckValue1) ; unused (pads sChecksum to $ad0d)
 
 sSRAMAccessCount:: db
 
@@ -53,7 +52,7 @@ sBackupGameDataEnd::
 
 sBackupOptions3:: db
 
-	ds 393 ; unused
+	ds $bf0d - $b200 - (@ - sBackupOptions) ; unused (pads sBackupChecksum to $bf0d)
 
 sBackupChecksum:: dw
 	assert sBackupChecksum == $bf0d, "Backup checksum has shifted."
@@ -109,30 +108,6 @@ sMailboxBackup::
 for n, 1, MAILBOX_CAPACITY + 1
 sMailbox{d:n}Backup:: mailmsg sMailbox{d:n}Backup
 endr
-
-
-SECTION "SRAM Battle Tower", SRAM
-
-; Battle Tower data must be in SRAM because you can reset between battles
-sBattleTowerChallengeState:: db ; current challenge progress status
-
-sBattleTower::
-sBT_CurTrainerAndSwap:: db
-
-; Battle Tower trainers are saved here, so nobody appears more than once
-sBTTrainers:: ds BATTLETOWER_STREAK_LENGTH
-
-UNION
-sBT_PartySelections:: ds PARTY_LENGTH
-NEXTU
-sBT_MonParty:: ds BATTLETOWER_PARTYDATA_SIZE
-ENDU
-
-; Repeat prevention
-sBT_OTMonParties::
-sBT_OTMonParty1:: ds BATTLETOWER_PARTYDATA_SIZE ; oldest
-sBT_OTMonParty2:: ds BATTLETOWER_PARTYDATA_SIZE ; trainer before prev
-sBT_OTMonParty3:: ds BATTLETOWER_PARTYDATA_SIZE ; previous trainer
 
 
 SECTION "Box metadata", SRAM

@@ -168,15 +168,6 @@ SaveGameData::
 	call SavePlayerData
 	call SavePokemonData
 
-	; This function is never called mid-Battle Tower (only in the beginning).
-	; So this is always a safe action, and gets rid of potential old BT state
-	; from a previous save. Done before checksum generation in case user resets
-	; mid-save.
-	ld a, BANK(sBattleTowerChallengeState)
-	call GetSRAMBank
-	xor a
-	ld [sBattleTowerChallengeState], a
-
 	; At this point, there is no longer any harm in setting this. We can't set
 	; it earlier, because it might confuse the load routine into using bad
 	; box/mail data, and we can't set it later because we need to set it
@@ -242,7 +233,6 @@ HallOfFame_InitSaveIfNeeded:
 ErasePreviousSave:
 	call EraseHallOfFame
 	call EraseLinkBattleStats
-	call EraseBattleTowerStatus
 	ld a, $1
 	ld [wSavedAtLeastOnce], a
 	ret
@@ -263,13 +253,6 @@ EraseHallOfFame:
 	ld bc, sHallOfFameEnd - sHallOfFame
 	xor a
 	rst ByteFill
-	jmp CloseSRAM
-
-EraseBattleTowerStatus:
-	ld a, BANK(sBattleTowerChallengeState)
-	call GetSRAMBank
-	xor a
-	ld [sBattleTowerChallengeState], a
 	jmp CloseSRAM
 
 ValidateSave:

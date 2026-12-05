@@ -51,6 +51,9 @@ _FinishSelectedMonCheck:
 
 ChangeHappiness:
 ; Perform happiness action c on wCurPartyMon
+	push bc
+	farcall PikachuMoodFromHappinessEvent ; yellow: Pikachu's mood
+	pop bc
 
 	ld a, [wCurPartyMon]
 	ld hl, wPartyMon1IsEgg

@@ -28,24 +28,18 @@ BossTrainers:
 	db LARRY
 	db YELLOW
 	db WALKER
+	db BLUE_RIVAL2
+	db BLUE_CHAMPION
 	db LAWRENCE
 	db REI
-JohtoGymLeaders:
-	db FALKNER
-	db WHITNEY
-	db BUGSY
-	db MORTY
-	db CHUCK
-	db JASMINE
-	db PRYCE
-	db CLAIR
-KantoGymLeaders:
+GymLeaders:
+; Yellow's eight gym leaders
 	db BROCK
 	db MISTY
 	db LT_SURGE
 	db ERIKA
-	db JANINE
+	db KOGA
 	db SABRINA
 	db BLAINE
-	db BLUE
+	db GIOVANNI
 	db -1

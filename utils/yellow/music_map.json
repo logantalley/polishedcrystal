@@ -1,0 +1,94 @@
+{
+ "_comment": "Yellow MUSIC_* -> PC MUSIC_*. Owner: importer. 'todo' marks Yellow tracks PC lacks (placeholder used); wave 4 imports those tracks. 'maps' overrides the track for single maps (Yellow map const -> PC music). Tracks in music_additions.json (music agent) override these.",
+ "tracks": {
+  "MUSIC_PALLET_TOWN": {
+   "pc": "MUSIC_PALLET_TOWN"
+  },
+  "MUSIC_CITIES1": {
+   "pc": "MUSIC_VIRIDIAN_CITY"
+  },
+  "MUSIC_CITIES2": {
+   "pc": "MUSIC_CERULEAN_CITY_HGSS"
+  },
+  "MUSIC_LAVENDER": {
+   "pc": "MUSIC_LAVENDER_TOWN_RBY"
+  },
+  "MUSIC_VERMILION": {
+   "pc": "MUSIC_VERMILION_CITY"
+  },
+  "MUSIC_CELADON": {
+   "pc": "MUSIC_CELADON_CITY"
+  },
+  "MUSIC_CINNABAR": {
+   "pc": "MUSIC_CINNABAR_ISLAND_HGSS"
+  },
+  "MUSIC_INDIGO_PLATEAU": {
+   "pc": "MUSIC_INDIGO_PLATEAU_RBY"
+  },
+  "MUSIC_ROUTES1": {
+   "pc": "MUSIC_ROUTE_1"
+  },
+  "MUSIC_ROUTES2": {
+   "pc": "MUSIC_NUGGET_BRIDGE_HGSS"
+  },
+  "MUSIC_ROUTES3": {
+   "pc": "MUSIC_ROUTE_3"
+  },
+  "MUSIC_ROUTES4": {
+   "pc": "MUSIC_ROUTE_12"
+  },
+  "MUSIC_GYM": {
+   "pc": "MUSIC_GYM"
+  },
+  "MUSIC_POKECENTER": {
+   "pc": "MUSIC_POKEMON_CENTER"
+  },
+  "MUSIC_POKEMON_TOWER": {
+   "pc": "MUSIC_POKEMON_TOWER_RBY"
+  },
+  "MUSIC_CINNABAR_MANSION": {
+   "pc": "MUSIC_CINNABAR_MANSION_RBY"
+  },
+  "MUSIC_GAME_CORNER": {
+   "pc": "MUSIC_GAME_CORNER"
+  },
+  "MUSIC_DUNGEON1": {
+   "pc": "MUSIC_ROCKET_HIDEOUT",
+   "todo": "Yellow 'Rocket Hideout/Power Plant' track; GSC remix used"
+  },
+  "MUSIC_DUNGEON2": {
+   "pc": "MUSIC_VIRIDIAN_FOREST",
+   "todo": "Yellow forest/Seafoam track; PC Viridian Forest used"
+  },
+  "MUSIC_DUNGEON3": {
+   "pc": "MUSIC_MT_MOON",
+   "todo": "Yellow Mt. Moon/Rock Tunnel/Victory Road track; PC Mt. Moon used"
+  },
+  "MUSIC_OAKS_LAB": {
+   "pc": "MUSIC_PROF_OAK",
+   "todo": "Yellow-only Oak's Lab track missing in PC"
+  },
+  "MUSIC_SAFARI_ZONE": {
+   "pc": "MUSIC_ROUTE_210_DPPT",
+   "todo": "Yellow-only Safari Zone track missing in PC; PC's Safari Zone track used"
+  },
+  "MUSIC_SILPH_CO": {
+   "pc": "MUSIC_BLACK_CITY_BW",
+   "todo": "Yellow-only Silph Co. track missing; PC's Silph Co track used"
+  },
+  "MUSIC_SS_ANNE": {
+   "pc": "MUSIC_SS_AQUA",
+   "todo": "Yellow-only S.S. Anne track missing; S.S. Aqua (GSC remix) used"
+  }
+ },
+ "maps": {
+  "DIGLETTS_CAVE": "MUSIC_DIGLETTS_CAVE_RBY",
+  "CERULEAN_CAVE_1F": "MUSIC_CERULEAN_CAVE_RBY",
+  "CERULEAN_CAVE_2F": "MUSIC_CERULEAN_CAVE_RBY",
+  "CERULEAN_CAVE_B1F": "MUSIC_CERULEAN_CAVE_RBY",
+  "VICTORY_ROAD_1F": "MUSIC_VICTORY_ROAD",
+  "VICTORY_ROAD_2F": "MUSIC_VICTORY_ROAD",
+  "VICTORY_ROAD_3F": "MUSIC_VICTORY_ROAD",
+  "POWER_PLANT": "MUSIC_POWER_PLANT_XY"
+ }
+}

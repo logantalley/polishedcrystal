@@ -565,4 +565,52 @@ INCLUDE "audio/music/stadium/mewtwobattle.asm"
 SECTION "Song - m02/lugiassong", ROMX
 INCLUDE "audio/music/m02/lugiassong.asm"
 
+SECTION "Song - yellow/ssanne", ROMX
+INCLUDE "audio/music/yellow/ssanne.asm"
+
+SECTION "Song - yellow/meetrival", ROMX
+INCLUDE "audio/music/yellow/meetrival.asm"
+
+SECTION "Song - yellow/museumguy", ROMX
+INCLUDE "audio/music/yellow/museumguy.asm"
+
+SECTION "Song - yellow/safarizone", ROMX
+INCLUDE "audio/music/yellow/safarizone.asm"
+
+SECTION "Song - yellow/finalbattle", ROMX
+INCLUDE "audio/music/yellow/finalbattle.asm"
+
+SECTION "Song - yellow/titlescreen", ROMX
+INCLUDE "audio/music/yellow/titlescreen.asm"
+
+SECTION "Song - yellow/credits", ROMX
+INCLUDE "audio/music/yellow/credits.asm"
+
+SECTION "Song - yellow/oakslab", ROMX
+INCLUDE "audio/music/yellow/oakslab.asm"
+
+SECTION "Song - yellow/jigglypuffsong", ROMX
+INCLUDE "audio/music/yellow/jigglypuffsong.asm"
+
+SECTION "Song - yellow/yellowintro", ROMX
+INCLUDE "audio/music/yellow/yellowintro.asm"
+
+SECTION "Song - yellow/dungeon3", ROMX
+INCLUDE "audio/music/yellow/dungeon3.asm"
+
+SECTION "Song - yellow/silphco", ROMX
+INCLUDE "audio/music/yellow/silphco.asm"
+
+SECTION "Song - yellow/meeteviltrainer", ROMX
+INCLUDE "audio/music/yellow/meeteviltrainer.asm"
+
+SECTION "Song - yellow/meetfemaletrainer", ROMX
+INCLUDE "audio/music/yellow/meetfemaletrainer.asm"
+
+SECTION "Song - yellow/meetmaletrainer", ROMX
+INCLUDE "audio/music/yellow/meetmaletrainer.asm"
+
+SECTION "Song - rby/lavendertown", ROMX
+INCLUDE "audio/music/rby/lavendertown.asm"
+
 ENDSECTION

@@ -2,232 +2,263 @@ ViridianCity_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, ViridianCityCutTreeCallback
 	callback MAPCALLBACK_NEWMAP, ViridianCityFlyPoint
 
 	def_warp_events
-	warp_event 30,  7, VIRIDIAN_GYM, 1
-	warp_event 21,  5, VIRIDIAN_NICKNAME_SPEECH_HOUSE, 1
-	warp_event 21, 15, TRAINER_HOUSE_1F, 1
-	warp_event 29, 19, VIRIDIAN_MART, 2
-	warp_event 23, 25, VIRIDIAN_POKECENTER_1F, 1
-	warp_event 20, 33, ROUTE_1_VIRIDIAN_GATE, 1
-	warp_event 21, 33, ROUTE_1_VIRIDIAN_GATE, 2
-	warp_event 21,  9, VIRIDIAN_SCHOOL_HOUSE, 1
+	warp_event 23, 25, VIRIDIAN_POKECENTER, 1
+	warp_event 29, 19, VIRIDIAN_MART, 1
+	warp_event 21, 15, VIRIDIAN_SCHOOL_HOUSE, 1
+	warp_event 21,  9, VIRIDIAN_NICKNAME_HOUSE, 1
+	warp_event 32,  7, VIRIDIAN_GYM, 1
 
 	def_coord_events
+	coord_event 19,  9, SCENE_VIRIDIANCITY_DEFAULT, ViridianCitySleepyOldManBlocksScript
+	coord_event 19,  9, SCENE_VIRIDIANCITY_AFTER_POKEDEX, ViridianCityOldManWaitingScript
+	coord_event 32,  8, SCENE_ALWAYS, ViridianCityGymDoorScript
 
 	def_bg_events
 	bg_event 17, 17, BGEVENT_JUMPTEXT, ViridianCitySignText
-	bg_event 31,  7, BGEVENT_JUMPTEXT, ViridianGymSignText
 	bg_event 19,  1, BGEVENT_JUMPTEXT, ViridianCityTrainerTips1Text
 	bg_event 21, 29, BGEVENT_JUMPTEXT, ViridianCityTrainerTips2Text
-	bg_event 24, 16, BGEVENT_JUMPTEXT, TrainerHouseSignText
+	bg_event 30, 19, BGEVENT_JUMPSTD, martsign
+	bg_event 24, 25, BGEVENT_JUMPSTD, pokecentersign
+	bg_event 27,  7, BGEVENT_JUMPTEXT, ViridianCityGymSignText
+	bg_event 14,  4, BGEVENT_ITEM + POTION, EVENT_VIRIDIAN_CITY_HIDDEN_POTION
 
 	def_object_events
-	object_event 18,  5, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityCoffeeGramps, -1
-	object_event 30,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianCityGrampsNearGym, EVENT_BLUE_IN_CINNABAR
-	object_event 33,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianCityGrampsNearGym, EVENT_VIRIDIAN_GYM_BLUE
-	object_event  6, 23, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityDreamEaterFisher, -1
-	object_event 17, 21, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WANDER, 3, 3, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityYoungsterText, -1
-	object_event 31, 23, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WANDER, 1, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityYoungster2Text, -1
-	cuttree_event 14,  4, EVENT_VIRIDIAN_CITY_CUT_TREE_1
-	cuttree_event  8, 22, EVENT_VIRIDIAN_CITY_CUT_TREE_2
+	object_event 13, 20, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityYoungster1Text, -1
+	object_event 30,  8, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityGambler1Script, -1
+	object_event 30, 25, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityYoungster2Script, -1
+	object_event 17,  9, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityGirlScript, -1
+	object_event 18,  9, SPRITE_GAMBLER_ASLEEP, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, ViridianCityOldManSleepyPrivatePropertyText, EVENT_TOGGLE_LYING_OLD_MAN
+	object_event  6, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityFisherScript, -1
+	object_event 17,  5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityOldManScript, EVENT_TOGGLE_OLD_MAN_1
+	object_event 18,  9, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityOldMan2Script, EVENT_TOGGLE_OLD_MAN_2
+	cuttree_event 14,  4, -1
+	cuttree_event  8, 22, -1
+
+	object_const_def
+	const VIRIDIANCITY_YOUNGSTER1
+	const VIRIDIANCITY_GAMBLER1
+	const VIRIDIANCITY_YOUNGSTER2
+	const VIRIDIANCITY_GIRL
+	const VIRIDIANCITY_OLD_MAN_SLEEPY
+	const VIRIDIANCITY_FISHER
+	const VIRIDIANCITY_OLD_MAN
+	const VIRIDIANCITY_OLD_MAN2
+	const VIRIDIANCITY_CUT_TREE1
+	const VIRIDIANCITY_CUT_TREE2
 
 ViridianCityFlyPoint:
 	setflag ENGINE_FLYPOINT_VIRIDIAN
 	endcallback
 
-ViridianCityCoffeeGramps:
+ViridianCitySleepyOldManBlocksScript:
+	showtext ViridianCityOldManSleepyPrivatePropertyText
+	applyonemovement PLAYER, step_down
+	end
+
+ViridianCityGymDoorScript:
+	checkevent EVENT_VIRIDIAN_GYM_OPEN
+	iftruefwd .done
+	; Yellow: the gym opens once you hold the other seven badges
+	readvar VAR_BADGES
+	ifgreater 6, .open
+	showtext ViridianCityGymLockedText
+	applyonemovement PLAYER, step_down
+.done
+	end
+
+.open
+	setevent EVENT_VIRIDIAN_GYM_OPEN
+	end
+
+ViridianCityOldManWaitingScript:
+	checkevent EVENT_COMPLETED_CATCH_TRAINING
+	iftruefwd .done
+	turnobject VIRIDIANCITY_OLD_MAN2, RIGHT
+	turnobject PLAYER, LEFT
+	sjumpfwd ViridianCityOldManInitialTrainingScript
+.done
+	end
+
+ViridianCityOldMan2Script:
+	faceplayer
+	checkevent EVENT_COMPLETED_CATCH_TRAINING
+	iftrue_jumptext ViridianCityOldManLosingMyTouchText
+ViridianCityOldManInitialTrainingScript:
+	showtext ViridianCityOldManHadMyCoffeeNowText
+	; the first time the Rattata breaks free (Yellow's EVENT_INITIAL_CATCH_TRAINING)
+	loadmem wCatchTutorialTrainer, CATCHTUTORIAL_OLD_MAN | 1 << CATCHTUTORIAL_BREAK_FREE_F
+	scall ViridianCityOldManCatchDemoScript
+	setevent EVENT_COMPLETED_CATCH_TRAINING
+	showtext ViridianCityOldManLosingMyTouchText
+	; Yellow moves the following Pikachu out of the way here
+	special PikachuFollowerHide
+	readvar VAR_XCOORD
+	ifequalfwd 19, .walk_down
+	applyonemovement VIRIDIANCITY_OLD_MAN2, step_right
+.walk_down
+	applymovement VIRIDIANCITY_OLD_MAN2, ViridianCityOldManLeavesMovement
+	disappear VIRIDIANCITY_OLD_MAN2
+	end
+
+ViridianCityOldManScript:
 	faceplayer
 	opentext
-	writetext ViridianCityCoffeeGrampsQuestionText
+	writetext ViridianCityOldManWantMeToShowYouAgainText
 	yesorno
-	iffalse_jumpopenedtext ViridianCityCoffeeGrampsDoubtedText
-	jumpthisopenedtext
+	iffalse_jumpopenedtext ViridianCityOldManNotGoodEnoughForYouText
+	writetext ViridianCityOldManWatchCloselyText
+	waitbutton
+	closetext
+	; this time he catches it
+	loadmem wCatchTutorialTrainer, CATCHTUTORIAL_OLD_MAN
+	scall ViridianCityOldManCatchDemoScript
+	setevent EVENT_COMPLETED_CATCH_TRAINING_AGAIN
+	jumptext ViridianCityOldManYouNeedToWeakenTheTargetText
 
-	text "Good, good. Yes, I"
-	line "was something out"
+; Yellow's BATTLE_TYPE_OLD_MAN demo: the old man's back pic throws a Poké Ball
+; at a wild Rattata (PC's catching tutorial battle; wCatchTutorialTrainer is set)
+ViridianCityOldManCatchDemoScript:
+	pause 15
+	loadwildmon RATTATA, 5
+	catchtutorial BATTLETYPE_TUTORIAL
+	special RestartMapMusic
+	end
 
-	para "of the ordinary,"
-	line "let me tell you!"
-	done
+ViridianCityOldManLeavesMovement:
+	step_down
+	step_down
+	step_down
+	step_down
+	step_down
+	step_down
+	step_end
 
-ViridianCityGrampsNearGym:
-	checkevent EVENT_BLUE_IN_CINNABAR
-	iftrue_jumptextfaceplayer ViridianCityGrampsNearGymBlueReturnedText
-	jumpthistextfaceplayer
+ViridianCityGambler1Script:
+	readvar VAR_BADGES
+	ifgreater 6, .returned
+	checkevent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
+	iftruefwd .returned
+	jumptextfaceplayer ViridianCityGambler1GymAlwaysClosedText
 
-	text "This Gym didn't"
-	line "have a Leader"
-	cont "until recently."
+.returned
+	jumptextfaceplayer ViridianCityGambler1GymLeaderReturnedText
 
-	para "A young man from"
-	line "Pallet became the"
-
-	para "Leader, but he's"
-	line "often away."
-	done
-
-ViridianCityDreamEaterFisher:
+ViridianCityYoungster2Script:
 	faceplayer
 	opentext
-	checkevent EVENT_LISTENED_TO_DREAM_EATER_INTRO
-	iftruefwd ViridianCityTutorDreamEaterScript
-	writetext ViridianCityDreamEaterFisherText
-	waitbutton
-	setevent EVENT_LISTENED_TO_DREAM_EATER_INTRO
-ViridianCityTutorDreamEaterScript:
-	writetext Text_ViridianCityTutorDreamEater
-	waitbutton
-	checkitem SILVER_LEAF
-	iffalsefwd .NoSilverLeaf
-	writetext Text_ViridianCityTutorQuestion
+	writetext ViridianCityYoungster2YouWantToKnowAboutText
 	yesorno
-	iffalsefwd .TutorRefused
-	setval DREAM_EATER
-	writetext ClearText
-	special Special_MoveTutor
-	ifequalfwd $0, .TeachMove
-.TutorRefused
-	jumpopenedtext Text_ViridianCityTutorRefused
+	iffalse_jumpopenedtext ViridianCityYoungster2OkThenText
+	jumpopenedtext ViridianCityYoungster2CaterpieAndWeedleDescriptionText
 
-.NoSilverLeaf
-	jumpthisopenedtext
+ViridianCityGirlScript:
+	checkevent EVENT_GOT_POKEDEX
+	iftrue_jumptextfaceplayer ViridianCityGirlWhenIGoShopText
+	jumptextfaceplayer ViridianCityGirlHasntHadHisCoffeeYetText
 
-	text "You don't have any"
-	line "Silver Leaves…"
+ViridianCityFisherScript:
+	faceplayer
+	checkevent EVENT_GOT_TM42
+	iftrue_jumptext ViridianCityFisherTM42ExplanationText
+	opentext
+	writetext ViridianCityFisherYouCanHaveThisText
+	; Yellow TM42 Dream Eater -> PC TM Shadow Ball (item_map.json)
+	verbosegivetmhm TM_SHADOW_BALL
+	setevent EVENT_GOT_TM42
+	jumpopenedtext ViridianCityFisherTM42ExplanationText
+
+ViridianCityYoungster1Text:
+	text "Those # BALLs"
+	line "at your waist!"
+	cont "You have #mon!"
+
+	para "It's great that"
+	line "you can carry and"
+	cont "use #mon any-"
+	cont "time, anywhere!"
 	done
 
-.TeachMove
-	takeitem SILVER_LEAF
-	jumpthisopenedtext
+ViridianCityGambler1GymAlwaysClosedText:
+	text "This #mon Gym"
+	line "is always closed."
 
-	text "Now your #mon"
-	line "knows how to use"
-	cont "Dream Eater…"
-
-	para "…Zzzzz…"
+	para "I wonder who the"
+	line "Leader is?"
 	done
 
-ViridianCityCoffeeGrampsQuestionText:
-	text "Hey, kid! I just"
-	line "had a double shot"
-
-	para "of espresso, and"
-	line "I am wired!"
-
-	para "I need to talk to"
-	line "someone, so you'll"
-	cont "have to do!"
-
-	para "I might not look"
-	line "like much now, but"
-
-	para "I was an expert at"
-	line "catching #mon."
-
-	para "Do you believe me?"
+ViridianCityYoungster2YouWantToKnowAboutText:
+	text "You want to know"
+	line "about the 2 kinds"
+	cont "of caterpillar"
+	cont "#mon?"
 	done
 
-
-ViridianCityCoffeeGrampsDoubtedText:
-	text "What? You little"
-	line "whelp!"
-
-	para "If I were just a"
-	line "bit younger, I'd"
-
-	para "show you a thing"
-	line "or two. Humph!"
+ViridianCityGirlHasntHadHisCoffeeYetText:
+	text "Oh Grandpa! Don't"
+	line "be so mean!"
+	cont "He hasn't had his"
+	cont "coffee yet."
 	done
 
+ViridianCityOldManSleepyPrivatePropertyText:
+	text "You can't go"
+	line "through here!"
 
-ViridianCityGrampsNearGymBlueReturnedText:
-	text "Are you going to"
-	line "battle the Leader?"
-
-	para "Good luck to you."
-	line "You'll need it."
+	para "This is private"
+	line "property!"
 	done
 
-ViridianCityDreamEaterFisherText:
+ViridianCityFisherYouCanHaveThisText:
 	text "Yawn!"
+	line "I must have dozed"
+	cont "off in the sun."
 
-	para "I must have dozed"
-	line "off in the sun."
-
-	para "…I had this dream"
+	para "I had this dream"
 	line "about a Drowzee"
+	cont "eating my dream."
+	cont "What's this?"
+	cont "Where did this TM"
+	cont "come from?"
 
-	para "eating my dream."
-	line "And…"
+	para "This is spooky!"
+	line "Here, you can"
+	cont "have this TM."
+	prompt
 
-	para "I learned how to"
-	line "eat dreams…"
-
-	para "Ooh, this is too"
-	line "spooky!"
-	cont "But now…"
+ViridianCityOldManWantMeToShowYouAgainText:
+	text "Hmm? You want me"
+	line "to show you how"
+	cont "to catch #mon"
+	cont "again?"
 	done
 
-Text_ViridianCityTutorDreamEater:
-	text "I can teach your"
-	line "#mon to eat"
-	cont "dreams."
+ViridianCityOldManHadMyCoffeeNowText:
+	text "Ahh, I've had my"
+	line "coffee now and I"
+	cont "feel great!"
 
-	para "I just want a"
-	line "Silver Leaf in"
-	cont "exchange."
-	done
+	para "Sure, you can go"
+	line "through!"
 
+	para "I'm sorry I was"
+	line "so rude to you!"
 
-Text_ViridianCityTutorQuestion:
-	text "Should I teach"
-	line "your #mon"
-	cont "Dream Eater?"
-	done
+	para "I see you're using"
+	line "a #Dex."
 
-Text_ViridianCityTutorRefused: ; text > text
-	text "OK…"
-	done
-
-
-ViridianCityYoungsterText:
-	text "I heard that there"
-	line "are many items on"
-
-	para "the ground in"
-	line "Viridian Forest."
-	done
-
-ViridianCityYoungster2Text:
-	text "The leader of Team"
-	line "Rocket was the Gym"
-
-	para "Leader here for a"
-	line "time, but one day"
-
-	para "three years ago"
-	line "he vanished."
-
-	para "He wasn't usually"
-	line "at the Gym anyway…"
+	para "I'll show you how"
+	line "to catch #mon"
+	cont "as my apology."
 	done
 
 ViridianCitySignText:
-	text "Viridian City"
-
-	para "The Eternally"
-	line "Green Paradise"
-	done
-
-ViridianGymSignText:
-	text "Viridian City"
-	line "#mon Gym"
-	cont "Leader: …"
-
-	para "The rest of the"
-	line "text is illegible…"
+	text "Viridian City "
+	line "The Eternally"
+	cont "Green Paradise"
 	done
 
 ViridianCityTrainerTips1Text:
@@ -245,20 +276,89 @@ ViridianCityTrainerTips1Text:
 ViridianCityTrainerTips2Text:
 	text "Trainer Tips"
 
-	para "The world is a"
-	line "big place!"
+	para "The battle moves"
+	line "of #mon are"
+	cont "limited by their"
+	cont "Power POINTs, PP."
 
-	para "Don't just run or"
-	line "Fly everywhere--"
-	cont "look around you!"
-
-	para "You'll find new and"
-	line "exciting things!"
+	para "To replenish PP,"
+	line "rest your tired"
+	cont "#mon at a"
+	cont "#mon Center!"
 	done
 
-TrainerHouseSignText:
-	text "Trainer House"
-
-	para "The Club for Top"
-	line "Trainer Battles"
+ViridianCityGymSignText:
+	text "Viridian City"
+	line "#mon Gym"
 	done
+
+ViridianCityOldManYouNeedToWeakenTheTargetText:
+	text "First, you need"
+	line "to weaken the"
+	cont "target #mon."
+	done
+
+ViridianCityOldManLosingMyTouchText:
+	text "That didn't work!"
+	line "I must be losing"
+	cont "my touch."
+
+	para "I've run out of"
+	line "# BALLs too."
+
+	para "I have to get some"
+	line "at #mon Mart."
+	done
+
+ViridianCityGambler1GymLeaderReturnedText:
+	text "Viridian Gym's"
+	line "Leader returned!"
+	done
+
+ViridianCityYoungster2OkThenText:
+	text "Oh, OK then!"
+	done
+
+ViridianCityYoungster2CaterpieAndWeedleDescriptionText:
+	text "Caterpie has no"
+	line "poison, but"
+	cont "Weedle does."
+
+	para "Watch out for its"
+	line "Poison Sting!"
+	done
+
+ViridianCityGirlWhenIGoShopText:
+	text "When I go shop in"
+	line "Pewter City, I"
+	cont "have to take the"
+	cont "winding trail in"
+	cont "Viridian Forest."
+	done
+
+ViridianCityFisherTM42ExplanationText:
+	text "That TM contains"
+	line "Shadow Ball..."
+	cont "...Snore..."
+	done
+
+ViridianCityOldManWatchCloselyText:
+	text "Dandy! Watch what"
+	line "I do closely now!"
+	done
+
+ViridianCityOldManNotGoodEnoughForYouText:
+	text "Oh... I'm not good"
+	line "enough for you."
+	done
+
+ViridianCityGymLockedText:
+	text "The Gym's doors"
+	line "are locked..."
+	done
+
+ViridianCityCutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock 14,  4, $6f
+	changeblock  8, 22, $6f
+	endcallback

@@ -3,334 +3,216 @@ SaffronCity_MapScriptHeader:
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, SaffronCityFlyPoint
-	callback MAPCALLBACK_CMDQUEUE, SaffronCitySetUpPaletteSwap
 
 	def_warp_events
+	warp_event  7,  5, COPYCATS_HOUSE_1F, 1
 	warp_event 26,  3, FIGHTING_DOJO, 1
-	warp_event 32,  3, SAFFRON_GYM, 1
-	warp_event 27, 11, SAFFRON_MART, 2
-	warp_event  9, 29, SAFFRON_POKECENTER_1F, 1
+	warp_event 34,  3, SAFFRON_GYM, 1
+	warp_event 13, 11, SAFFRON_PIDGEY_HOUSE, 1
+	warp_event 25, 11, SAFFRON_MART, 1
+	warp_event 18, 21, SILPH_CO_1F, 1
+	warp_event  9, 29, SAFFRON_POKECENTER, 1
 	warp_event 29, 29, MR_PSYCHICS_HOUSE, 1
-	warp_event  6,  3, SAFFRON_TRAIN_STATION, 2
-	warp_event 19, 21, SILPH_CO_1F, 1
-	warp_event  9, 11, COPYCATS_HOUSE_1F, 1
-	warp_event 18,  1, ROUTE_5_SAFFRON_CITY_GATE, 3
-	warp_event  0, 18, ROUTE_7_SAFFRON_GATE, 3
-	warp_event  0, 19, ROUTE_7_SAFFRON_GATE, 4
-	warp_event 16, 35, ROUTE_6_SAFFRON_GATE, 1
-	warp_event 17, 35, ROUTE_6_SAFFRON_GATE, 2
-	warp_event 39, 18, ROUTE_8_SAFFRON_GATE, 1
-	warp_event 39, 19, ROUTE_8_SAFFRON_GATE, 2
-	warp_event 34, 11, POKEMON_TRAINER_FAN_CLUB, 1
-	warp_event  5, 29, SAFFRON_ORRE_SPEECH_HOUSE, 1
-	warp_event 13, 29, SAFFRON_BOOK_SPEECH_HOUSE, 1
-	warp_event 23, 29, SAFFRON_HITMONTOP_KID_HOUSE, 1
-	warp_event 13, 11, SAFFRON_RICH_SPEECH_HOUSE, 1
-	warp_event 20, 21, SILPH_CO_1F, 2
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 20,  5, BGEVENT_JUMPTEXT, SaffronCitySignText
-	bg_event 33,  3, BGEVENT_JUMPTEXT, SaffronGymSignText
-	bg_event 27,  3, BGEVENT_JUMPTEXT, FightingDojoSignText
-	bg_event 15, 21, BGEVENT_JUMPTEXT, SilphCoSignText
-	bg_event 27, 29, BGEVENT_JUMPTEXT, MrPsychicsHouseSignText
-	bg_event  8,  5, BGEVENT_JUMPTEXT, SaffronCityMagnetTrainStationSignText
-	bg_event 31, 11, BGEVENT_JUMPTEXT, PokemonTrainerFanClubSignText
-	bg_event  5, 21, BGEVENT_JUMPTEXT, SaffronTrainerTips1Text
-	bg_event 35, 25, BGEVENT_JUMPTEXT, SaffronTrainerTips2Text
+	bg_event 17,  5, BGEVENT_JUMPTEXT, SaffronCitySignText
+	bg_event 27,  5, BGEVENT_JUMPTEXT, SaffronCityFightingDojoSignText
+	bg_event 35,  5, BGEVENT_JUMPTEXT, SaffronCityGymSignText
+	bg_event 26, 11, BGEVENT_JUMPSTD, martsign
+	bg_event 39, 19, BGEVENT_JUMPTEXT, SaffronCityTrainerTips1Text
+	bg_event  5, 21, BGEVENT_JUMPTEXT, SaffronCityTrainerTips2Text
+	bg_event 15, 21, BGEVENT_JUMPTEXT, SaffronCitySilphCoSignText
+	bg_event 10, 29, BGEVENT_JUMPSTD, pokecentersign
+	bg_event 27, 29, BGEVENT_JUMPTEXT, SaffronCityMrPsychicsHouseSignText
+	bg_event  1, 19, BGEVENT_JUMPTEXT, SaffronCitySilphCoLatestProductSignText
 
 	def_object_events
-	object_event  7, 14, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronCityLass1Script, -1
-	object_event 18, 30, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, SaffronCityPokefanMScript, -1
-	object_event 32,  7, SPRITE_COOL_DUDE, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityCooltrainerMText, -1
-	object_event 19, 25, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_WANDER, 1, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityCooltrainerFText, -1
-	object_event 35, 14, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronCityFisherScript, -1
-	object_event 15, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityYoungster1Text, -1
-	object_event 32, 23, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_WANDER, 1, 1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityYoungster2Text, -1
-	object_event 14,  6, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityLass2Text, -1
-	object_event  3, 24, SPRITE_BLACK_BELT, SPRITEMOVEDATA_WALK_UP_DOWN, 4, 0, (1 << MORN) | (1 << EVE), 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityBlackBelt1Text, -1
-	object_event  4, 25, SPRITE_BLACK_BELT, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, (1 << DAY) | (1 << NITE), 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityBlackBelt2Text, -1
-	object_event 22,  8, SPRITE_PSYCHIC, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 4, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCitySuperNerdText, -1
-	object_event 22, 22, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 4, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityScientistText, -1
-	object_event 11, 22, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 4, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCitySilphEmployeeText, -1
+	object_event  7,  6, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityRocket1Text, EVENT_TOGGLE_SAFFRON_CITY_1
+	object_event 20,  8, SPRITE_ROCKET, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityRocket2Text, EVENT_TOGGLE_SAFFRON_CITY_2
+	object_event 34,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityRocket3Text, EVENT_TOGGLE_SAFFRON_CITY_3
+	object_event 13, 12, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityRocket4Text, EVENT_TOGGLE_SAFFRON_CITY_4
+	object_event 11, 25, SPRITE_ROCKET, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityRocket5Text, EVENT_TOGGLE_SAFFRON_CITY_5
+	object_event 32, 13, SPRITE_ROCKET, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityRocket6Text, EVENT_TOGGLE_SAFFRON_CITY_6
+	object_event 18, 30, SPRITE_ROCKET, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityRocket7Text, EVENT_TOGGLE_SAFFRON_CITY_7
+	object_event  8, 14, SPRITE_SCIENTIST, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityScientistText, EVENT_TOGGLE_SAFFRON_CITY_8
+	object_event 23, 23, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCitySilphWorkerMText, EVENT_TOGGLE_SAFFRON_CITY_9
+	object_event 17, 30, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCitySilphWorkerFText, EVENT_TOGGLE_SAFFRON_CITY_A
+	object_event 30, 12, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityGentlemanText, EVENT_TOGGLE_SAFFRON_CITY_B
+	pokemon_event 31, 12, PIDGEOT, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_RED, SaffronCityPidgeotText, EVENT_TOGGLE_SAFFRON_CITY_C
+	object_event 18,  8, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityRockerText, EVENT_TOGGLE_SAFFRON_CITY_D
+	object_event 18, 22, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaffronCityRocket8Text, EVENT_TOGGLE_SAFFRON_CITY_E
+
+	object_const_def
+	const SAFFRONCITY_ROCKET1
+	const SAFFRONCITY_ROCKET2
+	const SAFFRONCITY_ROCKET3
+	const SAFFRONCITY_ROCKET4
+	const SAFFRONCITY_ROCKET5
+	const SAFFRONCITY_ROCKET6
+	const SAFFRONCITY_ROCKET7
+	const SAFFRONCITY_SCIENTIST
+	const SAFFRONCITY_SILPH_WORKER_M
+	const SAFFRONCITY_SILPH_WORKER_F
+	const SAFFRONCITY_GENTLEMAN
+	const SAFFRONCITY_PIDGEOT
+	const SAFFRONCITY_ROCKER
+	const SAFFRONCITY_ROCKET8
 
 SaffronCityFlyPoint:
 	setflag ENGINE_FLYPOINT_SAFFRON
 	endcallback
 
-SaffronCitySetUpPaletteSwap:
-	usepaletteswap .PaletteSwap
-	endcallback
-
-.PaletteSwap:
-	paletteswap 0, 255, 20, 255, PAL_BG_WATER, PAL_BG_WATER, MrPsychicsHouseRoofPalettes
-	paletteswap 10, 29, 5, 18, PAL_BG_GREEN, PAL_BG_GREEN, SilphCoRoofPalettes
-	db -1 ; end
-
-SaffronCityLass1Script:
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue_jumptextfaceplayer SaffronCityLass1Text_ReturnedMachinePart
-	jumpthistextfaceplayer
-
-	text "A little girl who"
-	line "is an expert at"
-
-	para "mimicking people"
-	line "lives here."
-
-	para "She even mimics"
-	line "the people she's"
-
-	para "conversing with."
-	line "It's confusing."
+SaffronCityRocket1Text:
+	text "What do you want?"
+	line "Get lost!"
 	done
 
-SaffronCityPokefanMScript:
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue_jumptextfaceplayer SaffronCityPokefanMText_ReturnedMachinePart
-	jumpthistextfaceplayer
-
-	text "You came out from"
-	line "Johto?"
-
-	para "You can zip back"
-	line "home if the Magnet"
-	cont "Train's running."
+SaffronCityRocket2Text:
+	text "Boss said he'll"
+	line "take this town!"
 	done
 
-SaffronCityFisherScript:
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue_jumptextfaceplayer SaffronCityFisherText_ReturnedMachinePart
-	jumpthistextfaceplayer
-
-	text "Chew… Chew…"
-
-	para "I hear there's big"
-	line "trouble brewing at"
-	cont "the Power Plant."
-
-	para "Chew… Chew…"
+SaffronCityRocket3Text:
+	text "Get out of the"
+	line "way!"
 	done
 
-
-SaffronCityLass1Text_ReturnedMachinePart:
-	text "The Copycat girl"
-	line "looked unhappy."
-
-	para "She said she lost"
-	line "her favorite #"
-	cont "Doll--Clefairy."
+SaffronCityRocket4Text:
+	text "Saffron belongs"
+	line "to Team Rocket!"
 	done
 
-
-SaffronCityPokefanMText_ReturnedMachinePart:
-	text "You came out from"
-	line "Johto?"
-
-	para "You can zip back"
-	line "home by hopping on"
-	cont "the Magnet Train."
+SaffronCityRocket5Text:
+	text "Being evil makes"
+	line "me feel so alive!"
 	done
 
-SaffronCityCooltrainerMText:
-	text "I went to the Gym,"
-	line "raring for battles"
-	cont "against trainers…"
-
-	para "It turns out, I"
-	line "stumbled into the"
-
-	para "Fighting Dojo"
-	line "next door."
-
-	para "Boy, I was pretty"
-	line "embarrassed."
+SaffronCityRocket6Text:
+	text "Ow! Watch where"
+	line "you're walking!"
 	done
 
-SaffronCityCooltrainerFText:
-	text "This is Silph Co.,"
-	line "famous for #mon"
-	cont "merchandise."
-
-	para "In the past, Team"
-	line "Rocket wanted the"
-
-	para "company because of"
-	line "that."
-	done
-
-
-SaffronCityFisherText_ReturnedMachinePart:
-	text "Chew… Chew…"
-
-	para "I hear there was"
-	line "big trouble at the"
-	cont "Power Plant."
-
-	para "Chew… Chew…"
-	line "Haaah, I'm full!"
-	done
-
-SaffronCityYoungster1Text:
-	text "Going into an"
-	line "alley for the"
-
-	para "first time makes"
-	line "me sorta anxious."
-	done
-
-SaffronCityYoungster2Text:
-	text "There's a place"
-	line "called Trainer"
-
-	para "House in Viridian"
-	line "where trainers"
-
-	para "gather from all"
-	line "over the place."
-	done
-
-SaffronCityLass2Text:
-	text "Our city was"
-	line "featured on a"
-	cont "radio program."
-
-	para "It's nice to hear"
-	line "praise for your"
-
-	para "city, but it's a"
-	line "bit embarrassing"
-	cont "too."
-	done
-
-SaffronCityBlackBelt1Text:
-	text "Every morning when"
-	line "I wake up I run"
-
-	para "two laps around"
-	line "the city."
-
-	para "It's a great way"
-	line "to start the day!"
-	done
-
-SaffronCityBlackBelt2Text:
-	text "If I was an item,"
-	line "I'd be X Attack."
-
-	para "I'm just brimming"
-	line "with power, and"
-
-	para "the X makes it"
-	line "sound cool."
-	done
-
-SaffronCitySuperNerdText:
-	text "There was a time"
-	line "when Psychic-type"
-
-	para "#mon were be-"
-	line "lieved to be the"
-
-	para "strongest, and Bug"
-	line "types the weakest."
-
-	para "The irony is, Bug"
-	line "is super effective"
-	cont "against Psychic!"
+SaffronCityRocket7Text:
+	text "With Silph under"
+	line "control, we can"
+	cont "exploit #mon"
+	cont "around the world!"
 	done
 
 SaffronCityScientistText:
-	text "The original Silph"
-	line "Scope had some"
-	cont "bugs, so we've been"
-
-	para "working tirelessly"
-	line "on its successor--"
-	cont "the SilphScope2!"
+	text "You beat Team"
+	line "Rocket all alone?"
+	cont "That's amazing!"
 	done
 
-SaffronCitySilphEmployeeText:
-	text "Silph is named"
-	line "after a mythical"
-	cont "spirit of the air."
+SaffronCitySilphWorkerMText:
+	text "Yeah! Team Rocket"
+	line "is gone!"
+	cont "It's safe to go"
+	cont "out again!"
+	done
 
-	para "What that has to"
-	line "do with the com-"
+SaffronCitySilphWorkerFText:
+	text "People should be"
+	line "flocking back to"
+	cont "Saffron now."
+	done
 
-	para "pany's business,"
-	line "I have no idea."
+SaffronCityGentlemanText:
+	text "I flew here on my"
+	line "Pidgeot when I"
+	cont "read about Silph."
+
+	para "It's already over?"
+	line "I missed the"
+	cont "media action."
+	done
+
+SaffronCityPidgeotText:
+	text "Pidgeot: Bi bibii!"
+	done
+
+SaffronCityRockerText:
+	text "I saw Rocket"
+	line "Boss escaping"
+	cont "Silph's building."
+	done
+
+SaffronCityRocket8Text:
+	text "I'm a security"
+	line "guard."
+
+	para "Suspicious kids I"
+	line "don't allow in!"
 	done
 
 SaffronCitySignText:
 	text "Saffron City"
-
-	para "Shining, Golden"
-	line "Land of Commerce"
+	line "Shining, Golden"
+	cont "Land of Commerce"
 	done
 
-SaffronGymSignText:
+SaffronCityFightingDojoSignText:
+	text "Fighting Dojo"
+	done
+
+SaffronCityGymSignText:
 	text "Saffron City"
 	line "#mon Gym"
 	cont "Leader: Sabrina"
 
-	para "The Mistress of"
+	para "The Master of"
 	line "Psychic #mon!"
 	done
 
-FightingDojoSignText:
-	text "Everyone Welcome!"
-	line "Fighting Dojo"
+SaffronCityTrainerTips1Text:
+	text "Trainer Tips"
+
+	para "Full Heal cures"
+	line "all ailments like"
+	cont "sleep and burns."
+
+	para "It costs a bit"
+	line "more, but it's"
+	cont "more convenient."
 	done
 
-SilphCoSignText:
+SaffronCityTrainerTips2Text:
+	text "Trainer Tips"
+
+	para "New Great Ball"
+	line "offers improved"
+	cont "capture rates."
+
+	para "Try it on those"
+	line "hard-to-catch"
+	cont "#mon."
+	done
+
+SaffronCitySilphCoSignText:
 	text "Silph Co."
 	line "Office Building"
 	done
 
-MrPsychicsHouseSignText:
+SaffronCityMrPsychicsHouseSignText:
 	text "Mr.Psychic's"
 	line "House"
 	done
 
-SaffronCityMagnetTrainStationSignText:
-	text "Saffron City"
-	line "Magnet Train"
-	cont "Station"
+SaffronCitySilphCoLatestProductSignText:
+	text "Silph's latest"
+	line "product!"
+
+	para "Release to be"
+	line "determined..."
 	done
 
-PokemonTrainerFanClubSignText:
-	text "#mon Trainer"
-	line "Fan Club"
+SaffronCityRocket9Text:
+	text "..."
+	line "Snore..."
 
-	para "Many trainers have"
-	line "scribbled their"
-	cont "names here…"
-	done
-
-SaffronTrainerTips1Text:
-	text "Trainer Tips"
-
-	para "New SilphScope2"
-	line "identifies even"
-
-	para "the most well-"
-	line "disguised #mon!"
-	done
-
-SaffronTrainerTips2Text:
-	text "Trainer Tips"
-
-	para "Use Quick Balls"
-	line "early during a"
-	cont "battle. Later,"
-	cont "use Timer Balls."
-
-	para "They cost more"
-	line "than # Balls,"
-
-	para "but they're more"
-	line "convenient."
+	para "Hah! He's taking"
+	line "a snooze!"
 	done

@@ -5,6 +5,10 @@ on:
   pull_request:
     branches:
       - master
+  push:
+    branches:
+      - claude/yellow-crystal-port-proposals-x7es7q
+  workflow_dispatch:
   workflow_call:
 
 env:
@@ -127,43 +131,39 @@ jobs:
           mv polishedcrystal-faithful-debug-${{ env.PC_VERSION }}_vc.sym build/polishedcrystal-faithful-debug-dev-${{ env.SHORT_SHA }}_vc.sym
           make tidy
 
-      # UPLOAD ARTIFACTS – only if the repo is owned by Rangi42 (i.e., not a fork)
+      # UPLOAD ARTIFACTS
       - id: upload-polishedcrystal
-        if: ${{ github.repository_owner == 'Rangi42' }}
         name: "Upload polishedcrystal artifacts"
         uses: actions/upload-artifact@v7
         with:
           name: "polishedcrystal"
-          retention-days: 1
+          retention-days: 14
           path: |
             build/polishedcrystal-dev-${{ env.SHORT_SHA }}.*
 
       - id: upload-polishedcrystal-faithful
-        if: ${{ github.repository_owner == 'Rangi42' }}
         name: "Upload polishedcrystal-faithful artifacts"
         uses: actions/upload-artifact@v7
         with:
           name: "polishedcrystal-faithful"
-          retention-days: 1
+          retention-days: 14
           path: |
             build/polishedcrystal-faithful-dev-${{ env.SHORT_SHA }}.*
 
       - id: upload-polisheddebug
-        if: ${{ github.repository_owner == 'Rangi42' }}
         name: "Upload polisheddebug artifacts"
         uses: actions/upload-artifact@v7
         with:
           name: "polisheddebug"
-          retention-days: 1
+          retention-days: 14
           path: |
             build/polishedcrystal-debug-dev-${{ env.SHORT_SHA }}.*
 
       - id: upload-polisheddebug-faithful
-        if: ${{ github.repository_owner == 'Rangi42' }}
         name: "Upload polisheddebug-faithful artifacts"
         uses: actions/upload-artifact@v7
         with:
           name: "polisheddebug-faithful"
-          retention-days: 1
+          retention-days: 14
           path: |
             build/polishedcrystal-faithful-debug-dev-${{ env.SHORT_SHA }}.*

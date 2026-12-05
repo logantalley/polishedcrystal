@@ -8,266 +8,181 @@ Route21_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event 14, 37, BGEVENT_ITEM + STARDUST, EVENT_ROUTE_21_HIDDEN_STARDUST_1
-	bg_event  5, 66, BGEVENT_ITEM + STARDUST, EVENT_ROUTE_21_HIDDEN_STARDUST_2
 
 	def_object_events
-	object_event  8, 13, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmerfNikki, -1
-	object_event  3, 29, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSwimmerfChelan, -1
-	object_event  5, 46, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmerfKendra, -1
-	object_event 16, 72, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 5, GenericTrainerSwimmermEsteban, -1
-	object_event 15, 85, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmermDuane, -1
-	object_event  2, 89, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSwimmermSeth, -1
-	object_event  5, 21, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerFisherMurphy, -1
-	object_event 16, 25, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerFisherArnold, -1
-	object_event  8, 36, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerFisherLiam, -1
-	object_event  4, 55, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerFisherGideon, -1
-	object_event 15, 62, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerBird_keeperKinsley, -1
-	object_event  7, 83, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerBird_keeperEaston, -1
-	itemball_event 13, 26, STAR_PIECE, 1, EVENT_ROUTE_21_STAR_PIECE
-	fruittree_event 12,  3, FRUITTREE_ROUTE_21, ENIGMA_BERRY, PAL_NPC_BLACK
+	object_event  4, 24, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerRoute21Fisher1, -1
+	object_event  6, 25, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerRoute21Fisher2, -1
+	object_event 10, 31, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute21Swimmer1, -1
+	object_event 12, 30, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute21Swimmer2, -1
+	object_event 16, 63, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute21Swimmer3, -1
+	object_event  5, 71, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute21Swimmer4, -1
+	object_event 15, 71, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute21Swimmer5, -1
+	object_event 14, 56, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerRoute21Fisher3, -1
+	object_event 17, 57, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerRoute21Fisher4, -1
 
-GenericTrainerSwimmerfNikki:
-	generictrainer SWIMMERF, NIKKI, EVENT_BEAT_SWIMMERF_NIKKI, SwimmerfNikkiSeenText, SwimmerfNikkiBeatenText
+	object_const_def
+	const ROUTE21_FISHER1
+	const ROUTE21_FISHER2
+	const ROUTE21_SWIMMER1
+	const ROUTE21_SWIMMER2
+	const ROUTE21_SWIMMER3
+	const ROUTE21_SWIMMER4
+	const ROUTE21_SWIMMER5
+	const ROUTE21_FISHER3
+	const ROUTE21_FISHER4
 
-	text "I have to watch"
-	line "out for blemishes"
-	cont "caused by the sun."
-	done
+GenericTrainerRoute21Fisher1:
+	generictrainer FISHER, MURPHY, EVENT_BEAT_ROUTE_21_TRAINER_0, .SeenText, .BeatenText
 
-SwimmerfNikkiSeenText:
-	text "If I win, you have"
-	line "to help me with my"
-	cont "suntan lotion!"
-	done
-
-SwimmerfNikkiBeatenText:
-	text "I'm worried about"
-	line "sunburn…"
-	done
-
-GenericTrainerSwimmerfChelan:
-	generictrainer SWIMMERF, CHELAN, EVENT_BEAT_SWIMMERF_CHELAN, .SeenText, .BeatenText
-
-	text "I suppose an elec-"
-	line "tric bikini would"
-	cont "give you a shock!"
+	text "I can't catch"
+	line "anything good!"
 	done
 
 .SeenText:
-	text "I love bikinis!"
-
-	para "If I had an elec-"
-	line "tric bikini, I"
-
-	para "could wear it even"
-	line "in winter!"
+	text "You want to know"
+	line "if the fish are"
+	cont "biting?"
 	done
 
 .BeatenText:
-	text "Awww…"
+	text "Dang!"
 	done
 
-GenericTrainerSwimmerfKendra:
-	generictrainer SWIMMERF, KENDRA, EVENT_BEAT_SWIMMERF_KENDRA, .SeenText, .BeatenText
+GenericTrainerRoute21Fisher2:
+	generictrainer FISHER, ARNOLD, EVENT_BEAT_ROUTE_21_TRAINER_1, .SeenText, .BeatenText
 
-	text "I wonder if any"
-	line "place sells swim-"
-	cont "suits for #-"
-	cont "mon?"
+	text "I seem to only"
+	line "catch Magikarp!"
 	done
 
 .SeenText:
-	text "Hey, trainer!"
-	line "How about you put"
-	cont "on a swimsuit too?"
+	text "I got a big haul!"
+	line "Wanna go for it?"
 	done
 
 .BeatenText:
-	text "I didn't want to"
-	line "lose…"
+	text "Darn"
+	line "Magikarp!"
 	done
 
-GenericTrainerSwimmermEsteban:
-	generictrainer SWIMMERM, ESTEBAN, EVENT_BEAT_SWIMMERM_ESTEBAN, .SeenText, .BeatenText
+GenericTrainerRoute21Swimmer1:
+	generictrainer SWIMMERM, ESTEBAN, EVENT_BEAT_ROUTE_21_TRAINER_2, .SeenText, .BeatenText
 
-	text "We called our"
-	line "teacher Professor"
-	cont "Poliwhirl!"
+	text "I like the"
+	line "mountains too!"
 	done
 
 .SeenText:
-	text "My swimming teach-"
-	line "er had a face just"
-	cont "like a Poliwhirl."
+	text "The sea cleanses"
+	line "my body and soul!"
 	done
 
 .BeatenText:
-	text "I'm sorry,"
-	line "Teacher…"
+	text "Ayah!"
 	done
 
-GenericTrainerSwimmermDuane:
-	generictrainer SWIMMERM, DUANE, EVENT_BEAT_SWIMMERM_DUANE, .SeenText, .BeatenText
+GenericTrainerRoute21Swimmer2:
+	generictrainer ROUGHNECK, VAN, EVENT_BEAT_ROUTE_21_TRAINER_3, .SeenText, .BeatenText
 
-	text "To win more, I"
-	line "need to work on"
-	cont "my stamina!"
+	text "I look like what?"
+	line "A studded inner"
+	cont "tube? Get lost!"
 	done
 
 .SeenText:
-	text "Swimming is full-"
-	line "body exercise."
-
-	para "It really builds"
-	line "your strength!"
+	text "What's wrong with"
+	line "me swimming?"
 	done
 
 .BeatenText:
-	text "My #mon and I"
-	line "have no strength…"
+	text "Cheap"
+	line "shot!"
 	done
 
-GenericTrainerSwimmermSeth:
-	generictrainer SWIMMERM, SETH, EVENT_BEAT_SWIMMERM_SETH, SwimmermSethSeenText, SwimmermSethBeatenText
+GenericTrainerRoute21Swimmer3:
+	generictrainer SWIMMERM, DUANE, EVENT_BEAT_ROUTE_21_TRAINER_4, .SeenText, .BeatenText
 
-	text "This arrogant guy"
-	line "was at Cinnabar's"
-	cont "volcano."
-	done
-
-SwimmermSethSeenText:
-	text "Land ho! Gotta"
-	line "keep going!"
-	done
-
-SwimmermSethBeatenText:
-	text "Glug…"
-	done
-
-GenericTrainerFisherMurphy:
-	generictrainer FISHER, MURPHY, EVENT_BEAT_FISHER_MURPHY, .SeenText, .BeatenText
-
-	text "The #mon that"
-	line "escaped me was"
-	cont "huge."
-
-	para "It's the truth!"
+	text "Where'd you catch"
+	line "your #mon?"
 	done
 
 .SeenText:
-	text "Huh? I've caught"
-	line "a trainer instead"
-	cont "of a #mon!"
+	text "I caught all my"
+	line "#mon at sea!"
 	done
 
 .BeatenText:
-	text "My fishing line"
-	line "got cut!"
+	text "Diver!!"
+	line "Down!!"
 	done
 
-GenericTrainerFisherArnold:
-	generictrainer FISHER, ARNOLD, EVENT_BEAT_FISHER_ARNOLD, FisherArnoldSeenText, FisherArnoldBeatenText
+GenericTrainerRoute21Swimmer4:
+	generictrainer SWIMMERM, TYSON, EVENT_BEAT_ROUTE_21_TRAINER_5, .SeenText, .BeatenText
 
-	text "I'll just go back"
-	line "to fishing…"
-	done
-
-FisherArnoldSeenText:
-	text "I'm bored by fish-"
-	line "ing. Let's battle!"
-	done
-
-FisherArnoldBeatenText:
-	text "Utter failure…"
-	done
-
-GenericTrainerFisherLiam:
-	generictrainer FISHER, LIAM, EVENT_BEAT_FISHER_LIAM, .SeenText, .BeatenText
-
-	text "I should've asked"
-	line "you to wait until"
-
-	para "I reeled that"
-	line "#mon in…"
+	text "I'm beat!"
+	line "But, I still have"
+	cont "the bike race and"
+	cont "marathon left!"
 	done
 
 .SeenText:
-	text "Whoa! A nibble!"
-
-	para "…Huh?"
-	line "A battle?"
-
-	para "OK, let's go!"
+	text "Right now, I'm in"
+	line "a triathlon meet!"
 	done
 
 .BeatenText:
-	text "If you chase two"
-	line "#mon, you"
-
-	para "won't catch either"
-	line "one!"
+	text "Pant..."
+	line "pant...pant..."
 	done
 
-GenericTrainerFisherGideon:
-	generictrainer FISHER, GIDEON, EVENT_BEAT_FISHER_GIDEON, .SeenText, .BeatenText
+GenericTrainerRoute21Swimmer5:
+	generictrainer SWIMMERM, SWIMMERM_ROD, EVENT_BEAT_ROUTE_21_TRAINER_6, .SeenText, .BeatenText
 
-	text "What's the reason"
-	line "you became a"
-	cont "#mon trainer?"
+	text "I'm sunburnt to a"
+	line "crisp!"
 	done
 
 .SeenText:
-	text "Did I become a"
-	line "Fisherman because"
-	cont "I'm patient, or"
-
-	para "did I get more"
-	line "patient because"
-	cont "I'm a Fisherman?"
+	text "Ahh! Feel the sun"
+	line "and the wind!"
 	done
 
 .BeatenText:
-	text "Ummm… Hmmm…"
+	text "Yow!"
+	line "I lost!"
 	done
 
-GenericTrainerBird_keeperKinsley:
-	generictrainer BIRD_KEEPER, KINSLEY, EVENT_BEAT_BIRD_KEEPER_KINSLEY, .SeenText, .BeatenText
+GenericTrainerRoute21Fisher3:
+	generictrainer FISHER, LIAM, EVENT_BEAT_ROUTE_21_TRAINER_7, .SeenText, .BeatenText
 
-	text "I just need to"
-	line "practice flapping"
-	cont "my wings more!"
+	text "I was just angry"
+	line "that I couldn't"
+	cont "catch anything."
 	done
 
 .SeenText:
-	text "Someday I might be"
-	line "able to fly like"
-	cont "my bird #mon!"
+	text "Hey, don't scare"
+	line "away the fish!"
 	done
 
 .BeatenText:
-	text "I couldn't fly…"
+	text "Sorry!"
+	line "I didn't mean it!"
 	done
 
-GenericTrainerBird_keeperEaston:
-	generictrainer BIRD_KEEPER, EASTON, EVENT_BEAT_BIRD_KEEPER_EASTON, .SeenText, .BeatenText
+GenericTrainerRoute21Fisher4:
+	generictrainer FISHER, GIDEON, EVENT_BEAT_ROUTE_21_TRAINER_8, .SeenText, .BeatenText
 
-	text "We think we're"
-	line "using #mon."
-
-	para "But at some point,"
-	line "the #mon start-"
-	cont "ed using us…"
+	text "Oh wait! I got a"
+	line "bite! Yeah!"
 	done
 
 .SeenText:
-	text "Bird Keepers are"
-	line "so wonderful with"
-	cont "their bird #-"
-	cont "mon!"
+	text "Keep me company"
+	line "'til I get a hit!"
 	done
 
 .BeatenText:
-	text "I couldn't handle"
-	line "it…"
+	text "That"
+	line "burned some time."
 	done

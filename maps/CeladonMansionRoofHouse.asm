@@ -10,102 +10,86 @@ CeladonMansionRoofHouse_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event  3,  0, BGEVENT_UP, CeladonMansionRoofHouseBlackboardScript
+	bg_event  4,  0, BGEVENT_UP, CeladonMansionRoofHouseBlackboardScript
+	bg_event  3,  4, BGEVENT_JUMPTEXT, TMNotebook
 
 	def_object_events
-	object_event  3,  2, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_DOWN, 2, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonMansionRoofHousePharmacistScript, -1
+	object_event  2,  2, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonMansionRoofHouseHikerText, -1
+	object_event  4,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_SCRIPT, 0, CeladonMansionRoofHouseEeveeScript, EVENT_TOGGLE_CELADON_MANSION_EEVEE_GIFT
 
-CeladonMansionRoofHousePharmacistScript:
-	checkevent EVENT_GOT_TM03_CURSE
-	iftrue_jumptextfaceplayer .CurseText
-	faceplayer
+	object_const_def
+	const CELADONMANSION_ROOF_HOUSE_HIKER
+	const CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL
+
+CeladonMansionRoofHouseBlackboardScript:
+	; Yellow's LinkCableHelp lets you pick a heading; here they are read in turn
 	opentext
-	writetext .IntroText
-	promptbutton
-	checktime 1 << NITE
-	iffalse_jumpopenedtext .NotNiteText
-	writetext .StoryText
-	promptbutton
-	verbosegivetmhm TM_CURSE
-	setevent EVENT_GOT_TM03_CURSE
-	jumpthisopenedtext
+	writetext CeladonMansionRoofHouseLinkCableHelpText
+	writetext CeladonMansionRoofHouseLinkCableInfoText1
+	writetext CeladonMansionRoofHouseLinkCableInfoText2
+	writetext CeladonMansionRoofHouseLinkCableInfoText3
+	endtext
 
-.CurseText:
-	text "TM03 is Curse."
+CeladonMansionRoofHouseEeveeScript:
+	givepoke EEVEE, 25
+	iffalsefwd .no_room
+	disappear CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL
+.no_room
+	end
 
-	para "It's a terrifying"
-	line "move that slowly"
+CeladonMansionRoofHouseLinkCableHelpText:
+	text "Trainer Tips"
 
-	para "whittles down the"
-	line "victim's HP."
+	para "Using a Game Link"
+	line "Cable"
+	prompt
+
+CeladonMansionRoofHouseLinkCableInfoText1:
+	text "When you have"
+	line "linked your Game"
+	cont "Boy with another"
+	cont "Game Boy, talk to"
+	cont "the attendant on"
+	cont "the right in any"
+	cont "#mon Center."
+	prompt
+
+CeladonMansionRoofHouseLinkCableInfoText2:
+	text "Colosseum lets"
+	line "you play against"
+	cont "a friend."
+	prompt
+
+CeladonMansionRoofHouseLinkCableInfoText3:
+	text "Trade Center is"
+	line "used for trading"
+	cont "#mon."
+	prompt
+
+CeladonMansionRoofHouseHikerText:
+	text "I know everything"
+	line "about the world"
+	cont "of #mon in"
+	cont "your Game Boy!"
+
+	para "Get together with"
+	line "your friends and"
+	cont "trade #mon!"
 	done
 
-.IntroText:
-	text "Let me recount a"
-	line "terrifying tale…"
-	done
+TMNotebook:
+	text "It's a pamphlet"
+	line "on TMs."
 
-.NotNiteText:
-	text "Then again, it's"
-	line "not as scary while"
+	para "..."
 
-	para "it's still light"
-	line "outside."
+	para "There are 50 TMs"
+	line "in all."
 
-	para "Come back after"
-	line "sunset, OK?"
-	done
+	para "There are also 5"
+	line "HMs that can be"
+	cont "used repeatedly."
 
-.StoryText:
-	text "Once upon a time,"
-	line "there was a little"
-
-	para "boy who was given"
-	line "a new Bicycle…"
-
-	para "He wanted to try"
-	line "it right away…"
-
-	para "He was having so"
-	line "much fun that he"
-
-	para "didn't notice the"
-	line "sun had set…"
-
-	para "While riding home"
-	line "in the pitch-black"
-
-	para "night, the bike"
-	line "suddenly slowed!"
-
-	para "The pedals became"
-	line "heavy!"
-
-	para "When he stopped"
-	line "pedaling, the bike"
-
-	para "began slipping"
-	line "backwards!"
-
-	para "It was as if the"
-	line "bike were cursed"
-
-	para "and trying to drag"
-	line "him into oblivion!"
-
-	para "…"
-
-	para "…"
-
-	para "SHRIEEEEK!"
-
-	para "The boy had been"
-	line "riding uphill on"
-	cont "Cycling Road!"
-
-	para "…"
-	line "Ba-dum ba-dum!"
-
-	para "For listening so"
-	line "patiently, you may"
-	cont "take this--TM03!"
+	para "Silph Co."
 	done

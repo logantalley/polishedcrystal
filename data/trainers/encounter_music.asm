@@ -34,33 +34,33 @@ TrainerEncounterMusic:
 	db MUSIC_RIVAL_ENCOUNTER ; rival2
 	db MUSIC_LYRA_ENCOUNTER_HGSS ; lyra1
 	db MUSIC_LYRA_ENCOUNTER_HGSS ; lyra2
-	db MUSIC_YOUNGSTER_ENCOUNTER ; youngster
-	db MUSIC_YOUNGSTER_ENCOUNTER ; bug_catcher
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; youngster (Yellow)
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; bug_catcher (Yellow)
 	db MUSIC_YOUNGSTER_ENCOUNTER ; camper
 	db MUSIC_LASS_ENCOUNTER ; picnicker
 	db MUSIC_LASS_ENCOUNTER ; twins
-	db MUSIC_HIKER_ENCOUNTER ; fisher
-	db MUSIC_YOUNGSTER_ENCOUNTER ; bird_keeper
-	db MUSIC_HIKER_ENCOUNTER ; hiker
-	db MUSIC_ROCKET_ENCOUNTER ; gruntm
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; fisher (Yellow)
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; bird_keeper (Yellow)
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; hiker (Yellow)
+	db MUSIC_LOOK_EVIL_TRAINER_RBY ; gruntm (Yellow)
 	db MUSIC_ROCKET_ENCOUNTER ; gruntf
 	db MUSIC_HIKER_ENCOUNTER ; pokefanm
 	db MUSIC_BEAUTY_ENCOUNTER ; pokefanf
-	db MUSIC_OFFICER_ENCOUNTER ; officerm
+	db MUSIC_LOOK_EVIL_TRAINER_RBY ; officerm (Yellow)
 	db MUSIC_OFFICER_ENCOUNTER ; officerf
 	db MUSIC_BEAUTY_ENCOUNTER ; nurse
-	db MUSIC_POKEMANIAC_ENCOUNTER ; pokemaniac
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; pokemaniac (Yellow)
 	db MUSIC_LASS_ENCOUNTER ; cosplayer
-	db MUSIC_POKEMANIAC_ENCOUNTER ; super_nerd
-	db MUSIC_LASS_ENCOUNTER ; lass
-	db MUSIC_BEAUTY_ENCOUNTER ; beauty
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; super_nerd (Yellow)
+	db MUSIC_LOOK_FEMALE_TRAINER_RBY ; lass (Yellow)
+	db MUSIC_LOOK_FEMALE_TRAINER_RBY ; beauty (Yellow)
 	db MUSIC_POKEMANIAC_ENCOUNTER ; bug_maniac
 	db MUSIC_HIKER_ENCOUNTER ; ruin_maniac
 	db MUSIC_HIKER_ENCOUNTER ; firebreather
-	db MUSIC_POKEMANIAC_ENCOUNTER ; juggler
+	db MUSIC_LOOK_EVIL_TRAINER_RBY ; juggler (Yellow)
 	db MUSIC_YOUNGSTER_ENCOUNTER ; schoolboy
 	db MUSIC_LASS_ENCOUNTER ; schoolgirl
-	db MUSIC_YOUNGSTER_ENCOUNTER ; psychic_t
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; psychic_t (Yellow)
 	db MUSIC_SAGE_ENCOUNTER ; hex_maniac
 	db MUSIC_SAGE_ENCOUNTER ; sage
 	db MUSIC_SAGE_ENCOUNTER ; medium
@@ -68,32 +68,32 @@ TrainerEncounterMusic:
 	db MUSIC_SAGE_ENCOUNTER ; elder
 	db MUSIC_LASS_ENCOUNTER ; sr_and_jr
 	db MUSIC_HIKER_ENCOUNTER ; couple
-	db MUSIC_HIKER_ENCOUNTER ; gentleman
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; gentleman (Yellow)
 	db MUSIC_YOUNGSTER_ENCOUNTER ; rich_boy
 	db MUSIC_BEAUTY_ENCOUNTER ; lady
 	db MUSIC_LASS_ENCOUNTER ; breeder
 	db MUSIC_LASS_ENCOUNTER ; baker
 	db MUSIC_LASS_ENCOUNTER ; cowgirl
-	db MUSIC_HIKER_ENCOUNTER ; sailor
-	db MUSIC_HIKER_ENCOUNTER ; swimmerm
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; sailor (Yellow)
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; swimmerm (Yellow)
 	db MUSIC_BEAUTY_ENCOUNTER ; swimmerf
-	db MUSIC_POKEMANIAC_ENCOUNTER ; burglar
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; burglar (Yellow)
 	db MUSIC_POKEMANIAC_ENCOUNTER ; pi
-	db MUSIC_POKEMANIAC_ENCOUNTER ; scientist
+	db MUSIC_LOOK_EVIL_TRAINER_RBY ; scientist (Yellow)
 	db MUSIC_ROCKET_ENCOUNTER ; rocket_scientist
 	db MUSIC_HIKER_ENCOUNTER ; boarder
 	db MUSIC_BEAUTY_ENCOUNTER ; skier
-	db MUSIC_HIKER_ENCOUNTER ; blackbelt_t
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; blackbelt_t (Yellow)
 	db MUSIC_LASS_ENCOUNTER ; battle_girl
 	db MUSIC_HIKER_ENCOUNTER ; dragon_tamer
-	db MUSIC_HIKER_ENCOUNTER ; engineer
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; engineer (Yellow)
 	db MUSIC_BEAUTY_ENCOUNTER ; teacher_f
 	db MUSIC_POKEMANIAC_ENCOUNTER ; teacher_m
-	db MUSIC_HIKER_ENCOUNTER ; guitaristm
+	db MUSIC_LOOK_EVIL_TRAINER_RBY ; guitaristm (Yellow)
 	db MUSIC_BEAUTY_ENCOUNTER ; guitaristf
-	db MUSIC_HIKER_ENCOUNTER ; biker
-	db MUSIC_HIKER_ENCOUNTER ; roughneck
-	db MUSIC_HIKER_ENCOUNTER ; tamer
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; biker (Yellow)
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; roughneck (Yellow)
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; tamer (Yellow)
 	db MUSIC_BEAUTY_ENCOUNTER ; artist
 	db MUSIC_BEAUTY_ENCOUNTER ; aroma_lady
 	db MUSIC_HIKER_ENCOUNTER ; soldier
@@ -102,8 +102,8 @@ TrainerEncounterMusic:
 	db MUSIC_HIKER_ENCOUNTER ; sightseerm
 	db MUSIC_BEAUTY_ENCOUNTER ; sightseerf
 	db MUSIC_HIKER_ENCOUNTER ; sightseers
-	db MUSIC_HIKER_ENCOUNTER ; cooltrainerm
-	db MUSIC_BEAUTY_ENCOUNTER ; cooltrainerf
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; cooltrainerm (Yellow)
+	db MUSIC_LOOK_FEMALE_TRAINER_RBY ; cooltrainerf (Yellow)
 	db MUSIC_HIKER_ENCOUNTER ; ace_duo
 	db MUSIC_HIKER_ENCOUNTER ; veteranm
 	db MUSIC_HIKER_ENCOUNTER ; veteranf
@@ -111,4 +111,51 @@ TrainerEncounterMusic:
 	db MUSIC_ROCKET_ENCOUNTER ; petrel
 	db MUSIC_ROCKET_ENCOUNTER ; archer
 	db MUSIC_ROCKET_ENCOUNTER ; ariana
-	assert_table_length ARIANA + 1
+	db MUSIC_LOOK_EVIL_TRAINER_RBY ; giovanni (Yellow)
+	db MUSIC_OFFICER_ENCOUNTER ; prof_oak
+	db MUSIC_HIKER_ENCOUNTER ; prof_elm
+	db MUSIC_HIKER_ENCOUNTER ; prof_ivy
+	db MUSIC_MYSTICALMAN_ENCOUNTER ; mysticalman
+	db MUSIC_HIKER_ENCOUNTER ; karate_king
+	db MUSIC_HIKER_ENCOUNTER ; towertycoon
+	db MUSIC_HIKER_ENCOUNTER ; factoryhead
+	db MUSIC_JESSIE_JAMES_ENCOUNTER ; jessie_james
+	db MUSIC_HIKER_ENCOUNTER ; lorelei
+	db MUSIC_HIKER_ENCOUNTER ; agatha
+	db MUSIC_HIKER_ENCOUNTER ; steven
+	db MUSIC_HIKER_ENCOUNTER ; cynthia
+	db MUSIC_HIKER_ENCOUNTER ; inver
+	db MUSIC_HIKER_ENCOUNTER ; cheryl
+	db MUSIC_HIKER_ENCOUNTER ; riley
+	db MUSIC_HIKER_ENCOUNTER ; buck
+	db MUSIC_HIKER_ENCOUNTER ; marley
+	db MUSIC_HIKER_ENCOUNTER ; mira
+	db MUSIC_HIKER_ENCOUNTER ; anabel
+	db MUSIC_HIKER_ENCOUNTER ; darach
+	db MUSIC_HIKER_ENCOUNTER ; caitlin
+	db MUSIC_HIKER_ENCOUNTER ; candela
+	db MUSIC_HIKER_ENCOUNTER ; blanche
+	db MUSIC_HIKER_ENCOUNTER ; spark_t
+	db MUSIC_HIKER_ENCOUNTER ; flannery
+	db MUSIC_HIKER_ENCOUNTER ; maylene
+	db MUSIC_HIKER_ENCOUNTER ; marlon
+	db MUSIC_HIKER_ENCOUNTER ; valerie
+	db MUSIC_HIKER_ENCOUNTER ; kukui
+	db MUSIC_HIKER_ENCOUNTER ; piers
+	db MUSIC_HIKER_ENCOUNTER ; larry
+	db MUSIC_HIKER_ENCOUNTER ; victor
+	db MUSIC_HIKER_ENCOUNTER ; bill_t
+	db MUSIC_HIKER_ENCOUNTER ; yellow
+	db MUSIC_HIKER_ENCOUNTER ; walker
+	db MUSIC_HIKER_ENCOUNTER ; imakuni
+	db MUSIC_HIKER_ENCOUNTER ; lawrence
+	db MUSIC_HIKER_ENCOUNTER ; rei
+	db MUSIC_HIKER_ENCOUNTER ; firebreather_ashes
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; jr_trainer_m (Yellow)
+	db MUSIC_LOOK_FEMALE_TRAINER_RBY ; jr_trainer_f (Yellow)
+	db MUSIC_LOOK_MALE_TRAINER_RBY ; channeler (Yellow)
+	db MUSIC_LOOK_EVIL_TRAINER_RBY ; gambler (Yellow)
+	db MUSIC_RIVAL_ENCOUNTER ; blue_rival1
+	db MUSIC_RIVAL_ENCOUNTER ; blue_rival2
+	db MUSIC_RIVAL_ENCOUNTER ; blue_champion
+	assert_table_length NUM_TRAINER_CLASSES + 1

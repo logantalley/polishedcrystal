@@ -17,9 +17,6 @@ AI_MaybeSwitch:
 	ret nz
 
 	ld hl, TrainerClassAttributes + TRNATTR_AI_ITEM_SWITCH
-	ld a, [wInBattleTowerBattle] ; Load always the first wTrainerClass for BattleTower-Trainers
-	and a
-	jr nz, .ok
 
 	ld a, [wTrainerClass]
 	dec a
@@ -138,10 +135,6 @@ SwitchSometimes:
 	jmp AI_TrySwitch
 
 AI_TryItem:
-	; items are not allowed in the BattleTower
-	ld a, [wInBattleTowerBattle]
-	and a
-	ret nz
 
 	ld a, [wLinkMode]
 	and a

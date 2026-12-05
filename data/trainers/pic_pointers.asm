@@ -5,151 +5,158 @@ TrainerPicPointers::
 	dba CarriePic
 	dba JackyPic
 	dba EunaPic
-	dba FalknerPic
-	dba BugsyPic
-	dba WhitneyPic
-	dba MortyPic
-	dba ChuckPic
-	dba JasminePic
-	dba PrycePic
-	dba ClairPic
-	dba WillPic
+	dba CalPic ; FALKNER (not used by Yellow content)
+	dba CalPic ; BUGSY (not used by Yellow content)
+	dba CalPic ; WHITNEY (not used by Yellow content)
+	dba CalPic ; MORTY (not used by Yellow content)
+	dba CalPic ; CHUCK (not used by Yellow content)
+	dba CalPic ; JASMINE (not used by Yellow content)
+	dba CalPic ; PRYCE (not used by Yellow content)
+	dba CalPic ; CLAIR (not used by Yellow content)
+	dba CalPic ; WILL (not used by Yellow content)
 	dba KogaPic
 	dba BrunoPic
-	dba KarenPic
+	dba CalPic ; KAREN (not used by Yellow content)
 	dba ChampionPic
 	dba BrockPic
 	dba MistyPic
 	dba LtSurgePic
 	dba ErikaPic
-	dba JaninePic
+	dba CalPic ; JANINE (not used by Yellow content)
 	dba SabrinaPic
 	dba BlainePic
-	dba BluePic
-	dba RedPic
-	dba LeafPic
-	dba Rival0Pic
-	dba Rival1Pic
-	dba Rival2Pic
-	dba Lyra1Pic
-	dba Lyra2Pic
+	dba CalPic ; BLUE (not used by Yellow content)
+	dba CalPic ; RED (not used by Yellow content)
+	dba CalPic ; LEAF (not used by Yellow content)
+	dba CalPic ; RIVAL0 (not used by Yellow content)
+	dba CalPic ; RIVAL1 (not used by Yellow content)
+	dba CalPic ; RIVAL2 (not used by Yellow content)
+	dba CalPic ; LYRA1 (not used by Yellow content)
+	dba CalPic ; LYRA2 (not used by Yellow content)
 	dba YoungsterPic
 	dba BugCatcherPic
-	dba CamperPic
-	dba PicnickerPic
-	dba TwinsPic
+	dba CalPic ; CAMPER (not used by Yellow content)
+	dba CalPic ; PICNICKER (not used by Yellow content)
+	dba CalPic ; TWINS (not used by Yellow content)
 	dba FisherPic
 	dba BirdKeeperPic
 	dba HikerPic
 	dba GruntmPic
-	dba GruntfPic
-	dba PokefanmPic
-	dba PokefanfPic
+	dba CalPic ; GRUNTF (not used by Yellow content)
+	dba CalPic ; POKEFANM (not used by Yellow content)
+	dba CalPic ; POKEFANF (not used by Yellow content)
 	dba OfficermPic
-	dba OfficerfPic
-	dba NursePic
+	dba CalPic ; OFFICERF (not used by Yellow content)
+	dba CalPic ; NURSE (not used by Yellow content)
 	dba PokemaniacPic
-	dba CosplayerPic
+	dba CalPic ; COSPLAYER (not used by Yellow content)
 	dba SuperNerdPic
 	dba LassPic
 	dba BeautyPic
-	dba BugManiacPic
-	dba RuinManiacPic
-	dba FirebreatherPic
+	dba CalPic ; BUG_MANIAC (not used by Yellow content)
+	dba CalPic ; RUIN_MANIAC (not used by Yellow content)
+	dba CalPic ; FIREBREATHER (not used by Yellow content)
 	dba JugglerPic
-	dba SchoolboyPic
-	dba SchoolgirlPic
+	dba CalPic ; SCHOOLBOY (not used by Yellow content)
+	dba CalPic ; SCHOOLGIRL (not used by Yellow content)
 	dba PsychicTPic
-	dba HexManiacPic
-	dba SagePic
-	dba MediumPic
-	dba KimonoGirlPic
-	dba ElderPic
-	dba SrAndJrPic
-	dba CouplePic
+	dba CalPic ; HEX_MANIAC (not used by Yellow content)
+	dba CalPic ; SAGE (not used by Yellow content)
+	dba CalPic ; MEDIUM (not used by Yellow content)
+	dba CalPic ; KIMONO_GIRL (not used by Yellow content)
+	dba CalPic ; ELDER (not used by Yellow content)
+	dba CalPic ; SR_AND_JR (not used by Yellow content)
+	dba CalPic ; COUPLE (not used by Yellow content)
 	dba GentlemanPic
-	dba RichBoyPic
-	dba LadyPic
-	dba BreederPic
-	dba BakerPic
-	dba CowgirlPic
+	dba CalPic ; RICH_BOY (not used by Yellow content)
+	dba CalPic ; LADY (not used by Yellow content)
+	dba CalPic ; BREEDER (not used by Yellow content)
+	dba CalPic ; BAKER (not used by Yellow content)
+	dba CalPic ; COWGIRL (not used by Yellow content)
 	dba SailorPic
 	dba SwimmermPic
-	dba SwimmerfPic
+	dba CalPic ; SWIMMERF (not used by Yellow content)
 	dba BurglarPic
-	dba PIPic
+	dba CalPic ; PI (not used by Yellow content)
 	dba ScientistPic
-	dba RocketScientistPic
-	dba BoarderPic
-	dba SkierPic
+	dba CalPic ; ROCKET_SCIENTIST (not used by Yellow content)
+	dba CalPic ; BOARDER (not used by Yellow content)
+	dba CalPic ; SKIER (not used by Yellow content)
 	dba BlackbeltTPic
-	dba BattleGirlPic
-	dba DragonTamerPic
+	dba CalPic ; BATTLE_GIRL (not used by Yellow content)
+	dba CalPic ; DRAGON_TAMER (not used by Yellow content)
 	dba EngineerPic
-	dba TeacherFPic
-	dba TeacherMPic
+	dba CalPic ; TEACHER_F (not used by Yellow content)
+	dba CalPic ; TEACHER_M (not used by Yellow content)
 	dba GuitaristmPic
-	dba GuitaristfPic
+	dba CalPic ; GUITARISTF (not used by Yellow content)
 	dba BikerPic
 	dba RoughneckPic
 	dba TamerPic
-	dba ArtistPic
-	dba AromaLadyPic
-	dba SoldierPic
-	dba WaiterPic
-	dba WaitressPic
-	dba SightseermPic
-	dba SightseerfPic
-	dba SightseersPic
+	dba CalPic ; ARTIST (not used by Yellow content)
+	dba CalPic ; AROMA_LADY (not used by Yellow content)
+	dba CalPic ; SOLDIER (not used by Yellow content)
+	dba CalPic ; WAITER (not used by Yellow content)
+	dba CalPic ; WAITRESS (not used by Yellow content)
+	dba CalPic ; SIGHTSEERM (not used by Yellow content)
+	dba CalPic ; SIGHTSEERF (not used by Yellow content)
+	dba CalPic ; SIGHTSEERS (not used by Yellow content)
 	dba CooltrainermPic
 	dba CooltrainerfPic
-	dba AceDuoPic
-	dba VeteranmPic
-	dba VeteranfPic
-	dba ProtonPic
-	dba PetrelPic
-	dba ArcherPic
-	dba ArianaPic
+	dba CalPic ; ACE_DUO (not used by Yellow content)
+	dba CalPic ; VETERANM (not used by Yellow content)
+	dba CalPic ; VETERANF (not used by Yellow content)
+	dba CalPic ; PROTON (not used by Yellow content)
+	dba CalPic ; PETREL (not used by Yellow content)
+	dba CalPic ; ARCHER (not used by Yellow content)
+	dba CalPic ; ARIANA (not used by Yellow content)
 	dba GiovanniPic
 	dba ProfOakPic
-	dba ProfElmPic
-	dba ProfIvyPic
-	dba MysticalmanPic
-	dba KarateKingPic
-	dba TowerTycoonPic
-	dba FactoryHeadPic
+	dba CalPic ; PROF_ELM (not used by Yellow content)
+	dba CalPic ; PROF_IVY (not used by Yellow content)
+	dba CalPic ; MYSTICALMAN (not used by Yellow content)
+	dba CalPic ; KARATE_KING (not used by Yellow content)
+	dba CalPic ; TOWERTYCOON (not used by Yellow content)
+	dba CalPic ; FACTORYHEAD (not used by Yellow content)
 	dba JessieJamesPic
 	dba LoreleiPic
 	dba AgathaPic
-	dba StevenPic
-	dba CynthiaPic
-	dba InverPic
-	dba CherylPic
-	dba RileyPic
-	dba BuckPic
-	dba MarleyPic
-	dba MiraPic
-	dba AnabelPic
-	dba DarachPic
-	dba CaitlinPic
-	dba CandelaPic
-	dba BlanchePic
-	dba SparkPic
-	dba FlanneryPic
-	dba MaylenePic
-	dba MarlonPic
-	dba ValeriePic
-	dba KukuiPic
-	dba PiersPic
-	dba LarryPic
-	dba VictorPic
-	dba BillPic
-	dba YellowPic
-	dba WalkerPic
-	dba ImakuniPic
-	dba LawrencePic
-	dba ReiPic
-	dba FirebreatherAshesPic
+	dba CalPic ; STEVEN (not used by Yellow content)
+	dba CalPic ; CYNTHIA (not used by Yellow content)
+	dba CalPic ; INVER (not used by Yellow content)
+	dba CalPic ; CHERYL (not used by Yellow content)
+	dba CalPic ; RILEY (not used by Yellow content)
+	dba CalPic ; BUCK (not used by Yellow content)
+	dba CalPic ; MARLEY (not used by Yellow content)
+	dba CalPic ; MIRA (not used by Yellow content)
+	dba CalPic ; ANABEL (not used by Yellow content)
+	dba CalPic ; DARACH (not used by Yellow content)
+	dba CalPic ; CAITLIN (not used by Yellow content)
+	dba CalPic ; CANDELA (not used by Yellow content)
+	dba CalPic ; BLANCHE (not used by Yellow content)
+	dba CalPic ; SPARK_T (not used by Yellow content)
+	dba CalPic ; FLANNERY (not used by Yellow content)
+	dba CalPic ; MAYLENE (not used by Yellow content)
+	dba CalPic ; MARLON (not used by Yellow content)
+	dba CalPic ; VALERIE (not used by Yellow content)
+	dba CalPic ; KUKUI (not used by Yellow content)
+	dba CalPic ; PIERS (not used by Yellow content)
+	dba CalPic ; LARRY (not used by Yellow content)
+	dba CalPic ; VICTOR (not used by Yellow content)
+	dba CalPic ; BILL_T (not used by Yellow content)
+	dba CalPic ; YELLOW (not used by Yellow content)
+	dba CalPic ; WALKER (not used by Yellow content)
+	dba CalPic ; IMAKUNI (not used by Yellow content)
+	dba CalPic ; LAWRENCE (not used by Yellow content)
+	dba CalPic ; REI (not used by Yellow content)
+	dba CalPic ; FIREBREATHER_ASHES (not used by Yellow content)
+	dba JrTrainerMPic
+	dba JrTrainerFPic
+	dba ChannelerPic
+	dba GamblerPic
+	dba BlueRival1Pic
+	dba BlueRival2Pic
+	dba BlueChampionPic
 	assert_table_length NUM_TRAINER_CLASSES
 	dba OmastarFossilPic
 	dba KabutopsFossilPic

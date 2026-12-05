@@ -91,7 +91,7 @@ INCLUDE "gfx/splash/bsod.pal"
 
 BSODMessage:
 	text  "      #mon"
-	next1 " Polished Crystal"
+	next1 " Polished Yellow"
 	next  "       ERROR"
 	next1 "------------------"
 	next  "Please report this"
@@ -103,7 +103,7 @@ BSODMessage:
 
 VBABSODMessage:
 	text  "      #mon"
-	next1 " Polished Crystal"
+	next1 " Polished Yellow"
 	next  "       ERROR"
 	next1 "------------------"
 	next  "Please use a more"

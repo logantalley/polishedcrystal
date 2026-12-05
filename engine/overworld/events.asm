@@ -61,7 +61,6 @@ StartMap:
 	ld hl, wMapStatus
 	ld bc, wMapStatusEnd - wMapStatus
 	rst ByteFill
-	farcall InitCallReceiveDelay
 	call ClearJoypad
 EnterMap:
 	call SetUpFiveStepWildEncounterCooldown
@@ -211,6 +210,8 @@ PlayerEvents:
 	ld a, [wScriptRunning]
 	and a
 	ret nz
+
+	farcall PikachuFollower_Sync ; yellow: Pikachu follower
 
 	call CheckTrainerEvent
 	jr c, .ok
@@ -475,30 +476,11 @@ CheckTimeEvents:
 	and a
 	jr nz, .nothing
 
-	ld hl, wStatusFlags2
-	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
-	jr z, .do_daily
-
-	farcall CheckBugContestTimer
-	jr c, .end_bug_contest
-	xor a
-	ret
-
-.do_daily
 	farcall CheckDailyResetTimer
 	farcall CheckPokerusTick
-	farcall CheckPhoneCall
-	ret c
 
 .nothing
 	xor a
-	ret
-
-.end_bug_contest
-	ld a, BANK(BugCatchingContestOverScript)
-	ld hl, BugCatchingContestOverScript
-	call CallScript
-	scf
 	ret
 
 OWPlayerInput:
@@ -510,10 +492,6 @@ OWPlayerInput:
 ; Can't perform button actions while sliding on ice.
 	farcall CheckStandingOnIce
 	jr c, .NoAction
-
-	ld a, [wPanningAroundTinyMap]
-	and a
-	jr nz, .PanningAroundSnowtopMountain
 
 	call CheckAPressOW
 	jr c, .Action
@@ -532,15 +510,6 @@ OWPlayerInput:
 	scf
 	ret
 
-.PanningAroundSnowtopMountain
-	ldh a, [hJoyPressed]
-	and PAD_B
-	jr z, .NoAction
-	ld a, BANK(SnowtopMountainOutsideStopPanningScript)
-	ld hl, SnowtopMountainOutsideStopPanningScript
-	call CallScript
-	scf
-	ret
 
 CheckAPressOW:
 	ldh a, [hJoyPressed]
@@ -577,6 +546,18 @@ TryObjectEvent:
 	ld a, [hl]
 	ldh [hLastTalked], a
 
+	; yellow: talking to the Pikachu follower
+	cp PIKACHU_FOLLOWER_MAPOBJ
+	jr nz, .not_pikachu
+	ld a, [wPikachuFollowFlags]
+	bit PIKAFOLLOW_ACTIVE_F, a
+	ld a, PIKACHU_FOLLOWER_MAPOBJ
+	jr z, .not_pikachu
+	ld a, BANK(PikachuTalkScript)
+	ld hl, PikachuTalkScript
+	jmp CallScript
+
+.not_pikachu
 	call GetMapObject
 	ld hl, MAPOBJECT_TYPE
 	add hl, bc
@@ -945,8 +926,8 @@ CountStep:
 	and a
 	jr nz, .done
 
-	; If there is a special phone call, don't count the step.
-	farcall CheckSpecialPhoneCall
+	; Yellow Safari Game step counter (yellow area4)
+	farcall YellowSafariStep
 	jr c, .doscript
 
 	; If Repel wore off, don't count the step.
@@ -989,7 +970,6 @@ CountStep:
 	jr c, .doscript
 
 .skip_poison
-	call DoBikeStep
 
 .done
 	xor a
@@ -1122,7 +1102,6 @@ ChangeDirectionScript: ; 9
 WarpToSpawnPoint::
 	ld hl, wStatusFlags2
 	res STATUSFLAGS2_SAFARI_GAME_F, [hl]
-	res STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
 	ret
 
 RunMemScript:
@@ -1208,35 +1187,15 @@ RandomEncounter::
 ; Random encounter
 	call CheckWildEncounterCooldown
 	jr c, .nope
+	farcall YellowNoWildBattleHere ; Yellow's no-battle zones
+	jr c, .nope
 	call CanUseSweetHoney
 	jr nc, .nope
 	ld hl, wStatusFlags2
 	bit STATUSFLAGS2_SAFARI_GAME_F, [hl]
 	jr nz, .safari_game
-	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
-	jr nz, .bug_contest
 	farcall TryWildEncounter
 	jr nz, .nope
-.ok
-	ld a, [wTempWildMonSpecies]
-	cp SUICUNE
-	jr nz, .notroamingsuicune
-	ld a, BANK(RoamingSuicuneBattleScript)
-	ld hl, RoamingSuicuneBattleScript
-	jr .done
-.notroamingsuicune
-	cp RAIKOU
-	jr nz, .notroamingraikou
-	ld a, BANK(RoamingRaikouBattleScript)
-	ld hl, RoamingRaikouBattleScript
-	jr .done
-.notroamingraikou
-	cp ENTEI
-	jr nz, .notroaming
-	ld a, BANK(RoamingEnteiBattleScript)
-	ld hl, RoamingEnteiBattleScript
-	jr .done
-.notroaming
 	ld a, BANK(WildBattleScript)
 	ld hl, WildBattleScript
 .done
@@ -1251,13 +1210,6 @@ RandomEncounter::
 	ld hl, SafariGameBattleScript
 	jr .done
 
-.bug_contest
-	call _TryWildEncounter_BugContest
-	jr nc, .nope
-	ld a, BANK(BugCatchingContestBattleScript)
-	ld hl, BugCatchingContestBattleScript
-	jr .done
-
 .nope
 	ld a, 1
 	and a
@@ -1269,35 +1221,6 @@ WildBattleScript:
 	reloadmapafterbattle
 	end
 
-RoamingSuicuneBattleScript:
-	randomwildmon
-	startbattle
-	reloadmapafterbattle
-	special CheckBattleCaughtResult
-	iffalsefwd .nocatch
-	setflag ENGINE_PLAYER_CAUGHT_SUICUNE
-.nocatch
-	end
-
-RoamingRaikouBattleScript:
-	randomwildmon
-	startbattle
-	reloadmapafterbattle
-	special CheckBattleCaughtResult
-	iffalsefwd .nocatch
-	setflag ENGINE_PLAYER_CAUGHT_RAIKOU
-.nocatch
-	end
-
-RoamingEnteiBattleScript:
-	randomwildmon
-	startbattle
-	reloadmapafterbattle
-	special CheckBattleCaughtResult
-	iffalsefwd .nocatch
-	setflag ENGINE_PLAYER_CAUGHT_ENTEI
-.nocatch
-	end
 
 CanUseSweetHoney::
 	ld hl, wStatusFlags
@@ -1320,168 +1243,6 @@ CanUseSweetHoney::
 
 .no
 	and a
-	ret
-
-GetContestLocations:
-; Writes to wDexAreaMons. Assumes we're in the correct WRAM bank for this.
-; Parameters: e = type, d = region, c = species, b = form.
-	; Only Johto has Contests.
-	inc d
-	dec d
-	scf
-	ret nz
-
-	ld hl, ContestMons + 1
-	ld e, (ContestMonsEnd - ContestMons) / 5
-.loop
-	ld a, [hli]
-	cp c
-	ld a, [hli]
-	inc hl ; skip level min
-	inc hl ; skip level max
-	inc hl ; skip (next mon's) encounter rate
-	jr nz, .next
-	call DexCompareWildForm
-	jr z, .found_mon
-.next
-	dec e
-	jr nz, .loop
-	scf
-	ret
-.found_mon
-	lb de, GROUP_NATIONAL_PARK, MAP_NATIONAL_PARK
-	xor a ; ld a, JOHTO_REGION
-	farjp Pokedex_SetWildLandmark
-
-_TryWildEncounter_BugContest:
-	call TryWildEncounter_BugContest
-	ret nc
-; Pick a random mon out of ContestMons.
-.loop
-	call Random
-	cp 100 << 1
-	jr nc, .loop
-	srl a
-	ld hl, ContestMons
-	ld de, 5
-.CheckMon:
-	sub [hl]
-	jr c, .GotMon
-	add hl, de
-	jr .CheckMon
-.GotMon:
-	inc hl
-; Species
-	ld a, [hli]
-	ld [wTempWildMonSpecies], a
-; Form
-	ld a, [hli]
-	ld [wCurForm], a
-	ld [wWildMonForm], a
-; Min level
-	ld a, [hli]
-	ld d, a
-; Max level
-	ld a, [hl]
-	sub d
-	jr nz, .RandomLevel
-; If min and max are the same.
-	ld a, d
-	jr .GotLevel
-
-.RandomLevel:
-; Get a random level between the min and max.
-	ld c, a
-	inc c
-	call Random
-	ldh a, [hRandomAdd]
-	call SimpleDivide
-	add d
-.GotLevel:
-	ld [wCurPartyLevel], a
-	xor a
-	farjp CheckRepelEffect
-
-TryWildEncounter_BugContest:
-	ld a, [wPlayerTileCollision]
-	cp COLL_LONG_GRASS
-	ld b, 40 percent
-	jr z, .ok
-	ld b, 20 percent
-
-.ok
-	farcall ApplyMusicEffectOnEncounterRate
-	farcall ApplyCleanseTagEffectOnEncounterRate
-	call Random
-	ldh a, [hRandomAdd]
-	cp b
-	ret c
-	ld a, 1
-	and a
-	ret
-
-INCLUDE "data/wild/bug_contest_mons.asm"
-
-DoBikeStep::
-	; If the bike shop owner doesn't have our number, or
-	; if we've already gotten the call, we don't have to
-	; be here.
-	ld hl, wStatusFlags2
-	bit STATUSFLAGS2_BIKE_SHOP_CALL_F, [hl]
-	jr z, .NoCall
-
-	; If we're not on the bike, we don't have to be here.
-	ld a, [wPlayerState]
-	cp PLAYER_BIKE
-	jr nz, .NoCall
-
-	; If we're not in an area of phone service, we don't
-	; have to be here.
-	call GetMapPhoneService
-	and a
-	jr nz, .NoCall
-
-	; Check the bike step count and check whether we've
-	; taken 65536 of them yet.
-	ld hl, wBikeStep
-	ld a, [hli]
-	ld d, a
-	ld e, [hl]
-	cp 255
-	jr nz, .increment
-	ld a, e
-	cp 255
-	jr z, .dont_increment
-
-.increment
-	inc de
-	ld a, e
-	ld [hld], a
-	ld [hl], d
-
-.dont_increment
-	; If we've taken at least 1024 steps, have the bike
-	;  shop owner try to call us.
-	ld a, d
-	cp HIGH(1024)
-	jr c, .NoCall
-
-	; If a call has already been queued, don't overwrite
-	; that call.
-	ld a, [wSpecialPhoneCallID]
-	and a
-	jr nz, .NoCall
-
-	; Queue the call.
-	ld a, SPECIALCALL_BIKESHOP
-	ld [wSpecialPhoneCallID], a
-	ld hl, wStatusFlags2
-	res STATUSFLAGS2_BIKE_SHOP_CALL_F, [hl]
-	scf
-	ret
-
-.NoCall:
-	xor a
 	ret
 
 INCLUDE "engine/overworld/landmarks.asm"

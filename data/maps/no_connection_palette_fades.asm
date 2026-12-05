@@ -9,5 +9,4 @@ MACRO no_connection_palette_fade
 ENDM
 
 MapConnectionsWithoutPaletteFade:
-	no_connection_palette_fade RUGGED_ROAD_NORTH, RUGGED_ROAD_SOUTH
 	db -1 ; end

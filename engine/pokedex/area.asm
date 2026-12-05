@@ -24,10 +24,9 @@ Pokedex_Area:
 	push af
 	ld a, $1
 	ldh [rWBK], a
-	; default to current region and time of day
-	call RegionCheck
+	; default to Kanto (the only region) and current time of day
 	assert DEXAREA_REGION_MASK == %01110000
-	swap e
+	ld e, KANTO_REGION << 4
 	ld a, [wTimeOfDay]
 	cp EVE
 	jr nz, .not_evening
@@ -73,13 +72,6 @@ _Pokedex_Area:
 
 	; Retrieve the area tilemap
 	ld hl, DexTilemap_Kanto
-	dec d
-	jr z, .got_tilemap
-	ld hl, DexTilemap_Orange
-	dec d
-	jr z, .got_tilemap
-	ld hl, DexTilemap_Johto
-.got_tilemap
 	call Pokedex_LoadTilemapWithIconAndForm
 
 	pop de
@@ -158,37 +150,8 @@ _Pokedex_Area:
 	jr .switch_dex_screen
 
 .pressed_select
-	; Check if there's at least one region with a valid nest.
-	ld b, -1 ; all regions
-	call Pokedex_CountLocations
-	jr z, .joypad_loop
-	ld b, 0 ; don't update lastmode
-
-	; Switch displayed region
-	ld hl, hPokedexAreaMode
-	ld a, [hl]
-	add $10
-	ld [hl], a
-	and DEXAREA_REGION_MASK
-	cp NUM_REGIONS << 4
-	jr z, .loopback_area_mode
-
-	; Check if we've visited Kanto.
-	push hl
-	ld hl, wStatusFlags
-	bit STATUSFLAGS_HALL_OF_FAME_F, [hl]
-	pop hl
-	jr z, .loopback_area_mode
-
-	; If we're switching to Orange Islands, check if we've visited it.
-	cp ORANGE_REGION << 4
-	jr nz, .cycle_area
-	push hl
-	ld hl, wStatusFlags2
-	bit STATUSFLAGS2_SEEN_SHAMOUTI_F, [hl]
-	pop hl
-	jr nz, .cycle_area
-	jr .loopback_area_mode
+	; Kanto is the only region: nothing to switch to.
+	jmp .joypad_loop
 
 .pressed_start
 	ld a, 1
@@ -270,26 +233,6 @@ Pokedex_ReloadValidLocations:
 	inc d
 	ld a, d
 	cp NUM_REGIONS
-	jr z, .finish
-
-	; Check if we have unlocked the region
-	cp ORANGE_REGION
-	jr nz, .check_kanto
-	push hl
-	ld hl, wStatusFlags2
-	ld a, BANK(wStatusFlags2)
-	call GetFarWRAMByte
-	pop hl
-	bit STATUSFLAGS2_SEEN_SHAMOUTI_F, a
-	jr z, .finish
-	; Redundant to run the check below again, but means less space used.
-.check_kanto
-	push hl
-	ld hl, wStatusFlags
-	ld a, BANK(wStatusFlags)
-	call GetFarWRAMByte
-	pop hl
-	bit STATUSFLAGS_HALL_OF_FAME_F, a
 	jr nz, .outer_loop
 
 .finish
@@ -485,29 +428,8 @@ Pokedex_GetAreaOAM:
 	call Pokedex_WriteOAM
 
 .a_highlight_done
-	; Write (SEL) button
-	ld b, -1
-	call Pokedex_CountLocations
-	ret z
-
-	ldh a, [hPokedexAreaMode]
-	and DEXAREA_REGION_MASK
-	cp ORANGE_REGION << 4
-	lb de, 1, 7
-	lb hl, 3, $0b
-	lb bc, 115, 143
-	jr nz, .not_orange
-	ld b, 107
-.not_orange
-	call Pokedex_WriteOAM
-	ld d, 1
-	ld l, $11
-	call Pokedex_WriteOAM
-	ld d, 1
-	ld l, $10
-	dec b
-	dec b
-	jmp Pokedex_WriteOAM
+	; No (SEL) button: Kanto is the only region.
+	ret
 
 Pokedex_GetMonLocations:
 ; Creates a table of nest coordinates for the given area mode.
@@ -553,54 +475,10 @@ Pokedex_GetMonLocations:
 	jr z, .headbutt
 	dec a ; cp DEXAREA_ROCK_SMASH
 	jr z, .rock_smash
-	dec a
-	jr z, .contest
-
-	; Roamers.
-	ld hl, wRoamMon1Species
-	ld a, d ; region
-	ld e, 3 ; iterator
-	scf ; Mark as unknown unless otherwise specified later.
-.loop
-	push de
-	push af
-	ld a, BANK(wRoamMon1)
-	ldh [rWBK], a
-	ld a, [hl]
-	ld de, wRoamMon1Form - wRoamMon1Species
-	add hl, de
-	cp c
-	jr nz, .next
-	ld a, [hl]
-	call DexCompareWildForm
-	jr nz, .next
-	push hl
-	ld de, wRoamMon1MapGroup - wRoamMon1Form
-	add hl, de
-	ld a, [hli]
-	ld e, [hl]
-	ld d, a
-	pop hl
-	inc a
-	jr z, .next
-	ld a, BANK(wDexAreaMons)
-	ldh [rWBK], a
-	pop af
-	call Pokedex_SetWildLandmark_MaintainNoCarry
-	push af
-
-.next
-	ld de, wRoamMon2Species - wRoamMon1Form
-.next_add
-	add hl, de
-	pop af
-	pop de
-	dec e
-	jr nz, .loop
+	; Contest and roamers (none in Kanto).
+	scf
 	ret
 
-.contest
-	farjp GetContestLocations
 .wild
 	farjp GetWildLocations
 .fish

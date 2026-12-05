@@ -666,11 +666,8 @@ CheckAffection:
 	bit AFFECTION_OPT, a
 	jr z, .no_affection
 
-	; Affection doesn't function in Link or Battle Tower battles.
+	; Affection doesn't function in Link battles.
 	ld a, [wLinkMode]
-	and a
-	jr nz, .no_affection
-	ld a, [wInBattleTowerBattle]
 	and a
 	jr z, .cont
 .no_affection
@@ -780,9 +777,6 @@ BattleCommand_checkobedience:
 	and a
 	ret nz
 
-	ld a, [wInBattleTowerBattle]
-	and a
-	ret nz
 
 	ld a, [wInitialOptions]
 	bit TRADED_AS_OT_OPT, a
@@ -801,32 +795,28 @@ BattleCommand_checkobedience:
 	ret z
 
 .obeylevel
-	; The maximum obedience level is constrained by owned badges:
-	ld hl, wJohtoBadges
+	; The maximum obedience level is constrained by owned badges
+	; (Gen 1 Yellow caps):
+	ld hl, wKantoBadges
 
-	; risingbadge
-	bit RISINGBADGE, [hl]
+	; earthbadge
+	bit EARTHBADGE, [hl]
 	ld a, MAX_LEVEL + 1
 	jr nz, .getlevel
 
-	; mineralbadge
-	bit MINERALBADGE, [hl]
+	; marshbadge
+	bit MARSHBADGE, [hl]
 	ld a, 70
 	jr nz, .getlevel
 
-	; fogbadge
-	bit FOGBADGE, [hl]
+	; rainbowbadge
+	bit RAINBOWBADGE, [hl]
 	ld a, 50
 	jr nz, .getlevel
 
-	; hivebadge
-	bit HIVEBADGE, [hl]
+	; cascadebadge
+	bit CASCADEBADGE, [hl]
 	ld a, 30
-	jr nz, .getlevel
-
-	; zephyrbadge
-	bit ZEPHYRBADGE, [hl]
-	ld a, 20
 	jr nz, .getlevel
 
 	; no badges
@@ -2930,9 +2920,6 @@ BattleCommand_criticaltext:
 .crit_text_done
 	; Add 1 to the critical hit count if it's the player's turn
 	ld a, [wLinkMode]
-	and a
-	jr nz, .cont
-	ld a, [wInBattleTowerBattle]
 	and a
 	jr nz, .cont
 	ldh a, [hBattleTurn]

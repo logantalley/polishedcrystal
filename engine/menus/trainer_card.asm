@@ -68,8 +68,6 @@ TrainerCard:
 .Jumptable:
 	dw TrainerCard_Page1_LoadGFX
 	dw TrainerCard_Page1_Joypad
-	dw TrainerCard_Page2_LoadGFX
-	dw TrainerCard_Page2_Joypad
 	dw TrainerCard_Page3_LoadGFX
 	dw TrainerCard_Page3_Joypad
 	dw TrainerCard_Quit
@@ -112,73 +110,6 @@ TrainerCard_Page1_Joypad:
 	ld [wJumptableIndex], a
 	ret
 
-TrainerCard_Page2_LoadGFX:
-	call ClearSprites
-	call TrainerCardSetup_ClearBottomHalf
-	call ApplyTilemapInVBlank
-
-	ld a, CGB_TRAINER_CARD_2
-	call GetCGBLayout
-	call SetDefaultBGPAndOBP
-	call ApplyTilemapInVBlank
-
-	ld de, CardBadgesGFX
-	call TrainerCard_LoadHeaderGFX
-
-	ld hl, LeaderGFX
-	ld de, vTiles2 tile $2f
-	lb bc, BANK(LeaderGFX), $50
-	call DecompressRequest2bpp
-
-	ld hl, BadgeGFX
-	ld de, vTiles0 tile $00
-	lb bc, BANK(BadgeGFX), $2c
-	call DecompressRequest2bpp
-
-	ld hl, TrainerCard_JohtoBadgesOAM
-	call TrainerCard_Page2_3_InitObjectsAndStrings
-	jr TrainerCard_IncrementJumptable
-
-TrainerCard_Page2_Joypad:
-	ld hl, TrainerCard_JohtoBadgesOAM
-	call TrainerCard_Page2_3_AnimateBadges
-	ld hl, hJoyLast
-	ld a, [hl]
-	and PAD_RIGHT
-	jr nz, .pressed_right
-	ld a, [hl]
-	and PAD_A
-	jr nz, .pressed_a
-	ld a, [hl]
-	and PAD_LEFT
-	ret z
-
-; pressed_left
-	xor a
-	ld [wJumptableIndex], a
-	ret
-
-.pressed_right
-	ld a, [wKantoBadges]
-	and a
-	ret z
-	ld a, $4
-	ld [wJumptableIndex], a
-	ret
-
-.pressed_a
-	ld a, [wKantoBadges]
-	and a
-	jr z, .quit
-	ld a, $4
-	ld [wJumptableIndex], a
-	ret
-
-.quit
-	ld a, $6
-	ld [wJumptableIndex], a
-	ret
-
 TrainerCard_Page3_LoadGFX:
 	call ClearSprites
 	call TrainerCardSetup_ClearBottomHalf
@@ -218,12 +149,12 @@ TrainerCard_Page3_Joypad:
 	ret z
 
 ; pressed_left
-	ld a, $2
+	xor a
 	ld [wJumptableIndex], a
 	ret
 
 .quit
-	ld a, $6
+	ld a, $4
 	ld [wJumptableIndex], a
 	ret
 
@@ -607,55 +538,6 @@ endr
 	db 8, 8, 2, OAM_XFLIP
 	db -1
 
-TrainerCard_JohtoBadgesOAM:
-; Template OAM data for each badge on the trainer card.
-; Format:
-	; y, x, palette1, palette2, palette3, palette4
-	; cycle 1: face tile, in1 tile, in2 tile, in3 tile
-	; cycle 2: face tile, in1 tile, in2 tile, in3 tile
-
-	dw wJohtoBadges
-
-	; Zephyr Badge
-	db $68, $18, 0, 0, 0, 0
-	db $00, $20, $24, $20 | $80
-	db $00, $20, $24, $20 | $80
-
-	; Hive Badge
-	db $68, $38, 1, 1, 1, 1
-	db $04, $20, $24, $20 | $80
-	db $04, $20, $24, $20 | $80
-
-	; Plain Badge
-	db $68, $58, 2, 2, 2, 2
-	db $08, $20, $24, $20 | $80
-	db $08, $20, $24, $20 | $80
-
-	; Fog Badge
-	db $68, $78, 3, 3, 3, 3
-	db $0c, $20, $24, $20 | $80
-	db $0c | $80, $20, $24, $20 | $80
-
-	; Mineral Badge
-	db $80, $38, 4, 4, 4, 4
-	db $10, $20, $24, $20 | $80
-	db $10, $20, $24, $20 | $80
-
-	; Storm Badge
-	db $80, $18, 5, 5, 5, 5
-	db $14, $20, $24, $20 | $80
-	db $14 | $80, $20, $24, $20 | $80
-
-	; Glacier Badge
-	db $80, $58, 6, 6, 6, 6
-	db $18, $20, $24, $20 | $80
-	db $18, $20, $24, $20 | $80
-
-	; Rising Badge
-	db $80, $78, 7, 7, 7, 7
-	db $1c, $20, $24, $20 | $80
-	db $1c, $20, $24, $20 | $80
-
 TrainerCard_KantoBadgesOAM:
 ; Template OAM data for each badge on the trainer card.
 ; Format:
@@ -710,7 +592,5 @@ CardDividerGFX: INCBIN "gfx/trainer_card/divider.2bpp"
 CardStatusGFX:  INCBIN "gfx/trainer_card/status.2bpp" ; must come after CardDividerGFX
 CardBadgesGFX:  INCBIN "gfx/trainer_card/badges.2bpp"
 
-LeaderGFX:  INCBIN "gfx/trainer_card/johto_leaders.2bpp.lzp"
 LeaderGFX2: INCBIN "gfx/trainer_card/kanto_leaders.2bpp.lzp"
-BadgeGFX:   INCBIN "gfx/trainer_card/johto_badges.2bpp.lzp"
 BadgeGFX2:  INCBIN "gfx/trainer_card/kanto_badges.2bpp.lzp"

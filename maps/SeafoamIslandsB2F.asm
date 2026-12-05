@@ -2,79 +2,71 @@ SeafoamIslandsB2F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_CMDQUEUE, SeafoamIslandsB2FSetUpStoneTable
 
 	def_warp_events
-	warp_event 25, 15, SEAFOAM_ISLANDS_B1F, 3
-	warp_event 15,  7, SEAFOAM_ISLANDS_B1F, 4
-	warp_event 13, 13, SEAFOAM_ISLANDS_B1F, 5
-	warp_event  7, 15, SEAFOAM_ISLANDS_B1F, 6
-	warp_event 35,  7, SEAFOAM_ISLANDS_B3F, 1
-	warp_event 28,  9, SEAFOAM_ISLANDS_B3F, 2
-	warp_event 35, 15, SEAFOAM_ISLANDS_B3F, 3
-	warp_event  4, 13, SEAFOAM_ISLANDS_B3F, 4
+	warp_event  5,  3, SEAFOAM_ISLANDS_B1F, 1
+	warp_event  5, 13, SEAFOAM_ISLANDS_B3F, 1
+	warp_event 13,  7, SEAFOAM_ISLANDS_B1F, 3
+	warp_event 19, 15, SEAFOAM_ISLANDS_B1F, 4
+	warp_event 25,  3, SEAFOAM_ISLANDS_B3F, 4
+	warp_event 25, 11, SEAFOAM_ISLANDS_B1F, 6
+	warp_event 25, 14, SEAFOAM_ISLANDS_B3F, 5
+	warp_event 19,  7, SEAFOAM_ISLANDS_B1F, 10 ; landing from the hole above
+	warp_event 22,  7, SEAFOAM_ISLANDS_B1F, 11 ; landing from the hole above
+	warp_event 19,  6, SEAFOAM_ISLANDS_B3F, 8 ; hole
+	warp_event 22,  6, SEAFOAM_ISLANDS_B3F, 9 ; hole
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  7,  9, BGEVENT_ITEM + PEARL, EVENT_SEAFOAM_ISLANDS_B2F_HIDDEN_PEARL_1
-	bg_event 35, 13, BGEVENT_ITEM + PEARL, EVENT_SEAFOAM_ISLANDS_B2F_HIDDEN_PEARL_2
+	bg_event 15, 15, BGEVENT_ITEM + NUGGET, EVENT_SEAFOAM_ISLANDS_B2F_HIDDEN_NUGGET
 
 	def_object_events
-	object_event 11,  4, SPRITE_SKIER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerSkierCady, -1
-	object_event 16,  5, SPRITE_BOARDER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerBoarderShaun, -1
-	object_event 25,  8, SPRITE_BOARDER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerBoarderBryce, -1
-	itemball_event 15, 16, WATER_STONE, 1, EVENT_SEAFOAM_ISLANDS_B2F_WATER_STONE
+	strengthboulder_event 18,  6, EVENT_TOGGLE_SEAFOAM_ISLANDS_B2F_BOULDER_1
+	strengthboulder_event 23,  6, EVENT_TOGGLE_SEAFOAM_ISLANDS_B2F_BOULDER_2
 
-GenericTrainerSkierCady:
-	generictrainer SKIER, CADY, EVENT_BEAT_SKIER_CADY, SkierCadySeenText, SkierCadyBeatenText
+	object_const_def
+	const SEAFOAMISLANDSB2F_BOULDER1
+	const SEAFOAMISLANDSB2F_BOULDER2
 
-	text "That was a hot"
-	line "battle!"
-	done
 
-GenericTrainerBoarderShaun:
-	generictrainer BOARDER, SHAUN, EVENT_BEAT_BOARDER_SHAUN, BoarderShaunSeenText, BoarderShaunBeatenText
+SeafoamIslandsB2FSetUpStoneTable:
+	usestonetable .StoneTable
+	endcallback
 
-	text "All right, please"
-	line "pass through!"
-	done
+.StoneTable:
+	stonetable 10, SEAFOAMISLANDSB2F_BOULDER1, .Hole1Boulder1
+	stonetable 10, SEAFOAMISLANDSB2F_BOULDER2, .Hole1Boulder2
+	stonetable 11, SEAFOAMISLANDSB2F_BOULDER1, .Hole2Boulder1
+	stonetable 11, SEAFOAMISLANDSB2F_BOULDER2, .Hole2Boulder2
+	db -1
 
-GenericTrainerBoarderBryce:
-	generictrainer BOARDER, BRYCE, EVENT_BEAT_BOARDER_BRYCE, BoarderBryceSeenText, BoarderBryceBeatenText
+.Hole1Boulder1:
+	disappear SEAFOAMISLANDSB2F_BOULDER1
+	sjumpfwd .Hole1
 
-	text "Trainers are"
-	line "everywhere."
-	done
+.Hole1Boulder2:
+	disappear SEAFOAMISLANDSB2F_BOULDER2
+.Hole1:
+	setevent EVENT_SEAFOAM3_BOULDER1_DOWN_HOLE
+	clearevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_3
+	sjumpfwd .Fell
 
-SkierCadySeenText:
-	text "To beat the cold,"
-	line "try warm clothes"
-	cont "and a hot drink!"
-	done
+.Hole2Boulder1:
+	disappear SEAFOAMISLANDSB2F_BOULDER1
+	sjumpfwd .Hole2
 
-SkierCadyBeatenText:
-	text "Argh, all the way"
-	line "out here!"
-	done
+.Hole2Boulder2:
+	disappear SEAFOAMISLANDSB2F_BOULDER2
+.Hole2:
+	setevent EVENT_SEAFOAM3_BOULDER2_DOWN_HOLE
+	clearevent EVENT_TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_4
+	sjumpfwd .Fell
 
-BoarderShaunSeenText:
-	text "Hey, hey, you're"
-	line "in my way! Right!"
-	done
+.Fell:
+	pause 30
+	playsound SFX_STRENGTH
+	earthquake 80
+	end
 
-BoarderShaunBeatenText:
-	text "I got kicked"
-	line "around…"
-	done
-
-BoarderBryceSeenText:
-	text "What did you"
-	line "come all the way"
-	cont "out here for,"
-	cont "I wonder."
-	done
-
-BoarderBryceBeatenText:
-	text "I lost all the"
-	line "way out here…"
-	done

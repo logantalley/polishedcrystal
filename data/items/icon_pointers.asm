@@ -271,30 +271,19 @@ KeyItemIconPointers:
 	dba CandyJarIcon
 	dba TypeChartIcon
 	dba GBCSoundsIcon
-	dba BlueCardIcon
-	dba SquirtBottleIcon
 	dba SilphScope2Icon
-	dba MysteryEggIcon
-	dba SecretPotionIcon
-	dba GoGogglesIcon
-	dba RedScaleIcon
 	dba CardKeyIcon
-	dba BasementKeyIcon
-	dba LostItemIcon
-	dba MachinePartIcon
-	dba RainbowWingIcon
-	dba SilverWingIcon
-	dba ClearBellIcon
-	dba GSBallIcon
 	dba SSTicketIcon
-	dba PassIcon
-	dba OrangeTicketIcon
-	dba MysticTicketIcon
-	dba OldSeaMapIcon
+	dba TownMapIcon
 	dba LiftKeyIcon
 	dba HarshLureIcon
 	dba PotentLureIcon
 	dba MalignLureIcon
+	dba SecretKeyIcon
+	dba BikeVoucherIcon
+	dba GoldTeethIcon
+	dba OaksParcelIcon
+	dba PokeFluteIcon
 	dba ShinyCharmIcon
 	dba OvalCharmIcon
 	dba CatchCharmIcon

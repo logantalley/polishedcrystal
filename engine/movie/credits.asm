@@ -343,7 +343,7 @@ ParseCredits:
 	ld e, MUSIC_NONE
 	call PlayMusic
 	call DelayFrame
-	ld e, MUSIC_CREDITS
+	ld e, MUSIC_CREDITS_RBY ; Yellow ending theme
 	call PlayMusic
 	jmp .loop
 

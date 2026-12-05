@@ -24,7 +24,6 @@ MapSetupScript_Teleport:
 	mapsetup ResetPlayerObjectAction
 MapSetupScript_Fly:
 	mapsetup FadeOutPalettes
-	mapsetup JumpRoamMons
 MapSetupScript_Warp:
 	mapsetup DisableLCD
 	mapsetup DisableDynPalUpdates
@@ -101,6 +100,7 @@ MapSetupScript_Connection:
 	mapsetup DecompressMetatiles
 	mapsetup DisableDynPalUpdates
 	mapsetup LoadMapObjects_Connection
+	mapsetup PikachuFollowerConnection
 	mapsetup FadeToMapMusic
 	mapsetup LoadMapPalettes
 	mapsetup ClearSavedObjPals
@@ -108,7 +108,6 @@ MapSetupScript_Connection:
 	mapsetup MapConnOWFadePalettesInit
 	mapsetup InitMapNameSign
 	mapsetup LoadWildMonData
-	mapsetup UpdateRoamMons
 	mapsetup ActivateMapAnims
 	db -1 ; end
 
@@ -142,7 +141,6 @@ MapSetupScript_Train:
 	mapsetup FadeInPalettes
 	mapsetup ActivateMapAnims
 	mapsetup LoadWildMonData
-	mapsetup UpdateRoamMons
 	db -1 ; end
 
 MapSetupScript_ReloadMap:

@@ -84,18 +84,6 @@ _UsedMulchText::
 	line "fertilized!"
 	done
 
-SECTION "_WhichApricornText", ROMX
-_WhichApricornText::
-	text "Which Apricorn"
-	line "should I use?"
-	done
-
-SECTION "_HowManyShouldIMakeText", ROMX
-_HowManyShouldIMakeText::
-	text "How many should I"
-	line "make?"
-	done
-
 SECTION "_HowManyDoYouWantToSellText", ROMX
 _HowManyDoYouWantToSellText::
 	text "How many do you"
@@ -346,43 +334,6 @@ _LookGiantDecoText::
 	line "fluffy and cuddly."
 	done
 
-SECTION "_MomHiHowAreYouText", ROMX
-_MomHiHowAreYouText::
-	text "Hi, <PLAYER>!"
-	line "How are you?"
-	prompt
-
-SECTION "_MomFoundAnItemText", ROMX
-_MomFoundAnItemText::
-	text "I found a useful"
-	line "item shopping, so"
-	prompt
-
-SECTION "_MomBoughtWithYourMoneyText", ROMX
-_MomBoughtWithYourMoneyText::
-	text "I bought it with"
-	line "your money. Sorry!"
-	prompt
-
-SECTION "_MomItsInPCText", ROMX
-_MomItsInPCText::
-	text "It's in your PC."
-	line "You'll like it!"
-	done
-
-SECTION "_MomFoundADollText", ROMX
-_MomFoundADollText::
-	text "While shopping"
-	line "today, I saw this"
-	cont "adorable doll, so"
-	prompt
-
-SECTION "_MomItsInYourRoomText", ROMX
-_MomItsInYourRoomText::
-	text "It's in your room."
-	line "You'll love it!"
-	done
-
 SECTION "_MonWasSentToText", ROMX
 _MonWasSentToText::
 	text_ram wPlayerTrademonSpeciesName
@@ -452,596 +403,6 @@ _ForYourMonWillTradeText::
 
 ; Oak's Pokémon Talk
 
-SECTION "_OPT_IntroText1", ROMX
-_OPT_IntroText1::
-	line "Mary: Prof.Oak's"
-	done
-
-SECTION "_OPT_IntroText2", ROMX
-_OPT_IntroText2::
-	line "#mon Talk!"
-	done
-
-SECTION "_OPT_IntroText3", ROMX
-_OPT_IntroText3::
-	line "With me, Mary!"
-	done
-
-SECTION "_OPT_OakText1", ROMX
-_OPT_OakText1::
-	line "Oak: "
-	text_ram wMonOrItemNameBuffer
-	done
-
-SECTION "_OPT_OakText2", ROMX
-_OPT_OakText2::
-	line "may be seen around"
-	done
-
-SECTION "_OPT_OakText3", ROMX
-_OPT_OakText3::
-	line ""
-	text_ram wStringBuffer1
-	text "."
-	done
-
-SECTION "_OPT_MaryText1", ROMX
-_OPT_MaryText1::
-	line "Mary: "
-	text_ram wStringBuffer1
-	text "'s"
-	done
-
-SECTION "OPT_SweetAdorably", ROMX
-OPT_SweetAdorably::
-	line "sweet and adorably"
-	done
-
-SECTION "OPT_WigglySlickly", ROMX
-OPT_WigglySlickly::
-	line "wiggly and slickly"
-	done
-
-SECTION "OPT_AptlyNamed", ROMX
-OPT_AptlyNamed::
-	line "aptly named and"
-	done
-
-SECTION "OPT_UndeniablyKindOf", ROMX
-OPT_UndeniablyKindOf::
-	line "undeniably kind of"
-	done
-
-SECTION "OPT_Unbearably", ROMX
-OPT_Unbearably::
-	line "so, so unbearably"
-	done
-
-SECTION "OPT_WowImpressively", ROMX
-OPT_WowImpressively::
-	line "wow, impressively"
-	done
-
-SECTION "OPT_AlmostPoisonously", ROMX
-OPT_AlmostPoisonously::
-	line "almost poisonously"
-	done
-
-SECTION "OPT_Sensually", ROMX
-OPT_Sensually::
-	line "ooh, so sensually"
-	done
-
-SECTION "OPT_Mischievously", ROMX
-OPT_Mischievously::
-	line "so mischievously"
-	done
-
-SECTION "OPT_Topically", ROMX
-OPT_Topically::
-	line "so very topically"
-	done
-
-SECTION "OPT_Addictively", ROMX
-OPT_Addictively::
-	line "sure addictively"
-	done
-
-SECTION "OPT_LooksInWater", ROMX
-OPT_LooksInWater::
-	line "looks in water is"
-	done
-
-SECTION "OPT_EvolutionMustBe", ROMX
-OPT_EvolutionMustBe::
-	line "evolution must be"
-	done
-
-SECTION "OPT_Provocatively", ROMX
-OPT_Provocatively::
-	line "provocatively"
-	done
-
-SECTION "OPT_FlippedOut", ROMX
-OPT_FlippedOut::
-	line "so flipped out and"
-	done
-
-SECTION "OPT_HeartMeltingly", ROMX
-OPT_HeartMeltingly::
-	line "heart-meltingly"
-	done
-
-SECTION "OPT_Cute", ROMX
-OPT_Cute::
-	line "cute."
-	done
-
-SECTION "OPT_Weird", ROMX
-OPT_Weird::
-	line "weird."
-	done
-
-SECTION "OPT_Pleasant", ROMX
-OPT_Pleasant::
-	line "pleasant."
-	done
-
-SECTION "OPT_BoldSortOf", ROMX
-OPT_BoldSortOf::
-	line "bold, sort of."
-	done
-
-SECTION "OPT_Frightening", ROMX
-OPT_Frightening::
-	line "frightening."
-	done
-
-SECTION "OPT_SuaveDebonair", ROMX
-OPT_SuaveDebonair::
-	line "suave & debonair!"
-	done
-
-SECTION "OPT_Powerful", ROMX
-OPT_Powerful::
-	line "powerful."
-	done
-
-SECTION "OPT_Exciting", ROMX
-OPT_Exciting::
-	line "exciting."
-	done
-
-SECTION "OPT_Groovy", ROMX
-OPT_Groovy::
-	line "groovy!"
-	done
-
-SECTION "OPT_Inspiring", ROMX
-OPT_Inspiring::
-	line "inspiring."
-	done
-
-SECTION "OPT_Friendly", ROMX
-OPT_Friendly::
-	line "friendly."
-	done
-
-SECTION "OPT_HotHotHot", ROMX
-OPT_HotHotHot::
-	line "hot, hot, hot!"
-	done
-
-SECTION "OPT_Stimulating", ROMX
-OPT_Stimulating::
-	line "stimulating."
-	done
-
-SECTION "OPT_Guarded", ROMX
-OPT_Guarded::
-	line "guarded."
-	done
-
-SECTION "OPT_Lovely", ROMX
-OPT_Lovely::
-	line "lovely."
-	done
-
-SECTION "OPT_Speedy", ROMX
-OPT_Speedy::
-	line "speedy."
-	done
-
-SECTION "_OPT_PokemonChannelText", ROMX
-_OPT_PokemonChannelText::
-	text "#mon"
-	done
-
-; Pokémon Music Channel / Pokémusic
-
-SECTION "_BenIntroText1", ROMX
-_BenIntroText1::
-	line "Ben: #mon Music"
-	done
-
-SECTION "_BenIntroText2", ROMX
-_BenIntroText2::
-	line "Channel! ♪"
-	done
-
-SECTION "_BenIntroText3", ROMX
-_BenIntroText3::
-	line "It's me, DJ Ben! ♪"
-	done
-
-SECTION "_FernIntroText1", ROMX
-_FernIntroText1::
-	line "Fern: #music! ♪"
-	done
-
-SECTION "_FernIntroText2", ROMX
-_FernIntroText2::
-	line "With DJ Fern! ♪"
-	done
-
-SECTION "_BenFernText1", ROMX
-_BenFernText1::
-	line "Today's "
-	text_today
-	text ","
-	done
-
-SECTION "_BenFernText2A", ROMX
-_BenFernText2A::
-	line "so let's jam to"
-	done
-
-SECTION "_BenFernText2B", ROMX
-_BenFernText2B::
-	line "so chill out to"
-	done
-
-SECTION "_BenFernText3A", ROMX
-_BenFernText3A::
-	line "#mon March!"
-	done
-
-SECTION "_BenFernText3B", ROMX
-_BenFernText3B::
-	line "#mon Lullaby!"
-	done
-
-; Lucky Channel
-
-SECTION "_LC_Text1", ROMX
-_LC_Text1::
-	line "Reed: Yeehaw! How"
-	done
-
-SECTION "_LC_Text2", ROMX
-_LC_Text2::
-	line "y'all doin' now?"
-	done
-
-SECTION "_LC_Text3", ROMX
-_LC_Text3::
-	line "Whether you're up"
-	done
-
-SECTION "_LC_Text4", ROMX
-_LC_Text4::
-	line "or way down low,"
-	done
-
-SECTION "_LC_Text5", ROMX
-_LC_Text5::
-	line "don't you miss the"
-	done
-
-SECTION "_LC_Text6", ROMX
-_LC_Text6::
-	line "Lucky Number Show!"
-	done
-
-SECTION "_LC_Text7", ROMX
-_LC_Text7::
-	line "Today's Lucky"
-	done
-
-SECTION "_LC_Text8", ROMX
-_LC_Text8::
-	line "Number is "
-	text_pause
-	text_ram wStringBuffer1
-	text "!"
-	done
-
-SECTION "_LC_Text9", ROMX
-_LC_Text9::
-	line "I'll repeat that!"
-	done
-
-SECTION "_LC_Text10", ROMX
-_LC_Text10::
-	line "Match it and go to"
-	done
-
-SECTION "_LC_Text11", ROMX
-_LC_Text11::
-	line "the Radio Tower!"
-	done
-
-SECTION "_LC_DragText1", ROMX
-_LC_DragText1::
-	line "…Repeating myself"
-	done
-
-SECTION "_LC_DragText2", ROMX
-_LC_DragText2::
-	line "gets to be a drag…"
-	done
-
-; Places and People
-
-SECTION "_PnP_Text1", ROMX
-_PnP_Text1::
-	line "Places and People!"
-	done
-
-SECTION "_PnP_Text2", ROMX
-_PnP_Text2::
-	line "Brought to you by"
-	done
-
-SECTION "_PnP_Text3", ROMX
-_PnP_Text3::
-	line "me, DJ Lily!"
-	done
-
-SECTION "_PnP_Text4", ROMX
-_PnP_Text4::
-	line ""
-	text_ram wStringBuffer2
-	text " "
-	text_ram wStringBuffer1
-	done
-
-SECTION "_PnP_cute", ROMX
-_PnP_cute::
-	line "is cute."
-	done
-
-SECTION "_PnP_lazy", ROMX
-_PnP_lazy::
-	line "is sort of lazy."
-	done
-
-SECTION "_PnP_happy", ROMX
-_PnP_happy::
-	line "is always happy."
-	done
-
-SECTION "_PnP_noisy", ROMX
-_PnP_noisy::
-	line "is quite noisy."
-	done
-
-SECTION "_PnP_precocious", ROMX
-_PnP_precocious::
-	line "is precocious."
-	done
-
-SECTION "_PnP_bold", ROMX
-_PnP_bold::
-	line "is somewhat bold."
-	done
-
-SECTION "_PnP_picky", ROMX
-_PnP_picky::
-	line "is too picky!"
-	done
-
-SECTION "_PnP_sortofok", ROMX
-_PnP_sortofok::
-	line "is sort of OK."
-	done
-
-SECTION "_PnP_soso", ROMX
-_PnP_soso::
-	line "is just so-so."
-	done
-
-SECTION "_PnP_great", ROMX
-_PnP_great::
-	line "is actually great."
-	done
-
-SECTION "_PnP_mytype", ROMX
-_PnP_mytype::
-	line "is just my type."
-	done
-
-SECTION "_PnP_cool", ROMX
-_PnP_cool::
-	line "is so cool, no?"
-	done
-
-SECTION "_PnP_inspiring", ROMX
-_PnP_inspiring::
-	line "is inspiring!"
-	done
-
-SECTION "_PnP_weird", ROMX
-_PnP_weird::
-	line "is kind of weird."
-	done
-
-SECTION "_PnP_rightforme", ROMX
-_PnP_rightforme::
-	line "is right for me?"
-	done
-
-SECTION "_PnP_odd", ROMX
-_PnP_odd::
-	line "is definitely odd!"
-	done
-
-SECTION "_PnP_Text5", ROMX
-_PnP_Text5::
-	line ""
-	text_ram wStringBuffer1
-	done
-
-SECTION "_RocketRadioText1", ROMX
-_RocketRadioText1::
-	line "… …Ahem, we are"
-	done
-
-SECTION "_RocketRadioText2", ROMX
-_RocketRadioText2::
-	line "Team Rocket!"
-	done
-
-SECTION "_RocketRadioText3", ROMX
-_RocketRadioText3::
-	line "After three years"
-	done
-
-SECTION "_RocketRadioText4", ROMX
-_RocketRadioText4::
-	line "of preparation, we"
-	done
-
-SECTION "_RocketRadioText5", ROMX
-_RocketRadioText5::
-	line "have risen again"
-	done
-
-SECTION "_RocketRadioText6", ROMX
-_RocketRadioText6::
-	line "from the ashes!"
-	done
-
-SECTION "_RocketRadioText7", ROMX
-_RocketRadioText7::
-	line "Giovanni! "
-	text_pause
-	text "Can you"
-	done
-
-SECTION "_RocketRadioText8", ROMX
-_RocketRadioText8::
-	line "hear?"
-	text_pause
-	text " We did it!"
-	done
-
-SECTION "_RocketRadioText9", ROMX
-_RocketRadioText9::
-	line ""
-	text_pause
-	text "Where is our boss?"
-	done
-
-SECTION "_RocketRadioText10", ROMX
-_RocketRadioText10::
-	line ""
-	text_pause
-	text "Is he listening?"
-	done
-
-SECTION "_BuenaRadioText1", ROMX
-_BuenaRadioText1::
-	line "Buena: Buena here!"
-	done
-
-SECTION "_BuenaRadioText2", ROMX
-_BuenaRadioText2::
-	line "Today's password!"
-	done
-
-SECTION "_BuenaRadioText3", ROMX
-_BuenaRadioText3::
-	line "Let me think… It's"
-	done
-
-SECTION "_BuenaRadioText4", ROMX
-_BuenaRadioText4::
-	line ""
-	text_ram wStringBuffer1
-	text "!"
-	done
-
-SECTION "_BuenaRadioText5", ROMX
-_BuenaRadioText5::
-	line "Don't forget it!"
-	done
-
-SECTION "_BuenaRadioText6", ROMX
-_BuenaRadioText6::
-	line "I'm in Goldenrod's"
-	done
-
-SECTION "_BuenaRadioText7", ROMX
-_BuenaRadioText7::
-	line "Radio Tower!"
-	done
-
-SECTION "_BuenaRadioMidnightText1", ROMX
-_BuenaRadioMidnightText1::
-	line "Buena: Oh my…"
-	done
-
-SECTION "_BuenaRadioMidnightText2", ROMX
-_BuenaRadioMidnightText2::
-	line "It's midnight! I"
-	done
-
-SECTION "_BuenaRadioMidnightText3", ROMX
-_BuenaRadioMidnightText3::
-	line "have to shut down!"
-	done
-
-SECTION "_BuenaRadioMidnightText4", ROMX
-_BuenaRadioMidnightText4::
-	line "Thanks for tuning"
-	done
-
-SECTION "_BuenaRadioMidnightText5", ROMX
-_BuenaRadioMidnightText5::
-	line "in to the end! But"
-	done
-
-SECTION "_BuenaRadioMidnightText6", ROMX
-_BuenaRadioMidnightText6::
-	line "don't stay up too"
-	done
-
-SECTION "_BuenaRadioMidnightText7", ROMX
-_BuenaRadioMidnightText7::
-	line "late! Presented to"
-	done
-
-SECTION "_BuenaRadioMidnightText8", ROMX
-_BuenaRadioMidnightText8::
-	line "you by DJ Buena!"
-	done
-
-SECTION "_BuenaRadioMidnightText9", ROMX
-_BuenaRadioMidnightText9::
-	line "I'm outta here!"
-	done
-
-SECTION "_BuenaRadioMidnightText10", ROMX
-_BuenaRadioMidnightText10::
-	line "…"
-	done
-
-SECTION "_BuenaOffTheAirText", ROMX
-_BuenaOffTheAirText::
-	line ""
-	done
-
 SECTION "Text_EnemyUsed", ROMX
 Text_EnemyUsed::
 	text "<ENEMY>"
@@ -1065,19 +426,6 @@ _AskFloorElevatorText::
 	text "Which floor?"
 	done
 
-SECTION "_BugCatchingContestTimeUpText", ROMX
-_BugCatchingContestTimeUpText::
-	text "Announcer: BEEEP!"
-
-	para "Time's up!"
-	done
-
-SECTION "_BugCatchingContestIsOverText", ROMX
-_BugCatchingContestIsOverText::
-	text "Announcer: The"
-	line "Contest is over!"
-	done
-
 SECTION "_RepelWoreOffText", ROMX
 _RepelWoreOffText::
 	text "Repel's effect"
@@ -1091,21 +439,6 @@ UseAnotherRepelText::
 
 	para "Use another?"
 	done
-
-SECTION "_JustSawSomeRareMonText", ROMX
-_JustSawSomeRareMonText::
-	text "I just saw some"
-	line "rare "
-	text_ram wStringBuffer1
-	text " in"
-	cont ""
-	text_ram wStringBuffer2
-	text "."
-
-	para "I'll call you if I"
-	line "see another rare"
-	cont "#mon, OK?"
-	prompt
 
 SECTION "_SavingRecordText", ROMX
 _SavingRecordText::
@@ -1315,147 +648,12 @@ _NPCTradeAfterText4::
 	line "to learn about it."
 	done
 
-SECTION "_MomLeavingText1", ROMX
-_MomLeavingText1::
-	text "Wow, that's a cute"
-	line "#mon."
-
-	para "Where did you get"
-	line "it?"
-
-	para "…"
-
-	para "So, you're leaving"
-	line "on an adventure…"
-
-	para "OK!"
-	line "I'll help too."
-
-	para "But what can I do"
-	line "for you?"
-
-	para "I know! I'll save"
-	line "money for you."
-
-	para "On a long journey,"
-	line "money's important."
-
-	para "Do you want me to"
-	line "save your money?"
-	done
-
-SECTION "_MomLeavingText2", ROMX
-_MomLeavingText2::
-	text "OK, I'll take care"
-	line "of your money."
-
-	para "………………"
-	prompt
-
-SECTION "_MomLeavingText3", ROMX
-_MomLeavingText3::
-	text "Be careful."
-
-	para "#mon are your"
-	line "friends. You need"
-	cont "to work as a team."
-
-	para "Now, go on!"
-	done
-
-SECTION "_MomIsThisAboutYourMoneyText", ROMX
-_MomIsThisAboutYourMoneyText::
-	text "Hi! Welcome home!"
-	line "You're trying very"
-	cont "hard, I see."
-
-	para "I've kept your"
-	line "room tidy."
-
-	para "Or is this about"
-	line "your money?"
-	done
-
-SECTION "_MomBankWhatDoYouWantToDoText", ROMX
-_MomBankWhatDoYouWantToDoText::
-	text "What do you want"
-	line "to do?"
-	done
-
-SECTION "_MomStoreMoneyText", ROMX
-_MomStoreMoneyText::
-	text "How much do you"
-	line "want to save?"
-	done
-
-SECTION "_MomTakeMoneyText", ROMX
-_MomTakeMoneyText::
-	text "How much do you"
-	line "want to take?"
-	done
-
-SECTION "_MomSaveMoneyText", ROMX
-_MomSaveMoneyText::
-	text "Do you want to"
-	line "save some money?"
-	done
-
-SECTION "_MomHaventSavedThatMuchText", ROMX
-_MomHaventSavedThatMuchText::
-	text "You haven't saved"
-	line "that much."
-	prompt
-
-SECTION "_MomNotEnoughRoomInWalletText", ROMX
-_MomNotEnoughRoomInWalletText::
-	text "You can't take"
-	line "that much."
-	prompt
-
-SECTION "_MomInsufficientFundsInWalletText", ROMX
-_MomInsufficientFundsInWalletText::
-	text "You don't have"
-	line "that much."
-	prompt
-
-SECTION "_MomNotEnoughRoomInBankText", ROMX
-_MomNotEnoughRoomInBankText::
-	text "You can't save"
-	line "that much."
-	prompt
-
-SECTION "_MomStartSavingMoneyText", ROMX
-_MomStartSavingMoneyText::
-	text "OK, I'll save your"
-	line "money. Trust me!"
-
-	para "<PLAYER>, stick"
-	line "with it!"
-	done
-
-SECTION "_MomStoredMoneyText", ROMX
-_MomStoredMoneyText::
-	text "Your money's safe"
-	line "here! Get going!"
-	done
-
-SECTION "_MomTakenMoneyText", ROMX
-_MomTakenMoneyText::
-	text "<PLAYER>, don't"
-	line "give up!"
-	done
-
-SECTION "_MomJustDoWhatYouCanText", ROMX
-_MomJustDoWhatYouCanText::
-	text "Just do what"
-	line "you can."
-	done
-
 SECTION "_DayCareManIntroText", ROMX
 _DayCareManIntroText::
-	text "I'm the Day-Care"
-	line "Man. Want me to"
-	cont "raise a #mon?"
+	text "I run a Daycare."
+	line "Would you like me"
+	cont "to raise one of"
+	cont "your #mon?"
 	done
 
 SECTION "_DayCareManIntroEggText", ROMX
@@ -1509,14 +707,14 @@ _DayCareLadyIntroEggText::
 
 SECTION "_WhatShouldIRaiseText", ROMX
 _WhatShouldIRaiseText::
-	text "What should I"
-	line "raise for you?"
+	text "Which #mon"
+	line "should I raise?"
 	prompt
 
 SECTION "_OnlyOneMonText", ROMX
 _OnlyOneMonText::
-	text "Oh? But you have"
-	line "just one #mon."
+	text "You only have one"
+	line "#mon with you."
 	prompt
 
 SECTION "_CantAcceptEggText", ROMX
@@ -1540,88 +738,82 @@ _LastHealthyMonText::
 
 SECTION "_IllRaiseYourMonText", ROMX
 _IllRaiseYourMonText::
-	text "OK. I'll raise"
-	line "your "
+	text "Fine, I'll look"
+	line "after "
 	text_ram wStringBuffer1
-	text "."
+	cont "for a while."
 	prompt
 
 SECTION "_ComeBackLaterText", ROMX
 _ComeBackLaterText::
-	text "Come back for it"
-	line "later."
+	text "Come see me in"
+	line "a while."
 	done
 
 SECTION "_AreWeGeniusesText", ROMX
 _AreWeGeniusesText::
-	text "Are we geniuses or"
-	line "what? Want to see"
-	cont "your "
+	text "Your "
 	text_ram wStringBuffer1
-	text "?"
-	done
+	line "has grown a lot!"
+
+	para "By level, it's"
+	line "grown by "
+	text_decimal wStringBuffer2 + 1, 1, 3
+	text "!"
+
+	para "Aren't I great?"
+	prompt
 
 SECTION "_YourMonHasGrownText", ROMX
 _YourMonHasGrownText::
-	text "Your "
-	text_ram wStringBuffer1
-	line "has grown a lot."
-
-	para "Its level grew"
-	line "by "
-	text_decimal wStringBuffer2 + 1, 1, 3
-	text "."
-
-	para "If you want your"
-	line "#mon back, it"
-	cont "will cost ¥"
+	text "You owe me ¥"
 	text_decimal wStringBuffer2 + 2, 3, 5
-	text "."
+	line "for the return"
+	cont "of this #mon."
 	done
 
 SECTION "_PerfectHeresYourMonText", ROMX
 _PerfectHeresYourMonText::
-	text "Perfect! Here's"
-	line "your #mon."
+	text "Thank you! Here's"
+	line "your #mon!"
 	prompt
 
 SECTION "_GotBackMonText", ROMX
 _GotBackMonText::
-	text "<PLAYER> got back"
+	text "<PLAYER> got"
 	line ""
 	text_ram wStringBuffer1
-	text "."
+	text " back!"
 	prompt
 
 SECTION "_BackAlreadyText", ROMX
 _BackAlreadyText::
-	text "Huh? Back already?"
+	text "Back already?"
 	line "Your "
 	text_ram wStringBuffer1
+	cont "needs some more"
+	cont "time with me."
 
-	para "needs a little"
-	line "more time with us."
-
-	para "If you want your"
-	line "#mon back, it"
-	cont "will cost ¥100."
+	para "You owe me ¥100"
+	line "for the return"
+	cont "of this #mon."
 	done
 
 SECTION "_HaveNoRoomText", ROMX
 _HaveNoRoomText::
 	text "You have no room"
-	line "for it."
+	line "for this #mon!"
 	prompt
 
 SECTION "_NotEnoughMoneyText", ROMX
 _NotEnoughMoneyText::
-	text "You don't have"
-	line "enough money."
+	text "Hey, you don't"
+	line "have enough ¥!"
 	prompt
 
 SECTION "_OhFineThenText", ROMX
 _OhFineThenText::
-	text "Oh, fine then."
+	text "All right then."
 	prompt
 
 SECTION "_ComeAgainText", ROMX
@@ -2281,15 +1473,6 @@ _SweetHoneyNothingText::
 	line "nothing here…"
 	done
 
-SECTION "_SquirtbottleNothingText", ROMX
-_SquirtbottleNothingText::
-	text "<PLAYER> sprinkled"
-	line "water."
-
-	para "But nothing"
-	line "happened…"
-	done
-
 SECTION "_UseSacredAshText", ROMX
 _UseSacredAshText::
 	text "<PLAYER>'s #mon"
@@ -2531,140 +1714,6 @@ SECTION "_PCGottaHavePokemonText", ROMX
 _PCGottaHavePokemonText::
 	text "You gotta have"
 	line "#mon to call!"
-	prompt
-
-SECTION "_ContestCaughtMonText", ROMX
-_ContestCaughtMonText::
-	text "Caught "
-	text_ram wStringBuffer1
-	text "!"
-	prompt
-
-SECTION "_ContestAskSwitchText", ROMX
-_ContestAskSwitchText::
-	text "Switch #mon?"
-	done
-
-SECTION "_ContestAlreadyCaughtText", ROMX
-_ContestAlreadyCaughtText::
-	text "You already caught"
-	line "a "
-	text_ram wStringBuffer1
-	text "."
-	prompt
-
-SECTION "ContestJudging_FirstPlaceText", ROMX
-ContestJudging_FirstPlaceText::
-	text "This Bug-Catching"
-	line "Contest winner is"
-	text_pause
-	text "…"
-
-	para ""
-	text_ram wBugContestWinnerName
-	text ","
-	line "who caught a"
-	cont ""
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
-
-SECTION "ContestJudging_FirstPlaceScoreText", ROMX
-ContestJudging_FirstPlaceScoreText::
-	para "The winning score"
-	line "was "
-	text_decimal wBugContestFirstPlaceScore, 2, 3
-	text " points!"
-	prompt
-
-SECTION "ContestJudging_SecondPlaceText", ROMX
-ContestJudging_SecondPlaceText::
-	text "Placing second was"
-	line ""
-	text_ram wBugContestWinnerName
-	text ","
-	para "who caught a"
-	line ""
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
-
-SECTION "ContestJudging_SecondPlaceScoreText", ROMX
-ContestJudging_SecondPlaceScoreText::
-	para "The score was"
-	line ""
-	text_decimal wBugContestSecondPlaceScore, 2, 3
-	text " points!"
-	prompt
-
-SECTION "ContestJudging_ThirdPlaceText", ROMX
-ContestJudging_ThirdPlaceText::
-	text "Placing third was"
-	line ""
-	text_ram wBugContestWinnerName
-	text ","
-	para "who caught a"
-	line ""
-	text_ram wStringBuffer1
-	text "!@"
-	text_end
-
-SECTION "ContestJudging_ThirdPlaceScoreText", ROMX
-ContestJudging_ThirdPlaceScoreText::
-	para "The score was"
-	line ""
-	text_decimal wBugContestThirdPlaceScore, 2, 3
-	text " points!"
-	prompt
-
-SECTION "_MagikarpGuruMeasureText", ROMX
-_MagikarpGuruMeasureText::
-	text "Let me measure"
-	line "that Magikarp."
-
-	para "…Hm, it measures"
-	line ""
-	text_ram wStringBuffer1
-	text "."
-	prompt
-
-SECTION "_KarpGuruRecordText", ROMX
-_KarpGuruRecordText::
-	text "Current Record"
-	para ""
-	text_ram wStringBuffer1
-	text " caught by"
-	line ""
-	text_ram wMagikarpRecordHoldersName
-	text_promptbutton
-	text_end
-
-SECTION "_LuckyNumberMatchPartyText", ROMX
-_LuckyNumberMatchPartyText::
-	text "Congratulations!"
-
-	para "We have a match"
-	line "with the ID number"
-
-	para "of "
-	text_ram wStringBuffer2
-	text " in"
-	line "your party."
-	prompt
-
-SECTION "_LuckyNumberMatchPCText", ROMX
-_LuckyNumberMatchPCText::
-	text "Congratulations!"
-
-	para "We have a match"
-	line "with the ID number"
-
-	para "of "
-	text_ram wStringBuffer2
-	text " in Box"
-	line "“"
-	text_ram wStringBuffer1
-	text "”."
 	prompt
 
 SECTION "_CaughtAskNicknameText", ROMX
@@ -2981,12 +2030,6 @@ _OakPCText4::
 	line "Oak's PC closed."
 	done
 
-SECTION "_StartMenuContestEndText", ROMX
-_StartMenuContestEndText::
-	text "Would you like to"
-	line "end the Contest?"
-	done
-
 SECTION "_ItemsTossOutHowManyText", ROMX
 _ItemsTossOutHowManyText::
 	text "Toss out how many"
@@ -3138,89 +2181,83 @@ SECTION "_InitialOptionsText", ROMX
 _InitialOptionsText::
 	text "Please choose how"
 	line "you want to play"
-	cont "Polished Crystal."
+	cont "Polished Yellow."
 	prompt
 
 SECTION "_ElmText1", ROMX
 _ElmText1::
-	text "Hello! Sorry to"
-	line "keep you waiting!"
+	text "Hello there!"
+	line "Welcome to the"
+	cont "world of #mon!"
 
-if !DEF(DEBUG)
-	para "Welcome to the"
-	line "world of #mon!"
-
-	para "My name is Elm."
-
-	para "People call me the"
-	line "#mon Prof."
-endc
+	para "My name is Oak!"
+	line "People call me"
+	cont "the #mon Prof!"
 	prompt
 
 SECTION "_ElmText2", ROMX
 _ElmText2::
-	text "This world is in-"
-	line "habited by crea-"
-	cont "tures that we call"
-	cont "#mon.@"
+	text "This world is"
+	line "inhabited by"
+	cont "creatures called"
+	cont "#mon!@"
 	text_end
 
 SECTION "_ElmText4", ROMX
 _ElmText4::
-	text "People and #mon"
-	line "live together by"
+	text "For some people,"
+	line "#mon are"
+	cont "pets. Others use"
+	cont "them for fights."
 
-	para "supporting each"
-	line "other."
+	para "Myself…"
 
-	para "Some people play"
-	line "with #mon, some"
-	cont "battle with them."
-	prompt
-
-SECTION "_ElmText5", ROMX
-_ElmText5::
-	text "But we don't know"
-	line "everything about"
-	cont "#mon yet."
-
-	para "There are still"
-	line "many mysteries to"
-	cont "solve."
-
-	para "That's why I study"
-	line "#mon every day."
+	para "I study #mon"
+	line "as a profession."
 	prompt
 
 SECTION "_ElmText6", ROMX
 _ElmText6::
-	text "Please tell me"
-	line "your name."
+	text "First, what is"
+	line "your name?"
 	prompt
 
 SECTION "_ElmText7", ROMX
 _ElmText7::
-	text "<PLAYER>, are you"
-	line "ready?"
+	text "Right! So your"
+	line "name is <PLAYER>!"
+	prompt
 
-if !DEF(DEBUG)
+SECTION "_IntroduceRivalText", ROMX
+_IntroduceRivalText::
+	text "This is my grand-"
+	line "son. He's been"
+	cont "your rival since"
+	cont "you were a baby."
+
+	para "…Erm, what is"
+	line "his name again?"
+	prompt
+
+SECTION "_HisNameIsText", ROMX
+_HisNameIsText::
+	text "That's right! I"
+	line "remember now! His"
+	cont "name is <RIVAL>!"
+	prompt
+
+SECTION "_OakSpeechText3", ROMX
+_OakSpeechText3::
+	text "<PLAYER>!"
+
 	para "Your very own"
-	line "#mon story is"
-	cont "about to unfold."
-
-	para "You'll face fun"
-	line "times and tough"
-	cont "challenges."
+	line "#mon legend is"
+	cont "about to unfold!"
 
 	para "A world of dreams"
 	line "and adventures"
-
-	para "with #mon"
-	line "awaits! Let's go!"
-endc
-
-	para "I'll be seeing you"
-	line "later!"
+	cont "with #mon"
+	cont "awaits! Let's go!"
 	done
 
 SECTION "_WarnVBAText", ROMX
@@ -3232,7 +2269,7 @@ if !DEF(DEBUG)
 	line "emulator has bugs"
 
 	para "that may crash"
-	line "Polished Crystal."
+	line "Polished Yellow."
 
 	para "Please use a more"
 	line "accurate emulator,"
@@ -3731,34 +2768,6 @@ _SlotsDarnText::
 	text "Darn!"
 	done
 
-SECTION "_PhoneWrongNumberText", ROMX
-_PhoneWrongNumberText::
-	text "Huh? Sorry, wrong"
-	line "number!"
-	done
-
-SECTION "_PhoneClickText", ROMX
-_PhoneClickText::
-	text "Click!"
-	done
-
-SECTION "_PhoneEllipseText", ROMX
-_PhoneEllipseText::
-	text "……"
-	done
-
-SECTION "_PhoneOutOfAreaText", ROMX
-_PhoneOutOfAreaText::
-	text "That number is out"
-	line "of the area."
-	done
-
-SECTION "_PhoneJustTalkToThemText", ROMX
-_PhoneJustTalkToThemText::
-	text "Just go talk to"
-	line "that person!"
-	done
-
 SECTION "_PasswordAskResetText", ROMX
 _PasswordAskResetText::
 	text "Select Continue to"
@@ -3908,33 +2917,10 @@ _GearTodayText::
 	text_today
 	text_end
 
-SECTION "_GearEllipseText", ROMX
-_GearEllipseText::
-	text "……"
-	done
-
-SECTION "_GearOutOfServiceText", ROMX
-_GearOutOfServiceText::
-	text "You're out of the"
-	line "service area."
-	prompt
-
-SECTION "_PokegearAskWhoCallText", ROMX
-_PokegearAskWhoCallText::
-	text "Whom do you want"
-	line "to call?"
-	done
-
 SECTION "_PokegearPressButtonText", ROMX
 _PokegearPressButtonText::
 	text "Press any button"
 	line "to exit."
-	done
-
-SECTION "_PokegearAskDeleteText", ROMX
-_PokegearAskDeleteText::
-	text "Delete this stored"
-	line "phone number?"
 	done
 
 SECTION "_BuenaAskWhichPrizeText", ROMX
@@ -4083,14 +3069,6 @@ Text_RepelUsedEarlierIsStillInEffect::
 	line "earlier is still"
 	cont "in effect."
 	prompt
-
-SECTION "_BlueCardBalanceText", ROMX
-_BlueCardBalanceText::
-	text "You now have"
-	line ""
-	text_decimal wBlueCardBalance, 1, 2
-	text " points."
-	done
 
 SECTION "_CoinCaseCountText", ROMX
 _CoinCaseCountText::
@@ -4281,51 +3259,6 @@ _TimeAskOkayText::
 	text ","
 	line "is that OK?"
 	done
-
-SECTION "_TimesetAskDSTText", ROMX
-_TimesetAskDSTText::
-	text "Do you want to"
-	line "switch to Daylight"
-	cont "Saving Time?"
-	done
-
-SECTION "_TimesetDSTText", ROMX
-_TimesetDSTText::
-	text "I set the clock"
-	line "forward by one"
-	cont "hour."
-	prompt
-
-SECTION "_TimesetAskNotDSTText", ROMX
-_TimesetAskNotDSTText::
-	text "Is Daylight Saving"
-	line "Time over?"
-	done
-
-SECTION "_TimesetNotDSTText", ROMX
-_TimesetNotDSTText::
-	text "I put the clock"
-	line "back one hour."
-	prompt
-
-SECTION "_TimesetAskAdjustDSTText", ROMX
-_TimesetAskAdjustDSTText::
-	text "Do you want to"
-	line "adjust your clock"
-
-	para "for Daylight"
-	line "Saving Time?"
-	done
-
-SECTION "_MomLostGearBookletText", ROMX
-_MomLostGearBookletText::
-	text "I lost the in-"
-	line "struction booklet"
-	cont "for the #gear."
-
-	para "Come back again in"
-	line "a while."
-	prompt
 
 SECTION "WonderTradeQuestionText", ROMX
 WonderTradeQuestionText::

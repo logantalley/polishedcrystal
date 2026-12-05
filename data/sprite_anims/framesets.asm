@@ -11,7 +11,6 @@ SpriteAnimFrameData:
 	dw .Frameset_TextEntryCursorBig
 	dw .Frameset_TextEntryCursorBlue
 	dw .Frameset_TextEntryCursorBlueBig
-	dw .Frameset_GameFreakLogo
 	dw .Frameset_SlotsGolem
 	dw .Frameset_SlotsChansey
 	dw .Frameset_SlotsChansey2
@@ -25,7 +24,6 @@ SpriteAnimFrameData:
 	dw .Frameset_TrademonIcon
 	dw .Frameset_TrademonBubble
 	dw .Frameset_EvolutionBallOfLight
-	dw .Frameset_RadioTuningKnob
 	dw .Frameset_MagnetTrain
 	dw .Frameset_Leaf
 	dw .Frameset_CutTree
@@ -36,19 +34,6 @@ SpriteAnimFrameData:
 	dw .Frameset_EggHatch4
 	dw .Frameset_HeadbuttTree
 	dw .Frameset_BlueWalk
-	dw .Frameset_IntroSuicune
-	dw .Frameset_IntroSuicune2
-	dw .Frameset_IntroPichu
-	dw .Frameset_IntroWooper
-	dw .Frameset_IntroUnown1
-	dw .Frameset_IntroUnown2
-	dw .Frameset_IntroUnown3
-	dw .Frameset_IntroUnown4
-	dw .Frameset_IntroUnownF2
-	dw .Frameset_IntroSuicuneAway
-	dw .Frameset_IntroUnownF
-	dw .Frameset_CelebiLeft
-	dw .Frameset_CelebiRight
 	dw .Frameset_MaxStatSparkle
 	dw .Frameset_HyperTrainedStat
 	dw .Frameset_PcCursor
@@ -143,24 +128,6 @@ SpriteAnimFrameData:
 	oamwait 1
 	oamrestart
 
-.Frameset_GameFreakLogo:
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_1, 12
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_2,  1
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_3,  1
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_2,  4
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_1, 12
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_2, 12
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_3,  4
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_4, 32
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_5,  3
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_6,  3
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_7,  4
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_8,  4
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_9,  4
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_10, 10
-	oamframe SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_11,  7
-	oamend
-
 .Frameset_SlotsGolem:
 	oamframe SPRITE_ANIM_OAMSET_SLOTS_GOLEM_1,  7
 	oamframe SPRITE_ANIM_OAMSET_SLOTS_GOLEM_2,  7
@@ -228,10 +195,6 @@ SpriteAnimFrameData:
 	oamframe SPRITE_ANIM_OAMSET_EVOLUTION_BALL_OF_LIGHT_2,  2
 	oamend
 
-.Frameset_RadioTuningKnob:
-	oamframe SPRITE_ANIM_OAMSET_RADIO_TUNING_KNOB, 32
-	oamend
-
 .Frameset_MagnetTrain:
 	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_1,  8
 	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_2,  8
@@ -278,78 +241,6 @@ SpriteAnimFrameData:
 	oamframe SPRITE_ANIM_OAMSET_TREE_1,  2
 	oamframe SPRITE_ANIM_OAMSET_HEADBUTT_TREE_3,  2
 	oamrestart
-
-.Frameset_IntroSuicune:
-	oamframe SPRITE_ANIM_OAMSET_INTRO_SUICUNE_1,  3
-	oamframe SPRITE_ANIM_OAMSET_INTRO_SUICUNE_2,  3
-	oamframe SPRITE_ANIM_OAMSET_INTRO_SUICUNE_3,  3
-	oamframe SPRITE_ANIM_OAMSET_INTRO_SUICUNE_4,  3
-	oamrestart
-
-.Frameset_IntroSuicune2:
-	oamframe SPRITE_ANIM_OAMSET_INTRO_SUICUNE_4,  3
-	oamframe SPRITE_ANIM_OAMSET_INTRO_SUICUNE_1,  7
-	oamend
-
-.Frameset_IntroPichu:
-	oamframe SPRITE_ANIM_OAMSET_INTRO_PICHU_1, 32
-	oamframe SPRITE_ANIM_OAMSET_INTRO_PICHU_2,  7
-	oamframe SPRITE_ANIM_OAMSET_INTRO_PICHU_3,  7
-	oamend
-
-.Frameset_IntroWooper:
-	oamframe SPRITE_ANIM_OAMSET_INTRO_WOOPER,  3
-	oamend
-
-.Frameset_IntroUnown1:
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_1,  3
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_2,  3
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_3,  7
-	oamdelete
-
-.Frameset_IntroUnown2:
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_1,  3, B_OAM_XFLIP
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_2,  3, B_OAM_XFLIP
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_3,  7, B_OAM_XFLIP
-	oamdelete
-
-.Frameset_IntroUnown3:
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_1,  3, B_OAM_YFLIP
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_2,  3, B_OAM_YFLIP
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_3,  7, B_OAM_YFLIP
-	oamdelete
-
-.Frameset_IntroUnown4:
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_1,  3, B_OAM_XFLIP, B_OAM_YFLIP
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_2,  3, B_OAM_XFLIP, B_OAM_YFLIP
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_3,  7, B_OAM_XFLIP, B_OAM_YFLIP
-	oamdelete
-
-.Frameset_IntroUnownF2:
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_F_2_1,  3
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_F_2_2,  3
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_F_2_3,  3
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_F_2_4,  7
-	oamframe SPRITE_ANIM_OAMSET_INTRO_UNOWN_F_2_5,  7
-	oamend
-
-.Frameset_IntroSuicuneAway:
-	oamframe SPRITE_ANIM_OAMSET_INTRO_SUICUNE_AWAY,  3
-	oamend
-
-.Frameset_IntroUnownF:
-	oamwait 0
-	oamend
-
-.Frameset_CelebiLeft:
-	oamframe SPRITE_ANIM_OAMSET_CELEBI_1,  8
-	oamframe SPRITE_ANIM_OAMSET_CELEBI_2,  8
-	oamend
-
-.Frameset_CelebiRight:
-	oamframe SPRITE_ANIM_OAMSET_CELEBI_1,  8, B_OAM_XFLIP
-	oamframe SPRITE_ANIM_OAMSET_CELEBI_2,  8, B_OAM_XFLIP
-	oamend
 
 .Frameset_MaxStatSparkle:
 	oamframe SPRITE_ANIM_OAMSET_MAX_STAT_SPARKLE, 32

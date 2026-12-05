@@ -101,30 +101,6 @@ _AIChooseMove:
 .ApplyLayers:
 	ld hl, TrainerClassAttributes + TRNATTR_AI_MOVE_WEIGHTS
 
-	; Battle Tower sets the AI flags differently.
-	ld a, [wInBattleTowerBattle]
-	and a
-	jr z, .not_battle_tower
-
-	; Battle Tower always use max AI strength.
-	farcall BT_InRentalMode
-	ld a, 16
-	jr nz, .got_bt_level
-
-	; Early Battle Factory runs are easier.
-	farcall BT_GetCurStreakAddr
-	ld a, [hli]
-	and a
-	ld a, 16
-	jr nz, .got_bt_level
-	ld a, [hl]
-	add 7
-	rra
-.got_bt_level
-	call .AddBattleTowerFlags
-	jr .battle_tower_done
-
-.not_battle_tower
 	ld a, [wTrainerClass]
 	dec a
 	ld bc, NUM_TRAINER_ATTRIBUTES
@@ -138,7 +114,6 @@ _AIChooseMove:
 	; Add badge flags
 	call .AddBadgeFlags
 
-.battle_tower_done
 	; Aggressive overrides type matchups
 	ld hl, wAIFlags
 	lb bc, CHECK_FLAG, AI_AGGRESSIVE_F
@@ -218,13 +193,14 @@ endc
 	jr .badge_loop
 
 .BadgeAILayers:
+	; thresholds are Kanto badge counts (8 max); Battle Tower passes 16
 	db 0, AI_BASIC_F ; Avoid redundant actions; paralyzing a paralyzed foe/etc.
-	db 2, AI_TYPES_F ; We've mastered type matchups. Hop would be proud.
-	db 4, AI_STATUS_F ; Hypnosis vs Insomnia, etc.
-	db 6, AI_SETUP_F ; Use stat change moves intelligently.
-	db 8, AI_AGGRESSIVE_F ; Use most damaging move.
-	db 8, AI_RISKY_F ; Use moves that KO the target.
-	db 16, AI_SMART_F ; "Advanced" AI
+	db 1, AI_TYPES_F ; We've mastered type matchups. Hop would be proud.
+	db 2, AI_STATUS_F ; Hypnosis vs Insomnia, etc.
+	db 3, AI_SETUP_F ; Use stat change moves intelligently.
+	db 4, AI_AGGRESSIVE_F ; Use most damaging move.
+	db 4, AI_RISKY_F ; Use moves that KO the target.
+	db 8, AI_SMART_F ; "Advanced" AI
 	db -1
 
 ; Decrement the scores of all moves one by one until one reaches 0.

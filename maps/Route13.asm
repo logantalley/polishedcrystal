@@ -2,315 +2,246 @@ Route13_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, Route13CutTreeCallback
 
 	def_warp_events
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 35, 13, BGEVENT_JUMPTEXT, Route13TrainerTips1Text
-	bg_event 53,  5, BGEVENT_JUMPTEXT, Route13TrainerTips2Text
-	bg_event 51, 11, BGEVENT_JUMPTEXT, Route13SignText
-	bg_event 17, 13, BGEVENT_JUMPTEXT, Route13DirectionsSignText
-	bg_event 36, 13, BGEVENT_ITEM + CALCIUM, EVENT_ROUTE_13_HIDDEN_CALCIUM
-	bg_event  5, 15, BGEVENT_ITEM + OVAL_STONE, EVENT_ROUTE_13_HIDDEN_OVAL_STONE
+	bg_event 15, 13, BGEVENT_JUMPTEXT, Route13TrainerTips1Text
+	bg_event 33,  5, BGEVENT_JUMPTEXT, Route13TrainerTips2Text
+	bg_event 31, 11, BGEVENT_JUMPTEXT, Route13SignText
+	bg_event  1, 14, BGEVENT_ITEM + PP_UP, EVENT_ROUTE_13_HIDDEN_PP_UP
+	bg_event 16, 13, BGEVENT_ITEM + CALCIUM, EVENT_ROUTE_13_HIDDEN_CALCIUM
 
 	def_object_events
-	object_event  5,  5, SPRITE_CAMPER, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerCamperClark, -1
-	object_event 16,  6, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerPicnickerGinger, -1
-	object_event 60, 11, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 5, GenericTrainerBird_keeperPerry, -1
-	object_event 64,  1, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBird_keeperBret, -1
-	object_event 34,  5, SPRITE_CAMPER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerCamperTanner, -1
-	object_event 65,  9, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPicnickerPiper, -1
-	object_event 52,  6, SPRITE_COOL_DUDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerCoupleTimandsue1, -1
-	object_event 53,  6, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerCoupleTimandsue2, -1
-	object_event 38,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPokefanmJoshua, -1
-	object_event 14, 10, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerHikerKenny, -1
-	object_event 25,  6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerPokefanmAlex, -1
-	object_event 21, 13, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, Route13GrampsScript, -1
-	cuttree_event 54,  4, EVENT_ROUTE_13_CUT_TREE
+	object_event 49, 10, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute13CooltrainerM1, -1
+	object_event 48, 10, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute13CooltrainerF1, -1
+	object_event 27,  9, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute13CooltrainerF2, -1
+	object_event 23, 10, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute13CooltrainerF3, -1
+	object_event 50,  5, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute13CooltrainerF4, -1
+	object_event 12,  4, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute13CooltrainerM2, -1
+	object_event 33,  6, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute13Beauty1, -1
+	object_event 32,  6, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute13Beauty2, -1
+	object_event 10,  7, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute13Biker, -1
+	object_event  7, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute13CooltrainerM3, -1
+	cuttree_event 34,  4, -1
 
-Route13GrampsScript:
-	special CheckIfTrendyPhraseIsLucky
-	iftruefwd .lucky
-	jumpthistextfaceplayer
+	object_const_def
+	const ROUTE13_COOLTRAINER_M1
+	const ROUTE13_COOLTRAINER_F1
+	const ROUTE13_COOLTRAINER_F2
+	const ROUTE13_COOLTRAINER_F3
+	const ROUTE13_COOLTRAINER_F4
+	const ROUTE13_COOLTRAINER_M2
+	const ROUTE13_BEAUTY1
+	const ROUTE13_BEAUTY2
+	const ROUTE13_BIKER
+	const ROUTE13_COOLTRAINER_M3
+	const ROUTE13_CUT_TREE1
 
-	text "I can't see Lucky"
-	line "Island today…"
+GenericTrainerRoute13CooltrainerM1:
+	generictrainer BIRD_KEEPER, PERRY, EVENT_BEAT_ROUTE_13_TRAINER_0, .SeenText, .BeatenText
 
-	para "But I know it's"
-	line "appeared before!"
-	done
-
-.lucky
-	jumpthistextfaceplayer
-
-	text "I can see Lucky"
-	line "Island today!"
-	cont "What a spectacle!"
-	done
-
-GenericTrainerCamperClark:
-	generictrainer CAMPER, CLARK, EVENT_BEAT_CAMPER_CLARK, .SeenText, .BeatenText
-
-	text "It doesn't matter"
-	line "what kind of prep"
-	cont "work you've done."
-
-	para "If you lose, you"
-	line "lose."
+	text "My #mon look"
+	line "happy even though"
+	cont "they lost."
 	done
 
 .SeenText:
-	text "Collect water!"
-	line "Don't let the fire"
-	cont "go out!"
-
-	para "Look out for wild"
-	line "#mon!"
-
-	para "Let's go,"
-	line "Campfire!"
+	text "My bird #mon"
+	line "want to scrap!"
 	done
 
 .BeatenText:
-	text "Pfuuuuhh…"
+	text "My"
+	line "bird combo lost?"
 	done
 
-GenericTrainerPicnickerGinger:
-	generictrainer PICNICKER, GINGER, EVENT_BEAT_PICNICKER_GINGER, .SeenText, .BeatenText
+GenericTrainerRoute13CooltrainerF1:
+	generictrainer JR_TRAINER_F, NINA, EVENT_BEAT_ROUTE_13_TRAINER_1, .SeenText, .BeatenText
 
-	text "You can communi-"
-	line "cate with #mon"
-
-	para "through whistling"
-	line "instead of words!"
+	text "I want to become"
+	line "a good trainer."
+	cont "I'll train hard."
 	done
 
 .SeenText:
-	text "Why do I always"
-	line "get the urge to"
-	cont "whistle outdoors?"
+	text "I'm told I'm good"
+	line "for a kid!"
 	done
 
 .BeatenText:
-	text "Tweeee!"
+	text "Ohh!"
+	line "I lost!"
 	done
 
-GenericTrainerBird_keeperPerry:
-	generictrainer BIRD_KEEPER, PERRY, EVENT_BEAT_BIRD_KEEPER_PERRY, Bird_keeperPerrySeenText, Bird_keeperPerryBeatenText
+GenericTrainerRoute13CooltrainerF2:
+	generictrainer JR_TRAINER_F, OLIVE, EVENT_BEAT_ROUTE_13_TRAINER_2, .SeenText, .BeatenText
 
-	text "Your #mon are"
-	line "remarkably well-"
-	cont "trained."
+	text "You got those"
+	line "BADGEs from Gym"
+	cont "LEADERs. I know!"
 	done
 
-Bird_keeperPerrySeenText:
-	text "Agility is the key"
-	line "attribute of bird"
+.SeenText:
+	text "Wow! Your BADGEs"
+	line "are too cool!"
+	done
+
+.BeatenText:
+	text "Not"
+	line "enough!"
+	done
+
+GenericTrainerRoute13CooltrainerF3:
+	generictrainer JR_TRAINER_F, PAM, EVENT_BEAT_ROUTE_13_TRAINER_3, .SeenText, .BeatenText
+
+	text "You have to make"
+	line "#mon fight to"
+	cont "toughen them up!"
+	done
+
+.SeenText:
+	text "My cute #mon"
+	line "wish to make your"
+	cont "acquaintance."
+	done
+
+.BeatenText:
+	text "Wow!"
+	line "You totally won!"
+	done
+
+GenericTrainerRoute13CooltrainerF4:
+	generictrainer JR_TRAINER_F, RITA, EVENT_BEAT_ROUTE_13_TRAINER_4, .SeenText, .BeatenText
+
+	text "Carbos boosted"
+	line "the Speed of my"
 	cont "#mon."
 	done
 
-Bird_keeperPerryBeatenText:
-	text "You beat me with"
-	line "your speed…"
-	done
-
-GenericTrainerBird_keeperBret:
-	generictrainer BIRD_KEEPER, BRET, EVENT_BEAT_BIRD_KEEPER_BRET, Bird_keeperBretSeenText, Bird_keeperBretBeatenText
-
-	text "If you groom them,"
-	line "#mon get happy."
-	done
-
-Bird_keeperBretSeenText:
-	text "Check out my #-"
-	line "mon. Just look at"
-
-	para "their coloring and"
-	line "their plumage."
-	done
-
-Bird_keeperBretBeatenText:
-	text "Shoot!"
-	line "Not good enough!"
-	done
-
-GenericTrainerCamperTanner:
-	generictrainer CAMPER, TANNER, EVENT_BEAT_CAMPER_TANNER, .SeenText, .BeatenText
-
-	text "I figured it would"
-	line "be easy to knock"
-	cont "you out…"
-	done
-
 .SeenText:
-	text "I can fit in a"
-	line "quick battle while"
-	cont "preparing a meal!"
+	text "I found Carbos in"
+	line "a cave once."
 	done
 
 .BeatenText:
-	text "Oh, I'm hungry…"
+	text "Just"
+	line "messed up!"
 	done
 
-GenericTrainerPicnickerPiper:
-	generictrainer PICNICKER, PIPER, EVENT_BEAT_PICNICKER_PIPER, .SeenText, .BeatenText
+GenericTrainerRoute13CooltrainerM2:
+	generictrainer BIRD_KEEPER, BRET, EVENT_BEAT_ROUTE_13_TRAINER_5, .SeenText, .BeatenText
 
-	text "The way you were"
-	line "walking made me"
-	cont "think I could win."
-	done
-
-.SeenText:
-	text "How about we bring"
-	line "out your #mon"
-
-	para "and mine for a"
-	line "battle?"
-	done
-
-.BeatenText:
-	text "Oh, that's too"
-	line "bad…"
-	done
-
-GenericTrainerCoupleTimandsue1:
-	generictrainer COUPLE, TIMANDSUE1, EVENT_BEAT_COUPLE_TIM_AND_SUE, .SeenText, .BeatenText
-
-	text "Tim: If you've"
-	line "beaten her, you"
-	cont "must be strong!"
+	text "I'm beat. I guess"
+	line "I'll Fly home."
 	done
 
 .SeenText:
-	text "Tim: I'll give you"
-	line "a little hint."
-
-	para "My girlfriend's"
-	line "stronger than me!"
+	text "The wind's blowing"
+	line "my way!"
 	done
 
 .BeatenText:
-	text "Tim: You're the"
-	line "strongest!"
+	text "The"
+	line "wind turned!"
 	done
 
-GenericTrainerCoupleTimandsue2:
-	generictrainer COUPLE, TIMANDSUE2, EVENT_BEAT_COUPLE_TIM_AND_SUE, .SeenText, .BeatenText
+GenericTrainerRoute13Beauty1:
+	generictrainer BEAUTY, FAYE, EVENT_BEAT_ROUTE_13_TRAINER_6, .SeenText, .BeatenText
 
-	text "Sue: That strength"
-	line "of yours…"
-	cont "I've got it!"
-
-	para "Are you in love?"
+	text "I wonder which is"
+	line "stronger, male or"
+	cont "female #mon?"
 	done
 
 .SeenText:
-	text "Sue: Women who"
-	line "don't take love"
-
-	para "seriously might"
-	line "get hurt."
+	text "Sure, I'll play"
+	line "with you!"
 	done
 
 .BeatenText:
-	text "Sue: Wa ha…"
+	text "Oh!"
+	line "You little brute!"
 	done
 
-GenericTrainerPokefanmAlex:
-	generictrainer POKEFANM, ALEX, EVENT_BEAT_POKEFANM_ALEX, PokefanmAlexSeenText, PokefanmAlexBeatenText
+GenericTrainerRoute13Beauty2:
+	generictrainer BEAUTY, GAIL, EVENT_BEAT_ROUTE_13_TRAINER_7, .SeenText, .BeatenText
 
-	text "Doesn't everyone"
-	line "wish to someday be"
-	cont "a king?"
+	text "I don't know"
+	line "anything about"
+	cont "#mon. I just"
+	cont "like cool ones!"
 	done
 
-PokefanmAlexSeenText:
-	text "Bow down before my"
-	line "regal #mon!"
+.SeenText:
+	text "Do you want to"
+	line "#mon with me?"
 	done
 
-PokefanmAlexBeatenText:
-	text "How… How dare you"
-	line "mock royalty!"
+.BeatenText:
+	text "It's over"
+	line "already?"
 	done
 
-GenericTrainerPokefanmJoshua:
-	generictrainer POKEFANM, JOSHUA, EVENT_BEAT_POKEFANM_JOSHUA, PokefanmJoshuaSeenText, PokefanmJoshuaBeatenText
+GenericTrainerRoute13Biker:
+	generictrainer BIKER, BIKER_SAMMY, EVENT_BEAT_ROUTE_13_TRAINER_8, .SeenText, .BeatenText
 
-	text "You look like you"
-	line "have many #mon,"
-
-	para "but Pikachu is"
-	line "still the best."
+	text "Get lost!"
 	done
 
-PokefanmJoshuaSeenText:
-	text "Nihihi! Would you"
-	line "like to battle my"
-	cont "Pikachu gang?"
+.SeenText:
+	text "What're you"
+	line "lookin' at?"
 	done
 
-PokefanmJoshuaBeatenText:
-	text "Pi-Pikachu!"
+.BeatenText:
+	text "Dang!"
+	line "Stripped gears!"
 	done
 
-GenericTrainerHikerKenny:
-	generictrainer HIKER, KENNY, EVENT_BEAT_HIKER_KENNY, HikerKennySeenText, HikerKennyBeatenText
+GenericTrainerRoute13CooltrainerM3:
+	generictrainer BIRD_KEEPER, BIRD_KEEPER_DAN, EVENT_BEAT_ROUTE_13_TRAINER_9, .SeenText, .BeatenText
 
-	text "Geological fea-"
-	line "tures don't appear"
-	cont "to change."
-
-	para "But they actually"
-	line "change, little by"
-	cont "little."
+	text "I wish I could"
+	line "fly like Pidgey"
+	cont "and Pidgeotto..."
 	done
 
-HikerKennySeenText:
-	text "I should go to"
-	line "Rock Tunnel to get"
-	cont "myself an Onix."
+.SeenText:
+	text "I always go with"
+	line "bird #mon!"
 	done
 
-HikerKennyBeatenText:
-	text "I lost…"
+.BeatenText:
+	text "Out"
+	line "of power!"
 	done
 
 Route13TrainerTips1Text:
 	text "Trainer Tips"
 
-	para "Look! Right there,"
-	line "at the left side"
-	cont "of the post."
+	para "Look to the left"
+	line "of that post!"
 	done
 
 Route13TrainerTips2Text:
 	text "Trainer Tips"
 
-	para "Some #mon need"
-	line "items to evolve."
-
-	para "If you're lucky,"
-	line "a wild #mon can"
-
-	para "be found holding"
-	line "its own evolution"
-	cont "item!"
+	para "Use Select to"
+	line "switch items in"
+	cont "the Item window!"
 	done
 
 Route13SignText:
 	text "Route 13"
-
-	para "North to Silence"
-	line "Bridge"
+	line "North to Silence"
+	cont "Bridge"
 	done
 
-Route13DirectionsSignText:
-	text "North to Lavender"
-	line "Town"
-
-	para "West to Fuchsia"
-	line "City"
-	done
+Route13CutTreeCallback:
+	; Yellow swaps the cut tree's block; PC puts a cut tree object on the cut block
+	changeblock 34,  4, $6f
+	endcallback

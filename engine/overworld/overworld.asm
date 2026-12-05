@@ -148,8 +148,6 @@ GetMonSprite:
 	jr z, .BreedMon1
 	cp SPRITE_DAYCARE_MON_2
 	jr z, .BreedMon2
-	cp SPRITE_GROTTO_MON
-	jr z, .GrottoMon
 
 	cp SPRITE_VARS
 	jr c, .Normal
@@ -207,13 +205,6 @@ GetMonSprite:
 	and SPECIESFORM_MASK
 	ld e, a
 	ld a, [wBreedMon2Species]
-	jr .Mon
-
-.GrottoMon:
-	farcall GetHiddenGrottoContents
-	ld a, c
-	ld e, b
-	ld d, 0
 	jr .Mon
 
 .MonDoll1:

@@ -1,0 +1,222 @@
+; yellow-import: generated sha1 c9819f05a808d2452643c7ca31ca6a7836642ea9 (edit freely; any edit keeps --apply from overwriting it)
+; TODO(yellow): scripted — 8 item(s); see utils/yellow/README.md
+PokemonFanClub_MapScriptHeader:
+	def_scene_scripts
+
+	def_callbacks
+
+	def_warp_events
+	warp_event  2,  7, VERMILION_CITY, 2
+	warp_event  3,  7, VERMILION_CITY, 2
+
+	def_coord_events
+
+	def_bg_events
+	bg_event  1,  0, BGEVENT_READ, PokemonFanClubHiddenFanClubPicture1Script
+	bg_event  6,  0, BGEVENT_READ, PokemonFanClubHiddenFanClubPicture2Script
+
+	def_object_events
+	object_event  6,  3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubClefairyFanNormalText, -1
+	object_event  1,  3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubSeelFanNormalText, -1
+	pokemon_event  6,  4, CLEFAIRY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, PokemonFanClubClefairyText, -1
+	pokemon_event  1,  4, SEEL, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BLUE, PokemonFanClubSeelText, -1
+	object_event  3,  1, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubChairmanIntroText, -1
+	object_event  5,  1, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubReceptionistText, -1
+
+	object_const_def
+	const POKEMONFANCLUB_CLEFAIRY_FAN
+	const POKEMONFANCLUB_SEEL_FAN
+	const POKEMONFANCLUB_CLEFAIRY
+	const POKEMONFANCLUB_SEEL
+	const POKEMONFANCLUB_CHAIRMAN
+	const POKEMONFANCLUB_RECEPTIONIST
+
+PokemonFanClubHiddenFanClubPicture1Script:
+; TODO(yellow): hidden event FanClubPicture1, SPRITE_FACING_UP
+	end
+
+PokemonFanClubHiddenFanClubPicture2Script:
+; TODO(yellow): hidden event FanClubPicture2, SPRITE_FACING_UP
+	end
+
+PokemonFanClubClefairyFanNormalText:
+	text "Won't you admire"
+	line "my Clefairy's"
+	cont "adorable tail?"
+	done
+
+PokemonFanClubSeelFanNormalText:
+	text "I just love my"
+	line "Seel!"
+
+	para "It squeals when I"
+	line "hug it!"
+	done
+
+PokemonFanClubClefairyText:
+	text "Clefairy: Pippii!"
+	done
+
+PokemonFanClubSeelText:
+	text "Seel: Kyuoo!"
+	done
+
+PokemonFanClubChairmanIntroText:
+	text "I chair the"
+	line "#mon Fan Club!"
+
+	para "I have more than"
+	line "100 #mon. I"
+	cont "love them all!"
+
+	para "I'm very fussy"
+	line "when it comes to"
+	cont "#mon!"
+
+	para "So..."
+
+	para "Did you come to"
+	line "hear me brag"
+	cont "about my #mon?"
+	done
+
+PokemonFanClubReceptionistText:
+	text "Our Chairman is"
+	line "very vocal about"
+	cont "#mon."
+	done
+
+PokemonFanClubClefairyFanBetterText:
+	text "Humph! My Clefairy"
+	line "is twice as cute"
+	cont "as that one!"
+	done
+
+PokemonFanClubClefairyFanText:
+	text "Our Chairman's new"
+	line "hobby is taking"
+	cont "#mon photos."
+
+	para "He gave me a nice"
+	line "Print of my cute"
+	cont "Clefairy."
+	done
+
+PokemonFanClubSeelFanBetterText:
+	text "Oh dear!"
+
+	para "My Seel is far"
+	line "more attractive!"
+	done
+
+PokemonFanClubSeelFanText:
+	text "I'm going to hook"
+	line "up the cable to"
+	cont "get a photo Print"
+	cont "of my Seel!"
+	done
+
+PokemonFanClubChairmanStoryText:
+	text "Good!"
+	line "Then listen up!"
+
+	para "My favorite"
+	line "Rapidash..."
+
+	para "It...cute..."
+	line "lovely...smart..."
+	cont "plus...amazing..."
+	cont "you think so?..."
+	cont "oh yes...it..."
+	cont "stunning..."
+	cont "kindly..."
+	cont "love it!"
+
+	para "Hug it...when..."
+	line "sleeping...warm"
+	cont "and cuddly..."
+	cont "spectacular..."
+	cont "ravishing..."
+	cont "...Oops! Look at"
+	cont "the time! I kept"
+	cont "you too long!"
+
+	para "Thanks for hearing"
+	line "me out! I want"
+	cont "you to have this!"
+	prompt
+
+PokemonFanClubReceivedBikeVoucherText:
+	; TODO(yellow): text_ram wStringBuffer -> wStringBuffer1 (verify)
+	text "<PLAYER> received"
+	line "a @"
+	text_ram wStringBuffer1
+	text "!@"
+	text_end
+
+PokemonFanClubExplainBikeVoucherText:
+	text ""
+
+	para "Exchange that for"
+	line "a Bicycle!"
+
+	para "Don't worry, my"
+	line "Fearow will Fly"
+	cont "me anywhere!"
+
+	para "So, I don't need a"
+	line "Bicycle!"
+
+	para "I hope you like"
+	line "cycling!"
+	done
+
+PokemonFanClubNoStoryText:
+	text "Oh. Come back"
+	line "when you want to"
+	cont "hear my story!"
+	done
+
+PokemonFanClubChairFinalText:
+	text "Hello, <PLAYER>!"
+
+	para "Did you come see"
+	line "me about my"
+	cont "#mon again?"
+
+	para "No? Too bad!"
+	done
+
+PokemonFanClubBagFullText:
+	text "Make room for"
+	line "this!"
+	done
+
+FanClubChairPrintText1:
+	text "Hi there, <PLAYER>!"
+	line "Have you seen my"
+	cont "#mon photos?"
+
+	para "I have them framed"
+	line "up on that wall."
+
+	para "Ah, I know!"
+
+	para "Would you like me"
+	line "to take a photo"
+	cont "of your #mon?"
+	done
+
+FanClubChairPrintText2:
+	text "No? That's really"
+	line "disappointing."
+	done
+
+FanClubChairPrintText3:
+	text "OK, I'm done."
+	done
+
+FanClubChairPrintText4:
+	text "Maybe we won't"
+	line "Print this now."
+	done

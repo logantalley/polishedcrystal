@@ -2107,16 +2107,6 @@ _Pokedex_Mode:
 	ld hl, DexTilemap_Mode
 	call Pokedex_LoadTilemap
 
-	; Maybe add Unown Mode option
-	ld de, ENGINE_UNOWN_DEX
-	farcall CheckEngineFlag
-	jr c, .done_unown_mode
-
-	hlcoord 2, 8
-	ld de, .UnownMode
-	rst PlaceString
-
-.done_unown_mode
 	hlcoord 1, 4
 	ld a, [wPokedex_MenuCursorY]
 	push af
@@ -2156,10 +2146,9 @@ _Pokedex_Mode:
 
 .pressed_a
 	ld a, [wPokedex_MenuCursorY]
-	cp 2
+	cp DEXMODE_UNOWN
 	jr c, .change_mode
-	jr nz, .return
-	jmp Pokedex_Unown
+	jr .return
 
 .change_mode
 	ld [wPokedexMode], a
@@ -2190,22 +2179,14 @@ _Pokedex_Mode:
 	jr nc, .change_menu_loop
 	ld [wPokedex_MenuCursorY], a
 
+	; The Unown Mode slot is never selectable (no Unown dex in Kanto).
 	cp DEXMODE_UNOWN
 	jmp nz, _Pokedex_Mode
-
-	push bc
-	ld de, ENGINE_UNOWN_DEX
-	farcall CheckEngineFlag
-	pop bc
-	jr c, .change_menu
-	jmp _Pokedex_Mode
+	jr .change_menu
 
 .pressed_down
 	ld b, 1
 	jr .change_menu
-
-.UnownMode:
-	db "Unown Mode@"
 
 .MenuDescriptions:
 	db   "<PK><MN> are listed in"

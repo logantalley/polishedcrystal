@@ -4,151 +4,96 @@ Route11_MapScriptHeader:
 	def_callbacks
 
 	def_warp_events
-	warp_event 45,  8, ROUTE_11_GATE, 1
-	warp_event 45,  9, ROUTE_11_GATE, 2
+	warp_event 49,  8, ROUTE_11_GATE_1F, 1
+	warp_event 49,  9, ROUTE_11_GATE_1F, 1
+	warp_event 58,  8, ROUTE_11_GATE_1F, 3
+	warp_event 58,  9, ROUTE_11_GATE_1F, 3
+	warp_event  4,  5, DIGLETTS_CAVE_ROUTE_11, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  5,  7, BGEVENT_JUMPTEXT, Route11SignText
-	bg_event 44,  5, BGEVENT_ITEM + REVIVE, EVENT_ROUTE_11_HIDDEN_REVIVE
+	bg_event  1,  5, BGEVENT_JUMPTEXT, Route11DiglettsCaveSignText
+	bg_event 48,  5, BGEVENT_ITEM + ESCAPE_ROPE, EVENT_ROUTE_11_HIDDEN_ESCAPE_ROPE
 
 	def_object_events
-	object_event 32, 14, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerYoungsterOwen, -1
-	object_event 30,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerYoungsterJason, -1
-	object_event 21,  2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerYoungsterAlfie, -1
-	object_event 40,  7, SPRITE_PSYCHIC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerPsychicHerman, -1
-	object_event 12,  6, SPRITE_PSYCHIC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPsychicFidel, -1
-	object_event 24, 14, SPRITE_PSYCHIC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPsychicUri, -1
-	object_event 38,  1, SPRITE_ENGINEER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerEngineerBernie, -1
-	object_event 38, 14, SPRITE_ENGINEER, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerEngineerCamden, -1
-	object_event  9,  3, SPRITE_ROCKER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerGuitaristmRoger, -1
-	object_event 10, 16, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerGuitaristfRitsuko, -1
-	fruittree_event 44,  2, FRUITTREE_ROUTE_11, GANLON_BERRY, PAL_NPC_PURPLE
-	tmhmball_event 44, 13, TM_VENOSHOCK, EVENT_ROUTE_11_TM_VENOSHOCK
+	object_event 10, 14, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute11Gambler1, -1
+	object_event 26,  9, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerRoute11Gambler2, -1
+	object_event 13,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute11Youngster1, -1
+	object_event 36, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute11SuperNerd1, -1
+	object_event 22,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute11Youngster2, -1
+	object_event 45,  7, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute11Gambler3, -1
+	object_event 33,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute11Gambler4, -1
+	object_event 43,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute11Youngster3, -1
+	object_event 45, 16, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRoute11SuperNerd2, -1
+	object_event 22, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerRoute11Youngster4, -1
 
-GenericTrainerYoungsterOwen:
-	generictrainer YOUNGSTER, OWEN, EVENT_BEAT_YOUNGSTER_OWEN, YoungsterOwenSeenText, YoungsterOwenBeatenText
+	object_const_def
+	const ROUTE11_GAMBLER1
+	const ROUTE11_GAMBLER2
+	const ROUTE11_YOUNGSTER1
+	const ROUTE11_SUPER_NERD1
+	const ROUTE11_YOUNGSTER2
+	const ROUTE11_GAMBLER3
+	const ROUTE11_GAMBLER4
+	const ROUTE11_YOUNGSTER3
+	const ROUTE11_SUPER_NERD2
+	const ROUTE11_YOUNGSTER4
 
-	text "I fought fair and"
-	line "square with honor."
+GenericTrainerRoute11Gambler1:
+	generictrainer GAMBLER, GAMBLER_NOLAN, EVENT_BEAT_ROUTE_11_TRAINER_0, .SeenText, .BeatenText
 
-	para "I don't regret"
-	line "this at all."
-	done
-
-YoungsterOwenSeenText:
-	text "There's no cheat-"
-	line "ing in #mon."
-
-	para "Let's keep it fair"
-	line "and square!"
-	done
-
-YoungsterOwenBeatenText:
-	text "Huh? How did this"
-	line "happen?"
-	done
-
-GenericTrainerYoungsterJason:
-	generictrainer YOUNGSTER, JASON, EVENT_BEAT_YOUNGSTER_JASON, YoungsterJasonSeenText, YoungsterJasonBeatenText
-
-	text "I'm going to catch"
-	line "more #mon in"
-	cont "the grass."
-	done
-
-YoungsterJasonSeenText:
-	text "It itches and"
-	line "tickles a bit when"
-
-	para "I wear shorts in"
-	line "the grass."
-	done
-
-YoungsterJasonBeatenText:
-	text "Aiyaaah!"
-	line "I got stomped!"
-	done
-
-GenericTrainerYoungsterAlfie:
-	generictrainer YOUNGSTER, ALFIE, EVENT_BEAT_YOUNGSTER_ALFIE, .SeenText, .BeatenText
-
-	text "Everything's more"
-	line "fun when it's a"
-	cont "competition."
+	text "#mon is life!"
+	line "And to live is to"
+	cont "gamble!"
 	done
 
 .SeenText:
-	text "Three, two, one,"
-	line "GO!"
+	text "Win, lose or draw!"
 	done
 
 .BeatenText:
-	text "Game, set, match."
+	text "Atcha!"
+	line "Didn't go my way!"
 	done
 
-GenericTrainerPsychicHerman:
-	generictrainer PSYCHIC_T, HERMAN, EVENT_BEAT_PSYCHIC_HERMAN, PsychicHermanSeenText, PsychicHermanBeatenText
+GenericTrainerRoute11Gambler2:
+	generictrainer GAMBLER, GAMBLER_OTTO, EVENT_BEAT_ROUTE_11_TRAINER_1, .SeenText, .BeatenText
 
-	text "…"
-
-	para "I lost while I had"
-	line "my eyes closed…"
-	done
-
-PsychicHermanSeenText: ; text > text
-PsychicHermanBeatenText:
-	text "…"
-	done
-
-GenericTrainerPsychicFidel:
-	generictrainer PSYCHIC_T, FIDEL, EVENT_BEAT_PSYCHIC_FIDEL, PsychicFidelSeenText, PsychicFidelBeatenText
-
-	text "Strength in con-"
-	line "viction…"
-
-	para "You're strong be-"
-	line "cause you believe"
-	cont "in your #mon."
-	done
-
-PsychicFidelSeenText:
-	text "I can see it…"
-
-	para "Everything to see"
-	line "about you…"
-	done
-
-PsychicFidelBeatenText:
-	text "I couldn't foresee"
-	line "your power…"
-	done
-
-GenericTrainerPsychicUri:
-	generictrainer PSYCHIC_T, URI, EVENT_BEAT_PSYCHIC_URI, .SeenText, .BeatenText
-
-	text "Prof.Oak won't"
-	line "give me a #dex."
-	cont "I wonder why?"
+	text "You can't be a"
+	line "coward in the"
+	cont "world of #mon!"
 	done
 
 .SeenText:
-	text "It happened one"
-	line "morning--a boy"
-	cont "with ESP awoke in"
-
-	para "bed transformed"
-	line "into Kadabra!"
+	text "Competition! I"
+	line "can't get enough!"
 	done
 
 .BeatenText:
-	text "Urban legend?"
-	line "What's that?"
+	text "I had"
+	line "a chance!"
 	done
 
-GenericTrainerEngineerBernie:
-	generictrainer ENGINEER, BERNIE, EVENT_BEAT_ENGINEER_BERNIE, .SeenText, .BeatenText
+GenericTrainerRoute11Youngster1:
+	generictrainer YOUNGSTER, OWEN, EVENT_BEAT_ROUTE_11_TRAINER_2, .SeenText, .BeatenText
+
+	text "I did my best! I"
+	line "have no regrets!"
+	done
+
+.SeenText:
+	text "Let's go, but"
+	line "don't cheat!"
+	done
+
+.BeatenText:
+	text "Huh?"
+	line "That's not right!"
+	done
+
+GenericTrainerRoute11SuperNerd1:
+	generictrainer ENGINEER, BERNIE, EVENT_BEAT_ROUTE_11_TRAINER_3, .SeenText, .BeatenText
 
 	text "Spread the word"
 	line "to save energy!"
@@ -161,68 +106,119 @@ GenericTrainerEngineerBernie:
 	done
 
 .BeatenText:
-	text "That was"
-	line "electric!"
+	text "That"
+	line "was electric!"
 	done
 
-GenericTrainerEngineerCamden:
-	generictrainer ENGINEER, CAMDEN, EVENT_BEAT_ENGINEER_CAMDEN, .SeenText, .BeatenText
+GenericTrainerRoute11Youngster2:
+	generictrainer YOUNGSTER, JASON, EVENT_BEAT_ROUTE_11_TRAINER_4, .SeenText, .BeatenText
 
-	text "Building a bridge"
-	line "and building a"
-	cont "team of #mon"
-
-	para "both require know-"
-	line "ledge and skill."
+	text "What do you want?"
+	line "Leave me alone!"
 	done
 
 .SeenText:
-	text "I learned engin-"
-	line "eering at Celadon"
-	cont "University!"
+	text "I just became a"
+	line "trainer! But, I"
+	cont "think I can win!"
 	done
 
 .BeatenText:
-	text "Shut down!"
+	text "My"
+	line "#mon couldn't!"
 	done
 
-GenericTrainerGuitaristmRoger:
-	generictrainer GUITARISTM, ROGER, EVENT_BEAT_GUITARISTM_ROGER, .SeenText, .BeatenText
+GenericTrainerRoute11Gambler3:
+	generictrainer GAMBLER, GAMBLER_PAUL, EVENT_BEAT_ROUTE_11_TRAINER_5, .SeenText, .BeatenText
 
-	text "Don't give in"
-	line "without a fight!"
+	text "Luck of the draw!"
+	line "Just luck!"
 	done
 
 .SeenText:
-	text "Strangers passing"
-	line "in the street,"
-
-	para "by chance two"
-	line "separate glances"
-	cont "meet!"
+	text "Fwahaha! I have"
+	line "never lost!"
 	done
 
 .BeatenText:
-	text "Shine on, you"
-	line "crazy diamond!"
+	text "My"
+	line "first loss!"
 	done
 
-GenericTrainerGuitaristfRitsuko:
-	generictrainer GUITARISTF, RITSUKO, EVENT_BEAT_GUITARISTF_RITSUKO, .SeenText, .BeatenText
+GenericTrainerRoute11Gambler4:
+	generictrainer GAMBLER, GAMBLER_QUINN, EVENT_BEAT_ROUTE_11_TRAINER_6, .SeenText, .BeatenText
 
-	text "♪ Rock'n, rock'n'"
-	line "roll radio… ♪"
+	text "It's just luck."
+	line "Luck of the draw."
 	done
 
 .SeenText:
-	text "Hey ho, let's go!"
+	text "I have never won"
+	line "before..."
 	done
 
 .BeatenText:
-	text "There's no success"
-	line "for me…"
+	text "I saw"
+	line "this coming..."
 	done
 
-Route11SignText:
-	text "Route 11"
+GenericTrainerRoute11Youngster3:
+	generictrainer YOUNGSTER, ALFIE, EVENT_BEAT_ROUTE_11_TRAINER_7, .SeenText, .BeatenText
+
+	text "There's a fat"
+	line "#mon that"
+	cont "comes down from"
+	cont "the mountains."
+
+	para "It's strong if"
+	line "you can get it."
+	done
+
+.SeenText:
+	text "I'm the best in"
+	line "my class!"
+	done
+
+.BeatenText:
+	text "Darn!"
+	line "I need to make my"
+	cont "#mon stronger!"
+	done
+
+GenericTrainerRoute11SuperNerd2:
+	generictrainer ENGINEER, CAMDEN, EVENT_BEAT_ROUTE_11_TRAINER_8, .SeenText, .BeatenText
+
+	text "Well, better get"
+	line "back to work."
+	done
+
+.SeenText:
+	text "Watch out for"
+	line "live wires!"
+	done
+
+.BeatenText:
+	text "Whoa!"
+	line "You spark plug!"
+	done
+
+GenericTrainerRoute11Youngster4:
+	generictrainer YOUNGSTER, DALE, EVENT_BEAT_ROUTE_11_TRAINER_9, .SeenText, .BeatenText
+
+	text "I better go find"
+	line "stronger ones!"
+	done
+
+.SeenText:
+	text "My #mon should"
+	line "be ready by now!"
+	done
+
+.BeatenText:
+	text "Too"
+	line "much, too young!"
+	done
+
+Route11DiglettsCaveSignText:
+	text "Diglett's Cave"
 	done
