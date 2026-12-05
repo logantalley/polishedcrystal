@@ -190,7 +190,7 @@ _Init::
 	ldh [hWY], a
 
 	call ApplyTilemapInVBlank
-	jmp CrystalIntroSequence
+	jmp IntroSequence
 
 ClearVRAM::
 ; Wipe VRAM banks 0 and 1

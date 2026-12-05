@@ -13,7 +13,6 @@ DoAnimFrame:
 	dw AnimSeq_PartyMonSelected   ; SPRITE_ANIM_SEQ_PARTY_MON_SELECTED
 	dw AnimSeq_NamingScreenCursor ; SPRITE_ANIM_SEQ_NAMING_SCREEN_CURSOR
 	dw AnimSeq_MailCursor         ; SPRITE_ANIM_SEQ_COMPOSE_MAIL_CURSOR
-	dw AnimSeq_GameFreakLogo      ; SPRITE_ANIM_SEQ_GAMEFREAK_LOGO
 	dw AnimSeq_SlotsGolem         ; SPRITE_ANIM_SEQ_SLOTS_GOLEM
 	dw AnimSeq_SlotsChansey       ; SPRITE_ANIM_SEQ_SLOTS_CHANSEY
 	dw AnimSeq_SlotsChanseyEgg    ; SPRITE_ANIM_SEQ_SLOTS_EGG
@@ -26,11 +25,6 @@ DoAnimFrame:
 	dw AnimSeq_FlyFrom            ; SPRITE_ANIM_SEQ_FLY_FROM
 	dw AnimSeq_FlyLeaf            ; SPRITE_ANIM_SEQ_FLY_LEAF
 	dw AnimSeq_FlyTo              ; SPRITE_ANIM_SEQ_FLY_TO
-	dw AnimSeq_IntroSuicune       ; SPRITE_ANIM_SEQ_INTRO_SUICUNE
-	dw AnimSeq_IntroPichuWooper   ; SPRITE_ANIM_SEQ_PICHU_WOOPER
-	dw AnimSeq_IntroUnown         ; SPRITE_ANIM_SEQ_UNOWN
-	dw AnimSeq_IntroUnownF        ; SPRITE_ANIM_SEQ_UNOWN_F
-	dw AnimSeq_IntroSuicuneAway   ; SPRITE_ANIM_SEQ_SUICUNE_AWAY
 	dw AnimSeq_MaxStatSparkle     ; SPRITE_ANIM_SEQ_MAX_STAT_SPARKLE
 	dw AnimSeq_PcCursor           ; SPRITE_ANIM_SEQ_PC_CURSOR
 	dw AnimSeq_PcQuick            ; SPRITE_ANIM_SEQ_PC_QUICK
@@ -113,9 +107,6 @@ AnimSeq_NamingScreenCursor:
 
 AnimSeq_MailCursor:
 	farjp ComposeMail_AnimateCursor
-
-AnimSeq_GameFreakLogo:
-	farjp GameFreakLogoJumper
 
 AnimSeq_SlotsGolem:
 	farjp SlotMachine_AnimateGolem
@@ -478,90 +469,6 @@ AnimSeq_FlyTo:
 
 	ld hl, SPRITEANIMSTRUCT_XOFFSET
 	add hl, bc
-	ld [hl], a
-	ret
-
-AnimSeq_IntroSuicune:
-	ld a, [wIntroSceneTimer]
-	and a
-	ret z
-	ld hl, SPRITEANIMSTRUCT_YOFFSET
-	add hl, bc
-	ld [hl], 0
-
-	ld hl, SPRITEANIMSTRUCT_VAR2
-	add hl, bc
-	ld a, [hl]
-	add 2
-	ld [hl], a
-	cpl
-	inc a
-	ld d, 32
-	call Sine
-
-	ld hl, SPRITEANIMSTRUCT_YOFFSET
-	add hl, bc
-	ld [hl], a
-	ld a, SPRITE_ANIM_FRAMESET_INTRO_SUICUNE_2
-	jmp _ReinitSpriteAnimFrame
-
-AnimSeq_IntroPichuWooper:
-	ld hl, SPRITEANIMSTRUCT_VAR1
-	add hl, bc
-	ld a, [hl]
-	cp 20
-	ret nc
-	add 2
-	ld [hl], a
-	cpl
-	inc a
-	ld d, 32
-	call Sine
-
-	ld hl, SPRITEANIMSTRUCT_YOFFSET
-	add hl, bc
-	ld [hl], a
-	ret
-
-AnimSeq_IntroUnown:
-	ld hl, SPRITEANIMSTRUCT_JUMPTABLE_INDEX
-	add hl, bc
-	ld d, [hl]
-	inc [hl]
-	inc [hl]
-	inc [hl]
-
-	ld hl, SPRITEANIMSTRUCT_VAR1
-	add hl, bc
-	ld a, [hl]
-	push af
-	push de
-	call Sine
-
-	ld hl, SPRITEANIMSTRUCT_YOFFSET
-	add hl, bc
-	ld [hl], a
-	pop de
-	pop af
-	call Cosine
-
-	ld hl, SPRITEANIMSTRUCT_XOFFSET
-	add hl, bc
-	ld [hl], a
-	ret
-
-AnimSeq_IntroUnownF:
-	ld a, [wIntroSceneFrameCounter]
-	cp $40
-	ret nz
-	ld a, SPRITE_ANIM_FRAMESET_INTRO_UNOWN_F_2
-	jmp _ReinitSpriteAnimFrame
-
-AnimSeq_IntroSuicuneAway:
-	ld hl, SPRITEANIMSTRUCT_YCOORD
-	add hl, bc
-	ld a, [hl]
-	add 16
 	ld [hl], a
 	ret
 

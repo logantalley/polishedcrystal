@@ -992,6 +992,36 @@ SECTION UNION "Misc 1300", WRAM0
 wMPNotes:: ds 3 * 256
 
 
+SECTION UNION "Misc 1300", WRAM0
+
+; Yellow's splash, intro and title screen (engine/movie/yellow_intro.asm)
+wYIAnimatedObjectsData::
+wYIAnimatedObjectStructs:: ds 10 * $10
+wYINumLoadedAnimatedObjects:: db
+wYIOAMBufferOffset:: db
+wYICurOAMAttributes:: db
+wYICurVTileOffset:: db
+wYICurXCoord:: db
+wYICurYCoord:: db
+wYICurXOffset:: db
+wYICurYOffset:: db
+wYIAnimatedObjectsDataEnd::
+wYIScene:: db
+wYISceneTimer:: db
+wYIObjectPointer:: dw
+wYISurfWaveFrame:: db
+; DMG palette registers, turned into CGB colors from four base palettes
+wYIBGP:: db
+wYIOBP0:: db
+wYIOBP1:: db
+wYIBasePals:: ds 4 palettes
+; the Game Freak splash
+wYIMoveDownSmallStarsCount:: db
+; the title screen
+wYITitleBlinkScene:: db
+wYITitleBlinkTimer:: db
+
+
 SECTION "WRAM 0", WRAM0
 
 wMonType:: db

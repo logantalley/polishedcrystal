@@ -216,5 +216,9 @@
 	const SFX_STAT_DOWN                   ; d3
 	const SFX_GRAVITY                     ; d4
 	const SFX_OW_WHIRLPOOL                ; d5
-	const SFX_THUNDERBOLT                 ; d5
+	const SFX_THUNDERBOLT                 ; d6
+	const SFX_SHOOTING_STAR               ; d7
+	const SFX_INTRO_WHOOSH                ; d8
 DEF NUM_SFX EQU const_value
+
+DEF SFX_INTRO_CRASH EQU SFX_BURN ; same notes as Gen 1's SFX_Intro_Crash

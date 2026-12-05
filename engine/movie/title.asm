@@ -1,400 +1,425 @@
+; Pokémon Yellow's title screen, ported from pokeyellow (engine/movie/title.asm
+; DisplayTitleScreen, engine/movie/title_yellow.asm). RunTitleScreen in
+; engine/menus/intro_menu.asm runs it afterwards (timer, buttons) and calls
+; YellowTitleScreenBlink every frame.
+
+DEF TITLE_VERSION_TILE EQU $c0 ; 20 tiles of fine print, BG $c0-$d3
+
 _TitleScreen:
-
-	call ClearBGPalettes
-	call ClearSprites
-	call ClearTileMap
-
-; Turn BG Map update off
+; The logo bounces in over Pikachu, then the speech bubble pops up, Pikachu
+; cries and the title music starts.
 	xor a
 	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
-
-; Reset timing variables
 	ld hl, wJumptableIndex
 	ld [hli], a ; wJumptableIndex
 	ld [hli], a ; wIntroSceneFrameCounter
 	ld [hli], a ; wTitleScreenTimer
-	ld [hl], a  ; wTitleScreenTimer+1
-
-; Turn LCD off
-	call DisableLCD
-
-; VRAM bank 1
-	ld a, 1
-	ldh [rVBK], a
-
-; Decompress running Suicune and floating Unown gfx
-	ld hl, TitleSuicuneUnownsGFX0
-	ld de, vTiles2
-	call Decompress
-	ld hl, TitleSuicuneUnownsGFX1
-	ld de, vTiles1
-	call Decompress
-
-; Clear screen palettes
-	hlbgcoord 0, 0
-	ld bc, SCREEN_WIDTH * TILEMAP_WIDTH
-	xor a
-	rst ByteFill
-
-; Fill tile palettes:
-
-; BG Map 1:
-
-; line 0 (copyright)
-	hlbgcoord 0, 0, vBGMap1
-	ld bc, TILEMAP_WIDTH
-	ld a, 7 ; palette
-	rst ByteFill
-
-; BG Map 0:
-
-; Apply logo gradient:
-
-; lines 3-6
-	hlbgcoord 0, 3
-	ld bc, 4 * TILEMAP_WIDTH
-	ld a, 2
-	rst ByteFill
-; line 7-9
-	hlbgcoord 0, 7
-	ld bc, 3 * TILEMAP_WIDTH
-	ld a, 3
-	rst ByteFill
-
-; 'POLISHED CRYSTAL'
-	hlbgcoord 5, 9
-	ld bc, 11
-	ld a, 1
-	rst ByteFill
-
-; Suicune and Unown gfx
-	hlbgcoord 1, 11
-	lb bc, 7, 18
-	ld a, 0 | BG_BANK1
-	call DrawTitleBGBox
-
-; Suicune palette
-	hlbgcoord 6, 12
-	lb bc, 6, 8
-	ld a, 4 | BG_BANK1
-	call DrawTitleBGBox
-
-; Back to VRAM bank 0
-	xor a
-	ldh [rVBK], a
-
-; Decompress logo
-	ld hl, TitleLogoGFX
-	ld de, vTiles1
-	call Decompress
-
-; Decompress version
-	ld hl, TitleVersionGFX
-	ld de, vTiles2
-	call Decompress
-
-; Decompress background crystal
-	ld hl, TitleCrystalGFX
-	ld de, vTiles0
-	call Decompress
-
-; Clear screen tiles
-	hlbgcoord 0, 0
-	ld bc, 64 * TILEMAP_WIDTH
-	ld a, ' '
-	rst ByteFill
-
-; Draw Pokemon logo
-	hlcoord 1, 3
-	lb bc, 7, 18
-	lb de, $80, 18
-	call DrawTitleGraphic
-
-; Draw copyright text
-	hlbgcoord 0, 0, vBGMap1
-	lb bc, 1, SCREEN_WIDTH
-	lb de, $00, 0
-	call DrawTitleGraphic
-
-; Initialize background crystal
-	call InitializeCrystalSprites
-
-; Save WRAM bank
-	ldh a, [rWBK]
-	push af
-; WRAM bank 5
-	ld a, 5
-	ldh [rWBK], a
-
-; Update palette colors
-	ld hl, TitleScreenPalettes
-	ld de, wBGPals1
-	ld bc, 16 palettes
-	rst CopyBytes
-
-	ld hl, TitleScreenPalettes
-	ld de, wBGPals2
-	ld bc, 16 palettes
-	rst CopyBytes
-
-; Restore WRAM bank
-	pop af
-	ldh [rWBK], a
-
-; LY/SCX trickery starts here
-
-	push af
-	ld a, BANK(wLYOverrides)
-	ldh [rWBK], a
-
-; Make sure the LYOverrides buffer is empty
-	ld hl, wLYOverrides
-	xor a
-	ld bc, wLYOverridesEnd - wLYOverrides
-	rst ByteFill
-
-; Let LCD Stat know we're messing around with SCX
-	ld hl, rIE
-	set B_IE_STAT, [hl]
-	ld a, rSCX - rJOYP
-	ldh [hLCDCPointer], a
-
-	pop af
-	ldh [rWBK], a
-
-; Reset audio
-	call ChannelsOff
-	call EnableLCD
-
-	ldh a, [rLCDC]
-	set B_LCDC_OBJ_SIZE, a
-	ldh [rLCDC], a
-
-	ld a, +112
+	ld [hl], a  ; wTitleScreenTimer + 1
+	ld [wYITitleBlinkScene], a
+	ld [wYITitleBlinkTimer], a
 	ldh [hSCX], a
-	ld a, 8
+	ldh [hLCDCPointer], a
+	ld hl, rIE
+	res B_IE_STAT, [hl]
+	ld a, $40
 	ldh [hSCY], a
+	ld a, $90
+	ldh [hWY], a
 	ld a, 7
 	ldh [hWX], a
-	ld a, -112
-	ldh [hWY], a
 
-	ld a, 1
-	ldh [hCGBPalUpdate], a
-
-	assert TRANSFER_TILEMAP == 1
-	ldh [hBGMapMode], a
-
+; white out (GBPalWhiteOut)
+	ld hl, YI_TitleScreenPals
+	call YI_SetBasePals
 	xor a
-	ld [wSuicuneFrame], a
+	ld d, a
+	ld e, a
+	call YI_SetDMGPals
+	call ClearSprites
+	call DelayFrame
+	call DisableLCD
 
-; Play starting sound effect
-	call SFXChannelsOff
-	ld de, SFX_TITLE_SCREEN_ENTRANCE
-	jmp PlaySFX
+; graphics (LoadYellowTitleScreenGFX and the copyright tiles)
+	ld hl, TitlePokemonLogoGFX
+	ld de, vTiles2
+	ld bc, TitlePokemonLogoGFXEnd - TitlePokemonLogoGFX
+	rst CopyBytes
+	ld hl, vTiles2 tile $7f ; ' '
+	ld bc, 1 tiles
+	xor a
+	rst ByteFill
+	ld hl, TitlePikachuBGGFX
+	ld de, vTiles1
+	ld bc, TitlePikachuBGGFXEnd - TitlePikachuBGGFX
+	rst CopyBytes
+	ld hl, TitleVersionGFX
+	ld de, vTiles1 tile (TITLE_VERSION_TILE - $80)
+	ld bc, TitleVersionGFXEnd - TitleVersionGFX
+	rst CopyBytes
+	ld hl, TitleCopyrightGFX
+	ld de, vTiles1 tile $60
+	ld bc, TitleCopyrightGFXEnd - TitleCopyrightGFX
+	rst CopyBytes
+	ld hl, TitleGameFreakIncGFX
+	ld de, vTiles1 tile $65
+	ld bc, TitleGameFreakIncGFXEnd - TitleGameFreakIncGFX
+	rst CopyBytes
+	ld hl, TitleNineGFX
+	ld de, vTiles1 tile $6e
+	ld bc, 1 tiles
+	rst CopyBytes
+	ld hl, TitlePikachuOBGFX
+	ld de, vTiles1 tile $70
+	ld bc, TitlePikachuOBGFXEnd - TitlePikachuOBGFX
+	rst CopyBytes
+	ld hl, TitlePokemonLogoCornerGFX
+	ld de, vTiles1 tile $7d
+	ld bc, TitlePokemonLogoCornerGFXEnd - TitlePokemonLogoCornerGFX
+	rst CopyBytes
 
-SuicuneFrameIterator:
-	ld hl, wSuicuneFrame
-	ld a, [hl]
-	ld c, a
-	inc [hl]
+; the logo screen: logo, version line and copyright, no Pikachu yet
+	ld hl, wTilemap
+	ld bc, SCREEN_AREA
+	ld a, ' '
+	rst ByteFill
+	ld hl, wAttrmap
+	ld bc, SCREEN_AREA
+	xor a
+	rst ByteFill
+	hlcoord 2, 1
+	ld de, TitleScreenPokemonLogoTilemap
+	lb bc, 7, 16
+	call TitleScreen_CopyBox
+	hlcoord 0, 0
+	ld a, TITLE_VERSION_TILE
+	ld c, SCREEN_WIDTH
+.version_loop
+	ld [hli], a
+	inc a
+	dec c
+	jr nz, .version_loop
+	hlcoord 2, 17
+	ld de, .CopyrightTiles
+.copyright_loop
+	ld a, [de]
+	inc de
+	cp $ff
+	jr z, .copyright_done
+	ld [hli], a
+	jr .copyright_loop
+.copyright_done
 
-; Only do this once every eight frames
-	and (1 << 3) - 1
-	ret nz
+; vBGMap0 gets the logo screen; the window (vBGMap1) gets Pikachu's half of
+; the full screen, the way pokeyellow's TitleScreenCopyTileMapToVRAM spills
+; over into it.
+	ld hl, vBGMap0
+	ld bc, 2 * TILEMAP_AREA
+	ld a, ' '
+	rst ByteFill
+	ld a, 1
+	ldh [rVBK], a
+	ld hl, vBGMap0
+	ld bc, 2 * TILEMAP_AREA
+	xor a
+	rst ByteFill
+	xor a
+	ldh [rVBK], a
+	hlcoord 0, 0
+	ld de, vBGMap0
+	ld b, SCREEN_HEIGHT
+	call TitleScreen_CopyRowsToVRAM
+	call TitleScreen_PlacePikachu
+	hlcoord 0, 8
+	ld de, vBGMap1
+	ld b, SCREEN_HEIGHT - 8
+	call TitleScreen_CopyRowsToVRAM
+	ld a, 1
+	ldh [rVBK], a
+	hlcoord 0, 8, wAttrmap
+	ld de, vBGMap1
+	ld b, SCREEN_HEIGHT - 8
+	call TitleScreen_CopyRowsToVRAM
+	xor a
+	ldh [rVBK], a
 
-	ld a, c
-	and 3 << 3
-	add a
-	swap a
-	ld hl, SuicuneUnownsTilemaps
-	ld bc, 18 * 7
-	rst AddNTimes
+	ld a, LCDC_DEFAULT
+	ldh [rLCDC], a
+	ld a, $40
+	ldh [hWY], a
+	ld a, %11100100
+	lb de, %11100000, 0
+	call YI_SetDMGPals
 
+; make the Pokémon logo bounce up and down
+	ld hl, .PokemonLogoYScrolls
+.bounce_loop
+	ld a, [hli]
+	and a
+	jr z, .finished_bouncing
+	ld d, a
+	cp -3
+	jr nz, .no_sound
+	push hl
+	push de
+	ld de, SFX_INTRO_CRASH
+	call PlaySFX
+	pop de
+	pop hl
+.no_sound
+	ld a, [hli]
+	ld e, a
+.scroll_loop
+	call DelayFrame
+	ldh a, [hSCY]
+	add d
+	ldh [hSCY], a
+	dec e
+	jr nz, .scroll_loop
+	jr .bounce_loop
+
+.finished_bouncing
+; the full screen goes to vBGMap0 (LoadScreenTilesFromBuffer1)
+	xor a
+	ldh [hBGMapAddress], a
+	ld a, HIGH(vBGMap0)
+	ldh [hBGMapAddress + 1], a
+	call ApplyAttrAndTilemapInVBlank
 	xor a
 	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
+	ld c, 36 - 4
+	call DelayFrames
+	ld de, SFX_INTRO_WHOOSH
+	call PlaySFX
 
-	decoord 1, 11
-	ld b, 7
-.bgrows
-	ld c, 18
+	call TitleScreen_PlacePikaSpeechBubble
+	call ApplyAttrAndTilemapInVBlank
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+	ld a, SCREEN_HEIGHT_PX
+	ldh [hWY], a
+	call DelayFrame
+
+; Pikachu's cry (pokeyellow plays a PCM clip), then the title music
+	ld c, LOW(PIKACHU)
+	ld b, PLAIN_FORM
+	call PlayMonCry
+	ld e, MUSIC_NONE
+	call PlayMusic
+	call DelayFrame
+	ld e, MUSIC_TITLE_RBY
+	jmp PlayMusic
+
+.PokemonLogoYScrolls:
+; y scroll amount, number of times to scroll
+	db -4, 16
+	db  3,  4
+	db -3,  4
+	db  2,  2
+	db -2,  2
+	db  1,  2
+	db -1,  2
+	db 0 ; end
+
+.CopyrightTiles:
+	db $e0,$e1,$e2,$e3,$e1,$e2,$ee,$e5,$e6,$e7,$e8,$e9,$ea,$eb,$ec,$ed,$ff ; ©1995-1999 GAME FREAK inc.
+
+TitleScreen_CopyRowsToVRAM:
+; copy b screen rows from hl to the BG map at de (LCD off)
+.row
+	ld c, SCREEN_WIDTH
 .col
 	ld a, [hli]
 	ld [de], a
 	inc de
 	dec c
 	jr nz, .col
-rept SCREEN_WIDTH - 18
-	inc de
-endr
+	ld a, e
+	add TILEMAP_WIDTH - SCREEN_WIDTH
+	ld e, a
+	adc d
+	sub e
+	ld d, a
 	dec b
-	jr nz, .bgrows
-
-	ld a, TRANSFER_TILEMAP
-	ldh [hBGMapMode], a
-	ldh [hBGMapHalf], a
+	jr nz, .row
 	ret
 
-DrawTitleGraphic:
-; input:
-;   hl: draw location
-;   b: height
-;   c: width
-;   d: tile to start drawing from
-;   e: number of tiles to advance for each bgrows
-.bgrows
-	push de
+TitleScreen_PlacePikachu:
+	hlcoord 4, 8
+	ld de, TitleScreenPikachuTilemap
+	lb bc, 9, 12
+	call TitleScreen_CopyBox
+	hlcoord 16, 10
+	ld [hl], $96
+	hlcoord 16, 11
+	ld [hl], $9d
+	hlcoord 16, 12
+	ld [hl], $a7
+	hlcoord 16, 13
+	ld [hl], $b1
+; Pikachu and the copyright: BG palette 2
+	hlcoord 0, 8, wAttrmap
+	ld bc, SCREEN_WIDTH * (SCREEN_HEIGHT - 8)
+	ld a, 2
+	rst ByteFill
+	ld hl, TitleScreenPikachuEyesOAMData
+	ld de, wShadowOAM
+	ld bc, TitleScreenPikachuEyesOAMDataEnd - TitleScreenPikachuEyesOAMData
+	rst CopyBytes
+	ret
+
+TitleScreen_PlacePikaSpeechBubble:
+	hlcoord 6, 4
+	ld de, TitleScreenPikaBubbleTilemap
+	lb bc, 4, 7
+	call TitleScreen_CopyBox
+	hlcoord 9, 8
+	ld [hl], $64
+	inc hl
+	ld [hl], $65
+; the bubble's tail: BG palette 0
+	hlcoord 9, 8, wAttrmap
+	xor a
+	ld [hli], a
+	ld [hl], a
+	ret
+
+TitleScreenPikachuEyesOAMData:
+	db $60, $40, $f1, $22
+	db $60, $48, $f0, $22
+	db $68, $40, $f3, $22
+	db $68, $48, $f2, $22
+	db $60, $60, $f0, $02
+	db $60, $68, $f1, $02
+	db $68, $60, $f2, $02
+	db $68, $68, $f3, $02
+TitleScreenPikachuEyesOAMDataEnd:
+
+TitleScreen_CopyBox:
+; copy a c x b box from de to hl
+.row
 	push bc
 	push hl
 .col
-	ld a, d
+	ld a, [de]
+	inc de
 	ld [hli], a
-	inc d
 	dec c
 	jr nz, .col
 	pop hl
 	ld bc, SCREEN_WIDTH
 	add hl, bc
 	pop bc
-	pop de
-	ld a, e
-	add d
-	ld d, a
-	dec b
-	jr nz, .bgrows
-	ret
-
-DrawTitleBGBox:
-; input:
-;   hl: draw location
-;   b: height
-;   c: width
-;   a: tile or attribute value
-.row
-	push bc
-	push hl
-.col
-	ld [hli], a
-	dec c
-	jr nz, .col
-	pop hl
-	ld bc, TILEMAP_WIDTH
-	add hl, bc
-	pop bc
 	dec b
 	jr nz, .row
 	ret
 
-InitializeCrystalSprites:
-	ld hl, wShadowOAM
-	lb de, -$22, $00 ; initial top-left Y coord, top-left tile ID
-	ld c, 5 ; column height
-.loop
-	push bc
-	call .InitRow
-	pop bc
-	ld a, $10 ; increment Y coord
-	add d
-	ld d, a
-	dec c
-	jr nz, .loop
+YellowTitleScreenBlink:
+; Pikachu blinks (DoTitleScreenFunction)
+	call .CheckTimer
+	ld a, [wYITitleBlinkScene]
+	ld e, a
+	ld d, 0
+	ld hl, .Jumptable
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	jp hl
 
-	; set palettes for crystal sprites besides #0
-	ld a, 0 | OAM_PRIO
-	ld [wShadowOAMSprite00Attributes], a
-	ld [wShadowOAMSprite01Attributes], a
-	ld [wShadowOAMSprite02Attributes], a
-	ld [wShadowOAMSprite06Attributes], a
-	ld [wShadowOAMSprite21Attributes], a
-	ld [wShadowOAMSprite24Attributes], a
-	ld [wShadowOAMSprite25Attributes], a
-	ld [wShadowOAMSprite26Attributes], a
-	ld a, 2 | OAM_PRIO
-	ld [wShadowOAMSprite07Attributes], a
-	ld [wShadowOAMSprite19Attributes], a
-	ld [wShadowOAMSprite20Attributes], a
-	inc a ; 3 | OAM_PRIO
-	ld [wShadowOAMSprite08Attributes], a
+.Jumptable:
+	dw .Nop
+	dw .BlinkHalf
+	dw .BlinkWait
+	dw .BlinkWait
+	dw .BlinkClosed
+	dw .BlinkWait
+	dw .BlinkWait
+	dw .BlinkHalf
+	dw .BlinkWait
+	dw .BlinkWait
+	dw .BlinkOpen
+	dw .GoBackToStart
 
-	; create overlapping sprites
-	ld hl, .OverlappingSprites
-	ld de, wShadowOAMSprite30
-	ld bc, 6 * OBJ_SIZE
-	rst CopyBytes
+.GoBackToStart:
+	xor a
+	ld [wYITitleBlinkScene], a
+.Nop
 	ret
 
-.InitRow:
-	lb bc, $40, 6 ; left X coord, row width
-.loop2
-	ld a, d
-	ld [hli], a ; Y coord
-	ld a, b
-	ld [hli], a ; X coord
-	add 8 ; increment X coord
-	ld b, a
-	ld a, e
-	ld [hli], a ; tile ID
-	inc e ; increment tile ID
-	inc e
-	ld a, 1 | OAM_PRIO
-	ld [hli], a ; attribute
-	dec c
-	jr nz, .loop2
-	ret
+.BlinkOpen:
+	ld e, 0
+	jr .LoadBlinkFrame
 
-.OverlappingSprites:
-	db -$12, $40, $3c, 1 | OAM_PRIO
-	db -$12, $48, $3e, 4 | OAM_PRIO
-	db  $1e, $40, $40, 1 | OAM_PRIO
-	db  $1d, $48, $42, 1 | OAM_PRIO
-	db  $1e, $50, $44, 1 | OAM_PRIO
-	db  $0e, $60, $46, 0 | OAM_PRIO
+.BlinkHalf:
+	ld e, 4
+	jr .LoadBlinkFrame
 
-AnimateTitleCrystal:
-; Move the title screen crystal downward until it's fully visible
-
-; Stop at y=6
-; y is really from the bottom of the sprite, which is two tiles high
-	ld hl, wShadowOAM
-	ld a, [hl]
-	cp 6 + $10
-	ret z
-
-; Move all 36 parts of the crystal down by 2
-	ld c, 36
+.BlinkClosed:
+	ld e, 8
+.LoadBlinkFrame:
+	ld hl, wShadowOAMSprite00TileID
+	ld c, 8
 .loop
 	ld a, [hl]
-	add 2
+	and $f3
+	or e
 	ld [hli], a
 	inc hl
 	inc hl
 	inc hl
 	dec c
 	jr nz, .loop
-
+.BlinkWait:
+	ld hl, wYITitleBlinkScene
+	inc [hl]
 	ret
 
-SuicuneUnownsTilemaps:
-	table_width 18 * 7
-INCBIN "gfx/title/suicune_unowns.tilemap"
-	assert_table_length 4
+.CheckTimer:
+	ld hl, wYITitleBlinkTimer
+	ld a, [hl]
+	inc [hl]
+	and a
+	jr z, .restart
+	cp $80
+	jr z, .restart
+	cp $90
+	ret nz
+.restart
+	ld a, $1
+	ld [wYITitleBlinkScene], a
+	ret
 
-TitleSuicuneUnownsGFX0:
-INCBIN "gfx/title/suicune_unowns.2bpp.vram0p.lzp"
+YellowTitleScreenStartGame:
+; Pikachu cries when the game starts (pokeyellow plays a PCM clip)
+	ld c, LOW(PIKACHU)
+	ld b, PLAIN_FORM
+	jmp PlayMonCry
 
-TitleSuicuneUnownsGFX1:
-INCBIN "gfx/title/suicune_unowns.2bpp.vram1p.lzp"
+TitleScreenPokemonLogoTilemap: ; 16x7
+	INCBIN "gfx/title/pokemon_logo.tilemap"
 
-TitleLogoGFX:
-INCBIN "gfx/title/logo.2bpp.lzp"
+TitleScreenPikaBubbleTilemap: ; 7x4
+	INCBIN "gfx/title/pika_bubble.tilemap"
 
-TitleVersionGFX:
-INCBIN "gfx/title/version.2bpp.lzp"
+TitleScreenPikachuTilemap: ; 12x9
+	INCBIN "gfx/title/pikachu.tilemap"
 
-TitleCrystalGFX:
-INCBIN "gfx/title/crystal.2bpp.lzp"
-
-TitleScreenPalettes:
-INCLUDE "gfx/title/title.pal"
+TitlePokemonLogoGFX:       INCBIN "gfx/title/pokemon_logo.2bpp"
+TitlePokemonLogoGFXEnd:
+TitlePokemonLogoCornerGFX: INCBIN "gfx/title/pokemon_logo_corner.2bpp"
+TitlePokemonLogoCornerGFXEnd:
+TitlePikachuBGGFX:         INCBIN "gfx/title/pikachu_bg.2bpp"
+TitlePikachuBGGFXEnd:
+TitlePikachuOBGFX:         INCBIN "gfx/title/pikachu_ob.2bpp"
+TitlePikachuOBGFXEnd:
+TitleCopyrightGFX:         INCBIN "gfx/title/copyright.2bpp"
+TitleCopyrightGFXEnd:
+TitleGameFreakIncGFX:      INCBIN "gfx/title/gamefreak_inc.2bpp"
+TitleGameFreakIncGFXEnd:
+TitleNineGFX:              INCBIN "gfx/title/nine.2bpp"
+TitleVersionGFX:           INCBIN "gfx/title/version.2bpp"
+TitleVersionGFXEnd:

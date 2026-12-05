@@ -5705,4 +5705,38 @@ Sfx_OWWhirlpool:
 	noise_note 15, 15, 4, 65
 	sound_ret
 
+Sfx_ShootingStar:
+; Gen 1's SFX_Shooting_Star (the Game Freak splash)
+	channel_count 1
+	channel 5, .Ch5
+
+.Ch5:
+	duty_cycle_pattern 2, 0, 2, 0
+	pitch_sweep 2, -7
+	square_note 4, 4, 0, 2016
+	square_note 4, 6, 0, 2016
+	square_note 4, 8, 0, 2016
+	square_note 8, 10, 0, 2016
+	square_note 8, 10, 0, 2016
+	square_note 8, 8, 0, 2016
+	square_note 8, 6, 0, 2016
+	square_note 8, 3, 0, 2016
+	square_note 15, 1, 2, 2016
+	pitch_sweep 0, 8
+	sound_ret
+
+
+Sfx_IntroWhoosh:
+; Gen 1's SFX_Intro_Whoosh (the title screen's speech bubble)
+	channel_count 1
+	channel 8, .Ch8
+
+.Ch8:
+	noise_note 4, 2, -4, 32
+	noise_note 3, 10, 0, 32
+	noise_note 3, 11, 0, 33
+	noise_note 3, 12, 0, 34
+	noise_note 15, 13, 2, 36
+	sound_ret
+
 ENDSECTION

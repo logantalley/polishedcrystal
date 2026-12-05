@@ -418,7 +418,6 @@ INCLUDE "engine/gfx/fade.asm"
 SECTION "bank39", ROMX
 
 INCLUDE "engine/movie/splash.asm"
-INCLUDE "engine/movie/intro.asm"
 
 
 SECTION "Options Menus", ROMX
@@ -453,6 +452,7 @@ INCLUDE "engine/battle/used_move_text.asm"
 
 SECTION "Title", ROMX
 
+INCLUDE "engine/movie/yellow_intro.asm"
 INCLUDE "engine/movie/title.asm"
 
 

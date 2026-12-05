@@ -6,13 +6,14 @@ AUTHOR := RANGI42
 ROM_NAME = $(NAME)$(MODIFIERS)-$(VERSION)
 EXTENSION := gbc
 
-TITLE := PKPCRYSTAL
-MCODE := PKPC
+TITLE := PKPYELLOW
+MCODE := PKPY
 ROMVERSION := 0x32
 
 FILLER := 0xff
 
-COPYRIGHT = @$(shell date '+%Y') $(AUTHOR) v$(VERSION)
+# the title screen's tagline (gfx/title/version.2bpp)
+COPYRIGHT = Polished Crystal v$(VERSION)
 
 ifneq ($(wildcard rgbds/.*),)
 RGBDS ?= rgbds/
@@ -263,15 +264,11 @@ gfx/splash/copyright.2bpp: gfx/splash/copyright.txt tools/fine_print.c
 gfx/stats/%.bin: gfx/stats/%.tilemap gfx/stats/%.attrmap ; $Qcat $^ > $@
 gfx/stats/judge.2bpp: tools/gfx += --trim-whitespace
 
-gfx/title/crystal.2bpp: tools/gfx += --interleave --png=$<
+gfx/title/pokemon_logo.2bpp: tools/gfx += --trim-whitespace
 
 gfx/title/version.2bpp: Makefile tools/fine_print.c
 	$Qtools/fine_print -e 20 '$(COPYRIGHT)' $@
 
-gfx/title/suicune_unowns.2bpp: RGBGFXFLAGS += --unique-tiles --nb-tiles 127,127 --base-tiles 0,128
-gfx/title/suicune_unowns.tilemap: RGBGFXFLAGS += --unique-tiles --nb-tiles 127,127 --base-tiles 0,128
-gfx/title/suicune_unowns.tilemap: gfx/title/suicune_unowns.png
-	$Q$(RGBGFX) -c dmg $(RGBGFXFLAGS) -t $@ $<
 
 gfx/town_map/town_map.2bpp: tools/gfx += --trim-whitespace
 
