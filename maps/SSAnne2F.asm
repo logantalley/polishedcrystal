@@ -120,7 +120,7 @@ SSAnne2FRivalDefeatedText:
 	para "At least you're"
 	line "raising your"
 	cont "#mon!"
-	prompt
+	done
 
 SSAnne2FRivalVictoryText:
 	text "<PLAYER>! What are"

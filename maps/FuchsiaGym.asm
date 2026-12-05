@@ -247,7 +247,7 @@ FuchsiaGymKogaReceivedSoulBadgeText:
 
 	para "Here! Take the"
 	line "Soulbadge!"
-	prompt
+	done
 
 FuchsiaGymKogaPostBattleAdviceText:
 	text "When afflicted by"

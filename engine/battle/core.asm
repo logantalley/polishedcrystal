@@ -2535,7 +2535,7 @@ LostBattle:
 	ld hl, wLossTextPointer
 	ld a, [hli]
 	ld h, [hl]
-	and h
+	or h ; yellow: was `and h`, which skipped pointers like $7d82
 	jr z, .no_loss_text
 
 	; wild battles have no loss text
