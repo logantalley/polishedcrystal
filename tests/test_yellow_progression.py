@@ -114,10 +114,21 @@ def mash_until(e, cond, n=200, after=20, button='a'):
     return cond()
 
 
+HEALING_MOVES = {const_index('constants/move_constants.asm', m) for m in ('RECOVER', 'ROOST', 'REST')}
+TACKLE = const_index('constants/move_constants.asm', 'TACKLE')
+
+
 def keep_alive(e):
     """Keep the battling Pokémon topped up so long fights end."""
     b, a = e.sym['wBattleMonHP']
     e.m[b, a], e.m[b, a + 1] = 3, 0xe7
+    # Psychic is resisted by Psychic types, so a healer like Sabrina's
+    # Alakazam (Recover) can outlast it for thousands of turns, depending on
+    # the RNG state the boot left behind: take its healing moves away
+    b, a = e.sym['wEnemyMonMoves']
+    for i in range(4):
+        if e.m[b, a + i] in HEALING_MOVES:
+            e.m[b, a + i] = TACKLE
     b, a = e.sym['wBattleMonPP']
     for i in range(4):
         e.m[b, a + i] = max(e.m[b, a + i] & 0x3f, 10) | (e.m[b, a + i] & 0xc0)
