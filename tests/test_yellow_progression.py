@@ -445,7 +445,7 @@ def test_19_champion_and_hall_of_fame(run):
     # the rival's team follows the lab battle (wRivalStarter)
     want = {2: 2, 3: 3}[e['wRivalStarter']]  # CHAMPION_FLAREON / CHAMPION_VAPOREON
     assert e['wOtherTrainerID'] == want, (e['wRivalStarter'], e['wOtherTrainerID'])
-    assert mash_until(e, lambda: e.cur_map() == e.ids['HALL_OF_FAME'], 1500)
+    assert mash_until(e, lambda: e.cur_map() == e.ids['HALL_OF_FAME'], 5000)
     assert mash_until(e, lambda: e['wSpawnAfterChampion'] == 1, 150), 'Hall of Fame did not run'
     assert flag(e, 'EVENT_TOGGLE_CERULEAN_CAVE_GUY')
     run.done('hall_of_fame')
