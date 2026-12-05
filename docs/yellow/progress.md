@@ -77,3 +77,19 @@ ROM is free; `SAVE_VERSION` is 15.
   Indigo Plateau, Mansion name fixed.
 - **Won't fix:** Fan Club printer photo, S.S. Anne smoke scroll. Summer Beach
   House posters/printer depend on the surfing Pikachu (Pikachu phase).
+
+## Wave 5: title and intro (`yellow/title-intro`)
+
+- **Opening:** PC's copyright screen, then Yellow's Game Freak shooting star
+  and Pikachu movie (`engine/movie/yellow_intro.asm`, ported from pokeyellow's
+  `intro.asm`, `splash.asm`, `intro_yellow.asm` and its animated object
+  engine), then Yellow's title (`engine/movie/title.asm`): bouncing logo,
+  "Yellow Version", Pikachu with blinking eyes, `MUSIC_TITLE_RBY`. A/B/Start
+  skips the movie. Colors come from pokeyellow's CGB base palettes run through
+  its DMG palette registers (`YI_UpdatePals`), so flashes and fades match its
+  GBC build; the surfing and thunderbolt scenes keep its slower pace so the
+  cuts stay on the music.
+- **Name:** "Polished Yellow" in the ROM header (`PKPYELLOW`), initial options,
+  emulator warning, diploma and crash screen; the title's top row says
+  "Polished Crystal v3.2.3". ROM file names are still `polishedcrystal-*`.
+- Crystal's intro, Ditto splash and Suicune title are gone.
