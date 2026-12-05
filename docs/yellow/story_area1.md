@@ -7,11 +7,11 @@ Tests: `tests/test_yellow_story_area1.py` (battle tests are skipped unless `YELL
 |---|---|---|
 | intro (engine/menus/intro_menu.asm, engine/movie/intro.asm) | done | Yellow Oak speech text, Pikachu pic, rival naming (default "Blue"), MUSIC_YELLOW_INTRO, MUSIC_TITLE_RBY |
 | RedsHouse2F, RedsHouse1F | done | Mom wakes you, then heals; TV movie from the front only |
-| PalletTown | done | Oak stops you at the north exit; Pikachu catch is a cutscene (pic, cry, ball SFX), not a battle; Oak leads you to the lab (`follow`) |
+| PalletTown | done | Oak stops you at the north exit; Oak catches the wild Pikachu in a catching-tutorial battle (`wCatchTutorialTrainer` = `CATCHTUTORIAL_OAK`, Oak's back pic, works with an empty party); Oak leads you to the lab (`follow`) |
 | OaksLab | done | Blue takes Eevee; `givepoke PIKACHU, 5` (PC's nickname prompt shows); Eevee battle (can lose) sets `wRivalStarter`; parcel → Pokédex; Poké Balls after Route 22; dex rating; TODO(pikachu) at the "dislikes Poké Balls" beat |
 | BluesHouse | done | Daisy gives the Town Map as PC's Map Card (`givespecialitem MAP_CARD`) |
 | Route1 | done | Potion sample |
-| ViridianCity | done | sleepy old man (`SPRITE_GAMBLER_ASLEEP`), cut trees, catching demo (cutscene), gym door (7 badges), TM42 → TM_SHADOW_BALL |
+| ViridianCity | done | sleepy old man (`SPRITE_GAMBLER_ASLEEP`), cut trees, catching demo as a tutorial battle (`CATCHTUTORIAL_OLD_MAN`; the first time the Rattata breaks free after three shakes, asked again he catches it), gym door (7 badges), TM42 → TM_SHADOW_BALL |
 | ViridianMart | done | Oak's Parcel scene; Yellow stock |
 | ViridianPokecenter, PewterPokecenter | done | shared link receptionist (`YellowLinkReceptionistScript`); Jigglypuff song in Pewter |
 | ViridianSchoolHouse, ViridianNicknameHouse | done | notebook pages, blackboard menu |

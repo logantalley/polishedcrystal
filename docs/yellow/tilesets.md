@@ -76,7 +76,12 @@ these** when writing `.ablk` files: `utils/yellow/tileset_patches.py`
 - Spinners (Rocket Hideout, Viridian Gym) are map-script driven in Yellow;
   the tiles are plain floor (FACILITY `$20` is a warp panel). Needs scripts.
 - Cut trees: Yellow swaps blocks (`cut_tree_blocks` in `tileset_info.json`);
-  PC uses cuttable tree objects. Cut grass blocks are not registered.
+  PC uses cuttable tree objects. Cut grass: OVERWORLD block `$0b` -> `$0a`
+  in `CutGrassBlockPointers` (Yellow's only grass block swap).
+- Pokécenter healing machine: on Gen 1 tilesets `HealMachineAnim` uses
+  pokeyellow's OAM layout (`HEALMACHINE_GEN1_POKECENTER`). Entering a
+  `TILESET_GEN1_POKECENTER` map or the Indigo Plateau lobby sets the
+  whiteout spawn.
 - Seafoam B3F/B4F current warps are on water squares: no PC collision can
   trigger them; use coord events.
 - Water tile-pair rules (can't surf between forest `$2E`/cave `$05` and
