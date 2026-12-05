@@ -80,3 +80,65 @@
 
 - Surfing Pikachu minigame: out of scope.
 - PCM cries: see the status section below.
+
+## Status (wave 4)
+
+Done:
+
+- **Follower** (`engine/pikachu/follower.asm`, `follower_movement.asm`): walks one
+  tile behind on the player's path (ledge jumps, slides and scripted player moves
+  included), swaps places when you walk back onto it, follows through doors,
+  stairs, warps and map connections, and leaves/returns when the starter faints,
+  is boxed or traded, or when you bike or surf. Oak's lab releases it
+  (`special PikachuFollowerAppear`, sets `EVENT_PIKACHU_OUT_OF_BALL`).
+- **Talking:** A on the follower runs `PikachuTalkScript`: Yellow's
+  happiness x mood table (`PikachuGetEmotion`), sleep/status/Pokémon Tower
+  overrides, an emote bubble over Pikachu (`showemote` machinery), a 40x40
+  portrait with Yellow's two-frame animation in a box above the text, a line of
+  text and Pikachu's cry.
+- **Portraits:** all 61 of Yellow's `gfx/pikachu/*.png` are in `gfx/pikachu/`;
+  the 43 full 40x40 frames used by the 22 emotions are built (column-major
+  `.2bpp.lzp`, `gfx/pikachu_portraits.asm`). The partial overlay frames
+  (`*_2` smaller than 40x40, `bucket_*`, `lightning_*`, `confused_*`,
+  `head_shake_*`, `surprised_*`, `wink_*`) are kept as assets but not shown:
+  they need Yellow's per-emotion BG/OAM frame scripts. Portraits load into VRAM
+  bank 1 tiles $00-$18, which Gen 1 tilesets leave free; on PC's kept maps
+  (Pokécenter 2F, link rooms) only the text is shown.
+- **Mood:** `wPikachuMood` (save padding). `ChangeHappiness` applies Yellow's
+  `PikachuMoods` targets for the starter (level up $8a, vitamins/Revival Herb
+  $83, move learned $94, fainting $6c, poison faint $62); PC's step-happiness
+  event drifts it back toward $80. Happiness is the starter's own PC happiness,
+  so PC's existing hooks (level up, items, gyms, fainting, haircuts, ...) cover
+  Yellow's `ModifyPikachuHappiness` calls. Not mapped: Yellow's "deposited in the
+  PC" (-3 and mood $62) and "traded" changes.
+- **Rules:** the starter refuses the Thunder Stone ("is refusing!", mood $82).
+  Pikachu may be boxed (as in Yellow) and then stops following.
+- **Scripts** (`special`s, `data/events/special_pointers.asm`):
+  `CheckPikachuFollowing` (TRUE if it follows / would follow), `CheckPikachuShown`
+  (out and visible now), `CheckPikachuHappiness` (hScriptVar = happiness, 0 if
+  not in the party), `PikachuFollowerHide` (gone for the rest of the script, back
+  at the player's side afterwards; used where Yellow steps Pikachu aside),
+  `PikachuFallAsleep` / `CheckPikachuAsleep` (Jigglypuff in Pewter: it sleeps
+  where it stands until you talk to it, which plays Yellow's wake-up emotion, or
+  leave the map; the Cable Club refuses meanwhile).
+- `EVENT_PIKACHU_HIDDEN` hides the follower while set (for future scenes).
+
+Not done / limits:
+
+- **PCM cries: won't do.** Yellow plays 42 sampled cries (`audio/pikachu_cries/`,
+  ~27 KB) by bit-banging channel 3 with the CPU halted. PC's audio engine has no
+  sample player; porting one means a blocking ROM0/WRAM routine plus wave-RAM
+  timing per cry, and the visible pause it causes. PC's normal Pikachu cry is
+  played instead.
+- **Surfing Pikachu minigame:** out of scope (PC already has
+  `SPRITE_SURFING_PIKACHU` and `CheckForSurfingPikachu` for the surfing sprite).
+- Scene-specific Pikachu movements are simplified: Yellow walks Pikachu around
+  NPCs, to Nurse Joy, into Bill's Cell Separator and to the Fan Club's Clefairy;
+  here it steps out of the way (`PikachuFollowerHide`) or shows an emote.
+- Yellow's `wPikachuEmotionModifier` (fishing bucket, lightning, confused...) and
+  map-specific talk reactions other than Pewter/Pokémon Tower are not ported.
+- If all 12 NPC object structs are on screen, the follower waits until one frees.
+- Saves made before this change that are past Oak's lab do not have
+  `EVENT_PIKACHU_OUT_OF_BALL`; Pikachu follows only after it is set.
+
+Tests: `tests/test_yellow_pikachu.py`.
