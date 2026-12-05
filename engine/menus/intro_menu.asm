@@ -718,12 +718,7 @@ endc
 	call Intro_RotatePalettesLeftFrontpic
 	ld hl, IntroduceRivalText
 	call PrintText
-	ld b, $2 ; rival
-	ld de, wRivalName
-	farcall NamingScreen
-	ld hl, wRivalName
-	ld de, DefaultRivalName
-	call InitName
+	call ChooseRivalName
 	call ClearTileMap
 	call LoadFrame
 	xor a
@@ -770,8 +765,72 @@ ElmText6:
 	text_farend _ElmText6
 ElmText7:
 	text_farend _ElmText7
-DefaultRivalName:
+ChooseRivalName:
+; yellow: move Blue's pic right and offer Yellow's preset names
+; (NEW NAME / BLUE / GARY / JOHN) before the naming screen
+	hlcoord 6, 4
+	lb bc, 7, 7
+	call ClearBox
+	xor a
+	ldh [hGraphicStartTile], a
+	hlcoord 12, 4
+	lb bc, 7, 7
+	farcall PlaceGraphic
+	call ApplyTilemapInVBlank
+.menu
+	ld hl, RivalNameMenuHeader
+	call LoadMenuHeader
+	call VerticalMenu
+	push af
+	ld a, [wMenuCursorY]
+	ld d, a
+	pop af
+	push de
+	call CloseWindow
+	pop de
+	jr c, .menu ; B: Yellow only accepts A here
+	ld a, d
+	sub 2
+	jr c, .new_name
+	ld hl, DefaultRivalNames
+	ld bc, NAME_LENGTH
+	rst AddNTimes
+	ld de, wRivalName
+	ld bc, NAME_LENGTH
+	rst CopyBytes
+	ret
+
+.new_name
+	ld b, $2 ; rival
+	ld de, wRivalName
+	farcall NamingScreen
+	ld hl, wRivalName
+	ld de, DefaultRivalNames
+	jmp InitName
+
+RivalNameMenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 3, 10, 11
+	dw .MenuData
+	db 1 ; default option
+
+.MenuData:
+	db STATICMENU_CURSOR | STATICMENU_NO_TOP_SPACING ; flags
+	db 4
+	db "New Name@"
+	db "Blue@"
+	db "Gary@"
+	db "John@"
+
+DefaultRivalNames:
+; Yellow's DefaultNamesRival (BLUE, GARY, JOHN); the first is also the
+; default for an empty name
 	rawchar "Blue@"
+	ds NAME_LENGTH - 5, '@'
+	rawchar "Gary@"
+	ds NAME_LENGTH - 5, '@'
+	rawchar "John@"
+	ds NAME_LENGTH - 5, '@'
 
 IntroduceRivalText:
 	text_farend _IntroduceRivalText
