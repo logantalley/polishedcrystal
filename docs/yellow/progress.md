@@ -18,10 +18,43 @@
 | Wire Yellow's 221 maps into the live build (`import.py --apply`), PC Kanto removed, flags/trainers/wild/marts/landmarks/spawns/roofs/scenes live, map tests | `yellow/wire-maps` | done |
 | Yellow music | `yellow/music` | merged |
 
-## Later waves
+## Wave 3: story scripts
 
-- Wave 3: story scripts in story order (parallel by area).
-- Wave 4: special systems, sprites/music gaps, QA, Pikachu follower.
+| Area | Maps | Status |
+|---|---|---|
+| 1 | Pallet → Pewter (Oak/Pikachu intro, rival, Parcel, Brock) | merged; `story_area1.md` |
+| 2 | Mt. Moon → Vermilion (Misty, Bill, S.S. Anne, Surge) | merged; `story_area2.md` |
+| 3 | Lavender → Celadon (Tower, Erika, Game Corner, Hideout) | merged; `story_area3.md` |
+| 4 | Saffron → Fuchsia (Silph, Sabrina, Snorlax, Koga, Safari) | merged; `story_area4.md` |
+| 5 | Cinnabar → League (Seafoam, Blaine, Giovanni, E4, Mewtwo) | merged; `story_area5.md` |
+
+## Wave 4
+
+| Track | Branch | Status |
+|---|---|---|
+| Map/data fix-ups (below) | `yellow/fixup-maps` | merged |
+| Engine fix-ups, Johto leftovers, mechanics tests, story progression test | `yellow/fixup-engine` | merged |
+| Pikachu follower, happiness, emotions | `yellow/pikachu` | merged; `pikachu.md` |
+
+## State
+
+The game is playable start to finish: `YELLOW_SLOW=1 python3 -m pytest -q tests/`
+runs 423 tests, including `tests/test_yellow_progression.py`, which plays the
+story milestones in order from Oak's lab to the Hall of Fame. 452 KB of the 2 MB
+ROM is free; `SAVE_VERSION` is 15.
+
+## Known gaps
+
+- Trainer card shows PC's Kanto leader faces (Janine, Blue) for Koga and
+  Giovanni: needs graphics.
+- In-game trades use PC's dialogue sets, not Yellow's wording.
+- Pikachu: no PCM cries (no sample player in PC's audio engine), no Surfing
+  Pikachu minigame, some scene-specific Pikachu walks simplified, deposit/trade
+  happiness changes unmapped (see `pikachu.md`).
+- Unused Johto music, BP/Blue Card mart code, Pokégear code and tree/rock mon
+  data are still in the ROM.
+- Not yet checked by a human playthrough: balance under PC's mechanics, text
+  layout in every box, and overall feel.
 
 ## Wave 4: map/data fix-ups (`yellow/fixup-maps`)
 
