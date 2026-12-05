@@ -46,6 +46,7 @@ CeladonGymErikaScript:
 	loadtrainer ERIKA, 1
 	startbattle
 	reloadmapafterbattle
+	setevent EVENT_BEAT_ERIKA
 	setevent EVENT_BEAT_CELADON_GYM_TRAINER_0
 	setevent EVENT_BEAT_CELADON_GYM_TRAINER_1
 	setevent EVENT_BEAT_CELADON_GYM_TRAINER_2
