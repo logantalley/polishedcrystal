@@ -325,16 +325,21 @@ def talk_to(e, direction, tries=20):
 def test_fossil_revived_after_walk(emu):
     # the scientist wanders left/right around (5, 2): stand below his start
     # and retry with different delays until he is in front of the player
-    for delay in range(20):
-        enter(emu, 'CINNABAR_LAB_FOSSIL_ROOM', 5, 3,
-              flags=('EVENT_GAVE_FOSSIL_TO_LAB', 'EVENT_LAB_REVIVING_DOME_FOSSIL'))
-        emu.wait(delay * 13)
-        emu.press('up', hold=2, after=12)
-        for _ in range(3):
-            emu.press('a', after=30)
-            if emu['wScriptRunning']:
+    # (he walks one tile either way, so try below each of his three spots;
+    # where he is at a given frame depends on the RNG state at boot)
+    for x in (5, 4, 6):
+        for delay in range(20):
+            enter(emu, 'CINNABAR_LAB_FOSSIL_ROOM', x, 3,
+                  flags=('EVENT_GAVE_FOSSIL_TO_LAB', 'EVENT_LAB_REVIVING_DOME_FOSSIL'))
+            emu.wait(delay * 13)
+            emu.press('up', hold=2, after=12)
+            for _ in range(3):
+                emu.press('a', after=30)
+                if emu['wScriptRunning']:
+                    break
+            if emu['wScriptRunning'] and emu.xy() == (x, 3):
                 break
-        if emu['wScriptRunning'] and emu.xy() == (5, 3):
+        if emu['wScriptRunning'] and emu.xy() == (x, 3):
             break
     n = emu['wPartyCount']
     assert emu['wScriptRunning'], 'could not talk to the scientist'
