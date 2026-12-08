@@ -3,9 +3,9 @@
 
 Usage: tools/yellow/import_tilesets.py YELLOW_DIR [PC_DIR]
 
-data/tilesets/yellow_variants.json (written by import_maps.py) appends block
-variants, since PC
-collision is per block only: {"TS_ID": [[base_block, [c0, c1, c2, c3]], ...]}
+PC collision is per block, so data/tilesets/yellow_variants.json (written by
+import_maps.py) appends per-map block variants:
+{"TS_ID": {"base": n_base_blocks, "variants": [[base_block, [c0, c1, c2, c3]], ...]}}
 where each c is a COLL_* name (sans prefix) or null to keep the base's.
 Variant n of a tileset gets block id len(base blocks) + n.
 
@@ -310,8 +310,23 @@ def main():
     ap.add_argument('yellow', type=Path)
     ap.add_argument('pc', type=Path, nargs='?', default=Path('.'))
     args = ap.parse_args()
-    var = args.pc / VARIANTS
-    run(Yellow(args.yellow), args.pc, json.loads(var.read_text()) if var.is_file() else {})
+    y = Yellow(args.yellow)
+    run(y, args.pc, load_variants(args.pc, y))
+
+
+def save_variants(pc, variants, nbase):
+    """Record variants with the base block counts their ids are offset by."""
+    data = {ts: {'base': nbase[ts], 'variants': v} for ts, v in variants.items()}
+    (pc / VARIANTS).write_text(json.dumps(data, separators=(',', ':')) + '\n')
+
+
+def load_variants(pc, y):
+    path = pc / VARIANTS
+    data = json.loads(path.read_text()) if path.is_file() else {}
+    for ts, d in data.items():
+        if ts not in y.ids or d['base'] != len(tileset_blocks(y, y.ids.index(ts))[1]):
+            fail(f'{VARIANTS}: {ts} no longer matches Yellow; rerun import_maps.py')
+    return {ts: d['variants'] for ts, d in data.items()}
 
 
 def run(y, pc, variants):

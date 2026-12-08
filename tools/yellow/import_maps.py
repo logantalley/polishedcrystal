@@ -13,7 +13,6 @@ Generated includes are built only with `make yellow` (YELLOW_MAPS).
 """
 
 import argparse
-import json
 import re
 import sys
 from pathlib import Path
@@ -32,7 +31,6 @@ IN_FRONT_TILESETS = {'OVERWORLD', 'SHIP', 'SHIP_PORT', 'PLATEAU'}
 EDGE_MAPS = {'SS_ANNE_3F'}
 BOW_TILE = 0x15  # SS_ANNE_BOW warps facing this tile, any direction
 LAST_MAP_TILESETS = {'OVERWORLD', 'PLATEAU'}  # Gen 1 only records outdoor maps
-ESCAPE_ROPE_TILESETS = {'FOREST', 'CEMETERY', 'FACILITY', 'INTERIOR'}  # and CAVERN
 CUT_TREE_TILES = {'OVERWORLD': 0x3d, 'GYM': 0x50}
 SPRITES = {
     'BALDING_GUY': 'POKEFAN_M', 'BIKE_SHOP_CLERK': 'CLERK', 'BRUNETTE_GIRL': 'LASS',
@@ -293,8 +291,8 @@ def env(m):
         return ('TOWN', 'SIGN_CITY') if town else ('ROUTE', 'SIGN_ROUTE'), 0, 'PALETTE_AUTO'
     if m.ts == 'CAVERN':
         return ('CAVE', 'SIGN_CAVE'), 1, 'PALETTE_NITE'
-    if m.ts in ESCAPE_ROPE_TILESETS:
-        return ('DUNGEON', 'SIGN_FOREST' if m.ts == 'FOREST' else 'SIGN_BUILDING'), 0, 'PALETTE_DAY'
+    if m.ts == 'FOREST':  # Viridian Forest, Safari Zone: bikeable, as in PC
+        return ('ROUTE', 'SIGN_FOREST'), 0, 'PALETTE_AUTO'
     if m.ts in ('GATE', 'FOREST_GATE'):
         return ('GATE', 'SIGN_BUILDING'), 0, 'PALETTE_DAY'
     return ('INDOOR', 'SIGN_BUILDING'), 0, 'PALETTE_DAY'
@@ -344,7 +342,7 @@ def main():
     ap = argparse.ArgumentParser(description='Import pokeyellow maps.')
     ap.add_argument('yellow', type=Path)
     ap.add_argument('pc', type=Path, nargs='?', default=Path('.'))
-    ap.add_argument('--force', action='store_true', help='overwrite maps/Yellow*.asm')
+    ap.add_argument('--force', action='store_true', help='overwrite maps/Yellow*.asm (hand-written scripts)')
     args = ap.parse_args()
     Y, pc = args.yellow, args.pc
     y = T.Yellow(Y)
@@ -358,8 +356,8 @@ def main():
         cut_trees(m, tsdata[m.ts][0], swaps)
     resolve_last_map(maps)
     var = variants(maps, y, tsdata)
-    (pc / T.VARIANTS).write_text(json.dumps(var, separators=(',', ':')) + '\n')
     T.run(y, pc, var)
+    T.save_variants(pc, var, {ts: len(b) for ts, (b, _) in tsdata.items()})
     write(pc, maps, args.force)
 
 
@@ -372,6 +370,8 @@ def write(pc, maps, force):
     consts.append('DEF FIRST_YELLOW_MAP_GROUP EQU const_value + 1\n')
     ablk = {}
     (pc / WARPS).mkdir(exist_ok=True)
+    for old in (pc / WARPS).glob('*.asm'):  # regenerated below
+        old.unlink()
     for n, g in enumerate(groups, 1):
         gm = [m for m in maps if m.group == g]
         consts.append(f'\n\tnewgroup ; {g}\n')

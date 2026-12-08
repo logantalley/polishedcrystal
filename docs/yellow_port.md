@@ -8,8 +8,12 @@ content removed. Each milestone goes through the Negative Nancy Loop
 Importers live in `tools/yellow/` and read a pokeyellow checkout:
 
 ```bash
-tools/yellow/import_tilesets.py ../pokeyellow .
+tools/yellow/import_maps.py ../pokeyellow .      # maps + tilesets (with variants)
+tools/yellow/import_tilesets.py ../pokeyellow .  # tilesets only, same output
 ```
+
+The Yellow maps build only with `make yellow` (`YELLOW_MAPS`; rebuild objects
+when switching) until M3 frees Johto's ROM; it links with ~2 KB to spare.
 
 ## Milestones
 
@@ -28,21 +32,32 @@ tools/yellow/import_tilesets.py ../pokeyellow .
    doors (Overworld, Plateau, Forest) `DOOR`; shore tiles use the new
    `COLL_SHORE_WATER` (surfable, no encounters); Cut works on overworld
    grass via generated `CutGrassBlockPointers` rows.
-2. **Maps**: import Yellow map blocks, sizes, connections, warps, signs and
-   object positions into PC map headers (`maps/`, `data/maps/`), using the
-   M1 tilesets. PC collision is per block only, so per-map collision goes
-   through `import_tilesets.py --variants` (extra blocks, ids after the
-   base ones). The map importer must:
-   - give edge/mat warps a `WARP_CARPET_*` block variant;
-   - give spinner coordinates `SPIN_*` variants;
-   - add side walls for elevation pairs that cross block edges;
-   - turn cut trees into cuttable-tree objects;
-   - override Facility floor tile $11, which imports as `HOLE` (Gen 1's
-     hole table), wherever a warp sits on plain floor;
-   - check overworld `DOOR` tiles without a warp (PC pushes the player out);
-   - add cut-grass rows for any grass block variants.
+2. **Maps** (done, `make yellow`). `import_maps.py` turns Yellow's 223 maps
+   (one unused copy skipped) into `YELLOW_*` maps: one PC map group per
+   Yellow indoor group (towns join theirs, lone routes share `ROUTES`),
+   blocks (`maps/Yellow*.ablk`, identical maps shared), connections, border,
+   music, landmarks, signs and objects (placeholder "TODO" text; the Yellow
+   text/trainer/item ids are kept as comments). Warps are regenerated into
+   `data/maps/yellow_warps/` every run; `maps/Yellow*.asm` (other events, M4
+   scripts) is only written when missing (`--force` overwrites). `LAST_MAP`
+   exits resolve statically to the outdoor map leading in; scripted (elevator)
+   or unresolved exits use PC's `-1` back-warp. Per-map collision becomes block
+   variants (`data/tilesets/yellow_variants.json`, checked against Yellow's
+   block counts): warp carpets from Gen 1's edge / facing-tile rules (incl. the
+   SS Anne bow), inert warp tiles away from warps, spinner paths
+   (`SPIN_*`/`STOP_SPIN`), cross-block elevation walls; cut trees become
+   `cuttree_event`s. Left for later:
+   - M4: toggleable (hidden) objects, hidden events, trainers, items, static
+     Pokémon species (placeholders: Pidgey/Nidorino), elevator floors,
+     Lorelei's door carpet once opened, Seafoam B3F/B4F current warps (on
+     water: no PC warp collision), Escape Rope/Dig/Fly rules for Gen 1
+     dungeons (buildings are `INDOOR`, forests `ROUTE`), Snorlax placement.
+   - M7: roofs (neutral grey), music and sprite choices.
+   - Unreachable Gen 1 warps (paired gate cells, "inaccessible") only warn.
 3. **Cut Johto**: new game starts in Pallet Town; remove Johto maps, scripts,
-   tilesets, wild data, trainers, phone contacts, flags and events; free ROM.
+   tilesets, wild data, trainers, phone contacts, flags and events; free ROM;
+   drop the `YELLOW_MAPS` guard (and the `Yellow`/`YELLOW_` prefix via
+   `PREFIX` in `import_maps.py`).
 4. **Story scripts**: Yellow events, text and trainers on PC's script engine
    (Pikachu starter, Oak's lab, rival, gyms, Team Rocket, Elite Four).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
