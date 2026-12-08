@@ -392,3 +392,5 @@ TilesetHiddenGrottoAnim::
 TilesetKantoGymAnim::
 	tileframe DoNothing
 	tileframe DoneTileAnimation
+
+INCLUDE "data/tilesets/yellow_tileset_anims.asm"
