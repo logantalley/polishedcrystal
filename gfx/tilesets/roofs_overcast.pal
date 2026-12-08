@@ -43,6 +43,11 @@ if !DEF(MONOCHROME)
 	RGB  23,15,17, 17,11,11,  12,08,11, 09,06,07,  23,13,13, 16,09,08  ; Route 16 North
 	RGB  21,21,13, 18,13,07,  11,10,08, 09,07,04,  18,16,10, 15,10,05  ; National Park
 	RGB  22,18,13, 20,14,13,  12,10,09, 11,08,08,  21,15,10, 19,12,10  ; Route 2 North
+if DEF(YELLOW_MAPS)
+rept NUM_YELLOW_MAP_GROUPS ; TODO: Yellow roofs (M7)
+	RGB  21,21,21, 11,11,11,  21,21,21, 11,11,11,  21,21,21, 11,11,11  ; N/A
+endr
+endc
 else
 rept NUM_MAP_GROUPS + 1
 	MONOCHROME_RGB_TWO

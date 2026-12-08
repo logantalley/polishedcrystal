@@ -62,6 +62,11 @@ MapGroupPointers::
 	dw MapGroup40
 	dw MapGroup41
 	dw MapGroup42
+if DEF(YELLOW_MAPS)
+for n, 1, NUM_YELLOW_MAP_GROUPS + 1
+	dw YellowMapGroup{d:n}
+endr
+endc
 	assert_table_length NUM_MAP_GROUPS
 
 MapGroup1:
@@ -760,3 +765,7 @@ MapGroup41:
 
 MapGroup42:
 	map Route2North, TILESET_KANTO, ROUTE, SIGN_ROUTE, ROUTE_2, MUSIC_ROUTE_1, 0, PALETTE_AUTO
+
+if DEF(YELLOW_MAPS)
+INCLUDE "data/maps/yellow_maps.asm"
+endc

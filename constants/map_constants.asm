@@ -723,4 +723,8 @@ ENDM
 	newgroup                                                     ; 42
 	map_const ROUTE_2_NORTH,                              10, 18 ;  1
 
+if DEF(YELLOW_MAPS)
+INCLUDE "constants/yellow_map_constants.asm"
+endc
+
 DEF NUM_MAP_GROUPS EQU const_value ; 37

@@ -1,0 +1,24 @@
+YellowPokemonTower4F_MapScriptHeader:
+	def_scene_scripts
+
+	def_callbacks
+
+	def_warp_events
+	warp_event  3,  9, YELLOW_POKEMON_TOWER_5F, 1
+	warp_event 18,  9, YELLOW_POKEMON_TOWER_3F, 2
+
+	def_coord_events
+
+	def_bg_events
+
+	def_object_events
+	object_event 5, 10, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_POKEMONTOWER4F_CHANNELER1, OPP_CHANNELER, 9
+	object_event 15, 7, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_POKEMONTOWER4F_CHANNELER2, OPP_CHANNELER, 10
+	object_event 14, 12, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_POKEMONTOWER4F_CHANNELER3, OPP_CHANNELER, 12
+	object_event 12, 10, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_POKEMONTOWER4F_ELIXER, ELIXER
+	object_event 9, 10, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_POKEMONTOWER4F_AWAKENING, AWAKENING
+	object_event 12, 16, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_POKEMONTOWER4F_HP_UP, HP_UP
+
+.Text:
+	text "TODO"
+	done

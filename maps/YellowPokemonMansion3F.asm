@@ -1,0 +1,24 @@
+YellowPokemonMansion3F_MapScriptHeader:
+	def_scene_scripts
+
+	def_callbacks
+
+	def_warp_events
+	warp_event  7, 10, YELLOW_POKEMON_MANSION_2F, 2
+	warp_event  6,  1, YELLOW_POKEMON_MANSION_2F, 4
+	warp_event 25, 14, YELLOW_POKEMON_MANSION_2F, 3
+
+	def_coord_events
+
+	def_bg_events
+
+	def_object_events
+	object_event 5, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_POKEMONMANSION3F_SUPER_NERD, OPP_BURGLAR, 8
+	object_event 20, 11, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_POKEMONMANSION3F_SCIENTIST, OPP_SCIENTIST, 12
+	object_event 1, 16, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_POKEMONMANSION3F_MAX_POTION, MAX_POTION
+	object_event 25, 5, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_POKEMONMANSION3F_IRON, IRON
+	object_event 6, 12, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_POKEMONMANSION3F_DIARY
+
+.Text:
+	text "TODO"
+	done

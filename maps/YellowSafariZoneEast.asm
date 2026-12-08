@@ -1,0 +1,28 @@
+YellowSafariZoneEast_MapScriptHeader:
+	def_scene_scripts
+
+	def_callbacks
+
+	def_warp_events
+	warp_event  0,  4, YELLOW_SAFARI_ZONE_NORTH, 7
+	warp_event  0,  5, YELLOW_SAFARI_ZONE_NORTH, 8
+	warp_event  0, 22, YELLOW_SAFARI_ZONE_CENTER, 7
+	warp_event  0, 23, YELLOW_SAFARI_ZONE_CENTER, 7
+	warp_event 25,  9, YELLOW_SAFARI_ZONE_EAST_REST_HOUSE, 1
+
+	def_coord_events
+
+	def_bg_events
+	bg_event 26, 10, BGEVENT_JUMPTEXT, .Text ; TEXT_SAFARIZONEEAST_REST_HOUSE_SIGN
+	bg_event  6,  4, BGEVENT_JUMPTEXT, .Text ; TEXT_SAFARIZONEEAST_TRAINER_TIPS
+	bg_event  5, 23, BGEVENT_JUMPTEXT, .Text ; TEXT_SAFARIZONEEAST_SIGN
+
+	def_object_events
+	object_event 21, 10, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_SAFARIZONEEAST_FULL_RESTORE, FULL_RESTORE
+	object_event 3, 7, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_SAFARIZONEEAST_MAX_RESTORE, MAX_POTION
+	object_event 20, 13, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_SAFARIZONEEAST_CARBOS, CARBOS
+	object_event 15, 12, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_SAFARIZONEEAST_TM_EGG_BOMB, TM_EGG_BOMB
+
+.Text:
+	text "TODO"
+	done

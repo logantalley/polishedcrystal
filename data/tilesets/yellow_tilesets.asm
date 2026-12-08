@@ -153,13 +153,10 @@ TilesetYellowRedsHouse2Coll::
 SECTION "Tileset Data - yellow_dojo", ROMX
 
 TilesetYellowDojoMeta::
-TilesetYellowGymMeta::
 	INCBIN "data/tilesets/yellow_dojo_metatiles.bin.lzp"
 TilesetYellowDojoAttr::
-TilesetYellowGymAttr::
 	INCBIN "data/tilesets/yellow_dojo_attributes.bin.lzp"
 TilesetYellowDojoColl::
-TilesetYellowGymColl::
 	INCBIN "data/tilesets/yellow_dojo_collision.bin.lzp"
 
 SECTION "Tileset Data - yellow_pokecenter", ROMX
@@ -170,6 +167,15 @@ TilesetYellowPokecenterAttr::
 	INCBIN "data/tilesets/yellow_pokecenter_attributes.bin.lzp"
 TilesetYellowPokecenterColl::
 	INCBIN "data/tilesets/yellow_pokecenter_collision.bin.lzp"
+
+SECTION "Tileset Data - yellow_gym", ROMX
+
+TilesetYellowGymMeta::
+	INCBIN "data/tilesets/yellow_gym_metatiles.bin.lzp"
+TilesetYellowGymAttr::
+	INCBIN "data/tilesets/yellow_gym_attributes.bin.lzp"
+TilesetYellowGymColl::
+	INCBIN "data/tilesets/yellow_gym_collision.bin.lzp"
 
 SECTION "Tileset Data - yellow_house", ROMX
 

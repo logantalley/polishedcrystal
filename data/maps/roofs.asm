@@ -45,4 +45,7 @@ MapGroupRoofs:
 	db ROOF_NEW_BARK  ; 40 (Route 27)
 	db -1             ; 41
 	db -1             ; 42
+if DEF(YELLOW_MAPS)
+	ds NUM_YELLOW_MAP_GROUPS, -1 ; TODO: Yellow roofs (M7)
+endc
 	assert_table_length NUM_MAP_GROUPS + 1

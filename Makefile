@@ -54,6 +54,10 @@ ifeq ($(filter hgss,$(MAKECMDGOALS)),hgss)
 MODIFIERS := $(MODIFIERS)-hgss
 RGBASMFLAGS += -DHGSS
 endif
+ifeq ($(filter yellow,$(MAKECMDGOALS)),yellow)
+MODIFIERS := $(MODIFIERS)-yellow
+RGBASMFLAGS += -DYELLOW_MAPS
+endif
 ifeq ($(filter debug,$(MAKECMDGOALS)),debug)
 MODIFIERS := $(MODIFIERS)-debug
 RGBASMFLAGS += -DDEBUG
@@ -92,7 +96,7 @@ crystal_obj    := $(rom_obj:.o=.o)
 crystal_vc_obj := $(rom_obj:.o=_vc.o)
 
 .SUFFIXES:
-.PHONY: clean tidy crystal faithful pocket debug monochrome freespace tools bsp huffman vc
+.PHONY: clean tidy crystal faithful pocket debug monochrome yellow freespace tools bsp huffman vc
 .PRECIOUS: %.2bpp %.1bpp
 .SECONDARY:
 .DEFAULT_GOAL: crystal
@@ -103,6 +107,7 @@ monochrome: crystal
 noir: crystal
 hgss: crystal
 debug: crystal
+yellow: crystal
 pocket: crystal
 vc: $$(ROM_NAME).patch
 
