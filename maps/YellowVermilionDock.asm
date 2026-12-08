@@ -3,9 +3,7 @@ YellowVermilionDock_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 14,  0, YELLOW_VERMILION_CITY, 6
-	warp_event 14,  2, YELLOW_SS_ANNE_1F, 2
+INCLUDE "data/maps/yellow_warps/YellowVermilionDock.asm"
 
 	def_coord_events
 

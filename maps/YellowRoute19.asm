@@ -3,8 +3,7 @@ YellowRoute19_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  5,  9, YELLOW_SUMMER_BEACH_HOUSE, 1
+INCLUDE "data/maps/yellow_warps/YellowRoute19.asm"
 
 	def_coord_events
 

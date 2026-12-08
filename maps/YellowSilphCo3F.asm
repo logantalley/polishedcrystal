@@ -3,17 +3,7 @@ YellowSilphCo3F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 26,  0, YELLOW_SILPH_CO_2F, 2
-	warp_event 24,  0, YELLOW_SILPH_CO_4F, 1
-	warp_event 20,  0, YELLOW_SILPH_CO_ELEVATOR, 1
-	warp_event 23, 11, YELLOW_SILPH_CO_3F, 10
-	warp_event  3,  3, YELLOW_SILPH_CO_5F, 6
-	warp_event  3, 15, YELLOW_SILPH_CO_5F, 7
-	warp_event 27,  3, YELLOW_SILPH_CO_2F, 4
-	warp_event  3, 11, YELLOW_SILPH_CO_9F, 4
-	warp_event 11, 11, YELLOW_SILPH_CO_7F, 5
-	warp_event 27, 15, YELLOW_SILPH_CO_3F, 4
+INCLUDE "data/maps/yellow_warps/YellowSilphCo3F.asm"
 
 	def_coord_events
 

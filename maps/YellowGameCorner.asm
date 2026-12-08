@@ -3,10 +3,7 @@ YellowGameCorner_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 15, 17, YELLOW_CELADON_CITY, 8
-	warp_event 16, 17, YELLOW_CELADON_CITY, 8
-	warp_event 17,  4, YELLOW_ROCKET_HIDEOUT_B1F, 2
+INCLUDE "data/maps/yellow_warps/YellowGameCorner.asm"
 
 	def_coord_events
 

@@ -3,9 +3,7 @@ YellowSilphCoElevator_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  1,  3, YELLOW_SILPH_CO_ELEVATOR, -1
-	warp_event  2,  3, YELLOW_SILPH_CO_ELEVATOR, -1
+INCLUDE "data/maps/yellow_warps/YellowSilphCoElevator.asm"
 
 	def_coord_events
 

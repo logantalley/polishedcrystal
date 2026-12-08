@@ -3,15 +3,7 @@ YellowRockTunnel1F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 15,  3, YELLOW_ROUTE_10, 2
-	warp_event 15,  0, YELLOW_ROUTE_10, 2
-	warp_event 15, 33, YELLOW_ROUTE_10, 3
-	warp_event 15, 35, YELLOW_ROUTE_10, 3
-	warp_event 37,  3, YELLOW_ROCK_TUNNEL_B1F, 1
-	warp_event  5,  3, YELLOW_ROCK_TUNNEL_B1F, 2
-	warp_event 17, 11, YELLOW_ROCK_TUNNEL_B1F, 3
-	warp_event 37, 17, YELLOW_ROCK_TUNNEL_B1F, 4
+INCLUDE "data/maps/yellow_warps/YellowRockTunnel1F.asm"
 
 	def_coord_events
 

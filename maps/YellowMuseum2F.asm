@@ -3,8 +3,7 @@ YellowMuseum2F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  7,  7, YELLOW_MUSEUM_1F, 5
+INCLUDE "data/maps/yellow_warps/YellowMuseum2F.asm"
 
 	def_coord_events
 

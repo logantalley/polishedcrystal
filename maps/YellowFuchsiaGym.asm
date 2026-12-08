@@ -3,9 +3,7 @@ YellowFuchsiaGym_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  4, 17, YELLOW_FUCHSIA_CITY, 6
-	warp_event  5, 17, YELLOW_FUCHSIA_CITY, 6
+INCLUDE "data/maps/yellow_warps/YellowFuchsiaGym.asm"
 
 	def_coord_events
 

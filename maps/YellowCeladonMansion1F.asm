@@ -3,12 +3,7 @@ YellowCeladonMansion1F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  4, 11, YELLOW_CELADON_CITY, 3
-	warp_event  5, 11, YELLOW_CELADON_CITY, 3
-	warp_event  4,  0, YELLOW_CELADON_CITY, 5
-	warp_event  7,  1, YELLOW_CELADON_MANSION_2F, 2
-	warp_event  2,  1, YELLOW_CELADON_MANSION_2F, 3
+INCLUDE "data/maps/yellow_warps/YellowCeladonMansion1F.asm"
 
 	def_coord_events
 

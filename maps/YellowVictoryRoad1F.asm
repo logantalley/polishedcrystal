@@ -3,10 +3,7 @@ YellowVictoryRoad1F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  8, 17, YELLOW_ROUTE_23, 3
-	warp_event  9, 17, YELLOW_ROUTE_23, 3
-	warp_event  1,  1, YELLOW_VICTORY_ROAD_2F, 1
+INCLUDE "data/maps/yellow_warps/YellowVictoryRoad1F.asm"
 
 	def_coord_events
 

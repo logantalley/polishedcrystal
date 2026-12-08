@@ -3,16 +3,7 @@ YellowVermilionCity_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 11,  3, YELLOW_VERMILION_POKECENTER, 1
-	warp_event  9, 13, YELLOW_POKEMON_FAN_CLUB, 1
-	warp_event 23, 13, YELLOW_VERMILION_MART, 1
-	warp_event 12, 19, YELLOW_VERMILION_GYM, 1
-	warp_event 23, 19, YELLOW_VERMILION_PIDGEY_HOUSE, 1
-	warp_event 18, 31, YELLOW_VERMILION_DOCK, 1
-	warp_event 19, 31, YELLOW_VERMILION_DOCK, 1
-	warp_event 15, 13, YELLOW_VERMILION_TRADE_HOUSE, 1
-	warp_event  7,  3, YELLOW_VERMILION_OLD_ROD_HOUSE, 1
+INCLUDE "data/maps/yellow_warps/YellowVermilionCity.asm"
 
 	def_coord_events
 

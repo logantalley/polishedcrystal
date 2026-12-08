@@ -3,11 +3,7 @@ YellowLoreleisRoom_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  4, 11, YELLOW_INDIGO_PLATEAU_LOBBY, 3
-	warp_event  5, 11, YELLOW_INDIGO_PLATEAU_LOBBY, 3
-	warp_event  4,  0, YELLOW_BRUNOS_ROOM, 1
-	warp_event  5,  0, YELLOW_BRUNOS_ROOM, 2
+INCLUDE "data/maps/yellow_warps/YellowLoreleisRoom.asm"
 
 	def_coord_events
 

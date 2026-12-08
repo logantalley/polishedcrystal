@@ -3,9 +3,7 @@ YellowSaffronPokecenter_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  3,  7, YELLOW_SAFFRON_CITY, 7
-	warp_event  4,  7, YELLOW_SAFFRON_CITY, 7
+INCLUDE "data/maps/yellow_warps/YellowSaffronPokecenter.asm"
 
 	def_coord_events
 

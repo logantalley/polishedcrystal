@@ -3,11 +3,7 @@ YellowRoute15_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  7,  8, YELLOW_ROUTE_15_GATE_1F, 1
-	warp_event  7,  9, YELLOW_ROUTE_15_GATE_1F, 1
-	warp_event 14,  8, YELLOW_ROUTE_15_GATE_1F, 3
-	warp_event 14,  9, YELLOW_ROUTE_15_GATE_1F, 3
+INCLUDE "data/maps/yellow_warps/YellowRoute15.asm"
 
 	def_coord_events
 

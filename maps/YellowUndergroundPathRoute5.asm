@@ -3,10 +3,7 @@ YellowUndergroundPathRoute5_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  3,  7, YELLOW_ROUTE_5, 4
-	warp_event  4,  7, YELLOW_ROUTE_5, 4
-	warp_event  4,  4, YELLOW_UNDERGROUND_PATH_NORTH_SOUTH, 1
+INCLUDE "data/maps/yellow_warps/YellowUndergroundPathRoute5.asm"
 
 	def_coord_events
 

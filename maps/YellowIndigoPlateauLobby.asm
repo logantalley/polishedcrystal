@@ -3,10 +3,7 @@ YellowIndigoPlateauLobby_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  7, 11, YELLOW_INDIGO_PLATEAU, 1
-	warp_event  8, 11, YELLOW_INDIGO_PLATEAU, 2
-	warp_event  8,  0, YELLOW_LORELEIS_ROOM, 1
+INCLUDE "data/maps/yellow_warps/YellowIndigoPlateauLobby.asm"
 
 	def_coord_events
 

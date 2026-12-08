@@ -3,15 +3,7 @@ YellowPokemonMansion1F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  4, 27, YELLOW_CINNABAR_ISLAND, 1
-	warp_event  5, 27, YELLOW_CINNABAR_ISLAND, 1
-	warp_event  6, 27, YELLOW_CINNABAR_ISLAND, 1
-	warp_event  7, 27, YELLOW_CINNABAR_ISLAND, 1
-	warp_event  5, 10, YELLOW_POKEMON_MANSION_2F, 1
-	warp_event 21, 23, YELLOW_POKEMON_MANSION_B1F, 1
-	warp_event 26, 27, YELLOW_POKEMON_MANSION_B1F, 1
-	warp_event 27, 27, YELLOW_POKEMON_MANSION_B1F, 1
+INCLUDE "data/maps/yellow_warps/YellowPokemonMansion1F.asm"
 
 	def_coord_events
 

@@ -3,15 +3,7 @@ YellowSaffronCity_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  7,  5, YELLOW_COPYCATS_HOUSE_1F, 1
-	warp_event 26,  3, YELLOW_FIGHTING_DOJO, 1
-	warp_event 34,  3, YELLOW_SAFFRON_GYM, 1
-	warp_event 13, 11, YELLOW_SAFFRON_PIDGEY_HOUSE, 1
-	warp_event 25, 11, YELLOW_SAFFRON_MART, 1
-	warp_event 18, 21, YELLOW_SILPH_CO_1F, 1
-	warp_event  9, 29, YELLOW_SAFFRON_POKECENTER, 1
-	warp_event 29, 29, YELLOW_MR_PSYCHICS_HOUSE, 1
+INCLUDE "data/maps/yellow_warps/YellowSaffronCity.asm"
 
 	def_coord_events
 

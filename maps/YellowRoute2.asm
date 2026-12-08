@@ -3,14 +3,7 @@ YellowRoute2_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 12,  9, YELLOW_DIGLETTS_CAVE_ROUTE_2, 1
-	warp_event  3, 11, YELLOW_VIRIDIAN_FOREST_NORTH_GATE, 2
-	warp_event 15, 19, YELLOW_ROUTE_2_TRADE_HOUSE, 1
-	warp_event 16, 35, YELLOW_ROUTE_2_GATE, 2
-	warp_event 15, 39, YELLOW_ROUTE_2_GATE, 3
-	warp_event  3, 43, YELLOW_VIRIDIAN_FOREST_SOUTH_GATE, 3
-	warp_event 17, 35, YELLOW_ROUTE_2_GATE, 2
+INCLUDE "data/maps/yellow_warps/YellowRoute2.asm"
 
 	def_coord_events
 

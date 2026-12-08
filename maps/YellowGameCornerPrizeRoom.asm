@@ -3,9 +3,7 @@ YellowGameCornerPrizeRoom_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  4,  7, YELLOW_CELADON_CITY, 10
-	warp_event  5,  7, YELLOW_CELADON_CITY, 10
+INCLUDE "data/maps/yellow_warps/YellowGameCornerPrizeRoom.asm"
 
 	def_coord_events
 

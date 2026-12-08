@@ -3,11 +3,7 @@ YellowChampionsRoom_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  3,  7, YELLOW_LANCES_ROOM, 2
-	warp_event  4,  7, YELLOW_LANCES_ROOM, 3
-	warp_event  3,  0, YELLOW_HALL_OF_FAME, 1
-	warp_event  4,  0, YELLOW_HALL_OF_FAME, 1
+INCLUDE "data/maps/yellow_warps/YellowChampionsRoom.asm"
 
 	def_coord_events
 

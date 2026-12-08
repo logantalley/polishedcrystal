@@ -3,11 +3,7 @@ YellowRoute23_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  7, 139, YELLOW_ROUTE_22_GATE, 3
-	warp_event  8, 139, YELLOW_ROUTE_22_GATE, 4
-	warp_event  4, 31, YELLOW_VICTORY_ROAD_1F, 1
-	warp_event 14, 31, YELLOW_VICTORY_ROAD_2F, 2
+INCLUDE "data/maps/yellow_warps/YellowRoute23.asm"
 
 	def_coord_events
 

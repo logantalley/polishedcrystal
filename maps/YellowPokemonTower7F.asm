@@ -3,8 +3,7 @@ YellowPokemonTower7F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  9, 16, YELLOW_POKEMON_TOWER_6F, 2
+INCLUDE "data/maps/yellow_warps/YellowPokemonTower7F.asm"
 
 	def_coord_events
 

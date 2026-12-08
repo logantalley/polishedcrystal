@@ -3,8 +3,7 @@ YellowSSAnneCaptainsRoom_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  0,  7, YELLOW_SS_ANNE_2F, 9
+INCLUDE "data/maps/yellow_warps/YellowSSAnneCaptainsRoom.asm"
 
 	def_coord_events
 

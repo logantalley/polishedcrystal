@@ -3,9 +3,7 @@ YellowPewterGym_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  4, 13, YELLOW_PEWTER_CITY, 3
-	warp_event  5, 13, YELLOW_PEWTER_CITY, 3
+INCLUDE "data/maps/yellow_warps/YellowPewterGym.asm"
 
 	def_coord_events
 

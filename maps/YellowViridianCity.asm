@@ -3,12 +3,7 @@ YellowViridianCity_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 23, 25, YELLOW_VIRIDIAN_POKECENTER, 1
-	warp_event 29, 19, YELLOW_VIRIDIAN_MART, 1
-	warp_event 21, 15, YELLOW_VIRIDIAN_SCHOOL_HOUSE, 1
-	warp_event 21,  9, YELLOW_VIRIDIAN_NICKNAME_HOUSE, 1
-	warp_event 32,  7, YELLOW_VIRIDIAN_GYM, 1
+INCLUDE "data/maps/yellow_warps/YellowViridianCity.asm"
 
 	def_coord_events
 

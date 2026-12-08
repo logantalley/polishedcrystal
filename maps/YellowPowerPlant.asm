@@ -3,10 +3,7 @@ YellowPowerPlant_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  4, 35, YELLOW_ROUTE_10, 4
-	warp_event  5, 35, YELLOW_ROUTE_10, 4
-	warp_event  0, 11, YELLOW_ROUTE_10, 4
+INCLUDE "data/maps/yellow_warps/YellowPowerPlant.asm"
 
 	def_coord_events
 

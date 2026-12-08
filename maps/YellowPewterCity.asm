@@ -3,14 +3,7 @@ YellowPewterCity_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 14,  7, YELLOW_MUSEUM_1F, 1
-	warp_event 19,  5, YELLOW_MUSEUM_1F, 3
-	warp_event 16, 17, YELLOW_PEWTER_GYM, 1
-	warp_event 29, 13, YELLOW_PEWTER_NIDORAN_HOUSE, 1
-	warp_event 23, 17, YELLOW_PEWTER_MART, 1
-	warp_event  7, 29, YELLOW_PEWTER_SPEECH_HOUSE, 1
-	warp_event 13, 25, YELLOW_PEWTER_POKECENTER, 1
+INCLUDE "data/maps/yellow_warps/YellowPewterCity.asm"
 
 	def_coord_events
 

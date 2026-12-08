@@ -3,9 +3,7 @@ YellowVermilionGym_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  4, 17, YELLOW_VERMILION_CITY, 4
-	warp_event  5, 17, YELLOW_VERMILION_CITY, 4
+INCLUDE "data/maps/yellow_warps/YellowVermilionGym.asm"
 
 	def_coord_events
 

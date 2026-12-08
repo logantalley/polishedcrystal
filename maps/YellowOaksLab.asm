@@ -3,9 +3,7 @@ YellowOaksLab_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  4, 11, YELLOW_PALLET_TOWN, 3
-	warp_event  5, 11, YELLOW_PALLET_TOWN, 3
+INCLUDE "data/maps/yellow_warps/YellowOaksLab.asm"
 
 	def_coord_events
 

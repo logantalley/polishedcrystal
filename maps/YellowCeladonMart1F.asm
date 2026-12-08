@@ -3,13 +3,7 @@ YellowCeladonMart1F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  2,  7, YELLOW_CELADON_CITY, 1
-	warp_event  3,  7, YELLOW_CELADON_CITY, 1
-	warp_event 16,  7, YELLOW_CELADON_CITY, 2
-	warp_event 17,  7, YELLOW_CELADON_CITY, 2
-	warp_event 12,  1, YELLOW_CELADON_MART_2F, 1
-	warp_event  1,  1, YELLOW_CELADON_MART_ELEVATOR, 1
+INCLUDE "data/maps/yellow_warps/YellowCeladonMart1F.asm"
 
 	def_coord_events
 

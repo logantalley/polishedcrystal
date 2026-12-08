@@ -3,9 +3,7 @@ YellowFightingDojo_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  4, 11, YELLOW_SAFFRON_CITY, 2
-	warp_event  5, 11, YELLOW_SAFFRON_CITY, 2
+INCLUDE "data/maps/yellow_warps/YellowFightingDojo.asm"
 
 	def_coord_events
 

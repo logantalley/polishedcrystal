@@ -3,10 +3,7 @@ YellowPalletTown_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  5,  5, YELLOW_REDS_HOUSE_1F, 1
-	warp_event 13,  5, YELLOW_BLUES_HOUSE, 1
-	warp_event 12, 11, YELLOW_OAKS_LAB, 2
+INCLUDE "data/maps/yellow_warps/YellowPalletTown.asm"
 
 	def_coord_events
 

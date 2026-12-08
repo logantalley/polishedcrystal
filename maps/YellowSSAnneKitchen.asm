@@ -3,8 +3,7 @@ YellowSSAnneKitchen_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  6,  0, YELLOW_SS_ANNE_1F, 11
+INCLUDE "data/maps/yellow_warps/YellowSSAnneKitchen.asm"
 
 	def_coord_events
 

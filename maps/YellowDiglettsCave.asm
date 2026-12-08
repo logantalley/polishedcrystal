@@ -3,9 +3,7 @@ YellowDiglettsCave_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  5,  5, YELLOW_DIGLETTS_CAVE_ROUTE_2, 3
-	warp_event 37, 31, YELLOW_DIGLETTS_CAVE_ROUTE_11, 3
+INCLUDE "data/maps/yellow_warps/YellowDiglettsCave.asm"
 
 	def_coord_events
 

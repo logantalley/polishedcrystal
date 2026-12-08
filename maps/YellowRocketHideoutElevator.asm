@@ -3,9 +3,7 @@ YellowRocketHideoutElevator_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  2,  1, YELLOW_ROCKET_HIDEOUT_B1F, 3
-	warp_event  3,  1, YELLOW_ROCKET_HIDEOUT_B1F, 5
+INCLUDE "data/maps/yellow_warps/YellowRocketHideoutElevator.asm"
 
 	def_coord_events
 

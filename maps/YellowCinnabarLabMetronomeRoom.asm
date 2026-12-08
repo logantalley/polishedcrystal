@@ -3,9 +3,7 @@ YellowCinnabarLabMetronomeRoom_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  2,  7, YELLOW_CINNABAR_LAB, 4
-	warp_event  3,  7, YELLOW_CINNABAR_LAB, 4
+INCLUDE "data/maps/yellow_warps/YellowCinnabarLabMetronomeRoom.asm"
 
 	def_coord_events
 

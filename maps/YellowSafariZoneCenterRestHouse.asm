@@ -3,9 +3,7 @@ YellowSafariZoneCenterRestHouse_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  2,  7, YELLOW_SAFARI_ZONE_CENTER, 9
-	warp_event  3,  7, YELLOW_SAFARI_ZONE_CENTER, 9
+INCLUDE "data/maps/yellow_warps/YellowSafariZoneCenterRestHouse.asm"
 
 	def_coord_events
 

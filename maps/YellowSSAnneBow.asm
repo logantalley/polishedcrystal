@@ -3,9 +3,7 @@ YellowSSAnneBow_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 13,  6, YELLOW_SS_ANNE_3F, 1
-	warp_event 13,  7, YELLOW_SS_ANNE_3F, 1
+INCLUDE "data/maps/yellow_warps/YellowSSAnneBow.asm"
 
 	def_coord_events
 

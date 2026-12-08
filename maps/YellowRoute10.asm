@@ -3,11 +3,7 @@ YellowRoute10_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 11, 19, YELLOW_ROCK_TUNNEL_POKECENTER, 1
-	warp_event  8, 17, YELLOW_ROCK_TUNNEL_1F, 1
-	warp_event  8, 53, YELLOW_ROCK_TUNNEL_1F, 3
-	warp_event  6, 39, YELLOW_POWER_PLANT, 1
+INCLUDE "data/maps/yellow_warps/YellowRoute10.asm"
 
 	def_coord_events
 

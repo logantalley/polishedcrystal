@@ -3,9 +3,7 @@ YellowLavenderCuboneHouse_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  2,  7, YELLOW_LAVENDER_TOWN, 5
-	warp_event  3,  7, YELLOW_LAVENDER_TOWN, 5
+INCLUDE "data/maps/yellow_warps/YellowLavenderCuboneHouse.asm"
 
 	def_coord_events
 

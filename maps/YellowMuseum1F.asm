@@ -3,12 +3,7 @@ YellowMuseum1F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 10,  7, YELLOW_PEWTER_CITY, 1
-	warp_event 11,  7, YELLOW_PEWTER_CITY, 1
-	warp_event 16,  7, YELLOW_PEWTER_CITY, 2
-	warp_event 17,  7, YELLOW_PEWTER_CITY, 2
-	warp_event  7,  7, YELLOW_MUSEUM_2F, 1
+INCLUDE "data/maps/yellow_warps/YellowMuseum1F.asm"
 
 	def_coord_events
 

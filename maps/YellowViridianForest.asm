@@ -3,13 +3,7 @@ YellowViridianForest_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  1,  0, YELLOW_VIRIDIAN_FOREST_NORTH_GATE, 3
-	warp_event  2,  0, YELLOW_VIRIDIAN_FOREST_NORTH_GATE, 3
-	warp_event 15, 47, YELLOW_VIRIDIAN_FOREST_SOUTH_GATE, 2
-	warp_event 16, 47, YELLOW_VIRIDIAN_FOREST_SOUTH_GATE, 2
-	warp_event 17, 47, YELLOW_VIRIDIAN_FOREST_SOUTH_GATE, 2
-	warp_event 18, 47, YELLOW_VIRIDIAN_FOREST_SOUTH_GATE, 2
+INCLUDE "data/maps/yellow_warps/YellowViridianForest.asm"
 
 	def_coord_events
 

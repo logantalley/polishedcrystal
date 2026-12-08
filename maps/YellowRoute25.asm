@@ -3,8 +3,7 @@ YellowRoute25_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 45,  3, YELLOW_BILLS_HOUSE, 1
+INCLUDE "data/maps/yellow_warps/YellowRoute25.asm"
 
 	def_coord_events
 

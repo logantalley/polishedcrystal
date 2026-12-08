@@ -3,16 +3,7 @@ YellowSafariZoneNorth_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  2, 35, YELLOW_SAFARI_ZONE_WEST, 1
-	warp_event  3, 35, YELLOW_SAFARI_ZONE_WEST, 2
-	warp_event  8, 35, YELLOW_SAFARI_ZONE_WEST, 3
-	warp_event  9, 35, YELLOW_SAFARI_ZONE_WEST, 4
-	warp_event 20, 35, YELLOW_SAFARI_ZONE_CENTER, 5
-	warp_event 21, 35, YELLOW_SAFARI_ZONE_CENTER, 6
-	warp_event 39, 30, YELLOW_SAFARI_ZONE_EAST, 1
-	warp_event 39, 31, YELLOW_SAFARI_ZONE_EAST, 2
-	warp_event 35,  3, YELLOW_SAFARI_ZONE_NORTH_REST_HOUSE, 1
+INCLUDE "data/maps/yellow_warps/YellowSafariZoneNorth.asm"
 
 	def_coord_events
 

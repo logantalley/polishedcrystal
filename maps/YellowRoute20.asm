@@ -3,9 +3,7 @@ YellowRoute20_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 48,  5, YELLOW_SEAFOAM_ISLANDS_1F, 1
-	warp_event 58,  9, YELLOW_SEAFOAM_ISLANDS_1F, 3
+INCLUDE "data/maps/yellow_warps/YellowRoute20.asm"
 
 	def_coord_events
 

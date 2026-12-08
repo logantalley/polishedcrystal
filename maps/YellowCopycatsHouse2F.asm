@@ -3,8 +3,7 @@ YellowCopycatsHouse2F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  7,  1, YELLOW_COPYCATS_HOUSE_1F, 3
+INCLUDE "data/maps/yellow_warps/YellowCopycatsHouse2F.asm"
 
 	def_coord_events
 

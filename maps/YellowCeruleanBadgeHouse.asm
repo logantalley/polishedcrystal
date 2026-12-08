@@ -3,10 +3,7 @@ YellowCeruleanBadgeHouse_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  2,  0, YELLOW_CERULEAN_CITY, 10
-	warp_event  2,  7, YELLOW_CERULEAN_CITY, 9
-	warp_event  3,  7, YELLOW_CERULEAN_CITY, 9
+INCLUDE "data/maps/yellow_warps/YellowCeruleanBadgeHouse.asm"
 
 	def_coord_events
 

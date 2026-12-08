@@ -3,9 +3,7 @@ YellowCeruleanGym_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  4, 13, YELLOW_CERULEAN_CITY, 4
-	warp_event  5, 13, YELLOW_CERULEAN_CITY, 4
+INCLUDE "data/maps/yellow_warps/YellowCeruleanGym.asm"
 
 	def_coord_events
 

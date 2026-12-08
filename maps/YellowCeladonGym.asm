@@ -3,9 +3,7 @@ YellowCeladonGym_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  4, 17, YELLOW_CELADON_CITY, 7
-	warp_event  5, 17, YELLOW_CELADON_CITY, 7
+INCLUDE "data/maps/yellow_warps/YellowCeladonGym.asm"
 
 	def_coord_events
 

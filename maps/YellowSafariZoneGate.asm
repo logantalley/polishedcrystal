@@ -3,11 +3,7 @@ YellowSafariZoneGate_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  3,  5, YELLOW_FUCHSIA_CITY, 5
-	warp_event  4,  5, YELLOW_FUCHSIA_CITY, 5
-	warp_event  3,  0, YELLOW_SAFARI_ZONE_CENTER, 1
-	warp_event  4,  0, YELLOW_SAFARI_ZONE_CENTER, 2
+INCLUDE "data/maps/yellow_warps/YellowSafariZoneGate.asm"
 
 	def_coord_events
 

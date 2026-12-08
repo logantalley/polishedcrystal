@@ -3,7 +3,7 @@ YellowRoute17_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
+INCLUDE "data/maps/yellow_warps/YellowRoute17.asm"
 
 	def_coord_events
 

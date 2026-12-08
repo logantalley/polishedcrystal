@@ -3,12 +3,7 @@ YellowSilphCo1F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 10, 17, YELLOW_SAFFRON_CITY, 6
-	warp_event 11, 17, YELLOW_SAFFRON_CITY, 6
-	warp_event 26,  0, YELLOW_SILPH_CO_2F, 1
-	warp_event 20,  0, YELLOW_SILPH_CO_ELEVATOR, 1
-	warp_event 16, 10, YELLOW_SILPH_CO_3F, 7
+INCLUDE "data/maps/yellow_warps/YellowSilphCo1F.asm"
 
 	def_coord_events
 

@@ -3,11 +3,7 @@ YellowPokemonMansion2F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  5, 10, YELLOW_POKEMON_MANSION_1F, 5
-	warp_event  7, 10, YELLOW_POKEMON_MANSION_3F, 1
-	warp_event 25, 14, YELLOW_POKEMON_MANSION_3F, 3
-	warp_event  6,  1, YELLOW_POKEMON_MANSION_3F, 2
+INCLUDE "data/maps/yellow_warps/YellowPokemonMansion2F.asm"
 
 	def_coord_events
 

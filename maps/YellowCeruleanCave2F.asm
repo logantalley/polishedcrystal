@@ -3,13 +3,7 @@ YellowCeruleanCave2F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 29,  1, YELLOW_CERULEAN_CAVE_1F, 3
-	warp_event 22,  6, YELLOW_CERULEAN_CAVE_1F, 4
-	warp_event 19,  7, YELLOW_CERULEAN_CAVE_1F, 5
-	warp_event  9,  1, YELLOW_CERULEAN_CAVE_1F, 6
-	warp_event  1,  3, YELLOW_CERULEAN_CAVE_1F, 7
-	warp_event  3, 11, YELLOW_CERULEAN_CAVE_1F, 8
+INCLUDE "data/maps/yellow_warps/YellowCeruleanCave2F.asm"
 
 	def_coord_events
 

@@ -11,6 +11,7 @@ YellowCopycatsHouse1F_BlockData:
 
 SECTION "YellowRedsHouse2F_BlockData", ROMX
 YellowRedsHouse2F_BlockData:
+YellowCopycatsHouse2F_BlockData:
 	INCBIN "maps/YellowRedsHouse2F.ablk.lzp"
 
 SECTION "YellowBluesHouse_BlockData", ROMX
@@ -257,10 +258,6 @@ YellowIndigoPlateauLobby_BlockData:
 SECTION "YellowSaffronCity_BlockData", ROMX
 YellowSaffronCity_BlockData:
 	INCBIN "maps/YellowSaffronCity.ablk.lzp"
-
-SECTION "YellowCopycatsHouse2F_BlockData", ROMX
-YellowCopycatsHouse2F_BlockData:
-	INCBIN "maps/YellowCopycatsHouse2F.ablk.lzp"
 
 SECTION "YellowFightingDojo_BlockData", ROMX
 YellowFightingDojo_BlockData:

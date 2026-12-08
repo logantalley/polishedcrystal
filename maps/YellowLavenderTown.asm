@@ -3,13 +3,7 @@ YellowLavenderTown_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  3,  5, YELLOW_LAVENDER_POKECENTER, 1
-	warp_event 14,  5, YELLOW_POKEMON_TOWER_1F, 1
-	warp_event  7,  9, YELLOW_MR_FUJIS_HOUSE, 1
-	warp_event 15, 13, YELLOW_LAVENDER_MART, 1
-	warp_event  3, 13, YELLOW_LAVENDER_CUBONE_HOUSE, 1
-	warp_event  7, 13, YELLOW_NAME_RATERS_HOUSE, 1
+INCLUDE "data/maps/yellow_warps/YellowLavenderTown.asm"
 
 	def_coord_events
 

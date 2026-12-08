@@ -3,9 +3,7 @@ YellowWardensHouse_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  4,  7, YELLOW_FUCHSIA_CITY, 4
-	warp_event  5,  7, YELLOW_FUCHSIA_CITY, 4
+INCLUDE "data/maps/yellow_warps/YellowWardensHouse.asm"
 
 	def_coord_events
 

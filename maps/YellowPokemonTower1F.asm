@@ -3,10 +3,7 @@ YellowPokemonTower1F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 10, 17, YELLOW_LAVENDER_TOWN, 2
-	warp_event 11, 17, YELLOW_LAVENDER_TOWN, 2
-	warp_event 18,  9, YELLOW_POKEMON_TOWER_2F, 2
+INCLUDE "data/maps/yellow_warps/YellowPokemonTower1F.asm"
 
 	def_coord_events
 

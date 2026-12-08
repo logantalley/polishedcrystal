@@ -3,9 +3,7 @@ YellowRoute12SuperRodHouse_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  2,  7, YELLOW_ROUTE_12, 4
-	warp_event  3,  7, YELLOW_ROUTE_12, 4
+INCLUDE "data/maps/yellow_warps/YellowRoute12SuperRodHouse.asm"
 
 	def_coord_events
 

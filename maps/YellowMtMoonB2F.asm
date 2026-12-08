@@ -3,11 +3,7 @@ YellowMtMoonB2F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 25,  9, YELLOW_MT_MOON_B1F, 2
-	warp_event 21, 17, YELLOW_MT_MOON_B1F, 5
-	warp_event 15, 27, YELLOW_MT_MOON_B1F, 6
-	warp_event  5,  7, YELLOW_MT_MOON_B1F, 7
+INCLUDE "data/maps/yellow_warps/YellowMtMoonB2F.asm"
 
 	def_coord_events
 

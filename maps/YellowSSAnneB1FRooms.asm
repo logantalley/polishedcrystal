@@ -3,17 +3,7 @@ YellowSSAnneB1FRooms_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  2,  5, YELLOW_SS_ANNE_B1F, 5
-	warp_event  3,  5, YELLOW_SS_ANNE_B1F, 5
-	warp_event 12,  5, YELLOW_SS_ANNE_B1F, 4
-	warp_event 13,  5, YELLOW_SS_ANNE_B1F, 4
-	warp_event 22,  5, YELLOW_SS_ANNE_B1F, 3
-	warp_event 23,  5, YELLOW_SS_ANNE_B1F, 3
-	warp_event  2, 15, YELLOW_SS_ANNE_B1F, 2
-	warp_event  3, 15, YELLOW_SS_ANNE_B1F, 2
-	warp_event 12, 15, YELLOW_SS_ANNE_B1F, 1
-	warp_event 13, 15, YELLOW_SS_ANNE_B1F, 1
+INCLUDE "data/maps/yellow_warps/YellowSSAnneB1FRooms.asm"
 
 	def_coord_events
 

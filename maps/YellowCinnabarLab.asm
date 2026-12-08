@@ -3,12 +3,7 @@ YellowCinnabarLab_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  2,  7, YELLOW_CINNABAR_ISLAND, 3
-	warp_event  3,  7, YELLOW_CINNABAR_ISLAND, 3
-	warp_event  8,  4, YELLOW_CINNABAR_LAB_TRADE_ROOM, 1
-	warp_event 12,  4, YELLOW_CINNABAR_LAB_METRONOME_ROOM, 1
-	warp_event 16,  4, YELLOW_CINNABAR_LAB_FOSSIL_ROOM, 1
+INCLUDE "data/maps/yellow_warps/YellowCinnabarLab.asm"
 
 	def_coord_events
 

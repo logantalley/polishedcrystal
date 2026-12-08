@@ -3,14 +3,7 @@ YellowSeafoamIslandsB2F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  5,  3, YELLOW_SEAFOAM_ISLANDS_B1F, 1
-	warp_event  5, 13, YELLOW_SEAFOAM_ISLANDS_B3F, 1
-	warp_event 13,  7, YELLOW_SEAFOAM_ISLANDS_B1F, 3
-	warp_event 19, 15, YELLOW_SEAFOAM_ISLANDS_B1F, 4
-	warp_event 25,  3, YELLOW_SEAFOAM_ISLANDS_B3F, 4
-	warp_event 25, 11, YELLOW_SEAFOAM_ISLANDS_B1F, 6
-	warp_event 25, 14, YELLOW_SEAFOAM_ISLANDS_B3F, 5
+INCLUDE "data/maps/yellow_warps/YellowSeafoamIslandsB2F.asm"
 
 	def_coord_events
 

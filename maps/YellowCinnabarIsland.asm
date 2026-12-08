@@ -3,12 +3,7 @@ YellowCinnabarIsland_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  6,  3, YELLOW_POKEMON_MANSION_1F, 2
-	warp_event 18,  3, YELLOW_CINNABAR_GYM, 1
-	warp_event  6,  9, YELLOW_CINNABAR_LAB, 1
-	warp_event 11, 11, YELLOW_CINNABAR_POKECENTER, 1
-	warp_event 15, 11, YELLOW_CINNABAR_MART, 1
+INCLUDE "data/maps/yellow_warps/YellowCinnabarIsland.asm"
 
 	def_coord_events
 

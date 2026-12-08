@@ -3,8 +3,7 @@ YellowCeruleanCaveB1F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  3,  6, YELLOW_CERULEAN_CAVE_1F, 9
+INCLUDE "data/maps/yellow_warps/YellowCeruleanCaveB1F.asm"
 
 	def_coord_events
 

@@ -3,10 +3,7 @@ YellowRoute4_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 11,  5, YELLOW_MT_MOON_POKECENTER, 1
-	warp_event 18,  5, YELLOW_MT_MOON_1F, 1
-	warp_event 24,  5, YELLOW_MT_MOON_B1F, 8
+INCLUDE "data/maps/yellow_warps/YellowRoute4.asm"
 
 	def_coord_events
 

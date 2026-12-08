@@ -3,7 +3,7 @@ YellowTradeCenter_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
+INCLUDE "data/maps/yellow_warps/YellowTradeCenter.asm"
 
 	def_coord_events
 
