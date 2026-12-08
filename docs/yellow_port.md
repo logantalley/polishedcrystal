@@ -24,9 +24,23 @@ tools/yellow/import_tilesets.py ../pokeyellow .
    Deferred to map import: warp carpets (map-specific in Gen 1), cut trees
    (objects in PC), spinner tiles, tile-pair elevation collisions, Yellow's
    per-tileset palette sets and town roof colors.
+   Indoor exit mats are `WARP_CARPET_DOWN`, other warps `LADDER`, outdoor
+   doors (Overworld, Plateau, Forest) `DOOR`; shore tiles use the new
+   `COLL_SHORE_WATER` (surfable, no encounters); Cut works on overworld
+   grass via generated `CutGrassBlockPointers` rows.
 2. **Maps**: import Yellow map blocks, sizes, connections, warps, signs and
    object positions into PC map headers (`maps/`, `data/maps/`), using the
-   M1 tilesets. Add warp-carpet / cut-tree handling here.
+   M1 tilesets. PC collision is per block only, so per-map collision goes
+   through `import_tilesets.py --variants` (extra blocks, ids after the
+   base ones). The map importer must:
+   - give edge/mat warps a `WARP_CARPET_*` block variant;
+   - give spinner coordinates `SPIN_*` variants;
+   - add side walls for elevation pairs that cross block edges;
+   - turn cut trees into cuttable-tree objects;
+   - override Facility floor tile $11, which imports as `HOLE` (Gen 1's
+     hole table), wherever a warp sits on plain floor;
+   - check overworld `DOOR` tiles without a warp (PC pushes the player out);
+   - add cut-grass rows for any grass block variants.
 3. **Cut Johto**: new game starts in Pallet Town; remove Johto maps, scripts,
    tilesets, wild data, trainers, phone contacts, flags and events; free ROM.
 4. **Story scripts**: Yellow events, text and trainers on PC's script engine
