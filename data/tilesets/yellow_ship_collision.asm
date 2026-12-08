@@ -7,7 +7,7 @@
 	tilecoll FLOOR, FLOOR, WALL, WALL ; 06
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 07
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 08
-	tilecoll DOOR, WALL, FLOOR, FLOOR ; 09
+	tilecoll LADDER, WALL, FLOOR, FLOOR ; 09
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 0a
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 0b
 	tilecoll WALL, WALL, WALL, WALL ; 0c
@@ -18,15 +18,15 @@
 	tilecoll WALL, WALL, WALL, WALL ; 11
 	tilecoll WALL, WALL, WALL, WALL ; 12
 	tilecoll WALL, WALL, WALL, WALL ; 13
-	tilecoll WALL, STAIRCASE, WALL, WALL ; 14
+	tilecoll WALL, LADDER, WALL, WALL ; 14
 	tilecoll WALL, WALL, WALL, WALL ; 15
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 16
-	tilecoll FLOOR, FLOOR, FLOOR, STAIRCASE ; 17
-	tilecoll STAIRCASE, FLOOR, FLOOR, FLOOR ; 18
-	tilecoll WALL, WALL, WALL, DOOR ; 19
-	tilecoll STAIRCASE, FLOOR, FLOOR, FLOOR ; 1a
+	tilecoll FLOOR, FLOOR, FLOOR, LADDER ; 17
+	tilecoll LADDER, FLOOR, FLOOR, FLOOR ; 18
+	tilecoll WALL, WALL, WALL, LADDER ; 19
+	tilecoll LADDER, FLOOR, FLOOR, FLOOR ; 1a
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 1b
-	tilecoll WALL, WALL, FLOOR, STAIRCASE ; 1c
+	tilecoll WALL, WALL, FLOOR, LADDER ; 1c
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 1d
 	tilecoll WATER, WALL, WALL, WALL ; 1e
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 1f
@@ -44,13 +44,13 @@
 	tilecoll WALL, WALL, WALL, WALL ; 2b
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 2c
 	tilecoll WALL, WALL, WALL, WALL ; 2d
-	tilecoll FLOOR, FLOOR, STAIRCASE, FLOOR ; 2e
+	tilecoll FLOOR, FLOOR, LADDER, FLOOR ; 2e
 	tilecoll WALL, BOOKSHELF, WALL, BOOKSHELF ; 2f
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 30
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 31
 	tilecoll WALL, WALL, WALL, WALL ; 32
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 33
-	tilecoll FLOOR, FLOOR, FLOOR, STAIRCASE ; 34
+	tilecoll FLOOR, FLOOR, FLOOR, LADDER ; 34
 	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 35
 	tilecoll FLOOR, WALL, FLOOR, WALL ; 36
 	tilecoll WALL, WALL, WALL, WALL ; 37
@@ -58,5 +58,5 @@
 	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 39
 	tilecoll WALL, WALL, WALL, WALL ; 3a
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 3b
-	tilecoll DOOR, WALL, FLOOR, WALL ; 3c
+	tilecoll LADDER, WALL, FLOOR, WALL ; 3c
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 3d

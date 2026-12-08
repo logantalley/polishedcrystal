@@ -110,7 +110,7 @@
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 6d
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 6e
 	tilecoll FLOOR, WALL, WALL, WALL ; 6f
-	tilecoll STAIRCASE, WALL, FLOOR, WALL ; 70
+	tilecoll LADDER, WALL, FLOOR, WALL ; 70
 	tilecoll FLOOR, FLOOR, WALL, FLOOR ; 71
 	tilecoll WALL, WALL, WALL, FLOOR ; 72
 	tilecoll WALL, WALL, FLOOR, WALL ; 73

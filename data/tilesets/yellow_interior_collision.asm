@@ -27,8 +27,8 @@
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 1a
 	tilecoll FLOOR, FLOOR, WALL, WALL ; 1b
 	tilecoll FLOOR, WALL, FLOOR, WALL ; 1c
-	tilecoll WALL, DOOR, FLOOR, FLOOR ; 1d
-	tilecoll WALL, DOOR, FLOOR, FLOOR ; 1e
+	tilecoll WALL, LADDER, FLOOR, FLOOR ; 1d
+	tilecoll WALL, LADDER, FLOOR, FLOOR ; 1e
 	tilecoll WALL, FLOOR, WALL, WALL ; 1f
 	tilecoll FLOOR, FLOOR, WALL, WALL ; 20
 	tilecoll WALL, WALL, WALL, FLOOR ; 21

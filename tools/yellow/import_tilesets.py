@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Import pokeyellow (GBC fork) tilesets into Polished Crystal format.
 
-Usage: tools/yellow/import_tilesets.py YELLOW_DIR [PC_DIR]
+Usage: tools/yellow/import_tilesets.py YELLOW_DIR [PC_DIR] [--variants JSON]
+
+--variants (written by the map importer) appends block variants, since PC
+collision is per block only: {"TS_ID": [[base_block, [c0, c1, c2, c3]], ...]}
+where each c is a COLL_* name (sans prefix) or null to keep the base's.
+Variant n of a tileset gets block id len(base blocks) + n.
 
 Writes, per Yellow tileset id (identical outputs are shared):
   gfx/tilesets/yellow_<gfx>.png                  tiles $00-$5f
@@ -13,6 +18,8 @@ data/tilesets/yellow_tileset_table.asm, data/tilesets/yellow_tilesets.asm,
 data/tilesets/yellow_tileset_anims.asm.
 """
 
+import argparse
+import json
 import re
 import struct
 import sys
@@ -138,6 +145,10 @@ class Yellow:
                 continue
             ts, tile, kind = a
             self.pads.setdefault(ts, {})[num(tile)] = 'WARP_PANEL' if num(kind) == 1 else 'HOLE'
+        self.pairs = {}
+        for a in macro_args(p('data/tilesets/pair_collision_tile_ids.asm'), 'db'):
+            if len(a) == 3:
+                self.pairs.setdefault(a[0], set()).add(frozenset((num(a[1]), num(a[2]))))
         self.pals = self._palettes(p('data/gbc/map_palette_assignments.asm'))
 
     def _incbins(self, path):
@@ -145,6 +156,7 @@ class Yellow:
         for line in lines(path):
             m = re.fullmatch(r'(\w+)::\s*(?:INCBIN\s+"([^"]+)")?', line)
             if not m:
+                pending = []
                 continue
             pending.append(m.group(1))
             if m.group(2):
@@ -176,10 +188,14 @@ def classify(y, i, tile):
     water = ts in y.water_ts
     if tile in y.pads.get(ts, {}):
         return y.pads[ts][tile]
-    if tile in y.doors.get(ts, set()):
+    # PC forces a step down on arrival at DOOR; Gen 1 does too, but indoor
+    # door tiles are exit mats/stairs: mats warp on pressing down, stairs on entry
+    if tile in y.doors.get(ts, set()) and ts == 'OVERWORLD':
         return 'DOOR'
     if tile in y.warps[ts]:
-        return 'STAIRCASE'
+        return 'LADDER'
+    if tile in y.doors.get(ts, set()):
+        return 'WARP_CARPET_DOWN'
     if tile in counters:
         return 'COUNTER'
     if tile in y.books.get(ts, {}):
@@ -195,6 +211,30 @@ def classify(y, i, tile):
     if water and ts not in NO_SHORE and tile in SHORE_TILES:
         return 'WATER'
     return 'WALL'
+
+
+def block_coll(y, i, blk):
+    """Quadrant collisions (TL, TR, BL, BR) for one 16-tile block."""
+    tiles = [blk[(qy * 2 + 1) * 4 + qx * 2] for qy in (0, 1) for qx in (0, 1)]
+    quads = [classify(y, i, t) for t in tiles]
+    # Gen 1 tile-pair barriers (elevation) -> PC side walls on the floor side.
+    # Pairs across block edges need map context (see --variants).
+    pairs = y.pairs.get(y.ids[i], set())
+    walls = [['', ''] for _ in quads]  # [vertical, horizontal] per quadrant
+    for a, b, va, ha, vb, hb in ((0, 1, '', 'RIGHT', '', 'LEFT'), (2, 3, '', 'RIGHT', '', 'LEFT'),
+                                 (0, 2, 'BOTTOM', '', 'TOP', ''), (1, 3, 'BOTTOM', '', 'TOP', '')):
+        if frozenset((tiles[a], tiles[b])) not in pairs:
+            continue
+        q, v, h = (a, va, ha) if quads[a] == 'FLOOR' else (b, vb, hb)
+        if quads[q] != 'FLOOR':
+            print(f'warning: {y.ids[i]}: pair ${tiles[a]:02x}/${tiles[b]:02x} has no floor side',
+                  file=sys.stderr)
+            continue
+        walls[q] = [v or walls[q][0], h or walls[q][1]]
+    for q, (v, h) in enumerate(walls):
+        if v or h:
+            quads[q] = '_'.join(filter(None, (v, h))) + '_WALL'
+    return quads
 
 
 def write_png2(path, png):
@@ -228,10 +268,20 @@ def write_png2(path, png):
 
 
 def main():
-    if len(sys.argv) not in (2, 3):
-        fail('usage: import_tilesets.py YELLOW_DIR [PC_DIR]')
-    y = Yellow(Path(sys.argv[1]))
-    pc = Path(sys.argv[2] if len(sys.argv) == 3 else '.')
+    ap = argparse.ArgumentParser(description='Import pokeyellow tilesets.')
+    ap.add_argument('yellow', type=Path)
+    ap.add_argument('pc', type=Path, nargs='?', default=Path('.'))
+    ap.add_argument('--variants', type=Path)
+    args = ap.parse_args()
+    y, pc = Yellow(args.yellow), args.pc
+    if not (pc / 'data/tilesets.asm').is_file():
+        fail(f'{pc} is not a Polished Crystal tree')
+    unknown = {h[5] for h in y.headers} - set(ANIMS)
+    if unknown:
+        fail(f'unknown animations {unknown}')
+    variants = json.loads(args.variants.read_text()) if args.variants else {}
+    if set(variants) - set(y.ids):
+        fail(f'unknown variant tilesets {set(variants) - set(y.ids)}')
     gfx_dir, data_dir = pc / 'gfx/tilesets', pc / 'data/tilesets'
 
     gfx_names, data_names, data_out = {}, {}, {}
@@ -244,19 +294,25 @@ def main():
         # tiles past the tileset (font tiles, junk blocks) become PC's blank $7f
         bst = bytes(t if t < NUM_TILES else BLANK_TILE for t in bst)
         gfx_names.setdefault(png, f'yellow_{png.stem}')
+        blocks = [bst[b * 16:(b + 1) * 16] for b in range(len(bst) // 16)]
+        colls = [block_coll(y, i, blk) for blk in blocks]
+        for base, over in variants.get(ts, []):
+            if not 0 <= base < len(bst) // 16 or len(over) != 4:
+                fail(f'{ts}: bad variant {base}, {over}')
+            blocks.append(blocks[base])
+            colls.append([o or c for o, c in zip(over, colls[base])])
+        if len(blocks) > 256:
+            fail(f'{ts}: {len(blocks)} blocks > 256')
+        bst = b''.join(blocks)
         attrs = bytes(y.pals[i][t] if t < NUM_TILES else TEXT_PAL for t in bst)
-        coll = []
-        for b in range(len(bst) // 16):
-            blk = bst[b * 16:(b + 1) * 16]
-            quads = [classify(y, i, blk[(qy * 2 + 1) * 4 + qx * 2])
-                     for qy in (0, 1) for qx in (0, 1)]
-            coll.append(f'\ttilecoll {", ".join(quads)} ; {b:02x}\n')
+        coll = [f'\ttilecoll {", ".join(q)} ; {b:02x}\n' for b, q in enumerate(colls)]
         key = (bst, attrs, ''.join(coll))
         data_names.setdefault(key, f'yellow_{snake(ts)}')
         data_out[ts] = (png, key)
 
     gfx_dir.mkdir(parents=True, exist_ok=True)
     data_dir.mkdir(parents=True, exist_ok=True)
+    (pc / 'constants').mkdir(exist_ok=True)
     for png, out in gfx_names.items():
         write_png2(gfx_dir / f'{out}.png', png)
     for (bst, attrs, coll), out in data_names.items():
@@ -296,9 +352,6 @@ def main():
         anim.append('\n' + ''.join(f'{label[ts]}Anim::\n' for ts in users))
         anim += [f'\ttileframe {f}\n' for f in frames]
         anim.append('\ttileframe StandingTileFrame8\n\ttileframe DoneTileAnimation\n')
-    unknown = {h[5] for h in y.headers} - set(ANIMS)
-    if unknown:
-        fail(f'unknown animations {unknown}')
     (data_dir / 'yellow_tileset_anims.asm').write_text(''.join(anim))
 
 

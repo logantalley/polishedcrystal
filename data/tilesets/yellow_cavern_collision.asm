@@ -33,12 +33,12 @@
 	tilecoll WALL, FLOOR, WALL, WALL ; 20
 	tilecoll FLOOR, FLOOR, WALL, WALL ; 21
 	tilecoll FLOOR, FLOOR, WALL, WALL ; 22
-	tilecoll STAIRCASE, WALL, FLOOR, FLOOR ; 23
+	tilecoll LADDER, WALL, FLOOR, FLOOR ; 23
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 24
 	tilecoll FLOOR, WALL, WALL, WALL ; 25
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 26
-	tilecoll STAIRCASE, FLOOR, FLOOR, FLOOR ; 27
-	tilecoll FLOOR, FLOOR, FLOOR, STAIRCASE ; 28
+	tilecoll LADDER, FLOOR, FLOOR, FLOOR ; 27
+	tilecoll FLOOR, FLOOR, FLOOR, LADDER ; 28
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 29
 	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 2a
 	tilecoll FLOOR, FLOOR, WALL, FLOOR ; 2b
@@ -58,9 +58,9 @@
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 39
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 3a
 	tilecoll FLOOR, WALL, FLOOR, WALL ; 3b
-	tilecoll FLOOR, FLOOR, FLOOR, STAIRCASE ; 3c
-	tilecoll FLOOR, FLOOR, FLOOR, STAIRCASE ; 3d
-	tilecoll FLOOR, FLOOR, FLOOR, STAIRCASE ; 3e
+	tilecoll FLOOR, FLOOR, FLOOR, LADDER ; 3c
+	tilecoll FLOOR, FLOOR, FLOOR, LADDER ; 3d
+	tilecoll FLOOR, FLOOR, FLOOR, LADDER ; 3e
 	tilecoll WALL, WALL, WALL, WALL ; 3f
 	tilecoll WALL, WALL, WALL, FLOOR ; 40
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 41
@@ -84,27 +84,27 @@
 	tilecoll WALL, WALL, WALL, WALL ; 53
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 54
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 55
-	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 56
+	tilecoll FLOOR, WALL, RIGHT_WALL, FLOOR ; 56
 	tilecoll WALL, WALL, WALL, FLOOR ; 57
 	tilecoll WALL, WALL, WALL, WALL ; 58
 	tilecoll FLOOR, WALL, WALL, WALL ; 59
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 5a
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 5b
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 5c
-	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 5d
+	tilecoll BOTTOM_WALL, BOTTOM_WALL, FLOOR, FLOOR ; 5b
+	tilecoll BOTTOM_WALL, FLOOR, RIGHT_WALL, FLOOR ; 5c
+	tilecoll WALL, BOTTOM_WALL, FLOOR, FLOOR ; 5d
 	tilecoll FLOOR, FLOOR, WALL, WALL ; 5e
 	tilecoll WALL, WALL, WALL, WALL ; 5f
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 60
-	tilecoll FLOOR, STAIRCASE, WALL, WALL ; 61
-	tilecoll WALL, WALL, WALL, STAIRCASE ; 62
+	tilecoll FLOOR, LADDER, WALL, WALL ; 61
+	tilecoll WALL, WALL, WALL, LADDER ; 62
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 63
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 64
+	tilecoll RIGHT_WALL, FLOOR, RIGHT_WALL, FLOOR ; 64
 	tilecoll WALL, FLOOR, WALL, WALL ; 65
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 66
 	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 67
 	tilecoll FLOOR, FLOOR, HOLE, FLOOR ; 68
 	tilecoll FLOOR, FLOOR, FLOOR, HOLE ; 69
-	tilecoll FLOOR, FLOOR, WALL, FLOOR ; 6a
+	tilecoll FLOOR, BOTTOM_WALL, WALL, FLOOR ; 6a
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 6b
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 6c
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 6d
@@ -119,10 +119,10 @@
 	tilecoll WATER, WATER, WATER, WATER ; 76
 	tilecoll HOLE, FLOOR, FLOOR, FLOOR ; 77
 	tilecoll FLOOR, HOLE, FLOOR, FLOOR ; 78
-	tilecoll FLOOR, STAIRCASE, WALL, WALL ; 79
+	tilecoll FLOOR, LADDER, WALL, WALL ; 79
 	tilecoll WALL, WALL, FLOOR, WALL ; 7a
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 7b
-	tilecoll FLOOR, FLOOR, FLOOR, STAIRCASE ; 7c
+	tilecoll FLOOR, FLOOR, FLOOR, LADDER ; 7c
 	tilecoll WALL, WALL, WALL, WALL ; 7d
-	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 7e
-	tilecoll FLOOR, WALL, STAIRCASE, WALL ; 7f
+	tilecoll WALL, BOTTOM_WALL, FLOOR, FLOOR ; 7e
+	tilecoll FLOOR, WALL, LADDER, WALL ; 7f

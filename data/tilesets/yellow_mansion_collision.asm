@@ -1,7 +1,7 @@
 	tilecoll WALL, WALL, WALL, WALL ; 00
-	tilecoll WALL, WALL, DOOR, FLOOR ; 01
-	tilecoll DOOR, WALL, FLOOR, WALL ; 02
-	tilecoll WALL, WALL, FLOOR, DOOR ; 03
+	tilecoll WALL, WALL, LADDER, FLOOR ; 01
+	tilecoll LADDER, WALL, FLOOR, WALL ; 02
+	tilecoll WALL, WALL, FLOOR, LADDER ; 03
 	tilecoll FLOOR, WALL, FLOOR, WALL ; 04
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 05
 	tilecoll WALL, WALL, FLOOR, WALL ; 06
@@ -18,14 +18,14 @@
 	tilecoll WALL, WALL, BOOKSHELF, BOOKSHELF ; 11
 	tilecoll FLOOR, WALL, FLOOR, WALL ; 12
 	tilecoll WALL, WALL, WALL, WALL ; 13
-	tilecoll WALL, WALL, DOOR, FLOOR ; 14
-	tilecoll WALL, WALL, DOOR, WALL ; 15
-	tilecoll WALL, WALL, DOOR, FLOOR ; 16
-	tilecoll WALL, WALL, DOOR, WALL ; 17
-	tilecoll WALL, WALL, DOOR, DOOR ; 18
-	tilecoll WALL, WALL, DOOR, DOOR ; 19
+	tilecoll WALL, WALL, LADDER, FLOOR ; 14
+	tilecoll WALL, WALL, LADDER, WALL ; 15
+	tilecoll WALL, WALL, LADDER, FLOOR ; 16
+	tilecoll WALL, WALL, LADDER, WALL ; 17
+	tilecoll WALL, WALL, LADDER, LADDER ; 18
+	tilecoll WALL, WALL, LADDER, LADDER ; 19
 	tilecoll WALL, WALL, BOOKSHELF, WALL ; 1a
-	tilecoll WALL, WALL, DOOR, WALL ; 1b
+	tilecoll WALL, WALL, LADDER, WALL ; 1b
 	tilecoll WALL, WALL, FLOOR, WALL ; 1c
 	tilecoll FLOOR, WALL, FLOOR, WALL ; 1d
 	tilecoll FLOOR, WALL, WALL, WALL ; 1e
@@ -36,7 +36,7 @@
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 23
 	tilecoll WALL, WALL, FLOOR, BOOKSHELF ; 24
 	tilecoll WALL, WALL, WALL, WALL ; 25
-	tilecoll WALL, WALL, DOOR, WALL ; 26
+	tilecoll WALL, WALL, LADDER, WALL ; 26
 	tilecoll FLOOR, FLOOR, WALL, WALL ; 27
 	tilecoll WALL, WALL, FLOOR, WALL ; 28
 	tilecoll WALL, WALL, WALL, WALL ; 29
@@ -57,7 +57,7 @@
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 38
 	tilecoll WALL, FLOOR, BOOKSHELF, FLOOR ; 39
 	tilecoll WALL, WALL, WALL, WALL ; 3a
-	tilecoll WALL, WALL, DOOR, FLOOR ; 3b
+	tilecoll WALL, WALL, LADDER, FLOOR ; 3b
 	tilecoll WALL, WALL, WALL, WALL ; 3c
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 3d
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 3e

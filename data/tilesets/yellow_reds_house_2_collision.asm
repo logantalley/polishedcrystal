@@ -5,8 +5,8 @@
 	tilecoll WALL, WALL, WALL, WALL ; 04
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 05
 	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 06
-	tilecoll WALL, WALL, FLOOR, STAIRCASE ; 07
-	tilecoll WALL, WALL, FLOOR, STAIRCASE ; 08
+	tilecoll WALL, WALL, FLOOR, LADDER ; 07
+	tilecoll WALL, WALL, FLOOR, LADDER ; 08
 	tilecoll WALL, WALL, FLOOR, WALL ; 09
 	tilecoll WALL, WALL, WALL, WALL ; 0a
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 0b
