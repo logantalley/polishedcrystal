@@ -14,12 +14,12 @@
 	tilecoll WALL, WALL, WALL, WALL ; 0d
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 0e
 	tilecoll WALL, WALL, WALL, WALL ; 0f
-	tilecoll WATER, WATER, WATER, WATER ; 10
+	tilecoll SHORE_WATER, WATER, SHORE_WATER, WATER ; 10
 	tilecoll WATER, WATER, WATER, WATER ; 11
 	tilecoll WATER, WATER, WATER, WATER ; 12
 	tilecoll FLOOR, WALL, FLOOR, WALL ; 13
 	tilecoll WATER, WATER, WATER, WATER ; 14
-	tilecoll WATER, WATER, WATER, WATER ; 15
+	tilecoll SHORE_WATER, WATER, SHORE_WATER, WATER ; 15
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 16
 	tilecoll WALL, WALL, WALL, WALL ; 17
 	tilecoll WALL, WALL, WALL, WALL ; 18
@@ -27,8 +27,8 @@
 	tilecoll WALL, WALL, WALL, WALL ; 1a
 	tilecoll WALL, WALL, WALL, WALL ; 1b
 	tilecoll WALL, WALL, WALL, WALL ; 1c
-	tilecoll WALL, WALL, WALL, LADDER ; 1d
-	tilecoll WALL, WALL, LADDER, WALL ; 1e
+	tilecoll WALL, WALL, WALL, DOOR ; 1d
+	tilecoll WALL, WALL, DOOR, WALL ; 1e
 	tilecoll WALL, WALL, WALL, WALL ; 1f
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 20
 	tilecoll WALL, WALL, WALL, WALL ; 21
@@ -43,7 +43,7 @@
 	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 2a
 	tilecoll WALL, WALL, WALL, WALL ; 2b
 	tilecoll WALL, WALL, WALL, WALL ; 2c
-	tilecoll WALL, WALL, LADDER, WALL ; 2d
+	tilecoll WALL, WALL, DOOR, WALL ; 2d
 	tilecoll WALL, WALL, WALL, WALL ; 2e
 	tilecoll WALL, WALL, WALL, WALL ; 2f
 	tilecoll WALL, WALL, WALL, WALL ; 30

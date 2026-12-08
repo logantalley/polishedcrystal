@@ -40,7 +40,7 @@ CollisionPermissionTable::
 	db WATER_TILE ; 25
 	db WATER_TILE ; 26
 	db WALL_TILE  ; COLL_BUOY
-	db WATER_TILE ; 28
+	db WATER_TILE ; COLL_SHORE_WATER
 	db WATER_TILE ; COLL_WATER
 	db WATER_TILE ; 2a
 	db WATER_TILE ; 2b

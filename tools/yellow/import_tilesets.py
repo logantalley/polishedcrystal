@@ -35,6 +35,7 @@ PAL_NAMES = ['GRAY', 'RED', 'GREEN', 'BLUE', 'YELLOW', 'BROWN', 'ROOF', 'TEXT']
 WATER_TILE = 0x14
 SHORE_TILES = (0x48, 0x32)
 NO_SHORE = {'SHIP_PORT', 'GYM', 'DOJO'}
+DOOR_TILESETS = {'OVERWORLD', 'PLATEAU', 'FOREST'}  # doors that step the player out
 LEDGES = {0x37: 'LEDGE_DOWN', 0x36: 'LEDGE_DOWN', 0x27: 'LEDGE_LEFT',
           0x0d: 'LEDGE_RIGHT', 0x1d: 'LEDGE_RIGHT'}
 BOOKSHELF_COLL = {'TownMapText': 'TOWN_MAP', 'PokemonStuffText': 'MART_SHELF',
@@ -149,6 +150,8 @@ class Yellow:
         for a in macro_args(p('data/tilesets/pair_collision_tile_ids.asm'), 'db'):
             if len(a) == 3:
                 self.pairs.setdefault(a[0], set()).add(frozenset((num(a[1]), num(a[2]))))
+        self.cut = [(num(a[0]), num(a[1])) for a in
+                    macro_args(p('data/tilesets/cut_tree_blocks.asm'), 'db') if len(a) == 2]
         self.pals = self._palettes(p('data/gbc/map_palette_assignments.asm'))
 
     def _incbins(self, path):
@@ -190,7 +193,7 @@ def classify(y, i, tile):
         return y.pads[ts][tile]
     # PC forces a step down on arrival at DOOR; Gen 1 does too, but indoor
     # door tiles are exit mats/stairs: mats warp on pressing down, stairs on entry
-    if tile in y.doors.get(ts, set()) and ts == 'OVERWORLD':
+    if tile in y.doors.get(ts, set()) and ts in DOOR_TILESETS:
         return 'DOOR'
     if tile in y.warps[ts]:
         return 'LADDER'
@@ -209,7 +212,7 @@ def classify(y, i, tile):
     if tile in passable:
         return 'FLOOR'
     if water and ts not in NO_SHORE and tile in SHORE_TILES:
-        return 'WATER'
+        return 'SHORE_WATER'  # surfable, no encounters
     return 'WALL'
 
 
@@ -352,6 +355,20 @@ def main():
         anim.append('\n' + ''.join(f'{label[ts]}Anim::\n' for ts in users))
         anim += [f'\ttileframe {f}\n' for f in frames]
         anim.append('\ttileframe StandingTileFrame8\n\ttileframe DoneTileAnimation\n')
+    # Cut on grass: Gen 1 only cuts OVERWORLD grass; tree swaps are objects in PC
+    rows, blocks = [HEADER], [HEADER]
+    i = y.ids.index('OVERWORLD')
+    grass, ow = num(y.headers[i][4]), data_out['OVERWORLD'][1][0]
+    pairs = [(a, b) for a, b in y.cut if grass in ow[a * 16:(a + 1) * 16]]
+    if pairs:
+        rows.append('\tdbw TILESET_YELLOW_OVERWORLD, .yellow_overworld\n')
+        blocks.append('\n.yellow_overworld\n')
+        blocks += [f'\tdb ${a:02x}, ${b:02x}\n' for a, b in pairs]
+        blocks.append('\tdb -1\n')
+    (pc / 'data/collision').mkdir(exist_ok=True)
+    (pc / 'data/collision/yellow_cut_grass_rows.asm').write_text(''.join(rows))
+    (pc / 'data/collision/yellow_cut_grass_blocks.asm').write_text(''.join(blocks))
+
     (data_dir / 'yellow_tileset_anims.asm').write_text(''.join(anim))
 
 

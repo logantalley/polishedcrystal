@@ -15,9 +15,11 @@ CutGrassBlockPointers:
 	dbw TILESET_FOREST, .forest
 	dbw TILESET_PARK, .park
 	dbw TILESET_SAFARI_ZONE, .safari_zone
+INCLUDE "data/collision/yellow_cut_grass_rows.asm"
 	db -1
 
 ; Which meta tile are we facing, and which should we replace it with?
+INCLUDE "data/collision/yellow_cut_grass_blocks.asm"
 
 .johto_traditional
 	db $c1, $02

@@ -21,6 +21,7 @@ DEF COLL_VISUAL_GRASS      EQU $1c
 DEF COLL_ICE               EQU $23
 DEF COLL_WHIRLPOOL         EQU $24
 DEF COLL_BUOY              EQU $27
+DEF COLL_SHORE_WATER       EQU $28 ; Yellow shore: surfable, no encounters
 DEF COLL_WATER             EQU $29
 DEF COLL_WATERFALL         EQU $33
 DEF COLL_CURRENT_RIGHT     EQU $38
