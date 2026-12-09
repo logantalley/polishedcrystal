@@ -23,15 +23,29 @@ INCLUDE "data/maps/yellow_warps/CeladonMart3F.asm"
 	bg_event 10,  1, BGEVENT_JUMPTEXT, .PokemonPoster3Text ; TEXT_CELADONMART3F_POKEMON_POSTER3
 
 	def_object_events
-	object_event 16, 5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONMART3F_CLERK
+	object_event 16, 5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .ClerkScript, -1 ; TEXT_CELADONMART3F_CLERK
 	object_event 11, 6, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GameboyKid1Text, -1 ; TEXT_CELADONMART3F_GAMEBOY_KID1
 	object_event 7, 2, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GameboyKid2Text, -1 ; TEXT_CELADONMART3F_GAMEBOY_KID2
 	object_event 8, 2, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GameboyKid3Text, -1 ; TEXT_CELADONMART3F_GAMEBOY_KID3
 	object_event 2, 5, SPRITE_CHILD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .LittleBoyText, -1 ; TEXT_CELADONMART3F_LITTLE_BOY
 
-.Todo:
-	text "TODO"
+.ClerkOfferText:
+	text "Oh, hi! I finally"
+	line "finished POKéMON!"
+	para "Not done yet?"
+	line "This might be"
+	cont "useful!"
 	done
+
+.ClerkAfterText:
+	text "TM18 is COUNTER!"
+	line "Not like the one"
+	cont "I'm leaning on,"
+	cont "mind you!"
+	done
+
+.ClerkScript:
+	gift_item EVENT_GOT_TM18, tmhm, TM_BULK_UP, .ClerkOfferText, .ClerkAfterText, 0
 
 .GameboyKid1Text:
 	text "Captured POKéMON"

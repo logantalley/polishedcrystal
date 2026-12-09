@@ -6,8 +6,8 @@ PC's leftover marts still list some of these: M6 must not reuse them.
 """
 
 RENAMES = {'ELIXER': 'ELIXIR', 'MAX_ELIXER': 'MAX_ELIXIR', 'X_SPECIAL': 'X_SP_ATK'}
-KEY_ITEMS = {'SILPH_SCOPE', 'SECRET_KEY', 'GOLD_TEETH', 'LIFT_KEY', 'CARD_KEY', 'POKE_FLUTE',
-             'OLD_ROD', 'GOOD_ROD', 'SUPER_ROD'}
+KEY_ITEMS = {'SILPH_SCOPE', 'SECRET_KEY', 'GOLD_TEETH', 'LIFT_KEY', 'CARD_KEY',  # in balls
+             'POKE_FLUTE', 'OLD_ROD', 'GOOD_ROD', 'SUPER_ROD', 'COIN_CASE'}  # gifts
 HMS = {'FLASH': 'TM_FLASH'}  # PC's Flash is a TM
 TMS = {  # Yellow TM move -> PC TM move
     'BIDE': 'SANDSTORM', 'BUBBLEBEAM': 'WATER_PULSE', 'MEGA_DRAIN': 'GIGA_DRAIN', 'PSYWAVE': 'CALM_MIND',

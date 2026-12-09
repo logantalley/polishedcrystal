@@ -15,7 +15,7 @@ INCLUDE "data/maps/yellow_warps/CeladonDiner.asm"
 	object_event 7, 2, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .MiddleAgedWomanText, -1 ; TEXT_CELADONDINER_MIDDLE_AGED_WOMAN
 	object_event 1, 4, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .MiddleAgedManText, -1 ; TEXT_CELADONDINER_MIDDLE_AGED_MAN
 	object_event 5, 3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .FisherText, -1 ; TEXT_CELADONDINER_FISHER
-	object_event 0, 1, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONDINER_GYM_GUIDE
+	object_event 0, 1, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GymGuideScript, -1 ; TEXT_CELADONDINER_GYM_GUIDE
 
 .CookText:
 	text "Hi!"
@@ -43,6 +43,23 @@ INCLUDE "data/maps/yellow_warps/CeladonDiner.asm"
 	cont "at the slots."
 	done
 
-.Todo:
-	text "TODO"
+.GymGuideOfferText:
+	text "Go ahead! Laugh!"
+	para "I'm flat out"
+	line "busted!"
+	para "No more slots for"
+	line "me! I'm going"
+	cont "straight!"
+	para "Here! I won't be"
+	line "needing this any-"
+	cont "more!"
 	done
+
+.GymGuideAfterText:
+	text "I always thought"
+	line "I was going to"
+	cont "win it back..."
+	done
+
+.GymGuideScript:
+	gift_item EVENT_GOT_COIN_CASE, keyitem, COIN_CASE, .GymGuideOfferText, .GymGuideAfterText, 0

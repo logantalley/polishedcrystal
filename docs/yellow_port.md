@@ -190,13 +190,18 @@ CI, so runtime checks are manual.
    you at (4,3) until beaten (scene var), then offers the gifts.
    M4k Snorlax: PC's unused SquirtBottle is the Poké Flute (icon: M7). Bag use
    plays Yellow's "catchy tune"; Snorlax (`snorlax` macro) needs it in the bag
-   and is woken by talking to it, not by using the flute beside it. In battle the
-   flute is unusable (M6: wake sleeping Pokémon).
+   and is woken by talking to it, not by using the flute beside it. Losing keeps
+   it in place (Yellow's is gone for good). In battle the flute is unusable (M6:
+   wake sleeping Pokémon).
    M4l item gifts: `import_text.item_gift` recognises Yellow's plain
-   offer/GiveItem/after NPC (Mr. Fuji's flute, Old and Super Rods, Mr. Psychic,
-   Silph president, …) and `gift_item` replays it with PC's give commands, which
-   print PC's own "received" and "Bag is full" texts. Gifts with extra logic
+   offer/GiveItem/after NPC, also behind a farcall (Mr. Fuji's flute, Old and
+   Super Rods, Coin Case, Route 1 Potion, TM/HM givers, Silph president) and
+   `gift_item` replays it with PC's give commands, which print PC's own
+   "received" and "Bag is full" texts. Viridian's TM42 fisher is hand-written the
+   same way. Substitute TMs' texts still describe Yellow's move (Softboiled,
+   Metronome, Selfdestruct, Dream Eater, Counter, …): M6. Gifts with extra logic
    (Good Rod, Bill, S.S. Anne captain, Warden, Copycat, fossils, …) are later in M4.
+   The Poké Flute is unobtainable until Mr. Fuji's Pokémon Tower rescue (M4m).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

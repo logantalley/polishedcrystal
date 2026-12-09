@@ -28,7 +28,7 @@ INCLUDE "data/maps/yellow_warps/ViridianCity.asm"
 	object_event 30, 25, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityYoungster2Script, -1
 	object_event 17, 9, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityGirlScript, -1
 	object_event 18, 9, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityPrivatePropertyText, EVENT_HIDE_LYING_OLD_MAN
-	object_event 6, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityFisherText, -1
+	object_event 6, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityFisherScript, -1
 	object_event 17, 5, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityOldManScript, EVENT_HIDE_OLD_MAN_1
 	object_event 18, 9, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityOldMan2Script, EVENT_HIDE_OLD_MAN_2
 	cuttree_event 14, 4, -1
@@ -280,7 +280,26 @@ ViridianCityHasntHadHisCoffeeYetText:
 	cont "coffee yet."
 	done
 
-; M6: his TM42 gift waits on the Gen 1 TM list.
+ViridianCityFisherScript:
+	gift_item EVENT_GOT_TM42, tmhm, TM_SHADOW_BALL, ViridianCityFisherOfferText, ViridianCityFisherText, 0
+
+ViridianCityFisherOfferText:
+	text "Yawn!"
+	line "I must have dozed"
+	cont "off in the sun."
+
+	para "I had this dream"
+	line "about a DROWZEE"
+	cont "eating my dream."
+	cont "What's this?"
+	cont "Where did this TM"
+	cont "come from?"
+
+	para "This is spooky!"
+	line "Here, you can"
+	cont "have this TM."
+	done
+
 ViridianCityFisherText:
 	text "TM42 contains"
 	line "DREAM EATER..."

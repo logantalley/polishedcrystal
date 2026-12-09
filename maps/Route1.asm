@@ -12,12 +12,29 @@ INCLUDE "data/maps/yellow_warps/Route1.asm"
 	bg_event  9, 27, BGEVENT_JUMPTEXT, .SignText ; TEXT_ROUTE1_SIGN
 
 	def_object_events
-	object_event 5, 24, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE1_YOUNGSTER1
+	object_event 5, 24, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .Youngster1Script, -1 ; TEXT_ROUTE1_YOUNGSTER1
 	object_event 15, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Youngster2Text, -1 ; TEXT_ROUTE1_YOUNGSTER2
 
-.Todo:
-	text "TODO"
+.Youngster1OfferText:
+	text "Hi! I work at a"
+	line "POKéMON MART."
+	para "It's a convenient"
+	line "shop, so please"
+	cont "visit us in"
+	cont "VIRIDIAN CITY."
+	para "I know, I'll give"
+	line "you a sample!"
+	cont "Here you go!"
 	done
+
+.Youngster1AfterText:
+	text "We also carry"
+	line "POKé BALLs for"
+	cont "catching POKéMON!"
+	done
+
+.Youngster1Script:
+	gift_item EVENT_GOT_POTION_SAMPLE, item, POTION, .Youngster1OfferText, .Youngster1AfterText, 0
 
 .Youngster2Text:
 	text "See those ledges"

@@ -80,37 +80,38 @@ def cries(Y):
     return {lab: c for lab, impl in labels(sorted((Y / 'scripts').glob('*.asm'))).items() if (c := cry_split(impl)[1])}
 
 
-GIFT_OPS = {'text_asm', 'CheckEvent', 'jr', 'jp', 'ld', 'call', 'lb', 'SetEvent', 'text_far', 'text_end',
-            'sound_get_item_1', 'sound_get_key_item', 'bit', 'set', 'and'}
+GIFT_OPS = {'text_asm', 'CheckEvent', 'CheckAndSetEvent', 'jr', 'jp', 'ret', 'ld', 'call', 'lb', 'SetEvent',
+            'text_far', 'text_end', 'sound_get_item_1', 'sound_get_item_2', 'sound_get_key_item', 'bit', 'set', 'and'}
 Gift = namedtuple('Gift', 'event item offer after explain refused')
 
 
 def item_gift(impl):
     """Yellow's plain item gift NPC (offer, optional yes/no, GiveItem, after) as a Gift
     of far labels; event is None when a wStatusFlags1 bit (owning a rod) records it."""
-    code = [l for l in impl if not l.startswith('.')]
+    split = next((i for i, l in enumerate(impl) if l.endswith(':')), len(impl))  # local texts follow the code
+    body = impl[:split]
+    code = [l for l in body if not l.startswith('.')]
     if 'call GiveItem' not in code or {l.split()[0] for l in code} - GIFT_OPS:
         return None
     locs, cur = {}, None  # local text label -> its lines
-    for l in impl[impl.index('jp TextScriptEnd') + 1:]:
+    for l in impl[split:]:
         if l.endswith(':'):
             cur = locs.setdefault(l[:-1], [])
         else:
             cur.append(l)
-    body = impl[:impl.index('jp TextScriptEnd')]
     hl = [(i, l.split()[2]) for i, l in enumerate(body) if l.startswith('ld hl, .')]
     after_label = lambda lab: next(x for i, x in hl if i > body.index(lab))
-    ev = {l.split()[1].rstrip(',') for l in code if l.split()[0] in ('CheckEvent', 'SetEvent')}
+    ev = {l.split()[1].rstrip(',') for l in code if l.split()[0] in ('CheckEvent', 'CheckAndSetEvent', 'SetEvent')}
     item = [l.split()[2:] for l in code if l.startswith('lb bc, ')]
-    jump = next(i for i, l in enumerate(body) if re.match(r'j[rp] (nz|c), ', l))
-    if len(ev) > 1 or not (ev or any(l.startswith('bit BIT_GOT_') for l in code)) or item[1:] or item[0][1] != '1' \
+    jump = next((i for i, l in enumerate(body) if re.match(r'j[rp] (nz|c), ', l)), None)
+    got = [x for _, x in hl if any(t.startswith('sound_get_') for t in locs.get(x, []))]
+    if len(ev) > 1 or len(item) != 1 or jump is None or len(got) != 1 or not (ev or any(l.startswith('bit BIT_GOT_') for l in code)) or item[0][1] != '1' \
             or {x for _, x in hl} != set(locs) or any(l.startswith('ld hl, w') and l != 'ld hl, wStatusFlags1' for l in code):
         return None
     after = next((x for i, x in hl if i == jump - 1), None) or after_label('.' + body[jump].split('.')[-1])
     offer = [x for i, x in hl if i < body.index(next(l for l in body if l.startswith('lb bc')))][-1]
     refused = after_label('.refused') if '.refused' in body else None
-    got = next(x for _, x in hl if any(t.startswith('sound_get_') for t in locs[x]))
-    fars = [t.split()[1] for t in locs[got] if t.startswith('text_far')]
+    fars = [t.split()[1] for t in locs[got[0]] if t.startswith('text_far')]
     plain = (offer, after, *filter(None, [refused]))
     if not all(len(locs[x]) == 2 and locs[x][0].startswith('text_far ') and locs[x][1] == 'text_end' for x in plain):
         return None
@@ -118,12 +119,18 @@ def item_gift(impl):
     return Gift(ev.pop() if ev else None, item[0][0].rstrip(','), far(offer), far(after), fars[1] if fars[1:] else None, far(refused))
 
 
+def callee(impl, scripts):
+    """The body impl just farcalls (Yellow's *_2.asm texts), else impl."""
+    trivial = len(impl) == 3 and impl[0] == 'text_asm' and impl[1].split()[0] in ('farcall', 'callfar') and impl[2] == 'jp TextScriptEnd'
+    return scripts.get(impl[1].split()[1], []) if trivial else impl
+
+
 def far_label(impl, scripts):
     """The text_far label impl prints, through at most one trivial farcall; a trailing
     Pokémon cry is left to the caller (cry_split)."""
     impl = cry_split(impl)[0]
-    if len(impl) == 3 and impl[0] == 'text_asm' and impl[1].startswith('farcall ') and impl[2] == 'jp TextScriptEnd':
-        impl = scripts.get(impl[1].split()[1], [])
+    if (far := callee(impl, scripts)) is not impl:
+        impl = far
         if impl[:4] != ['ld hl, .text', 'call PrintText', 'ret', '.text']:
             return None
         impl = impl[4:]
@@ -164,7 +171,7 @@ def texts(Y, chars):
                 out[m[2]] = ('std', STD[m[1]])
             elif impl == ['script_pokecenter_nurse']:
                 out[m[2]] = ('nurse', None)
-            elif (g := item_gift(impl)):
+            elif (g := item_gift(callee(impl, scripts))):
                 out[m[2]] = ('gift', g)
             elif (pc := convert(far.get(far_label(impl, scripts), []), chars)):
                 out[m[2]] = ('text', pc, *filter(None, [cry_split(impl)[1]]))
