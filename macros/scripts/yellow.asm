@@ -165,11 +165,11 @@ MACRO gift_item
 	ENDC
 ENDM
 
-; Yellow's Jessie & James, from coord events in the map's scene 0 (scene 1 once
-; beaten): they appear, walk to the player, face them, battle, then leave.
+; Yellow's Jessie & James, from coord events until beaten (then scene \<10>):
+; they appear, walk to the player, face them, battle, then leave.
 MACRO jessie_james
 ;\1 Jessie, \2 James, \3 beaten event, \4 GRUNTM party, \5 Jessie steps down, \6 James steps down,
-;\7 Jessie facing, \8 James facing, \9 texts prefix (\9Text1-4: hail, taunt, beaten, leave)
+;\7 Jessie facing, \8 James facing, \9 texts prefix (\9Text1-4: hail, taunt, beaten, leave), \<10> done scene
 	playmusic MUSIC_JESSIE_JAMES_ENCOUNTER
 	appear \1
 	appear \2
@@ -195,7 +195,7 @@ MACRO jessie_james
 	special Special_FadeInQuickly
 	playmapmusic
 	setevent \3
-	setscene 1
+	setscene \<10>
 	end
 .jessie\@
 	REPT \5

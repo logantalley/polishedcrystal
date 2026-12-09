@@ -206,7 +206,7 @@ CI, so runtime checks are manual.
    M4m Pokémon Tower (hand-edited 6F/7F): on 6F, Cubone's mother blocks (10,16)
    as an unidentified ghost (PC's BATTLETYPE_GHOST; the Silph Scope reveals her)
    until beaten; fleeing steps you back, and balls fail on her as in Yellow. On 7F
-   the reusable `jessie_james` macro (coord events in scene 0, GRUNTM party 44,
+   the reusable `jessie_james` macro (coord events until its done scene, GRUNTM 44,
    PC's Jessie & James music) battles you, then Mr. Fuji thanks you, sets the
    rescue events and warps you home, where he gives the Poké Flute.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
