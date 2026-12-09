@@ -330,11 +330,10 @@ DayToTextScript:
 .SaturdayText:
 	db "Saturday@"
 
-; No Bug Contest in Kanto; ends a stray contest timer so it cannot refire.
+; No Bug Contest in Kanto: a stray timer just aborts the contest.
 BugContestResultsWarpScript:
 BugContestResultsScript:
-	clearflag ENGINE_BUG_CONTEST_TIMER
-	end
+	farsjump Script_AbortBugContest
 
 GymStatue0Script:
 	getcurlandmarkname STRING_BUFFER_3
