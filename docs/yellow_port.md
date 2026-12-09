@@ -110,8 +110,9 @@ CI, so runtime checks are manual.
    Pikachu in a pokepic vignette (Gen 1's auto-played Pikachu battle needs an
    Oak backpic and auto-input: M7); the player follows Oak to the lab; the
    rival snatches the Eevee ball; Oak gives Pikachu (no Light Ball, PC's
-   nickname prompt); rival battle `RIVAL0, 1` (Eevee L5, can lose). Not yet:
-   Pikachu leaving its ball (M5), rival starter tracking (M6), Oak's Parcel,
+   nickname prompt); rival battle `RIVAL0, 1` (Eevee L5, can lose; Blue's pic,
+   Gen 1 trainer DVs; a loss sets `EVENT_LOST_TO_RIVAL_IN_OAKS_LAB` for M6's
+   rival starter). Not yet: Pikachu leaving its ball (M5), Oak's Parcel,
    Pokédex and Poké Balls (part 2). Scene vars: `wMapSceneVars` keeps PC's
    used ones, then Yellow's (`w<Map>SceneID`), padded to the old size.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
