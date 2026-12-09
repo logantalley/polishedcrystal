@@ -194,13 +194,15 @@ CI, so runtime checks are manual.
    it in place (Yellow's is gone for good). In battle the flute is unusable (M6:
    wake sleeping Pokémon).
    M4l item gifts: `import_text.item_gift` recognises Yellow's plain
-   offer/GiveItem/after NPC, also behind a farcall (Mr. Fuji's flute, Old and
-   Super Rods, Coin Case, Route 1 Potion, TM/HM givers, Silph president) and
+   offer/GiveItem/after NPC, also behind a farcall (Mr. Fuji's flute, the three
+   rods, Coin Case, Route 1 Potion, TM/HM givers, Silph president) and
    `gift_item` replays it with PC's give commands, which print PC's own
    "received" and "Bag is full" texts. Viridian's TM42 fisher is hand-written the
    same way. Substitute TMs' texts still describe Yellow's move (Softboiled,
    Metronome, Selfdestruct, Dream Eater, Counter, …): M6. Gifts with extra logic
-   (Good Rod, Bill, S.S. Anne captain, Warden, Copycat, fossils, …) are later in M4.
+   (Bill, S.S. Anne captain, Warden, Copycat, fossils, …) are later in M4. Got
+   events are set only once given, so a full Bag can retry (Yellow's Route 1
+   Potion is lost).
    The Poké Flute is unobtainable until Mr. Fuji's Pokémon Tower rescue (M4m).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.

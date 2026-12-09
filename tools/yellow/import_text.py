@@ -85,38 +85,47 @@ GIFT_OPS = {'text_asm', 'CheckEvent', 'CheckAndSetEvent', 'jr', 'jp', 'ret', 'ld
 Gift = namedtuple('Gift', 'event item offer after explain refused')
 
 
-def item_gift(impl):
-    """Yellow's plain item gift NPC (offer, optional yes/no, GiveItem, after) as a Gift
-    of far labels; event is None when a wStatusFlags1 bit (owning a rod) records it."""
-    split = next((i for i, l in enumerate(impl) if l.endswith(':')), len(impl))  # local texts follow the code
-    body = impl[:split]
-    code = [l for l in body if not l.startswith('.')]
-    if 'call GiveItem' not in code or {l.split()[0] for l in code} - GIFT_OPS:
-        return None
-    locs, cur = {}, None  # local text label -> its lines
+def local_texts(impl):
+    """(code lines, local text label -> its lines): Yellow puts a script's texts after its code."""
+    split = next((i for i, l in enumerate(impl) if l.endswith(':')), len(impl))
+    locs, cur = {}, None
     for l in impl[split:]:
         if l.endswith(':'):
             cur = locs.setdefault(l[:-1], [])
         else:
             cur.append(l)
-    hl = [(i, l.split()[2]) for i, l in enumerate(body) if l.startswith('ld hl, .')]
-    after_label = lambda lab: next(x for i, x in hl if i > body.index(lab))
-    ev = {l.split()[1].rstrip(',') for l in code if l.split()[0] in ('CheckEvent', 'CheckAndSetEvent', 'SetEvent')}
-    item = [l.split()[2:] for l in code if l.startswith('lb bc, ')]
-    jump = next((i for i, l in enumerate(body) if re.match(r'j[rp] (nz|c), ', l)), None)
-    got = [x for _, x in hl if any(t.startswith('sound_get_') for t in locs.get(x, []))]
-    if len(ev) > 1 or len(item) != 1 or jump is None or len(got) != 1 or not (ev or any(l.startswith('bit BIT_GOT_') for l in code)) or item[0][1] != '1' \
-            or {x for _, x in hl} != set(locs) or any(l.startswith('ld hl, w') and l != 'ld hl, wStatusFlags1' for l in code):
+    return impl[:split], locs
+
+
+def item_gift(impl):
+    """Yellow's plain item gift NPC (offer, optional yes/no, GiveItem, after) as a Gift
+    of far labels, else None; event is None when a wStatusFlags1 bit (owning a rod) records it."""
+    body, locs = local_texts(impl)
+    code = [l for l in body if not l.startswith('.')]
+    ops = [l.split()[0] for l in code]
+    events = {l.split()[1].rstrip(',') for l in code if l.split()[0] in ('CheckEvent', 'CheckAndSetEvent', 'SetEvent')}
+    items = [l.split()[2:] for l in code if l.startswith('lb bc, ')]
+    if ('call GiveItem' not in code or set(ops) - GIFT_OPS or len(events) > 1 or len(items) != 1 or items[0][1] != '1'
+            or not (events or any(l.startswith('bit BIT_GOT_') for l in code))
+            or any(l.startswith('ld hl, w') and l != 'ld hl, wStatusFlags1' for l in code)):
         return None
-    after = next((x for i, x in hl if i == jump - 1), None) or after_label('.' + body[jump].split('.')[-1])
-    offer = [x for i, x in hl if i < body.index(next(l for l in body if l.startswith('lb bc')))][-1]
-    refused = after_label('.refused') if '.refused' in body else None
-    fars = [t.split()[1] for t in locs[got[0]] if t.startswith('text_far')]
-    plain = (offer, after, *filter(None, [refused]))
-    if not all(len(locs[x]) == 2 and locs[x][0].startswith('text_far ') and locs[x][1] == 'text_end' for x in plain):
+    shown = [(i, l.split()[2]) for i, l in enumerate(body) if l.startswith('ld hl, .')]
+    if any(x not in locs for _, x in shown):
+        return None
+    after_label = lambda lab: next((x for i, x in shown if lab in body and i > body.index(lab)), None)
+    jump = next((i for i, l in enumerate(body) if re.match(r'j[rp] (nz|c), \.', l)), None)
+    give = next(i for i, l in enumerate(body) if l.startswith('lb bc, '))
+    got = [x for _, x in shown if any(t.startswith('sound_get_') for t in locs[x])]
+    offer = ([x for i, x in shown if i < give] or [None])[-1]
+    after = jump is not None and (dict(shown).get(jump - 1) or after_label('.' + body[jump].split('.')[-1]))
+    refused = after_label('.refused')
+    plain = [x for x in (offer, after, refused) if x]
+    if len(got) != 1 or not (offer and after) or ('.refused' in body) != bool(refused) or not all(
+            len(locs[x]) == 2 and locs[x][0].startswith('text_far ') and locs[x][1] == 'text_end' for x in plain):
         return None
     far = lambda x: x and locs[x][0].split()[1]
-    return Gift(ev.pop() if ev else None, item[0][0].rstrip(','), far(offer), far(after), fars[1] if fars[1:] else None, far(refused))
+    explain = [t.split()[1] for t in locs[got[0]] if t.startswith('text_far')][1:2] or [None]
+    return Gift(events.pop() if events else None, items[0][0].rstrip(','), far(offer), far(after), explain[0], far(refused))
 
 
 def callee(impl, scripts):

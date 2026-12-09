@@ -11,8 +11,29 @@ INCLUDE "data/maps/yellow_warps/FuchsiaGoodRodHouse.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 5, 3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_FUCHSIAGOODRODHOUSE_FISHING_GURU
+	object_event 5, 3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .FishingGuruScript, -1 ; TEXT_FUCHSIAGOODRODHOUSE_FISHING_GURU
 
-.Todo:
-	text "TODO"
+.FishingGuruOfferText:
+	text "I'm the FISHING"
+	line "GURU's older"
+	cont "brother!"
+	para "I simply Looove"
+	line "fishing!"
+	para "Do you like to"
+	line "fish?"
 	done
+
+.FishingGuruAfterText:
+	text "Hello there,"
+	line "<PLAYER>!"
+	para "How are the fish"
+	line "biting?"
+	done
+
+.FishingGuruRefusedText:
+	text "Oh... That's so"
+	line "disappointing..."
+	done
+
+.FishingGuruScript:
+	gift_item 0, keyitem, GOOD_ROD, .FishingGuruOfferText, .FishingGuruAfterText, 0, .FishingGuruRefusedText
