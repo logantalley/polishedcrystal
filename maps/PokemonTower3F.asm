@@ -11,10 +11,59 @@ INCLUDE "data/maps/yellow_warps/PokemonTower3F.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 12, 3, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONTOWER3F_CHANNELER1, OPP_CHANNELER, 5
-	object_event 9, 8, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONTOWER3F_CHANNELER2, OPP_CHANNELER, 6
-	object_event 10, 13, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONTOWER3F_CHANNELER3, OPP_CHANNELER, 8
+	object_event 12, 3, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Channeler1Trainer, -1 ; TEXT_POKEMONTOWER3F_CHANNELER1, OPP_CHANNELER, 5
+	object_event 9, 8, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Channeler2Trainer, -1 ; TEXT_POKEMONTOWER3F_CHANNELER2, OPP_CHANNELER, 6
+	object_event 10, 13, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Channeler3Trainer, -1 ; TEXT_POKEMONTOWER3F_CHANNELER3, OPP_CHANNELER, 8
 	object_event 12, 1, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_TOWER_3F_ITEM ; TEXT_POKEMONTOWER3F_ESCAPE_ROPE, ESCAPE_ROPE
+
+.Channeler1SeenText:
+	text "Urrg...Awaa..."
+	line "Huhu...graa.."
+	done
+
+.Channeler1BeatenText:
+	text "Hwa!"
+	line "I'm saved!"
+	done
+
+.Channeler1Trainer:
+	generictrainer MEDIUM, 5, EVENT_BEAT_POKEMONTOWER_3_TRAINER_0, .Channeler1SeenText, .Channeler1BeatenText
+	text "The GHOSTs can be"
+	line "identified by the"
+	cont "SILPH SCOPE."
+	done
+
+.Channeler2SeenText:
+	text "Kekeke...."
+	line "Kwaaah!"
+	done
+
+.Channeler2BeatenText:
+	text "Hmm?"
+	line "What am I doing?"
+	done
+
+.Channeler2Trainer:
+	generictrainer MEDIUM, 6, EVENT_BEAT_POKEMONTOWER_3_TRAINER_1, .Channeler2SeenText, .Channeler2BeatenText
+	text "Sorry! I was"
+	line "possessed!"
+	done
+
+.Channeler3SeenText:
+	text "Be gone!"
+	line "Evil spirit!"
+	done
+
+.Channeler3BeatenText:
+	text "Whew!"
+	line "The spirit left!"
+	done
+
+.Channeler3Trainer:
+	generictrainer MEDIUM, 8, EVENT_BEAT_POKEMONTOWER_3_TRAINER_2, .Channeler3SeenText, .Channeler3BeatenText
+	text "My friends were"
+	line "possessed too!"
+	done
 
 .Todo:
 	text "TODO"

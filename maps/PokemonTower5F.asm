@@ -12,10 +12,10 @@ INCLUDE "data/maps/yellow_warps/PokemonTower5F.asm"
 
 	def_object_events
 	object_event 12, 8, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Channeler1Text, -1 ; TEXT_POKEMONTOWER5F_CHANNELER1
-	object_event 17, 7, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONTOWER5F_CHANNELER2, OPP_CHANNELER, 14
-	object_event 14, 3, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONTOWER5F_CHANNELER3, OPP_CHANNELER, 16
-	object_event 6, 10, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONTOWER5F_CHANNELER4, OPP_CHANNELER, 17
-	object_event 9, 16, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONTOWER5F_CHANNELER5, OPP_CHANNELER, 18
+	object_event 17, 7, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Channeler2Trainer, -1 ; TEXT_POKEMONTOWER5F_CHANNELER2, OPP_CHANNELER, 14
+	object_event 14, 3, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Channeler3Trainer, -1 ; TEXT_POKEMONTOWER5F_CHANNELER3, OPP_CHANNELER, 16
+	object_event 6, 10, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Channeler4Trainer, -1 ; TEXT_POKEMONTOWER5F_CHANNELER4, OPP_CHANNELER, 17
+	object_event 9, 16, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Channeler5Trainer, -1 ; TEXT_POKEMONTOWER5F_CHANNELER5, OPP_CHANNELER, 18
 	object_event 6, 14, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_TOWER_5F_ITEM ; TEXT_POKEMONTOWER5F_NUGGET, NUGGET
 
 .Channeler1Text:
@@ -23,6 +23,66 @@ INCLUDE "data/maps/yellow_warps/PokemonTower5F.asm"
 	line "sealed this space"
 	cont "with white magic!"
 	para "You can rest here!"
+	done
+
+.Channeler2SeenText:
+	text "Give...me..."
+	line "your...soul..."
+	done
+
+.Channeler2BeatenText:
+	text "Gasp!"
+	done
+
+.Channeler2Trainer:
+	generictrainer MEDIUM, 14, EVENT_BEAT_POKEMONTOWER_5_TRAINER_0, .Channeler2SeenText, .Channeler2BeatenText
+	text "I was under"
+	line "possession!"
+	done
+
+.Channeler3SeenText:
+	text "You...shall..."
+	line "join...us..."
+	done
+
+.Channeler3BeatenText:
+	text "What"
+	line "a nightmare!"
+	done
+
+.Channeler3Trainer:
+	generictrainer MEDIUM, 16, EVENT_BEAT_POKEMONTOWER_5_TRAINER_1, .Channeler3SeenText, .Channeler3BeatenText
+	text "I was possessed!"
+	done
+
+.Channeler4SeenText:
+	text "Zombies!"
+	done
+
+.Channeler4BeatenText:
+	text "Ha?"
+	done
+
+.Channeler4Trainer:
+	generictrainer MEDIUM, 17, EVENT_BEAT_POKEMONTOWER_5_TRAINER_2, .Channeler4SeenText, .Channeler4BeatenText
+	text "I regained my"
+	line "senses!"
+	done
+
+.Channeler5SeenText:
+	text "Urgah..."
+	line "Urff...."
+	done
+
+.Channeler5BeatenText:
+	text "Whoo!"
+	done
+
+.Channeler5Trainer:
+	generictrainer MEDIUM, 18, EVENT_BEAT_POKEMONTOWER_5_TRAINER_3, .Channeler5SeenText, .Channeler5BeatenText
+	text "I fell to evil"
+	line "spirits despite"
+	cont "my training!"
 	done
 
 .Todo:

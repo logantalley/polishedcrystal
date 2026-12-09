@@ -12,9 +12,31 @@ INCLUDE "data/maps/yellow_warps/PewterGym.asm"
 
 	def_object_events
 	object_event 4, 1, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_PEWTERGYM_BROCK, OPP_BROCK, 1
-	object_event 3, 6, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_PEWTERGYM_COOLTRAINER_M, OPP_JR_TRAINER_M, 1
+	object_event 3, 6, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 5, .CooltrainerMTrainer, -1 ; TEXT_PEWTERGYM_COOLTRAINER_M, OPP_JR_TRAINER_M, 1
 	object_event 7, 10, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_PEWTERGYM_GYM_GUIDE
 
 .Todo:
 	text "TODO"
+	done
+
+.CooltrainerMSeenText:
+	text "Stop right there,"
+	line "kid!"
+	para "You're still light"
+	line "years from facing"
+	cont "BROCK!"
+	done
+
+.CooltrainerMBeatenText:
+	text "Darn!"
+	para "Light years isn't"
+	line "time! It measures"
+	cont "distance!"
+	done
+
+.CooltrainerMTrainer:
+	generictrainer CAMPER, 1, EVENT_BEAT_PEWTER_GYM_TRAINER_0, .CooltrainerMSeenText, .CooltrainerMBeatenText
+	text "You're pretty hot,"
+	line "but not as hot"
+	cont "as BROCK!"
 	done

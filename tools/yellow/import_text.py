@@ -73,6 +73,13 @@ def far_label(impl, scripts):
     return None
 
 
+def wrapped(Y, chars):
+    """label -> PC text lines, for every script label that just prints a text_far."""
+    scripts = labels(sorted((Y / 'scripts').glob('*.asm')))
+    far = labels(sorted((Y / 'text').glob('*.asm')))
+    return {lab: pc for lab, impl in scripts.items() if (pc := convert(far.get(far_label(impl, scripts), []), chars))}
+
+
 def texts(Y, chars):
     """TEXT_ID -> (kind, body) for every map's text pointers."""
     scripts = labels(sorted((Y / 'scripts').glob('*.asm')))

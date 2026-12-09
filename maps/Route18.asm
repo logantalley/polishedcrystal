@@ -13,12 +13,58 @@ INCLUDE "data/maps/yellow_warps/Route18.asm"
 	bg_event 33,  5, BGEVENT_JUMPTEXT, .CyclingRoadSignText ; TEXT_ROUTE18_CYCLING_ROAD_SIGN
 
 	def_object_events
-	object_event 36, 11, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE18_COOLTRAINER_M1, OPP_BIRD_KEEPER, 8
-	object_event 40, 15, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE18_COOLTRAINER_M2, OPP_BIRD_KEEPER, 9
-	object_event 42, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE18_COOLTRAINER_M3, OPP_BIRD_KEEPER, 10
+	object_event 36, 11, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerM1Trainer, -1 ; TEXT_ROUTE18_COOLTRAINER_M1, OPP_BIRD_KEEPER, 8
+	object_event 40, 15, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerM2Trainer, -1 ; TEXT_ROUTE18_COOLTRAINER_M2, OPP_BIRD_KEEPER, 9
+	object_event 42, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerM3Trainer, -1 ; TEXT_ROUTE18_COOLTRAINER_M3, OPP_BIRD_KEEPER, 10
 
-.Todo:
-	text "TODO"
+.CooltrainerM1SeenText:
+	text "I always check"
+	line "every grassy area"
+	cont "for new POKéMON."
+	done
+
+.CooltrainerM1BeatenText:
+	text "Tch!"
+	done
+
+.CooltrainerM1Trainer:
+	generictrainer BIRD_KEEPER, 8, EVENT_BEAT_ROUTE_18_TRAINER_0, .CooltrainerM1SeenText, .CooltrainerM1BeatenText
+	text "I wish I had a"
+	line "BIKE!"
+	done
+
+.CooltrainerM2SeenText:
+	text "Kurukkoo!"
+	line "How do you like"
+	cont "my bird call?"
+	done
+
+.CooltrainerM2BeatenText:
+	text "I"
+	line "had to bug you!"
+	done
+
+.CooltrainerM2Trainer:
+	generictrainer BIRD_KEEPER, 9, EVENT_BEAT_ROUTE_18_TRAINER_1, .CooltrainerM2SeenText, .CooltrainerM2BeatenText
+	text "I also collect sea"
+	line "POKéMON on"
+	cont "weekends!"
+	done
+
+.CooltrainerM3SeenText:
+	text "This is my turf!"
+	line "Get out of here!"
+	done
+
+.CooltrainerM3BeatenText:
+	text "Darn!"
+	done
+
+.CooltrainerM3Trainer:
+	generictrainer BIRD_KEEPER, 10, EVENT_BEAT_ROUTE_18_TRAINER_2, .CooltrainerM3SeenText, .CooltrainerM3BeatenText
+	text "This is my fave"
+	line "POKéMON hunting"
+	cont "area!"
 	done
 
 .SignText:

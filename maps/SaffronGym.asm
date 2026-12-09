@@ -12,15 +12,154 @@ INCLUDE "data/maps/yellow_warps/SaffronGym.asm"
 
 	def_object_events
 	object_event 9, 8, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SAFFRONGYM_SABRINA, OPP_SABRINA, 1
-	object_event 10, 1, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SAFFRONGYM_CHANNELER1, OPP_CHANNELER, 22
-	object_event 17, 1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SAFFRONGYM_YOUNGSTER1, OPP_PSYCHIC_TR, 1
-	object_event 3, 7, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SAFFRONGYM_CHANNELER2, OPP_CHANNELER, 23
-	object_event 17, 7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SAFFRONGYM_YOUNGSTER2, OPP_PSYCHIC_TR, 2
-	object_event 3, 13, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SAFFRONGYM_CHANNELER3, OPP_CHANNELER, 24
-	object_event 17, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SAFFRONGYM_YOUNGSTER3, OPP_PSYCHIC_TR, 3
-	object_event 3, 1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SAFFRONGYM_YOUNGSTER4, OPP_PSYCHIC_TR, 4
+	object_event 10, 1, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Channeler1Trainer, -1 ; TEXT_SAFFRONGYM_CHANNELER1, OPP_CHANNELER, 22
+	object_event 17, 1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster1Trainer, -1 ; TEXT_SAFFRONGYM_YOUNGSTER1, OPP_PSYCHIC_TR, 1
+	object_event 3, 7, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Channeler2Trainer, -1 ; TEXT_SAFFRONGYM_CHANNELER2, OPP_CHANNELER, 23
+	object_event 17, 7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster2Trainer, -1 ; TEXT_SAFFRONGYM_YOUNGSTER2, OPP_PSYCHIC_TR, 2
+	object_event 3, 13, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Channeler3Trainer, -1 ; TEXT_SAFFRONGYM_CHANNELER3, OPP_CHANNELER, 24
+	object_event 17, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster3Trainer, -1 ; TEXT_SAFFRONGYM_YOUNGSTER3, OPP_PSYCHIC_TR, 3
+	object_event 3, 1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster4Trainer, -1 ; TEXT_SAFFRONGYM_YOUNGSTER4, OPP_PSYCHIC_TR, 4
 	object_event 10, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SAFFRONGYM_GYM_GUIDE
 
 .Todo:
 	text "TODO"
+	done
+
+.Channeler1SeenText:
+	text "SABRINA is younger"
+	line "than I, but I"
+	cont "respect her!"
+	done
+
+.Channeler1BeatenText:
+	text "Not"
+	line "good enough!"
+	done
+
+.Channeler1Trainer:
+	generictrainer MEDIUM, 22, EVENT_BEAT_SAFFRON_GYM_TRAINER_0, .Channeler1SeenText, .Channeler1BeatenText
+	text "In a battle of"
+	line "equals, the one"
+	cont "with the stronger"
+	cont "will wins!"
+	para "If you wish"
+	line "to beat SABRINA,"
+	cont "focus on winning!"
+	done
+
+.Youngster1SeenText:
+	text "Does our unseen"
+	line "power scare you?"
+	done
+
+.Youngster1BeatenText:
+	text "I never"
+	line "foresaw this!"
+	done
+
+.Youngster1Trainer:
+	generictrainer PSYCHIC_T, 1, EVENT_BEAT_SAFFRON_GYM_TRAINER_1, .Youngster1SeenText, .Youngster1BeatenText
+	text "Psychic POKéMON"
+	line "fear only bugs!"
+	done
+
+.Channeler2SeenText:
+	text "POKéMON take on"
+	line "the appearance of"
+	cont "their trainers."
+	para "Your POKéMON must"
+	line "be tough, then!"
+	done
+
+.Channeler2BeatenText:
+	text "I knew"
+	line "it!"
+	done
+
+.Channeler2Trainer:
+	generictrainer MEDIUM, 23, EVENT_BEAT_SAFFRON_GYM_TRAINER_2, .Channeler2SeenText, .Channeler2BeatenText
+	text "I must teach"
+	line "better techniques"
+	cont "to my POKéMON!"
+	done
+
+.Youngster2SeenText:
+	text "You know that"
+	line "power alone isn't"
+	cont "enough!"
+	done
+
+.Youngster2BeatenText:
+	text "I don't"
+	line "believe this!"
+	done
+
+.Youngster2Trainer:
+	generictrainer PSYCHIC_T, 2, EVENT_BEAT_SAFFRON_GYM_TRAINER_3, .Youngster2SeenText, .Youngster2BeatenText
+	text "SABRINA just wiped"
+	line "out the KARATE"
+	cont "MASTER next door!"
+	done
+
+.Channeler3SeenText:
+	text "You and I, our"
+	line "POKéMON shall"
+	cont "fight!"
+	done
+
+.Channeler3BeatenText:
+	text "I lost"
+	line "after all!"
+	done
+
+.Channeler3Trainer:
+	generictrainer MEDIUM, 24, EVENT_BEAT_SAFFRON_GYM_TRAINER_4, .Channeler3SeenText, .Channeler3BeatenText
+	text "I knew that this"
+	line "was going to take"
+	cont "place."
+	done
+
+.Youngster3SeenText:
+	text "SABRINA is young,"
+	line "but she's also"
+	cont "our LEADER!"
+	para "You won't reach"
+	line "her easily!"
+	done
+
+.Youngster3BeatenText:
+	text "I lost"
+	line "my concentration!"
+	done
+
+.Youngster3Trainer:
+	generictrainer PSYCHIC_T, 3, EVENT_BEAT_SAFFRON_GYM_TRAINER_5, .Youngster3SeenText, .Youngster3BeatenText
+	text "There used to be"
+	line "2 POKéMON GYMs in"
+	cont "SAFFRON."
+	para "The FIGHTING DOJO"
+	line "next door lost"
+	cont "its GYM status"
+	cont "when we went and"
+	cont "creamed them!"
+	done
+
+.Youngster4SeenText:
+	text "SAFFRON POKéMON"
+	line "GYM is famous for"
+	cont "its psychics!"
+	para "You want to see"
+	line "SABRINA!"
+	cont "I can tell!"
+	done
+
+.Youngster4BeatenText:
+	text "Arrrgh!"
+	done
+
+.Youngster4Trainer:
+	generictrainer PSYCHIC_T, 4, EVENT_BEAT_SAFFRON_GYM_TRAINER_6, .Youngster4SeenText, .Youngster4BeatenText
+	text "That's right! I"
+	line "used telepathy to"
+	cont "read your mind!"
 	done

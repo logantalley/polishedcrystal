@@ -15,13 +15,32 @@ INCLUDE "data/maps/yellow_warps/Route4.asm"
 
 	def_object_events
 	object_event 9, 8, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .CooltrainerF1Text, -1 ; TEXT_ROUTE4_COOLTRAINER_F1
-	object_event 63, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE4_COOLTRAINER_F2, OPP_LASS, 4
+	object_event 63, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF2Trainer, -1 ; TEXT_ROUTE4_COOLTRAINER_F2, OPP_LASS, 4
 	object_event 57, 3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROUTE_4_ITEM ; TEXT_ROUTE4_TM_WHIRLWIND, TM_WHIRLWIND
 
 .CooltrainerF1Text:
 	text "Ouch! I tripped"
 	line "over a rocky"
 	cont "POKéMON, GEODUDE!"
+	done
+
+.CooltrainerF2SeenText:
+	text "I came to get my"
+	line "mushroom POKéMON!"
+	done
+
+.CooltrainerF2BeatenText:
+	text "Oh! My cute"
+	line "mushroom POKéMON!"
+	done
+
+.CooltrainerF2Trainer:
+	generictrainer LASS, 4, EVENT_BEAT_ROUTE_4_TRAINER_0, .CooltrainerF2SeenText, .CooltrainerF2BeatenText
+	text "There might not"
+	line "be any more"
+	cont "mushrooms here."
+	para "I think I got"
+	line "them all."
 	done
 
 .Todo:

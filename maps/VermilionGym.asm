@@ -12,11 +12,69 @@ INCLUDE "data/maps/yellow_warps/VermilionGym.asm"
 
 	def_object_events
 	object_event 5, 1, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VERMILIONGYM_LT_SURGE, OPP_LT_SURGE, 1
-	object_event 9, 6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VERMILIONGYM_GENTLEMAN, OPP_GENTLEMAN, 3
-	object_event 3, 8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VERMILIONGYM_SUPER_NERD, OPP_ROCKER, 1
-	object_event 0, 10, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VERMILIONGYM_SAILOR, OPP_SAILOR, 8
+	object_event 9, 6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .GentlemanTrainer, -1 ; TEXT_VERMILIONGYM_GENTLEMAN, OPP_GENTLEMAN, 3
+	object_event 3, 8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .SuperNerdTrainer, -1 ; TEXT_VERMILIONGYM_SUPER_NERD, OPP_ROCKER, 1
+	object_event 0, 10, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .SailorTrainer, -1 ; TEXT_VERMILIONGYM_SAILOR, OPP_SAILOR, 8
 	object_event 4, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VERMILIONGYM_GYM_GUIDE
 
 .Todo:
 	text "TODO"
+	done
+
+.GentlemanSeenText:
+	text "When I was in the"
+	line "Army, LT.SURGE"
+	cont "was my strict CO!"
+	done
+
+.GentlemanBeatenText:
+	text "Stop!"
+	line "You're very good!"
+	done
+
+.GentlemanTrainer:
+	generictrainer GENTLEMAN, 3, EVENT_BEAT_VERMILION_GYM_TRAINER_0, .GentlemanSeenText, .GentlemanBeatenText
+	text "The door won't"
+	line "open?"
+	para "LT.SURGE always"
+	line "was cautious!"
+	done
+
+.SuperNerdSeenText:
+	text "I'm a lightweight,"
+	line "but I'm good with"
+	cont "electricity!"
+	done
+
+.SuperNerdBeatenText:
+	text "Fried!"
+	done
+
+.SuperNerdTrainer:
+	generictrainer GUITARISTM, 1, EVENT_BEAT_VERMILION_GYM_TRAINER_1, .SuperNerdSeenText, .SuperNerdBeatenText
+	text "OK, I'll talk!"
+	para "LT.SURGE said he"
+	line "hid door switches"
+	cont "inside something!"
+	done
+
+.SailorSeenText:
+	text "This is no place"
+	line "for kids!"
+	done
+
+.SailorBeatenText:
+	text "Wow!"
+	line "Surprised me!"
+	done
+
+.SailorTrainer:
+	generictrainer SAILOR, 8, EVENT_BEAT_VERMILION_GYM_TRAINER_2, .SailorSeenText, .SailorBeatenText
+	text "LT.SURGE set up"
+	line "double locks!"
+	cont "Here's a hint!"
+	para "When you open the"
+	line "1st lock, the 2nd"
+	cont "lock is right"
+	cont "next to it!"
 	done

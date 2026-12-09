@@ -406,8 +406,13 @@ PlaceEnemysName::
 	and a
 	jr nz, PlaceCommandCharacter
 	rst PlaceString
-	ld h, b
-	ld l, c
+	push bc
+	farcall Battle_GetTrainerName
+	pop hl
+	ld de, wStringBuffer1
+	ld a, [de]
+	cp '@'
+	jr z, PlaceCommandCharacter ; unnamed (Yellow's trainers): class only
 	ld a, [wTextboxFlags]
 	bit NEWLINE_ENEMY_F, a
 	ld de, SpaceText
@@ -415,9 +420,8 @@ PlaceEnemysName::
 	ld de, ContChar
 .no_wordwrap
 	rst PlaceString
-	push bc
-	farcall Battle_GetTrainerName
-	pop hl
+	ld h, b
+	ld l, c
 	ld de, wStringBuffer1
 	; fallthrough
 

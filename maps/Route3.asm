@@ -13,14 +13,14 @@ INCLUDE "data/maps/yellow_warps/Route3.asm"
 
 	def_object_events
 	object_event 57, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .SuperNerdText, -1 ; TEXT_ROUTE3_SUPER_NERD
-	object_event 10, 6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE3_YOUNGSTER1, OPP_BUG_CATCHER, 4
-	object_event 14, 4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE3_YOUNGSTER2, OPP_YOUNGSTER, 1
-	object_event 16, 9, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE3_COOLTRAINER_F1, OPP_LASS, 1
-	object_event 19, 5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE3_YOUNGSTER3, OPP_BUG_CATCHER, 5
-	object_event 23, 4, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE3_COOLTRAINER_F2, OPP_LASS, 2
-	object_event 22, 9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE3_YOUNGSTER4, OPP_YOUNGSTER, 2
-	object_event 24, 6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE3_YOUNGSTER5, OPP_BUG_CATCHER, 6
-	object_event 33, 10, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE3_COOLTRAINER_F3, OPP_LASS, 3
+	object_event 10, 6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Youngster1Trainer, -1 ; TEXT_ROUTE3_YOUNGSTER1, OPP_BUG_CATCHER, 4
+	object_event 14, 4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster2Trainer, -1 ; TEXT_ROUTE3_YOUNGSTER2, OPP_YOUNGSTER, 1
+	object_event 16, 9, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerF1Trainer, -1 ; TEXT_ROUTE3_COOLTRAINER_F1, OPP_LASS, 1
+	object_event 19, 5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, .Youngster3Trainer, -1 ; TEXT_ROUTE3_YOUNGSTER3, OPP_BUG_CATCHER, 5
+	object_event 23, 4, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerF2Trainer, -1 ; TEXT_ROUTE3_COOLTRAINER_F2, OPP_LASS, 2
+	object_event 22, 9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster4Trainer, -1 ; TEXT_ROUTE3_YOUNGSTER4, OPP_YOUNGSTER, 2
+	object_event 24, 6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster5Trainer, -1 ; TEXT_ROUTE3_YOUNGSTER5, OPP_BUG_CATCHER, 6
+	object_event 33, 10, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerF3Trainer, -1 ; TEXT_ROUTE3_COOLTRAINER_F3, OPP_LASS, 3
 
 .SuperNerdText:
 	text "Whew... I better"
@@ -31,8 +31,143 @@ INCLUDE "data/maps/yellow_warps/Route3.asm"
 	cont "lot out of you!"
 	done
 
-.Todo:
-	text "TODO"
+.Youngster1SeenText:
+	text "Hey! I met you in"
+	line "VIRIDIAN FOREST!"
+	done
+
+.Youngster1BeatenText:
+	text "You"
+	line "beat me again!"
+	done
+
+.Youngster1Trainer:
+	generictrainer BUG_CATCHER, 4, EVENT_BEAT_ROUTE_3_TRAINER_0, .Youngster1SeenText, .Youngster1BeatenText
+	text "There are other"
+	line "kinds of POKéMON"
+	cont "than those found"
+	cont "in the forest!"
+	done
+
+.Youngster2SeenText:
+	text "Hi! I like shorts!"
+	line "They're comfy and"
+	cont "easy to wear!"
+	done
+
+.Youngster2BeatenText:
+	text "I don't"
+	line "believe it!"
+	done
+
+.Youngster2Trainer:
+	generictrainer YOUNGSTER, 1, EVENT_BEAT_ROUTE_3_TRAINER_1, .Youngster2SeenText, .Youngster2BeatenText
+	text "Are you storing"
+	line "your POKéMON on"
+	cont "PC? Each BOX can"
+	cont "hold 20 POKéMON!"
+	done
+
+.CooltrainerF1SeenText:
+	text "You looked at me,"
+	line "didn't you?"
+	done
+
+.CooltrainerF1BeatenText:
+	text "You're"
+	line "mean!"
+	done
+
+.CooltrainerF1Trainer:
+	generictrainer LASS, 1, EVENT_BEAT_ROUTE_3_TRAINER_2, .CooltrainerF1SeenText, .CooltrainerF1BeatenText
+	text "Quit staring if"
+	line "you don't want to"
+	cont "fight!"
+	done
+
+.Youngster3SeenText:
+	text "Are you a trainer?"
+	line "Let's fight!"
+	done
+
+.Youngster3BeatenText:
+	text "If I"
+	line "had new POKéMON,"
+	cont "I would've won!"
+	done
+
+.Youngster3Trainer:
+	generictrainer BUG_CATCHER, 5, EVENT_BEAT_ROUTE_3_TRAINER_3, .Youngster3SeenText, .Youngster3BeatenText
+	text "If a POKéMON BOX"
+	line "on the PC gets"
+	cont "full, just switch"
+	cont "to another BOX!"
+	done
+
+.CooltrainerF2SeenText:
+	text "That look you"
+	line "gave me, it's so"
+	cont "intriguing!"
+	done
+
+.CooltrainerF2BeatenText:
+	text "Be nice!"
+	done
+
+.CooltrainerF2Trainer:
+	generictrainer LASS, 2, EVENT_BEAT_ROUTE_3_TRAINER_4, .CooltrainerF2SeenText, .CooltrainerF2BeatenText
+	text "Avoid fights by"
+	line "not letting"
+	cont "people see you!"
+	done
+
+.Youngster4SeenText:
+	text "Hey! You're not"
+	line "wearing shorts!"
+	done
+
+.Youngster4BeatenText:
+	text "Lost!"
+	line "Lost! Lost!"
+	done
+
+.Youngster4Trainer:
+	generictrainer YOUNGSTER, 2, EVENT_BEAT_ROUTE_3_TRAINER_5, .Youngster4SeenText, .Youngster4BeatenText
+	text "I always wear"
+	line "shorts, even in"
+	cont "winter!"
+	done
+
+.Youngster5SeenText:
+	text "You can fight my"
+	line "new POKéMON!"
+	done
+
+.Youngster5BeatenText:
+	text "Done"
+	line "like dinner!"
+	done
+
+.Youngster5Trainer:
+	generictrainer BUG_CATCHER, 6, EVENT_BEAT_ROUTE_3_TRAINER_6, .Youngster5SeenText, .Youngster5BeatenText
+	text "Trained POKéMON"
+	line "are stronger than"
+	cont "the wild ones!"
+	done
+
+.CooltrainerF3SeenText:
+	text "Eek! Did you"
+	line "touch me?"
+	done
+
+.CooltrainerF3BeatenText:
+	text "That's it?"
+	done
+
+.CooltrainerF3Trainer:
+	generictrainer LASS, 3, EVENT_BEAT_ROUTE_3_TRAINER_7, .CooltrainerF3SeenText, .CooltrainerF3BeatenText
+	text "ROUTE 4 is at the"
+	line "foot of MT.MOON."
 	done
 
 .SignText:

@@ -11,11 +11,30 @@ INCLUDE "data/maps/yellow_warps/RocketHideoutB2F.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 20, 12, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROCKETHIDEOUTB2F_ROCKET, OPP_ROCKET, 13
+	object_event 20, 12, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .RocketTrainer, -1 ; TEXT_ROCKETHIDEOUTB2F_ROCKET, OPP_ROCKET, 13
 	object_event 1, 11, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROCKET_HIDEOUT_B2F_ITEM_1 ; TEXT_ROCKETHIDEOUTB2F_MOON_STONE, MOON_STONE
 	object_event 16, 8, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROCKET_HIDEOUT_B2F_ITEM_2 ; TEXT_ROCKETHIDEOUTB2F_NUGGET, NUGGET
 	object_event 6, 12, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROCKET_HIDEOUT_B2F_ITEM_3 ; TEXT_ROCKETHIDEOUTB2F_TM_HORN_DRILL, TM_HORN_DRILL
 	object_event 3, 21, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROCKET_HIDEOUT_B2F_ITEM_4 ; TEXT_ROCKETHIDEOUTB2F_SUPER_POTION, SUPER_POTION
+
+.RocketSeenText:
+	text "BOSS said you can"
+	line "see GHOSTs with"
+	cont "the SILPH SCOPE!"
+	done
+
+.RocketBeatenText:
+	text "I"
+	line "surrender!"
+	done
+
+.RocketTrainer:
+	generictrainer GRUNTM, 13, EVENT_BEAT_ROCKET_HIDEOUT_2_TRAINER_0, .RocketSeenText, .RocketBeatenText
+	text "The TEAM ROCKET"
+	line "HQ has 4 basement"
+	cont "floors. Can you"
+	cont "reach the BOSS?"
+	done
 
 .Todo:
 	text "TODO"

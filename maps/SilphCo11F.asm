@@ -15,7 +15,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo11F.asm"
 	object_event 10, 5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BeautyText, -1 ; TEXT_SILPHCO11F_BEAUTY
 	object_event 6, 9, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_11F_1 ; TEXT_SILPHCO11F_GIOVANNI, OPP_GIOVANNI, 2
 	object_event 2, 8, SPRITE_JAMES, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_11F_JAMES ; TEXT_SILPHCO11F_JAMES
-	object_event 15, 9, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_11F_2 ; TEXT_SILPHCO11F_ROCKET, OPP_ROCKET, 40
+	object_event 15, 9, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .RocketTrainer, EVENT_HIDE_SILPH_CO_11F_2 ; TEXT_SILPHCO11F_ROCKET, OPP_ROCKET, 40
 	object_event 3, 8, SPRITE_JESSIE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_11F_JESSIE ; TEXT_SILPHCO11F_JESSIE
 
 .Todo:
@@ -28,4 +28,22 @@ INCLUDE "data/maps/yellow_warps/SilphCo11F.asm"
 	cont "all of us!"
 	para "We admire your"
 	line "courage."
+	done
+
+.RocketSeenText:
+	text "Halt! Do you have"
+	line "an appointment"
+	cont "with my BOSS?"
+	done
+
+.RocketBeatenText:
+	text "Gaah!"
+	line "Demolished!"
+	done
+
+.RocketTrainer:
+	generictrainer GRUNTM, 40, EVENT_BEAT_SILPH_CO_11F_TRAINER_0, .RocketSeenText, .RocketBeatenText
+	text "Watch your step,"
+	line "my BOSS likes his"
+	cont "POKéMON tough!"
 	done

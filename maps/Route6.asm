@@ -12,15 +12,116 @@ INCLUDE "data/maps/yellow_warps/Route6.asm"
 	bg_event 19, 15, BGEVENT_JUMPTEXT, .UndergroundPathSignText ; TEXT_ROUTE6_UNDERGROUND_PATH_SIGN
 
 	def_object_events
-	object_event 10, 21, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE6_COOLTRAINER_M1, OPP_JR_TRAINER_M, 10
-	object_event 11, 21, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE6_COOLTRAINER_F1, OPP_JR_TRAINER_F, 25
-	object_event 0, 15, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE6_YOUNGSTER1, OPP_BUG_CATCHER, 10
-	object_event 11, 31, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE6_COOLTRAINER_M2, OPP_JR_TRAINER_M, 5
-	object_event 11, 30, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE6_COOLTRAINER_F2, OPP_JR_TRAINER_F, 3
-	object_event 19, 26, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE6_YOUNGSTER2, OPP_BUG_CATCHER, 11
+	object_event 10, 21, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, .CooltrainerM1Trainer, -1 ; TEXT_ROUTE6_COOLTRAINER_M1, OPP_JR_TRAINER_M, 10
+	object_event 11, 21, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, .CooltrainerF1Trainer, -1 ; TEXT_ROUTE6_COOLTRAINER_F1, OPP_JR_TRAINER_F, 25
+	object_event 0, 15, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Youngster1Trainer, -1 ; TEXT_ROUTE6_YOUNGSTER1, OPP_BUG_CATCHER, 10
+	object_event 11, 31, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerM2Trainer, -1 ; TEXT_ROUTE6_COOLTRAINER_M2, OPP_JR_TRAINER_M, 5
+	object_event 11, 30, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF2Trainer, -1 ; TEXT_ROUTE6_COOLTRAINER_F2, OPP_JR_TRAINER_F, 3
+	object_event 19, 26, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster2Trainer, -1 ; TEXT_ROUTE6_YOUNGSTER2, OPP_BUG_CATCHER, 11
 
-.Todo:
-	text "TODO"
+.CooltrainerM1SeenText:
+	text "I'm doing this"
+	line "out of love."
+	cont "Leave me alone!"
+	done
+
+.CooltrainerM1BeatenText:
+	text "No,"
+	line "this can't be..."
+	done
+
+.CooltrainerM1Trainer:
+	generictrainer CAMPER, 10, EVENT_BEAT_ROUTE_6_TRAINER_0, .CooltrainerM1SeenText, .CooltrainerM1BeatenText
+	text "My love will leave"
+	line "me in disgust."
+	done
+
+.CooltrainerF1SeenText:
+	text "I'm training for"
+	line "my love. Don't"
+	cont "bother me!"
+	done
+
+.CooltrainerF1BeatenText:
+	text "My"
+	line "textbook never..."
+	done
+
+.CooltrainerF1Trainer:
+	generictrainer PICNICKER, 25, EVENT_BEAT_ROUTE_6_TRAINER_1, .CooltrainerF1SeenText, .CooltrainerF1BeatenText
+	text "Now I understand,"
+	line "POKéMON isn't"
+	cont "about calculated"
+	cont "numbers."
+	done
+
+.Youngster1SeenText:
+	text "There aren't many"
+	line "bugs out here."
+	done
+
+.Youngster1BeatenText:
+	text "No!"
+	line "You're kidding!"
+	done
+
+.Youngster1Trainer:
+	generictrainer BUG_CATCHER, 10, EVENT_BEAT_ROUTE_6_TRAINER_2, .Youngster1SeenText, .Youngster1BeatenText
+	text "I like bugs, so"
+	line "I'm going back to"
+	cont "VIRIDIAN FOREST."
+	done
+
+.CooltrainerM2SeenText:
+	text "Huh? You want"
+	line "to talk to me?"
+	done
+
+.CooltrainerM2BeatenText:
+	text "I"
+	line "didn't start it!"
+	done
+
+.CooltrainerM2Trainer:
+	generictrainer CAMPER, 5, EVENT_BEAT_ROUTE_6_TRAINER_3, .CooltrainerM2SeenText, .CooltrainerM2BeatenText
+	text "I should carry"
+	line "more POKéMON with"
+	cont "me for safety."
+	done
+
+.CooltrainerF2SeenText:
+	text "Me? Well, OK."
+	line "I'll play!"
+	done
+
+.CooltrainerF2BeatenText:
+	text "Just"
+	line "didn't work!"
+	done
+
+.CooltrainerF2Trainer:
+	generictrainer PICNICKER, 3, EVENT_BEAT_ROUTE_6_TRAINER_4, .CooltrainerF2SeenText, .CooltrainerF2BeatenText
+	text "I want to get"
+	line "stronger! What's"
+	cont "your secret?"
+	done
+
+.Youngster2SeenText:
+	text "I've never seen"
+	line "you around!"
+	cont "Are you good?"
+	done
+
+.Youngster2BeatenText:
+	text "You"
+	line "are too good!"
+	done
+
+.Youngster2Trainer:
+	generictrainer BUG_CATCHER, 11, EVENT_BEAT_ROUTE_6_TRAINER_5, .Youngster2SeenText, .Youngster2BeatenText
+	text "Are my POKéMON"
+	line "weak? Or, am I"
+	cont "just bad?"
 	done
 
 .UndergroundPathSignText:

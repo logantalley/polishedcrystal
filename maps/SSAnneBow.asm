@@ -14,8 +14,8 @@ INCLUDE "data/maps/yellow_warps/SSAnneBow.asm"
 	object_event 5, 2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .SuperNerdText, -1 ; TEXT_SSANNEBOW_SUPER_NERD
 	object_event 4, 9, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Sailor1Text, -1 ; TEXT_SSANNEBOW_SAILOR1
 	object_event 7, 11, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .CooltrainerMText, -1 ; TEXT_SSANNEBOW_COOLTRAINER_M
-	object_event 4, 4, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNEBOW_SAILOR2, OPP_SAILOR, 1
-	object_event 10, 8, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNEBOW_SAILOR3, OPP_SAILOR, 2
+	object_event 4, 4, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Sailor2Trainer, -1 ; TEXT_SSANNEBOW_SAILOR2, OPP_SAILOR, 1
+	object_event 10, 8, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Sailor3Trainer, -1 ; TEXT_SSANNEBOW_SAILOR3, OPP_SAILOR, 2
 
 .SuperNerdText:
 	text "The party's over."
@@ -34,6 +34,38 @@ INCLUDE "data/maps/yellow_warps/SSAnneBow.asm"
 	line "get some air."
 	done
 
-.Todo:
-	text "TODO"
+.Sailor2SeenText:
+	text "Hey matey!"
+	para "Let's do a little"
+	line "jig!"
+	done
+
+.Sailor2BeatenText:
+	text "You're"
+	line "impressive!"
+	done
+
+.Sailor2Trainer:
+	generictrainer SAILOR, 1, EVENT_BEAT_SS_ANNE_5_TRAINER_0, .Sailor2SeenText, .Sailor2BeatenText
+	text "How many kinds of"
+	line "POKéMON do you"
+	cont "think there are?"
+	done
+
+.Sailor3SeenText:
+	text "Ahoy there!"
+	line "Are you seasick?"
+	done
+
+.Sailor3BeatenText:
+	text "I was"
+	line "just careless!"
+	done
+
+.Sailor3Trainer:
+	generictrainer SAILOR, 2, EVENT_BEAT_SS_ANNE_5_TRAINER_1, .Sailor3SeenText, .Sailor3BeatenText
+	text "My Pa said there"
+	line "are 100 kinds of"
+	cont "POKéMON. I think"
+	cont "there are more."
 	done

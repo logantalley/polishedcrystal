@@ -11,12 +11,47 @@ INCLUDE "data/maps/yellow_warps/SilphCo10F.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 1, 9, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_10F_1 ; TEXT_SILPHCO10F_ROCKET, OPP_ROCKET, 39
-	object_event 10, 2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_10F_2 ; TEXT_SILPHCO10F_SCIENTIST, OPP_SCIENTIST, 11
+	object_event 1, 9, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .RocketTrainer, EVENT_HIDE_SILPH_CO_10F_1 ; TEXT_SILPHCO10F_ROCKET, OPP_ROCKET, 39
+	object_event 10, 2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .ScientistTrainer, EVENT_HIDE_SILPH_CO_10F_2 ; TEXT_SILPHCO10F_SCIENTIST, OPP_SCIENTIST, 11
 	object_event 9, 15, SPRITE_LADY, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_10F_3 ; TEXT_SILPHCO10F_SILPH_WORKER_F
 	object_event 2, 12, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_10F_ITEM_1 ; TEXT_SILPHCO10F_TM_EARTHQUAKE, TM_EARTHQUAKE
 	object_event 4, 14, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_10F_ITEM_2 ; TEXT_SILPHCO10F_RARE_CANDY, RARE_CANDY
 	object_event 5, 11, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_10F_ITEM_3 ; TEXT_SILPHCO10F_CARBOS, CARBOS
+
+.RocketSeenText:
+	text "Welcome to the"
+	line "10F! So good of"
+	cont "you to join me!"
+	done
+
+.RocketBeatenText:
+	text "I'm"
+	line "stunned!"
+	done
+
+.RocketTrainer:
+	generictrainer GRUNTM, 39, EVENT_BEAT_SILPH_CO_10F_TRAINER_0, .RocketSeenText, .RocketBeatenText
+	text "Nice try, but the"
+	line "boardroom is up"
+	cont "one more floor!"
+	done
+
+.ScientistSeenText:
+	text "Enough of your"
+	line "silly games!"
+	done
+
+.ScientistBeatenText:
+	text "No"
+	line "continues left!"
+	done
+
+.ScientistTrainer:
+	generictrainer SCIENTIST, 11, EVENT_BEAT_SILPH_CO_10F_TRAINER_1, .ScientistSeenText, .ScientistBeatenText
+	text "Are you satisfied"
+	line "with beating me?"
+	cont "Then go on home!"
+	done
 
 .Todo:
 	text "TODO"

@@ -11,9 +11,26 @@ INCLUDE "data/maps/yellow_warps/PokemonMansion1F.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 17, 17, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONMANSION1F_SCIENTIST, OPP_SCIENTIST, 4
+	object_event 17, 17, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .ScientistTrainer, -1 ; TEXT_POKEMONMANSION1F_SCIENTIST, OPP_SCIENTIST, 4
 	object_event 14, 3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_MANSION_1F_ITEM_1 ; TEXT_POKEMONMANSION1F_ESCAPE_ROPE, ESCAPE_ROPE
 	object_event 18, 21, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_MANSION_1F_ITEM_2 ; TEXT_POKEMONMANSION1F_CARBOS, CARBOS
+
+.ScientistSeenText:
+	text "Who are you? There"
+	line "shouldn't be"
+	cont "anyone here."
+	done
+
+.ScientistBeatenText:
+	text "Ouch!"
+	done
+
+.ScientistTrainer:
+	generictrainer SCIENTIST, 4, EVENT_BEAT_MANSION_1_TRAINER_0, .ScientistSeenText, .ScientistBeatenText
+	text "A key? I don't"
+	line "know what you're"
+	cont "talking about."
+	done
 
 .Todo:
 	text "TODO"

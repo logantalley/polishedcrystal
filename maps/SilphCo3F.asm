@@ -12,10 +12,47 @@ INCLUDE "data/maps/yellow_warps/SilphCo3F.asm"
 
 	def_object_events
 	object_event 24, 8, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO3F_SILPH_WORKER_M
-	object_event 20, 7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_3F_1 ; TEXT_SILPHCO3F_ROCKET, OPP_ROCKET, 25
-	object_event 7, 9, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_3F_2 ; TEXT_SILPHCO3F_SCIENTIST, OPP_SCIENTIST, 4
+	object_event 20, 7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .RocketTrainer, EVENT_HIDE_SILPH_CO_3F_1 ; TEXT_SILPHCO3F_ROCKET, OPP_ROCKET, 25
+	object_event 7, 9, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .ScientistTrainer, EVENT_HIDE_SILPH_CO_3F_2 ; TEXT_SILPHCO3F_SCIENTIST, OPP_SCIENTIST, 4
 	object_event 8, 5, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_3F_ITEM ; TEXT_SILPHCO3F_HYPER_POTION, HYPER_POTION
 
 .Todo:
 	text "TODO"
+	done
+
+.RocketSeenText:
+	text "Quit messing with"
+	line "us, kid!"
+	done
+
+.RocketBeatenText:
+	text "I give"
+	line "up!"
+	done
+
+.RocketTrainer:
+	generictrainer GRUNTM, 25, EVENT_BEAT_SILPH_CO_3F_TRAINER_0, .RocketSeenText, .RocketBeatenText
+	text "A hint? You can"
+	line "open doors with a"
+	cont "CARD KEY!"
+	done
+
+.ScientistSeenText:
+	text "I support TEAM"
+	line "ROCKET more than"
+	cont "I support SILPH!"
+	done
+
+.ScientistBeatenText:
+	text "You"
+	line "really got me!"
+	done
+
+.ScientistTrainer:
+	generictrainer SCIENTIST, 4, EVENT_BEAT_SILPH_CO_3F_TRAINER_1, .ScientistSeenText, .ScientistBeatenText
+	text "Humph..."
+	para "TEAM ROCKET said"
+	line "that if I helped"
+	cont "them, they'd let"
+	cont "me study POKéMON!"
 	done

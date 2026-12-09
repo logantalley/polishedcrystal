@@ -11,13 +11,47 @@ INCLUDE "data/maps/yellow_warps/VictoryRoad1F.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 7, 5, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VICTORYROAD1F_COOLTRAINER_F, OPP_COOLTRAINER_F, 5
-	object_event 3, 2, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VICTORYROAD1F_COOLTRAINER_M, OPP_COOLTRAINER_M, 5
+	object_event 7, 5, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerFTrainer, -1 ; TEXT_VICTORYROAD1F_COOLTRAINER_F, OPP_COOLTRAINER_F, 5
+	object_event 3, 2, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerMTrainer, -1 ; TEXT_VICTORYROAD1F_COOLTRAINER_M, OPP_COOLTRAINER_M, 5
 	object_event 11, 0, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_VICTORY_ROAD_1F_ITEM_1 ; TEXT_VICTORYROAD1F_TM_SKY_ATTACK, TM_SKY_ATTACK
 	object_event 9, 2, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_VICTORY_ROAD_1F_ITEM_2 ; TEXT_VICTORYROAD1F_RARE_CANDY, RARE_CANDY
 	strengthboulder_event 5, 15, -1 ; TEXT_VICTORYROAD1F_BOULDER1
 	strengthboulder_event 14, 2, -1 ; TEXT_VICTORYROAD1F_BOULDER2
 	strengthboulder_event 2, 10, -1 ; TEXT_VICTORYROAD1F_BOULDER3
+
+.CooltrainerFSeenText:
+	text "I wonder if you"
+	line "are good enough"
+	cont "for me!"
+	done
+
+.CooltrainerFBeatenText:
+	text "I"
+	line "lost out!"
+	done
+
+.CooltrainerFTrainer:
+	generictrainer COOLTRAINERF, 5, EVENT_BEAT_VICTORY_ROAD_1_TRAINER_0, .CooltrainerFSeenText, .CooltrainerFBeatenText
+	text "I never wanted to"
+	line "lose to anybody!"
+	done
+
+.CooltrainerMSeenText:
+	text "I can see you're"
+	line "good! Let me see"
+	cont "exactly how good!"
+	done
+
+.CooltrainerMBeatenText:
+	text "I"
+	line "had a chance..."
+	done
+
+.CooltrainerMTrainer:
+	generictrainer COOLTRAINERM, 5, EVENT_BEAT_VICTORY_ROAD_1_TRAINER_1, .CooltrainerMSeenText, .CooltrainerMBeatenText
+	text "I concede, you're"
+	line "better than me!"
+	done
 
 .Todo:
 	text "TODO"

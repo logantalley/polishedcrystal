@@ -29,8 +29,8 @@ TrainerPicPointers::
 	dba RedPic
 	dba LeafPic
 	dba Rival0Pic
-	dba Rival1Pic
-	dba Rival2Pic
+	dba Rival0Pic
+	dba Rival0Pic
 	dba Lyra1Pic
 	dba Lyra2Pic
 	dba YoungsterPic

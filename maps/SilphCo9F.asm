@@ -12,10 +12,61 @@ INCLUDE "data/maps/yellow_warps/SilphCo9F.asm"
 
 	def_object_events
 	object_event 3, 14, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO9F_NURSE
-	object_event 2, 4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_9F_1 ; TEXT_SILPHCO9F_ROCKET1, OPP_ROCKET, 37
-	object_event 21, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_9F_2 ; TEXT_SILPHCO9F_SCIENTIST, OPP_SCIENTIST, 10
-	object_event 13, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_9F_3 ; TEXT_SILPHCO9F_ROCKET2, OPP_ROCKET, 38
+	object_event 2, 4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket1Trainer, EVENT_HIDE_SILPH_CO_9F_1 ; TEXT_SILPHCO9F_ROCKET1, OPP_ROCKET, 37
+	object_event 21, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .ScientistTrainer, EVENT_HIDE_SILPH_CO_9F_2 ; TEXT_SILPHCO9F_SCIENTIST, OPP_SCIENTIST, 10
+	object_event 13, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket2Trainer, EVENT_HIDE_SILPH_CO_9F_3 ; TEXT_SILPHCO9F_ROCKET2, OPP_ROCKET, 38
 
 .Todo:
 	text "TODO"
+	done
+
+.Rocket1SeenText:
+	text "Your POKéMON seem"
+	line "to adore you, kid!"
+	done
+
+.Rocket1BeatenText:
+	text "Ghaaah!"
+	done
+
+.Rocket1Trainer:
+	generictrainer GRUNTM, 37, EVENT_BEAT_SILPH_CO_9F_TRAINER_0, .Rocket1SeenText, .Rocket1BeatenText
+	text "If I had started"
+	line "as a trainer at"
+	cont "your age..."
+	done
+
+.ScientistSeenText:
+	text "Your POKéMON have"
+	line "weak points! I"
+	cont "can nail them!"
+	done
+
+.ScientistBeatenText:
+	text "You"
+	line "hammered me!"
+	done
+
+.ScientistTrainer:
+	generictrainer SCIENTIST, 10, EVENT_BEAT_SILPH_CO_9F_TRAINER_1, .ScientistSeenText, .ScientistBeatenText
+	text "Exploiting weak"
+	line "spots does work!"
+	cont "Think about"
+	cont "element types!"
+	done
+
+.Rocket2SeenText:
+	text "I am one of the 4"
+	line "ROCKET BROTHERS!"
+	done
+
+.Rocket2BeatenText:
+	text "Warg!"
+	line "Brothers, I lost!"
+	done
+
+.Rocket2Trainer:
+	generictrainer GRUNTM, 38, EVENT_BEAT_SILPH_CO_9F_TRAINER_2, .Rocket2SeenText, .Rocket2BeatenText
+	text "My brothers will"
+	line "avenge me!"
 	done

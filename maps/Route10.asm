@@ -15,19 +15,122 @@ INCLUDE "data/maps/yellow_warps/Route10.asm"
 	bg_event  5, 41, BGEVENT_JUMPTEXT, .PowerplantSignText ; TEXT_ROUTE10_POWERPLANT_SIGN
 
 	def_object_events
-	object_event 10, 44, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE10_SUPER_NERD1, OPP_POKEMANIAC, 1
-	object_event 3, 57, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE10_HIKER1, OPP_HIKER, 7
-	object_event 14, 64, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE10_SUPER_NERD2, OPP_POKEMANIAC, 2
-	object_event 7, 25, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE10_COOLTRAINER_F1, OPP_JR_TRAINER_F, 7
-	object_event 3, 61, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE10_HIKER2, OPP_HIKER, 8
-	object_event 7, 54, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE10_COOLTRAINER_F2, OPP_JR_TRAINER_F, 8
+	object_event 10, 44, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .SuperNerd1Trainer, -1 ; TEXT_ROUTE10_SUPER_NERD1, OPP_POKEMANIAC, 1
+	object_event 3, 57, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Hiker1Trainer, -1 ; TEXT_ROUTE10_HIKER1, OPP_HIKER, 7
+	object_event 14, 64, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .SuperNerd2Trainer, -1 ; TEXT_ROUTE10_SUPER_NERD2, OPP_POKEMANIAC, 2
+	object_event 7, 25, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF1Trainer, -1 ; TEXT_ROUTE10_COOLTRAINER_F1, OPP_JR_TRAINER_F, 7
+	object_event 3, 61, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Hiker2Trainer, -1 ; TEXT_ROUTE10_HIKER2, OPP_HIKER, 8
+	object_event 7, 54, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerF2Trainer, -1 ; TEXT_ROUTE10_COOLTRAINER_F2, OPP_JR_TRAINER_F, 8
 	cuttree_event 9, 18, -1
 	cuttree_event 9, 20, -1
 	cuttree_event 9, 22, -1
 	cuttree_event 9, 24, -1
 
-.Todo:
-	text "TODO"
+.SuperNerd1SeenText:
+	text "Wow, are you a"
+	line "POKéMANIAC too?"
+	cont "Want to see my"
+	cont "collection?"
+	done
+
+.SuperNerd1BeatenText:
+	text "Humph."
+	line "I'm not angry!"
+	done
+
+.SuperNerd1Trainer:
+	generictrainer POKEMANIAC, 1, EVENT_BEAT_ROUTE_10_TRAINER_0, .SuperNerd1SeenText, .SuperNerd1BeatenText
+	text "I have more rare"
+	line "POKéMON at home!"
+	done
+
+.Hiker1SeenText:
+	text "Ha-hahah-ah-ha!"
+	done
+
+.Hiker1BeatenText:
+	text "Ha-haha!"
+	line "Not laughing!"
+	cont "Ha-hay fever!"
+	cont "Haha-ha-choo!"
+	done
+
+.Hiker1Trainer:
+	generictrainer HIKER, 7, EVENT_BEAT_ROUTE_10_TRAINER_1, .Hiker1SeenText, .Hiker1BeatenText
+	text "Haha-ha-choo!"
+	line "Ha-choo!"
+	cont "Snort! Snivel!"
+	done
+
+.SuperNerd2SeenText:
+	text "Hi, kid, want to"
+	line "see my POKéMON?"
+	done
+
+.SuperNerd2BeatenText:
+	text "Oh no!"
+	line "My POKéMON!"
+	done
+
+.SuperNerd2Trainer:
+	generictrainer POKEMANIAC, 2, EVENT_BEAT_ROUTE_10_TRAINER_2, .SuperNerd2SeenText, .SuperNerd2BeatenText
+	text "I don't like you"
+	line "for beating me!"
+	done
+
+.CooltrainerF1SeenText:
+	text "I've been to a"
+	line "POKéMON GYM a few"
+	cont "times. But, I"
+	cont "lost each time."
+	done
+
+.CooltrainerF1BeatenText:
+	text "Ohh!"
+	line "Blew it again!"
+	done
+
+.CooltrainerF1Trainer:
+	generictrainer PICNICKER, 7, EVENT_BEAT_ROUTE_10_TRAINER_3, .CooltrainerF1SeenText, .CooltrainerF1BeatenText
+	text "I noticed some"
+	line "POKéMANIACs"
+	cont "prowling around."
+	done
+
+.Hiker2SeenText:
+	text "Ah! This mountain"
+	line "air is delicious!"
+	done
+
+.Hiker2BeatenText:
+	text "That"
+	line "cleared my head!"
+	done
+
+.Hiker2Trainer:
+	generictrainer HIKER, 8, EVENT_BEAT_ROUTE_10_TRAINER_4, .Hiker2SeenText, .Hiker2BeatenText
+	text "I feel bloated on"
+	line "mountain air!"
+	done
+
+.CooltrainerF2SeenText:
+	text "I'm feeling a bit"
+	line "faint from this"
+	cont "tough hike."
+	done
+
+.CooltrainerF2BeatenText:
+	text "I'm"
+	line "not up to it!"
+	done
+
+.CooltrainerF2Trainer:
+	generictrainer PICNICKER, 8, EVENT_BEAT_ROUTE_10_TRAINER_5, .CooltrainerF2SeenText, .CooltrainerF2BeatenText
+	text "The POKéMON here"
+	line "are so chunky!"
+	cont "There should be a"
+	cont "pink one with a"
+	cont "floral pattern!"
 	done
 
 .RocktunnelNorthSignText:

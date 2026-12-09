@@ -12,17 +12,152 @@ INCLUDE "data/maps/yellow_warps/CeladonGym.asm"
 
 	def_object_events
 	object_event 4, 3, SPRITE_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONGYM_ERIKA, OPP_ERIKA, 1
-	object_event 2, 11, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONGYM_COOLTRAINER_F1, OPP_LASS, 17
-	object_event 7, 10, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONGYM_BEAUTY1, OPP_BEAUTY, 1
-	object_event 9, 5, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONGYM_COOLTRAINER_F2, OPP_JR_TRAINER_F, 11
-	object_event 1, 5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONGYM_BEAUTY2, OPP_BEAUTY, 2
-	object_event 6, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONGYM_COOLTRAINER_F3, OPP_LASS, 18
-	object_event 3, 3, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONGYM_BEAUTY3, OPP_BEAUTY, 3
-	object_event 5, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONGYM_COOLTRAINER_F4, OPP_COOLTRAINER_F, 1
+	object_event 2, 11, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerF1Trainer, -1 ; TEXT_CELADONGYM_COOLTRAINER_F1, OPP_LASS, 17
+	object_event 7, 10, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Beauty1Trainer, -1 ; TEXT_CELADONGYM_BEAUTY1, OPP_BEAUTY, 1
+	object_event 9, 5, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerF2Trainer, -1 ; TEXT_CELADONGYM_COOLTRAINER_F2, OPP_JR_TRAINER_F, 11
+	object_event 1, 5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Beauty2Trainer, -1 ; TEXT_CELADONGYM_BEAUTY2, OPP_BEAUTY, 2
+	object_event 6, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerF3Trainer, -1 ; TEXT_CELADONGYM_COOLTRAINER_F3, OPP_LASS, 18
+	object_event 3, 3, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Beauty3Trainer, -1 ; TEXT_CELADONGYM_BEAUTY3, OPP_BEAUTY, 3
+	object_event 5, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF4Trainer, -1 ; TEXT_CELADONGYM_COOLTRAINER_F4, OPP_COOLTRAINER_F, 1
 	cuttree_event 2, 4, -1
 	cuttree_event 7, 5, -1
 	cuttree_event 5, 7, -1
 
 .Todo:
 	text "TODO"
+	done
+
+.CooltrainerF1SeenText:
+	text "Hey!"
+	para "You are not"
+	line "allowed in here!"
+	done
+
+.CooltrainerF1BeatenText:
+	text "You're"
+	line "too rough!"
+	done
+
+.CooltrainerF1Trainer:
+	generictrainer LASS, 17, EVENT_BEAT_CELADON_GYM_TRAINER_0, .CooltrainerF1SeenText, .CooltrainerF1BeatenText
+	text "Bleaah!"
+	line "I hope ERIKA"
+	cont "wipes you out!"
+	done
+
+.Beauty1SeenText:
+	text "I was getting"
+	line "bored."
+	done
+
+.Beauty1BeatenText:
+	text "My"
+	line "makeup!"
+	done
+
+.Beauty1Trainer:
+	generictrainer BEAUTY, 1, EVENT_BEAT_CELADON_GYM_TRAINER_1, .Beauty1SeenText, .Beauty1BeatenText
+	text "Grass-type POKéMON"
+	line "are tough against"
+	cont "the water-type!"
+	para "They also have an"
+	line "edge on rock and"
+	cont "ground POKéMON!"
+	done
+
+.CooltrainerF2SeenText:
+	text "Aren't you the"
+	line "peeping Tom?"
+	done
+
+.CooltrainerF2BeatenText:
+	text "I'm"
+	line "in shock!"
+	done
+
+.CooltrainerF2Trainer:
+	generictrainer PICNICKER, 11, EVENT_BEAT_CELADON_GYM_TRAINER_2, .CooltrainerF2SeenText, .CooltrainerF2BeatenText
+	text "Oh, you weren't"
+	line "peeping? We get a"
+	cont "lot of gawkers!"
+	done
+
+.Beauty2SeenText:
+	text "Look at my grass"
+	line "POKéMON!"
+	para "They're so easy"
+	line "to raise!"
+	done
+
+.Beauty2BeatenText:
+	text "No!"
+	done
+
+.Beauty2Trainer:
+	generictrainer BEAUTY, 2, EVENT_BEAT_CELADON_GYM_TRAINER_3, .Beauty2SeenText, .Beauty2BeatenText
+	text "We only use grass-"
+	line "type POKéMON at"
+	cont "our GYM!"
+	para "We also use them"
+	line "for making flower"
+	cont "arrangements!"
+	done
+
+.CooltrainerF3SeenText:
+	text "Don't bring any"
+	line "bugs or fire"
+	cont "POKéMON in here!"
+	done
+
+.CooltrainerF3BeatenText:
+	text "Oh!"
+	line "You!"
+	done
+
+.CooltrainerF3Trainer:
+	generictrainer LASS, 18, EVENT_BEAT_CELADON_GYM_TRAINER_4, .CooltrainerF3SeenText, .CooltrainerF3BeatenText
+	text "Our LEADER, ERIKA,"
+	line "might be quiet,"
+	cont "but she's also"
+	cont "very skilled!"
+	done
+
+.Beauty3SeenText:
+	text "Pleased to meet"
+	line "you. My hobby is"
+	cont "POKéMON training."
+	done
+
+.Beauty3BeatenText:
+	text "Oh!"
+	line "Splendid!"
+	done
+
+.Beauty3Trainer:
+	generictrainer BEAUTY, 3, EVENT_BEAT_CELADON_GYM_TRAINER_5, .Beauty3SeenText, .Beauty3BeatenText
+	text "I have a blind"
+	line "date coming up."
+	cont "I have to learn"
+	cont "to be polite."
+	done
+
+.CooltrainerF4SeenText:
+	text "Welcome to"
+	line "CELADON GYM!"
+	para "You better not"
+	line "underestimate"
+	cont "girl power!"
+	done
+
+.CooltrainerF4BeatenText:
+	text "Oh!"
+	line "Beaten!"
+	done
+
+.CooltrainerF4Trainer:
+	generictrainer COOLTRAINERF, 1, EVENT_BEAT_CELADON_GYM_TRAINER_6, .CooltrainerF4SeenText, .CooltrainerF4BeatenText
+	text "I didn't bring my"
+	line "best POKéMON!"
+	para "Wait 'til next"
+	line "time!"
 	done

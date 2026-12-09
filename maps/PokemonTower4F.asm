@@ -11,12 +11,61 @@ INCLUDE "data/maps/yellow_warps/PokemonTower4F.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 5, 10, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONTOWER4F_CHANNELER1, OPP_CHANNELER, 9
-	object_event 15, 7, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONTOWER4F_CHANNELER2, OPP_CHANNELER, 10
-	object_event 14, 12, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONTOWER4F_CHANNELER3, OPP_CHANNELER, 12
+	object_event 5, 10, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Channeler1Trainer, -1 ; TEXT_POKEMONTOWER4F_CHANNELER1, OPP_CHANNELER, 9
+	object_event 15, 7, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Channeler2Trainer, -1 ; TEXT_POKEMONTOWER4F_CHANNELER2, OPP_CHANNELER, 10
+	object_event 14, 12, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Channeler3Trainer, -1 ; TEXT_POKEMONTOWER4F_CHANNELER3, OPP_CHANNELER, 12
 	object_event 12, 10, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_TOWER_4F_ITEM_1 ; TEXT_POKEMONTOWER4F_ELIXER, ELIXER
 	object_event 9, 10, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_TOWER_4F_ITEM_2 ; TEXT_POKEMONTOWER4F_AWAKENING, AWAKENING
 	object_event 12, 16, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_TOWER_4F_ITEM_3 ; TEXT_POKEMONTOWER4F_HP_UP, HP_UP
+
+.Channeler1SeenText:
+	text "GHOST! No!"
+	line "Kwaaah!"
+	done
+
+.Channeler1BeatenText:
+	text "Where"
+	line "is the GHOST?"
+	done
+
+.Channeler1Trainer:
+	generictrainer MEDIUM, 9, EVENT_BEAT_POKEMONTOWER_4_TRAINER_0, .Channeler1SeenText, .Channeler1BeatenText
+	text "I must have been"
+	line "dreaming..."
+	done
+
+.Channeler2SeenText:
+	text "Be cursed with"
+	line "me! Kwaaah!"
+	done
+
+.Channeler2BeatenText:
+	text "What!"
+	done
+
+.Channeler2Trainer:
+	generictrainer MEDIUM, 10, EVENT_BEAT_POKEMONTOWER_4_TRAINER_1, .Channeler2SeenText, .Channeler2BeatenText
+	text "We can't crack"
+	line "the identity of"
+	cont "the GHOSTs."
+	done
+
+.Channeler3SeenText:
+	text "Huhuhu..."
+	line "Beat me not!"
+	done
+
+.Channeler3BeatenText:
+	text "Huh?"
+	line "Who? What?"
+	done
+
+.Channeler3Trainer:
+	generictrainer MEDIUM, 12, EVENT_BEAT_POKEMONTOWER_4_TRAINER_2, .Channeler3SeenText, .Channeler3BeatenText
+	text "May the departed"
+	line "souls of POKéMON"
+	cont "rest in peace..."
+	done
 
 .Todo:
 	text "TODO"

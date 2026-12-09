@@ -12,13 +12,85 @@ INCLUDE "data/maps/yellow_warps/FightingDojo.asm"
 
 	def_object_events
 	object_event 5, 3, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_FIGHTINGDOJO_KARATE_MASTER, OPP_BLACKBELT, 1
-	object_event 3, 4, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_FIGHTINGDOJO_BLACKBELT1, OPP_BLACKBELT, 2
-	object_event 3, 6, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_FIGHTINGDOJO_BLACKBELT2, OPP_BLACKBELT, 3
-	object_event 5, 5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_FIGHTINGDOJO_BLACKBELT3, OPP_BLACKBELT, 4
-	object_event 5, 7, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_FIGHTINGDOJO_BLACKBELT4, OPP_BLACKBELT, 5
+	object_event 3, 4, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Blackbelt1Trainer, -1 ; TEXT_FIGHTINGDOJO_BLACKBELT1, OPP_BLACKBELT, 2
+	object_event 3, 6, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Blackbelt2Trainer, -1 ; TEXT_FIGHTINGDOJO_BLACKBELT2, OPP_BLACKBELT, 3
+	object_event 5, 5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Blackbelt3Trainer, -1 ; TEXT_FIGHTINGDOJO_BLACKBELT3, OPP_BLACKBELT, 4
+	object_event 5, 7, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Blackbelt4Trainer, -1 ; TEXT_FIGHTINGDOJO_BLACKBELT4, OPP_BLACKBELT, 5
 	object_event 4, 1, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_FIGHTING_DOJO_GIFT_1 ; TEXT_FIGHTINGDOJO_HITMONLEE_POKE_BALL
 	object_event 5, 1, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_FIGHTING_DOJO_GIFT_2 ; TEXT_FIGHTINGDOJO_HITMONCHAN_POKE_BALL
 
 .Todo:
 	text "TODO"
+	done
+
+.Blackbelt1SeenText:
+	text "Hoargh! Take your"
+	line "shoes off!"
+	done
+
+.Blackbelt1BeatenText:
+	text "I give"
+	line "up!"
+	done
+
+.Blackbelt1Trainer:
+	generictrainer BLACKBELT_T, 2, EVENT_BEAT_FIGHTING_DOJO_TRAINER_0, .Blackbelt1SeenText, .Blackbelt1BeatenText
+	text "You wait 'til you"
+	line "see our Master!"
+	para "I'm a small fry"
+	line "compared to him!"
+	done
+
+.Blackbelt2SeenText:
+	text "I hear you're"
+	line "good! Show me!"
+	done
+
+.Blackbelt2BeatenText:
+	text "Judge!"
+	line "1 point!"
+	done
+
+.Blackbelt2Trainer:
+	generictrainer BLACKBELT_T, 3, EVENT_BEAT_FIGHTING_DOJO_TRAINER_1, .Blackbelt2SeenText, .Blackbelt2BeatenText
+	text "Our Master is a"
+	line "pro fighter!"
+	done
+
+.Blackbelt3SeenText:
+	text "Nothing tough"
+	line "frightens me!"
+	para "I break boulders"
+	line "for training!"
+	done
+
+.Blackbelt3BeatenText:
+	text "Yow!"
+	line "Stubbed fingers!"
+	done
+
+.Blackbelt3Trainer:
+	generictrainer BLACKBELT_T, 4, EVENT_BEAT_FIGHTING_DOJO_TRAINER_2, .Blackbelt3SeenText, .Blackbelt3BeatenText
+	text "The only thing"
+	line "that frightens us"
+	cont "is psychic power!"
+	done
+
+.Blackbelt4SeenText:
+	text "Hoohah!"
+	para "You're trespassing"
+	line "in our FIGHTING"
+	cont "DOJO!"
+	done
+
+.Blackbelt4BeatenText:
+	text "Oof!"
+	line "I give up!"
+	done
+
+.Blackbelt4Trainer:
+	generictrainer BLACKBELT_T, 5, EVENT_BEAT_FIGHTING_DOJO_TRAINER_3, .Blackbelt4SeenText, .Blackbelt4BeatenText
+	text "The prime fighters"
+	line "across the land"
+	cont "train here."
 	done

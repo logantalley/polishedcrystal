@@ -31,8 +31,8 @@ TrainerClassDVsAndPersonality:
 	db 252, PERFECT_DVS,   MALE   ; red
 	db 252, PERFECT_DVS,   FEMALE ; leaf
 	db   0, $89, $88, $88, MALE   ; rival0: Gen 1 trainer DVs (Atk 9, rest 8)
-	db 144, PERFECT_DVS,   MALE   ; rival1
-	db 252, PERFECT_DVS,   MALE   ; rival2
+	db   0, $89, $88, $88, MALE   ; rival1
+	db   0, $89, $88, $88, MALE   ; rival2
 	db   0, $BB, $BB, $BB, FEMALE ; lyra1
 	db 252, $BB, $BB, $BB, FEMALE ; lyra2
 	db   0, $66, $66, $66, MALE   ; youngster

@@ -12,10 +12,48 @@ INCLUDE "data/maps/yellow_warps/CeruleanGym.asm"
 
 	def_object_events
 	object_event 4, 2, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CERULEANGYM_MISTY, OPP_MISTY, 1
-	object_event 2, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CERULEANGYM_COOLTRAINER_F, OPP_JR_TRAINER_F, 1
-	object_event 8, 7, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CERULEANGYM_SWIMMER, OPP_SWIMMER, 1
+	object_event 2, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerFTrainer, -1 ; TEXT_CERULEANGYM_COOLTRAINER_F, OPP_JR_TRAINER_F, 1
+	object_event 8, 7, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .SwimmerTrainer, -1 ; TEXT_CERULEANGYM_SWIMMER, OPP_SWIMMER, 1
 	object_event 7, 10, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CERULEANGYM_GYM_GUIDE
 
 .Todo:
 	text "TODO"
+	done
+
+.CooltrainerFSeenText:
+	text "I'm more than good"
+	line "enough for you!"
+	para "MISTY can wait!"
+	done
+
+.CooltrainerFBeatenText:
+	text "You"
+	line "overwhelmed me!"
+	done
+
+.CooltrainerFTrainer:
+	generictrainer PICNICKER, 1, EVENT_BEAT_CERULEAN_GYM_TRAINER_0, .CooltrainerFSeenText, .CooltrainerFBeatenText
+	text "You have to face"
+	line "other trainers to"
+	cont "find out how good"
+	cont "you really are."
+	done
+
+.SwimmerSeenText:
+	text "Splash!"
+	para "I'm first up!"
+	line "Let's do it!"
+	done
+
+.SwimmerBeatenText:
+	text "That"
+	line "can't be!"
+	done
+
+.SwimmerTrainer:
+	generictrainer SWIMMERM, 1, EVENT_BEAT_CERULEAN_GYM_TRAINER_1, .SwimmerSeenText, .SwimmerBeatenText
+	text "MISTY is going to"
+	line "keep improving!"
+	para "She won't lose to"
+	line "someone like you!"
 	done

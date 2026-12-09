@@ -11,16 +11,159 @@ INCLUDE "data/maps/yellow_warps/Route21.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 4, 24, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE21_FISHER1, OPP_FISHER, 7
-	object_event 6, 25, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE21_FISHER2, OPP_FISHER, 9
-	object_event 10, 31, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE21_SWIMMER1, OPP_SWIMMER, 12
-	object_event 12, 30, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE21_SWIMMER2, OPP_CUE_BALL, 9
-	object_event 16, 63, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE21_SWIMMER3, OPP_SWIMMER, 13
-	object_event 5, 71, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE21_SWIMMER4, OPP_SWIMMER, 14
-	object_event 15, 71, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE21_SWIMMER5, OPP_SWIMMER, 15
-	object_event 14, 56, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE21_FISHER3, OPP_FISHER, 8
-	object_event 17, 57, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE21_FISHER4, OPP_FISHER, 10
+	object_event 4, 24, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, .Fisher1Trainer, -1 ; TEXT_ROUTE21_FISHER1, OPP_FISHER, 7
+	object_event 6, 25, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, .Fisher2Trainer, -1 ; TEXT_ROUTE21_FISHER2, OPP_FISHER, 9
+	object_event 10, 31, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer1Trainer, -1 ; TEXT_ROUTE21_SWIMMER1, OPP_SWIMMER, 12
+	object_event 12, 30, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer2Trainer, -1 ; TEXT_ROUTE21_SWIMMER2, OPP_CUE_BALL, 9
+	object_event 16, 63, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer3Trainer, -1 ; TEXT_ROUTE21_SWIMMER3, OPP_SWIMMER, 13
+	object_event 5, 71, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer4Trainer, -1 ; TEXT_ROUTE21_SWIMMER4, OPP_SWIMMER, 14
+	object_event 15, 71, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Swimmer5Trainer, -1 ; TEXT_ROUTE21_SWIMMER5, OPP_SWIMMER, 15
+	object_event 14, 56, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, .Fisher3Trainer, -1 ; TEXT_ROUTE21_FISHER3, OPP_FISHER, 8
+	object_event 17, 57, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, .Fisher4Trainer, -1 ; TEXT_ROUTE21_FISHER4, OPP_FISHER, 10
 
-.Todo:
-	text "TODO"
+.Fisher1SeenText:
+	text "You want to know"
+	line "if the fish are"
+	cont "biting?"
+	done
+
+.Fisher1BeatenText:
+	text "Dang!"
+	done
+
+.Fisher1Trainer:
+	generictrainer FISHER, 7, EVENT_BEAT_ROUTE_21_TRAINER_0, .Fisher1SeenText, .Fisher1BeatenText
+	text "I can't catch"
+	line "anything good!"
+	done
+
+.Fisher2SeenText:
+	text "I got a big haul!"
+	line "Wanna go for it?"
+	done
+
+.Fisher2BeatenText:
+	text "Darn"
+	line "MAGIKARP!"
+	done
+
+.Fisher2Trainer:
+	generictrainer FISHER, 9, EVENT_BEAT_ROUTE_21_TRAINER_1, .Fisher2SeenText, .Fisher2BeatenText
+	text "I seem to only"
+	line "catch MAGIKARP!"
+	done
+
+.Swimmer1SeenText:
+	text "The sea cleanses"
+	line "my body and soul!"
+	done
+
+.Swimmer1BeatenText:
+	text "Ayah!"
+	done
+
+.Swimmer1Trainer:
+	generictrainer SWIMMERM, 12, EVENT_BEAT_ROUTE_21_TRAINER_2, .Swimmer1SeenText, .Swimmer1BeatenText
+	text "I like the"
+	line "mountains too!"
+	done
+
+.Swimmer2SeenText:
+	text "What's wrong with"
+	line "me swimming?"
+	done
+
+.Swimmer2BeatenText:
+	text "Cheap"
+	line "shot!"
+	done
+
+.Swimmer2Trainer:
+	generictrainer ROUGHNECK, 9, EVENT_BEAT_ROUTE_21_TRAINER_3, .Swimmer2SeenText, .Swimmer2BeatenText
+	text "I look like what?"
+	line "A studded inner"
+	cont "tube? Get lost!"
+	done
+
+.Swimmer3SeenText:
+	text "I caught all my"
+	line "POKéMON at sea!"
+	done
+
+.Swimmer3BeatenText:
+	text "Diver!!"
+	line "Down!!"
+	done
+
+.Swimmer3Trainer:
+	generictrainer SWIMMERM, 13, EVENT_BEAT_ROUTE_21_TRAINER_4, .Swimmer3SeenText, .Swimmer3BeatenText
+	text "Where'd you catch"
+	line "your POKéMON?"
+	done
+
+.Swimmer4SeenText:
+	text "Right now, I'm in"
+	line "a triathlon meet!"
+	done
+
+.Swimmer4BeatenText:
+	text "Pant..."
+	line "pant...pant..."
+	done
+
+.Swimmer4Trainer:
+	generictrainer SWIMMERM, 14, EVENT_BEAT_ROUTE_21_TRAINER_5, .Swimmer4SeenText, .Swimmer4BeatenText
+	text "I'm beat!"
+	line "But, I still have"
+	cont "the bike race and"
+	cont "marathon left!"
+	done
+
+.Swimmer5SeenText:
+	text "Ahh! Feel the sun"
+	line "and the wind!"
+	done
+
+.Swimmer5BeatenText:
+	text "Yow!"
+	line "I lost!"
+	done
+
+.Swimmer5Trainer:
+	generictrainer SWIMMERM, 15, EVENT_BEAT_ROUTE_21_TRAINER_6, .Swimmer5SeenText, .Swimmer5BeatenText
+	text "I'm sunburnt to a"
+	line "crisp!"
+	done
+
+.Fisher3SeenText:
+	text "Hey, don't scare"
+	line "away the fish!"
+	done
+
+.Fisher3BeatenText:
+	text "Sorry!"
+	line "I didn't mean it!"
+	done
+
+.Fisher3Trainer:
+	generictrainer FISHER, 8, EVENT_BEAT_ROUTE_21_TRAINER_7, .Fisher3SeenText, .Fisher3BeatenText
+	text "I was just angry"
+	line "that I couldn't"
+	cont "catch anything."
+	done
+
+.Fisher4SeenText:
+	text "Keep me company"
+	line "'til I get a hit!"
+	done
+
+.Fisher4BeatenText:
+	text "That"
+	line "burned some time."
+	done
+
+.Fisher4Trainer:
+	generictrainer FISHER, 10, EVENT_BEAT_ROUTE_21_TRAINER_8, .Fisher4SeenText, .Fisher4BeatenText
+	text "Oh wait! I got a"
+	line "bite! Yeah!"
 	done

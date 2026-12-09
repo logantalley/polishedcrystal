@@ -12,13 +12,63 @@ INCLUDE "data/maps/yellow_warps/SilphCo4F.asm"
 
 	def_object_events
 	object_event 6, 2, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO4F_SILPH_WORKER_M
-	object_event 9, 14, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_4F_1 ; TEXT_SILPHCO4F_ROCKET1, OPP_ROCKET, 26
-	object_event 14, 6, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_4F_2 ; TEXT_SILPHCO4F_SCIENTIST, OPP_SCIENTIST, 5
-	object_event 26, 10, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_4F_3 ; TEXT_SILPHCO4F_ROCKET2, OPP_ROCKET, 27
+	object_event 9, 14, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket1Trainer, EVENT_HIDE_SILPH_CO_4F_1 ; TEXT_SILPHCO4F_ROCKET1, OPP_ROCKET, 26
+	object_event 14, 6, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .ScientistTrainer, EVENT_HIDE_SILPH_CO_4F_2 ; TEXT_SILPHCO4F_SCIENTIST, OPP_SCIENTIST, 5
+	object_event 26, 10, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket2Trainer, EVENT_HIDE_SILPH_CO_4F_3 ; TEXT_SILPHCO4F_ROCKET2, OPP_ROCKET, 27
 	object_event 3, 9, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_4F_ITEM_1 ; TEXT_SILPHCO4F_FULL_HEAL, FULL_HEAL
 	object_event 4, 7, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_4F_ITEM_2 ; TEXT_SILPHCO4F_MAX_REVIVE, MAX_REVIVE
 	object_event 5, 8, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_4F_ITEM_3 ; TEXT_SILPHCO4F_ESCAPE_ROPE, ESCAPE_ROPE
 
 .Todo:
 	text "TODO"
+	done
+
+.Rocket1SeenText:
+	text "TEAM ROCKET has"
+	line "taken command of"
+	cont "SILPH CO.!"
+	done
+
+.Rocket1BeatenText:
+	text "Arrgh!"
+	done
+
+.Rocket1Trainer:
+	generictrainer GRUNTM, 26, EVENT_BEAT_SILPH_CO_4F_TRAINER_0, .Rocket1SeenText, .Rocket1BeatenText
+	text "Fwahahaha!"
+	line "My BOSS has been"
+	cont "after this place!"
+	done
+
+.ScientistSeenText:
+	text "My POKéMON are my"
+	line "loyal soldiers!"
+	done
+
+.ScientistBeatenText:
+	text "Darn!"
+	line "You weak POKéMON!"
+	done
+
+.ScientistTrainer:
+	generictrainer SCIENTIST, 5, EVENT_BEAT_SILPH_CO_4F_TRAINER_1, .ScientistSeenText, .ScientistBeatenText
+	text "The doors are"
+	line "electronically"
+	cont "locked! A CARD"
+	cont "KEY opens them!"
+	done
+
+.Rocket2SeenText:
+	text "Intruder spotted!"
+	done
+
+.Rocket2BeatenText:
+	text "Who"
+	line "are you?"
+	done
+
+.Rocket2Trainer:
+	generictrainer GRUNTM, 27, EVENT_BEAT_SILPH_CO_4F_TRAINER_2, .Rocket2SeenText, .Rocket2BeatenText
+	text "I better tell the"
+	line "BOSS on 11F!"
 	done

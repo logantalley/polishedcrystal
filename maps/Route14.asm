@@ -12,22 +12,195 @@ INCLUDE "data/maps/yellow_warps/Route14.asm"
 	bg_event 17, 13, BGEVENT_JUMPTEXT, .SignText ; TEXT_ROUTE14_SIGN
 
 	def_object_events
-	object_event 4, 4, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE14_COOLTRAINER_M1, OPP_BIRD_KEEPER, 14
-	object_event 15, 6, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE14_COOLTRAINER_M2, OPP_BIRD_KEEPER, 15
-	object_event 12, 11, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE14_COOLTRAINER_M3, OPP_BIRD_KEEPER, 16
-	object_event 14, 15, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE14_COOLTRAINER_M4, OPP_BIRD_KEEPER, 17
-	object_event 15, 31, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE14_COOLTRAINER_M5, OPP_BIRD_KEEPER, 4
-	object_event 6, 49, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE14_COOLTRAINER_M6, OPP_BIRD_KEEPER, 5
-	object_event 5, 39, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE14_BIKER1, OPP_BIKER, 13
-	object_event 4, 30, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE14_BIKER2, OPP_BIKER, 14
-	object_event 15, 30, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE14_BIKER3, OPP_BIKER, 15
-	object_event 4, 31, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE14_BIKER4, OPP_BIKER, 2
+	object_event 4, 4, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerM1Trainer, -1 ; TEXT_ROUTE14_COOLTRAINER_M1, OPP_BIRD_KEEPER, 14
+	object_event 15, 6, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerM2Trainer, -1 ; TEXT_ROUTE14_COOLTRAINER_M2, OPP_BIRD_KEEPER, 15
+	object_event 12, 11, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerM3Trainer, -1 ; TEXT_ROUTE14_COOLTRAINER_M3, OPP_BIRD_KEEPER, 16
+	object_event 14, 15, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerM4Trainer, -1 ; TEXT_ROUTE14_COOLTRAINER_M4, OPP_BIRD_KEEPER, 17
+	object_event 15, 31, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerM5Trainer, -1 ; TEXT_ROUTE14_COOLTRAINER_M5, OPP_BIRD_KEEPER, 4
+	object_event 6, 49, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerM6Trainer, -1 ; TEXT_ROUTE14_COOLTRAINER_M6, OPP_BIRD_KEEPER, 5
+	object_event 5, 39, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Biker1Trainer, -1 ; TEXT_ROUTE14_BIKER1, OPP_BIKER, 13
+	object_event 4, 30, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Biker2Trainer, -1 ; TEXT_ROUTE14_BIKER2, OPP_BIKER, 14
+	object_event 15, 30, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Biker3Trainer, -1 ; TEXT_ROUTE14_BIKER3, OPP_BIKER, 15
+	object_event 4, 31, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Biker4Trainer, -1 ; TEXT_ROUTE14_BIKER4, OPP_BIKER, 2
 	cuttree_event 5, 26, -1
 	cuttree_event 11, 32, -1
 	cuttree_event 3, 42, -1
 
-.Todo:
-	text "TODO"
+.CooltrainerM1SeenText:
+	text "You need to use"
+	line "TMs to teach good"
+	cont "moves to POKéMON!"
+	done
+
+.CooltrainerM1BeatenText:
+	text "Not"
+	line "good enough!"
+	done
+
+.CooltrainerM1Trainer:
+	generictrainer BIRD_KEEPER, 14, EVENT_BEAT_ROUTE_14_TRAINER_0, .CooltrainerM1SeenText, .CooltrainerM1BeatenText
+	text "You have some HMs,"
+	line "right? POKéMON"
+	cont "can't ever forget"
+	cont "those moves."
+	done
+
+.CooltrainerM2SeenText:
+	text "My bird POKéMON"
+	line "should be ready"
+	cont "for battle."
+	done
+
+.CooltrainerM2BeatenText:
+	text "Not"
+	line "ready yet!"
+	done
+
+.CooltrainerM2Trainer:
+	generictrainer BIRD_KEEPER, 15, EVENT_BEAT_ROUTE_14_TRAINER_1, .CooltrainerM2SeenText, .CooltrainerM2BeatenText
+	text "They need to learn"
+	line "better moves."
+	done
+
+.CooltrainerM3SeenText:
+	text "TMs are on sale"
+	line "in CELADON!"
+	cont "But, only a few"
+	cont "people have HMs!"
+	done
+
+.CooltrainerM3BeatenText:
+	text "Aww,"
+	line "bummer!"
+	done
+
+.CooltrainerM3Trainer:
+	generictrainer BIRD_KEEPER, 16, EVENT_BEAT_ROUTE_14_TRAINER_2, .CooltrainerM3SeenText, .CooltrainerM3BeatenText
+	text "Teach POKéMON"
+	line "moves of the same"
+	cont "element type for"
+	cont "more power."
+	done
+
+.CooltrainerM4SeenText:
+	text "Have you taught"
+	line "your bird POKéMON"
+	cont "how to FLY?"
+	done
+
+.CooltrainerM4BeatenText:
+	text "Shot"
+	line "down in flames!"
+	done
+
+.CooltrainerM4Trainer:
+	generictrainer BIRD_KEEPER, 17, EVENT_BEAT_ROUTE_14_TRAINER_3, .CooltrainerM4SeenText, .CooltrainerM4BeatenText
+	text "Bird POKéMON are"
+	line "my true love!"
+	done
+
+.CooltrainerM5SeenText:
+	text "Have you heard of"
+	line "the legendary"
+	cont "POKéMON?"
+	done
+
+.CooltrainerM5BeatenText:
+	text "Why?"
+	line "Why'd I lose?"
+	done
+
+.CooltrainerM5Trainer:
+	generictrainer BIRD_KEEPER, 4, EVENT_BEAT_ROUTE_14_TRAINER_4, .CooltrainerM5SeenText, .CooltrainerM5BeatenText
+	text "The 3 legendary"
+	line "POKéMON are all"
+	cont "birds of prey."
+	done
+
+.CooltrainerM6SeenText:
+	text "I'm not into it,"
+	line "but OK! Let's go!"
+	done
+
+.CooltrainerM6BeatenText:
+	text "I"
+	line "knew it!"
+	done
+
+.CooltrainerM6Trainer:
+	generictrainer BIRD_KEEPER, 5, EVENT_BEAT_ROUTE_14_TRAINER_5, .CooltrainerM6SeenText, .CooltrainerM6BeatenText
+	text "Winning, losing,"
+	line "it doesn't matter"
+	cont "in the long run!"
+	done
+
+.Biker1SeenText:
+	text "C'mon, c'mon."
+	line "Let's go, let's"
+	cont "go, let's go!"
+	done
+
+.Biker1BeatenText:
+	text "Arrg!"
+	line "Lost! Get lost!"
+	done
+
+.Biker1Trainer:
+	generictrainer BIKER, 13, EVENT_BEAT_ROUTE_14_TRAINER_6, .Biker1SeenText, .Biker1BeatenText
+	text "What, what, what?"
+	line "What do you want?"
+	done
+
+.Biker2SeenText:
+	text "Perfect! I need to"
+	line "burn some time!"
+	done
+
+.Biker2BeatenText:
+	text "What?"
+	line "You!?"
+	done
+
+.Biker2Trainer:
+	generictrainer BIKER, 14, EVENT_BEAT_ROUTE_14_TRAINER_7, .Biker2SeenText, .Biker2BeatenText
+	text "Raising POKéMON"
+	line "is a drag, man."
+	done
+
+.Biker3SeenText:
+	text "We ride out here"
+	line "because there's"
+	cont "more room!"
+	done
+
+.Biker3BeatenText:
+	text "Wipe out!"
+	done
+
+.Biker3Trainer:
+	generictrainer BIKER, 15, EVENT_BEAT_ROUTE_14_TRAINER_8, .Biker3SeenText, .Biker3BeatenText
+	text "It's cool you"
+	line "made your POKéMON"
+	cont "so strong!"
+	para "Might is right!"
+	line "And you know it!"
+	done
+
+.Biker4SeenText:
+	text "POKéMON fight?"
+	line "Cool! Rumble!"
+	done
+
+.Biker4BeatenText:
+	text "Blown"
+	line "away!"
+	done
+
+.Biker4Trainer:
+	generictrainer BIKER, 2, EVENT_BEAT_ROUTE_14_TRAINER_9, .Biker4SeenText, .Biker4BeatenText
+	text "You know who'd"
+	line "win, you and me"
+	cont "one on one!"
 	done
 
 .SignText:

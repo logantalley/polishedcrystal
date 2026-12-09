@@ -17,19 +17,174 @@ INCLUDE "data/maps/yellow_warps/Route17.asm"
 	bg_event  9, 141, BGEVENT_JUMPTEXT, .CyclingRoadEndsSignText ; TEXT_ROUTE17_CYCLING_ROAD_ENDS_SIGN
 
 	def_object_events
-	object_event 12, 19, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE17_BIKER1, OPP_CUE_BALL, 4
-	object_event 11, 16, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE17_BIKER2, OPP_CUE_BALL, 5
-	object_event 4, 18, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE17_BIKER3, OPP_BIKER, 8
-	object_event 7, 32, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE17_BIKER4, OPP_BIKER, 9
-	object_event 14, 34, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE17_BIKER5, OPP_BIKER, 10
-	object_event 17, 58, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE17_BIKER6, OPP_CUE_BALL, 6
-	object_event 2, 68, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE17_BIKER7, OPP_CUE_BALL, 7
-	object_event 14, 98, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE17_BIKER8, OPP_CUE_BALL, 8
-	object_event 5, 98, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE17_BIKER9, OPP_BIKER, 11
-	object_event 10, 118, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE17_BIKER10, OPP_BIKER, 12
+	object_event 12, 19, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Biker1Trainer, -1 ; TEXT_ROUTE17_BIKER1, OPP_CUE_BALL, 4
+	object_event 11, 16, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Biker2Trainer, -1 ; TEXT_ROUTE17_BIKER2, OPP_CUE_BALL, 5
+	object_event 4, 18, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Biker3Trainer, -1 ; TEXT_ROUTE17_BIKER3, OPP_BIKER, 8
+	object_event 7, 32, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Biker4Trainer, -1 ; TEXT_ROUTE17_BIKER4, OPP_BIKER, 9
+	object_event 14, 34, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Biker5Trainer, -1 ; TEXT_ROUTE17_BIKER5, OPP_BIKER, 10
+	object_event 17, 58, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Biker6Trainer, -1 ; TEXT_ROUTE17_BIKER6, OPP_CUE_BALL, 6
+	object_event 2, 68, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Biker7Trainer, -1 ; TEXT_ROUTE17_BIKER7, OPP_CUE_BALL, 7
+	object_event 14, 98, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Biker8Trainer, -1 ; TEXT_ROUTE17_BIKER8, OPP_CUE_BALL, 8
+	object_event 5, 98, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Biker9Trainer, -1 ; TEXT_ROUTE17_BIKER9, OPP_BIKER, 11
+	object_event 10, 118, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Biker10Trainer, -1 ; TEXT_ROUTE17_BIKER10, OPP_BIKER, 12
 
-.Todo:
-	text "TODO"
+.Biker1SeenText:
+	text "There's no money"
+	line "in fighting kids!"
+	done
+
+.Biker1BeatenText:
+	text "Burned"
+	line "out!"
+	done
+
+.Biker1Trainer:
+	generictrainer ROUGHNECK, 4, EVENT_BEAT_ROUTE_17_TRAINER_0, .Biker1SeenText, .Biker1BeatenText
+	text "Good stuff is"
+	line "lying around on"
+	cont "CYCLING ROAD!"
+	done
+
+.Biker2SeenText:
+	text "What do you want,"
+	line "kiddo?"
+	done
+
+.Biker2BeatenText:
+	text "Whoo!"
+	done
+
+.Biker2Trainer:
+	generictrainer ROUGHNECK, 5, EVENT_BEAT_ROUTE_17_TRAINER_1, .Biker2SeenText, .Biker2BeatenText
+	text "I could belly-"
+	line "bump you outta"
+	cont "here!"
+	done
+
+.Biker3SeenText:
+	text "You heading to"
+	line "FUCHSIA?"
+	done
+
+.Biker3BeatenText:
+	text "Crash and"
+	line "burn!"
+	done
+
+.Biker3Trainer:
+	generictrainer BIKER, 8, EVENT_BEAT_ROUTE_17_TRAINER_2, .Biker3SeenText, .Biker3BeatenText
+	text "I love racing"
+	line "downhill!"
+	done
+
+.Biker4SeenText:
+	text "We're BIKERs!"
+	line "Highway stars!"
+	done
+
+.Biker4BeatenText:
+	text "Smoked!"
+	done
+
+.Biker4Trainer:
+	generictrainer BIKER, 9, EVENT_BEAT_ROUTE_17_TRAINER_3, .Biker4SeenText, .Biker4BeatenText
+	text "Are you looking"
+	line "for adventure?"
+	done
+
+.Biker5SeenText:
+	text "Let VOLTORB"
+	line "electrify you!"
+	done
+
+.Biker5BeatenText:
+	text "Grounded"
+	line "out!"
+	done
+
+.Biker5Trainer:
+	generictrainer BIKER, 10, EVENT_BEAT_ROUTE_17_TRAINER_4, .Biker5SeenText, .Biker5BeatenText
+	text "I got my VOLTORB"
+	line "at the abandoned"
+	cont "POWER PLANT."
+	done
+
+.Biker6SeenText:
+	text "My POKéMON won't"
+	line "evolve! Why?"
+	done
+
+.Biker6BeatenText:
+	text "Why,"
+	line "you!"
+	done
+
+.Biker6Trainer:
+	generictrainer ROUGHNECK, 6, EVENT_BEAT_ROUTE_17_TRAINER_5, .Biker6SeenText, .Biker6BeatenText
+	text "Maybe some POKéMON"
+	line "need element"
+	cont "STONEs to evolve."
+	done
+
+.Biker7SeenText:
+	text "I need a little"
+	line "exercise!"
+	done
+
+.Biker7BeatenText:
+	text "Whew!"
+	line "Good workout!"
+	done
+
+.Biker7Trainer:
+	generictrainer ROUGHNECK, 7, EVENT_BEAT_ROUTE_17_TRAINER_6, .Biker7SeenText, .Biker7BeatenText
+	text "I'm sure I lost"
+	line "weight there!"
+	done
+
+.Biker8SeenText:
+	text "Be a rebel!"
+	done
+
+.Biker8BeatenText:
+	text "Aaaargh!"
+	done
+
+.Biker8Trainer:
+	generictrainer ROUGHNECK, 8, EVENT_BEAT_ROUTE_17_TRAINER_7, .Biker8SeenText, .Biker8BeatenText
+	text "Be ready to fight"
+	line "for your beliefs!"
+	done
+
+.Biker9SeenText:
+	text "Nice BIKE!"
+	line "How's it handle?"
+	done
+
+.Biker9BeatenText:
+	text "Shoot!"
+	done
+
+.Biker9Trainer:
+	generictrainer BIKER, 11, EVENT_BEAT_ROUTE_17_TRAINER_8, .Biker9SeenText, .Biker9BeatenText
+	text "The slope makes"
+	line "it hard to steer!"
+	done
+
+.Biker10SeenText:
+	text "Get lost, kid!"
+	line "I'm bushed!"
+	done
+
+.Biker10BeatenText:
+	text "Are you"
+	line "satisfied?"
+	done
+
+.Biker10Trainer:
+	generictrainer BIKER, 12, EVENT_BEAT_ROUTE_17_TRAINER_9, .Biker10SeenText, .Biker10BeatenText
+	text "I need to catch"
+	line "a few Zs!"
 	done
 
 .NoticeSign1Text:

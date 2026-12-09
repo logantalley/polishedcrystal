@@ -16,12 +16,65 @@ INCLUDE "data/maps/yellow_warps/SilphCo6F.asm"
 	object_event 21, 6, SPRITE_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO6F_SILPH_WORKER_F1
 	object_event 11, 10, SPRITE_LADY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO6F_SILPH_WORKER_F2
 	object_event 18, 13, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO6F_SILPH_WORKER_M3
-	object_event 17, 3, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_6F_1 ; TEXT_SILPHCO6F_ROCKET1, OPP_ROCKET, 30
-	object_event 7, 8, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_6F_2 ; TEXT_SILPHCO6F_SCIENTIST, OPP_SCIENTIST, 7
-	object_event 14, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_6F_3 ; TEXT_SILPHCO6F_ROCKET2, OPP_ROCKET, 31
+	object_event 17, 3, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocket1Trainer, EVENT_HIDE_SILPH_CO_6F_1 ; TEXT_SILPHCO6F_ROCKET1, OPP_ROCKET, 30
+	object_event 7, 8, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .ScientistTrainer, EVENT_HIDE_SILPH_CO_6F_2 ; TEXT_SILPHCO6F_SCIENTIST, OPP_SCIENTIST, 7
+	object_event 14, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocket2Trainer, EVENT_HIDE_SILPH_CO_6F_3 ; TEXT_SILPHCO6F_ROCKET2, OPP_ROCKET, 31
 	object_event 3, 12, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_6F_ITEM_1 ; TEXT_SILPHCO6F_HP_UP, HP_UP
 	object_event 2, 15, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_6F_ITEM_2 ; TEXT_SILPHCO6F_X_ACCURACY, X_ACCURACY
 
 .Todo:
 	text "TODO"
+	done
+
+.Rocket1SeenText:
+	text "I am one of the 4"
+	line "ROCKET BROTHERS!"
+	done
+
+.Rocket1BeatenText:
+	text "Flame"
+	line "out!"
+	done
+
+.Rocket1Trainer:
+	generictrainer GRUNTM, 30, EVENT_BEAT_SILPH_CO_6F_TRAINER_0, .Rocket1SeenText, .Rocket1BeatenText
+	text "No matter!"
+	line "My brothers will"
+	cont "avenge me!"
+	done
+
+.ScientistSeenText:
+	text "That rotten"
+	line "PRESIDENT!"
+	para "He shouldn't have"
+	line "sent me to the"
+	cont "TIKSI BRANCH!"
+	done
+
+.ScientistBeatenText:
+	text "Shoot!"
+	done
+
+.ScientistTrainer:
+	generictrainer SCIENTIST, 7, EVENT_BEAT_SILPH_CO_6F_TRAINER_1, .ScientistSeenText, .ScientistBeatenText
+	text "TIKSI BRANCH?"
+	line "It's in Russian"
+	cont "no man's land!"
+	done
+
+.Rocket2SeenText:
+	text "You dare betray"
+	line "TEAM ROCKET?"
+	done
+
+.Rocket2BeatenText:
+	text "You"
+	line "traitor!"
+	done
+
+.Rocket2Trainer:
+	generictrainer GRUNTM, 31, EVENT_BEAT_SILPH_CO_6F_TRAINER_2, .Rocket2SeenText, .Rocket2BeatenText
+	text "If you stand for"
+	line "justice, you"
+	cont "betray evil!"
 	done

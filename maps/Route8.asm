@@ -12,20 +12,173 @@ INCLUDE "data/maps/yellow_warps/Route8.asm"
 	bg_event 17,  3, BGEVENT_JUMPTEXT, .UndergroundSignText ; TEXT_ROUTE8_UNDERGROUND_SIGN
 
 	def_object_events
-	object_event 8, 5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE8_SUPER_NERD1, OPP_SUPER_NERD, 3
-	object_event 13, 9, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE8_GAMBLER1, OPP_GAMBLER, 5
-	object_event 42, 6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE8_SUPER_NERD2, OPP_SUPER_NERD, 4
-	object_event 26, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE8_COOLTRAINER_F1, OPP_LASS, 13
-	object_event 26, 4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE8_SUPER_NERD3, OPP_SUPER_NERD, 5
-	object_event 26, 5, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE8_COOLTRAINER_F2, OPP_LASS, 14
-	object_event 26, 6, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE8_COOLTRAINER_F3, OPP_LASS, 15
-	object_event 46, 13, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE8_GAMBLER2, OPP_GAMBLER, 7
-	object_event 51, 12, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE8_COOLTRAINER_F4, OPP_LASS, 16
+	object_event 8, 5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .SuperNerd1Trainer, -1 ; TEXT_ROUTE8_SUPER_NERD1, OPP_SUPER_NERD, 3
+	object_event 13, 9, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Gambler1Trainer, -1 ; TEXT_ROUTE8_GAMBLER1, OPP_GAMBLER, 5
+	object_event 42, 6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .SuperNerd2Trainer, -1 ; TEXT_ROUTE8_SUPER_NERD2, OPP_SUPER_NERD, 4
+	object_event 26, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerF1Trainer, -1 ; TEXT_ROUTE8_COOLTRAINER_F1, OPP_LASS, 13
+	object_event 26, 4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .SuperNerd3Trainer, -1 ; TEXT_ROUTE8_SUPER_NERD3, OPP_SUPER_NERD, 5
+	object_event 26, 5, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF2Trainer, -1 ; TEXT_ROUTE8_COOLTRAINER_F2, OPP_LASS, 14
+	object_event 26, 6, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerF3Trainer, -1 ; TEXT_ROUTE8_COOLTRAINER_F3, OPP_LASS, 15
+	object_event 46, 13, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Gambler2Trainer, -1 ; TEXT_ROUTE8_GAMBLER2, OPP_GAMBLER, 7
+	object_event 51, 12, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerF4Trainer, -1 ; TEXT_ROUTE8_COOLTRAINER_F4, OPP_LASS, 16
 	cuttree_event 41, 10, -1
 	cuttree_event 29, 12, -1
 
-.Todo:
-	text "TODO"
+.SuperNerd1SeenText:
+	text "You look good at"
+	line "POKéMON, but"
+	cont "how's your chem?"
+	done
+
+.SuperNerd1BeatenText:
+	text "Ow!"
+	line "Meltdown!"
+	done
+
+.SuperNerd1Trainer:
+	generictrainer SUPER_NERD, 3, EVENT_BEAT_ROUTE_8_TRAINER_0, .SuperNerd1SeenText, .SuperNerd1BeatenText
+	text "I am better at"
+	line "school than this!"
+	done
+
+.Gambler1SeenText:
+	text "All right! Let's"
+	line "roll the dice!"
+	done
+
+.Gambler1BeatenText:
+	text "Drat!"
+	line "Came up short!"
+	done
+
+.Gambler1Trainer:
+	generictrainer POKEFANM, 5, EVENT_BEAT_ROUTE_8_TRAINER_1, .Gambler1SeenText, .Gambler1BeatenText
+	text "Lady Luck's not"
+	line "with me today!"
+	done
+
+.SuperNerd2SeenText:
+	text "You need strategy"
+	line "to win at this!"
+	done
+
+.SuperNerd2BeatenText:
+	text "It's"
+	line "not logical!"
+	done
+
+.SuperNerd2Trainer:
+	generictrainer SUPER_NERD, 4, EVENT_BEAT_ROUTE_8_TRAINER_2, .SuperNerd2SeenText, .SuperNerd2BeatenText
+	text "Go with GRIMER"
+	line "first...and..."
+	cont "...and...then..."
+	done
+
+.CooltrainerF1SeenText:
+	text "I like NIDORAN, so"
+	line "I collect them!"
+	done
+
+.CooltrainerF1BeatenText:
+	text "Why? Why??"
+	done
+
+.CooltrainerF1Trainer:
+	generictrainer LASS, 13, EVENT_BEAT_ROUTE_8_TRAINER_3, .CooltrainerF1SeenText, .CooltrainerF1BeatenText
+	text "When POKéMON grow"
+	line "up they get ugly!"
+	cont "They shouldn't"
+	cont "evolve!"
+	done
+
+.SuperNerd3SeenText:
+	text "School is fun, but"
+	line "so are POKéMON."
+	done
+
+.SuperNerd3BeatenText:
+	text "I'll"
+	line "stay with school."
+	done
+
+.SuperNerd3Trainer:
+	generictrainer SUPER_NERD, 5, EVENT_BEAT_ROUTE_8_TRAINER_4, .SuperNerd3SeenText, .SuperNerd3BeatenText
+	text "We're stuck here"
+	line "because of the"
+	cont "gates at SAFFRON."
+	done
+
+.CooltrainerF2SeenText:
+	text "MEOWTH is so cute,"
+	line "meow, meow, meow!"
+	done
+
+.CooltrainerF2BeatenText:
+	text "Meow!"
+	done
+
+.CooltrainerF2Trainer:
+	generictrainer LASS, 14, EVENT_BEAT_ROUTE_8_TRAINER_5, .CooltrainerF2SeenText, .CooltrainerF2BeatenText
+	text "I think PIDGEY"
+	line "and RATTATA"
+	cont "are cute too!"
+	done
+
+.CooltrainerF3SeenText:
+	text "We must look"
+	line "silly standing"
+	cont "here like this!"
+	done
+
+.CooltrainerF3BeatenText:
+	text "Look what"
+	line "you did!"
+	done
+
+.CooltrainerF3Trainer:
+	generictrainer LASS, 15, EVENT_BEAT_ROUTE_8_TRAINER_6, .CooltrainerF3SeenText, .CooltrainerF3BeatenText
+	text "SAFFRON's gate-"
+	line "keeper won't let"
+	cont "us through."
+	cont "He's so mean!"
+	done
+
+.Gambler2SeenText:
+	text "I'm a rambling,"
+	line "gambling dude!"
+	done
+
+.Gambler2BeatenText:
+	text "Missed"
+	line "the big score!"
+	done
+
+.Gambler2Trainer:
+	generictrainer POKEFANM, 7, EVENT_BEAT_ROUTE_8_TRAINER_7, .Gambler2SeenText, .Gambler2BeatenText
+	text "Gambling and"
+	line "POKéMON are like"
+	cont "eating peanuts!"
+	cont "Just can't stop!"
+	done
+
+.CooltrainerF4SeenText:
+	text "What's a cute,"
+	line "round and fluffy"
+	cont "POKéMON?"
+	done
+
+.CooltrainerF4BeatenText:
+	text "Stop!"
+	para "Don't be so mean"
+	line "to my CLEFAIRY!"
+	done
+
+.CooltrainerF4Trainer:
+	generictrainer LASS, 16, EVENT_BEAT_ROUTE_8_TRAINER_8, .CooltrainerF4SeenText, .CooltrainerF4BeatenText
+	text "I heard that"
+	line "CLEFAIRY evolves"
+	cont "when it's exposed"
+	cont "to a MOON STONE."
 	done
 
 .UndergroundSignText:

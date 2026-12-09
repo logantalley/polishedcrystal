@@ -13,19 +13,177 @@ INCLUDE "data/maps/yellow_warps/Route20.asm"
 	bg_event 57, 11, BGEVENT_JUMPTEXT, .SeafoamIslandsEastSignText ; TEXT_ROUTE20_SEAFOAM_ISLANDS_EAST_SIGN
 
 	def_object_events
-	object_event 87, 8, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE20_SWIMMER1, OPP_SWIMMER, 9
-	object_event 68, 11, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE20_SWIMMER2, OPP_BEAUTY, 15
-	object_event 45, 10, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE20_SWIMMER3, OPP_BEAUTY, 6
-	object_event 55, 14, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE20_SWIMMER4, OPP_JR_TRAINER_F, 24
-	object_event 38, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE20_SWIMMER5, OPP_SWIMMER, 10
-	object_event 87, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE20_SWIMMER6, OPP_SWIMMER, 11
-	object_event 34, 9, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE20_COOLTRAINER_M, OPP_BIRD_KEEPER, 11
-	object_event 25, 7, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE20_SWIMMER7, OPP_BEAUTY, 7
-	object_event 24, 12, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE20_SWIMMER8, OPP_JR_TRAINER_F, 16
-	object_event 15, 8, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE20_SWIMMER9, OPP_BEAUTY, 8
+	object_event 87, 8, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer1Trainer, -1 ; TEXT_ROUTE20_SWIMMER1, OPP_SWIMMER, 9
+	object_event 68, 11, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer2Trainer, -1 ; TEXT_ROUTE20_SWIMMER2, OPP_BEAUTY, 15
+	object_event 45, 10, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Swimmer3Trainer, -1 ; TEXT_ROUTE20_SWIMMER3, OPP_BEAUTY, 6
+	object_event 55, 14, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer4Trainer, -1 ; TEXT_ROUTE20_SWIMMER4, OPP_JR_TRAINER_F, 24
+	object_event 38, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Swimmer5Trainer, -1 ; TEXT_ROUTE20_SWIMMER5, OPP_SWIMMER, 10
+	object_event 87, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer6Trainer, -1 ; TEXT_ROUTE20_SWIMMER6, OPP_SWIMMER, 11
+	object_event 34, 9, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerMTrainer, -1 ; TEXT_ROUTE20_COOLTRAINER_M, OPP_BIRD_KEEPER, 11
+	object_event 25, 7, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer7Trainer, -1 ; TEXT_ROUTE20_SWIMMER7, OPP_BEAUTY, 7
+	object_event 24, 12, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Swimmer8Trainer, -1 ; TEXT_ROUTE20_SWIMMER8, OPP_JR_TRAINER_F, 16
+	object_event 15, 8, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer9Trainer, -1 ; TEXT_ROUTE20_SWIMMER9, OPP_BEAUTY, 8
 
-.Todo:
-	text "TODO"
+.Swimmer1SeenText:
+	text "The water is"
+	line "shallow here."
+	done
+
+.Swimmer1BeatenText:
+	text "Splash!"
+	done
+
+.Swimmer1Trainer:
+	generictrainer SWIMMERM, 9, EVENT_BEAT_ROUTE_20_TRAINER_0, .Swimmer1SeenText, .Swimmer1BeatenText
+	text "I wish I could"
+	line "ride my POKéMON."
+	done
+
+.Swimmer2SeenText:
+	text "SEAFOAM is a"
+	line "quiet getaway!"
+	done
+
+.Swimmer2BeatenText:
+	text "Quit it!"
+	done
+
+.Swimmer2Trainer:
+	generictrainer BEAUTY, 15, EVENT_BEAT_ROUTE_20_TRAINER_1, .Swimmer2SeenText, .Swimmer2BeatenText
+	text "There's a huge"
+	line "cavern underneath"
+	cont "this island."
+	done
+
+.Swimmer3SeenText:
+	text "I love floating"
+	line "with the fishes!"
+	done
+
+.Swimmer3BeatenText:
+	text "Yowch!"
+	done
+
+.Swimmer3Trainer:
+	generictrainer BEAUTY, 6, EVENT_BEAT_ROUTE_20_TRAINER_2, .Swimmer3SeenText, .Swimmer3BeatenText
+	text "Want to float"
+	line "with me?"
+	done
+
+.Swimmer4SeenText:
+	text "Are you on"
+	line "vacation too?"
+	done
+
+.Swimmer4BeatenText:
+	text "No"
+	line "mercy at all!"
+	done
+
+.Swimmer4Trainer:
+	generictrainer PICNICKER, 24, EVENT_BEAT_ROUTE_20_TRAINER_3, .Swimmer4SeenText, .Swimmer4BeatenText
+	text "SEAFOAM used to"
+	line "be one island!"
+	done
+
+.Swimmer5SeenText:
+	text "Check out my buff"
+	line "physique!"
+	done
+
+.Swimmer5BeatenText:
+	text "Wimpy!"
+	done
+
+.Swimmer5Trainer:
+	generictrainer SWIMMERM, 10, EVENT_BEAT_ROUTE_20_TRAINER_4, .Swimmer5SeenText, .Swimmer5BeatenText
+	text "I should've been"
+	line "buffing up my"
+	cont "POKéMON, not me!"
+	done
+
+.Swimmer6SeenText:
+	text "Why are you"
+	line "riding a POKéMON?"
+	cont "Can't you swim?"
+	done
+
+.Swimmer6BeatenText:
+	text "Ouch!"
+	line "Torpedoed!"
+	done
+
+.Swimmer6Trainer:
+	generictrainer SWIMMERM, 11, EVENT_BEAT_ROUTE_20_TRAINER_5, .Swimmer6SeenText, .Swimmer6BeatenText
+	text "Riding a POKéMON"
+	line "sure looks fun!"
+	done
+
+.CooltrainerMSeenText:
+	text "I rode my bird"
+	line "POKéMON here!"
+	done
+
+.CooltrainerMBeatenText:
+	text "Oh"
+	line "no!"
+	done
+
+.CooltrainerMTrainer:
+	generictrainer BIRD_KEEPER, 11, EVENT_BEAT_ROUTE_20_TRAINER_6, .CooltrainerMSeenText, .CooltrainerMBeatenText
+	text "My birds can't"
+	line "FLY me back!"
+	done
+
+.Swimmer7SeenText:
+	text "My boy friend gave"
+	line "me big pearls!"
+	done
+
+.Swimmer7BeatenText:
+	text "Don't"
+	line "touch my pearls!"
+	done
+
+.Swimmer7Trainer:
+	generictrainer BEAUTY, 7, EVENT_BEAT_ROUTE_20_TRAINER_7, .Swimmer7SeenText, .Swimmer7BeatenText
+	text "Will my pearls"
+	line "grow bigger"
+	cont "inside CLOYSTER?"
+	done
+
+.Swimmer8SeenText:
+	text "I swam here from"
+	line "CINNABAR ISLAND!"
+	done
+
+.Swimmer8BeatenText:
+	text "I'm"
+	line "so disappointed!"
+	done
+
+.Swimmer8Trainer:
+	generictrainer PICNICKER, 16, EVENT_BEAT_ROUTE_20_TRAINER_8, .Swimmer8SeenText, .Swimmer8BeatenText
+	text "POKéMON have"
+	line "taken over an"
+	cont "abandoned mansion"
+	cont "on CINNABAR!"
+	done
+
+.Swimmer9SeenText:
+	text "CINNABAR, in the"
+	line "west, has a LAB"
+	cont "for POKéMON."
+	done
+
+.Swimmer9BeatenText:
+	text "Wait!"
+	done
+
+.Swimmer9Trainer:
+	generictrainer BEAUTY, 8, EVENT_BEAT_ROUTE_20_TRAINER_9, .Swimmer9SeenText, .Swimmer9BeatenText
+	text "CINNABAR is a "
+	line "volcanic island!"
 	done
 
 .SeafoamIslandsWestSignText:

@@ -11,20 +11,122 @@ INCLUDE "data/maps/yellow_warps/SSAnneB1FRooms.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 0, 13, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNEB1FROOMS_SAILOR1, OPP_SAILOR, 3
-	object_event 2, 11, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNEB1FROOMS_SAILOR2, OPP_SAILOR, 4
-	object_event 12, 3, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNEB1FROOMS_SAILOR3, OPP_SAILOR, 5
-	object_event 22, 2, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNEB1FROOMS_SAILOR4, OPP_SAILOR, 6
-	object_event 0, 2, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNEB1FROOMS_SAILOR5, OPP_SAILOR, 7
-	object_event 0, 4, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNEB1FROOMS_FISHER, OPP_FISHER, 2
+	object_event 0, 13, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Sailor1Trainer, -1 ; TEXT_SSANNEB1FROOMS_SAILOR1, OPP_SAILOR, 3
+	object_event 2, 11, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Sailor2Trainer, -1 ; TEXT_SSANNEB1FROOMS_SAILOR2, OPP_SAILOR, 4
+	object_event 12, 3, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Sailor3Trainer, -1 ; TEXT_SSANNEB1FROOMS_SAILOR3, OPP_SAILOR, 5
+	object_event 22, 2, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Sailor4Trainer, -1 ; TEXT_SSANNEB1FROOMS_SAILOR4, OPP_SAILOR, 6
+	object_event 0, 2, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Sailor5Trainer, -1 ; TEXT_SSANNEB1FROOMS_SAILOR5, OPP_SAILOR, 7
+	object_event 0, 4, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .FisherTrainer, -1 ; TEXT_SSANNEB1FROOMS_FISHER, OPP_FISHER, 2
 	object_event 10, 13, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .SuperNerdText, -1 ; TEXT_SSANNEB1FROOMS_SUPER_NERD
 	pokemon_event 11, 12, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .Todo, -1 ; TEXT_SSANNEB1FROOMS_MACHOKE
 	object_event 20, 2, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SS_ANNE_B1F_ROOMS_ITEM_1 ; TEXT_SSANNEB1FROOMS_ETHER, ETHER
 	object_event 10, 2, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SS_ANNE_B1F_ROOMS_ITEM_2 ; TEXT_SSANNEB1FROOMS_TM_REST, TM_REST
 	object_event 12, 11, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SS_ANNE_B1F_ROOMS_ITEM_3 ; TEXT_SSANNEB1FROOMS_MAX_POTION, MAX_POTION
 
-.Todo:
-	text "TODO"
+.Sailor1SeenText:
+	text "You know what they"
+	line "say about sailors"
+	cont "and fighting!"
+	done
+
+.Sailor1BeatenText:
+	text "Right!"
+	line "Good fight, mate!"
+	done
+
+.Sailor1Trainer:
+	generictrainer SAILOR, 3, EVENT_BEAT_SS_ANNE_10_TRAINER_0, .Sailor1SeenText, .Sailor1BeatenText
+	text "Haha! Want to be"
+	line "a sailor, mate?"
+	done
+
+.Sailor2SeenText:
+	text "My sailor's pride"
+	line "is at stake!"
+	done
+
+.Sailor2BeatenText:
+	text "Your"
+	line "spirit sank me!"
+	done
+
+.Sailor2Trainer:
+	generictrainer SAILOR, 4, EVENT_BEAT_SS_ANNE_10_TRAINER_1, .Sailor2SeenText, .Sailor2BeatenText
+	text "Did you see the"
+	line "FISHING GURU in"
+	cont "VERMILION CITY?"
+	done
+
+.Sailor3SeenText:
+	text "Us sailors have"
+	line "POKéMON too!"
+	done
+
+.Sailor3BeatenText:
+	text "OK, "
+	line "you're not bad."
+	done
+
+.Sailor3Trainer:
+	generictrainer SAILOR, 5, EVENT_BEAT_SS_ANNE_10_TRAINER_2, .Sailor3SeenText, .Sailor3BeatenText
+	text "We caught all our"
+	line "POKéMON while"
+	cont "out at sea!"
+	done
+
+.Sailor4SeenText:
+	text "I like feisty"
+	line "kids like you!"
+	done
+
+.Sailor4BeatenText:
+	text "Argh!"
+	line "Lost it!"
+	done
+
+.Sailor4Trainer:
+	generictrainer SAILOR, 6, EVENT_BEAT_SS_ANNE_10_TRAINER_3, .Sailor4SeenText, .Sailor4BeatenText
+	text "Sea POKéMON live"
+	line "in deep water."
+	cont "You'll need a ROD!"
+	done
+
+.Sailor5SeenText:
+	text "Matey, you're"
+	line "walking the plank"
+	cont "if you lose!"
+	done
+
+.Sailor5BeatenText:
+	text "Argh!"
+	line "Beaten by a kid!"
+	done
+
+.Sailor5Trainer:
+	generictrainer SAILOR, 7, EVENT_BEAT_SS_ANNE_10_TRAINER_4, .Sailor5SeenText, .Sailor5BeatenText
+	text "Jellyfish some-"
+	line "times drift into"
+	cont "the ship."
+	done
+
+.FisherSeenText:
+	text "Hello stranger!"
+	line "Stop and chat!"
+	para "All my POKéMON"
+	line "are from the sea!"
+	done
+
+.FisherBeatenText:
+	text "Darn!"
+	line "I let that one"
+	cont "get away!"
+	done
+
+.FisherTrainer:
+	generictrainer FISHER, 2, EVENT_BEAT_SS_ANNE_10_TRAINER_5, .FisherSeenText, .FisherBeatenText
+	text "I was going to"
+	line "make you my"
+	cont "assistant too!"
 	done
 
 .SuperNerdText:
@@ -33,4 +135,8 @@ INCLUDE "data/maps/yellow_warps/SSAnneB1FRooms.asm"
 	para "He has enough"
 	line "STRENGTH to move"
 	cont "big rocks!"
+	done
+
+.Todo:
+	text "TODO"
 	done

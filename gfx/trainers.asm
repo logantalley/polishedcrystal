@@ -76,7 +76,7 @@ SECTION "BlainePic", ROMX
 BlainePic: INCBIN "gfx/trainers/blaine.2bpp.lzp"
 
 SECTION "BluePic", ROMX
-Rival0Pic: ; Yellow's rival
+Rival0Pic: ; Yellow's rival (RIVAL0-2)
 BluePic: INCBIN "gfx/trainers/blue.2bpp.lzp"
 
 SECTION "RedPic", ROMX
@@ -84,12 +84,6 @@ RedPic: INCBIN "gfx/trainers/red.2bpp.lzp"
 
 SECTION "LeafPic", ROMX
 LeafPic: INCBIN "gfx/trainers/leaf.2bpp.lzp"
-
-SECTION "Rival1Pic", ROMX
-Rival1Pic: INCBIN "gfx/trainers/rival1.2bpp.lzp"
-
-SECTION "Rival2Pic", ROMX
-Rival2Pic: INCBIN "gfx/trainers/rival2.2bpp.lzp"
 
 SECTION "Lyra1Pic", ROMX
 Lyra1Pic: INCBIN "gfx/trainers/lyra1.2bpp.lzp"

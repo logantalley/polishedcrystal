@@ -12,16 +12,129 @@ INCLUDE "data/maps/yellow_warps/RockTunnel1F.asm"
 	bg_event 11, 29, BGEVENT_JUMPTEXT, .SignText ; TEXT_ROCKTUNNEL1F_SIGN
 
 	def_object_events
-	object_event 7, 5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROCKTUNNEL1F_HIKER1, OPP_HIKER, 12
-	object_event 5, 16, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROCKTUNNEL1F_HIKER2, OPP_HIKER, 13
-	object_event 17, 15, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROCKTUNNEL1F_HIKER3, OPP_HIKER, 14
-	object_event 23, 8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROCKTUNNEL1F_SUPER_NERD, OPP_POKEMANIAC, 7
-	object_event 37, 21, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROCKTUNNEL1F_COOLTRAINER_F1, OPP_JR_TRAINER_F, 17
-	object_event 22, 24, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROCKTUNNEL1F_COOLTRAINER_F2, OPP_JR_TRAINER_F, 18
-	object_event 32, 24, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROCKTUNNEL1F_COOLTRAINER_F3, OPP_JR_TRAINER_F, 19
+	object_event 7, 5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Hiker1Trainer, -1 ; TEXT_ROCKTUNNEL1F_HIKER1, OPP_HIKER, 12
+	object_event 5, 16, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Hiker2Trainer, -1 ; TEXT_ROCKTUNNEL1F_HIKER2, OPP_HIKER, 13
+	object_event 17, 15, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Hiker3Trainer, -1 ; TEXT_ROCKTUNNEL1F_HIKER3, OPP_HIKER, 14
+	object_event 23, 8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .SuperNerdTrainer, -1 ; TEXT_ROCKTUNNEL1F_SUPER_NERD, OPP_POKEMANIAC, 7
+	object_event 37, 21, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerF1Trainer, -1 ; TEXT_ROCKTUNNEL1F_COOLTRAINER_F1, OPP_JR_TRAINER_F, 17
+	object_event 22, 24, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerF2Trainer, -1 ; TEXT_ROCKTUNNEL1F_COOLTRAINER_F2, OPP_JR_TRAINER_F, 18
+	object_event 32, 24, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerF3Trainer, -1 ; TEXT_ROCKTUNNEL1F_COOLTRAINER_F3, OPP_JR_TRAINER_F, 19
 
-.Todo:
-	text "TODO"
+.Hiker1SeenText:
+	text "This tunnel goes"
+	line "a long way, kid!"
+	done
+
+.Hiker1BeatenText:
+	text "Doh!"
+	line "You win!"
+	done
+
+.Hiker1Trainer:
+	generictrainer HIKER, 12, EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_0, .Hiker1SeenText, .Hiker1BeatenText
+	text "Watch for ONIX!"
+	line "It can put the"
+	cont "squeeze on you!"
+	done
+
+.Hiker2SeenText:
+	text "Hmm. Maybe I'm"
+	line "lost in here..."
+	done
+
+.Hiker2BeatenText:
+	text "Ease up!"
+	line "What am I doing?"
+	cont "Which way is out?"
+	done
+
+.Hiker2Trainer:
+	generictrainer HIKER, 13, EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_1, .Hiker2SeenText, .Hiker2BeatenText
+	text "That sleeping"
+	line "POKéMON on ROUTE"
+	cont "12 forced me to"
+	cont "take this detour."
+	done
+
+.Hiker3SeenText:
+	text "Outsiders like"
+	line "you need to show"
+	cont "me some respect!"
+	done
+
+.Hiker3BeatenText:
+	text "I give!"
+	done
+
+.Hiker3Trainer:
+	generictrainer HIKER, 14, EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_2, .Hiker3SeenText, .Hiker3BeatenText
+	text "You're talented"
+	line "enough to hike!"
+	done
+
+.SuperNerdSeenText:
+	text "POKéMON fight!"
+	line "Ready, go!"
+	done
+
+.SuperNerdBeatenText:
+	text "Game"
+	line "over!"
+	done
+
+.SuperNerdTrainer:
+	generictrainer POKEMANIAC, 7, EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_3, .SuperNerdSeenText, .SuperNerdBeatenText
+	text "Oh well, I'll get"
+	line "a ZUBAT as I go!"
+	done
+
+.CooltrainerF1SeenText:
+	text "Eek! Don't try"
+	line "anything funny in"
+	cont "the dark!"
+	done
+
+.CooltrainerF1BeatenText:
+	text "It"
+	line "was too dark!"
+	done
+
+.CooltrainerF1Trainer:
+	generictrainer PICNICKER, 17, EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_4, .CooltrainerF1SeenText, .CooltrainerF1BeatenText
+	text "I saw a MACHOP"
+	line "in this tunnel!"
+	done
+
+.CooltrainerF2SeenText:
+	text "I came this far"
+	line "for POKéMON!"
+	done
+
+.CooltrainerF2BeatenText:
+	text "I'm"
+	line "out of POKéMON!"
+	done
+
+.CooltrainerF2Trainer:
+	generictrainer PICNICKER, 18, EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_5, .CooltrainerF2SeenText, .CooltrainerF2BeatenText
+	text "You looked cute"
+	line "and harmless!"
+	done
+
+.CooltrainerF3SeenText:
+	text "You have POKéMON!"
+	line "Let's start!"
+	done
+
+.CooltrainerF3BeatenText:
+	text "You"
+	line "play hard!"
+	done
+
+.CooltrainerF3Trainer:
+	generictrainer PICNICKER, 19, EVENT_BEAT_ROCK_TUNNEL_1_TRAINER_6, .CooltrainerF3SeenText, .CooltrainerF3BeatenText
+	text "Whew! I'm all"
+	line "sweaty now!"
 	done
 
 .SignText:

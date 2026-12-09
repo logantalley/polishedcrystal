@@ -11,10 +11,48 @@ INCLUDE "data/maps/yellow_warps/RocketHideoutB3F.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 10, 22, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROCKETHIDEOUTB3F_ROCKET1, OPP_ROCKET, 14
-	object_event 26, 12, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROCKETHIDEOUTB3F_ROCKET2, OPP_ROCKET, 15
+	object_event 10, 22, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocket1Trainer, -1 ; TEXT_ROCKETHIDEOUTB3F_ROCKET1, OPP_ROCKET, 14
+	object_event 26, 12, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket2Trainer, -1 ; TEXT_ROCKETHIDEOUTB3F_ROCKET2, OPP_ROCKET, 15
 	object_event 26, 17, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROCKET_HIDEOUT_B3F_ITEM_1 ; TEXT_ROCKETHIDEOUTB3F_TM_DOUBLE_EDGE, TM_DOUBLE_EDGE
 	object_event 20, 14, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROCKET_HIDEOUT_B3F_ITEM_2 ; TEXT_ROCKETHIDEOUTB3F_RARE_CANDY, RARE_CANDY
+
+.Rocket1SeenText:
+	text "Stop meddling in"
+	line "TEAM ROCKET's"
+	cont "affairs!"
+	done
+
+.Rocket1BeatenText:
+	text "Oof!"
+	line "Taken down!"
+	done
+
+.Rocket1Trainer:
+	generictrainer GRUNTM, 14, EVENT_BEAT_ROCKET_HIDEOUT_3_TRAINER_0, .Rocket1SeenText, .Rocket1BeatenText
+	text "SILPH SCOPE?"
+	line "The machine the"
+	cont "BOSS stole. It's"
+	cont "here somewhere."
+	done
+
+.Rocket2SeenText:
+	text "We got word from"
+	line "upstairs that you"
+	cont "were coming!"
+	done
+
+.Rocket2BeatenText:
+	text "What?"
+	line "I lost? No!"
+	done
+
+.Rocket2Trainer:
+	generictrainer GRUNTM, 15, EVENT_BEAT_ROCKET_HIDEOUT_3_TRAINER_1, .Rocket2SeenText, .Rocket2BeatenText
+	text "Go ahead and go!"
+	line "But, you need the"
+	cont "LIFT KEY to run"
+	cont "the elevator!"
+	done
 
 .Todo:
 	text "TODO"

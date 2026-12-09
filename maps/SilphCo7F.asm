@@ -15,14 +15,83 @@ INCLUDE "data/maps/yellow_warps/SilphCo7F.asm"
 	object_event 13, 13, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO7F_SILPH_WORKER_M2
 	object_event 7, 10, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO7F_SILPH_WORKER_M3
 	object_event 10, 8, SPRITE_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO7F_SILPH_WORKER_M4
-	object_event 13, 1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_7F_1 ; TEXT_SILPHCO7F_ROCKET1, OPP_ROCKET, 32
-	object_event 2, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_7F_2 ; TEXT_SILPHCO7F_SCIENTIST, OPP_SCIENTIST, 8
-	object_event 20, 2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_7F_3 ; TEXT_SILPHCO7F_ROCKET2, OPP_ROCKET, 33
-	object_event 19, 14, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_7F_4 ; TEXT_SILPHCO7F_ROCKET3, OPP_ROCKET, 34
+	object_event 13, 1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocket1Trainer, EVENT_HIDE_SILPH_CO_7F_1 ; TEXT_SILPHCO7F_ROCKET1, OPP_ROCKET, 32
+	object_event 2, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .ScientistTrainer, EVENT_HIDE_SILPH_CO_7F_2 ; TEXT_SILPHCO7F_SCIENTIST, OPP_SCIENTIST, 8
+	object_event 20, 2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Rocket2Trainer, EVENT_HIDE_SILPH_CO_7F_3 ; TEXT_SILPHCO7F_ROCKET2, OPP_ROCKET, 33
+	object_event 19, 14, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket3Trainer, EVENT_HIDE_SILPH_CO_7F_4 ; TEXT_SILPHCO7F_ROCKET3, OPP_ROCKET, 34
 	object_event 3, 7, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_7F_RIVAL ; TEXT_SILPHCO7F_RIVAL
 	object_event 1, 9, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_7F_ITEM_1 ; TEXT_SILPHCO7F_CALCIUM, CALCIUM
 	object_event 24, 11, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_7F_ITEM_2 ; TEXT_SILPHCO7F_TM_SWORDS_DANCE, TM_SWORDS_DANCE
 
 .Todo:
 	text "TODO"
+	done
+
+.Rocket1SeenText:
+	text "Aha! I smell a"
+	line "little rat!"
+	done
+
+.Rocket1BeatenText:
+	text "Lights"
+	line "out!"
+	done
+
+.Rocket1Trainer:
+	generictrainer GRUNTM, 32, EVENT_BEAT_SILPH_CO_7F_TRAINER_0, .Rocket1SeenText, .Rocket1BeatenText
+	text "You won't find my"
+	line "BOSS by just"
+	cont "scurrying around!"
+	done
+
+.ScientistSeenText:
+	text "Heheh!"
+	para "You mistook me for"
+	line "a SILPH worker?"
+	done
+
+.ScientistBeatenText:
+	text "I'm"
+	line "done!"
+	done
+
+.ScientistTrainer:
+	generictrainer SCIENTIST, 8, EVENT_BEAT_SILPH_CO_7F_TRAINER_1, .ScientistSeenText, .ScientistBeatenText
+	text "Despite your age,"
+	line "you are a skilled"
+	cont "trainer!"
+	done
+
+.Rocket2SeenText:
+	text "I am one of the 4"
+	line "ROCKET BROTHERS!"
+	done
+
+.Rocket2BeatenText:
+	text "Aack!"
+	line "Brothers, I lost!"
+	done
+
+.Rocket2Trainer:
+	generictrainer GRUNTM, 33, EVENT_BEAT_SILPH_CO_7F_TRAINER_2, .Rocket2SeenText, .Rocket2BeatenText
+	text "Doesn't matter."
+	line "My brothers will"
+	cont "repay the favor!"
+	done
+
+.Rocket3SeenText:
+	text "A child intruder?"
+	line "That must be you!"
+	done
+
+.Rocket3BeatenText:
+	text "Fine!"
+	line "I lost!"
+	done
+
+.Rocket3Trainer:
+	generictrainer GRUNTM, 34, EVENT_BEAT_SILPH_CO_7F_TRAINER_3, .Rocket3SeenText, .Rocket3BeatenText
+	text "Go on home"
+	line "before my BOSS"
+	cont "gets ticked off!"
 	done

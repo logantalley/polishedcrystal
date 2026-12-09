@@ -11,10 +11,10 @@ INCLUDE "data/maps/yellow_warps/SSAnne1FRooms.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 2, 3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE1FROOMS_GENTLEMAN1, OPP_GENTLEMAN, 1
-	object_event 11, 4, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE1FROOMS_GENTLEMAN2, OPP_GENTLEMAN, 2
-	object_event 11, 14, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE1FROOMS_YOUNGSTER, OPP_YOUNGSTER, 8
-	object_event 13, 11, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE1FROOMS_COOLTRAINER_F, OPP_LASS, 11
+	object_event 2, 3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Gentleman1Trainer, -1 ; TEXT_SSANNE1FROOMS_GENTLEMAN1, OPP_GENTLEMAN, 1
+	object_event 11, 4, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Gentleman2Trainer, -1 ; TEXT_SSANNE1FROOMS_GENTLEMAN2, OPP_GENTLEMAN, 2
+	object_event 11, 14, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .YoungsterTrainer, -1 ; TEXT_SSANNE1FROOMS_YOUNGSTER, OPP_YOUNGSTER, 8
+	object_event 13, 11, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerFTrainer, -1 ; TEXT_SSANNE1FROOMS_COOLTRAINER_F, OPP_LASS, 11
 	object_event 22, 3, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Girl1Text, -1 ; TEXT_SSANNE1FROOMS_GIRL1
 	object_event 0, 14, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .MiddleAgedManText, -1 ; TEXT_SSANNE1FROOMS_MIDDLE_AGED_MAN
 	object_event 2, 11, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .LittleGirlText, -1 ; TEXT_SSANNE1FROOMS_LITTLE_GIRL
@@ -23,8 +23,77 @@ INCLUDE "data/maps/yellow_warps/SSAnne1FRooms.asm"
 	object_event 12, 15, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SS_ANNE_1F_ROOMS_ITEM ; TEXT_SSANNE1FROOMS_TM_BODY_SLAM, TM_BODY_SLAM
 	object_event 21, 13, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Gentleman3Text, -1 ; TEXT_SSANNE1FROOMS_GENTLEMAN3
 
-.Todo:
-	text "TODO"
+.Gentleman1SeenText:
+	text "I travel alone"
+	line "on my journeys!"
+	para "My POKéMON are my"
+	line "only friends!"
+	done
+
+.Gentleman1BeatenText:
+	text "My, my"
+	line "friends..."
+	done
+
+.Gentleman1Trainer:
+	generictrainer GENTLEMAN, 1, EVENT_BEAT_SS_ANNE_8_TRAINER_0, .Gentleman1SeenText, .Gentleman1BeatenText
+	text "You should be"
+	line "nice to friends!"
+	done
+
+.Gentleman2SeenText:
+	text "You pup! How dare"
+	line "you barge in!"
+	done
+
+.Gentleman2BeatenText:
+	text "Humph!"
+	line "You rude child!"
+	done
+
+.Gentleman2Trainer:
+	generictrainer GENTLEMAN, 2, EVENT_BEAT_SS_ANNE_8_TRAINER_1, .Gentleman2SeenText, .Gentleman2BeatenText
+	text "I wish to be left"
+	line "alone! Get out!"
+	done
+
+.YoungsterSeenText:
+	text "I love POKéMON!"
+	line "Do you?"
+	done
+
+.YoungsterBeatenText:
+	text "Wow! "
+	line "You're great!"
+	done
+
+.YoungsterTrainer:
+	generictrainer YOUNGSTER, 8, EVENT_BEAT_SS_ANNE_8_TRAINER_2, .YoungsterSeenText, .YoungsterBeatenText
+	text "Let me be your"
+	line "friend, OK?"
+	para "Then we can trade"
+	line "POKéMON!"
+	done
+
+.CooltrainerFSeenText:
+	text "I collected these"
+	line "POKéMON from all"
+	cont "around the world!"
+	done
+
+.CooltrainerFBeatenText:
+	text "Oh no!"
+	line "I went around the"
+	cont "world for these!"
+	done
+
+.CooltrainerFTrainer:
+	generictrainer LASS, 11, EVENT_BEAT_SS_ANNE_8_TRAINER_3, .CooltrainerFSeenText, .CooltrainerFBeatenText
+	text "You hurt my poor"
+	line "worldly POKéMON!"
+	para "I demand that you"
+	line "heal them at a"
+	cont "POKéMON CENTER!"
 	done
 
 .Girl1Text:
@@ -41,6 +110,10 @@ INCLUDE "data/maps/yellow_warps/SSAnne1FRooms.asm"
 .LittleGirlText:
 	text "I always travel"
 	line "with WIGGLYTUFF!"
+	done
+
+.Todo:
+	text "TODO"
 	done
 
 .Girl2Text:

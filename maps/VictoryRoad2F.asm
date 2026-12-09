@@ -11,11 +11,11 @@ INCLUDE "data/maps/yellow_warps/VictoryRoad2F.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 12, 9, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VICTORYROAD2F_HIKER, OPP_BLACKBELT, 9
-	object_event 21, 13, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VICTORYROAD2F_SUPER_NERD1, OPP_JUGGLER, 2
-	object_event 19, 8, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VICTORYROAD2F_COOLTRAINER_M, OPP_TAMER, 5
-	object_event 4, 2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VICTORYROAD2F_SUPER_NERD2, OPP_POKEMANIAC, 6
-	object_event 26, 3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VICTORYROAD2F_SUPER_NERD3, OPP_JUGGLER, 5
+	object_event 12, 9, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .HikerTrainer, -1 ; TEXT_VICTORYROAD2F_HIKER, OPP_BLACKBELT, 9
+	object_event 21, 13, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .SuperNerd1Trainer, -1 ; TEXT_VICTORYROAD2F_SUPER_NERD1, OPP_JUGGLER, 2
+	object_event 19, 8, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerMTrainer, -1 ; TEXT_VICTORYROAD2F_COOLTRAINER_M, OPP_TAMER, 5
+	object_event 4, 2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, .SuperNerd2Trainer, -1 ; TEXT_VICTORYROAD2F_SUPER_NERD2, OPP_POKEMANIAC, 6
+	object_event 26, 3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .SuperNerd3Trainer, -1 ; TEXT_VICTORYROAD2F_SUPER_NERD3, OPP_JUGGLER, 5
 	pokemon_event 11, 5, PIDGEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, .Todo, EVENT_HIDE_MOLTRES ; TEXT_VICTORYROAD2F_MOLTRES, MOLTRES, 50
 	object_event 27, 5, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_VICTORY_ROAD_2F_ITEM_1 ; TEXT_VICTORYROAD2F_TM_SUBMISSION, TM_SUBMISSION
 	object_event 18, 9, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_VICTORY_ROAD_2F_ITEM_2 ; TEXT_VICTORYROAD2F_FULL_HEAL, FULL_HEAL
@@ -24,6 +24,94 @@ INCLUDE "data/maps/yellow_warps/VictoryRoad2F.asm"
 	strengthboulder_event 4, 14, -1 ; TEXT_VICTORYROAD2F_BOULDER1
 	strengthboulder_event 5, 5, -1 ; TEXT_VICTORYROAD2F_BOULDER2
 	strengthboulder_event 23, 16, EVENT_HIDE_VICTORY_ROAD_2F_BOULDER ; TEXT_VICTORYROAD2F_BOULDER3
+
+.HikerSeenText:
+	text "VICTORY ROAD is"
+	line "the final test"
+	cont "for trainers!"
+	done
+
+.HikerBeatenText:
+	text "Aiyah!"
+	done
+
+.HikerTrainer:
+	generictrainer BLACKBELT_T, 9, EVENT_BEAT_VICTORY_ROAD_2_TRAINER_0, .HikerSeenText, .HikerBeatenText
+	text "If you get stuck,"
+	line "try moving some"
+	cont "boulders around!"
+	done
+
+.SuperNerd1SeenText:
+	text "Ah, so you wish"
+	line "to challenge the"
+	cont "ELITE FOUR?"
+	done
+
+.SuperNerd1BeatenText:
+	text "You"
+	line "got me!"
+	done
+
+.SuperNerd1Trainer:
+	generictrainer JUGGLER, 2, EVENT_BEAT_VICTORY_ROAD_2_TRAINER_1, .SuperNerd1SeenText, .SuperNerd1BeatenText
+	text "<RIVAL> also came"
+	line "through here!"
+	done
+
+.CooltrainerMSeenText:
+	text "Come on!"
+	line "I'll whip you!"
+	done
+
+.CooltrainerMBeatenText:
+	text "I got"
+	line "whipped!"
+	done
+
+.CooltrainerMTrainer:
+	generictrainer TAMER, 5, EVENT_BEAT_VICTORY_ROAD_2_TRAINER_2, .CooltrainerMSeenText, .CooltrainerMBeatenText
+	text "You earned the"
+	line "right to be on"
+	cont "VICTORY ROAD!"
+	done
+
+.SuperNerd2SeenText:
+	text "If you can get"
+	line "through here, you"
+	cont "can go meet the"
+	cont "ELITE FOUR!"
+	done
+
+.SuperNerd2BeatenText:
+	text "No!"
+	line "Unbelievable!"
+	done
+
+.SuperNerd2Trainer:
+	generictrainer POKEMANIAC, 6, EVENT_BEAT_VICTORY_ROAD_2_TRAINER_3, .SuperNerd2SeenText, .SuperNerd2BeatenText
+	text "I can beat you"
+	line "when it comes to"
+	cont "knowledge about"
+	cont "POKéMON!"
+	done
+
+.SuperNerd3SeenText:
+	text "Is VICTORY ROAD"
+	line "too tough?"
+	done
+
+.SuperNerd3BeatenText:
+	text "Well"
+	line "done!"
+	done
+
+.SuperNerd3Trainer:
+	generictrainer JUGGLER, 5, EVENT_BEAT_VICTORY_ROAD_2_TRAINER_4, .SuperNerd3SeenText, .SuperNerd3BeatenText
+	text "Many trainers give"
+	line "up the challenge"
+	cont "here."
+	done
 
 .Todo:
 	text "TODO"

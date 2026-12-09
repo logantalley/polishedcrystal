@@ -11,10 +11,10 @@ INCLUDE "data/maps/yellow_warps/SSAnne2FRooms.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 10, 2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_GENTLEMAN1, OPP_GENTLEMAN, 3
-	object_event 13, 4, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_FISHER, OPP_FISHER, 1
-	object_event 0, 14, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_GENTLEMAN2, OPP_GENTLEMAN, 5
-	object_event 2, 11, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_COOLTRAINER_F, OPP_LASS, 12
+	object_event 10, 2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Gentleman1Trainer, -1 ; TEXT_SSANNE2FROOMS_GENTLEMAN1, OPP_GENTLEMAN, 3
+	object_event 13, 4, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .FisherTrainer, -1 ; TEXT_SSANNE2FROOMS_FISHER, OPP_FISHER, 1
+	object_event 0, 14, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Gentleman2Trainer, -1 ; TEXT_SSANNE2FROOMS_GENTLEMAN2, OPP_GENTLEMAN, 5
+	object_event 2, 11, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerFTrainer, -1 ; TEXT_SSANNE2FROOMS_COOLTRAINER_F, OPP_LASS, 12
 	object_event 1, 2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_GENTLEMAN3
 	object_event 12, 1, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SS_ANNE_2F_ROOMS_ITEM_1 ; TEXT_SSANNE2FROOMS_MAX_ETHER, MAX_ETHER
 	object_event 21, 2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_GENTLEMAN4
@@ -24,6 +24,75 @@ INCLUDE "data/maps/yellow_warps/SSAnne2FRooms.asm"
 	object_event 11, 14, SPRITE_CHILD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .LittleBoyText, -1 ; TEXT_SSANNE2FROOMS_LITTLE_BOY
 	object_event 22, 12, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BrunetteGirlText, -1 ; TEXT_SSANNE2FROOMS_BRUNETTE_GIRL
 	object_event 20, 12, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BeautyText, -1 ; TEXT_SSANNE2FROOMS_BEAUTY
+
+.Gentleman1SeenText:
+	text "Competing against"
+	line "the young keeps"
+	cont "me youthful."
+	done
+
+.Gentleman1BeatenText:
+	text "Good"
+	line "fight! Ah, I feel"
+	cont "young again!"
+	done
+
+.Gentleman1Trainer:
+	generictrainer GENTLEMAN, 3, EVENT_BEAT_SS_ANNE_9_TRAINER_0, .Gentleman1SeenText, .Gentleman1BeatenText
+	text "15 years ago, I"
+	line "would have won!"
+	done
+
+.FisherSeenText:
+	text "Check out what I"
+	line "fished up!"
+	done
+
+.FisherBeatenText:
+	text "I'm"
+	line "all out!"
+	done
+
+.FisherTrainer:
+	generictrainer FISHER, 1, EVENT_BEAT_SS_ANNE_9_TRAINER_1, .FisherSeenText, .FisherBeatenText
+	text "Party?"
+	para "The cruise ship's"
+	line "party should be"
+	cont "over by now."
+	done
+
+.Gentleman2SeenText:
+	text "Which do you like,"
+	line "a strong or a"
+	cont "rare POKéMON?"
+	done
+
+.Gentleman2BeatenText:
+	text "I must"
+	line "salute you!"
+	done
+
+.Gentleman2Trainer:
+	generictrainer GENTLEMAN, 5, EVENT_BEAT_SS_ANNE_9_TRAINER_2, .Gentleman2SeenText, .Gentleman2BeatenText
+	text "I prefer strong"
+	line "and rare POKéMON."
+	done
+
+.CooltrainerFSeenText:
+	text "I never saw you"
+	line "at the party."
+	done
+
+.CooltrainerFBeatenText:
+	text "Take"
+	line "it easy!"
+	done
+
+.CooltrainerFTrainer:
+	generictrainer LASS, 12, EVENT_BEAT_SS_ANNE_9_TRAINER_3, .CooltrainerFSeenText, .CooltrainerFBeatenText
+	text "Oh, I adore your"
+	line "strong POKéMON!"
+	done
 
 .Todo:
 	text "TODO"

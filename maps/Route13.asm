@@ -14,20 +14,185 @@ INCLUDE "data/maps/yellow_warps/Route13.asm"
 	bg_event 31, 11, BGEVENT_JUMPTEXT, .SignText ; TEXT_ROUTE13_SIGN
 
 	def_object_events
-	object_event 49, 10, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE13_COOLTRAINER_M1, OPP_BIRD_KEEPER, 1
-	object_event 48, 10, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE13_COOLTRAINER_F1, OPP_JR_TRAINER_F, 12
-	object_event 27, 9, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE13_COOLTRAINER_F2, OPP_JR_TRAINER_F, 13
-	object_event 23, 10, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE13_COOLTRAINER_F3, OPP_JR_TRAINER_F, 14
-	object_event 50, 5, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE13_COOLTRAINER_F4, OPP_JR_TRAINER_F, 15
-	object_event 12, 4, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE13_COOLTRAINER_M2, OPP_BIRD_KEEPER, 2
-	object_event 33, 6, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE13_BEAUTY1, OPP_BEAUTY, 4
-	object_event 32, 6, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE13_BEAUTY2, OPP_BEAUTY, 5
-	object_event 10, 7, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE13_BIKER, OPP_BIKER, 1
-	object_event 7, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE13_COOLTRAINER_M3, OPP_BIRD_KEEPER, 3
+	object_event 49, 10, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerM1Trainer, -1 ; TEXT_ROUTE13_COOLTRAINER_M1, OPP_BIRD_KEEPER, 1
+	object_event 48, 10, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerF1Trainer, -1 ; TEXT_ROUTE13_COOLTRAINER_F1, OPP_JR_TRAINER_F, 12
+	object_event 27, 9, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerF2Trainer, -1 ; TEXT_ROUTE13_COOLTRAINER_F2, OPP_JR_TRAINER_F, 13
+	object_event 23, 10, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerF3Trainer, -1 ; TEXT_ROUTE13_COOLTRAINER_F3, OPP_JR_TRAINER_F, 14
+	object_event 50, 5, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerF4Trainer, -1 ; TEXT_ROUTE13_COOLTRAINER_F4, OPP_JR_TRAINER_F, 15
+	object_event 12, 4, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerM2Trainer, -1 ; TEXT_ROUTE13_COOLTRAINER_M2, OPP_BIRD_KEEPER, 2
+	object_event 33, 6, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Beauty1Trainer, -1 ; TEXT_ROUTE13_BEAUTY1, OPP_BEAUTY, 4
+	object_event 32, 6, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Beauty2Trainer, -1 ; TEXT_ROUTE13_BEAUTY2, OPP_BEAUTY, 5
+	object_event 10, 7, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .BikerTrainer, -1 ; TEXT_ROUTE13_BIKER, OPP_BIKER, 1
+	object_event 7, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerM3Trainer, -1 ; TEXT_ROUTE13_COOLTRAINER_M3, OPP_BIRD_KEEPER, 3
 	cuttree_event 34, 4, -1
 
-.Todo:
-	text "TODO"
+.CooltrainerM1SeenText:
+	text "My bird POKéMON"
+	line "want to scrap!"
+	done
+
+.CooltrainerM1BeatenText:
+	text "My"
+	line "bird combo lost?"
+	done
+
+.CooltrainerM1Trainer:
+	generictrainer BIRD_KEEPER, 1, EVENT_BEAT_ROUTE_13_TRAINER_0, .CooltrainerM1SeenText, .CooltrainerM1BeatenText
+	text "My POKéMON look"
+	line "happy even though"
+	cont "they lost."
+	done
+
+.CooltrainerF1SeenText:
+	text "I'm told I'm good"
+	line "for a kid!"
+	done
+
+.CooltrainerF1BeatenText:
+	text "Ohh!"
+	line "I lost!"
+	done
+
+.CooltrainerF1Trainer:
+	generictrainer PICNICKER, 12, EVENT_BEAT_ROUTE_13_TRAINER_1, .CooltrainerF1SeenText, .CooltrainerF1BeatenText
+	text "I want to become"
+	line "a good trainer."
+	cont "I'll train hard."
+	done
+
+.CooltrainerF2SeenText:
+	text "Wow! Your BADGEs"
+	line "are too cool!"
+	done
+
+.CooltrainerF2BeatenText:
+	text "Not"
+	line "enough!"
+	done
+
+.CooltrainerF2Trainer:
+	generictrainer PICNICKER, 13, EVENT_BEAT_ROUTE_13_TRAINER_2, .CooltrainerF2SeenText, .CooltrainerF2BeatenText
+	text "You got those"
+	line "BADGEs from GYM"
+	cont "LEADERs. I know!"
+	done
+
+.CooltrainerF3SeenText:
+	text "My cute POKéMON"
+	line "wish to make your"
+	cont "acquaintance."
+	done
+
+.CooltrainerF3BeatenText:
+	text "Wow!"
+	line "You totally won!"
+	done
+
+.CooltrainerF3Trainer:
+	generictrainer PICNICKER, 14, EVENT_BEAT_ROUTE_13_TRAINER_3, .CooltrainerF3SeenText, .CooltrainerF3BeatenText
+	text "You have to make"
+	line "POKéMON fight to"
+	cont "toughen them up!"
+	done
+
+.CooltrainerF4SeenText:
+	text "I found CARBOS in"
+	line "a cave once."
+	done
+
+.CooltrainerF4BeatenText:
+	text "Just"
+	line "messed up!"
+	done
+
+.CooltrainerF4Trainer:
+	generictrainer PICNICKER, 15, EVENT_BEAT_ROUTE_13_TRAINER_4, .CooltrainerF4SeenText, .CooltrainerF4BeatenText
+	text "CARBOS boosted"
+	line "the SPEED of my"
+	cont "POKéMON."
+	done
+
+.CooltrainerM2SeenText:
+	text "The wind's blowing"
+	line "my way!"
+	done
+
+.CooltrainerM2BeatenText:
+	text "The"
+	line "wind turned!"
+	done
+
+.CooltrainerM2Trainer:
+	generictrainer BIRD_KEEPER, 2, EVENT_BEAT_ROUTE_13_TRAINER_5, .CooltrainerM2SeenText, .CooltrainerM2BeatenText
+	text "I'm beat. I guess"
+	line "I'll FLY home."
+	done
+
+.Beauty1SeenText:
+	text "Sure, I'll play"
+	line "with you!"
+	done
+
+.Beauty1BeatenText:
+	text "Oh!"
+	line "You little brute!"
+	done
+
+.Beauty1Trainer:
+	generictrainer BEAUTY, 4, EVENT_BEAT_ROUTE_13_TRAINER_6, .Beauty1SeenText, .Beauty1BeatenText
+	text "I wonder which is"
+	line "stronger, male or"
+	cont "female POKéMON?"
+	done
+
+.Beauty2SeenText:
+	text "Do you want to"
+	line "POKéMON with me?"
+	done
+
+.Beauty2BeatenText:
+	text "It's over"
+	line "already?"
+	done
+
+.Beauty2Trainer:
+	generictrainer BEAUTY, 5, EVENT_BEAT_ROUTE_13_TRAINER_7, .Beauty2SeenText, .Beauty2BeatenText
+	text "I don't know"
+	line "anything about"
+	cont "POKéMON. I just"
+	cont "like cool ones!"
+	done
+
+.BikerSeenText:
+	text "What're you"
+	line "lookin' at?"
+	done
+
+.BikerBeatenText:
+	text "Dang!"
+	line "Stripped gears!"
+	done
+
+.BikerTrainer:
+	generictrainer BIKER, 1, EVENT_BEAT_ROUTE_13_TRAINER_8, .BikerSeenText, .BikerBeatenText
+	text "Get lost!"
+	done
+
+.CooltrainerM3SeenText:
+	text "I always go with"
+	line "bird POKéMON!"
+	done
+
+.CooltrainerM3BeatenText:
+	text "Out"
+	line "of power!"
+	done
+
+.CooltrainerM3Trainer:
+	generictrainer BIRD_KEEPER, 3, EVENT_BEAT_ROUTE_13_TRAINER_9, .CooltrainerM3SeenText, .CooltrainerM3BeatenText
+	text "I wish I could"
+	line "fly like PIDGEY"
+	cont "and PIDGEOTTO..."
 	done
 
 .TrainerTips1Text:

@@ -12,17 +12,177 @@ INCLUDE "data/maps/yellow_warps/Route9.asm"
 	bg_event 25,  7, BGEVENT_JUMPTEXT, .SignText ; TEXT_ROUTE9_SIGN
 
 	def_object_events
-	object_event 13, 10, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE9_COOLTRAINER_F1, OPP_JR_TRAINER_F, 5
-	object_event 24, 7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE9_COOLTRAINER_M1, OPP_YOUNGSTER, 14
-	object_event 31, 7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE9_COOLTRAINER_M2, OPP_JR_TRAINER_M, 8
-	object_event 48, 8, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE9_COOLTRAINER_F2, OPP_JR_TRAINER_F, 6
-	object_event 16, 15, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE9_HIKER1, OPP_HIKER, 11
-	object_event 43, 3, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE9_HIKER2, OPP_HIKER, 6
-	object_event 22, 2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE9_YOUNGSTER1, OPP_BUG_CATCHER, 13
-	object_event 45, 15, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE9_HIKER3, OPP_HIKER, 5
-	object_event 40, 8, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE9_YOUNGSTER2, OPP_BUG_CATCHER, 14
+	object_event 13, 10, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF1Trainer, -1 ; TEXT_ROUTE9_COOLTRAINER_F1, OPP_JR_TRAINER_F, 5
+	object_event 24, 7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerM1Trainer, -1 ; TEXT_ROUTE9_COOLTRAINER_M1, OPP_YOUNGSTER, 14
+	object_event 31, 7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerM2Trainer, -1 ; TEXT_ROUTE9_COOLTRAINER_M2, OPP_JR_TRAINER_M, 8
+	object_event 48, 8, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerF2Trainer, -1 ; TEXT_ROUTE9_COOLTRAINER_F2, OPP_JR_TRAINER_F, 6
+	object_event 16, 15, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Hiker1Trainer, -1 ; TEXT_ROUTE9_HIKER1, OPP_HIKER, 11
+	object_event 43, 3, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Hiker2Trainer, -1 ; TEXT_ROUTE9_HIKER2, OPP_HIKER, 6
+	object_event 22, 2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Youngster1Trainer, -1 ; TEXT_ROUTE9_YOUNGSTER1, OPP_BUG_CATCHER, 13
+	object_event 45, 15, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Hiker3Trainer, -1 ; TEXT_ROUTE9_HIKER3, OPP_HIKER, 5
+	object_event 40, 8, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Youngster2Trainer, -1 ; TEXT_ROUTE9_YOUNGSTER2, OPP_BUG_CATCHER, 14
 	object_event 10, 15, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROUTE_9_ITEM ; TEXT_ROUTE9_TM_TELEPORT, TM_TELEPORT
 	cuttree_event 5, 8, -1
+
+.CooltrainerF1SeenText:
+	text "You have POKéMON"
+	line "with you!"
+	cont "You're mine!"
+	done
+
+.CooltrainerF1BeatenText:
+	text "You"
+	line "deceived me!"
+	done
+
+.CooltrainerF1Trainer:
+	generictrainer PICNICKER, 5, EVENT_BEAT_ROUTE_9_TRAINER_0, .CooltrainerF1SeenText, .CooltrainerF1BeatenText
+	text "You need light to"
+	line "get through that"
+	cont "dark tunnel ahead."
+	done
+
+.CooltrainerM1SeenText:
+	text "I aim to be the"
+	line "ultimate trainer!"
+	done
+
+.CooltrainerM1BeatenText:
+	text "My"
+	line "SANDSHREW lost?"
+	done
+
+.CooltrainerM1Trainer:
+	generictrainer YOUNGSTER, 14, EVENT_BEAT_ROUTE_9_TRAINER_1, .CooltrainerM1SeenText, .CooltrainerM1BeatenText
+	text "I'll restart my"
+	line "100-win streak"
+	cont "with SANDSHREW."
+	done
+
+.CooltrainerM2SeenText:
+	text "I'm taking ROCK"
+	line "TUNNEL to go to"
+	cont "LAVENDER..."
+	done
+
+.CooltrainerM2BeatenText:
+	text "Can't"
+	line "measure up!"
+	done
+
+.CooltrainerM2Trainer:
+	generictrainer CAMPER, 8, EVENT_BEAT_ROUTE_9_TRAINER_2, .CooltrainerM2SeenText, .CooltrainerM2BeatenText
+	text "Are you off to"
+	line "ROCK TUNNEL too?"
+	done
+
+.CooltrainerF2SeenText:
+	text "Don't you dare"
+	line "condescend me!"
+	done
+
+.CooltrainerF2BeatenText:
+	text "No!"
+	line "You're too much!"
+	done
+
+.CooltrainerF2Trainer:
+	generictrainer PICNICKER, 6, EVENT_BEAT_ROUTE_9_TRAINER_3, .CooltrainerF2SeenText, .CooltrainerF2BeatenText
+	text "You're obviously"
+	line "talented! Good"
+	cont "luck to you!"
+	done
+
+.Hiker1SeenText:
+	text "Bwahaha!"
+	line "Great! I was"
+	cont "bored, eh!"
+	done
+
+.Hiker1BeatenText:
+	text "Keep it"
+	line "coming, eh!"
+	para "Oh wait. I'm out"
+	line "of POKéMON!"
+	done
+
+.Hiker1Trainer:
+	generictrainer HIKER, 11, EVENT_BEAT_ROUTE_9_TRAINER_4, .Hiker1SeenText, .Hiker1BeatenText
+	text "You sure had guts"
+	line "standing up to me"
+	cont "there, eh?"
+	done
+
+.Hiker2SeenText:
+	text "Hahaha!"
+	line "Aren't you a"
+	cont "little toughie!"
+	done
+
+.Hiker2BeatenText:
+	text "What's"
+	line "that?"
+	done
+
+.Hiker2Trainer:
+	generictrainer HIKER, 6, EVENT_BEAT_ROUTE_9_TRAINER_5, .Hiker2SeenText, .Hiker2BeatenText
+	text "Hahaha! Kids"
+	line "should be tough!"
+	done
+
+.Youngster1SeenText:
+	text "I got up early"
+	line "every day to"
+	cont "raise my POKéMON"
+	cont "from cocoons!"
+	done
+
+.Youngster1BeatenText:
+	text "WHAT?"
+	para "What a total"
+	line "waste of time!"
+	done
+
+.Youngster1Trainer:
+	generictrainer BUG_CATCHER, 13, EVENT_BEAT_ROUTE_9_TRAINER_6, .Youngster1SeenText, .Youngster1BeatenText
+	text "I have to collect"
+	line "more than bugs to"
+	cont "get stronger..."
+	done
+
+.Hiker3SeenText:
+	text "Hahahaha!"
+	line "Come on, dude!"
+	done
+
+.Hiker3BeatenText:
+	text "Hahahaha!"
+	line "You beat me fair!"
+	done
+
+.Hiker3Trainer:
+	generictrainer HIKER, 5, EVENT_BEAT_ROUTE_9_TRAINER_7, .Hiker3SeenText, .Hiker3BeatenText
+	text "Hahahaha!"
+	line "Us hearty guys"
+	cont "always laugh!"
+	done
+
+.Youngster2SeenText:
+	text "Go, my super bug"
+	line "POKéMON!"
+	done
+
+.Youngster2BeatenText:
+	text "My"
+	line "bugs..."
+	done
+
+.Youngster2Trainer:
+	generictrainer BUG_CATCHER, 14, EVENT_BEAT_ROUTE_9_TRAINER_8, .Youngster2SeenText, .Youngster2BeatenText
+	text "If you don't like"
+	line "bug POKéMON, you"
+	cont "bug me!"
+	done
 
 .Todo:
 	text "TODO"

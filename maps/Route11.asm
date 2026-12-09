@@ -12,19 +12,183 @@ INCLUDE "data/maps/yellow_warps/Route11.asm"
 	bg_event  1,  5, BGEVENT_JUMPTEXT, .DiglettscaveSignText ; TEXT_ROUTE11_DIGLETTSCAVE_SIGN
 
 	def_object_events
-	object_event 10, 14, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE11_GAMBLER1, OPP_GAMBLER, 1
-	object_event 26, 9, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE11_GAMBLER2, OPP_GAMBLER, 2
-	object_event 13, 5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE11_YOUNGSTER1, OPP_YOUNGSTER, 9
-	object_event 36, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE11_SUPER_NERD1, OPP_ENGINEER, 2
-	object_event 22, 4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE11_YOUNGSTER2, OPP_YOUNGSTER, 10
-	object_event 45, 7, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE11_GAMBLER3, OPP_GAMBLER, 3
-	object_event 33, 3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE11_GAMBLER4, OPP_GAMBLER, 4
-	object_event 43, 5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE11_YOUNGSTER3, OPP_YOUNGSTER, 11
-	object_event 45, 16, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE11_SUPER_NERD2, OPP_ENGINEER, 3
-	object_event 22, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE11_YOUNGSTER4, OPP_YOUNGSTER, 12
+	object_event 10, 14, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Gambler1Trainer, -1 ; TEXT_ROUTE11_GAMBLER1, OPP_GAMBLER, 1
+	object_event 26, 9, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Gambler2Trainer, -1 ; TEXT_ROUTE11_GAMBLER2, OPP_GAMBLER, 2
+	object_event 13, 5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster1Trainer, -1 ; TEXT_ROUTE11_YOUNGSTER1, OPP_YOUNGSTER, 9
+	object_event 36, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .SuperNerd1Trainer, -1 ; TEXT_ROUTE11_SUPER_NERD1, OPP_ENGINEER, 2
+	object_event 22, 4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Youngster2Trainer, -1 ; TEXT_ROUTE11_YOUNGSTER2, OPP_YOUNGSTER, 10
+	object_event 45, 7, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Gambler3Trainer, -1 ; TEXT_ROUTE11_GAMBLER3, OPP_GAMBLER, 3
+	object_event 33, 3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Gambler4Trainer, -1 ; TEXT_ROUTE11_GAMBLER4, OPP_GAMBLER, 4
+	object_event 43, 5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Youngster3Trainer, -1 ; TEXT_ROUTE11_YOUNGSTER3, OPP_YOUNGSTER, 11
+	object_event 45, 16, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .SuperNerd2Trainer, -1 ; TEXT_ROUTE11_SUPER_NERD2, OPP_ENGINEER, 3
+	object_event 22, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Youngster4Trainer, -1 ; TEXT_ROUTE11_YOUNGSTER4, OPP_YOUNGSTER, 12
 
-.Todo:
-	text "TODO"
+.Gambler1SeenText:
+	text "Win, lose or draw!"
+	done
+
+.Gambler1BeatenText:
+	text "Atcha!"
+	line "Didn't go my way!"
+	done
+
+.Gambler1Trainer:
+	generictrainer POKEFANM, 1, EVENT_BEAT_ROUTE_11_TRAINER_0, .Gambler1SeenText, .Gambler1BeatenText
+	text "POKéMON is life!"
+	line "And to live is to"
+	cont "gamble!"
+	done
+
+.Gambler2SeenText:
+	text "Competition! I"
+	line "can't get enough!"
+	done
+
+.Gambler2BeatenText:
+	text "I had"
+	line "a chance!"
+	done
+
+.Gambler2Trainer:
+	generictrainer POKEFANM, 2, EVENT_BEAT_ROUTE_11_TRAINER_1, .Gambler2SeenText, .Gambler2BeatenText
+	text "You can't be a"
+	line "coward in the"
+	cont "world of POKéMON!"
+	done
+
+.Youngster1SeenText:
+	text "Let's go, but"
+	line "don't cheat!"
+	done
+
+.Youngster1BeatenText:
+	text "Huh?"
+	line "That's not right!"
+	done
+
+.Youngster1Trainer:
+	generictrainer YOUNGSTER, 9, EVENT_BEAT_ROUTE_11_TRAINER_2, .Youngster1SeenText, .Youngster1BeatenText
+	text "I did my best! I"
+	line "have no regrets!"
+	done
+
+.SuperNerd1SeenText:
+	text "Careful!"
+	line "I'm laying down"
+	cont "some cables!"
+	done
+
+.SuperNerd1BeatenText:
+	text "That"
+	line "was electric!"
+	done
+
+.SuperNerd1Trainer:
+	generictrainer ENGINEER, 2, EVENT_BEAT_ROUTE_11_TRAINER_3, .SuperNerd1SeenText, .SuperNerd1BeatenText
+	text "Spread the word"
+	line "to save energy!"
+	done
+
+.Youngster2SeenText:
+	text "I just became a"
+	line "trainer! But, I"
+	cont "think I can win!"
+	done
+
+.Youngster2BeatenText:
+	text "My"
+	line "POKéMON couldn't!"
+	done
+
+.Youngster2Trainer:
+	generictrainer YOUNGSTER, 10, EVENT_BEAT_ROUTE_11_TRAINER_4, .Youngster2SeenText, .Youngster2BeatenText
+	text "What do you want?"
+	line "Leave me alone!"
+	done
+
+.Gambler3SeenText:
+	text "Fwahaha! I have"
+	line "never lost!"
+	done
+
+.Gambler3BeatenText:
+	text "My"
+	line "first loss!"
+	done
+
+.Gambler3Trainer:
+	generictrainer POKEFANM, 3, EVENT_BEAT_ROUTE_11_TRAINER_5, .Gambler3SeenText, .Gambler3BeatenText
+	text "Luck of the draw!"
+	line "Just luck!"
+	done
+
+.Gambler4SeenText:
+	text "I have never won"
+	line "before..."
+	done
+
+.Gambler4BeatenText:
+	text "I saw"
+	line "this coming..."
+	done
+
+.Gambler4Trainer:
+	generictrainer POKEFANM, 4, EVENT_BEAT_ROUTE_11_TRAINER_6, .Gambler4SeenText, .Gambler4BeatenText
+	text "It's just luck."
+	line "Luck of the draw."
+	done
+
+.Youngster3SeenText:
+	text "I'm the best in"
+	line "my class!"
+	done
+
+.Youngster3BeatenText:
+	text "Darn!"
+	line "I need to make my"
+	cont "POKéMON stronger!"
+	done
+
+.Youngster3Trainer:
+	generictrainer YOUNGSTER, 11, EVENT_BEAT_ROUTE_11_TRAINER_7, .Youngster3SeenText, .Youngster3BeatenText
+	text "There's a fat"
+	line "POKéMON that"
+	cont "comes down from"
+	cont "the mountains."
+	para "It's strong if"
+	line "you can get it."
+	done
+
+.SuperNerd2SeenText:
+	text "Watch out for"
+	line "live wires!"
+	done
+
+.SuperNerd2BeatenText:
+	text "Whoa!"
+	line "You spark plug!"
+	done
+
+.SuperNerd2Trainer:
+	generictrainer ENGINEER, 3, EVENT_BEAT_ROUTE_11_TRAINER_8, .SuperNerd2SeenText, .SuperNerd2BeatenText
+	text "Well, better get"
+	line "back to work."
+	done
+
+.Youngster4SeenText:
+	text "My POKéMON should"
+	line "be ready by now!"
+	done
+
+.Youngster4BeatenText:
+	text "Too"
+	line "much, too young!"
+	done
+
+.Youngster4Trainer:
+	generictrainer YOUNGSTER, 12, EVENT_BEAT_ROUTE_11_TRAINER_9, .Youngster4SeenText, .Youngster4BeatenText
+	text "I better go find"
+	line "stronger ones!"
 	done
 
 .DiglettscaveSignText:

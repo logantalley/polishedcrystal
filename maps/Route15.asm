@@ -12,17 +12,193 @@ INCLUDE "data/maps/yellow_warps/Route15.asm"
 	bg_event 39,  9, BGEVENT_JUMPTEXT, .SignText ; TEXT_ROUTE15_SIGN
 
 	def_object_events
-	object_event 41, 11, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE15_COOLTRAINER_F1, OPP_JR_TRAINER_F, 20
-	object_event 53, 10, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE15_COOLTRAINER_F2, OPP_JR_TRAINER_F, 21
-	object_event 31, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE15_COOLTRAINER_M1, OPP_BIRD_KEEPER, 6
-	object_event 35, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE15_COOLTRAINER_M2, OPP_BIRD_KEEPER, 7
-	object_event 53, 11, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE15_BEAUTY1, OPP_BEAUTY, 9
-	object_event 41, 10, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE15_BEAUTY2, OPP_BEAUTY, 10
-	object_event 48, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE15_BIKER1, OPP_BIKER, 3
-	object_event 46, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE15_BIKER2, OPP_BIKER, 4
-	object_event 37, 5, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE15_COOLTRAINER_F3, OPP_JR_TRAINER_F, 22
-	object_event 18, 13, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE15_COOLTRAINER_F4, OPP_JR_TRAINER_F, 23
+	object_event 41, 11, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerF1Trainer, -1 ; TEXT_ROUTE15_COOLTRAINER_F1, OPP_JR_TRAINER_F, 20
+	object_event 53, 10, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF2Trainer, -1 ; TEXT_ROUTE15_COOLTRAINER_F2, OPP_JR_TRAINER_F, 21
+	object_event 31, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerM1Trainer, -1 ; TEXT_ROUTE15_COOLTRAINER_M1, OPP_BIRD_KEEPER, 6
+	object_event 35, 13, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerM2Trainer, -1 ; TEXT_ROUTE15_COOLTRAINER_M2, OPP_BIRD_KEEPER, 7
+	object_event 53, 11, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Beauty1Trainer, -1 ; TEXT_ROUTE15_BEAUTY1, OPP_BEAUTY, 9
+	object_event 41, 10, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Beauty2Trainer, -1 ; TEXT_ROUTE15_BEAUTY2, OPP_BEAUTY, 10
+	object_event 48, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Biker1Trainer, -1 ; TEXT_ROUTE15_BIKER1, OPP_BIKER, 3
+	object_event 46, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Biker2Trainer, -1 ; TEXT_ROUTE15_BIKER2, OPP_BIKER, 4
+	object_event 37, 5, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF3Trainer, -1 ; TEXT_ROUTE15_COOLTRAINER_F3, OPP_JR_TRAINER_F, 22
+	object_event 18, 13, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF4Trainer, -1 ; TEXT_ROUTE15_COOLTRAINER_F4, OPP_JR_TRAINER_F, 23
 	object_event 18, 5, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROUTE_15_ITEM ; TEXT_ROUTE15_TM_RAGE, TM_RAGE
+
+.CooltrainerF1SeenText:
+	text "Let me try out the"
+	line "POKéMON I just"
+	cont "got in a trade!"
+	done
+
+.CooltrainerF1BeatenText:
+	text "Not"
+	line "good enough!"
+	done
+
+.CooltrainerF1Trainer:
+	generictrainer PICNICKER, 20, EVENT_BEAT_ROUTE_15_TRAINER_0, .CooltrainerF1SeenText, .CooltrainerF1BeatenText
+	text "You can't change"
+	line "the nickname of"
+	cont "any POKéMON you"
+	cont "get in a trade."
+	para "Only the Original"
+	line "Trainer can."
+	done
+
+.CooltrainerF2SeenText:
+	text "You look gentle,"
+	line "so I think I can"
+	cont "beat you!"
+	done
+
+.CooltrainerF2BeatenText:
+	text "No,"
+	line "wrong!"
+	done
+
+.CooltrainerF2Trainer:
+	generictrainer PICNICKER, 21, EVENT_BEAT_ROUTE_15_TRAINER_1, .CooltrainerF2SeenText, .CooltrainerF2BeatenText
+	text "I'm afraid of"
+	line "BIKERs, they look"
+	cont "so ugly and mean!"
+	done
+
+.CooltrainerM1SeenText:
+	text "When I whistle, I"
+	line "can summon bird"
+	cont "POKéMON!"
+	done
+
+.CooltrainerM1BeatenText:
+	text "Ow!"
+	line "That's tragic!"
+	done
+
+.CooltrainerM1Trainer:
+	generictrainer BIRD_KEEPER, 6, EVENT_BEAT_ROUTE_15_TRAINER_2, .CooltrainerM1SeenText, .CooltrainerM1BeatenText
+	text "Maybe I'm not cut"
+	line "out for battles."
+	done
+
+.CooltrainerM2SeenText:
+	text "Hmm? My birds are"
+	line "shivering! You're"
+	cont "good, aren't you?"
+	done
+
+.CooltrainerM2BeatenText:
+	text "Just"
+	line "as I thought!"
+	done
+
+.CooltrainerM2Trainer:
+	generictrainer BIRD_KEEPER, 7, EVENT_BEAT_ROUTE_15_TRAINER_3, .CooltrainerM2SeenText, .CooltrainerM2BeatenText
+	text "Did you know moves"
+	line "like EARTHQUAKE"
+	cont "don't have any"
+	cont "effect on birds?"
+	done
+
+.Beauty1SeenText:
+	text "Oh, you're a"
+	line "little cutie!"
+	done
+
+.Beauty1BeatenText:
+	text "You looked"
+	line "so cute too!"
+	done
+
+.Beauty1Trainer:
+	generictrainer BEAUTY, 9, EVENT_BEAT_ROUTE_15_TRAINER_4, .Beauty1SeenText, .Beauty1BeatenText
+	text "I forgive you!"
+	line "I can take it!"
+	done
+
+.Beauty2SeenText:
+	text "I raise POKéMON"
+	line "because I live"
+	cont "alone!"
+	done
+
+.Beauty2BeatenText:
+	text "I didn't"
+	line "ask for this!"
+	done
+
+.Beauty2Trainer:
+	generictrainer BEAUTY, 10, EVENT_BEAT_ROUTE_15_TRAINER_5, .Beauty2SeenText, .Beauty2BeatenText
+	text "I just like going"
+	line "home to be with"
+	cont "my POKéMON!"
+	done
+
+.Biker1SeenText:
+	text "Hey kid! C'mon!"
+	line "I just got these!"
+	done
+
+.Biker1BeatenText:
+	text "Why"
+	line "not?"
+	done
+
+.Biker1Trainer:
+	generictrainer BIKER, 3, EVENT_BEAT_ROUTE_15_TRAINER_6, .Biker1SeenText, .Biker1BeatenText
+	text "You only live"
+	line "once, so I live"
+	cont "as an outlaw!"
+	cont "TEAM ROCKET RULES!"
+	done
+
+.Biker2SeenText:
+	text "Fork over all your"
+	line "cash when you"
+	cont "lose to me, kid!"
+	done
+
+.Biker2BeatenText:
+	text "That"
+	line "can't be true!"
+	done
+
+.Biker2Trainer:
+	generictrainer BIKER, 4, EVENT_BEAT_ROUTE_15_TRAINER_7, .Biker2SeenText, .Biker2BeatenText
+	text "I was just joking"
+	line "about the money!"
+	done
+
+.CooltrainerF3SeenText:
+	text "What's cool?"
+	line "Trading POKéMON!"
+	done
+
+.CooltrainerF3BeatenText:
+	text "I"
+	line "said trade!"
+	done
+
+.CooltrainerF3Trainer:
+	generictrainer PICNICKER, 22, EVENT_BEAT_ROUTE_15_TRAINER_8, .CooltrainerF3SeenText, .CooltrainerF3BeatenText
+	text "I trade POKéMON"
+	line "with my friends!"
+	done
+
+.CooltrainerF4SeenText:
+	text "Want to play with"
+	line "my POKéMON?"
+	done
+
+.CooltrainerF4BeatenText:
+	text "I was"
+	line "too impatient!"
+	done
+
+.CooltrainerF4Trainer:
+	generictrainer PICNICKER, 23, EVENT_BEAT_ROUTE_15_TRAINER_9, .CooltrainerF4SeenText, .CooltrainerF4BeatenText
+	text "I'll go train with"
+	line "weaker people."
+	done
 
 .Todo:
 	text "TODO"

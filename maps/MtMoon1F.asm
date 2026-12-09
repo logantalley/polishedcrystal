@@ -12,19 +12,141 @@ INCLUDE "data/maps/yellow_warps/MtMoon1F.asm"
 	bg_event 15, 23, BGEVENT_JUMPTEXT, .BewareZubatSignText ; TEXT_MTMOON1F_BEWARE_ZUBAT_SIGN
 
 	def_object_events
-	object_event 5, 6, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOON1F_HIKER, OPP_HIKER, 1
-	object_event 12, 16, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOON1F_YOUNGSTER1, OPP_YOUNGSTER, 3
-	object_event 30, 4, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOON1F_COOLTRAINER_F1, OPP_LASS, 5
-	object_event 24, 31, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOON1F_SUPER_NERD, OPP_SUPER_NERD, 1
-	object_event 16, 23, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOON1F_COOLTRAINER_F2, OPP_LASS, 6
-	object_event 7, 22, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOON1F_YOUNGSTER2, OPP_BUG_CATCHER, 7
-	object_event 30, 27, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOON1F_YOUNGSTER3, OPP_BUG_CATCHER, 8
+	object_event 5, 6, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .HikerTrainer, -1 ; TEXT_MTMOON1F_HIKER, OPP_HIKER, 1
+	object_event 12, 16, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster1Trainer, -1 ; TEXT_MTMOON1F_YOUNGSTER1, OPP_YOUNGSTER, 3
+	object_event 30, 4, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF1Trainer, -1 ; TEXT_MTMOON1F_COOLTRAINER_F1, OPP_LASS, 5
+	object_event 24, 31, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .SuperNerdTrainer, -1 ; TEXT_MTMOON1F_SUPER_NERD, OPP_SUPER_NERD, 1
+	object_event 16, 23, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF2Trainer, -1 ; TEXT_MTMOON1F_COOLTRAINER_F2, OPP_LASS, 6
+	object_event 7, 22, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster2Trainer, -1 ; TEXT_MTMOON1F_YOUNGSTER2, OPP_BUG_CATCHER, 7
+	object_event 30, 27, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster3Trainer, -1 ; TEXT_MTMOON1F_YOUNGSTER3, OPP_BUG_CATCHER, 8
 	object_event 2, 20, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_MT_MOON_1F_ITEM_1 ; TEXT_MTMOON1F_POTION1, POTION
 	object_event 2, 2, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_MT_MOON_1F_ITEM_2 ; TEXT_MTMOON1F_MOON_STONE, MOON_STONE
 	object_event 35, 31, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_MT_MOON_1F_ITEM_3 ; TEXT_MTMOON1F_RARE_CANDY, RARE_CANDY
 	object_event 36, 23, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_MT_MOON_1F_ITEM_4 ; TEXT_MTMOON1F_ESCAPE_ROPE, ESCAPE_ROPE
 	object_event 20, 33, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_MT_MOON_1F_ITEM_5 ; TEXT_MTMOON1F_POTION2, POTION
 	object_event 5, 32, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_MT_MOON_1F_ITEM_6 ; TEXT_MTMOON1F_TM_WATER_GUN, TM_WATER_GUN
+
+.HikerSeenText:
+	text "WHOA! You shocked"
+	line "me! Oh, you're"
+	cont "just a kid!"
+	done
+
+.HikerBeatenText:
+	text "Wow!"
+	line "Shocked again!"
+	done
+
+.HikerTrainer:
+	generictrainer HIKER, 1, EVENT_BEAT_MT_MOON_1_TRAINER_0, .HikerSeenText, .HikerBeatenText
+	text "Kids like you"
+	line "shouldn't be"
+	cont "here!"
+	done
+
+.Youngster1SeenText:
+	text "Did you come to"
+	line "explore too?"
+	done
+
+.Youngster1BeatenText:
+	text "Losing"
+	line "stinks!"
+	done
+
+.Youngster1Trainer:
+	generictrainer YOUNGSTER, 3, EVENT_BEAT_MT_MOON_1_TRAINER_1, .Youngster1SeenText, .Youngster1BeatenText
+	text "I came down here"
+	line "to show off to"
+	cont "girls."
+	done
+
+.CooltrainerF1SeenText:
+	text "Wow! It's way"
+	line "bigger in here"
+	cont "than I thought!"
+	done
+
+.CooltrainerF1BeatenText:
+	text "Oh!"
+	line "I lost it!"
+	done
+
+.CooltrainerF1Trainer:
+	generictrainer LASS, 5, EVENT_BEAT_MT_MOON_1_TRAINER_2, .CooltrainerF1SeenText, .CooltrainerF1BeatenText
+	text "How do you get"
+	line "out of here?"
+	done
+
+.SuperNerdSeenText:
+	text "What! Don't sneak"
+	line "up on me!"
+	done
+
+.SuperNerdBeatenText:
+	text "My"
+	line "POKéMON won't do!"
+	done
+
+.SuperNerdTrainer:
+	generictrainer SUPER_NERD, 1, EVENT_BEAT_MT_MOON_1_TRAINER_3, .SuperNerdSeenText, .SuperNerdBeatenText
+	text "I have to find"
+	line "stronger POKéMON."
+	done
+
+.CooltrainerF2SeenText:
+	text "What? I'm waiting"
+	line "for my friends to"
+	cont "find me here."
+	done
+
+.CooltrainerF2BeatenText:
+	text "I lost?"
+	done
+
+.CooltrainerF2Trainer:
+	generictrainer LASS, 6, EVENT_BEAT_MT_MOON_1_TRAINER_4, .CooltrainerF2SeenText, .CooltrainerF2BeatenText
+	text "I heard there are"
+	line "some very rare"
+	cont "fossils here."
+	done
+
+.Youngster2SeenText:
+	text "Suspicious men"
+	line "are in the cave."
+	cont "What about you?"
+	done
+
+.Youngster2BeatenText:
+	text "You"
+	line "got me!"
+	done
+
+.Youngster2Trainer:
+	generictrainer BUG_CATCHER, 7, EVENT_BEAT_MT_MOON_1_TRAINER_5, .Youngster2SeenText, .Youngster2BeatenText
+	text "I saw them! I'm"
+	line "sure they're from"
+	cont "TEAM ROCKET!"
+	done
+
+.Youngster3SeenText:
+	text "Go through this"
+	line "cave to get to"
+	cont "CERULEAN CITY!"
+	done
+
+.Youngster3BeatenText:
+	text "I"
+	line "lost."
+	done
+
+.Youngster3Trainer:
+	generictrainer BUG_CATCHER, 8, EVENT_BEAT_MT_MOON_1_TRAINER_6, .Youngster3SeenText, .Youngster3BeatenText
+	text "ZUBAT is tough!"
+	line "But, it can be"
+	cont "useful if you"
+	cont "catch one."
+	done
 
 .Todo:
 	text "TODO"

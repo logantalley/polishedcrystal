@@ -13,9 +13,9 @@ INCLUDE "data/maps/yellow_warps/MtMoonB2F.asm"
 	def_object_events
 	object_event 12, 8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOONB2F_SUPER_NERD, OPP_SUPER_NERD, 2
 	object_event 9, 3, SPRITE_JESSIE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_MT_MOON_B2F_JESSIE ; TEXT_MTMOONB2F_JESSIE
-	object_event 15, 22, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOONB2F_ROCKET1, OPP_ROCKET, 2
-	object_event 29, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOONB2F_ROCKET2, OPP_ROCKET, 3
-	object_event 29, 17, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOONB2F_ROCKET3, OPP_ROCKET, 1
+	object_event 15, 22, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket1Trainer, -1 ; TEXT_MTMOONB2F_ROCKET1, OPP_ROCKET, 2
+	object_event 29, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket2Trainer, -1 ; TEXT_MTMOONB2F_ROCKET2, OPP_ROCKET, 3
+	object_event 29, 17, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket3Trainer, -1 ; TEXT_MTMOONB2F_ROCKET3, OPP_ROCKET, 1
 	object_event 9, 4, SPRITE_JAMES, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_MT_MOON_B2F_JAMES ; TEXT_MTMOONB2F_JAMES
 	object_event 12, 6, SPRITE_ICE_BOULDER_FOSSILS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_MT_MOON_B2F_FOSSIL_1 ; TEXT_MTMOONB2F_DOME_FOSSIL
 	object_event 13, 6, SPRITE_ICE_BOULDER_FOSSILS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_MT_MOON_B2F_FOSSIL_2 ; TEXT_MTMOONB2F_HELIX_FOSSIL
@@ -24,4 +24,58 @@ INCLUDE "data/maps/yellow_warps/MtMoonB2F.asm"
 
 .Todo:
 	text "TODO"
+	done
+
+.Rocket1SeenText:
+	text "We, TEAM ROCKET,"
+	line "are POKéMON"
+	cont "gangsters!"
+	done
+
+.Rocket1BeatenText:
+	text "I blew"
+	line "it!"
+	done
+
+.Rocket1Trainer:
+	generictrainer GRUNTM, 2, EVENT_BEAT_MT_MOON_3_TRAINER_0, .Rocket1SeenText, .Rocket1BeatenText
+	text "Darn it all! My"
+	line "associates won't"
+	cont "stand for this!"
+	done
+
+.Rocket2SeenText:
+	text "We're pulling a"
+	line "big job here!"
+	cont "Get lost, kid!"
+	done
+
+.Rocket2BeatenText:
+	text "So, you"
+	line "are good."
+	done
+
+.Rocket2Trainer:
+	generictrainer GRUNTM, 3, EVENT_BEAT_MT_MOON_3_TRAINER_1, .Rocket2SeenText, .Rocket2BeatenText
+	text "If you find a"
+	line "fossil, give it"
+	cont "to me and scram!"
+	done
+
+.Rocket3SeenText:
+	text "Little kids"
+	line "should leave"
+	cont "grown-ups alone!"
+	done
+
+.Rocket3BeatenText:
+	text "I'm"
+	line "steamed!"
+	done
+
+.Rocket3Trainer:
+	generictrainer GRUNTM, 1, EVENT_BEAT_MT_MOON_3_TRAINER_2, .Rocket3SeenText, .Rocket3BeatenText
+	text "POKéMON lived"
+	line "here long before"
+	cont "people came."
 	done

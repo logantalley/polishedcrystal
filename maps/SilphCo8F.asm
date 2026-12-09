@@ -12,10 +12,60 @@ INCLUDE "data/maps/yellow_warps/SilphCo8F.asm"
 
 	def_object_events
 	object_event 4, 2, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO8F_SILPH_WORKER_M
-	object_event 19, 2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_8F_1 ; TEXT_SILPHCO8F_ROCKET1, OPP_ROCKET, 35
-	object_event 10, 2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_8F_2 ; TEXT_SILPHCO8F_SCIENTIST, OPP_SCIENTIST, 9
-	object_event 12, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_8F_3 ; TEXT_SILPHCO8F_ROCKET2, OPP_ROCKET, 36
+	object_event 19, 2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket1Trainer, EVENT_HIDE_SILPH_CO_8F_1 ; TEXT_SILPHCO8F_ROCKET1, OPP_ROCKET, 35
+	object_event 10, 2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .ScientistTrainer, EVENT_HIDE_SILPH_CO_8F_2 ; TEXT_SILPHCO8F_SCIENTIST, OPP_SCIENTIST, 9
+	object_event 12, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket2Trainer, EVENT_HIDE_SILPH_CO_8F_3 ; TEXT_SILPHCO8F_ROCKET2, OPP_ROCKET, 36
 
 .Todo:
 	text "TODO"
+	done
+
+.Rocket1SeenText:
+	text "That's as far as"
+	line "you'll go!"
+	done
+
+.Rocket1BeatenText:
+	text "Not"
+	line "enough grit!"
+	done
+
+.Rocket1Trainer:
+	generictrainer GRUNTM, 35, EVENT_BEAT_SILPH_CO_8F_TRAINER_0, .Rocket1SeenText, .Rocket1BeatenText
+	text "If you don't turn"
+	line "back, I'll call"
+	cont "for backup!"
+	done
+
+.ScientistSeenText:
+	text "You're causing us"
+	line "problems!"
+	done
+
+.ScientistBeatenText:
+	text "Huh?"
+	line "I lost?"
+	done
+
+.ScientistTrainer:
+	generictrainer SCIENTIST, 9, EVENT_BEAT_SILPH_CO_8F_TRAINER_1, .ScientistSeenText, .ScientistBeatenText
+	text "So, what do you"
+	line "think of SILPH"
+	cont "BUILDING's maze?"
+	done
+
+.Rocket2SeenText:
+	text "I am one of the 4"
+	line "ROCKET BROTHERS!"
+	done
+
+.Rocket2BeatenText:
+	text "Whoo!"
+	line "Oh brothers!"
+	done
+
+.Rocket2Trainer:
+	generictrainer GRUNTM, 36, EVENT_BEAT_SILPH_CO_8F_TRAINER_2, .Rocket2SeenText, .Rocket2BeatenText
+	text "I'll leave you up"
+	line "to my brothers!"
 	done

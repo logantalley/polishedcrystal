@@ -34,15 +34,15 @@ TrainerClassNames::
 	li "<PK><MN> Trainer" ; LYRA2
 	li "Youngster"        ; YOUNGSTER
 	li "Bug Catcher"      ; BUG_CATCHER
-	li "Camper"           ; CAMPER
-	li "Picnicker"        ; PICNICKER
+	li "Jr.Trainer"       ; CAMPER (Yellow)
+	li "Jr.Trainer"       ; PICNICKER (Yellow)
 	li "Twins"            ; TWINS
 	li "Fisherman"        ; FISHER
 	li "Bird Keeper"      ; BIRD_KEEPER
 	li "Hiker"            ; HIKER
 	li "Rocket"           ; GRUNTM
 	li "Rocket"           ; GRUNTF
-	li "#fan"             ; POKEFANM
+	li "Gambler"          ; POKEFANM (Yellow)
 	li "#fan"             ; POKEFANF
 	li "Officer"          ; OFFICERM
 	li "Officer"          ; OFFICERF
@@ -61,7 +61,7 @@ TrainerClassNames::
 	li "Psychic"          ; PSYCHIC_T
 	li "Hex Maniac"       ; HEX_MANIAC
 	li "Sage"             ; SAGE
-	li "Medium"           ; MEDIUM
+	li "Channeler"        ; MEDIUM (Yellow)
 	li "Kimono Girl"      ; KIMONO_GIRL
 	li "Elder"            ; ELDER
 	li "Sr.& Jr."         ; SR_AND_JR
@@ -87,10 +87,10 @@ TrainerClassNames::
 	li "Engineer"         ; ENGINEER
 	li "Teacher"          ; TEACHER_F
 	li "Teacher"          ; TEACHER_M
-	li "Guitarist"        ; GUITARISTM
+	li "Rocker"           ; GUITARISTM (Yellow)
 	li "Guitarist"        ; GUITARISTF
 	li "Biker"            ; BIKER
-	li "Roughneck"        ; ROUGHNECK
+	li "Cue Ball"         ; ROUGHNECK (Yellow)
 	li "Tamer"            ; TAMER
 	li "Artist"           ; ARTIST
 	li "Aroma Lady"       ; AROMA_LADY
@@ -100,8 +100,8 @@ TrainerClassNames::
 	li "Sightseer"        ; SIGHTSEERM
 	li "Sightseer"        ; SIGHTSEERF
 	li "Sightseers"       ; SIGHTSEERS
-	li "Ace Trainer"      ; COOLTRAINERM
-	li "Ace Trainer"      ; COOLTRAINERF
+	li "Cooltrainer"      ; COOLTRAINERM (Yellow)
+	li "Cooltrainer"      ; COOLTRAINERF (Yellow)
 	li "Ace Duo"          ; ACE_DUO
 	li "Veteran"          ; VETERANM
 	li "Veteran"          ; VETERANF

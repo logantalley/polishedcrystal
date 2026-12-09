@@ -129,6 +129,16 @@ CI, so runtime checks are manual.
    the Pokégear shell until M7, then walks; Red's TV.
    The importer also reads text behind trivial `farcall` print routines and
    maps Mart/Pokémon Center signs to PC's `martsign`/`pokecentersign`.
+   M4d trainers: `import_trainers.py` (run by `import_maps.py`) maps each
+   Yellow class to one PC class (`CLASSES`; PC display names renamed where
+   Yellow differs: Jr.Trainer, Gambler, Cue Ball, Rocker, Channeler,
+   Cooltrainer) and replaces its parties with Yellow's, numbered as in Yellow
+   (`data/trainers/yellow/`). Ordinary trainers become `generictrainer`
+   objects with Yellow's sight, flag and texts; leaders, E4, rival and
+   Giovanni stay scripted by hand. Unnamed trainers print as their class only.
+   Parties with Yellow special moves list Gen 1 level-up moves, PC-removed
+   moves mapped by `MOVES`. RIVAL0-2 use Blue's pic and Gen 1 DVs. M6: other
+   classes' DVs/EVs and AI are still PC's.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

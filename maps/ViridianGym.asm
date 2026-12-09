@@ -12,17 +12,156 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 
 	def_object_events
 	object_event 2, 1, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_VIRIDIAN_GYM_GIOVANNI ; TEXT_VIRIDIANGYM_GIOVANNI, OPP_GIOVANNI, 3
-	object_event 12, 7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANGYM_COOLTRAINER_M1, OPP_COOLTRAINER_M, 9
-	object_event 11, 11, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANGYM_HIKER1, OPP_BLACKBELT, 6
-	object_event 10, 7, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANGYM_ROCKER1, OPP_TAMER, 3
-	object_event 3, 7, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANGYM_HIKER2, OPP_BLACKBELT, 7
-	object_event 13, 5, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANGYM_COOLTRAINER_M2, OPP_COOLTRAINER_M, 10
-	object_event 10, 1, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANGYM_HIKER3, OPP_BLACKBELT, 8
-	object_event 2, 16, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANGYM_ROCKER2, OPP_TAMER, 4
-	object_event 6, 5, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANGYM_COOLTRAINER_M3, OPP_COOLTRAINER_M, 1
+	object_event 12, 7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerM1Trainer, -1 ; TEXT_VIRIDIANGYM_COOLTRAINER_M1, OPP_COOLTRAINER_M, 9
+	object_event 11, 11, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Hiker1Trainer, -1 ; TEXT_VIRIDIANGYM_HIKER1, OPP_BLACKBELT, 6
+	object_event 10, 7, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocker1Trainer, -1 ; TEXT_VIRIDIANGYM_ROCKER1, OPP_TAMER, 3
+	object_event 3, 7, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Hiker2Trainer, -1 ; TEXT_VIRIDIANGYM_HIKER2, OPP_BLACKBELT, 7
+	object_event 13, 5, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerM2Trainer, -1 ; TEXT_VIRIDIANGYM_COOLTRAINER_M2, OPP_COOLTRAINER_M, 10
+	object_event 10, 1, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Hiker3Trainer, -1 ; TEXT_VIRIDIANGYM_HIKER3, OPP_BLACKBELT, 8
+	object_event 2, 16, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Rocker2Trainer, -1 ; TEXT_VIRIDIANGYM_ROCKER2, OPP_TAMER, 4
+	object_event 6, 5, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerM3Trainer, -1 ; TEXT_VIRIDIANGYM_COOLTRAINER_M3, OPP_COOLTRAINER_M, 1
 	object_event 16, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANGYM_GYM_GUIDE
 	object_event 16, 9, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_VIRIDIAN_GYM_ITEM ; TEXT_VIRIDIANGYM_REVIVE, REVIVE
 
 .Todo:
 	text "TODO"
+	done
+
+.CooltrainerM1SeenText:
+	text "Heh! You must be"
+	line "running out of"
+	cont "steam by now!"
+	done
+
+.CooltrainerM1BeatenText:
+	text "I"
+	line "ran out of gas!"
+	done
+
+.CooltrainerM1Trainer:
+	generictrainer COOLTRAINERM, 9, EVENT_BEAT_VIRIDIAN_GYM_TRAINER_0, .CooltrainerM1SeenText, .CooltrainerM1BeatenText
+	text "You need power to"
+	line "keep up with our"
+	cont "GYM LEADER!"
+	done
+
+.Hiker1SeenText:
+	text "Rrrroar! I'm"
+	line "working myself"
+	cont "into a rage!"
+	done
+
+.Hiker1BeatenText:
+	text "Wargh!"
+	done
+
+.Hiker1Trainer:
+	generictrainer BLACKBELT_T, 6, EVENT_BEAT_VIRIDIAN_GYM_TRAINER_1, .Hiker1SeenText, .Hiker1BeatenText
+	text "I'm still not"
+	line "worthy!"
+	done
+
+.Rocker1SeenText:
+	text "POKéMON and I, we"
+	line "make wonderful"
+	cont "music together!"
+	done
+
+.Rocker1BeatenText:
+	text "You are in"
+	line "perfect harmony!"
+	done
+
+.Rocker1Trainer:
+	generictrainer TAMER, 3, EVENT_BEAT_VIRIDIAN_GYM_TRAINER_2, .Rocker1SeenText, .Rocker1BeatenText
+	text "Do you know the"
+	line "identity of our"
+	cont "GYM LEADER?"
+	done
+
+.Hiker2SeenText:
+	text "Karate is the"
+	line "ultimate form of"
+	cont "martial arts!"
+	done
+
+.Hiker2BeatenText:
+	text "Atcho!"
+	done
+
+.Hiker2Trainer:
+	generictrainer BLACKBELT_T, 7, EVENT_BEAT_VIRIDIAN_GYM_TRAINER_3, .Hiker2SeenText, .Hiker2BeatenText
+	text "If my POKéMON"
+	line "were as good at"
+	cont "Karate as I..."
+	done
+
+.CooltrainerM2SeenText:
+	text "The truly talented"
+	line "win with style!"
+	done
+
+.CooltrainerM2BeatenText:
+	text "I"
+	line "lost my grip!"
+	done
+
+.CooltrainerM2Trainer:
+	generictrainer COOLTRAINERM, 10, EVENT_BEAT_VIRIDIAN_GYM_TRAINER_4, .CooltrainerM2SeenText, .CooltrainerM2BeatenText
+	text "The LEADER will"
+	line "scold me!"
+	done
+
+.Hiker3SeenText:
+	text "I'm the KARATE"
+	line "KING! Your fate"
+	cont "rests with me!"
+	done
+
+.Hiker3BeatenText:
+	text "Ayah!"
+	done
+
+.Hiker3Trainer:
+	generictrainer BLACKBELT_T, 8, EVENT_BEAT_VIRIDIAN_GYM_TRAINER_5, .Hiker3SeenText, .Hiker3BeatenText
+	text "POKéMON LEAGUE?"
+	line "You? Don't get"
+	cont "cocky!"
+	done
+
+.Rocker2SeenText:
+	text "Your POKéMON will"
+	line "cower at the"
+	cont "crack of my whip!"
+	done
+
+.Rocker2BeatenText:
+	text "Yowch!"
+	line "Whiplash!"
+	done
+
+.Rocker2Trainer:
+	generictrainer TAMER, 4, EVENT_BEAT_VIRIDIAN_GYM_TRAINER_6, .Rocker2SeenText, .Rocker2BeatenText
+	text "Wait! I was just"
+	line "careless!"
+	done
+
+.CooltrainerM3SeenText:
+	text "VIRIDIAN GYM was"
+	line "closed for a long"
+	cont "time, but now our"
+	cont "LEADER is back!"
+	done
+
+.CooltrainerM3BeatenText:
+	text "I"
+	line "was beaten?"
+	done
+
+.CooltrainerM3Trainer:
+	generictrainer COOLTRAINERM, 1, EVENT_BEAT_VIRIDIAN_GYM_TRAINER_7, .CooltrainerM3SeenText, .CooltrainerM3BeatenText
+	text "You can go on to"
+	line "POKéMON LEAGUE"
+	cont "only by defeating"
+	cont "our GYM LEADER!"
 	done

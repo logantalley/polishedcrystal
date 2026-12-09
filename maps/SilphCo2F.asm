@@ -12,11 +12,79 @@ INCLUDE "data/maps/yellow_warps/SilphCo2F.asm"
 
 	def_object_events
 	object_event 10, 1, SPRITE_LADY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_2F_1 ; TEXT_SILPHCO2F_SILPH_WORKER_F
-	object_event 5, 12, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_2F_2 ; TEXT_SILPHCO2F_SCIENTIST1, OPP_SCIENTIST, 2
-	object_event 24, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_2F_3 ; TEXT_SILPHCO2F_SCIENTIST2, OPP_SCIENTIST, 3
-	object_event 16, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_2F_4 ; TEXT_SILPHCO2F_ROCKET1, OPP_ROCKET, 23
-	object_event 24, 7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_2F_5 ; TEXT_SILPHCO2F_ROCKET2, OPP_ROCKET, 24
+	object_event 5, 12, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Scientist1Trainer, EVENT_HIDE_SILPH_CO_2F_2 ; TEXT_SILPHCO2F_SCIENTIST1, OPP_SCIENTIST, 2
+	object_event 24, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Scientist2Trainer, EVENT_HIDE_SILPH_CO_2F_3 ; TEXT_SILPHCO2F_SCIENTIST2, OPP_SCIENTIST, 3
+	object_event 16, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Rocket1Trainer, EVENT_HIDE_SILPH_CO_2F_4 ; TEXT_SILPHCO2F_ROCKET1, OPP_ROCKET, 23
+	object_event 24, 7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Rocket2Trainer, EVENT_HIDE_SILPH_CO_2F_5 ; TEXT_SILPHCO2F_ROCKET2, OPP_ROCKET, 24
 
 .Todo:
 	text "TODO"
+	done
+
+.Scientist1SeenText:
+	text "Help! I'm a SILPH"
+	line "employee."
+	done
+
+.Scientist1BeatenText:
+	text "How"
+	line "did you know I"
+	cont "was a ROCKET?"
+	done
+
+.Scientist1Trainer:
+	generictrainer SCIENTIST, 2, EVENT_BEAT_SILPH_CO_2F_TRAINER_0, .Scientist1SeenText, .Scientist1BeatenText
+	text "I work for both"
+	line "SILPH and TEAM"
+	cont "ROCKET!"
+	done
+
+.Scientist2SeenText:
+	text "It's off limits"
+	line "here! Go home!"
+	done
+
+.Scientist2BeatenText:
+	text "You're"
+	line "good."
+	done
+
+.Scientist2Trainer:
+	generictrainer SCIENTIST, 3, EVENT_BEAT_SILPH_CO_2F_TRAINER_1, .Scientist2SeenText, .Scientist2BeatenText
+	text "Can you solve the"
+	line "maze in here?"
+	done
+
+.Rocket1SeenText:
+	text "No kids are"
+	line "allowed in here!"
+	done
+
+.Rocket1BeatenText:
+	text "Tough!"
+	done
+
+.Rocket1Trainer:
+	generictrainer GRUNTM, 23, EVENT_BEAT_SILPH_CO_2F_TRAINER_2, .Rocket1SeenText, .Rocket1BeatenText
+	text "Diamond-shaped"
+	line "tiles are"
+	cont "teleport blocks!"
+	para "They're hi-tech"
+	line "transporters!"
+	done
+
+.Rocket2SeenText:
+	text "Hey kid! What are"
+	line "you doing here?"
+	done
+
+.Rocket2BeatenText:
+	text "I goofed!"
+	done
+
+.Rocket2Trainer:
+	generictrainer GRUNTM, 24, EVENT_BEAT_SILPH_CO_2F_TRAINER_3, .Rocket2SeenText, .Rocket2BeatenText
+	text "SILPH CO. will"
+	line "be merged with"
+	cont "TEAM ROCKET!"
 	done

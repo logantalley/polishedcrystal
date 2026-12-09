@@ -12,10 +12,10 @@ INCLUDE "data/maps/yellow_warps/SilphCo5F.asm"
 
 	def_object_events
 	object_event 13, 9, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO5F_SILPH_WORKER_M
-	object_event 8, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_5F_1 ; TEXT_SILPHCO5F_ROCKET1, OPP_ROCKET, 28
-	object_event 8, 3, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_5F_2 ; TEXT_SILPHCO5F_SCIENTIST, OPP_SCIENTIST, 6
-	object_event 18, 10, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_5F_3 ; TEXT_SILPHCO5F_ROCKER, OPP_JUGGLER, 1
-	object_event 28, 4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_5F_4 ; TEXT_SILPHCO5F_ROCKET2, OPP_ROCKET, 29
+	object_event 8, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, .Rocket1Trainer, EVENT_HIDE_SILPH_CO_5F_1 ; TEXT_SILPHCO5F_ROCKET1, OPP_ROCKET, 28
+	object_event 8, 3, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .ScientistTrainer, EVENT_HIDE_SILPH_CO_5F_2 ; TEXT_SILPHCO5F_SCIENTIST, OPP_SCIENTIST, 6
+	object_event 18, 10, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .RockerTrainer, EVENT_HIDE_SILPH_CO_5F_3 ; TEXT_SILPHCO5F_ROCKER, OPP_JUGGLER, 1
+	object_event 28, 4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Rocket2Trainer, EVENT_HIDE_SILPH_CO_5F_4 ; TEXT_SILPHCO5F_ROCKET2, OPP_ROCKET, 29
 	object_event 2, 13, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_5F_ITEM_1 ; TEXT_SILPHCO5F_TM_TAKE_DOWN, TM_TAKE_DOWN
 	object_event 4, 6, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_5F_ITEM_2 ; TEXT_SILPHCO5F_PROTEIN, PROTEIN
 	object_event 21, 16, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_5F_ITEM_3 ; TEXT_SILPHCO5F_CARD_KEY, CARD_KEY
@@ -25,6 +25,76 @@ INCLUDE "data/maps/yellow_warps/SilphCo5F.asm"
 
 .Todo:
 	text "TODO"
+	done
+
+.Rocket1SeenText:
+	text "I heard a kid was"
+	line "wandering around."
+	done
+
+.Rocket1BeatenText:
+	text "Boom!"
+	done
+
+.Rocket1Trainer:
+	generictrainer GRUNTM, 28, EVENT_BEAT_SILPH_CO_5F_TRAINER_0, .Rocket1SeenText, .Rocket1BeatenText
+	text "It's not smart"
+	line "to pick a fight"
+	cont "with TEAM ROCKET!"
+	done
+
+.ScientistSeenText:
+	text "We study POKé"
+	line "BALL technology"
+	cont "on this floor!"
+	done
+
+.ScientistBeatenText:
+	text "Dang!"
+	line "Blast it!"
+	done
+
+.ScientistTrainer:
+	generictrainer SCIENTIST, 6, EVENT_BEAT_SILPH_CO_5F_TRAINER_1, .ScientistSeenText, .ScientistBeatenText
+	text "We worked on the"
+	line "ultimate POKé"
+	cont "BALL which would"
+	cont "catch anything!"
+	done
+
+.RockerSeenText:
+	text "Whaaat? There"
+	line "shouldn't be any"
+	cont "children here!"
+	done
+
+.RockerBeatenText:
+	text "Oh"
+	line "goodness!"
+	done
+
+.RockerTrainer:
+	generictrainer JUGGLER, 1, EVENT_BEAT_SILPH_CO_5F_TRAINER_2, .RockerSeenText, .RockerBeatenText
+	text "You're only on 5F."
+	line "It's a long way"
+	cont "to my BOSS!"
+	done
+
+.Rocket2SeenText:
+	text "Show TEAM ROCKET"
+	line "a little respect!"
+	done
+
+.Rocket2BeatenText:
+	text "Cough..."
+	line "Cough..."
+	done
+
+.Rocket2Trainer:
+	generictrainer GRUNTM, 29, EVENT_BEAT_SILPH_CO_5F_TRAINER_3, .Rocket2SeenText, .Rocket2BeatenText
+	text "Which reminds me."
+	para "KOFFING evolves"
+	line "into WEEZING!"
 	done
 
 .PokemonReport1Text:

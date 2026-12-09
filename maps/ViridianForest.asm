@@ -18,11 +18,11 @@ INCLUDE "data/maps/yellow_warps/ViridianForest.asm"
 
 	def_object_events
 	object_event 16, 43, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Youngster1Text, -1 ; TEXT_VIRIDIANFOREST_YOUNGSTER1
-	object_event 30, 33, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANFOREST_YOUNGSTER2, OPP_BUG_CATCHER, 1
-	object_event 30, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANFOREST_YOUNGSTER3, OPP_BUG_CATCHER, 2
-	object_event 2, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANFOREST_YOUNGSTER4, OPP_BUG_CATCHER, 3
-	object_event 2, 41, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANFOREST_COOLTRAINER_F, OPP_LASS, 19
-	object_event 13, 17, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANFOREST_YOUNGSTER5, OPP_BUG_CATCHER, 15
+	object_event 30, 33, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Youngster2Trainer, -1 ; TEXT_VIRIDIANFOREST_YOUNGSTER2, OPP_BUG_CATCHER, 1
+	object_event 30, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Youngster3Trainer, -1 ; TEXT_VIRIDIANFOREST_YOUNGSTER3, OPP_BUG_CATCHER, 2
+	object_event 2, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, .Youngster4Trainer, -1 ; TEXT_VIRIDIANFOREST_YOUNGSTER4, OPP_BUG_CATCHER, 3
+	object_event 2, 41, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, .CooltrainerFTrainer, -1 ; TEXT_VIRIDIANFOREST_COOLTRAINER_F, OPP_LASS, 19
+	object_event 13, 17, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Youngster5Trainer, -1 ; TEXT_VIRIDIANFOREST_YOUNGSTER5, OPP_BUG_CATCHER, 15
 	object_event 25, 11, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_VIRIDIAN_FOREST_ITEM_1 ; TEXT_VIRIDIANFOREST_POTION1, POTION
 	object_event 12, 29, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_VIRIDIAN_FOREST_ITEM_2 ; TEXT_VIRIDIANFOREST_POTION2, POTION
 	object_event 1, 31, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_VIRIDIAN_FOREST_ITEM_3 ; TEXT_VIRIDIANFOREST_POKE_BALL, POKE_BALL
@@ -33,6 +33,100 @@ INCLUDE "data/maps/yellow_warps/ViridianForest.asm"
 	line "some friends!"
 	para "They're out for"
 	line "POKéMON fights!"
+	done
+
+.Youngster2SeenText:
+	text "Hey! You have"
+	line "POKéMON! Come on!"
+	cont "Let's battle 'em!"
+	done
+
+.Youngster2BeatenText:
+	text "No!"
+	line "CATERPIE can't"
+	cont "cut it!"
+	done
+
+.Youngster2Trainer:
+	generictrainer BUG_CATCHER, 1, EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_0, .Youngster2SeenText, .Youngster2BeatenText
+	text "Ssh! You'll scare"
+	line "the bugs away!"
+	done
+
+.Youngster3SeenText:
+	text "Yo! You can't jam"
+	line "out if you're a"
+	cont "POKéMON trainer!"
+	done
+
+.Youngster3BeatenText:
+	text "Huh?"
+	line "I ran out of"
+	cont "POKéMON!"
+	done
+
+.Youngster3Trainer:
+	generictrainer BUG_CATCHER, 2, EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_1, .Youngster3SeenText, .Youngster3BeatenText
+	text "Darn! I'm going"
+	line "to catch some"
+	cont "stronger ones!"
+	done
+
+.Youngster4SeenText:
+	text "Hey, wait up!"
+	line "What's the hurry?"
+	done
+
+.Youngster4BeatenText:
+	text "I"
+	line "give! You're good"
+	cont "at this!"
+	done
+
+.Youngster4Trainer:
+	generictrainer BUG_CATCHER, 3, EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_2, .Youngster4SeenText, .Youngster4BeatenText
+	text "Sometimes, you"
+	line "can find stuff on"
+	cont "the ground!"
+	para "I'm looking for"
+	line "the stuff I"
+	cont "dropped!"
+	done
+
+.CooltrainerFSeenText:
+	text "Hi, do you have a"
+	line "PIKACHU?"
+	done
+
+.CooltrainerFBeatenText:
+	text "Oh no,"
+	line "really?"
+	done
+
+.CooltrainerFTrainer:
+	generictrainer LASS, 19, EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_3, .CooltrainerFSeenText, .CooltrainerFBeatenText
+	text "I looked forever,"
+	line "but I never found"
+	cont "a PIKACHU here!"
+	done
+
+.Youngster5SeenText:
+	text "I'm gonna be the"
+	line "best. You just"
+	cont "can't beat me!"
+	done
+
+.Youngster5BeatenText:
+	text "After"
+	line "all I did..."
+	done
+
+.Youngster5Trainer:
+	generictrainer BUG_CATCHER, 15, EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_4, .Youngster5SeenText, .Youngster5BeatenText
+	text "A METAPOD is cool"
+	line "because its"
+	cont "attack is its"
+	cont "defense!"
 	done
 
 .Todo:

@@ -11,14 +11,46 @@ INCLUDE "data/maps/yellow_warps/PokemonMansionB1F.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 16, 23, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONMANSIONB1F_BURGLAR, OPP_BURGLAR, 9
-	object_event 27, 11, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONMANSIONB1F_SCIENTIST, OPP_SCIENTIST, 13
+	object_event 16, 23, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, .BurglarTrainer, -1 ; TEXT_POKEMONMANSIONB1F_BURGLAR, OPP_BURGLAR, 9
+	object_event 27, 11, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .ScientistTrainer, -1 ; TEXT_POKEMONMANSIONB1F_SCIENTIST, OPP_SCIENTIST, 13
 	object_event 10, 2, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_MANSION_B1F_ITEM_1 ; TEXT_POKEMONMANSIONB1F_RARE_CANDY, RARE_CANDY
 	object_event 1, 22, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_MANSION_B1F_ITEM_2 ; TEXT_POKEMONMANSIONB1F_FULL_RESTORE, FULL_RESTORE
 	object_event 19, 25, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_MANSION_B1F_ITEM_3 ; TEXT_POKEMONMANSIONB1F_TM_BLIZZARD, TM_BLIZZARD
 	object_event 5, 4, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_MANSION_B1F_ITEM_4 ; TEXT_POKEMONMANSIONB1F_TM_SOLARBEAM, TM_SOLARBEAM
 	object_event 16, 20, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .DiaryText, -1 ; TEXT_POKEMONMANSIONB1F_DIARY
 	object_event 5, 13, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_MANSION_B1F_ITEM_5 ; TEXT_POKEMONMANSIONB1F_SECRET_KEY, SECRET_KEY
+
+.BurglarSeenText:
+	text "Uh-oh. Where am"
+	line "I now?"
+	done
+
+.BurglarBeatenText:
+	text "Awooh!"
+	done
+
+.BurglarTrainer:
+	generictrainer BURGLAR, 9, EVENT_BEAT_MANSION_4_TRAINER_0, .BurglarSeenText, .BurglarBeatenText
+	text "You can find stuff"
+	line "lying around."
+	done
+
+.ScientistSeenText:
+	text "This place is"
+	line "ideal for a lab."
+	done
+
+.ScientistBeatenText:
+	text "What"
+	line "was that for?"
+	done
+
+.ScientistTrainer:
+	generictrainer SCIENTIST, 13, EVENT_BEAT_MANSION_4_TRAINER_1, .ScientistSeenText, .ScientistBeatenText
+	text "I like it here!"
+	line "It's conducive to"
+	cont "my studies!"
+	done
 
 .Todo:
 	text "TODO"

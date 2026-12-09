@@ -13,17 +13,111 @@ INCLUDE "data/maps/yellow_warps/Route16.asm"
 	bg_event  5, 17, BGEVENT_JUMPTEXT, .SignText ; TEXT_ROUTE16_SIGN
 
 	def_object_events
-	object_event 17, 12, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE16_BIKER1, OPP_BIKER, 5
-	object_event 14, 13, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE16_BIKER2, OPP_CUE_BALL, 1
-	object_event 11, 12, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE16_BIKER3, OPP_CUE_BALL, 2
-	object_event 9, 11, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE16_BIKER4, OPP_BIKER, 6
-	object_event 6, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE16_BIKER5, OPP_CUE_BALL, 3
-	object_event 3, 12, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE16_BIKER6, OPP_BIKER, 7
+	object_event 17, 12, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Biker1Trainer, -1 ; TEXT_ROUTE16_BIKER1, OPP_BIKER, 5
+	object_event 14, 13, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Biker2Trainer, -1 ; TEXT_ROUTE16_BIKER2, OPP_CUE_BALL, 1
+	object_event 11, 12, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Biker3Trainer, -1 ; TEXT_ROUTE16_BIKER3, OPP_CUE_BALL, 2
+	object_event 9, 11, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Biker4Trainer, -1 ; TEXT_ROUTE16_BIKER4, OPP_BIKER, 6
+	object_event 6, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Biker5Trainer, -1 ; TEXT_ROUTE16_BIKER5, OPP_CUE_BALL, 3
+	object_event 3, 12, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Biker6Trainer, -1 ; TEXT_ROUTE16_BIKER6, OPP_BIKER, 7
 	object_event 26, 10, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_SNORLAX, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .SnorlaxText, EVENT_HIDE_ROUTE_16_SNORLAX ; TEXT_ROUTE16_SNORLAX
 	cuttree_event 34, 9, -1
 
-.Todo:
-	text "TODO"
+.Biker1SeenText:
+	text "What do you want?"
+	done
+
+.Biker1BeatenText:
+	text "Don't you"
+	line "dare laugh!"
+	done
+
+.Biker1Trainer:
+	generictrainer BIKER, 5, EVENT_BEAT_ROUTE_16_TRAINER_0, .Biker1SeenText, .Biker1BeatenText
+	text "We like just"
+	line "hanging here,"
+	cont "what's it to you?"
+	done
+
+.Biker2SeenText:
+	text "Nice BIKE!"
+	line "Hand it over!"
+	done
+
+.Biker2BeatenText:
+	text "Knock-"
+	line "out!"
+	done
+
+.Biker2Trainer:
+	generictrainer ROUGHNECK, 1, EVENT_BEAT_ROUTE_16_TRAINER_1, .Biker2SeenText, .Biker2BeatenText
+	text "Forget it, who"
+	line "needs your BIKE!"
+	done
+
+.Biker3SeenText:
+	text "Come out and play,"
+	line "little mouse!"
+	done
+
+.Biker3BeatenText:
+	text "You"
+	line "little rat!"
+	done
+
+.Biker3Trainer:
+	generictrainer ROUGHNECK, 2, EVENT_BEAT_ROUTE_16_TRAINER_2, .Biker3SeenText, .Biker3BeatenText
+	text "I hate losing!"
+	line "Get away from me!"
+	done
+
+.Biker4SeenText:
+	text "Hey, you just"
+	line "bumped me!"
+	done
+
+.Biker4BeatenText:
+	text "Kaboom!"
+	done
+
+.Biker4Trainer:
+	generictrainer BIKER, 6, EVENT_BEAT_ROUTE_16_TRAINER_3, .Biker4SeenText, .Biker4BeatenText
+	text "You can also get"
+	line "to FUCHSIA from"
+	cont "VERMILION using a"
+	cont "coastal road."
+	done
+
+.Biker5SeenText:
+	text "I'm feeling"
+	line "hungry and mean!"
+	done
+
+.Biker5BeatenText:
+	text "Bad,"
+	line "bad, bad!"
+	done
+
+.Biker5Trainer:
+	generictrainer ROUGHNECK, 3, EVENT_BEAT_ROUTE_16_TRAINER_4, .Biker5SeenText, .Biker5BeatenText
+	text "I like my POKéMON"
+	line "ferocious! They"
+	cont "tear up enemies!"
+	done
+
+.Biker6SeenText:
+	text "Sure, I'll go!"
+	done
+
+.Biker6BeatenText:
+	text "Don't make"
+	line "me mad!"
+	done
+
+.Biker6Trainer:
+	generictrainer BIKER, 7, EVENT_BEAT_ROUTE_16_TRAINER_5, .Biker6SeenText, .Biker6BeatenText
+	text "I like harassing"
+	line "people with my"
+	cont "vicious POKéMON!"
 	done
 
 .SnorlaxText:

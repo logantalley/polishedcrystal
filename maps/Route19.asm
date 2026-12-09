@@ -12,19 +12,177 @@ INCLUDE "data/maps/yellow_warps/Route19.asm"
 	bg_event 11, 11, BGEVENT_JUMPTEXT, .SignText ; TEXT_ROUTE19_SIGN
 
 	def_object_events
-	object_event 9, 7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE19_COOLTRAINER_M1, OPP_SWIMMER, 2
-	object_event 12, 9, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE19_COOLTRAINER_M2, OPP_SWIMMER, 3
-	object_event 13, 25, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE19_SWIMMER1, OPP_SWIMMER, 4
-	object_event 4, 27, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE19_SWIMMER2, OPP_SWIMMER, 5
-	object_event 16, 31, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE19_SWIMMER3, OPP_SWIMMER, 6
-	object_event 9, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE19_SWIMMER4, OPP_SWIMMER, 7
-	object_event 8, 43, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE19_SWIMMER5, OPP_BEAUTY, 12
-	object_event 11, 43, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE19_SWIMMER6, OPP_BEAUTY, 13
-	object_event 9, 42, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE19_SWIMMER7, OPP_SWIMMER, 8
-	object_event 10, 44, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE19_SWIMMER8, OPP_BEAUTY, 14
+	object_event 9, 7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerM1Trainer, -1 ; TEXT_ROUTE19_COOLTRAINER_M1, OPP_SWIMMER, 2
+	object_event 12, 9, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerM2Trainer, -1 ; TEXT_ROUTE19_COOLTRAINER_M2, OPP_SWIMMER, 3
+	object_event 13, 25, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Swimmer1Trainer, -1 ; TEXT_ROUTE19_SWIMMER1, OPP_SWIMMER, 4
+	object_event 4, 27, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer2Trainer, -1 ; TEXT_ROUTE19_SWIMMER2, OPP_SWIMMER, 5
+	object_event 16, 31, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer3Trainer, -1 ; TEXT_ROUTE19_SWIMMER3, OPP_SWIMMER, 6
+	object_event 9, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer4Trainer, -1 ; TEXT_ROUTE19_SWIMMER4, OPP_SWIMMER, 7
+	object_event 8, 43, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Swimmer5Trainer, -1 ; TEXT_ROUTE19_SWIMMER5, OPP_BEAUTY, 12
+	object_event 11, 43, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer6Trainer, -1 ; TEXT_ROUTE19_SWIMMER6, OPP_BEAUTY, 13
+	object_event 9, 42, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer7Trainer, -1 ; TEXT_ROUTE19_SWIMMER7, OPP_SWIMMER, 8
+	object_event 10, 44, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Swimmer8Trainer, -1 ; TEXT_ROUTE19_SWIMMER8, OPP_BEAUTY, 14
 
-.Todo:
-	text "TODO"
+.CooltrainerM1SeenText:
+	text "Have to warm up"
+	line "before my swim!"
+	done
+
+.CooltrainerM1BeatenText:
+	text "All"
+	line "warmed up!"
+	done
+
+.CooltrainerM1Trainer:
+	generictrainer SWIMMERM, 2, EVENT_BEAT_ROUTE_19_TRAINER_0, .CooltrainerM1SeenText, .CooltrainerM1BeatenText
+	text "Thanks, kid! I'm"
+	line "ready for a swim!"
+	done
+
+.CooltrainerM2SeenText:
+	text "Wait! You'll have"
+	line "a heart attack!"
+	done
+
+.CooltrainerM2BeatenText:
+	text "Ooh!"
+	line "That's chilly!"
+	done
+
+.CooltrainerM2Trainer:
+	generictrainer SWIMMERM, 3, EVENT_BEAT_ROUTE_19_TRAINER_1, .CooltrainerM2SeenText, .CooltrainerM2BeatenText
+	text "Watch out for"
+	line "TENTACOOL!"
+	done
+
+.Swimmer1SeenText:
+	text "I love swimming!"
+	line "What about you?"
+	done
+
+.Swimmer1BeatenText:
+	text "Belly"
+	line "flop!"
+	done
+
+.Swimmer1Trainer:
+	generictrainer SWIMMERM, 4, EVENT_BEAT_ROUTE_19_TRAINER_2, .Swimmer1SeenText, .Swimmer1BeatenText
+	text "I can beat POKéMON"
+	line "at swimming!"
+	done
+
+.Swimmer2SeenText:
+	text "What's beyond the"
+	line "horizon?"
+	done
+
+.Swimmer2BeatenText:
+	text "Glub!"
+	done
+
+.Swimmer2Trainer:
+	generictrainer SWIMMERM, 5, EVENT_BEAT_ROUTE_19_TRAINER_3, .Swimmer2SeenText, .Swimmer2BeatenText
+	text "I see a couple of"
+	line "islands!"
+	done
+
+.Swimmer3SeenText:
+	text "I tried diving"
+	line "for POKéMON, but"
+	cont "it was a no go!"
+	done
+
+.Swimmer3BeatenText:
+	text "Help!"
+	done
+
+.Swimmer3Trainer:
+	generictrainer SWIMMERM, 6, EVENT_BEAT_ROUTE_19_TRAINER_4, .Swimmer3SeenText, .Swimmer3BeatenText
+	text "You have to fish"
+	line "for sea POKéMON!"
+	done
+
+.Swimmer4SeenText:
+	text "I look at the"
+	line "sea to forget!"
+	done
+
+.Swimmer4BeatenText:
+	text "Ooh!"
+	line "Traumatic!"
+	done
+
+.Swimmer4Trainer:
+	generictrainer SWIMMERM, 7, EVENT_BEAT_ROUTE_19_TRAINER_5, .Swimmer4SeenText, .Swimmer4BeatenText
+	text "I'm looking at the"
+	line "sea to forget!"
+	done
+
+.Swimmer5SeenText:
+	text "Oh, I just love"
+	line "your ride! Can I"
+	cont "have it if I win?"
+	done
+
+.Swimmer5BeatenText:
+	text "Oh!"
+	line "I lost!"
+	done
+
+.Swimmer5Trainer:
+	generictrainer BEAUTY, 12, EVENT_BEAT_ROUTE_19_TRAINER_6, .Swimmer5SeenText, .Swimmer5BeatenText
+	text "It's still a long"
+	line "way to go to"
+	cont "SEAFOAM ISLANDS."
+	done
+
+.Swimmer6SeenText:
+	text "Swimming's great!"
+	line "Sunburns aren't!"
+	done
+
+.Swimmer6BeatenText:
+	text "Shocker!"
+	done
+
+.Swimmer6Trainer:
+	generictrainer BEAUTY, 13, EVENT_BEAT_ROUTE_19_TRAINER_7, .Swimmer6SeenText, .Swimmer6BeatenText
+	text "My boy friend"
+	line "wanted to swim to"
+	cont "SEAFOAM ISLANDS."
+	done
+
+.Swimmer7SeenText:
+	text "These waters are"
+	line "treacherous!"
+	done
+
+.Swimmer7BeatenText:
+	text "Ooh!"
+	line "Dangerous!"
+	done
+
+.Swimmer7Trainer:
+	generictrainer SWIMMERM, 8, EVENT_BEAT_ROUTE_19_TRAINER_8, .Swimmer7SeenText, .Swimmer7BeatenText
+	text "I got a cramp!"
+	line "Glub, glub..."
+	done
+
+.Swimmer8SeenText:
+	text "I swam here, but"
+	line "I'm tired."
+	done
+
+.Swimmer8BeatenText:
+	text "I'm"
+	line "exhausted..."
+	done
+
+.Swimmer8Trainer:
+	generictrainer BEAUTY, 14, EVENT_BEAT_ROUTE_19_TRAINER_9, .Swimmer8SeenText, .Swimmer8BeatenText
+	text "LAPRAS is so big,"
+	line "it must keep you"
+	cont "dry on water."
 	done
 
 .SignText:

@@ -14,13 +14,13 @@ INCLUDE "data/maps/yellow_warps/Route12.asm"
 
 	def_object_events
 	object_event 10, 62, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_SNORLAX, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .SnorlaxText, EVENT_HIDE_ROUTE_12_SNORLAX ; TEXT_ROUTE12_SNORLAX
-	object_event 14, 31, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE12_FISHER1, OPP_FISHER, 3
-	object_event 5, 39, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE12_FISHER2, OPP_FISHER, 4
-	object_event 11, 92, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE12_COOLTRAINER_M, OPP_JR_TRAINER_M, 9
-	object_event 14, 76, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE12_SUPER_NERD, OPP_ROCKER, 2
-	object_event 12, 40, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE12_FISHER3, OPP_FISHER, 5
-	object_event 9, 52, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE12_FISHER4, OPP_FISHER, 6
-	object_event 6, 87, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE12_FISHER5, OPP_FISHER, 11
+	object_event 14, 31, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Fisher1Trainer, -1 ; TEXT_ROUTE12_FISHER1, OPP_FISHER, 3
+	object_event 5, 39, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Fisher2Trainer, -1 ; TEXT_ROUTE12_FISHER2, OPP_FISHER, 4
+	object_event 11, 92, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerMTrainer, -1 ; TEXT_ROUTE12_COOLTRAINER_M, OPP_JR_TRAINER_M, 9
+	object_event 14, 76, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .SuperNerdTrainer, -1 ; TEXT_ROUTE12_SUPER_NERD, OPP_ROCKER, 2
+	object_event 12, 40, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Fisher3Trainer, -1 ; TEXT_ROUTE12_FISHER3, OPP_FISHER, 5
+	object_event 9, 52, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Fisher4Trainer, -1 ; TEXT_ROUTE12_FISHER4, OPP_FISHER, 6
+	object_event 6, 87, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, .Fisher5Trainer, -1 ; TEXT_ROUTE12_FISHER5, OPP_FISHER, 11
 	object_event 14, 35, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROUTE_12_ITEM_1 ; TEXT_ROUTE12_TM_PAY_DAY, TM_PAY_DAY
 	object_event 5, 89, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROUTE_12_ITEM_2 ; TEXT_ROUTE12_IRON, IRON
 	cuttree_event 7, 88, -1
@@ -29,6 +29,125 @@ INCLUDE "data/maps/yellow_warps/Route12.asm"
 .SnorlaxText:
 	text "A sleeping POKéMON"
 	line "blocks the way!"
+	done
+
+.Fisher1SeenText:
+	text "Yeah! I got a"
+	line "bite, here!"
+	done
+
+.Fisher1BeatenText:
+	text "Tch!"
+	line "Just a small fry!"
+	done
+
+.Fisher1Trainer:
+	generictrainer FISHER, 3, EVENT_BEAT_ROUTE_12_TRAINER_0, .Fisher1SeenText, .Fisher1BeatenText
+	text "Hang on! My line's"
+	line "snagged!"
+	done
+
+.Fisher2SeenText:
+	text "Be patient!"
+	line "Fishing is a"
+	cont "waiting game!"
+	done
+
+.Fisher2BeatenText:
+	text "That"
+	line "one got away!"
+	done
+
+.Fisher2Trainer:
+	generictrainer FISHER, 4, EVENT_BEAT_ROUTE_12_TRAINER_1, .Fisher2SeenText, .Fisher2BeatenText
+	text "With a better ROD,"
+	line "I could catch"
+	cont "better POKéMON!"
+	done
+
+.CooltrainerMSeenText:
+	text "Have you found a"
+	line "MOON STONE?"
+	done
+
+.CooltrainerMBeatenText:
+	text "Oww!"
+	done
+
+.CooltrainerMTrainer:
+	generictrainer CAMPER, 9, EVENT_BEAT_ROUTE_12_TRAINER_2, .CooltrainerMSeenText, .CooltrainerMBeatenText
+	text "I could have made"
+	line "my POKéMON evolve"
+	cont "with MOON STONE!"
+	done
+
+.SuperNerdSeenText:
+	text "Electricity is my"
+	line "specialty!"
+	done
+
+.SuperNerdBeatenText:
+	text "Unplugged!"
+	done
+
+.SuperNerdTrainer:
+	generictrainer GUITARISTM, 2, EVENT_BEAT_ROUTE_12_TRAINER_3, .SuperNerdSeenText, .SuperNerdBeatenText
+	text "Water conducts"
+	line "electricity, so"
+	cont "you should zap"
+	cont "sea POKéMON!"
+	done
+
+.Fisher3SeenText:
+	text "The FISHING FOOL"
+	line "vs. POKéMON KID!"
+	done
+
+.Fisher3BeatenText:
+	text "Too"
+	line "much!"
+	done
+
+.Fisher3Trainer:
+	generictrainer FISHER, 5, EVENT_BEAT_ROUTE_12_TRAINER_4, .Fisher3SeenText, .Fisher3BeatenText
+	text "You beat me at"
+	line "POKéMON, but I'm"
+	cont "good at fishing!"
+	done
+
+.Fisher4SeenText:
+	text "I'd rather be"
+	line "working!"
+	done
+
+.Fisher4BeatenText:
+	text "It's"
+	line "not easy..."
+	done
+
+.Fisher4Trainer:
+	generictrainer FISHER, 6, EVENT_BEAT_ROUTE_12_TRAINER_5, .Fisher4SeenText, .Fisher4BeatenText
+	text "It's all right."
+	line "Losing doesn't"
+	cont "bug me anymore."
+	done
+
+.Fisher5SeenText:
+	text "You never know"
+	line "what you could"
+	cont "catch!"
+	done
+
+.Fisher5BeatenText:
+	text "Lost"
+	line "it!"
+	done
+
+.Fisher5Trainer:
+	generictrainer FISHER, 11, EVENT_BEAT_ROUTE_12_TRAINER_6, .Fisher5SeenText, .Fisher5BeatenText
+	text "I catch MAGIKARP"
+	line "all the time, but"
+	cont "they're so weak!"
 	done
 
 .Todo:

@@ -11,11 +11,43 @@ INCLUDE "data/maps/yellow_warps/PokemonMansion3F.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 5, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONMANSION3F_SUPER_NERD, OPP_BURGLAR, 8
-	object_event 20, 11, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONMANSION3F_SCIENTIST, OPP_SCIENTIST, 12
+	object_event 5, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, .SuperNerdTrainer, -1 ; TEXT_POKEMONMANSION3F_SUPER_NERD, OPP_BURGLAR, 8
+	object_event 20, 11, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .ScientistTrainer, -1 ; TEXT_POKEMONMANSION3F_SCIENTIST, OPP_SCIENTIST, 12
 	object_event 1, 16, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_MANSION_3F_ITEM_1 ; TEXT_POKEMONMANSION3F_MAX_POTION, MAX_POTION
 	object_event 25, 5, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_MANSION_3F_ITEM_2 ; TEXT_POKEMONMANSION3F_IRON, IRON
 	object_event 6, 12, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .DiaryText, -1 ; TEXT_POKEMONMANSION3F_DIARY
+
+.SuperNerdSeenText:
+	text "This place is"
+	line "like, huge!"
+	done
+
+.SuperNerdBeatenText:
+	text "Ayah!"
+	done
+
+.SuperNerdTrainer:
+	generictrainer BURGLAR, 8, EVENT_BEAT_MANSION_3_TRAINER_0, .SuperNerdSeenText, .SuperNerdBeatenText
+	text "I wonder where"
+	line "my partner went."
+	done
+
+.ScientistSeenText:
+	text "My mentor once"
+	line "lived here."
+	done
+
+.ScientistBeatenText:
+	text "Whew!"
+	line "Overwhelming!"
+	done
+
+.ScientistTrainer:
+	generictrainer SCIENTIST, 12, EVENT_BEAT_MANSION_3_TRAINER_1, .ScientistSeenText, .ScientistBeatenText
+	text "So, you're stuck?"
+	line "Try jumping off"
+	cont "over there!"
+	done
 
 .Todo:
 	text "TODO"
