@@ -17,6 +17,6 @@ INCLUDE "data/maps/yellow_warps/SeafoamIslandsB3F.asm"
 	strengthboulder_event 18, 6 ; TEXT_SEAFOAMISLANDSB3F_BOULDER5
 	strengthboulder_event 19, 6 ; TEXT_SEAFOAMISLANDSB3F_BOULDER6
 
-.Text:
+.Todo:
 	text "TODO"
 	done

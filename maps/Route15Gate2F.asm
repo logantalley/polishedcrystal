@@ -8,11 +8,11 @@ INCLUDE "data/maps/yellow_warps/Route15Gate2F.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event  6,  2, BGEVENT_JUMPTEXT, .Text ; TEXT_ROUTE15GATE2F_BINOCULARS
+	bg_event  6,  2, BGEVENT_JUMPTEXT, .Todo ; TEXT_ROUTE15GATE2F_BINOCULARS
 
 	def_object_events
-	object_event 4, 2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROUTE15GATE2F_OAKS_AIDE
+	object_event 4, 2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE15GATE2F_OAKS_AIDE
 
-.Text:
+.Todo:
 	text "TODO"
 	done

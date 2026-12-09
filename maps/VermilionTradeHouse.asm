@@ -10,8 +10,8 @@ INCLUDE "data/maps/yellow_warps/VermilionTradeHouse.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 3, 5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_VERMILIONTRADEHOUSE_GENTLEMAN
+	object_event 3, 5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VERMILIONTRADEHOUSE_GENTLEMAN
 
-.Text:
+.Todo:
 	text "TODO"
 	done

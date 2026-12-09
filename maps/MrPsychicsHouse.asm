@@ -10,8 +10,8 @@ INCLUDE "data/maps/yellow_warps/MrPsychicsHouse.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 5, 3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_MRPSYCHICSHOUSE_MR_PSYCHIC
+	object_event 5, 3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MRPSYCHICSHOUSE_MR_PSYCHIC
 
-.Text:
+.Todo:
 	text "TODO"
 	done

@@ -10,8 +10,11 @@ INCLUDE "data/maps/yellow_warps/SSAnne3F.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 9, 3, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_SSANNE3F_SAILOR
+	object_event 9, 3, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .SailorText, -1 ; TEXT_SSANNE3F_SAILOR
 
-.Text:
-	text "TODO"
+.SailorText:
+	text "Our CAPTAIN is a"
+	line "sword master!"
+	para "He even teaches"
+	line "CUT to POKéMON!"
 	done

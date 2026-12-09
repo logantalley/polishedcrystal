@@ -1,0 +1,78 @@
+"""Yellow map text in PC form.
+
+texts(Y)[TEXT_ID] is ('text', body) for a plain `text_far` NPC/sign text,
+('nurse', None) for a Pokémon Center nurse, else absent (scripted: M4 by hand).
+body is a list of PC text macro lines ending in `done`.
+"""
+
+import re
+
+from import_tilesets import lines
+
+CMDS = {'text', 'line', 'cont', 'para', 'done', 'prompt', 'text_start', 'text_end'}
+TOKENS = {'#': 'POKé', '<PKMN>': '<PK><MN>', '<COLON>': ':', '<DOT>': '.'}
+LABEL = re.compile(r'^(\w+)::?$')
+
+
+def labels(paths):
+    """label -> body lines, for every top-level label in paths."""
+    out, cur = {}, None
+    for p in paths:
+        for line in lines(p):
+            m = LABEL.match(line)
+            if m:
+                cur = out.setdefault(m[1], [])
+            elif cur is not None and line.strip():
+                cur.append(line.strip())
+    return out
+
+
+def convert(body, chars):
+    """PC macro lines for a Yellow text body, or None if it needs a script."""
+    out = []
+    for line in body:
+        op, _, arg = line.partition(' ')
+        if op not in CMDS:
+            return None
+        if op == 'text_end' or (op == 'text_start' and not out):
+            continue
+        if op == 'text_start':
+            return None
+        s = arg.strip()
+        if s:
+            s = s.removeprefix('"').removesuffix('"')
+            end = s.endswith('@')
+            s = re.sub('|'.join(map(re.escape, TOKENS)), lambda m: TOKENS[m[0]], s.removesuffix('@'))
+            if '@' in s or any(c not in chars for c in re.findall(r'<[^>]*>|.', s)):
+                return None
+            out.append(f'{op} "{s}"')
+            if end:  # "...@" stops the text; a jumptext must still close its box
+                out.append('done')
+                break
+        else:
+            out.append(op)
+            if op in ('done', 'prompt'):
+                break
+    if out and out[-1] == 'prompt':
+        out[-1] = 'done'
+    return out if out and out[0].startswith('text ') and out[-1] == 'done' else None
+
+
+def texts(Y, chars):
+    """TEXT_ID -> (kind, body) for every map's text pointers."""
+    scripts = labels(sorted((Y / 'scripts').glob('*.asm')))
+    far = labels(sorted((Y / 'text').glob('*.asm')))
+    out = {}
+    for body in scripts.values():
+        for line in body:
+            m = re.match(r'dw_const (\w+),\s*(TEXT_\w+)', line)
+            if not m:
+                continue
+            impl = scripts.get(m[1], [])
+            if impl == ['script_pokecenter_nurse']:
+                out[m[2]] = ('nurse', None)
+            elif len(impl) == 2 and impl[1] == 'text_end' and impl[0].startswith('text_far _'):
+                pc = convert(far.get(impl[0].split()[1], []), chars)
+                if pc:
+                    out[m[2]] = ('text', pc)
+    return out

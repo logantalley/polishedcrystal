@@ -8,10 +8,10 @@ INCLUDE "data/maps/yellow_warps/CeladonMansionRoof.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event  3,  7, BGEVENT_JUMPTEXT, .Text ; TEXT_CELADONMANSIONROOF_HOUSE_SIGN
+	bg_event  3,  7, BGEVENT_JUMPTEXT, .HouseSignText ; TEXT_CELADONMANSIONROOF_HOUSE_SIGN
 
 	def_object_events
 
-.Text:
-	text "TODO"
+.HouseSignText:
+	text "I KNOW EVERYTHING!"
 	done

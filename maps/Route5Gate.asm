@@ -10,8 +10,8 @@ INCLUDE "data/maps/yellow_warps/Route5Gate.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 1, 3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROUTE5GATE_GUARD
+	object_event 1, 3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE5GATE_GUARD
 
-.Text:
+.Todo:
 	text "TODO"
 	done

@@ -10,8 +10,8 @@ INCLUDE "data/maps/yellow_warps/LancesRoom.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 6, 1, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_LANCESROOM_LANCE, OPP_LANCE, 1
+	object_event 6, 1, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_LANCESROOM_LANCE, OPP_LANCE, 1
 
-.Text:
+.Todo:
 	text "TODO"
 	done

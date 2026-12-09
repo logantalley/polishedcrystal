@@ -10,8 +10,8 @@ INCLUDE "data/maps/yellow_warps/UndergroundPathRoute5.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 2, 3, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_UNDERGROUNDPATHROUTE5_LITTLE_GIRL
+	object_event 2, 3, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_UNDERGROUNDPATHROUTE5_LITTLE_GIRL
 
-.Text:
+.Todo:
 	text "TODO"
 	done

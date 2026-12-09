@@ -10,8 +10,8 @@ INCLUDE "data/maps/yellow_warps/LoreleisRoom.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 5, 2, SPRITE_LORELEI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_LORELEISROOM_LORELEI, OPP_LORELEI, 1
+	object_event 5, 2, SPRITE_LORELEI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_LORELEISROOM_LORELEI, OPP_LORELEI, 1
 
-.Text:
+.Todo:
 	text "TODO"
 	done
