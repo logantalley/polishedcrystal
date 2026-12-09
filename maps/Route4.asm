@@ -17,7 +17,7 @@ INCLUDE "data/maps/yellow_warps/Route4.asm"
 	def_object_events
 	object_event 9, 8, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .CooltrainerF1Text, -1 ; TEXT_ROUTE4_COOLTRAINER_F1
 	object_event 63, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF2Trainer, -1 ; TEXT_ROUTE4_COOLTRAINER_F2, OPP_LASS, 4
-	object_event 57, 3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROUTE_4_ITEM ; TEXT_ROUTE4_TM_WHIRLWIND, TM_WHIRLWIND
+	tmhmball_event 57, 3, TM_ROAR, EVENT_HIDE_ROUTE_4_ITEM ; TEXT_ROUTE4_TM_WHIRLWIND
 
 .CooltrainerF1Text:
 	text "Ouch! I tripped"
@@ -42,10 +42,6 @@ INCLUDE "data/maps/yellow_warps/Route4.asm"
 	cont "mushrooms here."
 	para "I think I got"
 	line "them all."
-	done
-
-.Todo:
-	text "TODO"
 	done
 
 .MtMoonSignText:

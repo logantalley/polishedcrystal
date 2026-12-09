@@ -20,6 +20,7 @@ import import_tilesets as T
 import import_events
 import import_gyms
 import import_hidden
+import import_items
 import import_text
 import import_trainers
 from import_tilesets import fail, num, lines, macro_args
@@ -349,6 +350,8 @@ def events(m, pcs, txt, flags, trs, wrap, text, hidden):
     def obj(o, f):
         if txt.get(o[5], ('',))[0] == 'nurse':
             return f'pc_nurse_event {o[0]}, {o[1]} ; {o[5]}'
+        if len(o) == 7 and o[2] == 'SPRITE_POKE_BALL' and f != -1:
+            return import_items.ball_event(o[0], o[1], o[6], f) + f' ; {o[5]}'
         if gym and o[6:7] == ['OPP_' + gym.leader]:
             tr = import_gyms.leader(gym, o, text, [t[2] for t in trs.values()], used)
         elif gym and o[5].endswith('_GYM_GUIDE'):

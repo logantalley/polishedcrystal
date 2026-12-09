@@ -7976,7 +7976,7 @@ BattleIntro:
 	ld a, [wBattleType]
 	cp BATTLETYPE_GHOST
 	jr nz, .skip_ghost_reveal
-	ld a, SILPHSCOPE2
+	ld a, SILPH_SCOPE
 	call _CheckKeyItem
 	jr nc, .skip_ghost_reveal
 	ld hl, SilphScopeRevealText

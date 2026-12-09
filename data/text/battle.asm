@@ -29,7 +29,7 @@ GhostAppearedText:
 	prompt
 
 SilphScopeRevealText:
-	text "SilphScope2"
+	text "Silph Scope"
 	line "unveiled the"
 	cont "Ghost's identity!"
 	prompt

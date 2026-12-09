@@ -414,7 +414,7 @@ _ChooseWildEncounter:
 	ld a, [wMapGroup]
 	cp GROUP_POKEMON_TOWER_1F ; the group holds only the tower
 	jr nz, .not_ghost
-	ld a, SILPHSCOPE2
+	ld a, SILPH_SCOPE
 	ld [wCurKeyItem], a
 	call CheckKeyItem
 	jr c, .not_ghost

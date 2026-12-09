@@ -74,9 +74,9 @@ DoKeyItemEffect::
 	dw TypeChart          ; KEYITEMEFFECT_TYPE_CHART
 	dw GBCSounds          ; KEYITEMEFFECT_GBC_SOUNDS
 	dw BlueCard           ; KEYITEMEFFECT_BLUE_CARD
-	dw IsntTheTimeMessage ; KEYITEMEFFECT_SQUIRTBOTTLE (Johto)
+	dw IsntTheTimeMessage ; KEYITEMEFFECT_SQUIRTBOTTLE
 	dw IsntTheTimeMessage ; KEYITEMEFFECT_CARD_KEY (TODO(M4): Silph Co doors)
-	dw IsntTheTimeMessage ; KEYITEMEFFECT_BASEMENT_KEY (Johto)
+	dw IsntTheTimeMessage ; KEYITEMEFFECT_SECRET_KEY
 	assert_table_length NUM_KEY_ITEM_EFFECTS
 
 PokeBallEffect:

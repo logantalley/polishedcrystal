@@ -23,7 +23,7 @@ INCLUDE "data/maps/yellow_warps/Route25.asm"
 	object_event 8, 4, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Hiker1Trainer, -1 ; TEXT_ROUTE25_HIKER1, OPP_HIKER, 2
 	object_event 23, 9, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Hiker2Trainer, -1 ; TEXT_ROUTE25_HIKER2, OPP_HIKER, 3
 	object_event 13, 7, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Hiker3Trainer, -1 ; TEXT_ROUTE25_HIKER3, OPP_HIKER, 4
-	object_event 22, 2, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROUTE_25_ITEM ; TEXT_ROUTE25_TM_SEISMIC_TOSS, TM_SEISMIC_TOSS
+	tmhmball_event 22, 2, TM_FOCUS_BLAST, EVENT_HIDE_ROUTE_25_ITEM ; TEXT_ROUTE25_TM_SEISMIC_TOSS
 	cuttree_event 26, 3, -1
 
 .Youngster1SeenText:
@@ -185,10 +185,6 @@ INCLUDE "data/maps/yellow_warps/Route25.asm"
 	text "The trail below"
 	line "is a shortcut to"
 	cont "CERULEAN CITY."
-	done
-
-.Todo:
-	text "TODO"
 	done
 
 .BillSignText:

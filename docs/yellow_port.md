@@ -169,6 +169,14 @@ CI, so runtime checks are manual.
    in M4: school blackboard and notebook, link cable help, Bill's PC, cable
    club, Mansion switches, Surge's cans, Cinnabar quiz, Game Corner slots and
    coins.
+   M4h items: `import_items.py` is the one Yellow→PC item table (renames, key
+   items, TMs) for item balls, hidden items and gym TMs. Its 108 item balls use
+   PC's item/TM/key-item ball objects with Yellow's hide flags. PC lacks 28 of
+   Yellow's TM moves; each becomes a distinct PC TM no Yellow source gives
+   (`TMS`; TM texts naming Yellow numbers stay). Silph Scope, Secret Key and
+   Gold Teeth replace PC's SilphScope2, Basement Key and Lost Item. Still
+   placeholders: gift Pokémon balls (Eevee, Dojo) and static Pokémon (Power
+   Plant Voltorbs and Electrodes, Snorlax, legendaries): later in M4.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

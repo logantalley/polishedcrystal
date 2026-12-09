@@ -22,7 +22,7 @@ INCLUDE "data/maps/yellow_warps/Route15.asm"
 	object_event 46, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Biker2Trainer, -1 ; TEXT_ROUTE15_BIKER2, OPP_BIKER, 4
 	object_event 37, 5, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF3Trainer, -1 ; TEXT_ROUTE15_COOLTRAINER_F3, OPP_JR_TRAINER_F, 22
 	object_event 18, 13, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF4Trainer, -1 ; TEXT_ROUTE15_COOLTRAINER_F4, OPP_JR_TRAINER_F, 23
-	object_event 18, 5, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROUTE_15_ITEM ; TEXT_ROUTE15_TM_RAGE, TM_RAGE
+	tmhmball_event 18, 5, TM_HONE_CLAWS, EVENT_HIDE_ROUTE_15_ITEM ; TEXT_ROUTE15_TM_RAGE
 
 .CooltrainerF1SeenText:
 	text "Let me try out the"
@@ -198,10 +198,6 @@ INCLUDE "data/maps/yellow_warps/Route15.asm"
 	generictrainer PICNICKER, 23, EVENT_BEAT_ROUTE_15_TRAINER_9, .CooltrainerF4SeenText, .CooltrainerF4BeatenText
 	text "I'll go train with"
 	line "weaker people."
-	done
-
-.Todo:
-	text "TODO"
 	done
 
 .SignText:

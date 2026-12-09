@@ -22,8 +22,8 @@ INCLUDE "data/maps/yellow_warps/Route12.asm"
 	object_event 12, 40, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Fisher3Trainer, -1 ; TEXT_ROUTE12_FISHER3, OPP_FISHER, 5
 	object_event 9, 52, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Fisher4Trainer, -1 ; TEXT_ROUTE12_FISHER4, OPP_FISHER, 6
 	object_event 6, 87, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, .Fisher5Trainer, -1 ; TEXT_ROUTE12_FISHER5, OPP_FISHER, 11
-	object_event 14, 35, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROUTE_12_ITEM_1 ; TEXT_ROUTE12_TM_PAY_DAY, TM_PAY_DAY
-	object_event 5, 89, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROUTE_12_ITEM_2 ; TEXT_ROUTE12_IRON, IRON
+	tmhmball_event 14, 35, TM_THIEF, EVENT_HIDE_ROUTE_12_ITEM_1 ; TEXT_ROUTE12_TM_PAY_DAY
+	itemball_event 5, 89, IRON, 1, EVENT_HIDE_ROUTE_12_ITEM_2 ; TEXT_ROUTE12_IRON
 	cuttree_event 7, 88, -1
 	cuttree_event 9, 99, -1
 
@@ -149,10 +149,6 @@ INCLUDE "data/maps/yellow_warps/Route12.asm"
 	text "I catch MAGIKARP"
 	line "all the time, but"
 	cont "they're so weak!"
-	done
-
-.Todo:
-	text "TODO"
 	done
 
 .SignText:

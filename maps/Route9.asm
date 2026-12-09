@@ -22,7 +22,7 @@ INCLUDE "data/maps/yellow_warps/Route9.asm"
 	object_event 22, 2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Youngster1Trainer, -1 ; TEXT_ROUTE9_YOUNGSTER1, OPP_BUG_CATCHER, 13
 	object_event 45, 15, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Hiker3Trainer, -1 ; TEXT_ROUTE9_HIKER3, OPP_HIKER, 5
 	object_event 40, 8, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Youngster2Trainer, -1 ; TEXT_ROUTE9_YOUNGSTER2, OPP_BUG_CATCHER, 14
-	object_event 10, 15, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROUTE_9_ITEM ; TEXT_ROUTE9_TM_TELEPORT, TM_TELEPORT
+	tmhmball_event 10, 15, TM_LIGHT_SCREEN, EVENT_HIDE_ROUTE_9_ITEM ; TEXT_ROUTE9_TM_TELEPORT
 	cuttree_event 5, 8, -1
 
 .CooltrainerF1SeenText:
@@ -183,10 +183,6 @@ INCLUDE "data/maps/yellow_warps/Route9.asm"
 	text "If you don't like"
 	line "bug POKéMON, you"
 	cont "bug me!"
-	done
-
-.Todo:
-	text "TODO"
 	done
 
 .SignText:

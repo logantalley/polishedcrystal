@@ -6,39 +6,41 @@ wording, and a substitute TM Yellow never explained gets no explanation.
 
 from collections import namedtuple
 
+from import_items import tm as pc_tm
+
 Gym = namedtuple('Gym', 'leader beaten badge tm pre win info post tm_text guide guide_ask won after rename party',
                  defaults=(None, None, (), (), None, (), 1))
 
 
-def gym(m, leader, badge, tm, y=None, beaten=None, pre='PreBattle', post='PostBattleAdvice', info=None, **kw):
-    """(map, Gym) from Yellow's usual `_<map><y>…Text` labels; y defaults to the leader's name."""
+def gym(m, leader, badge, move, y=None, beaten=None, pre='PreBattle', post='PostBattleAdvice', info=None, **kw):
+    """(map, Gym) from Yellow's usual `_<map><y>…Text` labels; y defaults to the leader's name; move: Yellow's TM."""
     t, b = f'_{m}{y or leader.title()}', badge.removesuffix('BADGE').title() + 'Badge'
-    return m, Gym(leader, beaten or f'EVENT_BEAT_{leader}', badge, tm, f'{t}{pre}Text', f'{t}Received{b}Text',
+    return m, Gym(leader, beaten or f'EVENT_BEAT_{leader}', badge, pc_tm(move), f'{t}{pre}Text', f'{t}Received{b}Text',
                   info or f'{t}{b}InfoText', f'{t}{post}Text', **kw)
 
 
 GYMS = dict((
-    gym('PewterGym', 'BROCK', 'BOULDERBADGE', 'TM_SANDSTORM',
+    gym('PewterGym', 'BROCK', 'BOULDERBADGE', 'BIDE',
         guide=('_PewterGymGuideAdviceText', '_PewterGymGuidePostBattleText'),
         guide_ask=('_PewterGymGuidePreAdviceText', '_PewterGymGuideBeginAdviceText', '_PewterGymGuideFreeServiceText'),
         won=('setevent EVENT_HIDE_GYM_GUY', 'setevent EVENT_HIDE_ROUTE_22_RIVAL_1',
              'clearevent EVENT_1ST_ROUTE22_RIVAL_BATTLE', 'clearevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE',
              'setmapscene ROUTE_22, SCENE_ROUTE22_NOOP')),
-    gym('CeruleanGym', 'MISTY', 'CASCADEBADGE', 'TM_WATER_PULSE', post='TM11Explanation',
+    gym('CeruleanGym', 'MISTY', 'CASCADEBADGE', 'BUBBLEBEAM', post='TM11Explanation',
         guide=('_CeruleanGymGymGuideChampInMakingText', '_CeruleanGymGymGuideBeatMistyText'),
         rename=(('TM11', 'TM63'), ('BUBBLEBEAM!', 'WATER PULSE!'))),
-    gym('VermilionGym', 'LT_SURGE', 'THUNDERBADGE', 'TM_THUNDERBOLT', y='LTSurge', tm_text='_TM24ExplanationText',
+    gym('VermilionGym', 'LT_SURGE', 'THUNDERBADGE', 'THUNDERBOLT', y='LTSurge', tm_text='_TM24ExplanationText',
         guide=('_VermilionGymGymGuideChampInMakingText', '_VermilionGymGymGuideBeatLTSurgeText')),
-    gym('CeladonGym', 'ERIKA', 'RAINBOWBADGE', 'TM_GIGA_DRAIN', info='_CeladonGymRainbowBadgeInfoText'),
-    gym('FuchsiaGym', 'KOGA', 'SOULBADGE', 'TM_TOXIC', pre='BeforeBattle',
+    gym('CeladonGym', 'ERIKA', 'RAINBOWBADGE', 'MEGA_DRAIN', info='_CeladonGymRainbowBadgeInfoText'),
+    gym('FuchsiaGym', 'KOGA', 'SOULBADGE', 'TOXIC', pre='BeforeBattle',
         tm_text='_FuchsiaGymKogaTM06ExplanationText',
         guide=('_FuchsiaGymGymGuideChampInMakingText', '_FuchsiaGymGymGuideBeatKogaText')),
-    gym('SaffronGym', 'SABRINA', 'MARSHBADGE', 'TM_CALM_MIND', pre='',
+    gym('SaffronGym', 'SABRINA', 'MARSHBADGE', 'PSYWAVE', pre='',
         guide=('_SaffronGymGuideChampInMakingText', '_SaffronGymGuideBeatSabrinaText')),
-    gym('CinnabarGym', 'BLAINE', 'VOLCANOBADGE', 'TM_FIRE_BLAST', tm_text='_CinnabarGymBlaineTM38ExplanationText',
+    gym('CinnabarGym', 'BLAINE', 'VOLCANOBADGE', 'FIRE_BLAST', tm_text='_CinnabarGymBlaineTM38ExplanationText',
         guide=('_CinnabarGymGymGuideChampInMakingText', '_CinnabarGymGymGuideBeatBlaineText'),
         won=tuple(f'setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_{i}' for i in range(7))),
-    gym('ViridianGym', 'GIOVANNI', 'EARTHBADGE', 'TM_STONE_EDGE', beaten='EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI', party=3,
+    gym('ViridianGym', 'GIOVANNI', 'EARTHBADGE', 'FISSURE', beaten='EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI', party=3,
         guide=('_ViridianGymGuidePreBattleText', '_ViridianGymGuidePostBattleText'),
         won=('setevent EVENT_2ND_ROUTE22_RIVAL_BATTLE', 'setevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE',
              'clearevent EVENT_HIDE_ROUTE_22_RIVAL_2'),

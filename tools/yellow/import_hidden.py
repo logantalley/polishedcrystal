@@ -9,11 +9,11 @@ menus) are returned unhandled. PC std scripts print PC's own wording.
 from collections import Counter, namedtuple
 
 from import_events import blocks
+from import_items import RENAMES as ITEMS
 from import_text import labels
 from import_tilesets import macro_args, num
 from import_trainers import SPECIES
 
-ITEMS = {'ELIXER': 'ELIXIR', 'MAX_ELIXER': 'MAX_ELIXIR', 'X_SPECIAL': 'X_SP_ATK'}
 STD = {'PrintMagazinesText': 'magazinebookshelf', 'PrintTrashText': 'trashcan', 'PrintBookcaseText': 'picturebookshelf'}
 SCRIPTS = {  # function: (bg type, label, script)
     'OpenPokemonCenterPC': ('BGEVENT_UP', '.PCScript', ['jumpstd pcscript']),

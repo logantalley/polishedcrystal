@@ -648,14 +648,14 @@ DEF NUM_CANDIES EQU const_value - 1
 	const GBC_SOUNDS   ; 0b
 	const BLUE_CARD    ; 0c
 	const SQUIRTBOTTLE ; 0d
-	const SILPHSCOPE2  ; 0e
+	const SILPH_SCOPE  ; 0e
 	const OAKS_PARCEL  ; 0f
 	const SECRETPOTION ; 10
 	const GO_GOGGLES   ; 11
 	const RED_SCALE    ; 12
 	const CARD_KEY     ; 13
-	const BASEMENT_KEY ; 14
-	const LOST_ITEM    ; 15
+	const SECRET_KEY ; 14
+	const GOLD_TEETH    ; 15
 	const MACHINE_PART ; 16
 	const RAINBOW_WING ; 17
 	const SILVER_WING  ; 18
@@ -680,7 +680,6 @@ DEF NUM_KEY_ITEMS EQU const_value - 1
 ; Alphabetical order (see data/items/name_order.asm)
 	const_def 1
 	const NAM_APRICORN_BOX
-	const NAM_BASEMENT_KEY
 	const NAM_BICYCLE
 	const NAM_BLUE_CARD
 	const NAM_CANDY_JAR
@@ -690,12 +689,12 @@ DEF NUM_KEY_ITEMS EQU const_value - 1
 	const NAM_COIN_CASE
 	const NAM_GBC_SOUNDS
 	const NAM_GO_GOGGLES
+	const NAM_GOLD_TEETH
 	const NAM_GOOD_ROD
 	const NAM_GS_BALL
 	const NAM_HARSH_LURE
 	const NAM_ITEMFINDER
 	const NAM_LIFT_KEY
-	const NAM_LOST_ITEM
 	const NAM_MACHINE_PART
 	const NAM_MALIGN_LURE
 	const NAM_MYSTICTICKET
@@ -709,9 +708,10 @@ DEF NUM_KEY_ITEMS EQU const_value - 1
 	const NAM_RAINBOW_WING
 	const NAM_RED_SCALE
 	const NAM_S_S_TICKET
+	const NAM_SECRET_KEY
 	const NAM_SECRETPOTION
 	const NAM_SHINY_CHARM
-	const NAM_SILPHSCOPE2
+	const NAM_SILPH_SCOPE
 	const NAM_SILVER_WING
 	const NAM_SQUIRTBOTTLE
 	const NAM_SUPER_ROD

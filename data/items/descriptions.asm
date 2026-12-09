@@ -271,14 +271,14 @@ KeyItemDescriptions:
 	dw GBCSoundsDesc
 	dw BlueCardDesc
 	dw SquirtBottleDesc
-	dw SilphScope2Desc
+	dw SilphScopeDesc
 	dw OaksParcelDesc
 	dw SecretPotionDesc
 	dw GoGogglesDesc
 	dw RedScaleDesc
 	dw CardKeyDesc
-	dw BasementKeyDesc
-	dw LostItemDesc
+	dw SecretKeyDesc
+	dw GoldTeethDesc
 	dw MachinePartDesc
 	dw RainbowWingDesc
 	dw SilverWingDesc
@@ -1581,8 +1581,9 @@ CardKeyDesc:
 	next "the Radio Tower."
 	done
 
-BasementKeyDesc:
-	text "Opens doors."
+SecretKeyDesc:
+	text "Opens the Cinnabar"
+	next "Gym's door."
 	done
 
 SSTicketDesc:
@@ -1600,9 +1601,9 @@ MachinePartDesc:
 	next "the Power Plant."
 	done
 
-LostItemDesc:
-	text "The # Doll lost"
-	next "by the Copycat."
+GoldTeethDesc:
+	text "The Safari Zone"
+	next "Warden's teeth."
 	done
 
 RainbowWingDesc:
@@ -1681,7 +1682,7 @@ CatchCharmDesc:
 	next "ing #mon."
 	done
 
-SilphScope2Desc:
+SilphScopeDesc:
 	text "A scope to see in-"
 	next "visible #mon."
 	done

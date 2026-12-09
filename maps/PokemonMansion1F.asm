@@ -13,8 +13,8 @@ INCLUDE "data/maps/yellow_warps/PokemonMansion1F.asm"
 
 	def_object_events
 	object_event 17, 17, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .ScientistTrainer, -1 ; TEXT_POKEMONMANSION1F_SCIENTIST, OPP_SCIENTIST, 4
-	object_event 14, 3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_MANSION_1F_ITEM_1 ; TEXT_POKEMONMANSION1F_ESCAPE_ROPE, ESCAPE_ROPE
-	object_event 18, 21, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_POKEMON_MANSION_1F_ITEM_2 ; TEXT_POKEMONMANSION1F_CARBOS, CARBOS
+	itemball_event 14, 3, ESCAPE_ROPE, 1, EVENT_HIDE_POKEMON_MANSION_1F_ITEM_1 ; TEXT_POKEMONMANSION1F_ESCAPE_ROPE
+	itemball_event 18, 21, CARBOS, 1, EVENT_HIDE_POKEMON_MANSION_1F_ITEM_2 ; TEXT_POKEMONMANSION1F_CARBOS
 
 .ScientistSeenText:
 	text "Who are you? There"
@@ -31,8 +31,4 @@ INCLUDE "data/maps/yellow_warps/PokemonMansion1F.asm"
 	text "A key? I don't"
 	line "know what you're"
 	cont "talking about."
-	done
-
-.Todo:
-	text "TODO"
 	done
