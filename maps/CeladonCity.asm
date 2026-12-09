@@ -25,7 +25,7 @@ INCLUDE "data/maps/yellow_warps/CeladonCity.asm"
 	object_event 11, 28, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Gramps1Text, -1 ; TEXT_CELADONCITY_GRAMPS1
 	object_event 14, 19, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GirlText, -1 ; TEXT_CELADONCITY_GIRL
 	object_event 25, 22, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Gramps2Text, -1 ; TEXT_CELADONCITY_GRAMPS2
-	object_event 22, 16, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONCITY_GRAMPS3
+	object_event 22, 16, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .Gramps3Script, -1 ; TEXT_CELADONCITY_GRAMPS3
 	object_event 32, 12, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .FisherText, -1 ; TEXT_CELADONCITY_FISHER
 	pokemon_event 30, 12, POLIWRATH, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .PoliwrathText, -1 ; TEXT_CELADONCITY_POLIWRATH
 	object_event 32, 29, SPRITE_ROCKET, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Rocket1Text, -1 ; TEXT_CELADONCITY_ROCKET1
@@ -61,9 +61,26 @@ INCLUDE "data/maps/yellow_warps/CeladonCity.asm"
 	cont "coins for prizes!"
 	done
 
-.Todo:
-	text "TODO"
+.Gramps3OfferText:
+	text "Hello, there!"
+	para "I've seen you,"
+	line "but I never had a"
+	cont "chance to talk!"
+	para "Here's a gift for"
+	line "dropping by!"
 	done
+
+.Gramps3AfterText:
+	text "TM41 teaches"
+	line "SOFTBOILED!"
+	para "Only one POKéMON"
+	line "can use it!"
+	para "That POKéMON is"
+	line "CHANSEY!"
+	done
+
+.Gramps3Script:
+	gift_item EVENT_GOT_TM41, tmhm, TM_ROOST, .Gramps3OfferText, .Gramps3AfterText
 
 .FisherText:
 	text "This is my trusted"

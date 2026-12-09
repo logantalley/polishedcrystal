@@ -11,8 +11,28 @@ INCLUDE "data/maps/yellow_warps/Route16FlyHouse.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 2, 3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE16FLYHOUSE_BRUNETTE_GIRL
+	object_event 2, 3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .BrunetteGirlScript, -1 ; TEXT_ROUTE16FLYHOUSE_BRUNETTE_GIRL
 	pokemon_event 6, 4, PIDGEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, .Todo, -1 ; TEXT_ROUTE16FLYHOUSE_FEAROW
+
+.BrunetteGirlOfferText:
+	text "Oh, you found my"
+	line "secret retreat!"
+	para "Please don't tell"
+	line "anyone I'm here."
+	cont "I'll make it up"
+	cont "to you with this!"
+	done
+
+.BrunetteGirlAfterText:
+	text "HM02 is FLY."
+	line "It will take you"
+	cont "back to any town."
+	para "Put it to good"
+	line "use!"
+	done
+
+.BrunetteGirlScript:
+	gift_item EVENT_GOT_HM02, tmhm, HM_FLY, .BrunetteGirlOfferText, .BrunetteGirlAfterText
 
 .Todo:
 	text "TODO"

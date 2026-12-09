@@ -347,6 +347,18 @@ Gift = namedtuple('Gift', 'mon level ask sets', defaults=(None, ()))
 GIFTS = {'TEXT_CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL': Gift('EEVEE', 25)}
 
 
+def item_gift(g, text, used, name):
+    """(kind, label) of a Yellow item gift NPC (import_text.item_gift), or None."""
+    ev, item, *fars = g
+    kind, c = import_items.pc_item(item)
+    texts = {f'{name}{t}Text': text(f) for t, f in zip(('Offer', 'After', 'Explain'), fars) if f}
+    if not all(texts.values()):
+        return None
+    used.update(texts)
+    used[f'{name}Script'] = [f'gift_item {ev}, {kind}, {c}, ' + ', '.join(texts)]
+    return 'OBJECTTYPE_SCRIPT, 0', f'{name}Script'
+
+
 def gift(tid, text, used, name):
     """(kind, label) of a Yellow gift Pokémon ball."""
     g = GIFTS[tid]
@@ -405,6 +417,8 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden):
             tr = import_gyms.guide(gym, text, used)
         elif o[5] in SNORLAX:
             tr = snorlax(o[5], wrap, used)
+        elif txt.get(o[5], ('',))[0] == 'gift':
+            tr = item_gift(txt[o[5]][1], text, used, '.' + T.camel(o[5].removeprefix(pre)))
         elif o[5] in GIFTS:
             tr = gift(o[5], text, used, '.' + T.camel(o[5].removeprefix(pre)))
         elif o[5] in trs and trs[o[5]][0] not in import_trainers.CLASSES:

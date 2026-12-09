@@ -13,7 +13,28 @@ INCLUDE "data/maps/yellow_warps/Route12Gate2F.asm"
 	bg_event  6,  2, BGEVENT_JUMPTEXT, .Todo ; TEXT_ROUTE12GATE2F_RIGHT_BINOCULARS
 
 	def_object_events
-	object_event 3, 4, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE12GATE2F_BRUNETTE_GIRL
+	object_event 3, 4, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .BrunetteGirlScript, -1 ; TEXT_ROUTE12GATE2F_BRUNETTE_GIRL
+
+.BrunetteGirlOfferText:
+	text "My POKéMON's"
+	line "ashes are stored"
+	cont "in POKéMON TOWER."
+	para "You can have this"
+	line "TM. I don't need"
+	cont "it anymore..."
+	done
+
+.BrunetteGirlAfterText:
+	text "TM39 is a move"
+	line "called SWIFT."
+	para "It's very accurate,"
+	line "so use it during"
+	cont "battles you can't"
+	cont "afford to lose."
+	done
+
+.BrunetteGirlScript:
+	gift_item EVENT_GOT_TM39, tmhm, TM_SWIFT, .BrunetteGirlOfferText, .BrunetteGirlAfterText
 
 .Todo:
 	text "TODO"

@@ -14,12 +14,28 @@ INCLUDE "data/maps/yellow_warps/CinnabarLabMetronomeRoom.asm"
 	bg_event  2,  1, BGEVENT_JUMPTEXT, .AmberPipeText ; TEXT_CINNABARLABMETRONOMEROOM_AMBER_PIPE
 
 	def_object_events
-	object_event 7, 2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CINNABARLABMETRONOMEROOM_SCIENTIST1
+	object_event 7, 2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .Scientist1Script, -1 ; TEXT_CINNABARLABMETRONOMEROOM_SCIENTIST1
 	object_event 2, 3, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Scientist2Text, -1 ; TEXT_CINNABARLABMETRONOMEROOM_SCIENTIST2
 
-.Todo:
-	text "TODO"
+.Scientist1OfferText:
+	text "Tch-tch-tch!"
+	line "I made a cool TM!"
+	para "It can cause all"
+	line "kinds of fun!"
 	done
+
+.Scientist1AfterText:
+	text "Tch-tch-tch!"
+	line "That's the sound"
+	cont "of a METRONOME!"
+	para "It tweaks your"
+	line "POKéMON's brain"
+	cont "into using moves"
+	cont "it doesn't know!"
+	done
+
+.Scientist1Script:
+	gift_item EVENT_GOT_TM35, tmhm, TM_HIDDEN_POWER, .Scientist1OfferText, .Scientist1AfterText
 
 .Scientist2Text:
 	text "EEVEE can evolve"

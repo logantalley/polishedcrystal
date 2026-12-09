@@ -11,8 +11,34 @@ INCLUDE "data/maps/yellow_warps/SafariZoneSecretHouse.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 3, 3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SAFARIZONESECRETHOUSE_FISHING_GURU
+	object_event 3, 3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .FishingGuruScript, -1 ; TEXT_SAFARIZONESECRETHOUSE_FISHING_GURU
 
-.Todo:
-	text "TODO"
+.FishingGuruOfferText:
+	text "Ah! Finally!"
+	para "You're the first"
+	line "person to reach"
+	cont "the SECRET HOUSE!"
+	para "I was getting"
+	line "worried that no"
+	cont "one would win our"
+	cont "campaign prize."
+	para "Congratulations!"
+	line "You have won!"
 	done
+
+.FishingGuruAfterText:
+	text "HM03 is SURF!"
+	para "POKéMON will be"
+	line "able to ferry you"
+	cont "across water!"
+	para "And, this HM isn't"
+	line "disposable! You"
+	cont "can use it over"
+	cont "and over!"
+	para "You're super lucky"
+	line "for winning this"
+	cont "fabulous prize!"
+	done
+
+.FishingGuruScript:
+	gift_item EVENT_GOT_HM03, tmhm, HM_SURF, .FishingGuruOfferText, .FishingGuruAfterText

@@ -192,6 +192,11 @@ CI, so runtime checks are manual.
    plays Yellow's "catchy tune"; Snorlax (`snorlax` macro) needs it in the bag
    and is woken by talking to it, not by using the flute beside it. In battle the
    flute is unusable (M6: wake sleeping Pokémon).
+   M4l item gifts: `import_text.item_gift` recognises Yellow's plain
+   offer/GiveItem/after NPC (Mr. Fuji's flute, Mr. Psychic, Fly and Surf houses,
+   Silph president, …) and `gift_item` replays it with PC's give commands, which
+   print PC's own "received" and "Bag is full" texts. Gifts with extra logic
+   (rods, Bill, S.S. Anne captain, Warden, Copycat, fossils, …) are later in M4.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

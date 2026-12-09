@@ -12,16 +12,47 @@ INCLUDE "data/maps/yellow_warps/SilphCo11F.asm"
 	bg_event 10, 12, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
-	object_event 7, 5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO11F_SILPH_PRESIDENT
+	object_event 7, 5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphPresidentScript, -1 ; TEXT_SILPHCO11F_SILPH_PRESIDENT
 	object_event 10, 5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BeautyText, -1 ; TEXT_SILPHCO11F_BEAUTY
 	object_event 6, 9, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_11F_1 ; TEXT_SILPHCO11F_GIOVANNI, OPP_GIOVANNI, 2
 	object_event 2, 8, SPRITE_JAMES, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_11F_JAMES ; TEXT_SILPHCO11F_JAMES
 	object_event 15, 9, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .RocketTrainer, EVENT_HIDE_SILPH_CO_11F_2 ; TEXT_SILPHCO11F_ROCKET, OPP_ROCKET, 40
 	object_event 3, 8, SPRITE_JESSIE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_11F_JESSIE ; TEXT_SILPHCO11F_JESSIE
 
-.Todo:
-	text "TODO"
+.SilphPresidentOfferText:
+	text "PRESIDENT: Thank"
+	line "you for saving"
+	cont "SILPH!"
+	para "I will never"
+	line "forget you saved"
+	cont "us in our moment"
+	cont "of peril!"
+	para "I have to thank"
+	line "you in some way!"
+	para "Because I am rich,"
+	line "I can give you"
+	cont "anything!"
+	para "Here, maybe this"
+	line "will do!"
 	done
+
+.SilphPresidentAfterText:
+	text "PRESIDENT: You"
+	line "can't buy that"
+	cont "anywhere!"
+	para "It's our secret"
+	line "prototype MASTER"
+	cont "BALL!"
+	para "It will catch any"
+	line "POKéMON without"
+	cont "fail!"
+	para "You should be"
+	line "quiet about using"
+	cont "it, though."
+	done
+
+.SilphPresidentScript:
+	gift_item EVENT_GOT_MASTER_BALL, item, MASTER_BALL, .SilphPresidentOfferText, .SilphPresidentAfterText
 
 .BeautyText:
 	text "SECRETARY: Thank"
@@ -29,6 +60,10 @@ INCLUDE "data/maps/yellow_warps/SilphCo11F.asm"
 	cont "all of us!"
 	para "We admire your"
 	line "courage."
+	done
+
+.Todo:
+	text "TODO"
 	done
 
 .RocketSeenText:

@@ -11,8 +11,20 @@ INCLUDE "data/maps/yellow_warps/MrPsychicsHouse.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 5, 3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MRPSYCHICSHOUSE_MR_PSYCHIC
+	object_event 5, 3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .MrPsychicScript, -1 ; TEXT_MRPSYCHICSHOUSE_MR_PSYCHIC
 
-.Todo:
-	text "TODO"
+.MrPsychicOfferText:
+	text "...Wait! Don't"
+	line "say a word!"
+	para "You wanted this!"
 	done
+
+.MrPsychicAfterText:
+	text "TM29 is PSYCHIC!"
+	para "It can lower the"
+	line "target's SPECIAL"
+	cont "abilities."
+	done
+
+.MrPsychicScript:
+	gift_item EVENT_GOT_TM29, tmhm, TM_PSYCHIC, .MrPsychicOfferText, .MrPsychicAfterText

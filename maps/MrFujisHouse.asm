@@ -18,7 +18,7 @@ INCLUDE "data/maps/yellow_warps/MrFujisHouse.asm"
 	object_event 6, 3, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MRFUJISHOUSE_LITTLE_GIRL
 	pokemon_event 6, 4, PSYDUCK, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .PsyduckText, -1 ; TEXT_MRFUJISHOUSE_PSYDUCK
 	pokemon_event 1, 3, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .NidorinoText, -1 ; TEXT_MRFUJISHOUSE_NIDORINO
-	object_event 3, 1, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_MR_FUJIS_HOUSE_MR_FUJI ; TEXT_MRFUJISHOUSE_MR_FUJI
+	object_event 3, 1, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .MrFujiScript, EVENT_HIDE_MR_FUJIS_HOUSE_MR_FUJI ; TEXT_MRFUJISHOUSE_MR_FUJI
 	object_event 3, 3, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .PokedexText, -1 ; TEXT_MRFUJISHOUSE_POKEDEX
 
 .Todo:
@@ -32,6 +32,33 @@ INCLUDE "data/maps/yellow_warps/MrFujisHouse.asm"
 .NidorinoText:
 	text "NIDORINO: Gaoo!"
 	done
+
+.MrFujiOfferText:
+	text "MR.FUJI: <PLAYER>."
+	para "Your POKéDEX quest"
+	line "may fail without"
+	cont "love for your"
+	cont "POKéMON."
+	para "I think this may"
+	line "help your quest."
+	done
+
+.MrFujiAfterText:
+	text "MR.FUJI: Has my"
+	line "FLUTE helped you?"
+	done
+
+.MrFujiExplainText:
+	text "Upon hearing POKé"
+	line "FLUTE, sleeping"
+	cont "POKéMON will"
+	cont "spring awake."
+	para "It works on all"
+	line "sleeping POKéMON."
+	done
+
+.MrFujiScript:
+	gift_item EVENT_GOT_POKE_FLUTE, keyitem, POKE_FLUTE, .MrFujiOfferText, .MrFujiAfterText, .MrFujiExplainText
 
 .PokedexText:
 	text "POKéMON Monthly"

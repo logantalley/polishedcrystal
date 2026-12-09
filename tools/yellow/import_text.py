@@ -79,6 +79,36 @@ def cries(Y):
     return {lab: c for lab, impl in labels(sorted((Y / 'scripts').glob('*.asm'))).items() if (c := cry_split(impl)[1])}
 
 
+GIFT_OPS = {'text_asm', 'CheckEvent', 'jr', 'jp', 'ld', 'call', 'lb', 'SetEvent', 'text_far', 'text_end',
+            'sound_get_item_1', 'sound_get_key_item'}
+
+
+def item_gift(impl):
+    """Yellow's plain "offer, GiveItem, received / no room / after" NPC as
+    (event, item, offer far label, after far label, explanation far label or None), else None."""
+    code = [l for l in impl if not l.startswith('.')]
+    if 'call GiveItem' not in code or {l.split()[0].rstrip(',') for l in code} - GIFT_OPS:
+        return None
+    locs = {}  # local text label -> its lines
+    for l in impl[impl.index('jp TextScriptEnd') + 1:]:
+        if l.endswith(':'):
+            cur = locs.setdefault(l[:-1], [])
+        else:
+            cur.append(l)
+    ev = {l.split()[1].rstrip(',') for l in code if l.split()[0] in ('CheckEvent', 'SetEvent')}
+    item = [l.split()[2:] for l in code if l.startswith('lb bc, ')]
+    shown = [l.split()[2] for l in code if l.startswith('ld hl, ')]
+    if len(ev) != 1 or item[1:] or item[0][1] != '1' or sorted(shown) != sorted(locs):
+        return None
+    offer = shown[[l.split()[0] for l in code if l.startswith(('ld hl', 'lb bc'))].index('lb') - 1]
+    got = next(l for l in shown if any(x.startswith('sound_get_') for x in locs[l]))
+    after = [l for l in shown if l not in (offer, got) and 'NoRoom' not in l]
+    fars = [x.split()[1] for x in locs[got] if x.startswith('text_far')]
+    if len(after) != 1 or not all(len(locs[l]) == 2 and locs[l][1] == 'text_end' for l in (offer, *after)):
+        return None
+    return ev.pop(), item[0][0].rstrip(','), locs[offer][0].split()[1], locs[after[0]][0].split()[1], fars[1] if fars[1:] else None
+
+
 def far_label(impl, scripts):
     """The text_far label impl prints, through at most one trivial farcall; a trailing
     Pokémon cry is left to the caller (cry_split)."""
@@ -125,6 +155,8 @@ def texts(Y, chars):
                 out[m[2]] = ('std', STD[m[1]])
             elif impl == ['script_pokecenter_nurse']:
                 out[m[2]] = ('nurse', None)
+            elif (g := item_gift(impl)):
+                out[m[2]] = ('gift', g)
             elif (pc := convert(far.get(far_label(impl, scripts), []), chars)):
                 out[m[2]] = ('text', pc, *filter(None, [cry_split(impl)[1]]))
     return out

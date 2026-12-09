@@ -128,3 +128,26 @@ MACRO snorlax
 	text_far _YellowPlayedFluteText
 	text_end
 ENDM
+
+; Yellow's item gift NPC: offer, the item, then \6 (if given); \5 once given.
+MACRO gift_item
+;\1 got event, \2 kind (item, keyitem or tmhm), \3 item, \4 offer text, \5 after text[, \6 explanation]
+	faceplayer
+	checkevent \1
+	iftrue_jumptext \5
+	opentext
+	writetext \4
+	promptbutton
+	IF STRCMP("\2", "item")
+		verbosegive\2 \3
+	ELSE
+		verbosegiveitem \3, iffalse_endtext
+	ENDC
+	setevent \1
+	IF _NARG > 5
+		writetext \6
+		waitendtext
+	ELSE
+		endtext
+	ENDC
+ENDM

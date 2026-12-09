@@ -11,15 +11,33 @@ INCLUDE "data/maps/yellow_warps/SilphCo2F.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 10, 1, SPRITE_LADY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_2F_1 ; TEXT_SILPHCO2F_SILPH_WORKER_F
+	object_event 10, 1, SPRITE_LADY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphWorkerFScript, EVENT_HIDE_SILPH_CO_2F_1 ; TEXT_SILPHCO2F_SILPH_WORKER_F
 	object_event 5, 12, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Scientist1Trainer, EVENT_HIDE_SILPH_CO_2F_2 ; TEXT_SILPHCO2F_SCIENTIST1, OPP_SCIENTIST, 2
 	object_event 24, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Scientist2Trainer, EVENT_HIDE_SILPH_CO_2F_3 ; TEXT_SILPHCO2F_SCIENTIST2, OPP_SCIENTIST, 3
 	object_event 16, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Rocket1Trainer, EVENT_HIDE_SILPH_CO_2F_4 ; TEXT_SILPHCO2F_ROCKET1, OPP_ROCKET, 23
 	object_event 24, 7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Rocket2Trainer, EVENT_HIDE_SILPH_CO_2F_5 ; TEXT_SILPHCO2F_ROCKET2, OPP_ROCKET, 24
 
-.Todo:
-	text "TODO"
+.SilphWorkerFOfferText:
+	text "Eeek!"
+	line "No! Stop! Help!"
+	para "Oh, you're not"
+	line "with TEAM ROCKET."
+	cont "I thought..."
+	cont "I'm sorry. Here,"
+	cont "please take this!"
 	done
+
+.SilphWorkerFAfterText:
+	text "TM36 is"
+	line "SELFDESTRUCT!"
+	para "It's powerful, but"
+	line "the POKéMON that"
+	cont "uses it faints!"
+	cont "Be careful."
+	done
+
+.SilphWorkerFScript:
+	gift_item EVENT_GOT_TM36, tmhm, TM_SLUDGE_BOMB, .SilphWorkerFOfferText, .SilphWorkerFAfterText
 
 .Scientist1SeenText:
 	text "Help! I'm a SILPH"
