@@ -77,7 +77,7 @@ def far_label(impl, scripts):
 
 def far_text(Y, chars):
     """label -> PC text lines (or None) for Yellow's text/ labels."""
-    far = labels(sorted((Y / 'text').glob('*.asm')))
+    far = labels(sorted([*(Y / 'text').glob('*.asm'), *(Y / 'data/text').glob('*.asm')]))
     return lambda lab: convert(far.get(lab, []), chars)
 
 

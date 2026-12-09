@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/CeruleanPokecenter.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  4, BGEVENT_LEFT, .BenchGuyScript ; PrintBenchGuyText
 	bg_event 13,  3, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
@@ -42,6 +43,16 @@ INCLUDE "data/maps/yellow_warps/CeruleanPokecenter.asm"
 .Todo:
 	text "TODO"
 	done
+
+.CeruleanPokecenterGuyText:
+	text "BILL has lots of"
+	line "POKéMON!"
+	para "He collects rare"
+	line "ones too!"
+	done
+
+.BenchGuyScript:
+	jumptext .CeruleanPokecenterGuyText
 
 .PCScript:
 	jumpstd pcscript

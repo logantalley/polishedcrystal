@@ -10,6 +10,7 @@ INCLUDE "data/maps/yellow_warps/RedsHouse2F.asm"
 
 	def_bg_events
 	bg_event  0,  1, BGEVENT_READ, .RedsPCScript ; OpenRedsPC
+	bg_event  3,  5, BGEVENT_JUMPTEXT, .RedBedroomSNESText ; PrintRedSNESText
 
 	def_object_events
 
@@ -17,3 +18,10 @@ INCLUDE "data/maps/yellow_warps/RedsHouse2F.asm"
 	opentext
 	special Special_PlayersHousePC
 	endtext
+
+.RedBedroomSNESText:
+	text "<PLAYER> is"
+	line "playing the SNES!"
+	cont "...Okay!"
+	cont "It's time to go!"
+	done

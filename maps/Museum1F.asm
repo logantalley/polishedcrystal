@@ -9,6 +9,8 @@ INCLUDE "data/maps/yellow_warps/Museum1F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  2,  3, BGEVENT_READ, .AerodactylFossilScript ; AerodactylFossil
+	bg_event  2,  6, BGEVENT_READ, .KabutopsFossilScript ; KabutopsFossil
 
 	def_object_events
 	object_event 12, 4, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MUSEUM1F_SCIENTIST1
@@ -20,3 +22,29 @@ INCLUDE "data/maps/yellow_warps/Museum1F.asm"
 .Todo:
 	text "TODO"
 	done
+
+.AerodactylFossilText:
+	text "AERODACTYL Fossil"
+	line "A primitive and"
+	cont "rare POKéMON."
+	done
+
+.AerodactylFossilScript:
+	reanchormap
+	pokepic AERODACTYL
+	waitbutton
+	closepokepic
+	jumptext .AerodactylFossilText
+
+.KabutopsFossilText:
+	text "KABUTOPS Fossil"
+	line "A primitive and"
+	cont "rare POKéMON."
+	done
+
+.KabutopsFossilScript:
+	reanchormap
+	pokepic KABUTOPS
+	waitbutton
+	closepokepic
+	jumptext .KabutopsFossilText

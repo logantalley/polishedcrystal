@@ -9,6 +9,8 @@ INCLUDE "data/maps/yellow_warps/PokemonFanClub.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  1,  0, BGEVENT_READ, .FanClubPicture1Script ; FanClubPicture1
+	bg_event  6,  0, BGEVENT_READ, .FanClubPicture2Script ; FanClubPicture2
 
 	def_object_events
 	object_event 6, 3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_POKEMONFANCLUB_CLEFAIRY_FAN
@@ -27,3 +29,25 @@ INCLUDE "data/maps/yellow_warps/PokemonFanClub.asm"
 	line "very vocal about"
 	cont "POKéMON."
 	done
+
+.FanClubPicture1Text:
+	text "My cute RAPIDASH."
+	done
+
+.FanClubPicture1Script:
+	reanchormap
+	pokepic RAPIDASH
+	waitbutton
+	closepokepic
+	jumptext .FanClubPicture1Text
+
+.FanClubPicture2Text:
+	text "My beloved FEAROW."
+	done
+
+.FanClubPicture2Script:
+	reanchormap
+	pokepic FEAROW
+	waitbutton
+	closepokepic
+	jumptext .FanClubPicture2Text

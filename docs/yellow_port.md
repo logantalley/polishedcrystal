@@ -161,10 +161,13 @@ CI, so runtime checks are manual.
    trash and bookcases (PC std scripts, PC's wording; other shelves use bookshelf
    collision). Red's PC menu is Yellow's: items, log off.
    Hand-edited maps got theirs by hand (Oak's posters/e-mail, Blue's shelves,
-   Viridian's Potion). Skipped with a warning, later in M4: bench guys, bike
-   shop, fossils, fan club pictures, Dojo/Indigo texts, binoculars, Bill's PC,
-   cable club, Mansion switches, Surge's cans, Cinnabar quiz, Game Corner slots
-   and coins, Red's SNES, Yellow's text predefs (school, link cable help).
+   Viridian's Potion). Plain text routines (a far text, maybe face-up, a
+   Pokémon pic or cry) and bench guys (Yellow's table; Saffron's by Silph
+   event) are resolved from Yellow's engine; PC shows the pic before the text,
+   and fossils show the living Pokémon until M7. Skipped with a warning, later
+   in M4: school blackboard and notebook, link cable help, Bill's PC, cable
+   club, Mansion switches, Surge's cans, Cinnabar quiz, Game Corner slots and
+   coins.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

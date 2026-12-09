@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/CeladonMansionRoofHouse.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  3,  4, BGEVENT_JUMPTEXT, .TMNotebookText ; TMNotebook
 
 	def_object_events
 	object_event 2, 2, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .TextCeladonmansionRoofHouseHikerText, -1 ; TEXT_CELADONMANSION_ROOF_HOUSE_HIKER
@@ -26,4 +27,16 @@ INCLUDE "data/maps/yellow_warps/CeladonMansionRoofHouse.asm"
 
 .Todo:
 	text "TODO"
+	done
+
+.TMNotebookText:
+	text "It's a pamphlet"
+	line "on TMs."
+	para "..."
+	para "There are 50 TMs"
+	line "in all."
+	para "There are also 5"
+	line "HMs that can be"
+	cont "used repeatedly."
+	para "SILPH CO."
 	done

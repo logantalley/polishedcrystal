@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/SaffronPokecenter.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  4, BGEVENT_LEFT, .BenchGuyScript ; PrintBenchGuyText
 	bg_event 13,  3, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
@@ -34,6 +35,25 @@ INCLUDE "data/maps/yellow_warps/SaffronPokecenter.asm"
 .Todo:
 	text "TODO"
 	done
+
+.SaffronCityPokecenterGuyText1:
+	text "It would be great"
+	line "if the ELITE FOUR"
+	cont "came and stomped"
+	cont "TEAM ROCKET!"
+	done
+
+.SaffronCityPokecenterGuyText2:
+	text "TEAM ROCKET took"
+	line "off! We can go"
+	cont "out safely again!"
+	cont "That's great!"
+	done
+
+.BenchGuyScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptext .SaffronCityPokecenterGuyText2
+	jumptext .SaffronCityPokecenterGuyText1
 
 .PCScript:
 	jumpstd pcscript

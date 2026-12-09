@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/PewterPokecenter.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  4, BGEVENT_LEFT, .BenchGuyScript ; PrintBenchGuyText
 	bg_event 13,  3, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
@@ -41,6 +42,18 @@ INCLUDE "data/maps/yellow_warps/PewterPokecenter.asm"
 	cont "poison and others"
 	cont "are cured."
 	done
+
+.PewterCityPokecenterGuyText:
+	text "Yawn!"
+	para "When JIGGLYPUFF"
+	line "sings, POKéMON"
+	cont "get drowsy..."
+	para "...Me too..."
+	line "Snore..."
+	done
+
+.BenchGuyScript:
+	jumptext .PewterCityPokecenterGuyText
 
 .PCScript:
 	jumpstd pcscript

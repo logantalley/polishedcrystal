@@ -9,6 +9,10 @@ INCLUDE "data/maps/yellow_warps/FightingDojo.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  3,  9, BGEVENT_JUMPTEXT, .FightingDojoText ; PrintFightingDojoText
+	bg_event  6,  9, BGEVENT_JUMPTEXT, .FightingDojoText ; PrintFightingDojoText
+	bg_event  4,  0, BGEVENT_JUMPTEXT, .EnemiesOnEverySideText ; PrintFightingDojoText2
+	bg_event  5,  0, BGEVENT_JUMPTEXT, .WhatGoesAroundComesAroundText ; PrintFightingDojoText3
 
 	def_object_events
 	object_event 5, 3, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_FIGHTINGDOJO_KARATE_MASTER, OPP_BLACKBELT, 1
@@ -93,4 +97,18 @@ INCLUDE "data/maps/yellow_warps/FightingDojo.asm"
 	text "The prime fighters"
 	line "across the land"
 	cont "train here."
+	done
+
+.FightingDojoText:
+	text "FIGHTING DOJO"
+	done
+
+.EnemiesOnEverySideText:
+	text "Enemies on every"
+	line "side!"
+	done
+
+.WhatGoesAroundComesAroundText:
+	text "What goes around"
+	line "comes around!"
 	done

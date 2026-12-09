@@ -9,6 +9,12 @@ INCLUDE "data/maps/yellow_warps/BikeShop.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  1,  0, BGEVENT_JUMPTEXT, .NewBicycleText ; PrintNewBikeText
+	bg_event  2,  1, BGEVENT_JUMPTEXT, .NewBicycleText ; PrintNewBikeText
+	bg_event  1,  2, BGEVENT_JUMPTEXT, .NewBicycleText ; PrintNewBikeText
+	bg_event  3,  2, BGEVENT_JUMPTEXT, .NewBicycleText ; PrintNewBikeText
+	bg_event  0,  4, BGEVENT_JUMPTEXT, .NewBicycleText ; PrintNewBikeText
+	bg_event  1,  5, BGEVENT_JUMPTEXT, .NewBicycleText ; PrintNewBikeText
 
 	def_object_events
 	object_event 6, 2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_BIKESHOP_CLERK
@@ -17,4 +23,9 @@ INCLUDE "data/maps/yellow_warps/BikeShop.asm"
 
 .Todo:
 	text "TODO"
+	done
+
+.NewBicycleText:
+	text "A shiny new"
+	line "BICYCLE!"
 	done

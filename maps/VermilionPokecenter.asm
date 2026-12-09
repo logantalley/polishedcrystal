@@ -10,6 +10,7 @@ INCLUDE "data/maps/yellow_warps/VermilionPokecenter.asm"
 
 	def_bg_events
 	bg_event 13,  3, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
+	bg_event  0,  4, BGEVENT_LEFT, .BenchGuyScript ; PrintBenchGuyText
 
 	def_object_events
 	pc_nurse_event 3, 1 ; TEXT_VERMILIONPOKECENTER_NURSE
@@ -43,3 +44,20 @@ INCLUDE "data/maps/yellow_warps/VermilionPokecenter.asm"
 
 .PCScript:
 	jumpstd pcscript
+
+.VermilionPokecenterGuyText:
+	text "It is true that a"
+	line "higher level"
+	cont "POKéMON will be"
+	cont "more powerful..."
+	para "But, all POKéMON"
+	line "will have weak"
+	cont "points against"
+	cont "specific types."
+	para "So, there is no"
+	line "universally"
+	cont "strong POKéMON."
+	done
+
+.BenchGuyScript:
+	jumptext .VermilionPokecenterGuyText

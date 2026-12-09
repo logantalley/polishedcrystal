@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/CeladonPokecenter.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  4, BGEVENT_LEFT, .BenchGuyScript ; PrintBenchGuyText
 	bg_event 13,  3, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
@@ -34,6 +35,15 @@ INCLUDE "data/maps/yellow_warps/CeladonPokecenter.asm"
 .Todo:
 	text "TODO"
 	done
+
+.CeladonCityPokecenterGuyText:
+	text "If I had a BIKE,"
+	line "I would go to"
+	cont "CYCLING ROAD!"
+	done
+
+.BenchGuyScript:
+	jumptext .CeladonCityPokecenterGuyText
 
 .PCScript:
 	jumpstd pcscript

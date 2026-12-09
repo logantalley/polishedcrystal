@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/RockTunnelPokecenter.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  4, BGEVENT_LEFT, .BenchGuyScript ; PrintBenchGuyText
 	bg_event 13,  3, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
@@ -35,6 +36,15 @@ INCLUDE "data/maps/yellow_warps/RockTunnelPokecenter.asm"
 .Todo:
 	text "TODO"
 	done
+
+.RockTunnelPokecenterGuyText:
+	text "I heard that"
+	line "GHOSTs haunt"
+	cont "LAVENDER TOWN!"
+	done
+
+.BenchGuyScript:
+	jumptext .RockTunnelPokecenterGuyText
 
 .PCScript:
 	jumpstd pcscript

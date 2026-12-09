@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/CeladonHotel.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  4, BGEVENT_LEFT, .BenchGuyScript ; PrintBenchGuyText
 
 	def_object_events
 	object_event 3, 1, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GrannyText, -1 ; TEXT_CELADONHOTEL_GRANNY
@@ -34,3 +35,11 @@ INCLUDE "data/maps/yellow_warps/CeladonHotel.asm"
 	text "Why did she bring"
 	line "her brother?"
 	done
+
+.CeladonCityHotelText:
+	text "My sis brought me"
+	line "on this vacation!"
+	done
+
+.BenchGuyScript:
+	jumptext .CeladonCityHotelText

@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/MtMoonPokecenter.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  4, BGEVENT_LEFT, .BenchGuyScript ; PrintBenchGuyText
 	bg_event 13,  3, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
@@ -39,6 +40,16 @@ INCLUDE "data/maps/yellow_warps/MtMoonPokecenter.asm"
 .Todo:
 	text "TODO"
 	done
+
+.MtMoonPokecenterBenchGuyText:
+	text "If you have too"
+	line "many POKéMON, you"
+	cont "should store them"
+	cont "via PC!"
+	done
+
+.BenchGuyScript:
+	jumptext .MtMoonPokecenterBenchGuyText
 
 .PCScript:
 	jumpstd pcscript

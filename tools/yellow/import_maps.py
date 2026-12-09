@@ -362,7 +362,7 @@ def events(m, pcs, txt, flags, trs, wrap, text, hidden):
     bg = lambda s: (f'BGEVENT_JUMPSTD, {txt[s][1]}' if txt.get(s, ('',))[0] == 'std'
                     else f'BGEVENT_JUMPTEXT, {lab(s)}')
     bgs = [f'bg_event {x:2}, {y:2}, {bg(s)} ; {s}' for x, y, s in m.bgs]
-    more, skipped = import_hidden.bg_events(m.const, *hidden, gym, used)
+    more, skipped = import_hidden.bg_events(m.const, hidden, gym, used, text)
     if skipped:
         warn(f'{m.name}: hidden events skipped: {", ".join(sorted(set(skipped)))}')
     out = (f'{EDITABLE}{m.name}_MapScriptHeader:\n\tdef_scene_scripts\n\n\tdef_callbacks\n\n'
@@ -406,7 +406,7 @@ def write(Y, pc, maps, force):
     import_trainers.write(Y, pc, HEADER.replace('import_maps', 'import_trainers'))
     hide = {k: e for k, (e, _) in import_events.toggles(Y).items()}
     hidden = import_hidden.load(Y)
-    import_events.write(Y, pc, HEADER, hidden[1].values())
+    import_events.write(Y, pc, HEADER, hidden.flags.values())
     marks = pc_consts(pc / 'constants/landmark_constants.asm', '')
     music = pc_consts(pc / 'constants/music_constants.asm', 'MUSIC_')
     groups = list(dict.fromkeys(m.group for m in maps))
@@ -442,7 +442,7 @@ def write(Y, pc, maps, force):
                 objs = import_events.object_consts(Y, m.name)[:len(m.objs)]  # extras: text-only ids
                 path.write_text(events(m, pcs, txt, [hide.get((m.const, c), -1) for c in objs],
                                        import_trainers.headers(Y, m.name), wrap, text, hidden))
-            elif missing := [(x, y) for x, y, *_ in hidden[0].get(m.const, ())
+            elif missing := [(x, y) for x, y, *_ in hidden.events.get(m.const, ())
                              if not re.search(rf'bg_event +{x}, +{y},', path.read_text())]:
                 warn(f'{m.name}: hand-edited; add hidden events at {missing} by hand')
     for data, labs in ablk.items():  # identical maps share one copy

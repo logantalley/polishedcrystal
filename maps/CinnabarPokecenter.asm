@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/CinnabarPokecenter.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  4, BGEVENT_LEFT, .BenchGuyScript ; PrintBenchGuyText
 	bg_event 13,  3, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
@@ -40,6 +41,19 @@ INCLUDE "data/maps/yellow_warps/CinnabarPokecenter.asm"
 .Todo:
 	text "TODO"
 	done
+
+.CinnabarPokecenterGuyText:
+	text "POKéMON can still"
+	line "learn techniques"
+	cont "after canceling"
+	cont "evolution."
+	para "Evolution can wait"
+	line "until new moves"
+	cont "have been learned."
+	done
+
+.BenchGuyScript:
+	jumptext .CinnabarPokecenterGuyText
 
 .PCScript:
 	jumpstd pcscript

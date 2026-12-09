@@ -10,6 +10,7 @@ INCLUDE "data/maps/yellow_warps/FuchsiaPokecenter.asm"
 
 	def_bg_events
 	bg_event 13,  3, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
+	bg_event  0,  4, BGEVENT_LEFT, .BenchGuyScript ; PrintBenchGuyText
 
 	def_object_events
 	pc_nurse_event 3, 1 ; TEXT_FUCHSIAPOKECENTER_NURSE
@@ -43,3 +44,14 @@ INCLUDE "data/maps/yellow_warps/FuchsiaPokecenter.asm"
 
 .PCScript:
 	jumpstd pcscript
+
+.FuchsiaCityPokecenterGuyText:
+	text "If you're studying "
+	line "POKéMON, visit"
+	cont "the SAFARI ZONE."
+	para "It has all sorts"
+	line "of rare POKéMON."
+	done
+
+.BenchGuyScript:
+	jumptext .FuchsiaCityPokecenterGuyText

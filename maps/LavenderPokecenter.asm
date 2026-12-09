@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/LavenderPokecenter.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  4, BGEVENT_LEFT, .BenchGuyScript ; PrintBenchGuyText
 	bg_event 13,  3, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
@@ -34,6 +35,16 @@ INCLUDE "data/maps/yellow_warps/LavenderPokecenter.asm"
 .Todo:
 	text "TODO"
 	done
+
+.LavenderPokecenterGuyText:
+	text "CUBONEs wear"
+	line "skulls, right?"
+	para "People will pay a"
+	line "lot for one!"
+	done
+
+.BenchGuyScript:
+	jumptext .LavenderPokecenterGuyText
 
 .PCScript:
 	jumpstd pcscript

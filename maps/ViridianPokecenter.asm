@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/ViridianPokecenter.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  4, BGEVENT_LEFT, .BenchGuyScript ; PrintBenchGuyText
 	bg_event 13,  3, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
@@ -36,6 +37,16 @@ INCLUDE "data/maps/yellow_warps/ViridianPokecenter.asm"
 .Todo:
 	text "TODO"
 	done
+
+.ViridianCityPokecenterGuyText:
+	text "POKéMON CENTERs"
+	line "heal your tired,"
+	cont "hurt or fainted"
+	cont "POKéMON!"
+	done
+
+.BenchGuyScript:
+	jumptext .ViridianCityPokecenterGuyText
 
 .PCScript:
 	jumpstd pcscript
