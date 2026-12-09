@@ -8,6 +8,7 @@ chars is the set of valid PC charmap tokens.
 """
 
 import re
+from collections import namedtuple
 
 from import_tilesets import lines
 
@@ -80,33 +81,41 @@ def cries(Y):
 
 
 GIFT_OPS = {'text_asm', 'CheckEvent', 'jr', 'jp', 'ld', 'call', 'lb', 'SetEvent', 'text_far', 'text_end',
-            'sound_get_item_1', 'sound_get_key_item'}
+            'sound_get_item_1', 'sound_get_key_item', 'bit', 'set', 'and'}
+Gift = namedtuple('Gift', 'event item offer after explain refused')
 
 
 def item_gift(impl):
-    """Yellow's plain "offer, GiveItem, received / no room / after" NPC as
-    (event, item, offer far label, after far label, explanation far label or None), else None."""
+    """Yellow's plain item gift NPC (offer, optional yes/no, GiveItem, after) as a Gift
+    of far labels; event is None when a wStatusFlags1 bit (owning a rod) records it."""
     code = [l for l in impl if not l.startswith('.')]
-    if 'call GiveItem' not in code or {l.split()[0].rstrip(',') for l in code} - GIFT_OPS:
+    if 'call GiveItem' not in code or {l.split()[0] for l in code} - GIFT_OPS:
         return None
-    locs = {}  # local text label -> its lines
+    locs, cur = {}, None  # local text label -> its lines
     for l in impl[impl.index('jp TextScriptEnd') + 1:]:
         if l.endswith(':'):
             cur = locs.setdefault(l[:-1], [])
         else:
             cur.append(l)
+    body = impl[:impl.index('jp TextScriptEnd')]
+    hl = [(i, l.split()[2]) for i, l in enumerate(body) if l.startswith('ld hl, .')]
+    after_label = lambda lab: next(x for i, x in hl if i > body.index(lab))
     ev = {l.split()[1].rstrip(',') for l in code if l.split()[0] in ('CheckEvent', 'SetEvent')}
     item = [l.split()[2:] for l in code if l.startswith('lb bc, ')]
-    shown = [l.split()[2] for l in code if l.startswith('ld hl, ')]
-    if len(ev) != 1 or item[1:] or item[0][1] != '1' or sorted(shown) != sorted(locs):
+    jump = next(i for i, l in enumerate(body) if re.match(r'j[rp] (nz|c), ', l))
+    if len(ev) > 1 or not (ev or any(l.startswith('bit BIT_GOT_') for l in code)) or item[1:] or item[0][1] != '1' \
+            or {x for _, x in hl} != set(locs) or any(l.startswith('ld hl, w') and l != 'ld hl, wStatusFlags1' for l in code):
         return None
-    offer = shown[[l.split()[0] for l in code if l.startswith(('ld hl', 'lb bc'))].index('lb') - 1]
-    got = next(l for l in shown if any(x.startswith('sound_get_') for x in locs[l]))
-    after = [l for l in shown if l not in (offer, got) and 'NoRoom' not in l]
-    fars = [x.split()[1] for x in locs[got] if x.startswith('text_far')]
-    if len(after) != 1 or not all(len(locs[l]) == 2 and locs[l][1] == 'text_end' for l in (offer, *after)):
+    after = next((x for i, x in hl if i == jump - 1), None) or after_label('.' + body[jump].split('.')[-1])
+    offer = [x for i, x in hl if i < body.index(next(l for l in body if l.startswith('lb bc')))][-1]
+    refused = after_label('.refused') if '.refused' in body else None
+    got = next(x for _, x in hl if any(t.startswith('sound_get_') for t in locs[x]))
+    fars = [t.split()[1] for t in locs[got] if t.startswith('text_far')]
+    plain = (offer, after, *filter(None, [refused]))
+    if not all(len(locs[x]) == 2 and locs[x][0].startswith('text_far ') and locs[x][1] == 'text_end' for x in plain):
         return None
-    return ev.pop(), item[0][0].rstrip(','), locs[offer][0].split()[1], locs[after[0]][0].split()[1], fars[1] if fars[1:] else None
+    far = lambda x: x and locs[x][0].split()[1]
+    return Gift(ev.pop() if ev else None, item[0][0].rstrip(','), far(offer), far(after), fars[1] if fars[1:] else None, far(refused))
 
 
 def far_label(impl, scripts):

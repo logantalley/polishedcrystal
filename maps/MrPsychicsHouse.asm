@@ -27,4 +27,4 @@ INCLUDE "data/maps/yellow_warps/MrPsychicsHouse.asm"
 	done
 
 .MrPsychicScript:
-	gift_item EVENT_GOT_TM29, tmhm, TM_PSYCHIC, .MrPsychicOfferText, .MrPsychicAfterText
+	gift_item EVENT_GOT_TM29, tmhm, TM_PSYCHIC, .MrPsychicOfferText, .MrPsychicAfterText, 0

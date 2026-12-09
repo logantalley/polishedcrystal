@@ -41,4 +41,4 @@ INCLUDE "data/maps/yellow_warps/SafariZoneSecretHouse.asm"
 	done
 
 .FishingGuruScript:
-	gift_item EVENT_GOT_HM03, tmhm, HM_SURF, .FishingGuruOfferText, .FishingGuruAfterText
+	gift_item EVENT_GOT_HM03, tmhm, HM_SURF, .FishingGuruOfferText, .FishingGuruAfterText, 0

@@ -34,7 +34,7 @@ INCLUDE "data/maps/yellow_warps/Route12Gate2F.asm"
 	done
 
 .BrunetteGirlScript:
-	gift_item EVENT_GOT_TM39, tmhm, TM_SWIFT, .BrunetteGirlOfferText, .BrunetteGirlAfterText
+	gift_item EVENT_GOT_TM39, tmhm, TM_SWIFT, .BrunetteGirlOfferText, .BrunetteGirlAfterText, 0
 
 .Todo:
 	text "TODO"

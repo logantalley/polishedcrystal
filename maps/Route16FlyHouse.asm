@@ -32,7 +32,7 @@ INCLUDE "data/maps/yellow_warps/Route16FlyHouse.asm"
 	done
 
 .BrunetteGirlScript:
-	gift_item EVENT_GOT_HM02, tmhm, HM_FLY, .BrunetteGirlOfferText, .BrunetteGirlAfterText
+	gift_item EVENT_GOT_HM02, tmhm, HM_FLY, .BrunetteGirlOfferText, .BrunetteGirlAfterText, 0
 
 .Todo:
 	text "TODO"

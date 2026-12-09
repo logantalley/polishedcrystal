@@ -129,22 +129,35 @@ MACRO snorlax
 	text_end
 ENDM
 
-; Yellow's item gift NPC: offer, the item, then \6 (if given); \5 once given.
+; Yellow's item gift NPC: offer (a yes/no question if \7), the item, then \6
+; (unless 0); \5 once given, i.e. \1 is set (or, if \1 is 0, \3 is owned).
 MACRO gift_item
-;\1 got event, \2 kind (item, keyitem or tmhm), \3 item, \4 offer text, \5 after text[, \6 explanation]
+;\1 got event or 0, \2 kind (item, keyitem or tmhm), \3 item, \4 offer text,
+;\5 after text, \6 explanation or 0[, \7 refused text]
 	faceplayer
-	checkevent \1
+	IF STRCMP("\1", "0")
+		checkevent \1
+	ELSE
+		checkkeyitem \3
+	ENDC
 	iftrue_jumptext \5
 	opentext
 	writetext \4
-	promptbutton
+	IF _NARG > 6
+		yesorno
+		iffalse_jumpopenedtext \7
+	ELSE
+		promptbutton
+	ENDC
 	IF STRCMP("\2", "item")
 		verbosegive\2 \3
 	ELSE
 		verbosegiveitem \3, iffalse_endtext
 	ENDC
-	setevent \1
-	IF _NARG > 5
+	IF STRCMP("\1", "0")
+		setevent \1
+	ENDC
+	IF STRCMP("\6", "0")
 		writetext \6
 		waitendtext
 	ELSE

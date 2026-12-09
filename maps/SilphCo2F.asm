@@ -37,7 +37,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo2F.asm"
 	done
 
 .SilphWorkerFScript:
-	gift_item EVENT_GOT_TM36, tmhm, TM_SLUDGE_BOMB, .SilphWorkerFOfferText, .SilphWorkerFAfterText
+	gift_item EVENT_GOT_TM36, tmhm, TM_SLUDGE_BOMB, .SilphWorkerFOfferText, .SilphWorkerFAfterText, 0
 
 .Scientist1SeenText:
 	text "Help! I'm a SILPH"

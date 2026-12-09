@@ -52,7 +52,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo11F.asm"
 	done
 
 .SilphPresidentScript:
-	gift_item EVENT_GOT_MASTER_BALL, item, MASTER_BALL, .SilphPresidentOfferText, .SilphPresidentAfterText
+	gift_item EVENT_GOT_MASTER_BALL, item, MASTER_BALL, .SilphPresidentOfferText, .SilphPresidentAfterText, 0
 
 .BeautyText:
 	text "SECRETARY: Thank"

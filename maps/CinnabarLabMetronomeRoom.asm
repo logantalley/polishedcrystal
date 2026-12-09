@@ -35,7 +35,7 @@ INCLUDE "data/maps/yellow_warps/CinnabarLabMetronomeRoom.asm"
 	done
 
 .Scientist1Script:
-	gift_item EVENT_GOT_TM35, tmhm, TM_HIDDEN_POWER, .Scientist1OfferText, .Scientist1AfterText
+	gift_item EVENT_GOT_TM35, tmhm, TM_HIDDEN_POWER, .Scientist1OfferText, .Scientist1AfterText, 0
 
 .Scientist2Text:
 	text "EEVEE can evolve"

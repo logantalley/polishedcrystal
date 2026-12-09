@@ -348,14 +348,15 @@ GIFTS = {'TEXT_CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL': Gift('EEVEE', 25)}
 
 
 def item_gift(g, text, used, name):
-    """(kind, label) of a Yellow item gift NPC (import_text.item_gift), or None."""
-    ev, item, *fars = g
-    kind, c = import_items.pc_item(item)
-    texts = {f'{name}{t}Text': text(f) for t, f in zip(('Offer', 'After', 'Explain'), fars) if f}
+    """(kind, label) of a Yellow item gift NPC (an import_text.Gift), or None."""
+    kind, c = import_items.pc_item(g.item)
+    fars = dict(zip(('Offer', 'After', 'Explain', 'Refused'), g[2:]))
+    texts = {t: text(f) for t, f in fars.items() if f}
     if not all(texts.values()):
         return None
-    used.update(texts)
-    used[f'{name}Script'] = [f'gift_item {ev}, {kind}, {c}, ' + ', '.join(texts)]
+    used.update({f'{name}{t}Text': v for t, v in texts.items()})
+    args = [f'{name}{t}Text' if t in texts else '0' for t in fars][:4 if g.refused else 3]
+    used[f'{name}Script'] = [f'gift_item {g.event or 0}, {kind}, {c}, ' + ', '.join(args)]
     return 'OBJECTTYPE_SCRIPT, 0', f'{name}Script'
 
 

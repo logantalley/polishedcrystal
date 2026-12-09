@@ -80,7 +80,7 @@ INCLUDE "data/maps/yellow_warps/CeladonCity.asm"
 	done
 
 .Gramps3Script:
-	gift_item EVENT_GOT_TM41, tmhm, TM_ROOST, .Gramps3OfferText, .Gramps3AfterText
+	gift_item EVENT_GOT_TM41, tmhm, TM_ROOST, .Gramps3OfferText, .Gramps3AfterText, 0
 
 .FisherText:
 	text "This is my trusted"
