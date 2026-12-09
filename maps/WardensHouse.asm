@@ -14,8 +14,8 @@ INCLUDE "data/maps/yellow_warps/WardensHouse.asm"
 
 	def_object_events
 	object_event 2, 3, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_WARDENSHOUSE_WARDEN
-	object_event 8, 3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_WARDENSHOUSE_RARE_CANDY, RARE_CANDY
-	strengthboulder_event 8, 4 ; TEXT_WARDENSHOUSE_BOULDER
+	object_event 8, 3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_WARDENS_HOUSE_ITEM ; TEXT_WARDENSHOUSE_RARE_CANDY, RARE_CANDY
+	strengthboulder_event 8, 4, -1 ; TEXT_WARDENSHOUSE_BOULDER
 
 .Todo:
 	text "TODO"

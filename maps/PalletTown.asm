@@ -15,7 +15,7 @@ INCLUDE "data/maps/yellow_warps/PalletTown.asm"
 	bg_event 11,  5, BGEVENT_JUMPTEXT, .RivalshouseSignText ; TEXT_PALLETTOWN_RIVALSHOUSE_SIGN
 
 	def_object_events
-	object_event 10, 4, SPRITE_OAK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_PALLETTOWN_OAK
+	object_event 10, 4, SPRITE_OAK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_PALLET_TOWN_OAK ; TEXT_PALLETTOWN_OAK
 	object_event 3, 8, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GirlText, -1 ; TEXT_PALLETTOWN_GIRL
 	object_event 11, 14, SPRITE_FISHER, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .FisherText, -1 ; TEXT_PALLETTOWN_FISHER
 

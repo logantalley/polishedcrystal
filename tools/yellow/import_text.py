@@ -11,7 +11,7 @@ import re
 from import_tilesets import lines
 
 CMDS = {'text', 'line', 'cont', 'para', 'done', 'prompt', 'text_start', 'text_end'}
-TOKENS = {'#': 'POKé', '<PKMN>': '<PK><MN>', '<COLON>': ':', '<DOT>': '.'}
+TOKENS = {'#': 'POKé', '<PKMN>': '<PK><MN>', '<COLON>': ':', '<DOT>': '.', ';': ':'}  # PC has no ';'
 LABEL = re.compile(r'^(\w+)::?$')
 
 

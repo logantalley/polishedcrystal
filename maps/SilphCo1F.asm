@@ -11,7 +11,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo1F.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 4, 2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .LinkReceptionistText, -1 ; TEXT_SILPHCO1F_LINK_RECEPTIONIST
+	object_event 4, 2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .LinkReceptionistText, EVENT_HIDE_SILPH_CO_1F_RECEPTIONIST ; TEXT_SILPHCO1F_LINK_RECEPTIONIST
 
 .LinkReceptionistText:
 	text "Welcome!"

@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 import import_tilesets as T
+import import_events
 import import_text
 from import_tilesets import fail, num, lines, macro_args
 
@@ -290,17 +291,17 @@ def env(m):
     return ('INDOOR', 'SIGN_BUILDING'), 0, 'PALETTE_DAY'
 
 
-def obj_event(o, pcs, lab):
+def obj_event(o, pcs, lab, flag):
     """PC object event line for a Yellow object_event."""
     x, yy, spr, move, face, text, *extra = o
     spr = spr.removeprefix('SPRITE_')
     note = ', '.join([text] + extra)
     if spr == 'BOULDER':
-        return f'strengthboulder_event {x}, {yy} ; {note}'
+        return f'strengthboulder_event {x}, {yy}, {flag} ; {note}'
     if spr in MONS:
         mon, pal = MONS[spr]
         return (f'pokemon_event {x}, {yy}, {mon}, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_{pal}, '
-                f'{lab}, -1 ; {note}')
+                f'{lab}, {flag} ; {note}')
     pc = SPRITES.get(spr, spr)
     if f'SPRITE_{pc}' not in pcs:
         fail(f'no PC sprite for SPRITE_{spr}')
@@ -308,7 +309,7 @@ def obj_event(o, pcs, lab):
     if spr == 'SNORLAX':
         mv = 'SNORLAX'
     return (f'object_event {x}, {yy}, SPRITE_{pc}, SPRITEMOVEDATA_{mv}, {ry}, {rx}, -1, 0, '
-            f'OBJECTTYPE_COMMAND, jumptextfaceplayer, {lab}, -1 ; {note}')
+            f'OBJECTTYPE_COMMAND, jumptextfaceplayer, {lab}, {flag} ; {note}')
 
 
 def warp_events(m):
@@ -316,7 +317,7 @@ def warp_events(m):
         f'\twarp_event {x:2}, {y:2}, {d}, {i}\n' for x, y, d, i in m.warps)
 
 
-def events(m, pcs, txt):
+def events(m, pcs, txt, flags):
     """maps/<Map>.asm: event header plus Yellow's plain texts (TODO if scripted)."""
     t = lambda xs: ''.join(f'\t{s}\n' for s in xs)
     pre = f'TEXT_{m.const.replace("_", "")}_'
@@ -328,8 +329,9 @@ def events(m, pcs, txt):
         used[name] = body
         return name
 
-    objs = [obj_event(o, pcs, lab(o[5])) if txt.get(o[5], ('',))[0] != 'nurse'
-            else f'pc_nurse_event {o[0]}, {o[1]} ; {o[5]}' for o in m.objs]
+    nurse = lambda o: txt.get(o[5], ('',))[0] == 'nurse'
+    objs = [f'pc_nurse_event {o[0]}, {o[1]} ; {o[5]}' if nurse(o) else obj_event(o, pcs, lab(o[5]), f)
+            for o, f in zip(m.objs, flags, strict=True)]
     objs += [f'cuttree_event {x}, {y}, -1' for x, y in m.trees]
     bgs = [f'bg_event {x:2}, {y:2}, BGEVENT_JUMPTEXT, {lab(s)} ; {s}' for x, y, s in m.bgs]
     out = (f'{EDITABLE}{m.name}_MapScriptHeader:\n\tdef_scene_scripts\n\n\tdef_callbacks\n\n'
@@ -368,6 +370,8 @@ def write(Y, pc, maps, force):
     pcs = pc_consts(pc / 'constants/sprite_constants.asm', 'SPRITE_')
     chars = set(re.findall(r'^\s*charmap "(.*)",', (pc / 'constants/charmap.asm').read_text(), re.M))
     txt = import_text.texts(Y, chars)
+    hide = {k: e for k, (e, _) in import_events.toggles(Y).items()}
+    import_events.write(Y, pc, HEADER)
     marks = pc_consts(pc / 'constants/landmark_constants.asm', '')
     music = pc_consts(pc / 'constants/music_constants.asm', 'MUSIC_')
     groups = list(dict.fromkeys(m.group for m in maps))
@@ -400,7 +404,8 @@ def write(Y, pc, maps, force):
             (pc / WARPS / f'{m.name}.asm').write_text(warp_events(m))
             path = pc / f'maps/{m.name}.asm'
             if force or not path.exists() or path.read_text().startswith(EDITABLE):
-                path.write_text(events(m, pcs, txt))
+                objs = import_events.object_consts(Y, m.name)[:len(m.objs)]  # extras: text-only ids
+                path.write_text(events(m, pcs, txt, [hide.get((m.const, c), -1) for c in objs]))
     for data, labs in ablk.items():  # identical maps share one copy
         (pc / f'maps/{labs[0]}.ablk').write_bytes(data)
         blocks.append(f'\nSECTION "{labs[0]}_BlockData", ROMX\n')

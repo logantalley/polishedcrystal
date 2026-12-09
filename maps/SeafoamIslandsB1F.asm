@@ -11,8 +11,8 @@ INCLUDE "data/maps/yellow_warps/SeafoamIslandsB1F.asm"
 	def_bg_events
 
 	def_object_events
-	strengthboulder_event 17, 6 ; TEXT_SEAFOAMISLANDSB1F_BOULDER1
-	strengthboulder_event 22, 6 ; TEXT_SEAFOAMISLANDSB1F_BOULDER2
+	strengthboulder_event 17, 6, EVENT_HIDE_SEAFOAM_ISLANDS_B1F_BOULDER_1 ; TEXT_SEAFOAMISLANDSB1F_BOULDER1
+	strengthboulder_event 22, 6, EVENT_HIDE_SEAFOAM_ISLANDS_B1F_BOULDER_2 ; TEXT_SEAFOAMISLANDSB1F_BOULDER2
 
 .Todo:
 	text "TODO"

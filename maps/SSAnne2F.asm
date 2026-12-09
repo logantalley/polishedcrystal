@@ -12,7 +12,7 @@ INCLUDE "data/maps/yellow_warps/SSAnne2F.asm"
 
 	def_object_events
 	object_event 3, 7, SPRITE_WAITRESS, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .WaiterText, -1 ; TEXT_SSANNE2F_WAITER
-	object_event 36, 4, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2F_RIVAL, OPP_RIVAL1, 1
+	object_event 36, 4, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SS_ANNE_2F_RIVAL ; TEXT_SSANNE2F_RIVAL, OPP_RIVAL1, 1
 
 .WaiterText:
 	text "This ship, she is"
