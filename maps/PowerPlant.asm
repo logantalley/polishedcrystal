@@ -85,7 +85,7 @@ INCLUDE "data/maps/yellow_warps/PowerPlant.asm"
 	done
 
 .ZapdosScript:
-	static_mon ZAPDOS, 50, EVENT_BEAT_ZAPDOS, .ZapdosText, 1
+	static_mon ZAPDOS, 50, EVENT_BEAT_ZAPDOS, .ZapdosText, CRY
 
 .ZapdosText:
 	text "Gyaoo!"

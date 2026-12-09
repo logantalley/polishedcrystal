@@ -12,7 +12,7 @@ INCLUDE "data/maps/yellow_warps/SaffronPidgeyHouse.asm"
 
 	def_object_events
 	object_event 2, 3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BrunetteGirlText, -1 ; TEXT_SAFFRONPIDGEYHOUSE_BRUNETTE_GIRL
-	pokemon_event 0, 4, PIDGEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, .Todo, -1 ; TEXT_SAFFRONPIDGEYHOUSE_PIDGEY
+	pokemon_event 0, 4, PIDGEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, .PidgeyText, -1 ; TEXT_SAFFRONPIDGEYHOUSE_PIDGEY
 	object_event 4, 1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .YoungsterText, -1 ; TEXT_SAFFRONPIDGEYHOUSE_YOUNGSTER
 	object_event 3, 3, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .PaperText, -1 ; TEXT_SAFFRONPIDGEYHOUSE_PAPER
 
@@ -24,8 +24,8 @@ INCLUDE "data/maps/yellow_warps/SaffronPidgeyHouse.asm"
 	line "at my letter!"
 	done
 
-.Todo:
-	text "TODO"
+.PidgeyText:
+	text "PIDGEY: Kurukkoo!"
 	done
 
 .YoungsterText:

@@ -346,7 +346,7 @@ def static_mon(tr, wrap, cries, used, name):
     mon, level, ev, _, says, *_ = tr
     if not (text := wrap.get(says)):
         return None
-    cry = ', 1' if says in cries else ''
+    cry = ', CRY' if says in cries else ''
     used[f'{name}Script'] = [f'static_mon {import_trainers.SPECIES.get(mon, mon)}, {level}, {ev}, {name}Text{cry}']
     used[f'{name}Text'] = text
     return 'OBJECTTYPE_SCRIPT, 0', f'{name}Script'
@@ -379,8 +379,8 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden):
             tr = static_mon(trs[o[5]], wrap, cries, used, '.' + T.camel(o[5].removeprefix(pre)))
         else:
             tr = o[5] in trs and trainer(o[5], trs[o[5]], wrap, used, '.' + T.camel(o[5].removeprefix(pre)))
-        cry = txt.get(o[5], ())[2:3]
-        return obj_event(o, pcs, tr[1], f, tr[0]) if tr else obj_event(o, pcs, lab(o[5]), f, cry=cry and cry[0])
+        cry = txt.get(o[5], ())[2:]
+        return obj_event(o, pcs, tr[1], f, tr[0]) if tr else obj_event(o, pcs, lab(o[5]), f, cry=cry[0] if cry else None)
 
     objs = [obj(o, f) for o, f in zip(m.objs, flags, strict=True)]
     objs += [f'cuttree_event {x}, {y}, -1' for x, y in m.trees]

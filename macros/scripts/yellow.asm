@@ -41,13 +41,14 @@ MACRO gym_statue
 	jumpstd gymstatue2
 ENDM
 
-; Yellow's static Pokémon: battle text (with its cry if \5), then a wild battle;
+; Yellow's static Pokémon: battle text (with its cry if \5 is CRY), then a wild battle;
 ; gone unless the player lost.
 MACRO static_mon
-;\1 species, \2 level, \3 beaten event, \4 battle text[, \5 cry]
+;\1 species, \2 level, \3 beaten event, \4 battle text[, \5 CRY]
 	opentext
 	writetext \4
 	IF _NARG > 4
+		ASSERT !STRCMP("\5", "CRY")
 		cry \1
 		pause 15
 	ENDC

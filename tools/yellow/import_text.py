@@ -63,29 +63,32 @@ def convert(body, chars):
     return out if out and out[0].startswith('text ') and out[-1] == 'done' else None
 
 
-CRY = ['call PlayCry', 'call WaitForSoundToFinish', 'jp TextScriptEnd']
+CRY = r'ld a, (?P<mon>\w+)\ncall PlayCry\n(call WaitForSoundToFinish\n)?jp TextScriptEnd'
+CRY_TEXTS = [re.compile(rf'(?P<far>text_far \S+)\ntext_asm\n{CRY}'),  # text, then cry
+             re.compile(rf'text_asm\nld hl, \.Text\ncall PrintText\n{CRY}\n\.Text\n(?P<far>text_far \S+)\ntext_end')]
 
 
-def cry_of(impl):
-    """Species whose cry follows impl's `text_far`, else None."""
-    ok = impl[1:2] == ['text_asm'] and impl[2:3] and impl[2].startswith('ld a, ') and impl[3:] == CRY
-    return impl[2][6:] if ok else None
+def cry_split(impl):
+    """(text part, species) of a text that ends in a Pokémon cry, else (impl, None)."""
+    m = next(filter(None, (r.fullmatch('\n'.join(impl)) for r in CRY_TEXTS)), None)
+    return ([m['far'], 'text_end'], m['mon']) if m else (impl, None)
 
 
 def cries(Y):
-    """Script label -> species, for `text_far X` texts ending in a Pokémon cry."""
-    return {lab: c for lab, impl in labels(sorted((Y / 'scripts').glob('*.asm'))).items() if (c := cry_of(impl))}
+    """Script label -> species, for texts ending in a Pokémon cry."""
+    return {lab: c for lab, impl in labels(sorted((Y / 'scripts').glob('*.asm'))).items() if (c := cry_split(impl)[1])}
 
 
 def far_label(impl, scripts):
     """The text_far label impl prints, through at most one trivial farcall; a trailing
-    Pokémon cry is left to the caller (cry_of)."""
+    Pokémon cry is left to the caller (cry_split)."""
+    impl = cry_split(impl)[0]
     if len(impl) == 3 and impl[0] == 'text_asm' and impl[1].startswith('farcall ') and impl[2] == 'jp TextScriptEnd':
         impl = scripts.get(impl[1].split()[1], [])
         if impl[:4] != ['ld hl, .text', 'call PrintText', 'ret', '.text']:
             return None
         impl = impl[4:]
-    if impl[:1] and impl[0].startswith('text_far ') and (impl[1:] == ['text_end'] or cry_of(impl)):
+    if impl[:1] and impl[0].startswith('text_far ') and impl[1:] == ['text_end']:
         return impl[0].split()[1]
     return None
 
@@ -123,5 +126,5 @@ def texts(Y, chars):
             elif impl == ['script_pokecenter_nurse']:
                 out[m[2]] = ('nurse', None)
             elif (pc := convert(far.get(far_label(impl, scripts), []), chars)):
-                out[m[2]] = ('text', pc, *filter(None, [cry_of(impl)]))
+                out[m[2]] = ('text', pc, *filter(None, [cry_split(impl)[1]]))
     return out

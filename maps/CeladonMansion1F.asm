@@ -12,13 +12,27 @@ INCLUDE "data/maps/yellow_warps/CeladonMansion1F.asm"
 	bg_event  4,  9, BGEVENT_JUMPTEXT, .ManagersSuiteSignText ; TEXT_CELADONMANSION1F_MANAGERS_SUITE_SIGN
 
 	def_object_events
-	pokemon_event 0, 5, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .Todo, -1 ; TEXT_CELADONMANSION1F_MEOWTH
+	pokemon_event 0, 5, MEOWTH, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .MeowthText, -1 ; TEXT_CELADONMANSION1F_MEOWTH
 	object_event 1, 5, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONMANSION1F_GRANNY
-	object_event 1, 8, SPRITE_CLEFAIRY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONMANSION1F_CLEFAIRY
-	pokemon_event 4, 4, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .Todo, -1 ; TEXT_CELADONMANSION1F_NIDORANF
+	object_event 1, 8, SPRITE_CLEFAIRY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .ClefairyText, -1 ; TEXT_CELADONMANSION1F_CLEFAIRY
+	pokemon_event 4, 4, NIDORAN_F, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .NidoranfText, -1 ; TEXT_CELADONMANSION1F_NIDORANF
+
+.MeowthText:
+	text "MEOWTH: Meow!"
+	done
 
 .Todo:
 	text "TODO"
+	done
+
+.ClefairyText:
+	text "CLEFAIRY: Pi"
+	line "pippippi!"
+	done
+
+.NidoranfText:
+	text "NIDORAN: Kya"
+	line "kyaoo!"
 	done
 
 .ManagersSuiteSignText:
