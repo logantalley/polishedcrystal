@@ -11,7 +11,7 @@ INCLUDE "data/maps/yellow_warps/CeladonGym.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 4, 3, SPRITE_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONGYM_ERIKA, OPP_ERIKA, 1
+	object_event 4, 3, SPRITE_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .ErikaScript, -1 ; TEXT_CELADONGYM_ERIKA, OPP_ERIKA, 1
 	object_event 2, 11, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerF1Trainer, -1 ; TEXT_CELADONGYM_COOLTRAINER_F1, OPP_LASS, 17
 	object_event 7, 10, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Beauty1Trainer, -1 ; TEXT_CELADONGYM_BEAUTY1, OPP_BEAUTY, 1
 	object_event 9, 5, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerF2Trainer, -1 ; TEXT_CELADONGYM_COOLTRAINER_F2, OPP_JR_TRAINER_F, 11
@@ -23,8 +23,80 @@ INCLUDE "data/maps/yellow_warps/CeladonGym.asm"
 	cuttree_event 7, 5, -1
 	cuttree_event 5, 7, -1
 
-.Todo:
-	text "TODO"
+.ErikaScript:
+	gym_leader ERIKA, 1, EVENT_BEAT_ERIKA, RAINBOWBADGE, TM_GIGA_DRAIN, EVENT_GOT_TM21, .Erika
+
+.ErikaWon:
+	setevent EVENT_BEAT_CELADON_GYM_TRAINER_0
+	setevent EVENT_BEAT_CELADON_GYM_TRAINER_1
+	setevent EVENT_BEAT_CELADON_GYM_TRAINER_2
+	setevent EVENT_BEAT_CELADON_GYM_TRAINER_3
+	setevent EVENT_BEAT_CELADON_GYM_TRAINER_4
+	setevent EVENT_BEAT_CELADON_GYM_TRAINER_5
+	setevent EVENT_BEAT_CELADON_GYM_TRAINER_6
+	end
+
+.ErikaPreText:
+	text "Hello. Lovely"
+	line "weather isn't it?"
+	cont "It's so pleasant."
+	para "...Oh dear..."
+	line "I must have dozed"
+	cont "off. Welcome."
+	para "My name is ERIKA."
+	line "I am the LEADER"
+	cont "of CELADON GYM."
+	para "I teach the art of"
+	line "flower arranging."
+	cont "My POKéMON are of"
+	cont "the grass-type."
+	para "Oh, I'm sorry, I"
+	line "had no idea that"
+	cont "you wished to"
+	cont "challenge me."
+	para "Very well, but I"
+	line "shall not lose."
+	done
+
+.ErikaBadgeText:
+	text "The RAINBOWBADGE"
+	line "will make POKéMON"
+	cont "up to L50 obey."
+	para "It also allows"
+	line "POKéMON to use"
+	cont "STRENGTH in and"
+	cont "out of battle."
+	para "Please also take"
+	line "this with you."
+	done
+
+.ErikaPostText:
+	text "You are cataloging"
+	line "POKéMON? I must"
+	cont "say I'm impressed."
+	para "I would never"
+	line "collect POKéMON"
+	cont "if they were"
+	cont "unattractive."
+	done
+
+.ErikaTMText:
+	text "You are cataloging"
+	line "POKéMON? I must"
+	cont "say I'm impressed."
+	para "I would never"
+	line "collect POKéMON"
+	cont "if they were"
+	cont "unattractive."
+	done
+
+.ErikaWinText:
+	text "Oh!"
+	line "I concede defeat."
+	para "You are remarkably"
+	line "strong."
+	para "I must confer you"
+	line "the RAINBOWBADGE."
 	done
 
 .CooltrainerF1SeenText:

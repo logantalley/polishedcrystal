@@ -11,7 +11,7 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 2, 1, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_VIRIDIAN_GYM_GIOVANNI ; TEXT_VIRIDIANGYM_GIOVANNI, OPP_GIOVANNI, 3
+	object_event 2, 1, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GiovanniScript, EVENT_HIDE_VIRIDIAN_GYM_GIOVANNI ; TEXT_VIRIDIANGYM_GIOVANNI, OPP_GIOVANNI, 3
 	object_event 12, 7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerM1Trainer, -1 ; TEXT_VIRIDIANGYM_COOLTRAINER_M1, OPP_COOLTRAINER_M, 9
 	object_event 11, 11, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Hiker1Trainer, -1 ; TEXT_VIRIDIANGYM_HIKER1, OPP_BLACKBELT, 6
 	object_event 10, 7, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocker1Trainer, -1 ; TEXT_VIRIDIANGYM_ROCKER1, OPP_TAMER, 3
@@ -20,11 +20,94 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 	object_event 10, 1, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Hiker3Trainer, -1 ; TEXT_VIRIDIANGYM_HIKER3, OPP_BLACKBELT, 8
 	object_event 2, 16, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Rocker2Trainer, -1 ; TEXT_VIRIDIANGYM_ROCKER2, OPP_TAMER, 4
 	object_event 6, 5, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerM3Trainer, -1 ; TEXT_VIRIDIANGYM_COOLTRAINER_M3, OPP_COOLTRAINER_M, 1
-	object_event 16, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANGYM_GYM_GUIDE
+	object_event 16, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GuideScript, -1 ; TEXT_VIRIDIANGYM_GYM_GUIDE
 	object_event 16, 9, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_VIRIDIAN_GYM_ITEM ; TEXT_VIRIDIANGYM_REVIVE, REVIVE
 
-.Todo:
-	text "TODO"
+.GiovanniScript:
+	gym_leader GIOVANNI, 3, EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI, EARTHBADGE, TM_STONE_EDGE, EVENT_GOT_TM27, .Giovanni
+
+.GiovanniWon:
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_0
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_1
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_2
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_3
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_4
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_5
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_6
+	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_7
+	setevent EVENT_2ND_ROUTE22_RIVAL_BATTLE
+	setevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE
+	clearevent EVENT_HIDE_ROUTE_22_RIVAL_2
+	setevent EVENT_HIDE_VIRIDIAN_GYM_GIOVANNI
+	end
+
+.GiovanniPreText:
+	text "Fwahahaha! This is"
+	line "my hideout!"
+	para "I planned to"
+	line "resurrect TEAM"
+	cont "ROCKET here!"
+	para "But, you have"
+	line "caught me again!"
+	cont "So be it! This"
+	cont "time, I'm not"
+	cont "holding back!"
+	para "Once more, you"
+	line "shall face"
+	cont "GIOVANNI, the"
+	cont "greatest trainer!"
+	done
+
+.GiovanniBadgeText:
+	text "The EARTHBADGE"
+	line "makes POKéMON of"
+	cont "any level obey!"
+	para "It is evidence of"
+	line "your mastery as a"
+	cont "POKéMON trainer!"
+	para "With it, you can"
+	line "enter the POKéMON"
+	cont "LEAGUE!"
+	para "It is my gift for"
+	line "your POKéMON"
+	cont "LEAGUE challenge!"
+	done
+
+.GiovanniPostText:
+	text "Having lost, I"
+	line "cannot face my"
+	cont "underlings!"
+	cont "TEAM ROCKET is"
+	cont "finished forever!"
+	para "I will dedicate my"
+	line "life to the study"
+	cont "of POKéMON!"
+	para "Let us meet again"
+	line "someday!"
+	cont "Farewell!"
+	done
+
+.GiovanniTMText:
+	text "Having lost, I"
+	line "cannot face my"
+	cont "underlings!"
+	cont "TEAM ROCKET is"
+	cont "finished forever!"
+	para "I will dedicate my"
+	line "life to the study"
+	cont "of POKéMON!"
+	para "Let us meet again"
+	line "someday!"
+	cont "Farewell!"
+	done
+
+.GiovanniWinText:
+	text "Ha!"
+	line "That was a truly"
+	cont "intense fight!"
+	cont "You have won!"
+	cont "As proof, here is"
+	cont "the EARTHBADGE!"
 	done
 
 .CooltrainerM1SeenText:
@@ -164,4 +247,34 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 	line "POKéMON LEAGUE"
 	cont "only by defeating"
 	cont "our GYM LEADER!"
+	done
+
+.GuideScript:
+	checkevent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
+	iftrue_jumptextfaceplayer .GuidePostText
+	jumptextfaceplayer .GuidePreText
+
+.GuidePreText:
+	text "Yo! Champ in"
+	line "making!"
+	para "Even I don't know"
+	line "VIRIDIAN LEADER's"
+	cont "identity!"
+	para "This will be the"
+	line "toughest of all"
+	cont "the GYM LEADERs!"
+	para "I heard that the"
+	line "trainers here"
+	cont "like ground-type"
+	cont "POKéMON!"
+	done
+
+.GuidePostText:
+	text "Blow me away!"
+	line "GIOVANNI was the"
+	cont "GYM LEADER here?"
+	done
+
+.Todo:
+	text "TODO"
 	done

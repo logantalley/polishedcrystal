@@ -88,6 +88,14 @@ PlayBattleMusic:
 	cp RIVAL2 ; Yellow's champion
 	ld e, MUSIC_CHAMPION_BATTLE
 	jr z, .done
+	cp GIOVANNI
+	jr nz, .not_gym_giovanni
+	ld a, [wOtherTrainerID]
+	cp 3 ; Viridian Gym
+	ld e, MUSIC_KANTO_GYM_LEADER_BATTLE
+	jr z, .done
+	ld a, GIOVANNI
+.not_gym_giovanni
 	ld hl, BattleMusic_Trainers
 	call .loadfromarray
 	jr c, .done

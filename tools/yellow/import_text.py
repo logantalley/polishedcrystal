@@ -58,6 +58,8 @@ def convert(body, chars):
                 break
     if out and out[-1] == 'prompt':
         out[-1] = 'done'
+    if out and out[0].startswith('para '):  # text_start, then para: a continuation text
+        out[0] = 'text' + out[0].removeprefix('para')
     return out if out and out[0].startswith('text ') and out[-1] == 'done' else None
 
 
@@ -71,6 +73,12 @@ def far_label(impl, scripts):
     if impl[1:] == ['text_end'] and impl[0].startswith('text_far '):
         return impl[0].split()[1]
     return None
+
+
+def far_text(Y, chars):
+    """label -> PC text lines (or None) for Yellow's text/ labels."""
+    far = labels(sorted((Y / 'text').glob('*.asm')))
+    return lambda lab: convert(far.get(lab, []), chars)
 
 
 def wrapped(Y, chars):

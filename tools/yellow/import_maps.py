@@ -18,6 +18,7 @@ from pathlib import Path
 
 import import_tilesets as T
 import import_events
+import import_gyms
 import import_text
 import import_trainers
 from import_tilesets import fail, num, lines, macro_args
@@ -330,7 +331,7 @@ def trainer(tid, tr, wrap, used, name):
     return f'OBJECTTYPE_GENERICTRAINER, {sight}', f'{name}Trainer'
 
 
-def events(m, pcs, txt, flags, trs, wrap):
+def events(m, pcs, txt, flags, trs, wrap, text):
     """maps/<Map>.asm: event header plus Yellow's plain texts (TODO if scripted)."""
     t = lambda xs: ''.join(f'\t{s}\n' for s in xs)
     pre = f'TEXT_{m.const.replace("_", "")}_'
@@ -345,7 +346,13 @@ def events(m, pcs, txt, flags, trs, wrap):
     def obj(o, f):
         if txt.get(o[5], ('',))[0] == 'nurse':
             return f'pc_nurse_event {o[0]}, {o[1]} ; {o[5]}'
-        tr = o[5] in trs and trainer(o[5], trs[o[5]], wrap, used, '.' + T.camel(o[5].removeprefix(pre)))
+        gym = import_gyms.GYMS.get(m.name)
+        if gym and o[6:7] == ['OPP_' + gym.leader]:
+            tr = import_gyms.leader(gym, o, text, [t[2] for t in trs.values()], used)
+        elif gym and o[5].endswith('_GYM_GUIDE'):
+            tr = import_gyms.guide(gym, text, used)
+        else:
+            tr = o[5] in trs and trainer(o[5], trs[o[5]], wrap, used, '.' + T.camel(o[5].removeprefix(pre)))
         return obj_event(o, pcs, tr[1], f, tr[0]) if tr else obj_event(o, pcs, lab(o[5]), f)
 
     objs = [obj(o, f) for o, f in zip(m.objs, flags, strict=True)]
@@ -390,6 +397,7 @@ def write(Y, pc, maps, force):
     chars = set(re.findall(r'^\s*charmap "(.*)",', (pc / 'constants/charmap.asm').read_text(), re.M))
     txt = import_text.texts(Y, chars)
     wrap = import_text.wrapped(Y, chars)
+    text = import_text.far_text(Y, chars)
     import_trainers.write(Y, pc, HEADER.replace('import_maps', 'import_trainers'))
     hide = {k: e for k, (e, _) in import_events.toggles(Y).items()}
     import_events.write(Y, pc, HEADER)
@@ -427,7 +435,7 @@ def write(Y, pc, maps, force):
             if force or not path.exists() or path.read_text().startswith(EDITABLE):
                 objs = import_events.object_consts(Y, m.name)[:len(m.objs)]  # extras: text-only ids
                 path.write_text(events(m, pcs, txt, [hide.get((m.const, c), -1) for c in objs],
-                                       import_trainers.headers(Y, m.name), wrap))
+                                       import_trainers.headers(Y, m.name), wrap, text))
     for data, labs in ablk.items():  # identical maps share one copy
         (pc / f'maps/{labs[0]}.ablk').write_bytes(data)
         blocks.append(f'\nSECTION "{labs[0]}_BlockData", ROMX\n')

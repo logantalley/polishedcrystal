@@ -11,7 +11,7 @@ INCLUDE "data/maps/yellow_warps/CinnabarGym.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 3, 3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CINNABARGYM_BLAINE, OPP_BLAINE, 1
+	object_event 3, 3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .BlaineScript, -1 ; TEXT_CINNABARGYM_BLAINE, OPP_BLAINE, 1
 	object_event 17, 2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CINNABARGYM_SUPER_NERD1, OPP_SUPER_NERD, 9
 	object_event 17, 8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CINNABARGYM_SUPER_NERD2, OPP_BURGLAR, 4
 	object_event 11, 4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CINNABARGYM_SUPER_NERD3, OPP_SUPER_NERD, 10
@@ -19,8 +19,83 @@ INCLUDE "data/maps/yellow_warps/CinnabarGym.asm"
 	object_event 11, 14, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CINNABARGYM_SUPER_NERD5, OPP_SUPER_NERD, 11
 	object_event 3, 14, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CINNABARGYM_SUPER_NERD6, OPP_BURGLAR, 6
 	object_event 3, 8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CINNABARGYM_SUPER_NERD7, OPP_SUPER_NERD, 12
-	object_event 16, 13, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CINNABARGYM_GYM_GUIDE
+	object_event 16, 13, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GuideScript, -1 ; TEXT_CINNABARGYM_GYM_GUIDE
+
+.BlaineScript:
+	gym_leader BLAINE, 1, EVENT_BEAT_BLAINE, VOLCANOBADGE, TM_FIRE_BLAST, EVENT_GOT_TM38, .Blaine
+
+.BlaineWon:
+	end
+
+.BlainePreText:
+	text "Hah!"
+	para "I am BLAINE! I"
+	line "am the LEADER of"
+	cont "CINNABAR GYM!"
+	para "My fiery POKéMON"
+	line "will incinerate"
+	cont "all challengers!"
+	para "Hah! You better"
+	line "have BURN HEAL!"
+	done
+
+.BlaineBadgeText:
+	text "Hah!"
+	para "The VOLCANOBADGE"
+	line "heightens the"
+	cont "SPECIAL abilities"
+	cont "of your POKéMON!"
+	para "Here, you can"
+	line "have this too!"
+	done
+
+.BlainePostText:
+	text "FIRE BLAST is the"
+	line "ultimate fire"
+	cont "technique!"
+	para "Don't waste it on"
+	line "water POKéMON!"
+	done
+
+.BlaineTMText:
+	text "TM38 contains"
+	line "FIRE BLAST!"
+	para "Teach it to fire-"
+	line "type POKéMON!"
+	para "CHARMELEON or"
+	line "PONYTA would be"
+	cont "good bets!"
+	done
+
+.BlaineWinText:
+	text "I have"
+	line "burnt out!"
+	para "You have earned"
+	line "the VOLCANOBADGE!"
+	done
 
 .Todo:
 	text "TODO"
+	done
+
+.GuideScript:
+	checkevent EVENT_BEAT_BLAINE
+	iftrue_jumptextfaceplayer .GuidePostText
+	jumptextfaceplayer .GuidePreText
+
+.GuidePreText:
+	text "Yo! Champ in"
+	line "making!"
+	para "The hot-headed"
+	line "BLAINE is a fire"
+	cont "POKéMON pro!"
+	para "Douse his spirits"
+	line "with water!"
+	para "You better take"
+	line "some BURN HEALs!"
+	done
+
+.GuidePostText:
+	text "<PLAYER>! You beat"
+	line "that fire brand!"
 	done

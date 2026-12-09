@@ -11,14 +11,73 @@ INCLUDE "data/maps/yellow_warps/VermilionGym.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 5, 1, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VERMILIONGYM_LT_SURGE, OPP_LT_SURGE, 1
+	object_event 5, 1, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .LtSurgeScript, -1 ; TEXT_VERMILIONGYM_LT_SURGE, OPP_LT_SURGE, 1
 	object_event 9, 6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .GentlemanTrainer, -1 ; TEXT_VERMILIONGYM_GENTLEMAN, OPP_GENTLEMAN, 3
 	object_event 3, 8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .SuperNerdTrainer, -1 ; TEXT_VERMILIONGYM_SUPER_NERD, OPP_ROCKER, 1
 	object_event 0, 10, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .SailorTrainer, -1 ; TEXT_VERMILIONGYM_SAILOR, OPP_SAILOR, 8
-	object_event 4, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VERMILIONGYM_GYM_GUIDE
+	object_event 4, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GuideScript, -1 ; TEXT_VERMILIONGYM_GYM_GUIDE
 
-.Todo:
-	text "TODO"
+.LtSurgeScript:
+	gym_leader LT_SURGE, 1, EVENT_BEAT_LT_SURGE, THUNDERBADGE, TM_THUNDERBOLT, EVENT_GOT_TM24, .LtSurge
+
+.LtSurgeWon:
+	setevent EVENT_BEAT_VERMILION_GYM_TRAINER_0
+	setevent EVENT_BEAT_VERMILION_GYM_TRAINER_1
+	setevent EVENT_BEAT_VERMILION_GYM_TRAINER_2
+	end
+
+.LtSurgePreText:
+	text "Ten-hut! Welcome"
+	line "to VERMILION GYM!"
+	para "Will you look at"
+	line "that, a pint-size"
+	cont "challenger!"
+	para "Hahaha! You've got"
+	line "big and brassy"
+	cont "nerves to take me"
+	cont "on with your puny"
+	cont "power!"
+	para "A POKéMON battle"
+	line "is war! I'll show"
+	cont "you, civilian!"
+	para "I'll shock you"
+	line "into surrender!"
+	done
+
+.LtSurgeBadgeText:
+	text "The THUNDERBADGE"
+	line "cranks up your"
+	cont "POKéMON's SPEED!"
+	para "It also lets your"
+	line "POKéMON FLY any-"
+	cont "time, kid!"
+	para "You're special,"
+	line "kid! Take this!"
+	done
+
+.LtSurgePostText:
+	text "A little word of"
+	line "advice, kid!"
+	para "Electricity is"
+	line "sure powerful!"
+	para "But, it's useless"
+	line "against ground-"
+	cont "type POKéMON!"
+	done
+
+.LtSurgeTMText:
+	text "TM24 contains"
+	line "THUNDERBOLT!"
+	para "Teach it to an"
+	line "electric POKéMON!"
+	done
+
+.LtSurgeWinText:
+	text "Whoa!"
+	para "You're the real"
+	line "deal, kid!"
+	para "Fine then, take"
+	line "the THUNDERBADGE!"
 	done
 
 .GentlemanSeenText:
@@ -77,4 +136,35 @@ INCLUDE "data/maps/yellow_warps/VermilionGym.asm"
 	line "1st lock, the 2nd"
 	cont "lock is right"
 	cont "next to it!"
+	done
+
+.GuideScript:
+	checkevent EVENT_BEAT_LT_SURGE
+	iftrue_jumptextfaceplayer .GuidePostText
+	jumptextfaceplayer .GuidePreText
+
+.GuidePreText:
+	text "Yo! Champ in"
+	line "making!"
+	para "LT.SURGE has a"
+	line "nickname. People"
+	cont "refer to him as"
+	cont "the Lightning"
+	cont "American!"
+	para "He's an expert on"
+	line "electric POKéMON!"
+	para "Birds and water"
+	line "POKéMON are at"
+	cont "risk! Beware of"
+	cont "paralysis too!"
+	para "LT.SURGE is very"
+	line "cautious!"
+	para "You'll have to"
+	line "break a code to"
+	cont "get to him!"
+	done
+
+.GuidePostText:
+	text "Whew! That match"
+	line "was electric!"
 	done

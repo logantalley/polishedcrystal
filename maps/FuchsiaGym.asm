@@ -11,17 +11,79 @@ INCLUDE "data/maps/yellow_warps/FuchsiaGym.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 4, 10, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_FUCHSIAGYM_KOGA, OPP_KOGA, 1
+	object_event 4, 10, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .KogaScript, -1 ; TEXT_FUCHSIAGYM_KOGA, OPP_KOGA, 1
 	object_event 8, 13, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocker1Trainer, -1 ; TEXT_FUCHSIAGYM_ROCKER1, OPP_JUGGLER, 7
 	object_event 7, 8, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocker2Trainer, -1 ; TEXT_FUCHSIAGYM_ROCKER2, OPP_JUGGLER, 3
 	object_event 1, 12, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocker3Trainer, -1 ; TEXT_FUCHSIAGYM_ROCKER3, OPP_JUGGLER, 8
 	object_event 3, 5, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocker4Trainer, -1 ; TEXT_FUCHSIAGYM_ROCKER4, OPP_TAMER, 1
 	object_event 8, 2, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocker5Trainer, -1 ; TEXT_FUCHSIAGYM_ROCKER5, OPP_TAMER, 2
 	object_event 2, 7, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocker6Trainer, -1 ; TEXT_FUCHSIAGYM_ROCKER6, OPP_JUGGLER, 4
-	object_event 7, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_FUCHSIAGYM_GYM_GUIDE
+	object_event 7, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GuideScript, -1 ; TEXT_FUCHSIAGYM_GYM_GUIDE
 
-.Todo:
-	text "TODO"
+.KogaScript:
+	gym_leader KOGA, 1, EVENT_BEAT_KOGA, SOULBADGE, TM_TOXIC, EVENT_GOT_TM06, .Koga
+
+.KogaWon:
+	setevent EVENT_BEAT_FUCHSIA_GYM_TRAINER_0
+	setevent EVENT_BEAT_FUCHSIA_GYM_TRAINER_1
+	setevent EVENT_BEAT_FUCHSIA_GYM_TRAINER_2
+	setevent EVENT_BEAT_FUCHSIA_GYM_TRAINER_3
+	setevent EVENT_BEAT_FUCHSIA_GYM_TRAINER_4
+	setevent EVENT_BEAT_FUCHSIA_GYM_TRAINER_5
+	end
+
+.KogaPreText:
+	text "KOGA: Fwahahaha!"
+	para "A mere child like"
+	line "you dares to"
+	cont "challenge me?"
+	para "Very well, I"
+	line "shall show you"
+	cont "true terror as a"
+	cont "ninja master!"
+	para "You shall feel"
+	line "the despair of"
+	cont "poison and sleep"
+	cont "techniques!"
+	done
+
+.KogaBadgeText:
+	text "Now that you have"
+	line "the SOULBADGE,"
+	cont "the DEFENSE of"
+	cont "your POKéMON"
+	cont "increases!"
+	para "It also lets you"
+	line "SURF outside of"
+	cont "battle!"
+	para "Ah! Take this"
+	line "too!"
+	done
+
+.KogaPostText:
+	text "When afflicted by"
+	line "TOXIC, POKéMON"
+	cont "suffer more and"
+	cont "more as battle"
+	cont "progresses!"
+	para "It will surely"
+	line "terrorize foes!"
+	done
+
+.KogaTMText:
+	text "TM06 contains"
+	line "TOXIC!"
+	para "It is a secret"
+	line "technique over"
+	cont "400 years old!"
+	done
+
+.KogaWinText:
+	text "Humph!"
+	line "You have proven"
+	cont "your worth!"
+	para "Here! Take the"
+	line "SOULBADGE!"
 	done
 
 .Rocker1SeenText:
@@ -145,4 +207,29 @@ INCLUDE "data/maps/yellow_warps/FuchsiaGym.asm"
 	para "Light and shadow!"
 	line "Which do you"
 	cont "choose?"
+	done
+
+.GuideScript:
+	checkevent EVENT_BEAT_KOGA
+	iftrue_jumptextfaceplayer .GuidePostText
+	jumptextfaceplayer .GuidePreText
+
+.GuidePreText:
+	text "Yo! Champ in"
+	line "making!"
+	para "FUCHSIA GYM is"
+	line "riddled with"
+	cont "invisible walls!"
+	para "KOGA might appear"
+	line "close, but he's"
+	cont "blocked off!"
+	para "You have to find"
+	line "gaps in the walls"
+	cont "to reach him!"
+	done
+
+.GuidePostText:
+	text "It's amazing how"
+	line "ninja can terrify"
+	cont "even now!"
 	done

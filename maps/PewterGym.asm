@@ -11,12 +11,92 @@ INCLUDE "data/maps/yellow_warps/PewterGym.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 4, 1, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_PEWTERGYM_BROCK, OPP_BROCK, 1
+	object_event 4, 1, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .BrockScript, -1 ; TEXT_PEWTERGYM_BROCK, OPP_BROCK, 1
 	object_event 3, 6, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 5, .CooltrainerMTrainer, -1 ; TEXT_PEWTERGYM_COOLTRAINER_M, OPP_JR_TRAINER_M, 1
-	object_event 7, 10, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_PEWTERGYM_GYM_GUIDE
+	object_event 7, 10, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GuideScript, -1 ; TEXT_PEWTERGYM_GYM_GUIDE
 
-.Todo:
-	text "TODO"
+.BrockScript:
+	gym_leader BROCK, 1, EVENT_BEAT_BROCK, BOULDERBADGE, TM_ROCK_SLIDE, EVENT_GOT_TM34, .Brock
+
+.BrockWon:
+	setevent EVENT_BEAT_PEWTER_GYM_TRAINER_0
+	setevent EVENT_HIDE_GYM_GUY
+	setevent EVENT_HIDE_ROUTE_22_RIVAL_1
+	clearevent EVENT_1ST_ROUTE22_RIVAL_BATTLE
+	clearevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE
+	setmapscene ROUTE_22, SCENE_ROUTE22_NOOP
+	end
+
+.BrockPreText:
+	text "I'm BROCK!"
+	line "I'm PEWTER's GYM"
+	cont "LEADER!"
+	para "I believe in rock"
+	line "hard defense and"
+	cont "determination!"
+	para "That's why my"
+	line "POKéMON are all"
+	cont "the rock-type!"
+	para "Do you still want"
+	line "to challenge me?"
+	cont "Fine then! Show"
+	cont "me your best!"
+	done
+
+.BrockBadgeText:
+	text "That's an official"
+	line "POKéMON LEAGUE"
+	cont "BADGE!"
+	para "Its bearer's"
+	line "POKéMON become"
+	cont "more powerful!"
+	para "The technique"
+	line "FLASH can now be"
+	cont "used anytime!"
+	done
+
+.BrockPostText:
+	text "There are all"
+	line "kinds of trainers"
+	cont "in the world!"
+	para "Some raise POKéMON"
+	line "for fights. Some"
+	cont "see them as pets."
+	para "I'm in training to"
+	line "become a POKéMON"
+	cont "breeder."
+	para "If you take your"
+	line "POKéMON training"
+	cont "seriously, go"
+	cont "visit the GYM in"
+	cont "CERULEAN and test"
+	cont "your abilities!"
+	done
+
+.BrockTMText:
+	text "There are all"
+	line "kinds of trainers"
+	cont "in the world!"
+	para "Some raise POKéMON"
+	line "for fights. Some"
+	cont "see them as pets."
+	para "I'm in training to"
+	line "become a POKéMON"
+	cont "breeder."
+	para "If you take your"
+	line "POKéMON training"
+	cont "seriously, go"
+	cont "visit the GYM in"
+	cont "CERULEAN and test"
+	cont "your abilities!"
+	done
+
+.BrockWinText:
+	text "I took"
+	line "you for granted."
+	para "As proof of your"
+	line "victory, here's"
+	cont "the BOULDERBADGE!"
 	done
 
 .CooltrainerMSeenText:
@@ -39,4 +119,26 @@ INCLUDE "data/maps/yellow_warps/PewterGym.asm"
 	text "You're pretty hot,"
 	line "but not as hot"
 	cont "as BROCK!"
+	done
+
+.GuideScript:
+	checkevent EVENT_BEAT_BROCK
+	iftrue_jumptextfaceplayer .GuidePostText
+	jumptextfaceplayer .GuidePreText
+
+.GuidePreText:
+	text "The 1st POKéMON"
+	line "out in a match is"
+	cont "at the top of the"
+	cont "POKéMON LIST!"
+	para "By changing the"
+	line "order of POKéMON,"
+	cont "matches could be"
+	cont "made easier!"
+	done
+
+.GuidePostText:
+	text "Just as I thought!"
+	line "You're POKéMON"
+	cont "champ material!"
 	done

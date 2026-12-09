@@ -141,10 +141,17 @@ CI, so runtime checks are manual.
    lines; RIVAL2 (Yellow's champion) plays champion music. PC's Armored Mewtwo
    (GIOVANNI 1) is gone. Koga is a Kanto Leader; Lance (PC's CHAMPION class),
    Lorelei and Agatha are Elite Four. Music as in Yellow: Lance gym-leader,
-   other E4 plain trainer (Viridian's Giovanni: set by its M4 script). M6: other classes'
+   other E4 plain trainer, Giovanni gym-leader in his gym (party 3), else Rocket. M6: other classes'
    DVs/EVs and AI are still PC's; Jessie & James are GRUNTM 42-45 (PC's
    JESSIE_JAMES class unused); `import_maps.py` regenerates
    `data/trainers/yellow/` every run, so tune parties via the importer.
+   M4e gyms: `import_gyms.py` (`GYMS`) generates each leader as one
+   `gym_leader` macro call (`macros/scripts/yellow.asm`: battle, badge, TM,
+   Yellow's texts; its `Won` script beats the gym's trainers as in Yellow plus
+   per-gym events) and the guide's before/after texts. TMs PC lacks or moved
+   are PC's own Kanto rewards (Rock Slide, Water Pulse, Giga Drain, Stone Edge),
+   which skip Yellow's TM explanation. Later in M4: Cinnabar's quiz doors and
+   trainers, Surge's trash-can switches, Viridian Gym's spinner tiles and item.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

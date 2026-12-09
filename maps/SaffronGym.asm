@@ -11,7 +11,7 @@ INCLUDE "data/maps/yellow_warps/SaffronGym.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 9, 8, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SAFFRONGYM_SABRINA, OPP_SABRINA, 1
+	object_event 9, 8, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SabrinaScript, -1 ; TEXT_SAFFRONGYM_SABRINA, OPP_SABRINA, 1
 	object_event 10, 1, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Channeler1Trainer, -1 ; TEXT_SAFFRONGYM_CHANNELER1, OPP_CHANNELER, 22
 	object_event 17, 1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster1Trainer, -1 ; TEXT_SAFFRONGYM_YOUNGSTER1, OPP_PSYCHIC_TR, 1
 	object_event 3, 7, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Channeler2Trainer, -1 ; TEXT_SAFFRONGYM_CHANNELER2, OPP_CHANNELER, 23
@@ -19,10 +19,75 @@ INCLUDE "data/maps/yellow_warps/SaffronGym.asm"
 	object_event 3, 13, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Channeler3Trainer, -1 ; TEXT_SAFFRONGYM_CHANNELER3, OPP_CHANNELER, 24
 	object_event 17, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster3Trainer, -1 ; TEXT_SAFFRONGYM_YOUNGSTER3, OPP_PSYCHIC_TR, 3
 	object_event 3, 1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Youngster4Trainer, -1 ; TEXT_SAFFRONGYM_YOUNGSTER4, OPP_PSYCHIC_TR, 4
-	object_event 10, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SAFFRONGYM_GYM_GUIDE
+	object_event 10, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GuideScript, -1 ; TEXT_SAFFRONGYM_GYM_GUIDE
 
-.Todo:
-	text "TODO"
+.SabrinaScript:
+	gym_leader SABRINA, 1, EVENT_BEAT_SABRINA, MARSHBADGE, TM_PSYCHIC, EVENT_GOT_TM46, .Sabrina
+
+.SabrinaWon:
+	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_0
+	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_1
+	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_2
+	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_3
+	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_4
+	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_5
+	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_6
+	end
+
+.SabrinaPreText:
+	text "I had a vision of"
+	line "your arrival!"
+	para "I have had psychic"
+	line "powers since I"
+	cont "was a child."
+	para "I first learned"
+	line "to bend spoons"
+	cont "with my mind."
+	para "I dislike fight-"
+	line "ing, but if you"
+	cont "wish, I will show"
+	cont "you my powers!"
+	done
+
+.SabrinaBadgeText:
+	text "The MARSHBADGE"
+	line "makes POKéMON up"
+	cont "to L70 obey you!"
+	para "Stronger POKéMON"
+	line "will become wild,"
+	cont "ignoring your"
+	cont "orders in battle!"
+	para "Just don't raise"
+	line "your POKéMON too"
+	cont "much!"
+	para "Wait, please take"
+	line "this TM with you!"
+	done
+
+.SabrinaPostText:
+	text "Everyone has"
+	line "psychic power!"
+	cont "People just don't"
+	cont "realize it!"
+	done
+
+.SabrinaTMText:
+	text "Everyone has"
+	line "psychic power!"
+	cont "People just don't"
+	cont "realize it!"
+	done
+
+.SabrinaWinText:
+	text "I'm"
+	line "shocked!"
+	cont "But, a loss is a"
+	cont "loss."
+	para "I admit I didn't"
+	line "work hard enough"
+	cont "to win!"
+	para "You earned the"
+	line "MARSHBADGE!"
 	done
 
 .Channeler1SeenText:
@@ -162,4 +227,31 @@ INCLUDE "data/maps/yellow_warps/SaffronGym.asm"
 	text "That's right! I"
 	line "used telepathy to"
 	cont "read your mind!"
+	done
+
+.GuideScript:
+	checkevent EVENT_BEAT_SABRINA
+	iftrue_jumptextfaceplayer .GuidePostText
+	jumptextfaceplayer .GuidePreText
+
+.GuidePreText:
+	text "Yo! Champ in"
+	line "making!"
+	para "SABRINA's POKéMON"
+	line "use psychic power"
+	cont "instead of force!"
+	para "Fighting POKéMON"
+	line "are weak against"
+	cont "psychic POKéMON!"
+	para "They get creamed"
+	line "before they can"
+	cont "even aim a punch!"
+	done
+
+.GuidePostText:
+	text "Psychic power,"
+	line "huh?"
+	para "If I had that,"
+	line "I'd make a bundle"
+	cont "at the slots!"
 	done
