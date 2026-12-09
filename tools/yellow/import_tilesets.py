@@ -69,12 +69,18 @@ def num(tok):
 
 def lines(path):
     """Code lines without comments, MACRO bodies or IF DEF(_DEBUG) blocks."""
-    in_macro, debug = False, 0  # debug: IF depth inside a debug block
-    for raw in path.read_text().splitlines():
+    in_macro, debug, tail = False, 0, None  # debug: IF depth inside a debug block
+    for raw in path.read_text().splitlines():  # tail: IF depth inside its ELSE branch
         line = re.match(r'(?:[^;"]|"[^"]*")*', raw)[0].strip()  # ';' outside strings
         op = line.split(' ', 1)[0].upper()
         if debug:  # an ELSE at depth 1 is the non-debug branch
-            debug = 0 if debug == 1 and op == 'ELSE' else debug + (op == 'IF') - (op == 'ENDC')
+            debug = debug + (op == 'IF') - (op == 'ENDC')
+            if debug == 1 and op == 'ELSE':
+                debug, tail = 0, 0
+        elif tail is not None and op in ('IF', 'ENDC'):
+            tail = None if (op, tail) == ('ENDC', 0) else tail + (op == 'IF') - (op == 'ENDC')
+            if tail is not None:
+                yield line
         elif line.upper().replace(' ', '') == 'IFDEF(_DEBUG)':
             debug = 1
         elif line.startswith('MACRO'):

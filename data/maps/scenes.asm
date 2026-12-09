@@ -22,4 +22,6 @@ MapScenes::
 	scene_var VERMILION_CITY,                    wVermilionCitySceneID
 	scene_var VICTORY_ROAD_2F,                   wVictoryRoad2FSceneID
 	scene_var ROCKET_HIDEOUT_B4F,                wRocketHideoutB4FSceneID
+	scene_var PALLET_TOWN,                       wPalletTownSceneID
+	scene_var OAKS_LAB,                          wOaksLabSceneID
 	db -1

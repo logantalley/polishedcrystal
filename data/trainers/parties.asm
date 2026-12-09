@@ -1511,24 +1511,12 @@ end_trainer
 
 
 SECTION "Rival0Group", ROMX
-Rival0Group:
+Rival0Group: ; Yellow's rival: Oak's Lab (M6 imports the rest)
 
 	def_trainer_class RIVAL0
-	def_trainer 1, "boy"
-	tr_mon 4, RATTATA
-	tr_mon 5, CHIKORITA @ ORAN_BERRY
+	def_trainer 1, "<RIVAL>"
+	tr_mon 5, EEVEE
 	end_trainer
-
-	def_trainer 2, "boy"
-	tr_mon 4, RATTATA
-	tr_mon 5, CYNDAQUIL @ ORAN_BERRY
-	end_trainer
-
-	def_trainer 3, "boy"
-	tr_mon 4, RATTATA
-	tr_mon 5, TOTODILE @ ORAN_BERRY
-	end_trainer
-
 
 SECTION "Rival1Group", ROMX
 Rival1Group:
