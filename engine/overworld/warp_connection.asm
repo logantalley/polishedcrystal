@@ -334,11 +334,8 @@ EnterMapWarp:
 	ld c, a
 	call GetAnyMapTileset
 	ld a, c
-	cp TILESET_POKECENTER
-	jr z, .pokecenter_pokecom
-	cp TILESET_POKECOM_CENTER
+	cp TILESET_YELLOW_POKECENTER
 	ret nz
-.pokecenter_pokecom
 	ld a, [wPrevMapGroup]
 	ld [wLastSpawnMapGroup], a
 	ld a, [wPrevMapNumber]

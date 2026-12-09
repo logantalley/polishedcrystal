@@ -1338,7 +1338,7 @@ TownMap_InitFlyPossible:
 	lb de, FLY, HM_FLY
 	farcall CheckPartyMove
 	jr c, .no_fly
-	ld de, ENGINE_STORMBADGE
+	ld de, ENGINE_THUNDERBADGE
 	farcall CheckBadge
 	jr c, .no_fly
 	farcall CheckFlyAllowedOnMap
@@ -1683,7 +1683,11 @@ INCLUDE "data/maps/flypoints.asm"
 FlyMap:
 	call GetCurrentLandmark
 	push af
-; Pallet Town is always visited: the new game passes through it.
+; Pallet, the home town, is always a fly point, so scrolling has a target.
+	ld hl, wVisitedSpawns
+	ld de, SPAWN_PALLET
+	ld b, SET_FLAG
+	call FlagAction
 	ld a, FLY_PALLET
 	ld [wTownMapPlayerIconLandmark], a
 	ld [wStartFlypoint], a
