@@ -9,7 +9,7 @@ INCLUDE "data/maps/yellow_warps/CeladonCity.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event 27, 15, BGEVENT_JUMPTEXT, .Todo ; TEXT_CELADONCITY_TRAINER_TIPS1
+	bg_event 27, 15, BGEVENT_JUMPTEXT, .TrainerTips1Text ; TEXT_CELADONCITY_TRAINER_TIPS1
 	bg_event 19, 15, BGEVENT_JUMPTEXT, .SignText ; TEXT_CELADONCITY_SIGN
 	bg_event 42,  9, BGEVENT_JUMPTEXT, .Todo ; TEXT_CELADONCITY_POKECENTER_SIGN
 	bg_event 13, 29, BGEVENT_JUMPTEXT, .GymSignText ; TEXT_CELADONCITY_GYM_SIGN
@@ -80,6 +80,19 @@ INCLUDE "data/maps/yellow_warps/CeladonCity.asm"
 .Rocket2Text:
 	text "Keep out of TEAM"
 	line "ROCKET's way!"
+	done
+
+.TrainerTips1Text:
+	text "TRAINER TIPS"
+	para "X ACCURACY boosts"
+	line "the accuracy of"
+	cont "techniques!"
+	para "DIRE HIT jacks up"
+	line "the likelihood of"
+	cont "critical hits!"
+	para "Get your items at"
+	line "CELADON DEPT."
+	cont "STORE!"
 	done
 
 .SignText:

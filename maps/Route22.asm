@@ -9,7 +9,7 @@ INCLUDE "data/maps/yellow_warps/Route22.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event  7, 11, BGEVENT_JUMPTEXT, .Todo ; TEXT_ROUTE22_POKEMON_LEAGUE_SIGN
+	bg_event  7, 11, BGEVENT_JUMPTEXT, .PokemonLeagueSignText ; TEXT_ROUTE22_POKEMON_LEAGUE_SIGN
 
 	def_object_events
 	object_event 25, 5, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROUTE_22_RIVAL_1 ; TEXT_ROUTE22_RIVAL1
@@ -17,4 +17,9 @@ INCLUDE "data/maps/yellow_warps/Route22.asm"
 
 .Todo:
 	text "TODO"
+	done
+
+.PokemonLeagueSignText:
+	text "POKéMON LEAGUE"
+	line "Front Gate"
 	done

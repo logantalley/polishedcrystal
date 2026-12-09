@@ -9,15 +9,15 @@ INCLUDE "data/maps/yellow_warps/ViridianCity.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event 17, 17, BGEVENT_JUMPTEXT, .Todo ; TEXT_VIRIDIANCITY_SIGN
-	bg_event 19,  1, BGEVENT_JUMPTEXT, .Todo ; TEXT_VIRIDIANCITY_TRAINER_TIPS1
-	bg_event 21, 29, BGEVENT_JUMPTEXT, .Todo ; TEXT_VIRIDIANCITY_TRAINER_TIPS2
+	bg_event 17, 17, BGEVENT_JUMPTEXT, .SignText ; TEXT_VIRIDIANCITY_SIGN
+	bg_event 19,  1, BGEVENT_JUMPTEXT, .TrainerTips1Text ; TEXT_VIRIDIANCITY_TRAINER_TIPS1
+	bg_event 21, 29, BGEVENT_JUMPTEXT, .TrainerTips2Text ; TEXT_VIRIDIANCITY_TRAINER_TIPS2
 	bg_event 30, 19, BGEVENT_JUMPTEXT, .Todo ; TEXT_VIRIDIANCITY_MART_SIGN
 	bg_event 24, 25, BGEVENT_JUMPTEXT, .Todo ; TEXT_VIRIDIANCITY_POKECENTER_SIGN
-	bg_event 27,  7, BGEVENT_JUMPTEXT, .Todo ; TEXT_VIRIDIANCITY_GYM_SIGN
+	bg_event 27,  7, BGEVENT_JUMPTEXT, .GymSignText ; TEXT_VIRIDIANCITY_GYM_SIGN
 
 	def_object_events
-	object_event 13, 20, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANCITY_YOUNGSTER1
+	object_event 13, 20, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Youngster1Text, -1 ; TEXT_VIRIDIANCITY_YOUNGSTER1
 	object_event 30, 8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANCITY_GAMBLER1
 	object_event 30, 25, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANCITY_YOUNGSTER2
 	object_event 17, 9, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANCITY_GIRL
@@ -28,6 +28,49 @@ INCLUDE "data/maps/yellow_warps/ViridianCity.asm"
 	cuttree_event 14, 4, -1
 	cuttree_event 8, 22, -1
 
+.Youngster1Text:
+	text "Those POKé BALLs"
+	line "at your waist!"
+	cont "You have POKéMON!"
+	para "It's great that"
+	line "you can carry and"
+	cont "use POKéMON any-"
+	cont "time, anywhere!"
+	done
+
 .Todo:
 	text "TODO"
+	done
+
+.SignText:
+	text "VIRIDIAN CITY "
+	line "The Eternally"
+	cont "Green Paradise"
+	done
+
+.TrainerTips1Text:
+	text "TRAINER TIPS"
+	para "Catch POKéMON"
+	line "and expand your"
+	cont "collection!"
+	para "The more you have,"
+	line "the easier it is"
+	cont "to fight!"
+	done
+
+.TrainerTips2Text:
+	text "TRAINER TIPS"
+	para "The battle moves"
+	line "of POKéMON are"
+	cont "limited by their"
+	cont "POWER POINTs, PP."
+	para "To replenish PP,"
+	line "rest your tired"
+	cont "POKéMON at a"
+	cont "POKéMON CENTER!"
+	done
+
+.GymSignText:
+	text "VIRIDIAN CITY"
+	line "POKéMON GYM"
 	done

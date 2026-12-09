@@ -20,11 +20,36 @@ INCLUDE "data/maps/yellow_warps/SSAnne2FRooms.asm"
 	object_event 21, 2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_GENTLEMAN4
 	object_event 22, 1, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_GRAMPS
 	object_event 0, 12, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SS_ANNE_2F_ROOMS_ITEM_2 ; TEXT_SSANNE2FROOMS_RARE_CANDY, RARE_CANDY
-	object_event 12, 12, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_GENTLEMAN5
-	object_event 11, 14, SPRITE_CHILD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_LITTLE_BOY
-	object_event 22, 12, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_BRUNETTE_GIRL
-	object_event 20, 12, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_BEAUTY
+	object_event 12, 12, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Gentleman5Text, -1 ; TEXT_SSANNE2FROOMS_GENTLEMAN5
+	object_event 11, 14, SPRITE_CHILD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .LittleBoyText, -1 ; TEXT_SSANNE2FROOMS_LITTLE_BOY
+	object_event 22, 12, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BrunetteGirlText, -1 ; TEXT_SSANNE2FROOMS_BRUNETTE_GIRL
+	object_event 20, 12, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BeautyText, -1 ; TEXT_SSANNE2FROOMS_BEAUTY
 
 .Todo:
 	text "TODO"
+	done
+
+.Gentleman5Text:
+	text "Have you gone to"
+	line "the SAFARI ZONE"
+	cont "in FUCHSIA CITY?"
+	para "It had many rare"
+	line "kinds of POKéMON!!"
+	done
+
+.LittleBoyText:
+	text "Me and my Daddy"
+	line "think the SAFARI"
+	cont "ZONE is awesome!"
+	done
+
+.BrunetteGirlText:
+	text "The CAPTAIN looked"
+	line "really sick and"
+	cont "pale!"
+	done
+
+.BeautyText:
+	text "I hear many people"
+	line "get seasick!"
 	done

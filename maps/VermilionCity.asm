@@ -9,13 +9,13 @@ INCLUDE "data/maps/yellow_warps/VermilionCity.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event 27,  3, BGEVENT_JUMPTEXT, .Todo ; TEXT_VERMILIONCITY_SIGN
-	bg_event 37, 13, BGEVENT_JUMPTEXT, .Todo ; TEXT_VERMILIONCITY_NOTICE_SIGN
+	bg_event 27,  3, BGEVENT_JUMPTEXT, .SignText ; TEXT_VERMILIONCITY_SIGN
+	bg_event 37, 13, BGEVENT_JUMPTEXT, .NoticeSignText ; TEXT_VERMILIONCITY_NOTICE_SIGN
 	bg_event 24, 13, BGEVENT_JUMPTEXT, .Todo ; TEXT_VERMILIONCITY_MART_SIGN
 	bg_event 12,  3, BGEVENT_JUMPTEXT, .Todo ; TEXT_VERMILIONCITY_POKECENTER_SIGN
-	bg_event  7, 13, BGEVENT_JUMPTEXT, .Todo ; TEXT_VERMILIONCITY_POKEMON_FAN_CLUB_SIGN
-	bg_event  7, 19, BGEVENT_JUMPTEXT, .Todo ; TEXT_VERMILIONCITY_GYM_SIGN
-	bg_event 29, 15, BGEVENT_JUMPTEXT, .Todo ; TEXT_VERMILIONCITY_HARBOR_SIGN
+	bg_event  7, 13, BGEVENT_JUMPTEXT, .PokemonFanClubSignText ; TEXT_VERMILIONCITY_POKEMON_FAN_CLUB_SIGN
+	bg_event  7, 19, BGEVENT_JUMPTEXT, .GymSignText ; TEXT_VERMILIONCITY_GYM_SIGN
+	bg_event 29, 15, BGEVENT_JUMPTEXT, .HarborSignText ; TEXT_VERMILIONCITY_HARBOR_SIGN
 
 	def_object_events
 	object_event 19, 7, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BeautyText, -1 ; TEXT_VERMILIONCITY_BEAUTY
@@ -53,4 +53,39 @@ INCLUDE "data/maps/yellow_warps/VermilionCity.asm"
 	cont "cruise ship."
 	para "We visit VERMILION"
 	line "once a year."
+	done
+
+.SignText:
+	text "VERMILION CITY"
+	line "The Port of"
+	cont "Exquisite Sunsets"
+	done
+
+.NoticeSignText:
+	text "NOTICE!"
+	para "ROUTE 12 may be"
+	line "blocked off by a"
+	cont "sleeping POKéMON."
+	para "Detour through"
+	line "ROCK TUNNEL to"
+	cont "LAVENDER TOWN."
+	para "VERMILION POLICE"
+	done
+
+.PokemonFanClubSignText:
+	text "POKéMON FAN CLUB"
+	line "All POKéMON fans"
+	cont "welcome!"
+	done
+
+.GymSignText:
+	text "VERMILION CITY"
+	line "POKéMON GYM"
+	cont "LEADER: LT.SURGE"
+	para "The Lightning "
+	line "American!"
+	done
+
+.HarborSignText:
+	text "VERMILION HARBOR"
 	done

@@ -9,10 +9,10 @@ INCLUDE "data/maps/yellow_warps/CeladonMansion3F.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  3, BGEVENT_JUMPTEXT, .Todo ; TEXT_CELADONMANSION3F_GAME_PROGRAM_PC
-	bg_event  4,  3, BGEVENT_JUMPTEXT, .Todo ; TEXT_CELADONMANSION3F_PLAYING_GAME_PC
-	bg_event  1,  6, BGEVENT_JUMPTEXT, .Todo ; TEXT_CELADONMANSION3F_GAME_SCRIPT_PC
-	bg_event  4,  9, BGEVENT_JUMPTEXT, .Todo ; TEXT_CELADONMANSION3F_DEV_ROOM_SIGN
+	bg_event  1,  3, BGEVENT_JUMPTEXT, .GameProgramPcText ; TEXT_CELADONMANSION3F_GAME_PROGRAM_PC
+	bg_event  4,  3, BGEVENT_JUMPTEXT, .PlayingGamePcText ; TEXT_CELADONMANSION3F_PLAYING_GAME_PC
+	bg_event  1,  6, BGEVENT_JUMPTEXT, .GameScriptPcText ; TEXT_CELADONMANSION3F_GAME_SCRIPT_PC
+	bg_event  4,  9, BGEVENT_JUMPTEXT, .DevRoomSignText ; TEXT_CELADONMANSION3F_DEV_ROOM_SIGN
 
 	def_object_events
 	object_event 0, 4, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONMANSION3F_PROGRAMMER
@@ -22,4 +22,28 @@ INCLUDE "data/maps/yellow_warps/CeladonMansion3F.asm"
 
 .Todo:
 	text "TODO"
+	done
+
+.GameProgramPcText:
+	text "It's the game"
+	line "program! Messing"
+	cont "with it could bug"
+	cont "out the game!"
+	done
+
+.PlayingGamePcText:
+	text "Someone's playing"
+	line "a game instead of"
+	cont "working!"
+	done
+
+.GameScriptPcText:
+	text "It's the script!"
+	line "Better not look"
+	cont "at the ending!"
+	done
+
+.DevRoomSignText:
+	text "GAME FREAK"
+	line "Development Room"
 	done

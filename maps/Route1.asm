@@ -9,12 +9,29 @@ INCLUDE "data/maps/yellow_warps/Route1.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event  9, 27, BGEVENT_JUMPTEXT, .Todo ; TEXT_ROUTE1_SIGN
+	bg_event  9, 27, BGEVENT_JUMPTEXT, .SignText ; TEXT_ROUTE1_SIGN
 
 	def_object_events
 	object_event 5, 24, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE1_YOUNGSTER1
-	object_event 15, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE1_YOUNGSTER2
+	object_event 15, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Youngster2Text, -1 ; TEXT_ROUTE1_YOUNGSTER2
 
 .Todo:
 	text "TODO"
+	done
+
+.Youngster2Text:
+	text "See those ledges"
+	line "along the road?"
+	para "It's a bit scary,"
+	line "but you can jump"
+	cont "from them."
+	para "You can get back"
+	line "to PALLET TOWN"
+	cont "quicker that way."
+	done
+
+.SignText:
+	text "ROUTE 1"
+	line "PALLET TOWN -"
+	cont "VIRIDIAN CITY"
 	done

@@ -13,8 +13,15 @@ INCLUDE "data/maps/yellow_warps/BillsHouse.asm"
 	def_object_events
 	pokemon_event 6, 5, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .Todo, EVENT_HIDE_BILL_POKEMON ; TEXT_BILLSHOUSE_BILL_POKEMON
 	object_event 4, 4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_BILL_1 ; TEXT_BILLSHOUSE_BILL_SS_TICKET
-	object_event 6, 5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_BILL_2 ; TEXT_BILLSHOUSE_BILL_CHECK_OUT_MY_RARE_POKEMON
+	object_event 6, 5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BillCheckOutMyRarePokemonText, EVENT_HIDE_BILL_2 ; TEXT_BILLSHOUSE_BILL_CHECK_OUT_MY_RARE_POKEMON
 
 .Todo:
 	text "TODO"
+	done
+
+.BillCheckOutMyRarePokemonText:
+	text "BILL: Look, bud,"
+	line "just check out"
+	cont "some of my rare"
+	cont "POKéMON on my PC!"
 	done

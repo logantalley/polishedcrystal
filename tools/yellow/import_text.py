@@ -59,6 +59,18 @@ def convert(body, chars):
     return out if out and out[0].startswith('text ') and out[-1] == 'done' else None
 
 
+def far_label(impl, scripts):
+    """The text_far label impl prints, through at most one trivial farcall."""
+    if len(impl) == 3 and impl[0] == 'text_asm' and impl[1].startswith('farcall ') and impl[2] == 'jp TextScriptEnd':
+        impl = scripts.get(impl[1].split()[1], [])
+        if impl[:4] != ['ld hl, .text', 'call PrintText', 'ret', '.text']:
+            return None
+        impl = impl[4:]
+    if impl[1:] == ['text_end'] and impl[0].startswith('text_far '):
+        return impl[0].split()[1]
+    return None
+
+
 def texts(Y, chars):
     """TEXT_ID -> (kind, body) for every map's text pointers."""
     scripts = labels(sorted((Y / 'scripts').glob('*.asm')))
@@ -76,8 +88,6 @@ def texts(Y, chars):
                 continue
             if impl == ['script_pokecenter_nurse']:
                 out[m[2]] = ('nurse', None)
-            elif len(impl) == 2 and impl[1] == 'text_end' and impl[0].startswith('text_far _'):
-                pc = convert(far.get(impl[0].split()[1], []), chars)
-                if pc:
-                    out[m[2]] = ('text', pc)
+            elif (pc := convert(far.get(far_label(impl, scripts), []), chars)):
+                out[m[2]] = ('text', pc)
     return out

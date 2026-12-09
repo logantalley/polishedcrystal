@@ -12,8 +12,8 @@ INCLUDE "data/maps/yellow_warps/ViridianSchoolHouse.asm"
 
 	def_object_events
 	object_event 3, 5, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BrunetteGirlText, -1 ; TEXT_VIRIDIANSCHOOLHOUSE_BRUNETTE_GIRL
-	object_event 4, 1, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANSCHOOLHOUSE_COOLTRAINER_F
-	object_event 4, 5, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANSCHOOLHOUSE_LITTLE_GIRL
+	object_event 4, 1, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .CooltrainerFText, -1 ; TEXT_VIRIDIANSCHOOLHOUSE_COOLTRAINER_F
+	object_event 4, 5, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .LittleGirlText, -1 ; TEXT_VIRIDIANSCHOOLHOUSE_LITTLE_GIRL
 
 .BrunetteGirlText:
 	text "Whew! I'm trying"
@@ -21,6 +21,16 @@ INCLUDE "data/maps/yellow_warps/ViridianSchoolHouse.asm"
 	cont "my notes."
 	done
 
-.Todo:
-	text "TODO"
+.CooltrainerFText:
+	text "Okay!"
+	para "Be sure to read"
+	line "the blackboard"
+	cont "carefully!"
+	done
+
+.LittleGirlText:
+	text "Sis says POKéMON"
+	line "will become tame"
+	cont "if you treat them"
+	cont "nicely."
 	done

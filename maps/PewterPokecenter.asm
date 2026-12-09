@@ -15,7 +15,7 @@ INCLUDE "data/maps/yellow_warps/PewterPokecenter.asm"
 	object_event 11, 7, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GentlemanText, -1 ; TEXT_PEWTERPOKECENTER_GENTLEMAN
 	pokemon_event 1, 3, JIGGLYPUFF, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, .Todo, -1 ; TEXT_PEWTERPOKECENTER_JIGGLYPUFF
 	object_event 11, 2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_PEWTERPOKECENTER_LINK_RECEPTIONIST
-	object_event 4, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_PEWTERPOKECENTER_COOLTRAINER_F
+	object_event 4, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .CooltrainerFText, -1 ; TEXT_PEWTERPOKECENTER_COOLTRAINER_F
 	pokemon_event 4, 1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, .Todo, -1 ; TEXT_PEWTERPOKECENTER_CHANSEY
 
 .GentlemanText:
@@ -28,4 +28,15 @@ INCLUDE "data/maps/yellow_warps/PewterPokecenter.asm"
 
 .Todo:
 	text "TODO"
+	done
+
+.CooltrainerFText:
+	text "POKéMON CENTERS"
+	line "are wonderful!"
+	para "They heal POKéMON"
+	line "completely."
+	para "Even conditions"
+	line "like sleep, burn,"
+	cont "poison and others"
+	cont "are cured."
 	done
