@@ -165,8 +165,15 @@ MACRO gift_item
 	ENDC
 ENDM
 
-; Yellow's Jessie & James, from coord events until beaten (then scene \<10>):
+; Yellow's Jessie & James, from coord events until beaten (then scene \<11>):
 ; they appear, walk (\5: down, left, …) to the player, face them, battle, then leave.
+; MAPCALLBACK_OBJECTS: re-hide Jessie & James (\1, \2) after a lost battle.
+MACRO hide_jessie_james
+	disappear \1
+	disappear \2
+	endcallback
+ENDM
+
 MACRO jessie_james
 ;\1 Jessie, \2 James, \3 beaten event, \4 GRUNTM party, \5 walk direction, \6 Jessie steps,
 ;\7 James steps, \8 Jessie facing, \9 James facing,

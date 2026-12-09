@@ -10,8 +10,9 @@ MACRO fossil_choice
 	disappear LAST_TALKED
 	setevent \3
 	applymovement MTMOONB2F_SUPER_NERD, \4
+	showtext .SuperNerdThenThisIsMineText
 	disappear \5
-	jumptext .SuperNerdThenThisIsMineText
+	end
 ENDM
 
 MtMoonB2F_MapScriptHeader:
@@ -20,11 +21,11 @@ MtMoonB2F_MapScriptHeader:
 	scene_script DoNothingScript, SCENE_MTMOONB2F_NOOP
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, .HideJessieJames
 
 INCLUDE "data/maps/yellow_warps/MtMoonB2F.asm"
 
 	def_coord_events
-	coord_event 13, 8, SCENE_ALWAYS, .SuperNerdStopsYouScript
 	coord_event 3, 5, SCENE_MTMOONB2F_JESSIE_JAMES, .JessieJamesScript
 
 	def_bg_events
@@ -32,7 +33,7 @@ INCLUDE "data/maps/yellow_warps/MtMoonB2F.asm"
 	bg_event 33,  9, BGEVENT_ITEM + ETHER, EVENT_MT_MOON_B2F_HIDDEN_ETHER ; HiddenItems
 
 	def_object_events
-	object_event 12, 8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SuperNerdScript, -1 ; TEXT_MTMOONB2F_SUPER_NERD, OPP_SUPER_NERD, 2
+	object_event 12, 8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 1, .SuperNerdTrainer, -1 ; TEXT_MTMOONB2F_SUPER_NERD, OPP_SUPER_NERD, 2
 	object_event 9, 3, SPRITE_JESSIE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, DoNothingScript, EVENT_HIDE_MT_MOON_B2F_JESSIE ; TEXT_MTMOONB2F_JESSIE
 	object_event 15, 22, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket1Trainer, -1 ; TEXT_MTMOONB2F_ROCKET1, OPP_ROCKET, 2
 	object_event 29, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket2Trainer, -1 ; TEXT_MTMOONB2F_ROCKET2, OPP_ROCKET, 3
@@ -53,34 +54,24 @@ INCLUDE "data/maps/yellow_warps/MtMoonB2F.asm"
 	const MTMOONB2F_DOME_FOSSIL
 	const MTMOONB2F_HELIX_FOSSIL
 
+.HideJessieJames:
+	hide_jessie_james MTMOONB2F_JESSIE, MTMOONB2F_JAMES
+
 .JessieJamesScript: ; the player steps up; Jessie stops above, James to the right
 	applyonemovement PLAYER, step_up
 	jessie_james MTMOONB2F_JESSIE, MTMOONB2F_JAMES, EVENT_BEAT_MT_MOON_3_JESSIE_JAMES, 42, left, 6, 5, DOWN, LEFT, .JessieJames, SCENE_MTMOONB2F_NOOP
 
-.SuperNerdStopsYouScript:
-	checkevent EVENT_BEAT_MT_MOON_EXIT_SUPER_NERD
-	iffalsefwd .SuperNerdBattle
-	end
+.SuperNerdTrainer: ; sight 1 stands in for Yellow's coord stop at (13,8)
+	trainer SUPER_NERD, 2, EVENT_BEAT_MT_MOON_EXIT_SUPER_NERD, .SuperNerdBothMineText, .SuperNerdShareText, 0, .SuperNerdAfterScript
 
-.SuperNerdScript:
+.SuperNerdAfterScript:
+	endifjustbattled
 	faceplayer
-	checkevent EVENT_BEAT_MT_MOON_EXIT_SUPER_NERD
-	iffalsefwd .SuperNerdBattle
 	checkevent EVENT_GOT_DOME_FOSSIL
 	iftrue_jumptext .SuperNerdLabText
 	checkevent EVENT_GOT_HELIX_FOSSIL
 	iftrue_jumptext .SuperNerdLabText
 	jumptext .SuperNerdEachTakeOneText
-
-.SuperNerdBattle:
-	turnobject MTMOONB2F_SUPER_NERD, RIGHT
-	showtext .SuperNerdBothMineText
-	winlosstext .SuperNerdShareText, 0
-	loadtrainer SUPER_NERD, 2
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_MT_MOON_EXIT_SUPER_NERD
-	end
 
 .DomeFossilScript:
 	fossil_choice DOME_FOSSIL, .DomeFossilText, EVENT_GOT_DOME_FOSSIL, .NerdTakesHelix, MTMOONB2F_HELIX_FOSSIL

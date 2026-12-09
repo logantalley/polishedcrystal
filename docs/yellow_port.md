@@ -209,10 +209,16 @@ CI, so runtime checks are manual.
    the reusable `jessie_james` macro (coord events until its done scene, GRUNTM 44,
    PC's Jessie & James music) battles you, then Mr. Fuji thanks you, sets the
    rescue events and warps you home, where he gives the Poké Flute.
-   M4n Mt. Moon B2F (hand-edited): the Super Nerd stops you at (13,8) and
-   battles; each fossil is a yes/no gift, after which he walks to and takes the
-   other. Jessie & James stop you at (3,5) (`jessie_james` walks left; GRUNTM
-   42). Not ported: Yellow's no-wild-battles zone around the fossils (M6).
+   M4n Mt. Moon B2F (hand-edited): the Super Nerd is a sight-1 trainer (standing
+   in for Yellow's coord stop at (13,8)); each fossil is a yes/no gift, after
+   which he walks to and takes the other. Jessie & James stop you at (3,5)
+   (`jessie_james` walks left; GRUNTM 42); `hide_jessie_james` re-hides them
+   after a loss, as Yellow does. Not ported: the no-wild-battles zone around the
+   fossils (M6) and Pikachu's step aside there (M5). "Stop right there!" follows
+   the player's step up rather than preceding it.
+   M4o Rocket Hideout B4F (hand-edited): Jessie & James stop you at (24/25,14)
+   (GRUNTM 43, re-hidden after a loss); the Rocket drops the Lift Key when
+   beaten; Giovanni battles, leaves, and reveals the Silph Scope.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
