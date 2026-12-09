@@ -5,7 +5,6 @@ ENDM
 
 SpecialsPointers::
 	add_special WarpToSpawnPoint
-	add_special ContestReturnMons ; Script_AbortBugContest
 
 ; Communications
 	add_special Special_SetBitsForLinkTradeRequest

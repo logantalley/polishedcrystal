@@ -1,9 +1,3 @@
-ContestReturnMons:
-; Restore the party count from backup.
-	ld a, [wBugContestBackupPartyCount]
-	ld [wPartyCount], a
-	ret
-
 BugCatchingContestBattleScript::
 	loadvar VAR_BATTLETYPE, BATTLETYPE_CONTEST
 	randomwildmon
@@ -33,9 +27,7 @@ BugCatchingContestReturnToGateScript:
 Script_AbortBugContest:
 	checkflag ENGINE_BUG_CONTEST_TIMER
 	iffalsefwd .finish
-	clearflag ENGINE_BUG_CONTEST_TIMER
-	setflag ENGINE_DAILY_BUG_CONTEST
-	special ContestReturnMons
+	clearflag ENGINE_BUG_CONTEST_TIMER ; no contest in Kanto, so no party was set aside
 .finish
 	end
 
