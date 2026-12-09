@@ -9,9 +9,13 @@ INCLUDE "data/maps/yellow_warps/RedsHouse2F.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  1, BGEVENT_UP, .PCScript ; OpenRedsPC
+	bg_event  0,  1, BGEVENT_READ, .RedsPCScript ; OpenRedsPC
 
 	def_object_events
 
-.PCScript:
-	jumpstd pcscript
+.RedsPCScript:
+	opentext
+	special Special_PlayersHousePC
+	iffalse_endtext
+	warp NONE, 0, 0
+	end

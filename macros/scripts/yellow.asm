@@ -35,8 +35,8 @@ MACRO gym_statue
 ;\1 class, \2 id, \3 beaten event
 	gettrainername \1, \2, STRING_BUFFER_4
 	checkevent \3
-	iffalsefwd .unbeaten\@
-	jumpstd gymstatue2
-.unbeaten\@
+	iftruefwd .beaten\@
 	jumpstd gymstatue1
+.beaten\@
+	jumpstd gymstatue2
 ENDM

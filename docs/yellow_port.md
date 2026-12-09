@@ -153,17 +153,18 @@ CI, so runtime checks are manual.
    (her TM11 text renamed), Erika Giga Drain, Sabrina Calm Mind, Giovanni Stone
    Edge: none is a Yellow TM, and only Misty's gets an explanation. Brock's
    "Wait! Take this" and TM tutorial are gone; badge texts still promise
-   Gen 1 stat boosts PC lacks. Later in M4: gym statues, Cinnabar's quiz doors
+   Gen 1 stat boosts PC lacks. Later in M4: Cinnabar's quiz doors
    and trainers, Surge's trash cans, Viridian's spinners and item.
    M4f hidden events: `import_hidden.py` turns Yellow's hidden events into bg
    events: items (generated `EVENT_<MAP>_HIDDEN_<ITEM>` flags), gym statues
    (`gym_statue` macro), Pokémon Center and Red's PCs (face up), magazines,
-   trash and bookcases (PC std scripts; other shelves use bookshelf collision).
+   trash and bookcases (PC std scripts, PC's wording; other shelves use bookshelf
+   collision). Red's PC is item storage only.
    Hand-edited maps got theirs by hand (Oak's posters/e-mail, Blue's shelves,
    Viridian's Potion). Skipped with a warning, later in M4: bench guys, bike
    shop, fossils, fan club pictures, Dojo/Indigo texts, binoculars, Bill's PC,
    cable club, Mansion switches, Surge's cans, Cinnabar quiz, Game Corner slots
-   and coins, Red's SNES; `hidden_text_predef` texts (school, link cable help).
+   and coins, Red's SNES, Yellow's text predefs (school, link cable help).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

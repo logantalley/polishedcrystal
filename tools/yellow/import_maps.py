@@ -442,8 +442,9 @@ def write(Y, pc, maps, force):
                 objs = import_events.object_consts(Y, m.name)[:len(m.objs)]  # extras: text-only ids
                 path.write_text(events(m, pcs, txt, [hide.get((m.const, c), -1) for c in objs],
                                        import_trainers.headers(Y, m.name), wrap, text, hidden))
-            elif m.const in hidden[0]:
-                warn(f'{m.name}: hand-edited; add its hidden events by hand')
+            elif missing := [(x, y) for x, y, *_ in hidden[0].get(m.const, ())
+                             if not re.search(rf'bg_event +{x}, +{y},', path.read_text())]:
+                warn(f'{m.name}: hand-edited; add hidden events at {missing} by hand')
     for data, labs in ablk.items():  # identical maps share one copy
         (pc / f'maps/{labs[0]}.ablk').write_bytes(data)
         blocks.append(f'\nSECTION "{labs[0]}_BlockData", ROMX\n')
