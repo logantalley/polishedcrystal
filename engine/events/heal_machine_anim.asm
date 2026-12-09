@@ -186,15 +186,15 @@ HealMachineAnim:
 	pop bc
 	ret
 
-.PC_ElmsLab_OAM:
-	dsprite   4, 0,   4, 2, $78, 7
-	dsprite   4, 0,   4, 6, $78, 7
-	dsprite   4, 6,   4, 0, $79, 7
-	dsprite   4, 6,   5, 0, $79, 7 | OAM_XFLIP
-	dsprite   5, 3,   4, 0, $79, 7
-	dsprite   5, 3,   5, 0, $79, 7 | OAM_XFLIP
-	dsprite   6, 0,   4, 0, $79, 7
-	dsprite   6, 0,   5, 0, $79, 7 | OAM_XFLIP
+.PC_ElmsLab_OAM: ; on Yellow's Pokémon Center machine
+	dsprite   4, 5,   6, 2, $78, 7
+	dsprite   4, 5,   6, 6, $78, 7
+	dsprite   5, 3,   6, 0, $79, 7
+	dsprite   5, 3,   7, 0, $79, 7 | OAM_XFLIP
+	dsprite   6, 0,   6, 0, $79, 7
+	dsprite   6, 0,   7, 0, $79, 7 | OAM_XFLIP
+	dsprite   6, 5,   6, 0, $79, 7
+	dsprite   6, 5,   7, 0, $79, 7 | OAM_XFLIP
 
 .HOF_OAM:
 	dsprite   7, 4,  10, 1, $79, 7

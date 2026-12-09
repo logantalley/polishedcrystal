@@ -1,8 +1,9 @@
 """Yellow map text in PC form.
 
-texts(Y)[TEXT_ID] is ('text', body) for a plain `text_far` NPC/sign text,
-('nurse', None) for a Pokémon Center nurse, else absent (scripted: M4 by hand).
-body is a list of PC text macro lines ending in `done`.
+texts(Y, chars)[TEXT_ID] is ('text', body) for a plain `text_far` NPC/sign
+text that no script shows, ('nurse', None) for a Pokémon Center nurse, else
+absent (scripted: M4 by hand). body is PC text macro lines ending in `done`;
+chars is the set of valid PC charmap tokens.
 """
 
 import re
@@ -62,6 +63,8 @@ def texts(Y, chars):
     """TEXT_ID -> (kind, body) for every map's text pointers."""
     scripts = labels(sorted((Y / 'scripts').glob('*.asm')))
     far = labels(sorted((Y / 'text').glob('*.asm')))
+    shown = {t for p in [*(Y / 'scripts').glob('*.asm'), *(Y / 'engine').rglob('*.asm')]
+             for l in lines(p) if not l.startswith('dw_const') for t in re.findall(r'\bTEXT_\w+', l)}
     out = {}
     for body in scripts.values():
         for line in body:
@@ -69,6 +72,8 @@ def texts(Y, chars):
             if not m:
                 continue
             impl = scripts.get(m[1], [])
+            if m[2] in shown:
+                continue
             if impl == ['script_pokecenter_nurse']:
                 out[m[2]] = ('nurse', None)
             elif len(impl) == 2 and impl[1] == 'text_end' and impl[0].startswith('text_far _'):

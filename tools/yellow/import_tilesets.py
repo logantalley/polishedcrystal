@@ -71,7 +71,7 @@ def lines(path):
     """Code lines without comments, MACRO bodies or IF DEF(_DEBUG) blocks."""
     in_macro, debug = False, 0  # debug: IF depth inside a debug block
     for raw in path.read_text().splitlines():
-        line = raw.split(';', 1)[0].strip()
+        line = re.match(r'(?:[^;"]|"[^"]*")*', raw)[0].strip()  # ';' outside strings
         op = line.split(' ', 1)[0].upper()
         if debug:  # an ELSE at depth 1 is the non-debug branch
             debug = 0 if debug == 1 and op == 'ELSE' else debug + (op == 'IF') - (op == 'ENDC')
