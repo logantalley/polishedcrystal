@@ -24,7 +24,6 @@ FinalText_TeamRocket:
 	assert ARCHER + 1 == ARIANA
 	dw Ariana1FinalPkmnText
 	dw Ariana2FinalPkmnText
-	dw Giovanni2FinalPkmnText
 
 FinalText_SinglePhrases:
 	table_width 2

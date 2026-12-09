@@ -44,6 +44,7 @@ KantoGymLeaders:
 	db MISTY
 	db LT_SURGE
 	db ERIKA
+	db KOGA ; Yellow
 	db JANINE
 	db SABRINA
 	db BLAINE

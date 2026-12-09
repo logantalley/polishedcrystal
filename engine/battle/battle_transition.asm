@@ -644,7 +644,6 @@ StartTrainerBattle_LoadPokeBallGraphics:
 
 	ld hl, .timepals
 	call .timeofdaypal
-.got_palette
 	ldh a, [rWBK]
 	push af
 	ld a, $5 ; WRAM5 = palettes

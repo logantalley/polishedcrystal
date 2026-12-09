@@ -1876,14 +1876,6 @@ Ariana2FinalPkmnText:
 	cont "doing?!"
 	prompt
 
-Giovanni2FinalPkmnText:
-	text "Don't tell me some"
-	line "inexperienced kid"
-
-	para "can possibly be"
-	line "that strong!"
-	prompt
-
 ProfOakFinalPkmnText:
 	text "Hm! Excellent!"
 	line "But we aren't"

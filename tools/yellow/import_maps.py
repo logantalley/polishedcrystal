@@ -390,7 +390,7 @@ def write(Y, pc, maps, force):
     chars = set(re.findall(r'^\s*charmap "(.*)",', (pc / 'constants/charmap.asm').read_text(), re.M))
     txt = import_text.texts(Y, chars)
     wrap = import_text.wrapped(Y, chars)
-    import_trainers.write(Y, pc, HEADER)
+    import_trainers.write(Y, pc, HEADER.replace('import_maps', 'import_trainers'))
     hide = {k: e for k, (e, _) in import_events.toggles(Y).items()}
     import_events.write(Y, pc, HEADER)
     marks = pc_consts(pc / 'constants/landmark_constants.asm', '')

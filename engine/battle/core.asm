@@ -8934,7 +8934,6 @@ CustomTrainerActions:
 	ld [wTrainerClass], a
 	ret
 
-
 LoadWeatherIconSprite:
 	ld a, [wBattleWeather]
 	and a ; WEATHER_NONE?

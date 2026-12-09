@@ -5993,7 +5993,7 @@ BattleAnim_UserObj_2Row:
 	anim_wait 4
 	anim_ret
 
-BattleAnim_Sharpen: ; used in BoostGiovannisArmoredMewtwo
+BattleAnim_Sharpen:
 	anim_1gfx ANIM_GFX_SHAPES
 	anim_obp0 $e4
 	anim_call BattleAnim_TargetObj_1Row
