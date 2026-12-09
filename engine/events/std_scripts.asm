@@ -1,5 +1,6 @@
 StdScripts::
-; all scripts must be defined in this bank
+; entries correspond to std constants; all scripts must be in this bank
+	table_width 2
 	dw PokeCenterNurseScript
 	dw DifficultBookshelfScript
 	dw PictureBookshelfScript
@@ -33,6 +34,7 @@ StdScripts::
 	dw SinkScript
 	dw StoveScript
 	dw VendingMachineScript
+	assert_table_length NUM_STDSCRIPTS
 
 PokeCenterNurseScript:
 	opentext

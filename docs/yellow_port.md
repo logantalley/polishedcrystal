@@ -64,15 +64,19 @@ CI, so runtime checks are manual.
    radio tables are pruned to surviving maps (M6 replaces wild data). SRAM
    padding pins the checksum offsets; old PC saves are not compatible.
    M3b removed PC tilesets (only `TILESET_YELLOW_*` remain), map-group
-   roofs, Johto/Orange/swarm wild tables (one shared empty table for the dex
-   region tabs), Battle Tower/Factory, Hidden Grotto, roamer, Unown, Magnet
-   Train, phone-rematch and other Johto specials/std scripts, plus the code
-   and text only they reached (~625 KB free). Still in, inert: the
-   flag-gated Bug Contest engine (start-menu contest mode), the phone (Mom,
-   Bill, Elm, Lyra, Buena), radio, Pokégear Johto/Orange maps and dex region
-   tabs (M7: Yellow's Town Map), overcast stubs, roamer RAM, Johto landmarks,
-   flags/events/scene vars (M4 redefines events), `KantoPostGymEventsScript`
-   removed with the phone.
+   roofs and the ROM0 roof-skip loader, palette swaps (M7 redoes palettes),
+   Johto/Orange/swarm wild tables (one shared empty table keeps the dex
+   region tabs working), the Johto phone (callers, gossip, hangups, texts),
+   Battle Tower/Factory entry points, Hidden Grotto, roamer, Unown, Magnet
+   Train, Odd Egg and other Johto specials/std scripts (~635 KB free). Dead
+   code was found with a label-reference pass checked by the build; it only
+   cuts a block that follows an unconditional code exit, since data may be
+   indexed by offset. Kept, inert: the flag-gated Bug Contest engine (a stray
+   timer aborts the contest), Battle Tower battle/RAM code reached from the
+   battle engine, phone (Mom, Bill, Elm, Lyra, Buena), radio, Pokégear
+   Johto/Orange maps and dex region tabs (M7: Yellow's Town Map), overcast
+   stubs, roamer RAM, Johto landmarks, flags/events/scene vars (M4), fossil
+   revival scripts (M4: Cinnabar Lab), forest roof-palette rule (M7).
    NNL fixes: Gen 1 HM badges and obedience caps, whiteout to Yellow Centers
    (+ Indigo lobby), fly map always has Pallet; Route 4/10 are whiteout
    spawns, not fly points. Until M6 there are no wild encounters at all

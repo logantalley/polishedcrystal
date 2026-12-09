@@ -415,13 +415,6 @@ GetCyclingRoadMusic:
 	ret z
 	jr GetPlayerStateMusic
 
-GetBugCatchingContestMusic:
-	ld e, MUSIC_BUG_CATCHING_CONTEST_RANKING
-	ld a, [wStatusFlags2]
-	bit 2, a ; ENGINE_BUG_CONTEST_TIMER
-	ret nz
-	; fallthrough
-
 GetPlayerStateMusic:
 	ld a, [wPlayerState]
 	cp PLAYER_SURF_PIKA

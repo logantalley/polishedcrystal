@@ -485,10 +485,6 @@ GetOpponentAbility::
 	farjp _GetOpponentAbility
 
 ; These return z if they can be copied/traced/etc.
-AbilityCanBeCopied:
-	push bc
-	ld c, ABILFLAG_NO_COPY
-	jr CheckAbilityFlag
 AbilityCanBeTraced:
 	push bc
 	ld c, ABILFLAG_NO_TRACE
@@ -508,16 +504,6 @@ CheckAbilityFlag:
 	ld a, b
 	pop bc
 	ret
-AbilityCanBeIgnored:
-	push bc
-	ld b, a
-	call GetAbilityFlags
-	and ABILFLAG_IGNORABLE
-	xor ABILFLAG_IGNORABLE
-	ld a, b
-	pop bc
-	ret
-
 GetTrueUserIgnorableAbility::
 ; Returns an user's ability unless Mold Breaker
 ; will suppress it. Preserves bc/de/hl. Note that

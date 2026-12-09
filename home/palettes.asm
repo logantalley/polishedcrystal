@@ -258,18 +258,3 @@ Special_ReloadSpritesNoPalettes::
 	ld a, 1
 	ldh [hCGBPalUpdate], a
 	jmp DelayFrame
-
-SetBlackObjectPals::
-	ldh a, [rWBK]
-	push af
-	ld a, BANK(wOBPals2)
-	ldh [rWBK], a
-	ld hl, wOBPals2
-	ld bc, 8 palettes
-	xor a
-	rst ByteFill
-	pop af
-	ldh [rWBK], a
-	ld a, 1
-	ldh [hCGBPalUpdate], a
-	jmp DelayFrame

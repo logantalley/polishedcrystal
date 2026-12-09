@@ -55,24 +55,6 @@ PrintLetterDelay::
 .done
 	jmp PopBCDEHL
 
-CopyDataUntil::
-; Copy [hl .. bc) to de.
-
-; In other words, the source data is
-; from hl up to but not including bc,
-; and the destination is de.
-
-	ld a, [hli]
-	ld [de], a
-	inc de
-	ld a, h
-	cp b
-	jr nz, CopyDataUntil
-	ld a, l
-	cp c
-	jr nz, CopyDataUntil
-	ret
-
 PrintNumFromReg::
 	homecall _PrintNumFromReg
 	ret

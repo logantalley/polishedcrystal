@@ -994,21 +994,12 @@ _LoadTilesetGFX2:
 	jr _DoLoadTilesetGFX
 
 _LoadTilesetGFX0:
-	ldh a, [rWBK]
-	push af
 	xor a
 	ldh [rVBK], a
-	inc a
-	ldh [rWBK], a
-
-	ld c, $7f ; no roof tiles: Yellow tilesets skip them
 	ld hl, wTilesetGFX0Address
 	ld a, [wTilesetGFX0Bank]
 	ld de, vTiles2
-	call _DoLoadTilesetGFX0
-	pop af
-	ldh [rWBK], a
-	ret
+	jr _DoLoadTilesetGFX
 
 _LoadTilesetGFX1:
 	ld a, 1
@@ -1020,7 +1011,6 @@ _LoadTilesetGFX1:
 
 _DoLoadTilesetGFX:
 	ld c, $7f
-_DoLoadTilesetGFX0:
 	ld b, a
 	ld a, [hli]
 	ld h, [hl]
@@ -1033,26 +1023,7 @@ _DoLoadTilesetGFX0:
 	inc a
 	ret z
 
-	inc c
-	jr z, .special_load
-	dec c
 	jmp DecompressRequest2bpp
-
-.special_load
-	; Skip roof tiles when writing to VRAM
-	ld c, $7f
-	push de
-	push bc
-	call FarDecompressWRA6InB
-	pop bc
-	pop hl
-	ld de, wDecompressScratch
-	ld c, $a ; write tiles $00-09
-	call Request2bppInWRA6
-	ld de, wDecompressScratch tile $13
-	ld hl, vTiles2 tile $13
-	ld c, $6c ; write tiles $13-$7e
-	jmp Request2bppInWRA6
 
 LoadTilesetGFX::
 	xor a
@@ -1177,9 +1148,6 @@ SaveScreen_LoadConnection::
 	jr nz, .row
 	ret
 
-GenericFinishBridge::
-	ld a, 1
-	ld [wOverworldDelaySkip], a
 GetMovementPermissions::
 	xor a
 	ld [wTilePermissions], a

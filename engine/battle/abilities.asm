@@ -2176,8 +2176,6 @@ BeginAbility:
 	ld [wInAbility], a
 	ret
 
-BeginOpponentAbility:
-	call StackCallOpponentTurn
 BeginUserAbility:
 ; Sets user's ability as pending.
 	call BeginAbility ; possibly redundant, if already performed
@@ -2250,8 +2248,6 @@ ShowUserAbility::
 .done
 	jmp PopBCDEHL
 
-ShowPendingOpponentAbility:
-	call StackCallOpponentTurn
 ShowPendingUserAbility:
 ; Displays an ability slideout if pending. Returns z if nothing was shown.
 ; To set an ability as pending, run Begin(User/Opponent)Ability

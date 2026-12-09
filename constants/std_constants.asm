@@ -32,3 +32,4 @@
 	const sink
 	const stove
 	const vendingmachine
+DEF NUM_STDSCRIPTS EQU const_value

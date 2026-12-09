@@ -300,20 +300,6 @@ INCLUDE "data/pokemon/base_stats.asm"
 
 SECTION "Crystal Phone Text", ROMX
 
-INCLUDE "data/phone/text/irwin_caller.asm"
-INCLUDE "data/phone/text/arnie_caller.asm"
-INCLUDE "data/phone/text/alan_caller.asm"
-INCLUDE "data/phone/text/dana_caller.asm"
-INCLUDE "data/phone/text/chad_caller.asm"
-INCLUDE "data/phone/text/derek_caller.asm"
-INCLUDE "data/phone/text/tully_caller.asm"
-INCLUDE "data/phone/text/brent_caller.asm"
-INCLUDE "data/phone/text/tiffany_caller.asm"
-INCLUDE "data/phone/text/vance_caller.asm"
-INCLUDE "data/phone/text/wilton_caller.asm"
-INCLUDE "data/phone/text/kenji_caller.asm"
-INCLUDE "data/phone/text/parry_caller.asm"
-INCLUDE "data/phone/text/erin_caller.asm"
 INCLUDE "data/phone/text/lyra.asm"
 
 
@@ -368,16 +354,6 @@ INCLUDE "engine/games/slot_machine.asm"
 
 SECTION "Phone Scripts", ROMX
 
-INCLUDE "engine/phone/scripts/generic_caller.asm"
-INCLUDE "engine/phone/scripts/jack_gossip.asm"
-INCLUDE "engine/phone/scripts/liz_gossip.asm"
-INCLUDE "engine/phone/scripts/chad_gossip.asm"
-INCLUDE "engine/phone/scripts/brent_gossip.asm"
-INCLUDE "engine/phone/scripts/irwin_gossip.asm"
-INCLUDE "engine/phone/scripts/hangups.asm"
-INCLUDE "engine/phone/scripts/reminders.asm"
-INCLUDE "engine/phone/scripts/hangups_2.asm"
-INCLUDE "engine/phone/scripts/reminders_2.asm"
 INCLUDE "engine/phone/scripts/bike_shop.asm"
 INCLUDE "engine/phone/buena_phone_scripts.asm"
 INCLUDE "engine/events/trainer_scripts.asm"
@@ -516,20 +492,6 @@ INCLUDE "data/text/std_text.asm"
 SECTION "Crystal Phone Text 2", ROMX
 
 INCLUDE "data/phone/text/bike_shop.asm"
-INCLUDE "data/phone/text/jack_caller.asm"
-INCLUDE "data/phone/text/beverly_caller.asm"
-INCLUDE "data/phone/text/huey_caller.asm"
-INCLUDE "data/phone/text/gaven_caller.asm"
-INCLUDE "data/phone/text/beth_caller.asm"
-INCLUDE "data/phone/text/jose_caller.asm"
-INCLUDE "data/phone/text/reena_caller.asm"
-INCLUDE "data/phone/text/joey_caller.asm"
-INCLUDE "data/phone/text/wade_caller.asm"
-INCLUDE "data/phone/text/ralph_caller.asm"
-INCLUDE "data/phone/text/liz_caller.asm"
-INCLUDE "data/phone/text/anthony_caller.asm"
-INCLUDE "data/phone/text/todd_caller.asm"
-INCLUDE "data/phone/text/gina_caller.asm"
 
 
 SECTION "Phone Text 3", ROMX

@@ -144,14 +144,6 @@ ShowSpecialItemIcon::
 	farcall LoadSpecialItemIconPalette
 	jr PrintOverworldItemIcon
 
-ShowParkBallIcon::
-	ld hl, ParkBallIcon
-	lb bc, BANK(ParkBallIcon), 9
-	call DecompressItemIconForOverworld
-	ld hl, ParkBallIconPalette
-	farcall LoadIconPaletteFromHL
-	jr PrintOverworldItemIcon
-
 ShowItemIcon::
 	ld a, [wCurItem]
 	call LoadItemIconForOverworld
