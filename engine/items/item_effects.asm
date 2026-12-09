@@ -94,6 +94,18 @@ PokeBallEffect:
 	cp BATTLETYPE_GHOST
 	jmp z, Ball_MonCantBeCaughtMessage
 
+	; Yellow: Cubone's mother, even revealed, can't be caught
+	ld a, [wMapGroup]
+	cp GROUP_POKEMON_TOWER_6F
+	jr nz, .not_cubones_mother
+	ld a, [wMapNumber]
+	cp MAP_POKEMON_TOWER_6F
+	jr nz, .not_cubones_mother
+	ld a, [wEnemyMonSpecies]
+	cp MAROWAK
+	jmp z, Ball_MonCantBeCaughtMessage
+.not_cubones_mother
+
 	; Everything below this are regular wild battles
 
 	ld a, [wEnemySubStatus3] ; BATTLE_VARS_SUBSTATUS3_OPP

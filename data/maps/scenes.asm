@@ -28,4 +28,6 @@ MapScenes::
 	scene_var VIRIDIAN_CITY,                     wViridianCitySceneID
 	scene_var ROUTE_22,                          wRoute22SceneID
 	scene_var FIGHTING_DOJO,                     wFightingDojoSceneID
+	scene_var POKEMON_TOWER_6F,                  wPokemonTower6FSceneID
+	scene_var POKEMON_TOWER_7F,                  wPokemonTower7FSceneID
 	db -1

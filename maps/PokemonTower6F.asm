@@ -1,12 +1,14 @@
 PokemonTower6F_MapScriptHeader:
 	def_scene_scripts
+	scene_script DoNothingScript, SCENE_POKEMONTOWER6F_MAROWAK
+	scene_script DoNothingScript, SCENE_POKEMONTOWER6F_NOOP
 
 	def_callbacks
 
 INCLUDE "data/maps/yellow_warps/PokemonTower6F.asm"
 
 	def_coord_events
-	coord_event 10, 16, SCENE_ALWAYS, .MarowakScript
+	coord_event 10, 16, SCENE_POKEMONTOWER6F_MAROWAK, .MarowakScript
 
 	def_bg_events
 
@@ -17,16 +19,9 @@ INCLUDE "data/maps/yellow_warps/PokemonTower6F.asm"
 	itemball_event 6, 8, RARE_CANDY, 1, EVENT_HIDE_POKEMON_TOWER_6F_ITEM_1 ; TEXT_POKEMONTOWER6F_RARE_CANDY
 	itemball_event 14, 14, X_ACCURACY, 1, EVENT_HIDE_POKEMON_TOWER_6F_ITEM_2 ; TEXT_POKEMONTOWER6F_X_ACCURACY
 
-.MarowakScript: ; Cubone's mother: an unidentified ghost without the Silph Scope
-	checkevent EVENT_BEAT_GHOST_MAROWAK
-	iffalsefwd .Marowak
-	end
-.Marowak:
+.MarowakScript: ; Cubone's mother: a ghost the Silph Scope reveals (and can't be caught)
 	showtext .BeGoneText
-	checkkeyitem SILPH_SCOPE
-	iftruefwd .Scope
 	loadvar VAR_BATTLETYPE, BATTLETYPE_GHOST
-.Scope:
 	loadwildmon MAROWAK, 30
 	startbattle
 	reloadmapafterbattle
@@ -36,6 +31,7 @@ INCLUDE "data/maps/yellow_warps/PokemonTower6F.asm"
 	end
 .Calmed:
 	setevent EVENT_BEAT_GHOST_MAROWAK
+	setscene SCENE_POKEMONTOWER6F_NOOP
 	opentext
 	writetext .GhostWasCubonesMotherText
 	cry MAROWAK
@@ -53,7 +49,7 @@ INCLUDE "data/maps/yellow_warps/PokemonTower6F.asm"
 	text "The GHOST was the"
 	line "restless soul of"
 	cont "CUBONE's mother!"
-	prompt
+	done
 
 .SoulWasCalmedText:
 	text "The mother's soul"

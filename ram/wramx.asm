@@ -1213,6 +1213,8 @@ wViridianMartSceneID:: db
 wViridianCitySceneID:: db
 wRoute22SceneID:: db
 wFightingDojoSceneID:: db
+wPokemonTower6FSceneID:: db
+wPokemonTower7FSceneID:: db
 	ds 90 - (@ - wMapSceneVars)
 
 ; fight counts

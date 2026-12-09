@@ -204,9 +204,9 @@ CI, so runtime checks are manual.
    events are set only once given, so a full Bag can retry (Yellow's Route 1
    Potion is lost).
    M4m Pokémon Tower (hand-edited 6F/7F): on 6F, Cubone's mother blocks (10,16)
-   as an unidentified ghost (PC's BATTLETYPE_GHOST) until the Silph Scope lets you
-   beat her; fleeing steps you back. Unlike Yellow she can be caught. On 7F the
-   reusable `jessie_james` macro (SCENE_ALWAYS coord events, GRUNTM party 44,
+   as an unidentified ghost (PC's BATTLETYPE_GHOST; the Silph Scope reveals her)
+   until beaten; fleeing steps you back, and balls fail on her as in Yellow. On 7F
+   the reusable `jessie_james` macro (coord events in scene 0, GRUNTM party 44,
    PC's Jessie & James music) battles you, then Mr. Fuji thanks you, sets the
    rescue events and warps you home, where he gives the Poké Flute.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).

@@ -1,13 +1,15 @@
 PokemonTower7F_MapScriptHeader:
 	def_scene_scripts
+	scene_script DoNothingScript, SCENE_POKEMONTOWER7F_JESSIE_JAMES
+	scene_script DoNothingScript, SCENE_POKEMONTOWER7F_NOOP
 
 	def_callbacks
 
 INCLUDE "data/maps/yellow_warps/PokemonTower7F.asm"
 
 	def_coord_events
-	coord_event 10, 12, SCENE_ALWAYS, .JessieJamesLeftScript
-	coord_event 11, 12, SCENE_ALWAYS, .JessieJamesRightScript
+	coord_event 10, 12, SCENE_POKEMONTOWER7F_JESSIE_JAMES, .JessieJamesLeftScript
+	coord_event 11, 12, SCENE_POKEMONTOWER7F_JESSIE_JAMES, .JessieJamesRightScript
 
 	def_bg_events
 
@@ -27,6 +29,7 @@ INCLUDE "data/maps/yellow_warps/PokemonTower7F.asm"
 	jessie_james POKEMONTOWER7F_JESSIE, POKEMONTOWER7F_JAMES, EVENT_BEAT_POKEMONTOWER_7_JESSIE_JAMES, 44, 4, 3, RIGHT, DOWN, .JessieJames
 
 .MrFujiScript:
+	faceplayer
 	showtext .MrFujiRescueText
 	setevent EVENT_RESCUED_MR_FUJI
 	setevent EVENT_RESCUED_MR_FUJI_2
@@ -34,7 +37,7 @@ INCLUDE "data/maps/yellow_warps/PokemonTower7F.asm"
 	setevent EVENT_HIDE_SAFFRON_CITY_E
 	clearevent EVENT_HIDE_SAFFRON_CITY_F
 	setevent EVENT_HIDE_POKEMON_TOWER_7F_MR_FUJI
-	warpfacing UP, MR_FUJIS_HOUSE, 2, 7
+	warpfacing UP, MR_FUJIS_HOUSE, 3, 7
 	end
 
 .JessieJamesText1:
