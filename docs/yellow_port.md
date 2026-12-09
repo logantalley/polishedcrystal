@@ -112,9 +112,21 @@ CI, so runtime checks are manual.
    rival snatches the Eevee ball; Oak gives Pikachu (no Light Ball, PC's
    nickname prompt); rival battle `RIVAL0, 1` (Eevee L5, can lose; Blue's pic,
    Gen 1 trainer DVs; a loss sets `EVENT_LOST_TO_RIVAL_IN_OAKS_LAB` for M6's
-   rival starter). Not yet: Pikachu leaving its ball (M5), Oak's Parcel,
-   Pokédex and Poké Balls (part 2). Scene vars: `wMapSceneVars` keeps PC's
-   used ones, then Yellow's (`w<Map>SceneID`), padded to the old size.
+   rival starter). Not yet: Pikachu leaving its ball (M5). Scene vars:
+   `wMapSceneVars` keeps PC's used ones, then Yellow's (`w<Map>SceneID`),
+   padded to the old size.
+   M4b part 2: Viridian Mart gives Oak's Parcel (PC's Mystery Egg key item,
+   renamed; M7 icon) and sells Yellow's stock; delivering it plays the
+   rival/Pokédex scene. Oak rates the dex (PC's `ProfOaksPCBoot`, PC
+   thresholds) once 2 are owned or the balls were given. Route 22: first rival
+   battle (`RIVAL0, 2`), then Oak gives 5 Poké Balls. Viridian City: the
+   grumpy old man, the catch demo on PC's catch tutorial (`Old Man`, Lyra's
+   backpic until M7; the first demo's ball always fails, via catch rate 0 in
+   `GetPokeBallWobble`), the re-demo, the gym lock (7 badges). M6: the
+   fisher's TM42, the 2nd Route 22 battle, the rival's evolved Eevee (lost
+   lab → Vaporeon, else beat Route 22 #1 → Jolteon, else Flareon).
+   The importer also reads text behind trivial `farcall` print routines and
+   maps Mart/Pokémon Center signs to PC's `martsign`/`pokecentersign`.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

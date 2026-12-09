@@ -45,14 +45,14 @@ CatchTutorial::
 	jr nz, .CopyDudeData
 	ret
 
-.Dude:
-	db "Lyra@"
+.Dude: ; M7: Yellow's old man backpic (still Lyra's)
+	db "Old Man@"
 .DudeItems:
-	db 2, REPEL, 1, GOLD_LEAF, 1, -1
+	db 0, -1
 .DudeMedicine:
-	db 3, POTION, 2, ANTIDOTE, 1, FRESH_WATER, 1, -1
+	db 0, -1
 .DudeBalls:
-	db 2, POKE_BALL, 10, PREMIER_BALL, 1, -1
+	db 1, POKE_BALL, 50, -1
 
 .AutoInput:
 	db NO_INPUT, $ff ; end

@@ -4,6 +4,9 @@ GetPokeBallWobble:
 	call StackCallInWRAMBankA
 .Function:
 ; Wobble up to 3 times.
+	ld a, [wFinalCatchRate]
+	and a
+	jr z, .scripted_fail
 	; Check for critical capture flag
 	ld a, [wThrownBallWobbleCount]
 	and $10
@@ -54,6 +57,19 @@ GetPokeBallWobble:
 	ret c
 
 	inc c ; captured
+	ret
+
+.scripted_fail:
+; Rate 0 (never otherwise; minimum is 1): shake 3 times, then escape.
+	ld a, [wThrownBallWobbleCount]
+	and $f ; drop the critical flag
+	ld [wThrownBallWobbleCount], a
+	cp 3
+	ld c, 2 ; escaped
+	ret nc
+	inc a
+	ld [wThrownBallWobbleCount], a
+	ld c, 0 ; shake
 	ret
 
 .WobbleProbabilities:

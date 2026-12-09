@@ -4,6 +4,7 @@ ViridianMart_MapScriptHeader:
 	scene_script DoNothingScript, SCENE_VIRIDIANMART_NOOP
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, ViridianMartOldManCallback
 
 INCLUDE "data/maps/yellow_warps/ViridianMart.asm"
 
@@ -37,12 +38,19 @@ ViridianMartParcelScene:
 	setscene SCENE_VIRIDIANMART_NOOP
 	end
 
+; The catch-demo old man "buys balls" here, then wanders Viridian.
+ViridianMartOldManCallback:
+	checkevent EVENT_COMPLETED_CATCH_TRAINING
+	iffalsefwd .done
+	clearevent EVENT_HIDE_OLD_MAN_1
+.done
+	endcallback
+
 ViridianMartClerkScript:
 	checkevent EVENT_OAK_GOT_PARCEL
 	iffalse_jumptextfaceplayer ViridianMartClerkSayHiToOakText
 	faceplayer
-	pokemart MARTTYPE_STANDARD, MART_VIRIDIAN ; M6: Yellow's stock
-	end
+	pokemart MARTTYPE_STANDARD, MART_VIRIDIAN
 
 ViridianMartPlayerToCounterMovement:
 	step_up

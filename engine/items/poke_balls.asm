@@ -8,8 +8,14 @@ GetModifiedCaptureRate:
 	; Check if capture is guranteed
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
-	ld a, 255
-	ret z
+	jr nz, .not_tutorial
+	; the old man's first demo fails (rate 0: see GetPokeBallWobble)
+	eventflagcheck EVENT_INITIAL_CATCH_TRAINING
+	ld a, 0
+	ret nz
+	dec a ; 255
+	ret
+.not_tutorial
 	ld a, [wCurItem]
 	cp MASTER_BALL
 	ld a, 255

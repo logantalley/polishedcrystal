@@ -146,10 +146,12 @@ OaksLabRivalScript:
 	iffalse_jumptextfaceplayer OaksLabRivalIllGetABetterPokemonText
 	jumptextfaceplayer OaksLabRivalMyPokemonLooksStrongerText
 
-; Gen 1 also rates the dex once two Pokémon are owned.
 OaksLabOakScript:
 	faceplayer
 	checkevent EVENT_PALLET_AFTER_GETTING_POKEBALLS
+	iftruefwd .Rate
+	setval16 2
+	special CountCaught
 	iftruefwd .Rate
 	checkitem POKE_BALL
 	iftrue_jumptext OaksLabOakComeSeeMeSometimesText
@@ -221,6 +223,7 @@ OaksLabOakScript:
 	setevent EVENT_OAK_GOT_PARCEL
 	setevent EVENT_HIDE_LYING_OLD_MAN
 	clearevent EVENT_HIDE_OLD_MAN_2
+	setmapscene VIRIDIAN_CITY, SCENE_VIRIDIANCITY_CATCH_DEMO
 	playmusic MUSIC_RIVAL_AFTER
 	applymovement OAKSLAB_RIVAL, OaksLabRivalLeavesMovement
 	disappear OAKSLAB_RIVAL

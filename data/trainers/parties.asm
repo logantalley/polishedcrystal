@@ -1511,11 +1511,16 @@ end_trainer
 
 
 SECTION "Rival0Group", ROMX
-Rival0Group: ; Yellow's rival: Oak's Lab (M6 imports the rest)
+Rival0Group: ; Yellow's rival: Oak's Lab, Route 22 (M6 imports the rest)
 
 	def_trainer_class RIVAL0
 	def_trainer 1, "<RIVAL>"
 	tr_mon 5, EEVEE
+	end_trainer
+
+	def_trainer 2, "<RIVAL>"
+	tr_mon 9, SPEAROW
+	tr_mon 8, EEVEE
 	end_trainer
 
 SECTION "Rival1Group", ROMX

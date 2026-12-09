@@ -1210,6 +1210,7 @@ wVictoryRoad2FSceneID:: db
 wPalletTownSceneID:: db
 wOaksLabSceneID:: db
 wViridianMartSceneID:: db
+wViridianCitySceneID:: db
 	ds 90 - (@ - wMapSceneVars)
 
 ; fight counts
