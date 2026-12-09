@@ -86,6 +86,24 @@ CI, so runtime checks are manual.
    needs no badge, fly cursor starts at Pallet in PC's town order.
 4. **Story scripts**: Yellow events, text and trainers on PC's script engine
    (Pikachu starter, Oak's lab, rival, gyms, Team Rocket, Elite Four).
+   M4a (done): `import_text.py` copies Yellow's plain NPC/sign texts
+   (`text_far` + `text_end`, not shown by any script) into the maps, verbatim
+   all-caps (`#` -> `POKé`, `;` -> `:`); nurses become `pc_nurse_event`; the
+   rest point at a per-map `.Todo` (trainers, items, marts, `text_asm`,
+   cutscene lines). Maps regenerate while their first line is the EDITABLE
+   marker; delete it before hand-editing a map (`--force` overwrites anyway).
+   The heal machine's balls are placed on Yellow's machine (no emulator check).
+   M4c (done): `constants/event_flags.asm` keeps only PC flags still used,
+   then generated `yellow_event_flags.asm`: Yellow's events (by name; Yellow's
+   numbers and `const_skip`s are not kept) and `EVENT_HIDE_<toggle>` per
+   toggleable object (set = hidden; Yellow ShowObject/HideObject become
+   `clearevent`/`setevent` or `appear`/`disappear`). NUM_EVENTS is unchanged.
+   New games set only Yellow's initially-OFF toggles. `EVENT_BEAT_ELITE_FOUR`
+   aliases `EVENT_BEAT_CHAMPION_RIVAL`. For hand ports: Yellow bit math breaks
+   (`EVENT_PASSED_EARTHBADGE_CHECK + 1`, trainer-header bit asserts,
+   `INDIGO_PLATEAU_EVENTS_START/END` and other `SetEventRange`s must be
+   rewritten by name); legendaries respawn via PC's flags, not
+   `EVENT_HIDE_<mon>`; `EVENT_BEAT_LEAF` (New Game+) is never set.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
