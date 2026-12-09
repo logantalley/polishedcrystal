@@ -3,36 +3,17 @@ SafariZoneEastRestHouse_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  2,  7, SAFARI_ZONE_EAST, 5
-	warp_event  3,  7, SAFARI_ZONE_EAST, 5
+INCLUDE "data/maps/yellow_warps/SafariZoneEastRestHouse.asm"
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  4,  1, BGEVENT_READ, PokemonJournalKogaScript
-	bg_event  5,  1, BGEVENT_READ, PokemonJournalKogaScript
-	bg_event  6,  1, BGEVENT_READ, PokemonJournalKogaScript
-	bg_event  7,  1, BGEVENT_READ, PokemonJournalKogaScript
 
 	def_object_events
-	pokemon_event  3,  1, NIDORINA, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_TEAL, SafariZoneEastRestHouseNidorinaText, -1
-	pokemon_event  2,  2, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, SafariZoneEastRestHouseNidorinoText, -1
-	pokemon_event  2,  4, NIDORAN_F, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_TEAL, SafariZoneEastRestHouseNidoranFText, -1
-	pokemon_event  5,  5, NIDORAN_M, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, SafariZoneEastRestHouseNidoranMText, -1
+	object_event 1, 3, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_SAFARIZONEEASTRESTHOUSE_SCIENTIST
+	object_event 4, 2, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_SAFARIZONEEASTRESTHOUSE_ROCKER
+	object_event 5, 2, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_SAFARIZONEEASTRESTHOUSE_SILPH_WORKER_M
 
-SafariZoneEastRestHouseNidorinaText:
-	text "Nidorina: Gyaan!"
-	done
-
-SafariZoneEastRestHouseNidorinoText:
-	text "Nidorino: Gyuun!"
-	done
-
-SafariZoneEastRestHouseNidoranFText:
-	text "Nidoran: Kyaoo!"
-	done
-
-SafariZoneEastRestHouseNidoranMText:
-	text "Nidorino: Gauu!"
+.Text:
+	text "TODO"
 	done

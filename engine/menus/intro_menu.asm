@@ -378,12 +378,7 @@ Continue:
 	res STATUSFLAGS3_RELOCATED_RETURN_WARP_F, [hl]
 	ld a, [wSpawnAfterChampion]
 	cp SPAWN_LANCE
-	jr z, .SpawnAfterE4
-	ld a, b
-	and (1 << STATUSFLAGS3_RELOAD_MAP_F) | (1 << STATUSFLAGS3_RELOCATED_RETURN_WARP_F)
-	push bc
-	call nz, .NotifyPatchedSave
-	pop bc
+	jr z, SpawnAfterLeaf
 	bit STATUSFLAGS3_RELOAD_MAP_F, b
 	ld a, MAPSETUP_CONTINUE
 	jr z, .enter
@@ -401,47 +396,6 @@ Continue:
 .enter
 	ldh [hMapEntryMethod], a
 	ret
-
-.SpawnAfterE4:
-	ld a, SPAWN_NEW_BARK
-	ld [wDefaultSpawnpoint], a
-	jr PostCreditsSpawn
-
-.NotifyPatchedSave:
-	ld a, [wMapNumber]
-	cp MAP_POKECENTER_2F
-	ret nz
-	ld a, [wMapGroup]
-	cp GROUP_POKECENTER_2F
-	ret nz
-	ld hl, .GoDownstairsText
-	bit STATUSFLAGS3_RELOCATED_RETURN_WARP_F, b
-	jmp z, PrintText
-	call PrintText
-
-	; The shared upstairs uses the previous map to determine its landmark.
-	call GetCurrentLandmark
-	ld e, a
-	farcall GetLandmarkName
-	ld hl, .NewDestinationText
-	jmp PrintText
-
-.GoDownstairsText:
-	text "Your save was"
-	line "successfully"
-	cont "patched."
-
-	para "Please go straight"
-	line "downstairs."
-	prompt
-
-.NewDestinationText:
-	text "The stairs now"
-	line "lead to"
-	cont ""
-	text_ram wStringBuffer1
-	text "."
-	prompt
 
 SpawnAfterLeaf:
 	ld a, SPAWN_HOME

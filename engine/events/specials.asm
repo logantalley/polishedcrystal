@@ -462,9 +462,9 @@ RespawnRoamingRaikou:
 	assert HIGH(RAIKOU) == 0
 	ld a, PLAIN_FORM
 	ld [wRoamMon1Form], a
-	ld a, GROUP_ROUTE_42
+	ld a, GROUP_ROUTE_1
 	ld [wRoamMon1MapGroup], a
-	ld a, MAP_ROUTE_42
+	ld a, MAP_ROUTE_1
 	ld [wRoamMon1MapNumber], a
 	xor a ; generate new stats
 	ld [wRoamMon1HP], a
@@ -478,9 +478,9 @@ RespawnRoamingEntei:
 	assert HIGH(ENTEI) == 0
 	ld a, PLAIN_FORM
 	ld [wRoamMon2Form], a
-	ld a, GROUP_ROUTE_37
+	ld a, GROUP_ROUTE_2
 	ld [wRoamMon2MapGroup], a
-	ld a, MAP_ROUTE_37
+	ld a, MAP_ROUTE_2
 	ld [wRoamMon2MapNumber], a
 	xor a ; generate new stats
 	ld [wRoamMon2HP], a
@@ -494,9 +494,9 @@ RespawnRoamingSuicune:
 	assert HIGH(SUICUNE) == 0
 	ld a, PLAIN_FORM
 	ld [wRoamMon3Form], a
-	ld a, GROUP_ROUTE_38
+	ld a, GROUP_ROUTE_3
 	ld [wRoamMon3MapGroup], a
-	ld a, MAP_ROUTE_38
+	ld a, MAP_ROUTE_3
 	ld [wRoamMon3MapNumber], a
 	xor a ; generate new stats
 	ld [wRoamMon3HP], a

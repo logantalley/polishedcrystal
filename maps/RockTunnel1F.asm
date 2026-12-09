@@ -3,41 +3,22 @@ RockTunnel1F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 15,  3, ROUTE_10_NORTH, 4
-	warp_event 11, 25, ROUTE_10_SOUTH, 1
-	warp_event  5,  3, ROCK_TUNNEL_B1F, 1
-	warp_event 15,  9, ROCK_TUNNEL_B1F, 2
-	warp_event 25,  3, ROCK_TUNNEL_B1F, 3
-	warp_event 27, 13, ROCK_TUNNEL_B1F, 4
-	warp_event  4, 13, ROCK_TUNNEL_B1F, 5
-	warp_event  6, 15, ROCK_TUNNEL_2F, 2
+INCLUDE "data/maps/yellow_warps/RockTunnel1F.asm"
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 23,  4, BGEVENT_ITEM + X_ACCURACY, EVENT_ROCK_TUNNEL_1F_HIDDEN_X_ACCURACY
-	bg_event  4, 18, BGEVENT_ITEM + X_DEFEND, EVENT_ROCK_TUNNEL_1F_HIDDEN_X_DEFEND
+	bg_event 11, 29, BGEVENT_JUMPTEXT, .Text ; TEXT_ROCKTUNNEL1F_SIGN
 
 	def_object_events
-	object_event 23, 18, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerHikerSeamus, -1
-	itemball_event 21, 15, ELIXIR, 1, EVENT_ROCK_TUNNEL_1F_ELIXIR
-	itemball_event 10, 15, HP_UP, 1, EVENT_ROCK_TUNNEL_1F_HP_UP
+	object_event 7, 5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNEL1F_HIKER1, OPP_HIKER, 12
+	object_event 5, 16, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNEL1F_HIKER2, OPP_HIKER, 13
+	object_event 17, 15, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNEL1F_HIKER3, OPP_HIKER, 14
+	object_event 23, 8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNEL1F_SUPER_NERD, OPP_POKEMANIAC, 7
+	object_event 37, 21, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNEL1F_COOLTRAINER_F1, OPP_JR_TRAINER_F, 17
+	object_event 22, 24, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNEL1F_COOLTRAINER_F2, OPP_JR_TRAINER_F, 18
+	object_event 32, 24, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNEL1F_COOLTRAINER_F3, OPP_JR_TRAINER_F, 19
 
-GenericTrainerHikerSeamus:
-	generictrainer HIKER, SEAMUS, EVENT_BEAT_HIKER_SEAMUS, HikerSeamusSeenText, HikerSeamusBeatenText
-
-	text "Was Rock Tunnel"
-	line "always this much"
-	cont "of a trek?"
-	done
-
-HikerSeamusSeenText:
-	text "Almost…"
-	line "there…"
-	done
-
-HikerSeamusBeatenText:
-	text "Where do you get"
-	line "your energy?"
+.Text:
+	text "TODO"
 	done

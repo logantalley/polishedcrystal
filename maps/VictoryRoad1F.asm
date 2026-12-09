@@ -3,33 +3,21 @@ VictoryRoad1F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event 11, 21, ROUTE_23_NORTH, 1
-	warp_event  3,  3, VICTORY_ROAD_2F, 2
+INCLUDE "data/maps/yellow_warps/VictoryRoad1F.asm"
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  5, 19, BGEVENT_ITEM + FULL_HEAL, EVENT_VICTORY_ROAD_1F_HIDDEN_FULL_HEAL
 
 	def_object_events
-	object_event 12,  6, SPRITE_VETERAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerVeteranmMatt, -1
-	itemball_event 14,  2, MAX_REVIVE, 1, EVENT_VICTORY_ROAD_1F_MAX_REVIVE
-	itemball_event 17,  2, FULL_HEAL, 1, EVENT_VICTORY_ROAD_1F_FULL_HEAL
+	object_event 7, 5, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_VICTORYROAD1F_COOLTRAINER_F, OPP_COOLTRAINER_F, 5
+	object_event 3, 2, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_VICTORYROAD1F_COOLTRAINER_M, OPP_COOLTRAINER_M, 5
+	object_event 11, 0, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_VICTORYROAD1F_TM_SKY_ATTACK, TM_SKY_ATTACK
+	object_event 9, 2, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_VICTORYROAD1F_RARE_CANDY, RARE_CANDY
+	strengthboulder_event 5, 15 ; TEXT_VICTORYROAD1F_BOULDER1
+	strengthboulder_event 14, 2 ; TEXT_VICTORYROAD1F_BOULDER2
+	strengthboulder_event 2, 10 ; TEXT_VICTORYROAD1F_BOULDER3
 
-GenericTrainerVeteranmMatt:
-	generictrainer VETERANM, MATT, EVENT_BEAT_VETERANM_MATT, VeteranmMattSeenText, VeteranmMattBeatenText
-
-	text "I concede, you're"
-	line "better than me!"
-	done
-
-VeteranmMattSeenText:
-	text "I can see you're"
-	line "good! Let me see"
-	cont "exactly how good!"
-	done
-
-VeteranmMattBeatenText:
-	text "I had a chance…"
+.Text:
+	text "TODO"
 	done

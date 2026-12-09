@@ -1624,20 +1624,12 @@ TownMapBubble:
 	add hl, hl ; two bytes per flypoint
 	ld de, Flypoints
 	add hl, de
-	ld a, [hl]
-	cp POKEMON_LEAGUE
-	ld de, .PokemonLeagueFlyName ; special case to fit in 16 chars
-	jr z, .PlaceName
 	ld e, [hl]
 	farcall GetLandmarkName
 	ld de, wStringBuffer1
-.PlaceName:
 	hlcoord 2, 1
 	rst PlaceString
 	ret
-
-.PokemonLeagueFlyName:
-	rawchar "Pokémon League@"
 
 GetMapCursorCoordinates:
 	ld a, [wTownMapPlayerIconLandmark]
@@ -1690,89 +1682,13 @@ INCLUDE "data/maps/flypoints.asm"
 
 FlyMap:
 	call GetCurrentLandmark
-	cp SHAMOUTI_LANDMARK
-	jr nc, .OrangeFlyMap
-	cp KANTO_LANDMARK
-	jr nc, .KantoFlyMap
-; Note that .NoKanto should be modified in tandem with this branch
 	push af
-; Start from New Bark Town
-	ld a, FLY_NEW_BARK
-	ld [wTownMapPlayerIconLandmark], a
-; Flypoints begin at New Bark Town...
-	ld [wStartFlypoint], a
-; ..and end at Silver Cave
-	ld a, FLY_MT_SILVER
-	ld [wEndFlypoint], a
-; Fill out the map
-	call FillJohtoMap
-	call TownMapBubble
-	call TownMapPals
-	call TownMapJohtoFlips
-	call .MapHud
-	pop af
-	jmp TownMapPlayerIcon
-
-.OrangeFlyMap:
-	push af
-; Start from Shamouti Island
-	ld a, FLY_SHAMOUTI
-	ld [wTownMapPlayerIconLandmark], a
-; Flypoints begin at Shamouti Island...
-	ld [wStartFlypoint], a
-; ..and end at Navel Rock
-	ld a, FLY_NAVEL
-	ld [wEndFlypoint], a
-; Fill out the map
-	call FillOrangeMap
-	call TownMapBubble
-	call TownMapPals
-	call TownMapOrangeFlips
-	call .MapHud
-	pop af
-	jmp TownMapPlayerIcon
-
-.KantoFlyMap:
-; The event that there are no flypoints enabled in a map is not
-; accounted for. As a result, if you attempt to select a flypoint
-; when there are none enabled, the game will crash. Additionally,
-; the flypoint selection has a default starting point that
-; can be flown to even if none are enabled
-; To prevent both of these things from happening when the player
-; enters Kanto, fly access is restricted until at least one Kanto
-; flypoint has been visited
-	push af
-	ld c, SPAWN_INDIGO
-	call HasVisitedSpawn
-	and a
-	jr nz, .LoadKantoMap
-	ld c, SPAWN_POKEMON_LEAGUE
-	call HasVisitedSpawn
-	and a
-	jr z, .NoKanto
-
-.LoadKantoMap:
-; Kanto's map is only loaded if we've visited Indigo Plateau or
-; Pokémon League Gate
-
-; Flypoints begin at Pallet Town...
+; Pallet Town is always visited: the new game passes through it.
 	ld a, FLY_PALLET
-	ld [wStartFlypoint], a
-; ...and end at Pokémon League Gate
-	ld a, FLY_POKEMON_LEAGUE
-	ld [wEndFlypoint], a
-
-; If Indigo Plateau has been visited, keep it as the default.
-; Otherwise use Pokémon League Gate.
-	ld c, SPAWN_INDIGO
-	call HasVisitedSpawn
-	ld a, FLY_POKEMON_LEAGUE
-	jr z, .SetKantoDefault
-	assert FLY_POKEMON_LEAGUE - 1 == FLY_INDIGO
-	dec a
-.SetKantoDefault:
 	ld [wTownMapPlayerIconLandmark], a
-; Fill out the map
+	ld [wStartFlypoint], a
+	ld a, FLY_INDIGO
+	ld [wEndFlypoint], a
 	call FillKantoMap
 	call TownMapBubble
 	call TownMapPals
@@ -1781,22 +1697,6 @@ FlyMap:
 	pop af
 	jmp TownMapPlayerIcon
 
-.NoKanto:
-; If Indigo Plateau hasn't been visited, we use Johto's map instead
-
-; Start from New Bark Town
-	ld a, FLY_NEW_BARK
-	ld [wTownMapPlayerIconLandmark], a
-; Flypoints begin at New Bark Town...
-	ld [wStartFlypoint], a
-; ..and end at Silver Cave
-	ld a, FLY_MT_SILVER
-	ld [wEndFlypoint], a
-	call FillJohtoMap
-	pop af
-	call TownMapBubble
-	call TownMapPals
-	call TownMapJohtoFlips
 .MapHud:
 	hlbgcoord 0, 0 ; BG Map 0
 	call TownMapBGUpdate

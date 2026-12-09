@@ -3,62 +3,22 @@ RockTunnelB1F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  3,  3, ROCK_TUNNEL_1F, 3
-	warp_event 17,  9, ROCK_TUNNEL_1F, 4
-	warp_event 23,  3, ROCK_TUNNEL_1F, 5
-	warp_event 27, 19, ROCK_TUNNEL_1F, 6
-	warp_event  3, 13, ROCK_TUNNEL_1F, 7
+INCLUDE "data/maps/yellow_warps/RockTunnelB1F.asm"
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  3, 18, BGEVENT_ITEM + MAX_POTION, EVENT_ROCK_TUNNEL_B1F_HIDDEN_MAX_POTION
 
 	def_object_events
-	object_event 27, 14, SPRITE_FIREBREATHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerFirebreatherCyd, -1
-	object_event 24, 24, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerHexManiacVivian, -1
-	itemball_event  7, 17, IRON, 1, EVENT_ROCK_TUNNEL_B1F_IRON
-	itemball_event  8,  4, PP_UP, 1, EVENT_ROCK_TUNNEL_B1F_PP_UP
-	itemball_event 15,  2, REVIVE, 1, EVENT_ROCK_TUNNEL_B1F_REVIVE
-	strengthboulder_event 10, 25
+	object_event 11, 13, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNELB1F_COOLTRAINER_F1, OPP_JR_TRAINER_F, 9
+	object_event 6, 10, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNELB1F_HIKER1, OPP_HIKER, 9
+	object_event 3, 5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNELB1F_SUPER_NERD1, OPP_POKEMANIAC, 3
+	object_event 20, 21, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNELB1F_SUPER_NERD2, OPP_POKEMANIAC, 4
+	object_event 30, 10, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNELB1F_HIKER2, OPP_HIKER, 10
+	object_event 14, 28, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNELB1F_COOLTRAINER_F2, OPP_JR_TRAINER_F, 10
+	object_event 33, 5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNELB1F_HIKER3, OPP_HIKER, 11
+	object_event 26, 30, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROCKTUNNELB1F_SUPER_NERD3, OPP_POKEMANIAC, 5
 
-GenericTrainerFirebreatherCyd:
-	generictrainer FIREBREATHER, CYD, EVENT_BEAT_FIREBREATHER_CYD, FirebreatherCydSeenText, FirebreatherCydBeatenText
-
-	text "A #mon that"
-	line "knows Flash is"
-
-	para "helpful in dark"
-	line "caves like this."
-	done
-
-GenericTrainerHexManiacVivian:
-	generictrainer HEX_MANIAC, VIVIAN, EVENT_BEAT_HEX_MANIAC_VIVIAN, HexManiacVivianSeenText, HexManiacVivianBeatenText
-
-	text "This spooky hex"
-	line "maniac persona"
-
-	para "actually takes"
-	line "effort."
-	done
-
-FirebreatherCydSeenText:
-	text "I'm using fire to"
-	line "to see my way out!"
-	done
-
-FirebreatherCydBeatenText:
-	text "Help! The fire"
-	line "went out!"
-	done
-
-HexManiacVivianSeenText:
-	text "Do you hear the"
-	line "voices calling?"
-	done
-
-HexManiacVivianBeatenText:
-	text "It was only an"
-	line "echo?!"
+.Text:
+	text "TODO"
 	done

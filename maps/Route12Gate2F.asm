@@ -3,32 +3,17 @@ Route12Gate2F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  7,  7, ROUTE_12_GATE_2F, -1
+INCLUDE "data/maps/yellow_warps/Route12Gate2F.asm"
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  2, BGEVENT_UP, Route12Gate2FBinoculars1
-	bg_event  6,  2, BGEVENT_UP, Route12Gate2FBinoculars2
+	bg_event  1,  2, BGEVENT_JUMPTEXT, .Text ; TEXT_ROUTE12GATE2F_LEFT_BINOCULARS
+	bg_event  6,  2, BGEVENT_JUMPTEXT, .Text ; TEXT_ROUTE12GATE2F_RIGHT_BINOCULARS
 
 	def_object_events
+	object_event 3, 4, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_ROUTE12GATE2F_BRUNETTE_GIRL
 
-Route12Gate2FBinoculars1:
-	jumpthistext
-
-	text "Looked into the"
-	line "binoculars."
-
-	para "A man fishing!"
-	done
-
-Route12Gate2FBinoculars2:
-	jumpthistext
-
-	text "Looked into the"
-	line "binoculars."
-
-	para "It's the Radio"
-	line "Tower!"
+.Text:
+	text "TODO"
 	done

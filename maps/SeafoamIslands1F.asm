@@ -2,22 +2,17 @@ SeafoamIslands1F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
-	callback MAPCALLBACK_NEWMAP, SeafoamIslands1FClearRocks
 
-	def_warp_events
-	warp_event  5, 17, ROUTE_20, 1
-	warp_event  5, 15, SEAFOAM_GYM, 1
-	warp_event  2, 12, SEAFOAM_ISLANDS_B1F, 1
-	warp_event  5,  5, ROUTE_20, 2
-	warp_event  5,  3, SEAFOAM_ISLANDS_B1F, 2
+INCLUDE "data/maps/yellow_warps/SeafoamIslands1F.asm"
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  7, 13, BGEVENT_ITEM + ESCAPE_ROPE, EVENT_SEAFOAM_ISLANDS_1F_HIDDEN_ESCAPE_ROPE
 
 	def_object_events
+	strengthboulder_event 18, 10 ; TEXT_SEAFOAMISLANDS1F_BOULDER1
+	strengthboulder_event 26, 7 ; TEXT_SEAFOAMISLANDS1F_BOULDER2
 
-SeafoamIslands1FClearRocks:
-	setevent EVENT_CINNABAR_ROCKS_CLEARED
-	endcallback
+.Text:
+	text "TODO"
+	done

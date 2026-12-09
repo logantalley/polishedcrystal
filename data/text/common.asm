@@ -2281,15 +2281,6 @@ _SweetHoneyNothingText::
 	line "nothing here…"
 	done
 
-SECTION "_SquirtbottleNothingText", ROMX
-_SquirtbottleNothingText::
-	text "<PLAYER> sprinkled"
-	line "water."
-
-	para "But nothing"
-	line "happened…"
-	done
-
 SECTION "_UseSacredAshText", ROMX
 _UseSacredAshText::
 	text "<PLAYER>'s #mon"
@@ -4458,4 +4449,13 @@ CantChangeTradedMonBallTextData::
 	text "You can't change"
 	line "the Ball a traded"
 	cont "#mon is in."
+	prompt
+
+SECTION "MoveReminderNoMovesText", ROMX
+MoveReminderNoMovesText::
+	text "Sorry… There isn't"
+	line "any move I can"
+
+	para "make that #mon"
+	line "remember."
 	prompt

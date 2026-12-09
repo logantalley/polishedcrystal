@@ -1,5 +1,6 @@
 HandleNewMap:
 	call ResetOWMapState
+	farcall MarkSpawnVisited
 	call GetCurrentMapSceneID
 	ld a, MAPCALLBACK_NEWMAP
 	call RunMapCallback

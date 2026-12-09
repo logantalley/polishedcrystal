@@ -3,38 +3,24 @@ VictoryRoad3F_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  2,  5, VICTORY_ROAD_2F, 3
-	warp_event 15, 11, VICTORY_ROAD_2F, 4
-	warp_event 19, 13, VICTORY_ROAD_2F, 5
+INCLUDE "data/maps/yellow_warps/VictoryRoad3F.asm"
 
 	def_coord_events
 
 	def_bg_events
 
 	def_object_events
-	object_event 11,  8, SPRITE_VETERAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerVeteranmRemy, -1
-	itemball_event 16, 13, RAZOR_FANG, 1, EVENT_VICTORY_ROAD_3F_RAZOR_FANG
+	object_event 28, 5, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_VICTORYROAD3F_COOLTRAINER_M1, OPP_COOLTRAINER_M, 2
+	object_event 7, 13, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_VICTORYROAD3F_COOLTRAINER_F1, OPP_COOLTRAINER_F, 2
+	object_event 6, 14, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_VICTORYROAD3F_COOLTRAINER_M2, OPP_COOLTRAINER_M, 3
+	object_event 13, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_VICTORYROAD3F_COOLTRAINER_F2, OPP_COOLTRAINER_F, 3
+	object_event 26, 5, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_VICTORYROAD3F_MAX_REVIVE, MAX_REVIVE
+	object_event 7, 7, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_VICTORYROAD3F_TM_EXPLOSION, TM_EXPLOSION
+	strengthboulder_event 22, 3 ; TEXT_VICTORYROAD3F_BOULDER1
+	strengthboulder_event 13, 12 ; TEXT_VICTORYROAD3F_BOULDER2
+	strengthboulder_event 24, 10 ; TEXT_VICTORYROAD3F_BOULDER3
+	strengthboulder_event 22, 15 ; TEXT_VICTORYROAD3F_BOULDER4
 
-GenericTrainerVeteranmRemy:
-	generictrainer VETERANM, REMY, EVENT_BEAT_VETERANM_REMY, VeteranmRemySeenText, VeteranmRemyBeatenText
-
-	text "I can beat you"
-	line "when it comes to"
-
-	para "knowledge about"
-	line "#mon!"
-	done
-
-VeteranmRemySeenText:
-	text "If you can get"
-	line "through here, you"
-
-	para "can challenge the"
-	line "Elite Four!"
-	done
-
-VeteranmRemyBeatenText:
-	text "No!"
-	line "Inconceivable!"
+.Text:
+	text "TODO"
 	done

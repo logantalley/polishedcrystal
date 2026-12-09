@@ -177,7 +177,7 @@ OaksPkmnTalk4:
 	and $1f
 	cp (OaksPkmnTalkRoutes.End - OaksPkmnTalkRoutes) / 2
 	jr nc, OaksPkmnTalk4
-	; We now have a number between 0 and 14.
+	; a = route index
 	ld hl, OaksPkmnTalkRoutes
 	ld c, a
 	ld b, 0
@@ -189,17 +189,17 @@ OaksPkmnTalk4:
 	; bc now contains the chosen map's group and number indices.
 	push bc
 
-	; Search the JohtoGrassWildMons array for the chosen map.
-	ld hl, JohtoGrassWildMons
+	; Search the KantoGrassWildMons array for the chosen map.
+	ld hl, KantoGrassWildMons
 .loop
-	ld a, BANK(JohtoGrassWildMons)
+	ld a, BANK(KantoGrassWildMons)
 	call GetFarByte
 	cp -1
 	jr z, .overflow
 	inc hl
 	cp b
 	jr nz, .next
-	ld a, BANK(JohtoGrassWildMons)
+	ld a, BANK(KantoGrassWildMons)
 	call GetFarByte
 	cp c
 	jr z, .done

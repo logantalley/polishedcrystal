@@ -118,7 +118,6 @@ ROMX $23
 
 ROMX $24
 	"bank24"
-	"Special Map Scripts"
 
 ROMX $25
 	"Map Headers"
@@ -128,26 +127,19 @@ ROMX $26
 	"Map Attributes"
 
 ROMX $27
-	"Special Map Blockdata"
-	"Pokemon Center Scripts 4"
 
 ROMX $28
 	"Phone Scripts"
 
 ROMX $29
-	"New Bark Scripts"
 
 ROMX $2A
-	"New Bark Scripts 2"
 
 ROMX $2B
-	"Pokemon Center Scripts 1"
 
 ROMX $2C
-	"Pokemon Center Scripts 2"
 
 ROMX $2D
-	"Pokemon Center Scripts 3"
 
 ROMX $2E
 	"bank2E"
@@ -156,7 +148,6 @@ ROMX $2F
 	"Phone Scripts 2"
 
 ROMX $30
-	"Battle Tower Scripts"
 
 ROMX $31
 	"Battle Tower Text"
@@ -180,7 +171,6 @@ ROMX $39
 	"bank39"
 
 ROMX $3A
-	"Pokemon Center Scripts 5"
 
 ROMX $3E
 	"bank3E"

@@ -353,140 +353,11 @@ DayToTextScript:
 .SaturdayText:
 	db "Saturday@"
 
+; Johto-only (Bug Contest, Hidden Grottoes): unreachable in Kanto. TODO(M3b): remove.
 BugContestResultsWarpScript:
-	special ClearBGPalettes
-	scall BugContestResults_CopyContestantsToResults
-	setevent EVENT_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
-	clearevent EVENT_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
-	setevent EVENT_WARPED_FROM_ROUTE_35_NATIONAL_PARK_GATE
-	warp ROUTE_36_NATIONAL_PARK_GATE, $0, $4
-	applymovement PLAYER, Movement_ContestResults_WalkAfterWarp
-	; fallthrough
-
 BugContestResultsScript:
-	clearflag ENGINE_BUG_CONTEST_TIMER
-	clearevent EVENT_WARPED_FROM_ROUTE_35_NATIONAL_PARK_GATE
-	clearevent EVENT_CONTEST_OFFICER_HAS_PRIZE
-	opentext
-	farwritetext ContestResults_ReadyToJudgeText
-	waitbutton
-	special BugContestJudging
-	getnum STRING_BUFFER_3
-	ifequalfwd 1, .FirstPlace
-	ifequalfwd 2, .SecondPlace
-	ifequalfwd 3, .ThirdPlace
-	readmem wBugContestOfficerPrize
-	getitemname USE_SCRIPT_VAR, STRING_BUFFER_4
-	farwritetext ContestResults_ConsolationPrizeText
-	promptbutton
-	waitsfx
-	readmem wBugContestOfficerPrize
-	verbosegiveitem ITEM_FROM_MEM, iftruefwd .GotConsolationPrize
-	farwritetext BugContestPrizeNoRoomText
-	promptbutton
-	setevent EVENT_CONTEST_OFFICER_HAS_PRIZE
-.GotConsolationPrize
-	farwritetext ContestResults_DidNotWinText
-	promptbutton
-	sjumpfwd .FinishUp
-
-.FirstPlace
-	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-.SecondPlace
-.ThirdPlace
-	readmem wBugContestOfficerPrize
-	getitemname USE_SCRIPT_VAR, STRING_BUFFER_4
-	farwritetext ContestResults_PlayerWonAPrizeText
-	waitbutton
-	readmem wBugContestOfficerPrize
-	verbosegiveitem ITEM_FROM_MEM, iftruefwd .GotWinnersPrize
-	farwritetext BugContestPrizeNoRoomText
-	promptbutton
-	setevent EVENT_CONTEST_OFFICER_HAS_PRIZE
-.GotWinnersPrize
-	farwritetext ContestResults_JoinUsNextTimeText
-	promptbutton
-.FinishUp
-	checkevent EVENT_LEFT_MONS_WITH_CONTEST_OFFICER
-	iffalsefwd .DidNotLeaveMons
-	farwritetext ContestResults_ReturnPartyText
-	waitbutton
-	special ContestReturnMons
-.DidNotLeaveMons
-	special CheckPartyFullAfterContest
-	ifequalfwd $0, .CleanUp
-	ifequalfwd $2, .CleanUp
-	farwritetext ContestResults_PartyFullText
-	waitbutton
-.CleanUp
-	closetext
-	setscene $0
-	setmapscene ROUTE_35_NATIONAL_PARK_GATE, SCENE_ROUTE35NATIONALPARKGATE_NOOP
-	setevent EVENT_BUG_CATCHING_CONTESTANT_1A
-	setevent EVENT_BUG_CATCHING_CONTESTANT_2A
-	setevent EVENT_BUG_CATCHING_CONTESTANT_3A
-	setevent EVENT_BUG_CATCHING_CONTESTANT_4A
-	setevent EVENT_BUG_CATCHING_CONTESTANT_5A
-	setevent EVENT_BUG_CATCHING_CONTESTANT_6A
-	setevent EVENT_BUG_CATCHING_CONTESTANT_7A
-	setevent EVENT_BUG_CATCHING_CONTESTANT_8A
-	setevent EVENT_BUG_CATCHING_CONTESTANT_9A
-	setevent EVENT_BUG_CATCHING_CONTESTANT_10A
-	setevent EVENT_BUG_CATCHING_CONTESTANT_1B
-	setevent EVENT_BUG_CATCHING_CONTESTANT_2B
-	setevent EVENT_BUG_CATCHING_CONTESTANT_3B
-	setevent EVENT_BUG_CATCHING_CONTESTANT_4B
-	setevent EVENT_BUG_CATCHING_CONTESTANT_5B
-	setevent EVENT_BUG_CATCHING_CONTESTANT_6B
-	setevent EVENT_BUG_CATCHING_CONTESTANT_7B
-	setevent EVENT_BUG_CATCHING_CONTESTANT_8B
-	setevent EVENT_BUG_CATCHING_CONTESTANT_9B
-	setevent EVENT_BUG_CATCHING_CONTESTANT_10B
-	setflag ENGINE_DAILY_BUG_CONTEST
-	special PlayMapMusic
-	end
-
-BugContestResults_CopyContestantsToResults:
-	checkevent EVENT_BUG_CATCHING_CONTESTANT_1A
-	iftruefwd .skip1
-	clearevent EVENT_BUG_CATCHING_CONTESTANT_1B
-.skip1
-	checkevent EVENT_BUG_CATCHING_CONTESTANT_2A
-	iftruefwd .skip2
-	clearevent EVENT_BUG_CATCHING_CONTESTANT_2B
-.skip2
-	checkevent EVENT_BUG_CATCHING_CONTESTANT_3A
-	iftruefwd .skip3
-	clearevent EVENT_BUG_CATCHING_CONTESTANT_3B
-.skip3
-	checkevent EVENT_BUG_CATCHING_CONTESTANT_4A
-	iftruefwd .skip4
-	clearevent EVENT_BUG_CATCHING_CONTESTANT_4B
-.skip4
-	checkevent EVENT_BUG_CATCHING_CONTESTANT_5A
-	iftruefwd .skip5
-	clearevent EVENT_BUG_CATCHING_CONTESTANT_5B
-.skip5
-	checkevent EVENT_BUG_CATCHING_CONTESTANT_6A
-	iftruefwd .skip6
-	clearevent EVENT_BUG_CATCHING_CONTESTANT_6B
-.skip6
-	checkevent EVENT_BUG_CATCHING_CONTESTANT_7A
-	iftruefwd .skip7
-	clearevent EVENT_BUG_CATCHING_CONTESTANT_7B
-.skip7
-	checkevent EVENT_BUG_CATCHING_CONTESTANT_8A
-	iftruefwd .skip8
-	clearevent EVENT_BUG_CATCHING_CONTESTANT_8B
-.skip8
-	checkevent EVENT_BUG_CATCHING_CONTESTANT_9A
-	iftruefwd .skip9
-	clearevent EVENT_BUG_CATCHING_CONTESTANT_9B
-.skip9
-	checkevent EVENT_BUG_CATCHING_CONTESTANT_10A
-	iftruefwd .skip10
-	clearevent EVENT_BUG_CATCHING_CONTESTANT_10B
-.skip10
+TreeGrottoScript:
+CaveGrottoScript:
 	end
 
 AskNumber1MScript:
@@ -1613,12 +1484,6 @@ HappinessCheckScript:
 	farwritetext HappinessText1
 	waitendtext
 
-Movement_ContestResults_WalkAfterWarp:
-	step_right
-	step_down
-	turn_head_up
-	step_end
-
 CutTreeScript:
 	farsjump AskCutTreeScript
 
@@ -1715,47 +1580,6 @@ VendingMachineScript:
 	db "Soda Pop     ¥300@"
 	db "Lemonade     ¥350@"
 	db "Cancel@"
-
-TreeGrottoScript:
-	scall _HiddenGrottoInitScript
-	iffalse_endtext
-	closetext
-	playsound SFX_EXIT_BUILDING
-	special FadeOutPalettes
-	pause 15
-	callasm _HiddenGrottoBackupMap
-	warpfacing UP, HIDDEN_TREE_GROTTO, 3, 9
-	end
-
-CaveGrottoScript:
-	scall _HiddenGrottoInitScript
-	iffalse_endtext
-	closetext
-	playsound SFX_EXIT_BUILDING
-	special FadeOutPalettes
-	pause 15
-	callasm _HiddenGrottoBackupMap
-	warpfacing UP, HIDDEN_CAVE_GROTTO, 3, 9
-	end
-
-_HiddenGrottoInitScript:
-	callasm .StoreCurHiddenGrotto
-	opentext
-	farwritetext HiddenGrottoText
-	yesorno
-	end
-
-.StoreCurHiddenGrotto:
-	ldh a, [hScriptVar]
-	ld [wCurHiddenGrotto], a
-	ret
-
-_HiddenGrottoBackupMap:
-	ld a, [wMapGroup]
-	ld [wBackupMapGroup], a
-	ld a, [wMapNumber]
-	ld [wBackupMapNumber], a
-	ret
 
 KantoPostGymEventsScript:
 	readvar VAR_BADGES

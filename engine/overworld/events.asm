@@ -511,10 +511,6 @@ OWPlayerInput:
 	farcall CheckStandingOnIce
 	jr c, .NoAction
 
-	ld a, [wPanningAroundTinyMap]
-	and a
-	jr nz, .PanningAroundSnowtopMountain
-
 	call CheckAPressOW
 	jr c, .Action
 
@@ -529,16 +525,6 @@ OWPlayerInput:
 	push af
 	farcall StopPlayerForEvent
 	pop af
-	scf
-	ret
-
-.PanningAroundSnowtopMountain
-	ldh a, [hJoyPressed]
-	and PAD_B
-	jr z, .NoAction
-	ld a, BANK(SnowtopMountainOutsideStopPanningScript)
-	ld hl, SnowtopMountainOutsideStopPanningScript
-	call CallScript
 	scf
 	ret
 
@@ -1323,35 +1309,9 @@ CanUseSweetHoney::
 	ret
 
 GetContestLocations:
-; Writes to wDexAreaMons. Assumes we're in the correct WRAM bank for this.
-; Parameters: e = type, d = region, c = species, b = form.
-	; Only Johto has Contests.
-	inc d
-	dec d
-	scf
-	ret nz
-
-	ld hl, ContestMons + 1
-	ld e, (ContestMonsEnd - ContestMons) / 5
-.loop
-	ld a, [hli]
-	cp c
-	ld a, [hli]
-	inc hl ; skip level min
-	inc hl ; skip level max
-	inc hl ; skip (next mon's) encounter rate
-	jr nz, .next
-	call DexCompareWildForm
-	jr z, .found_mon
-.next
-	dec e
-	jr nz, .loop
+; No Bug-Catching Contest in Kanto. TODO(M3b): drop the dex contest page.
 	scf
 	ret
-.found_mon
-	lb de, GROUP_NATIONAL_PARK, MAP_NATIONAL_PARK
-	xor a ; ld a, JOHTO_REGION
-	farjp Pokedex_SetWildLandmark
 
 _TryWildEncounter_BugContest:
 	call TryWildEncounter_BugContest

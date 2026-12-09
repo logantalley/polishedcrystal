@@ -3,23 +3,17 @@ CeladonChiefHouse_MapScriptHeader:
 
 	def_callbacks
 
-	def_warp_events
-	warp_event  2,  7, CELADON_CITY, 10
-	warp_event  3,  7, CELADON_CITY, 10
+INCLUDE "data/maps/yellow_warps/CeladonChiefHouse.asm"
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  7,  1, BGEVENT_ITEM + DUBIOUS_DISC, EVENT_CELADON_CHIEF_HOUSE_HIDDEN_DUBIOUS_DISC
 
 	def_object_events
-	object_event  1,  3, SPRITE_COOL_DUDE, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonChiefHouseCooltrainerMText, -1
+	object_event 4, 2, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_CELADONCHIEFHOUSE_CHIEF
+	object_event 1, 4, SPRITE_ROCKET, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_CELADONCHIEFHOUSE_ROCKET
+	object_event 5, 6, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Text, -1 ; TEXT_CELADONCHIEFHOUSE_SAILOR
 
-CeladonChiefHouseCooltrainerMText:
-	text "The Game Corner is"
-	line "making us a lot"
-	cont "of money!"
-
-	para "It's all legal,"
-	line "too. Honestly!"
+.Text:
+	text "TODO"
 	done
