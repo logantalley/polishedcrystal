@@ -45,6 +45,7 @@ INCLUDE "data/maps/yellow_warps/FightingDojo.asm"
 	loadtrainer BLACKBELT_T, 1
 	startbattle
 	reloadmapafterbattle
+	faceplayer
 	setevent EVENT_BEAT_KARATE_MASTER
 	setevent EVENT_BEAT_FIGHTING_DOJO_TRAINER_0
 	setevent EVENT_BEAT_FIGHTING_DOJO_TRAINER_1

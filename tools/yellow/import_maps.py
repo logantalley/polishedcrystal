@@ -342,25 +342,15 @@ def trainer(tid, tr, wrap, used, name):
     return f'OBJECTTYPE_GENERICTRAINER, {sight}', f'{name}Trainer'
 
 
-Gift = namedtuple('Gift', 'mon level ask blocked sets refused', defaults=(None, (), (), None))
-# Yellow's gift balls by TEXT_ID; once any `blocked` event is set, `refused` is shown instead.
-DOJO = ('EVENT_GOT_HITMONLEE', 'EVENT_GOT_HITMONCHAN')
-GIFTS = {
-    'TEXT_CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL': Gift('EEVEE', 25),
-    **{f'TEXT_FIGHTINGDOJO_{m}_POKE_BALL': Gift(m, 30, f'_FightingDojo{m.title()}PokeBallText', DOJO,
-                                               (f'EVENT_GOT_{m}', 'EVENT_DEFEATED_FIGHTING_DOJO'),
-                                               '_FightingDojoBetterNotGetGreedyText')
-       for m in ('HITMONLEE', 'HITMONCHAN')},
-}
+Gift = namedtuple('Gift', 'mon level ask sets', defaults=(None, ()))
+# Yellow's gift balls by TEXT_ID (the Dojo's are in hand-edited FightingDojo.asm)
+GIFTS = {'TEXT_CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL': Gift('EEVEE', 25)}
 
 
 def gift(tid, text, used, name):
     """(kind, label) of a Yellow gift Pokémon ball."""
     g = GIFTS[tid]
-    body = [l for e in g.blocked for l in (f'checkevent {e}', 'iftrue_jumptext .RefusedText')]
-    if g.refused:
-        used['.RefusedText'] = text(g.refused)
-    used[f'{name}Script'] = body + [f'gift_mon {g.mon}, {g.level}, ' + ', '.join([f'{name}Text' if g.ask else '0', *g.sets])]
+    used[f'{name}Script'] = [f'gift_mon {g.mon}, {g.level}, ' + ', '.join([f'{name}Text' if g.ask else '0', *g.sets])]
     if g.ask:
         used[f'{name}Text'] = text(g.ask)
     return 'OBJECTTYPE_SCRIPT, 0', f'{name}Script'

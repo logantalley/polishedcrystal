@@ -183,8 +183,8 @@ CI, so runtime checks are manual.
    Legendaries show their own icon; pets cry and show as their own species. Item
    ball sprites use PC's item ball palette.
    Cerulean's Electrode is later in M4.
-   M4j gifts: `import_maps.GIFTS` balls run `gift_mon`: the Dojo's Hitmonlee or
-   Hitmonchan (picture, cry, yes/no; one only) and Celadon's Eevee. A full Box
+   M4j gifts: balls run `gift_mon`: Celadon's Eevee (`import_maps.GIFTS`) and the
+   Dojo's Hitmonlee or Hitmonchan (picture, cry, yes/no; one only). Full storage
    leaves the ball; viewing one marks it seen. Unlike Yellow, the picture is not
    a Pokédex entry (M7). FightingDojo is hand-edited: the Karate Master stops
    you at (4,3) until beaten (scene var), then offers the gifts.
