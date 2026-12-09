@@ -106,6 +106,7 @@ def bg_events(m, h, gym, used, text):
         if t.pic:
             pic = ['reanchormap', f'pokepic {t.pic}', *([f'cry {t.pic}'] if t.cry else []), 'waitbutton', 'closepokepic']
         if t.event:
+            assert not t.pic, f'{m}: {name}: event text with a pic'
             body = [f'checkevent {t.event}', f'iftrue_jumptext {labs[1]}', f'jumptext {labs[0]}']
         elif t.text_first:
             body = [f'showtext {labs[0]}', *pic, 'end']
