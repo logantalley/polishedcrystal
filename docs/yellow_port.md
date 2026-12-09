@@ -105,6 +105,15 @@ CI, so runtime checks are manual.
    `INDIGO_PLATEAU_EVENTS_START/END` and other `SetEventRange`s must be
    rewritten by name); legendaries respawn via PC's flags, not
    `EVENT_HIDE_<mon>`; `EVENT_BEAT_LEAF` (New Game+) is never set.
+   M4b (opening, part 1): hand-written `maps/PalletTown.asm` and
+   `maps/OaksLab.asm`. Oak stops the player at the north exit and catches
+   Pikachu in a pokepic vignette (Gen 1's auto-played Pikachu battle needs an
+   Oak backpic and auto-input: M7); the player follows Oak to the lab; the
+   rival snatches the Eevee ball; Oak gives Pikachu (no Light Ball, PC's
+   nickname prompt); rival battle `RIVAL0, 1` (Eevee L5, can lose). Not yet:
+   Pikachu leaving its ball (M5), rival starter tracking (M6), Oak's Parcel,
+   Pokédex and Poké Balls (part 2). Scene vars: `wMapSceneVars` keeps PC's
+   used ones, then Yellow's (`w<Map>SceneID`), padded to the old size.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
