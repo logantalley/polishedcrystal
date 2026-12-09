@@ -17,7 +17,7 @@ INCLUDE "data/maps/yellow_warps/CeruleanGym.asm"
 	object_event 7, 10, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GuideScript, -1 ; TEXT_CERULEANGYM_GYM_GUIDE
 
 .MistyScript:
-	gym_leader MISTY, 1, EVENT_BEAT_MISTY, CASCADEBADGE, TM_WATER_PULSE, EVENT_GOT_TM11, .Misty
+	gym_leader MISTY, 1, EVENT_BEAT_MISTY, CASCADEBADGE, TM_WATER_PULSE, .Misty, 0
 
 .MistyWon:
 	setevent EVENT_BEAT_CERULEAN_GYM_TRAINER_0
@@ -41,6 +41,15 @@ INCLUDE "data/maps/yellow_warps/CeruleanGym.asm"
 	line "sweetie?"
 	done
 
+.MistyWinText:
+	text "I can't"
+	line "believe I lost!"
+	para "All right!"
+	para "You can have the"
+	line "CASCADEBADGE to"
+	cont "show you beat me!"
+	done
+
 .MistyBadgeText:
 	text "The CASCADEBADGE"
 	line "makes all POKéMON"
@@ -58,44 +67,10 @@ INCLUDE "data/maps/yellow_warps/CeruleanGym.asm"
 	done
 
 .MistyPostText:
-	text "The CASCADEBADGE"
-	line "makes all POKéMON"
-	cont "up to L30 obey!"
-	para "That includes"
-	line "even outsiders!"
-	para "There's more, you"
-	line "can now use CUT"
-	cont "anytime!"
-	para "You can CUT down"
-	line "small bushes to"
-	cont "open new paths!"
-	para "You can also have"
-	line "my favorite TM!"
-	done
-
-.MistyTMText:
-	text "The CASCADEBADGE"
-	line "makes all POKéMON"
-	cont "up to L30 obey!"
-	para "That includes"
-	line "even outsiders!"
-	para "There's more, you"
-	line "can now use CUT"
-	cont "anytime!"
-	para "You can CUT down"
-	line "small bushes to"
-	cont "open new paths!"
-	para "You can also have"
-	line "my favorite TM!"
-	done
-
-.MistyWinText:
-	text "I can't"
-	line "believe I lost!"
-	para "All right!"
-	para "You can have the"
-	line "CASCADEBADGE to"
-	cont "show you beat me!"
+	text "TM63 teaches"
+	line "WATER PULSE!"
+	para "Use it on an"
+	line "aquatic POKéMON!"
 	done
 
 .CooltrainerFSeenText:
@@ -139,7 +114,10 @@ INCLUDE "data/maps/yellow_warps/CeruleanGym.asm"
 .GuideScript:
 	checkevent EVENT_BEAT_MISTY
 	iftrue_jumptextfaceplayer .GuidePostText
-	jumptextfaceplayer .GuidePreText
+	faceplayer
+	opentext
+	writetext .GuidePreText
+	waitendtext
 
 .GuidePreText:
 	text "Yo! Champ in"

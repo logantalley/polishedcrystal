@@ -24,7 +24,7 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 	object_event 16, 9, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_VIRIDIAN_GYM_ITEM ; TEXT_VIRIDIANGYM_REVIVE, REVIVE
 
 .GiovanniScript:
-	gym_leader GIOVANNI, 3, EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI, EARTHBADGE, TM_STONE_EDGE, EVENT_GOT_TM27, .Giovanni
+	gym_leader GIOVANNI, 3, EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI, EARTHBADGE, TM_STONE_EDGE, .Giovanni, 0, .GiovanniAfter
 
 .GiovanniWon:
 	setevent EVENT_BEAT_VIRIDIAN_GYM_TRAINER_0
@@ -38,7 +38,13 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 	setevent EVENT_2ND_ROUTE22_RIVAL_BATTLE
 	setevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE
 	clearevent EVENT_HIDE_ROUTE_22_RIVAL_2
-	setevent EVENT_HIDE_VIRIDIAN_GYM_GIOVANNI
+	end
+
+.GiovanniAfter:
+	showtext .GiovanniPostText
+	special Special_FadeBlackQuickly
+	disappear LAST_TALKED
+	special Special_FadeInQuickly
 	end
 
 .GiovanniPreText:
@@ -56,6 +62,15 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 	line "shall face"
 	cont "GIOVANNI, the"
 	cont "greatest trainer!"
+	done
+
+.GiovanniWinText:
+	text "Ha!"
+	line "That was a truly"
+	cont "intense fight!"
+	cont "You have won!"
+	cont "As proof, here is"
+	cont "the EARTHBADGE!"
 	done
 
 .GiovanniBadgeText:
@@ -85,29 +100,6 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 	para "Let us meet again"
 	line "someday!"
 	cont "Farewell!"
-	done
-
-.GiovanniTMText:
-	text "Having lost, I"
-	line "cannot face my"
-	cont "underlings!"
-	cont "TEAM ROCKET is"
-	cont "finished forever!"
-	para "I will dedicate my"
-	line "life to the study"
-	cont "of POKéMON!"
-	para "Let us meet again"
-	line "someday!"
-	cont "Farewell!"
-	done
-
-.GiovanniWinText:
-	text "Ha!"
-	line "That was a truly"
-	cont "intense fight!"
-	cont "You have won!"
-	cont "As proof, here is"
-	cont "the EARTHBADGE!"
 	done
 
 .CooltrainerM1SeenText:
@@ -252,7 +244,10 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 .GuideScript:
 	checkevent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
 	iftrue_jumptextfaceplayer .GuidePostText
-	jumptextfaceplayer .GuidePreText
+	faceplayer
+	opentext
+	writetext .GuidePreText
+	waitendtext
 
 .GuidePreText:
 	text "Yo! Champ in"

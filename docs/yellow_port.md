@@ -134,24 +134,27 @@ CI, so runtime checks are manual.
    Yellow differs: Jr.Trainer, Gambler, Cue Ball, Rocker, Channeler,
    Cooltrainer) and replaces its parties with Yellow's, numbered as in Yellow
    (`data/trainers/yellow/`). Ordinary trainers become `generictrainer`
-   objects with Yellow's sight, flag and texts; leaders, E4, rival and
+   objects with Yellow's sight, flag and texts; E4, rival and Rocket-boss
    Giovanni stay scripted by hand. Unnamed trainers print as their class only.
    Parties with Yellow special moves list Gen 1 level-up moves, PC-removed
    moves mapped by `MOVES`. RIVAL0-2 use Blue's pic and Gen 1 DVs, no final-mon
    lines; RIVAL2 (Yellow's champion) plays champion music. PC's Armored Mewtwo
    (GIOVANNI 1) is gone. Koga is a Kanto Leader; Lance (PC's CHAMPION class),
    Lorelei and Agatha are Elite Four. Music as in Yellow: Lance gym-leader,
-   other E4 plain trainer, Giovanni gym-leader in his gym (party 3), else Rocket. M6: other classes'
-   DVs/EVs and AI are still PC's; Jessie & James are GRUNTM 42-45 (PC's
+   other E4 plain trainer, Giovanni gym-leader in his gym (party 3), else
+   Rocket (Yellow: plain). M6: other classes' DVs/EVs and AI are still PC's; Jessie & James are GRUNTM 42-45 (PC's
    JESSIE_JAMES class unused); `import_maps.py` regenerates
    `data/trainers/yellow/` every run, so tune parties via the importer.
    M4e gyms: `import_gyms.py` (`GYMS`) generates each leader as one
    `gym_leader` macro call (`macros/scripts/yellow.asm`: battle, badge, TM,
-   Yellow's texts; its `Won` script beats the gym's trainers as in Yellow plus
-   per-gym events) and the guide's before/after texts. TMs PC lacks or moved
-   are PC's own Kanto rewards (Rock Slide, Water Pulse, Giga Drain, Stone Edge),
-   which skip Yellow's TM explanation. Later in M4: Cinnabar's quiz doors and
-   trainers, Surge's trash-can switches, Viridian Gym's spinner tiles and item.
+   Yellow's texts; `Won` beats the gym's trainers and sets per-gym events),
+   Giovanni's farewell fade, and the guides (Pewter's yes/no; Pikachu's line
+   in M5). PC lacks five Yellow TMs, so Brock gives Sandstorm, Misty Water Pulse
+   (her TM11 text renamed), Erika Giga Drain, Sabrina Calm Mind, Giovanni Stone
+   Edge: none is a Yellow TM, and only Misty's gets an explanation. Brock's
+   "Wait! Take this" and TM tutorial are gone; badge texts still promise
+   Gen 1 stat boosts PC lacks. Later in M4: gym statues, Cinnabar's quiz doors
+   and trainers, Surge's trash cans, Viridian's spinners and item.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

@@ -16,7 +16,7 @@ INCLUDE "data/maps/yellow_warps/PewterGym.asm"
 	object_event 7, 10, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GuideScript, -1 ; TEXT_PEWTERGYM_GYM_GUIDE
 
 .BrockScript:
-	gym_leader BROCK, 1, EVENT_BEAT_BROCK, BOULDERBADGE, TM_ROCK_SLIDE, EVENT_GOT_TM34, .Brock
+	gym_leader BROCK, 1, EVENT_BEAT_BROCK, BOULDERBADGE, TM_SANDSTORM, .Brock, 0
 
 .BrockWon:
 	setevent EVENT_BEAT_PEWTER_GYM_TRAINER_0
@@ -41,6 +41,14 @@ INCLUDE "data/maps/yellow_warps/PewterGym.asm"
 	line "to challenge me?"
 	cont "Fine then! Show"
 	cont "me your best!"
+	done
+
+.BrockWinText:
+	text "I took"
+	line "you for granted."
+	para "As proof of your"
+	line "victory, here's"
+	cont "the BOULDERBADGE!"
 	done
 
 .BrockBadgeText:
@@ -73,32 +81,6 @@ INCLUDE "data/maps/yellow_warps/PewterGym.asm"
 	cont "your abilities!"
 	done
 
-.BrockTMText:
-	text "There are all"
-	line "kinds of trainers"
-	cont "in the world!"
-	para "Some raise POKéMON"
-	line "for fights. Some"
-	cont "see them as pets."
-	para "I'm in training to"
-	line "become a POKéMON"
-	cont "breeder."
-	para "If you take your"
-	line "POKéMON training"
-	cont "seriously, go"
-	cont "visit the GYM in"
-	cont "CERULEAN and test"
-	cont "your abilities!"
-	done
-
-.BrockWinText:
-	text "I took"
-	line "you for granted."
-	para "As proof of your"
-	line "victory, here's"
-	cont "the BOULDERBADGE!"
-	done
-
 .CooltrainerMSeenText:
 	text "Stop right there,"
 	line "kid!"
@@ -124,7 +106,21 @@ INCLUDE "data/maps/yellow_warps/PewterGym.asm"
 .GuideScript:
 	checkevent EVENT_BEAT_BROCK
 	iftrue_jumptextfaceplayer .GuidePostText
-	jumptextfaceplayer .GuidePreText
+	faceplayer
+	opentext
+	writetext .GuideAskText
+	yesorno
+	iffalsefwd .GuideNo
+	writetext .GuideYesText
+	sjumpfwd .GuideAdvice
+
+.GuideNo:
+	writetext .GuideNoText
+
+.GuideAdvice:
+	promptbutton
+	writetext .GuidePreText
+	waitendtext
 
 .GuidePreText:
 	text "The 1st POKéMON"
@@ -141,4 +137,27 @@ INCLUDE "data/maps/yellow_warps/PewterGym.asm"
 	text "Just as I thought!"
 	line "You're POKéMON"
 	cont "champ material!"
+	done
+
+.GuideAskText:
+	text "Hiya! I can tell"
+	line "you have what it"
+	cont "takes to become a"
+	cont "POKéMON champ!"
+	para "I'm no trainer,"
+	line "but I can tell"
+	cont "you how to win!"
+	para "Let me take you"
+	line "to the top!"
+	done
+
+.GuideYesText:
+	text "All right! Let's"
+	line "get happening!"
+	done
+
+.GuideNoText:
+	text "It's a free"
+	line "service! Let's"
+	cont "get happening!"
 	done

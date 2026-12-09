@@ -22,7 +22,7 @@ INCLUDE "data/maps/yellow_warps/SaffronGym.asm"
 	object_event 10, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GuideScript, -1 ; TEXT_SAFFRONGYM_GYM_GUIDE
 
 .SabrinaScript:
-	gym_leader SABRINA, 1, EVENT_BEAT_SABRINA, MARSHBADGE, TM_PSYCHIC, EVENT_GOT_TM46, .Sabrina
+	gym_leader SABRINA, 1, EVENT_BEAT_SABRINA, MARSHBADGE, TM_CALM_MIND, .Sabrina, 0
 
 .SabrinaWon:
 	setevent EVENT_BEAT_SAFFRON_GYM_TRAINER_0
@@ -49,6 +49,18 @@ INCLUDE "data/maps/yellow_warps/SaffronGym.asm"
 	cont "you my powers!"
 	done
 
+.SabrinaWinText:
+	text "I'm"
+	line "shocked!"
+	cont "But, a loss is a"
+	cont "loss."
+	para "I admit I didn't"
+	line "work hard enough"
+	cont "to win!"
+	para "You earned the"
+	line "MARSHBADGE!"
+	done
+
 .SabrinaBadgeText:
 	text "The MARSHBADGE"
 	line "makes POKéMON up"
@@ -69,25 +81,6 @@ INCLUDE "data/maps/yellow_warps/SaffronGym.asm"
 	line "psychic power!"
 	cont "People just don't"
 	cont "realize it!"
-	done
-
-.SabrinaTMText:
-	text "Everyone has"
-	line "psychic power!"
-	cont "People just don't"
-	cont "realize it!"
-	done
-
-.SabrinaWinText:
-	text "I'm"
-	line "shocked!"
-	cont "But, a loss is a"
-	cont "loss."
-	para "I admit I didn't"
-	line "work hard enough"
-	cont "to win!"
-	para "You earned the"
-	line "MARSHBADGE!"
 	done
 
 .Channeler1SeenText:
@@ -232,7 +225,10 @@ INCLUDE "data/maps/yellow_warps/SaffronGym.asm"
 .GuideScript:
 	checkevent EVENT_BEAT_SABRINA
 	iftrue_jumptextfaceplayer .GuidePostText
-	jumptextfaceplayer .GuidePreText
+	faceplayer
+	opentext
+	writetext .GuidePreText
+	waitendtext
 
 .GuidePreText:
 	text "Yo! Champ in"

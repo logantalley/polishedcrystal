@@ -22,9 +22,16 @@ INCLUDE "data/maps/yellow_warps/CinnabarGym.asm"
 	object_event 16, 13, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GuideScript, -1 ; TEXT_CINNABARGYM_GYM_GUIDE
 
 .BlaineScript:
-	gym_leader BLAINE, 1, EVENT_BEAT_BLAINE, VOLCANOBADGE, TM_FIRE_BLAST, EVENT_GOT_TM38, .Blaine
+	gym_leader BLAINE, 1, EVENT_BEAT_BLAINE, VOLCANOBADGE, TM_FIRE_BLAST, .Blaine, 1
 
 .BlaineWon:
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_0
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_1
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_2
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_3
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_4
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_5
+	setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_6
 	end
 
 .BlainePreText:
@@ -37,6 +44,13 @@ INCLUDE "data/maps/yellow_warps/CinnabarGym.asm"
 	cont "all challengers!"
 	para "Hah! You better"
 	line "have BURN HEAL!"
+	done
+
+.BlaineWinText:
+	text "I have"
+	line "burnt out!"
+	para "You have earned"
+	line "the VOLCANOBADGE!"
 	done
 
 .BlaineBadgeText:
@@ -67,13 +81,6 @@ INCLUDE "data/maps/yellow_warps/CinnabarGym.asm"
 	cont "good bets!"
 	done
 
-.BlaineWinText:
-	text "I have"
-	line "burnt out!"
-	para "You have earned"
-	line "the VOLCANOBADGE!"
-	done
-
 .Todo:
 	text "TODO"
 	done
@@ -81,7 +88,10 @@ INCLUDE "data/maps/yellow_warps/CinnabarGym.asm"
 .GuideScript:
 	checkevent EVENT_BEAT_BLAINE
 	iftrue_jumptextfaceplayer .GuidePostText
-	jumptextfaceplayer .GuidePreText
+	faceplayer
+	opentext
+	writetext .GuidePreText
+	waitendtext
 
 .GuidePreText:
 	text "Yo! Champ in"

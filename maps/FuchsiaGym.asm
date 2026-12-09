@@ -21,7 +21,7 @@ INCLUDE "data/maps/yellow_warps/FuchsiaGym.asm"
 	object_event 7, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GuideScript, -1 ; TEXT_FUCHSIAGYM_GYM_GUIDE
 
 .KogaScript:
-	gym_leader KOGA, 1, EVENT_BEAT_KOGA, SOULBADGE, TM_TOXIC, EVENT_GOT_TM06, .Koga
+	gym_leader KOGA, 1, EVENT_BEAT_KOGA, SOULBADGE, TM_TOXIC, .Koga, 1
 
 .KogaWon:
 	setevent EVENT_BEAT_FUCHSIA_GYM_TRAINER_0
@@ -45,6 +45,14 @@ INCLUDE "data/maps/yellow_warps/FuchsiaGym.asm"
 	line "the despair of"
 	cont "poison and sleep"
 	cont "techniques!"
+	done
+
+.KogaWinText:
+	text "Humph!"
+	line "You have proven"
+	cont "your worth!"
+	para "Here! Take the"
+	line "SOULBADGE!"
 	done
 
 .KogaBadgeText:
@@ -76,14 +84,6 @@ INCLUDE "data/maps/yellow_warps/FuchsiaGym.asm"
 	para "It is a secret"
 	line "technique over"
 	cont "400 years old!"
-	done
-
-.KogaWinText:
-	text "Humph!"
-	line "You have proven"
-	cont "your worth!"
-	para "Here! Take the"
-	line "SOULBADGE!"
 	done
 
 .Rocker1SeenText:
@@ -212,7 +212,10 @@ INCLUDE "data/maps/yellow_warps/FuchsiaGym.asm"
 .GuideScript:
 	checkevent EVENT_BEAT_KOGA
 	iftrue_jumptextfaceplayer .GuidePostText
-	jumptextfaceplayer .GuidePreText
+	faceplayer
+	opentext
+	writetext .GuidePreText
+	waitendtext
 
 .GuidePreText:
 	text "Yo! Champ in"

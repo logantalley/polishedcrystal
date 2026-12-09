@@ -18,7 +18,7 @@ INCLUDE "data/maps/yellow_warps/VermilionGym.asm"
 	object_event 4, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GuideScript, -1 ; TEXT_VERMILIONGYM_GYM_GUIDE
 
 .LtSurgeScript:
-	gym_leader LT_SURGE, 1, EVENT_BEAT_LT_SURGE, THUNDERBADGE, TM_THUNDERBOLT, EVENT_GOT_TM24, .LtSurge
+	gym_leader LT_SURGE, 1, EVENT_BEAT_LT_SURGE, THUNDERBADGE, TM_THUNDERBOLT, .LtSurge, 1
 
 .LtSurgeWon:
 	setevent EVENT_BEAT_VERMILION_GYM_TRAINER_0
@@ -42,6 +42,14 @@ INCLUDE "data/maps/yellow_warps/VermilionGym.asm"
 	cont "you, civilian!"
 	para "I'll shock you"
 	line "into surrender!"
+	done
+
+.LtSurgeWinText:
+	text "Whoa!"
+	para "You're the real"
+	line "deal, kid!"
+	para "Fine then, take"
+	line "the THUNDERBADGE!"
 	done
 
 .LtSurgeBadgeText:
@@ -70,14 +78,6 @@ INCLUDE "data/maps/yellow_warps/VermilionGym.asm"
 	line "THUNDERBOLT!"
 	para "Teach it to an"
 	line "electric POKéMON!"
-	done
-
-.LtSurgeWinText:
-	text "Whoa!"
-	para "You're the real"
-	line "deal, kid!"
-	para "Fine then, take"
-	line "the THUNDERBADGE!"
 	done
 
 .GentlemanSeenText:
@@ -141,7 +141,10 @@ INCLUDE "data/maps/yellow_warps/VermilionGym.asm"
 .GuideScript:
 	checkevent EVENT_BEAT_LT_SURGE
 	iftrue_jumptextfaceplayer .GuidePostText
-	jumptextfaceplayer .GuidePreText
+	faceplayer
+	opentext
+	writetext .GuidePreText
+	waitendtext
 
 .GuidePreText:
 	text "Yo! Champ in"

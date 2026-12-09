@@ -24,7 +24,7 @@ INCLUDE "data/maps/yellow_warps/CeladonGym.asm"
 	cuttree_event 5, 7, -1
 
 .ErikaScript:
-	gym_leader ERIKA, 1, EVENT_BEAT_ERIKA, RAINBOWBADGE, TM_GIGA_DRAIN, EVENT_GOT_TM21, .Erika
+	gym_leader ERIKA, 1, EVENT_BEAT_ERIKA, RAINBOWBADGE, TM_GIGA_DRAIN, .Erika, 0
 
 .ErikaWon:
 	setevent EVENT_BEAT_CELADON_GYM_TRAINER_0
@@ -58,6 +58,15 @@ INCLUDE "data/maps/yellow_warps/CeladonGym.asm"
 	line "shall not lose."
 	done
 
+.ErikaWinText:
+	text "Oh!"
+	line "I concede defeat."
+	para "You are remarkably"
+	line "strong."
+	para "I must confer you"
+	line "the RAINBOWBADGE."
+	done
+
 .ErikaBadgeText:
 	text "The RAINBOWBADGE"
 	line "will make POKéMON"
@@ -78,25 +87,6 @@ INCLUDE "data/maps/yellow_warps/CeladonGym.asm"
 	line "collect POKéMON"
 	cont "if they were"
 	cont "unattractive."
-	done
-
-.ErikaTMText:
-	text "You are cataloging"
-	line "POKéMON? I must"
-	cont "say I'm impressed."
-	para "I would never"
-	line "collect POKéMON"
-	cont "if they were"
-	cont "unattractive."
-	done
-
-.ErikaWinText:
-	text "Oh!"
-	line "I concede defeat."
-	para "You are remarkably"
-	line "strong."
-	para "I must confer you"
-	line "the RAINBOWBADGE."
 	done
 
 .CooltrainerF1SeenText:
