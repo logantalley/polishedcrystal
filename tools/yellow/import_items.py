@@ -1,4 +1,4 @@
-"""Yellow items in PC form: item balls, hidden item renames, gym TMs (M6: marts, gifts).
+"""Yellow items in PC form: item balls, hidden item renames, gym TMs (later: marts, gifts).
 
 PC lacks 30 of Yellow's TM moves (two more are renamed); each becomes a distinct
 PC TM no Yellow source gives (gym leaders' first), roughly matching its type or role.
@@ -6,7 +6,7 @@ PC's leftover marts still list some of these: M6 must not reuse them.
 """
 
 RENAMES = {'ELIXER': 'ELIXIR', 'MAX_ELIXER': 'MAX_ELIXIR', 'X_SPECIAL': 'X_SP_ATK'}
-KEY_ITEMS = {'SILPH_SCOPE', 'SECRET_KEY', 'GOLD_TEETH', 'LIFT_KEY', 'CARD_KEY'}  # in balls; M6 adds gifts
+KEY_ITEMS = {'SILPH_SCOPE', 'SECRET_KEY', 'GOLD_TEETH', 'LIFT_KEY', 'CARD_KEY'}  # in balls; gift scripts add theirs
 HMS = {'FLASH': 'TM_FLASH'}  # PC's Flash is a TM
 TMS = {  # Yellow TM move -> PC TM move
     'BIDE': 'SANDSTORM', 'BUBBLEBEAM': 'WATER_PULSE', 'MEGA_DRAIN': 'GIGA_DRAIN', 'PSYWAVE': 'CALM_MIND',

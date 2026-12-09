@@ -40,3 +40,16 @@ MACRO gym_statue
 .beaten\@
 	jumpstd gymstatue2
 ENDM
+
+; Yellow's static Pokémon: battle text, then a wild battle; gone unless the player lost.
+MACRO static_mon
+;\1 species, \2 level, \3 beaten event, \4 battle text
+	showtext \4
+	cry \1
+	loadwildmon \1, \2
+	startbattle
+	reloadmapafterbattle
+	setevent \3
+	disappear LAST_TALKED
+	end
+ENDM

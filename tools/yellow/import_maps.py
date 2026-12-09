@@ -56,6 +56,7 @@ MONS = {  # Gen 1 overworld Pokémon sprites -> (species, PC palette)
     'SEEL': ('SEEL', 'WHITE'), 'SANDSHREW': ('SANDSHREW', 'BROWN'), 'ODDISH': ('ODDISH', 'BLUE'),
     'BIRD': ('PIDGEY', 'BROWN'), 'MONSTER': ('NIDORINO', 'PURPLE'),
 }
+STATIC_PALS = {'ZAPDOS': 'YELLOW', 'ARTICUNO': 'BLUE', 'MOLTRES': 'RED', 'MEWTWO': 'PURPLE'}  # their own sprite
 MOVES = {'UP': 'STANDING_UP', 'DOWN': 'STANDING_DOWN', 'LEFT': 'STANDING_LEFT',
          'RIGHT': 'STANDING_RIGHT', 'NONE': 'STANDING_DOWN', 'ANY_DIR': 'SPINRANDOM_SLOW'}
 WALKS = {'UP_DOWN': ('WALK_UP_DOWN', 2, 0), 'LEFT_RIGHT': ('WALK_LEFT_RIGHT', 0, 2)}
@@ -304,6 +305,11 @@ def obj_event(o, pcs, lab, flag, kind='OBJECTTYPE_COMMAND, jumptextfaceplayer'):
         return f'strengthboulder_event {x}, {yy}, {flag} ; {note}'
     if spr in MONS:
         mon, pal = MONS[spr]
+        if extra[:1] and extra[0] in STATIC_PALS:
+            mon, pal = extra[0], STATIC_PALS[extra[0]]
+        if kind.startswith('OBJECTTYPE_SCRIPT'):  # pokemon_event shows a cry text; a script runs its own
+            return (f'object_event {x}, {yy}, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, {mon}, -1, '
+                    f'PAL_MON_{pal}, OBJECTTYPE_SCRIPT, NO_FORM, {lab}, {flag} ; {note}')
         return (f'pokemon_event {x}, {yy}, {mon}, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_{pal}, '
                 f'{lab}, {flag} ; {note}')
     pc = SPRITES.get(spr, spr)
@@ -333,6 +339,16 @@ def trainer(tid, tr, wrap, used, name):
     return f'OBJECTTYPE_GENERICTRAINER, {sight}', f'{name}Trainer'
 
 
+def static_mon(tr, wrap, used, name, flag):
+    """((kind, label), object flag) of a Yellow static Pokémon; it stays gone via its beaten event."""
+    mon, level, ev, _, says, *_ = tr
+    if not (text := wrap.get(says)):
+        return None, flag
+    used[f'{name}Script'] = [f'static_mon {import_trainers.SPECIES.get(mon, mon)}, {level}, {ev}, {name}Text']
+    used[f'{name}Text'] = text
+    return ('OBJECTTYPE_SCRIPT, 0', f'{name}Script'), ev if flag == -1 else flag
+
+
 def events(m, pcs, txt, flags, trs, wrap, text, hidden):
     """maps/<Map>.asm: event header plus Yellow's plain texts (TODO if scripted).
 
@@ -356,6 +372,8 @@ def events(m, pcs, txt, flags, trs, wrap, text, hidden):
             tr = import_gyms.leader(gym, o, text, [t[2] for t in trs.values()], used)
         elif gym and o[5].endswith('_GYM_GUIDE'):
             tr = import_gyms.guide(gym, text, used)
+        elif o[5] in trs and trs[o[5]][0] not in import_trainers.CLASSES:
+            tr, f = static_mon(trs[o[5]], wrap, used, '.' + T.camel(o[5].removeprefix(pre)), f)
         else:
             tr = o[5] in trs and trainer(o[5], trs[o[5]], wrap, used, '.' + T.camel(o[5].removeprefix(pre)))
         return obj_event(o, pcs, tr[1], f, tr[0]) if tr else obj_event(o, pcs, lab(o[5]), f)

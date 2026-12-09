@@ -154,7 +154,7 @@ def write(Y, pc, header):
 
 
 def headers(Y, name):
-    """{TEXT id: (Yellow class, id, event, sight, battle, end, after labels)} for one map."""
+    """{TEXT id: (Yellow class or species, id or level, event, sight, battle, end, after labels)} for one map."""
     p = Y / f'scripts/{name}.asm'
     if not p.exists():
         return {}
@@ -163,8 +163,8 @@ def headers(Y, name):
              for lab, b in body.items() if b and b[0].startswith('trainer ')}
     objs = {}
     for o in lines(Y / f'data/maps/objects/{name}.asm'):
-        if o.startswith('object_event ') and 'OPP_' in o:
-            a = [s.strip() for s in o.removeprefix('object_event ').split(',')]
+        a = [s.strip() for s in o.removeprefix('object_event ').split(',')]
+        if o.startswith('object_event ') and len(a) == 8:  # trainer, or static Pokémon and level
             objs[a[5]] = (a[6].removeprefix('OPP_'), num(a[7]))
     impls = {}
     for line in lines(p):

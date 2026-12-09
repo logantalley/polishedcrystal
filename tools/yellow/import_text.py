@@ -63,14 +63,19 @@ def convert(body, chars):
     return out if out and out[0].startswith('text ') and out[-1] == 'done' else None
 
 
+CRY = ['call PlayCry', 'call WaitForSoundToFinish', 'jp TextScriptEnd']
+
+
 def far_label(impl, scripts):
-    """The text_far label impl prints, through at most one trivial farcall."""
+    """The text_far label impl prints, through at most one trivial farcall; a trailing
+    Pokémon cry is dropped (static_mon plays it)."""
     if len(impl) == 3 and impl[0] == 'text_asm' and impl[1].startswith('farcall ') and impl[2] == 'jp TextScriptEnd':
         impl = scripts.get(impl[1].split()[1], [])
         if impl[:4] != ['ld hl, .text', 'call PrintText', 'ret', '.text']:
             return None
         impl = impl[4:]
-    if impl[1:] == ['text_end'] and impl[0].startswith('text_far '):
+    cry = impl[1:3] == ['text_asm', impl[2:3] and impl[2]] and impl[2].startswith('ld a, ') and impl[3:] == CRY
+    if impl[:1] and impl[0].startswith('text_far ') and (impl[1:] == ['text_end'] or cry):
         return impl[0].split()[1]
     return None
 
