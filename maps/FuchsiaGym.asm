@@ -212,10 +212,7 @@ INCLUDE "data/maps/yellow_warps/FuchsiaGym.asm"
 .GuideScript:
 	checkevent EVENT_BEAT_KOGA
 	iftrue_jumptextfaceplayer .GuidePostText
-	faceplayer
-	opentext
-	writetext .GuidePreText
-	waitendtext
+	jumptextfaceplayer .GuidePreText
 
 .GuidePreText:
 	text "Yo! Champ in"

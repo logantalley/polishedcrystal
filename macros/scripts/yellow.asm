@@ -6,7 +6,7 @@ MACRO gym_leader
 	faceplayer
 	checkevent \3
 	IF _NARG > 7
-		iftrue \8
+		iftruefwd \8
 	ELSE
 		iftrue_jumptext \6PostText
 	ENDC

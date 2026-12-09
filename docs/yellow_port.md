@@ -133,17 +133,17 @@ CI, so runtime checks are manual.
    Yellow class to one PC class (`CLASSES`; PC display names renamed where
    Yellow differs: Jr.Trainer, Gambler, Cue Ball, Rocker, Channeler,
    Cooltrainer) and replaces its parties with Yellow's, numbered as in Yellow
-   (`data/trainers/yellow/`). Ordinary trainers become `generictrainer`
-   objects with Yellow's sight, flag and texts; E4, rival and Rocket-boss
-   Giovanni stay scripted by hand. Unnamed trainers print as their class only.
-   Parties with Yellow special moves list Gen 1 level-up moves, PC-removed
-   moves mapped by `MOVES`. RIVAL0-2 use Blue's pic and Gen 1 DVs, no final-mon
-   lines; RIVAL2 (Yellow's champion) plays champion music. PC's Armored Mewtwo
-   (GIOVANNI 1) is gone. Koga is a Kanto Leader; Lance (PC's CHAMPION class),
-   Lorelei and Agatha are Elite Four. Music as in Yellow: Lance gym-leader,
-   other E4 plain trainer, Giovanni gym-leader in his gym (party 3), else
-   Rocket (Yellow: plain). M6: other classes' DVs/EVs and AI are still PC's; Jessie & James are GRUNTM 42-45 (PC's
-   JESSIE_JAMES class unused); `import_maps.py` regenerates
+   (`data/trainers/yellow/`). Ordinary trainers become `generictrainer` objects
+   with Yellow's sight, flag and texts; E4, rival and Rocket-boss Giovanni stay
+   scripted by hand. Unnamed trainers print as their class only. Parties with
+   Yellow special moves list Gen 1 level-up moves, PC-removed moves mapped by
+   `MOVES`. RIVAL0-2 use Blue's pic and Gen 1 DVs, no final-mon lines; RIVAL2
+   (Yellow's champion) plays champion music. PC's Armored Mewtwo (GIOVANNI 1)
+   is gone. Koga is a Kanto Leader; Lance (PC's CHAMPION class), Lorelei and
+   Agatha are Elite Four. Music as in Yellow: Lance gym-leader, other E4 plain
+   trainer, Giovanni gym-leader in his gym (party 3), else Rocket (Yellow:
+   plain). M6: other classes' DVs/EVs and AI are still PC's; Jessie & James are
+   GRUNTM 42-45 (PC's JESSIE_JAMES class unused); `import_maps.py` regenerates
    `data/trainers/yellow/` every run, so tune parties via the importer.
    M4e gyms: `import_gyms.py` (`GYMS`) generates each leader as one
    `gym_leader` macro call (`macros/scripts/yellow.asm`: battle, badge, TM,

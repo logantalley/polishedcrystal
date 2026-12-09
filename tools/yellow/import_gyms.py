@@ -7,7 +7,7 @@ wording, and a substitute TM Yellow never explained gets no explanation.
 from collections import namedtuple
 
 Gym = namedtuple('Gym', 'leader beaten badge tm pre win info post tm_text guide guide_ask won after rename',
-                 defaults=(None, None, (), [], None, {}))
+                 defaults=(None, None, (), (), None, ()))
 
 
 def gym(m, leader, badge, tm, y=None, beaten=None, pre='PreBattle', post='PostBattleAdvice', info=None, **kw):
@@ -21,12 +21,12 @@ GYMS = dict((
     gym('PewterGym', 'BROCK', 'BOULDERBADGE', 'TM_SANDSTORM',
         guide=('_PewterGymGuideAdviceText', '_PewterGymGuidePostBattleText'),
         guide_ask=('_PewterGymGuidePreAdviceText', '_PewterGymGuideBeginAdviceText', '_PewterGymGuideFreeServiceText'),
-        won=['setevent EVENT_HIDE_GYM_GUY', 'setevent EVENT_HIDE_ROUTE_22_RIVAL_1',
+        won=('setevent EVENT_HIDE_GYM_GUY', 'setevent EVENT_HIDE_ROUTE_22_RIVAL_1',
              'clearevent EVENT_1ST_ROUTE22_RIVAL_BATTLE', 'clearevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE',
-             'setmapscene ROUTE_22, SCENE_ROUTE22_NOOP']),
+             'setmapscene ROUTE_22, SCENE_ROUTE22_NOOP')),
     gym('CeruleanGym', 'MISTY', 'CASCADEBADGE', 'TM_WATER_PULSE', post='TM11Explanation',
         guide=('_CeruleanGymGymGuideChampInMakingText', '_CeruleanGymGymGuideBeatMistyText'),
-        rename={'TM11': 'TM63', 'BUBBLEBEAM!': 'WATER PULSE!'}),
+        rename=(('TM11', 'TM63'), ('BUBBLEBEAM!', 'WATER PULSE!'))),
     gym('VermilionGym', 'LT_SURGE', 'THUNDERBADGE', 'TM_THUNDERBOLT', y='LTSurge', tm_text='_TM24ExplanationText',
         guide=('_VermilionGymGymGuideChampInMakingText', '_VermilionGymGymGuideBeatLTSurgeText')),
     gym('CeladonGym', 'ERIKA', 'RAINBOWBADGE', 'TM_GIGA_DRAIN', info='_CeladonGymRainbowBadgeInfoText'),
@@ -37,12 +37,13 @@ GYMS = dict((
         guide=('_SaffronGymGuideChampInMakingText', '_SaffronGymGuideBeatSabrinaText')),
     gym('CinnabarGym', 'BLAINE', 'VOLCANOBADGE', 'TM_FIRE_BLAST', tm_text='_CinnabarGymBlaineTM38ExplanationText',
         guide=('_CinnabarGymGymGuideChampInMakingText', '_CinnabarGymGymGuideBeatBlaineText'),
-        won=[f'setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_{i}' for i in range(7)]),
+        won=tuple(f'setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_{i}' for i in range(7))),
     gym('ViridianGym', 'GIOVANNI', 'EARTHBADGE', 'TM_STONE_EDGE', beaten='EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI',
         guide=('_ViridianGymGuidePreBattleText', '_ViridianGymGuidePostBattleText'),
-        won=['setevent EVENT_2ND_ROUTE22_RIVAL_BATTLE', 'setevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE',
-             'clearevent EVENT_HIDE_ROUTE_22_RIVAL_2'],
-        after=['special Special_FadeBlackQuickly', 'disappear LAST_TALKED', 'special Special_FadeInQuickly', 'end']),
+        won=('setevent EVENT_2ND_ROUTE22_RIVAL_BATTLE', 'setevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE',
+             'clearevent EVENT_HIDE_ROUTE_22_RIVAL_2'),
+        after=('special Special_FadeBlackQuickly', 'special Special_ReloadSpritesNoPalettes', 'disappear LAST_TALKED',
+               'pause 15', 'special Special_FadeInQuickly', 'end')),
 ))
 
 
@@ -56,7 +57,7 @@ def leader(g, o, text, trainer_events, used):
     """(kind, label) of the leader object; fills used with its script and texts."""
     def get(lab):
         body = text(lab)
-        for old, new in g.rename.items():
+        for old, new in g.rename:
             body = body and [l.replace(old, new) for l in body]
         return body
     texts = {'Pre': g.pre, 'Win': g.win, 'Badge': g.info, 'Post': g.post, 'TM': g.tm_text}
@@ -64,7 +65,7 @@ def leader(g, o, text, trainer_events, used):
     if not all(texts.values()):
         return None
     texts['Win'] = win_text(texts['Win'])
-    name = '.' + (g.leader.title().replace('_', ''))
+    name = '.' + g.leader.title().replace('_', '')
     used[f'{name}Script'] = [f'gym_leader {g.leader}, {o[7]}, {g.beaten}, {g.badge}, {g.tm}, {name}, '
                              f'{int("TM" in texts)}' + (f', {name}After' if g.after else '')]
     used[f'{name}Won'] = [*(f'setevent {e}' for e in trainer_events), *g.won, 'end']
@@ -82,10 +83,9 @@ def guide(g, text, used):
     ask = ['writetext .GuideAskText', 'yesorno', 'iffalsefwd .GuideNo', 'writetext .GuideYesText',
            'sjumpfwd .GuideAdvice'] if g.guide_ask else []
     used['.GuideScript'] = [f'checkevent {g.beaten}', 'iftrue_jumptextfaceplayer .GuidePostText',
-                            'faceplayer', 'opentext', *ask]
-    if ask:
+                            *(['faceplayer', 'opentext', *ask] if ask else ['jumptextfaceplayer .GuidePreText'])]
+    if ask:  # .GuideNo falls through to .GuideAdvice: used keeps insertion order
         used['.GuideNo'] = ['writetext .GuideNoText']
-        used['.GuideAdvice'] = ['promptbutton']
-    used['.GuideAdvice' if ask else '.GuideScript'] += ['writetext .GuidePreText', 'waitendtext']
+        used['.GuideAdvice'] = ['promptbutton', 'writetext .GuidePreText', 'waitendtext']
     used.update({f'.Guide{k}Text': v for k, v in texts.items()})
     return 'OBJECTTYPE_SCRIPT, 0', '.GuideScript'

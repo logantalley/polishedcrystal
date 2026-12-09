@@ -88,10 +88,7 @@ INCLUDE "data/maps/yellow_warps/CinnabarGym.asm"
 .GuideScript:
 	checkevent EVENT_BEAT_BLAINE
 	iftrue_jumptextfaceplayer .GuidePostText
-	faceplayer
-	opentext
-	writetext .GuidePreText
-	waitendtext
+	jumptextfaceplayer .GuidePreText
 
 .GuidePreText:
 	text "Yo! Champ in"

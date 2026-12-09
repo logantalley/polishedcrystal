@@ -114,10 +114,7 @@ INCLUDE "data/maps/yellow_warps/CeruleanGym.asm"
 .GuideScript:
 	checkevent EVENT_BEAT_MISTY
 	iftrue_jumptextfaceplayer .GuidePostText
-	faceplayer
-	opentext
-	writetext .GuidePreText
-	waitendtext
+	jumptextfaceplayer .GuidePreText
 
 .GuidePreText:
 	text "Yo! Champ in"

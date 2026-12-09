@@ -43,7 +43,9 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 .GiovanniAfter:
 	showtext .GiovanniPostText
 	special Special_FadeBlackQuickly
+	special Special_ReloadSpritesNoPalettes
 	disappear LAST_TALKED
+	pause 15
 	special Special_FadeInQuickly
 	end
 
@@ -244,10 +246,7 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 .GuideScript:
 	checkevent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
 	iftrue_jumptextfaceplayer .GuidePostText
-	faceplayer
-	opentext
-	writetext .GuidePreText
-	waitendtext
+	jumptextfaceplayer .GuidePreText
 
 .GuidePreText:
 	text "Yo! Champ in"

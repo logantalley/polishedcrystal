@@ -141,10 +141,7 @@ INCLUDE "data/maps/yellow_warps/VermilionGym.asm"
 .GuideScript:
 	checkevent EVENT_BEAT_LT_SURGE
 	iftrue_jumptextfaceplayer .GuidePostText
-	faceplayer
-	opentext
-	writetext .GuidePreText
-	waitendtext
+	jumptextfaceplayer .GuidePreText
 
 .GuidePreText:
 	text "Yo! Champ in"
