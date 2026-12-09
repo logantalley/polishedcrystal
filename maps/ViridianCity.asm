@@ -29,7 +29,7 @@ INCLUDE "data/maps/yellow_warps/ViridianCity.asm"
 	object_event 18, 9, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityPrivatePropertyText, EVENT_HIDE_LYING_OLD_MAN
 	object_event 6, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityFisherText, -1
 	object_event 17, 5, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityOldManScript, EVENT_HIDE_OLD_MAN_1
-	object_event 18, 9, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityLosingMyTouchText, EVENT_HIDE_OLD_MAN_2
+	object_event 18, 9, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityOldMan2Script, EVENT_HIDE_OLD_MAN_2
 	cuttree_event 14, 4, -1
 	cuttree_event 8, 22, -1
 
@@ -45,11 +45,22 @@ ViridianCityPrivatePropertyScript:
 ViridianCityCatchDemoScript:
 	turnobject VIRIDIANCITY_OLD_MAN2, RIGHT
 	turnobject PLAYER, LEFT
+	sjumpfwd ViridianCityCatchDemo
+
+ViridianCityOldMan2Script:
+	checkevent EVENT_COMPLETED_CATCH_TRAINING
+	iftrue_jumptextfaceplayer ViridianCityLosingMyTouchText
+	faceplayer
+ViridianCityCatchDemo:
 	showtext ViridianCityHadMyCoffeeNowText
 	setevent EVENT_INITIAL_CATCH_TRAINING ; this demo's ball fails
 	scall ViridianCityCatchTutorialScript
 	setevent EVENT_COMPLETED_CATCH_TRAINING
 	showtext ViridianCityLosingMyTouchText
+	readvar VAR_XCOORD
+	ifequalfwd 19, .leave
+	applyonemovement VIRIDIANCITY_OLD_MAN2, step_right ; out of the player's way
+.leave
 	applymovement VIRIDIANCITY_OLD_MAN2, ViridianCityOldManLeavesMovement
 	disappear VIRIDIANCITY_OLD_MAN2 ; reappears as OLD_MAN_1 once you visit the Mart
 	setscene SCENE_VIRIDIANCITY_NOOP
@@ -81,7 +92,7 @@ ViridianCityGymDoorScript:
 	readvar VAR_BADGES
 	ifgreater 6, .unlock
 	showtext ViridianCityGymLockedText
-	applyonemovement PLAYER, step_down
+	applyonemovement PLAYER, jump_step_down ; over the ledge
 .open
 	end
 

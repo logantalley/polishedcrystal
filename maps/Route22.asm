@@ -1,13 +1,15 @@
 Route22_MapScriptHeader:
 	def_scene_scripts
+	scene_script DoNothingScript, SCENE_ROUTE22_NOOP
+	scene_script DoNothingScript, SCENE_ROUTE22_RIVAL1
 
 	def_callbacks
 
 INCLUDE "data/maps/yellow_warps/Route22.asm"
 
 	def_coord_events
-	coord_event 29,  4, SCENE_ALWAYS, Route22RivalAboveScript
-	coord_event 29,  5, SCENE_ALWAYS, Route22RivalLeftScript
+	coord_event 29,  4, SCENE_ROUTE22_RIVAL1, Route22RivalAboveScript
+	coord_event 29,  5, SCENE_ROUTE22_RIVAL1, Route22RivalLeftScript
 
 	def_bg_events
 	bg_event  7, 11, BGEVENT_JUMPTEXT, Route22PokemonLeagueSignText
@@ -21,7 +23,7 @@ INCLUDE "data/maps/yellow_warps/Route22.asm"
 
 ; The rival walks right from (25,5) to meet the player at (29,4) or (29,5).
 Route22RivalAboveScript:
-	scall Route22RivalWantsBattle
+	scall Route22RivalNoticesScript
 	applymovement ROUTE22_RIVAL1, Route22RivalApproachBelowMovement
 	turnobject ROUTE22_RIVAL1, UP
 	turnobject PLAYER, DOWN
@@ -30,7 +32,7 @@ Route22RivalAboveScript:
 	sjumpfwd Route22Rival1ExitScript
 
 Route22RivalLeftScript:
-	scall Route22RivalWantsBattle
+	scall Route22RivalNoticesScript
 	applymovement ROUTE22_RIVAL1, Route22RivalApproachLeftMovement
 	turnobject ROUTE22_RIVAL1, RIGHT
 	turnobject PLAYER, LEFT
@@ -42,21 +44,15 @@ Route22Rival1ExitScript:
 	disappear ROUTE22_RIVAL1
 	clearevent EVENT_1ST_ROUTE22_RIVAL_BATTLE
 	clearevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE
+	setscene SCENE_ROUTE22_NOOP
 	playmapmusic
 	end
 
-; Returns to the caller only if the first battle is due; M6 adds the second.
-Route22RivalWantsBattle:
-	checkevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE
-	iffalsefwd .no
-	checkevent EVENT_1ST_ROUTE22_RIVAL_BATTLE
-	iffalsefwd .no
+; M6 adds the second battle.
+Route22RivalNoticesScript:
 	showemote EMOTE_SHOCK, ROUTE22_RIVAL1, 15
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	end
-
-.no
-	endall
 
 Route22Rival1BattleScript:
 	showtext Route22RivalBeforeBattleText1

@@ -1211,6 +1211,7 @@ wPalletTownSceneID:: db
 wOaksLabSceneID:: db
 wViridianMartSceneID:: db
 wViridianCitySceneID:: db
+wRoute22SceneID:: db
 	ds 90 - (@ - wMapSceneVars)
 
 ; fight counts

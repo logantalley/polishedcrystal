@@ -224,6 +224,7 @@ OaksLabOakScript:
 	setevent EVENT_HIDE_LYING_OLD_MAN
 	clearevent EVENT_HIDE_OLD_MAN_2
 	setmapscene VIRIDIAN_CITY, SCENE_VIRIDIANCITY_CATCH_DEMO
+	setmapscene ROUTE_22, SCENE_ROUTE22_RIVAL1
 	playmusic MUSIC_RIVAL_AFTER
 	applymovement OAKSLAB_RIVAL, OaksLabRivalLeavesMovement
 	disappear OAKSLAB_RIVAL

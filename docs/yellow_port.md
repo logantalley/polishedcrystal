@@ -125,6 +125,8 @@ CI, so runtime checks are manual.
    `GetPokeBallWobble`), the re-demo, the gym lock (7 badges). M6: the
    fisher's TM42, the 2nd Route 22 battle, the rival's evolved Eevee (lost
    lab → Vaporeon, else beat Route 22 #1 → Jolteon, else Flareon).
+   M4b part 3: Mom heals; Daisy gives PC's Map Card (renamed Town Map) plus
+   the Pokégear shell until M7, then walks; Red's TV.
    The importer also reads text behind trivial `farcall` print routines and
    maps Mart/Pokémon Center signs to PC's `martsign`/`pokecentersign`.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
