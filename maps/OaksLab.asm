@@ -91,12 +91,8 @@ OaksLabEeveeBallScript:
 	opentext
 	writetext OaksLabOakGivesText
 	promptbutton
-	writetext OaksLabReceivedPikachuText
-	playsound SFX_CAUGHT_MON
-	waitsfx
-	promptbutton
+	givepoke PIKACHU, 5 ; prints the receipt
 	closetext
-	givepoke PIKACHU, 5
 	setevent EVENT_GOT_STARTER
 	setscene SCENE_OAKSLAB_RIVAL_BATTLE
 	end
@@ -120,6 +116,9 @@ OaksLabRivalBattleScript:
 	startbattle
 	dontrestartmapmusic
 	reloadmap
+	iffalsefwd .won ; M6: Yellow's rival evolves Eevee by this result
+	setevent EVENT_LOST_TO_RIVAL_IN_OAKS_LAB
+.won
 	special HealParty
 	setevent EVENT_BATTLED_RIVAL_IN_OAKS_LAB
 	playmusic MUSIC_RIVAL_AFTER
@@ -363,11 +362,6 @@ OaksLabOakGivesText:
 	line "I caught it in"
 	cont "the wild and it's"
 	cont "not tame yet."
-	done
-
-OaksLabReceivedPikachuText:
-	text "<PLAYER> received"
-	line "a PIKACHU!"
 	done
 
 OaksLabRivalIllTakeYouOnText:

@@ -29,7 +29,7 @@ INCLUDE "gfx/trainers/blaine.pal"
 INCLUDE "gfx/trainers/blue.pal"
 INCLUDE "gfx/trainers/red.pal"
 INCLUDE "gfx/trainers/leaf.pal"
-INCLUDE "gfx/trainers/rival1.pal"
+INCLUDE "gfx/trainers/blue.pal" ; rival0: Yellow's rival
 INCLUDE "gfx/trainers/rival1.pal"
 INCLUDE "gfx/trainers/rival2.pal"
 INCLUDE "gfx/trainers/lyra1.pal"
