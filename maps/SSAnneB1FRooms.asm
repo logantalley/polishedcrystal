@@ -64,7 +64,7 @@ INCLUDE "data/maps/yellow_warps/SSAnneB1FRooms.asm"
 	done
 
 .Sailor3BeatenText:
-	text "OK, "
+	text "OK,"
 	line "you're not bad."
 	done
 

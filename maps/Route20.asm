@@ -182,7 +182,7 @@ INCLUDE "data/maps/yellow_warps/Route20.asm"
 
 .Swimmer9Trainer:
 	generictrainer BEAUTY, 8, EVENT_BEAT_ROUTE_20_TRAINER_9, .Swimmer9SeenText, .Swimmer9BeatenText
-	text "CINNABAR is a "
+	text "CINNABAR is a"
 	line "volcanic island!"
 	done
 

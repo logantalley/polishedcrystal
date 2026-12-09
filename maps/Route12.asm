@@ -156,7 +156,7 @@ INCLUDE "data/maps/yellow_warps/Route12.asm"
 	done
 
 .SignText:
-	text "ROUTE 12 "
+	text "ROUTE 12"
 	line "North to LAVENDER"
 	done
 

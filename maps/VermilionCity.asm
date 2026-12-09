@@ -83,7 +83,7 @@ INCLUDE "data/maps/yellow_warps/VermilionCity.asm"
 	text "VERMILION CITY"
 	line "POKéMON GYM"
 	cont "LEADER: LT.SURGE"
-	para "The Lightning "
+	para "The Lightning"
 	line "American!"
 	done
 

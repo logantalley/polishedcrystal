@@ -29,7 +29,7 @@ INCLUDE "data/maps/yellow_warps/PewterCity.asm"
 	text "It's rumored that"
 	line "CLEFAIRYs came"
 	cont "from the moon!"
-	para "They appeared "
+	para "They appeared"
 	line "after MOON STONE"
 	cont "fell on MT.MOON."
 	done

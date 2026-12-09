@@ -46,7 +46,7 @@ INCLUDE "data/maps/yellow_warps/FuchsiaPokecenter.asm"
 	jumpstd pcscript
 
 .FuchsiaCityPokecenterGuyText:
-	text "If you're studying "
+	text "If you're studying"
 	line "POKéMON, visit"
 	cont "the SAFARI ZONE."
 	para "It has all sorts"

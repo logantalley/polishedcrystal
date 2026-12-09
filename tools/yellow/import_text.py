@@ -45,7 +45,7 @@ def convert(body, chars):
         if s:
             s = s.removeprefix('"').removesuffix('"')
             end = s.endswith('@')
-            s = re.sub('|'.join(map(re.escape, TOKENS)), lambda m: TOKENS[m[0]], s.removesuffix('@'))
+            s = re.sub('|'.join(map(re.escape, TOKENS)), lambda m: TOKENS[m[0]], s.removesuffix('@')).rstrip()
             if '@' in s or any(c not in chars for c in re.findall(r'<[^>]*>|.', s)):
                 return None
             out.append(f'{op} "{s}"')

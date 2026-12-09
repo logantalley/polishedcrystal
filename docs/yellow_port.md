@@ -163,8 +163,9 @@ CI, so runtime checks are manual.
    Hand-edited maps got theirs by hand (Oak's posters/e-mail, Blue's shelves,
    Viridian's Potion). Plain text routines (a far text, maybe face-up, a
    Pokémon pic or cry) and bench guys (Yellow's table; Saffron's by Silph
-   event) are resolved from Yellow's engine; PC shows the pic before the text,
-   and fossils show the living Pokémon until M7. Skipped with a warning, later
+   event) are resolved from Yellow's engine, pic and text in Yellow's order;
+   fossils show the living Pokémon until M7, and the TM pamphlet keeps Yellow's
+   Gen 1 TM/HM counts. Skipped with a warning, later
    in M4: school blackboard and notebook, link cable help, Bill's PC, cable
    club, Mansion switches, Surge's cans, Cinnabar quiz, Game Corner slots and
    coins.

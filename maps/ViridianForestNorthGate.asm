@@ -16,7 +16,7 @@ INCLUDE "data/maps/yellow_warps/ViridianForestNorthGate.asm"
 
 .SuperNerdText:
 	text "Many POKéMON live"
-	line "only in forests "
+	line "only in forests"
 	cont "and caves."
 	para "You need to look"
 	line "everywhere to get"

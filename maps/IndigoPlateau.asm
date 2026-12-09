@@ -9,8 +9,8 @@ INCLUDE "data/maps/yellow_warps/IndigoPlateau.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event  8, 13, BGEVENT_UP, .PrintIndigoPlateauHQTextScript ; PrintIndigoPlateauHQText
-	bg_event 11, 13, BGEVENT_UP, .PrintIndigoPlateauHQTextScript ; PrintIndigoPlateauHQText
+	bg_event  8, 13, BGEVENT_UP, .PrintIndigoPlateauHQScript ; PrintIndigoPlateauHQText
+	bg_event 11, 13, BGEVENT_UP, .PrintIndigoPlateauHQScript ; PrintIndigoPlateauHQText
 
 	def_object_events
 
@@ -19,5 +19,5 @@ INCLUDE "data/maps/yellow_warps/IndigoPlateau.asm"
 	line "POKéMON LEAGUE HQ"
 	done
 
-.PrintIndigoPlateauHQTextScript:
+.PrintIndigoPlateauHQScript:
 	jumptext .IndigoPlateauHQText

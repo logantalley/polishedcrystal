@@ -63,7 +63,7 @@ INCLUDE "data/maps/yellow_warps/SSAnne1FRooms.asm"
 	done
 
 .YoungsterBeatenText:
-	text "Wow! "
+	text "Wow!"
 	line "You're great!"
 	done
 

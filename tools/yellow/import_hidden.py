@@ -19,45 +19,53 @@ SCRIPTS = {  # function: (bg type, label, script)
     'OpenPokemonCenterPC': ('BGEVENT_UP', '.PCScript', ['jumpstd pcscript']),
     'OpenRedsPC': ('BGEVENT_READ', '.RedsPCScript', ['opentext', 'special Special_PlayersHousePC', 'endtext']),
 }
-NOOPS = {'ld a, [wSpritePlayerStateData1FacingDirection]', 'cp SPRITE_FACING_UP', 'ret nz', 'ret', 'xor a',
-         'call EnableAutoTextBoxDrawing', 'ld [wCurPartySpecies], a', 'ldh [hAutoBGTransferEnabled], a'}
+FACE_UP = ['ld a, [wSpritePlayerStateData1FacingDirection]', 'cp SPRITE_FACING_UP', 'ret nz']
+PIC = ['ld [wCurPartySpecies], a', 'call PlayCry', 'call DisplayMonFrontSpriteInBox',
+       'xor a', 'ldh [hAutoBGTransferEnabled], a']
 Hidden = namedtuple('Hidden', 'events flags texts bench')
-Text = namedtuple('Text', 'bg pic cry event fars')  # fars: [far label], or [unset, set] by event
+# fars: [far label], or [unset, set] by event; pic: species or None; text_first: text before pic
+Text = namedtuple('Text', 'bg fars pic cry event text_first', defaults=(None, False, None, False))
 
 
 def far(eng, lab):
     """[far label] of a `text_far X / text_end` label, else None."""
     body = eng.get(lab, [])
-    return [body[0].split()[1]] if body[:1] and body[0].startswith('text_far ') else None
+    ok = body[:1] and body[0].startswith('text_far ') and body[1:] in (['text_end'], ['text_waitbutton', 'text_end'])
+    return [body[0].split()[1]] if ok else None
 
 
 def plain(eng, f):
-    """Text of a hidden text routine (or predef text) f, if it only shows a far text."""
+    """Text of a hidden text routine (or predef text) f: [face-up check,] then a far text and maybe a
+    Pokémon pic and cry, in either order, then ret."""
     if fars := far(eng, f):
-        return Text('BGEVENT_READ', None, False, None, fars)
-    body, species, fars = eng.get(f, []), None, None
-    for line in body:
-        op, _, arg = line.partition(' ')
-        if op == 'ld' and arg.startswith('a, ') and arg[3:].isidentifier():
-            species = arg[3:].removeprefix('FOSSIL_')  # M7: Yellow's fossil pics
-        elif op in ('tx_pre', 'tx_pre_jump'):
-            fars = far(eng, arg)
-        elif line not in NOOPS | {'call PlayCry', 'call DisplayMonFrontSpriteInBox'}:
-            return None
-    return fars and Text('BGEVENT_UP' if 'cp SPRITE_FACING_UP' in body else 'BGEVENT_READ',
-                         'call DisplayMonFrontSpriteInBox' in body and SPECIES.get(species, species),
-                         'call PlayCry' in body, None, fars)
+        return Text('BGEVENT_READ', fars)
+    body = eng.get(f, [])
+    up = body[:3] == FACE_UP
+    body = body[3 if up else 0:]
+    body = [l for l in body if l != 'call EnableAutoTextBoxDrawing']
+    tx = [i for i, l in enumerate(body) if l.split(' ')[0] in ('tx_pre', 'tx_pre_jump')]
+    i = tx[0] if len(tx) == 1 else None
+    if i is None or body[-1] != 'ret' and not (i == len(body) - 1 and body[i].startswith('tx_pre_jump ')):
+        return None
+    pic, species = body[:i] + body[i + 1:-1 if body[-1] == 'ret' else None], None
+    if pic[:1] and pic[0].startswith('ld a, ') and pic[0][6:].isidentifier():
+        species = pic.pop(0)[6:].removeprefix('FOSSIL_')  # M7: Yellow's fossil pics
+    if any(l not in PIC for l in pic) or bool(species) != ('call DisplayMonFrontSpriteInBox' in pic):
+        return None
+    fars = far(eng, body[i].split()[1])
+    return fars and Text('BGEVENT_UP' if up else 'BGEVENT_READ', fars, SPECIES.get(species, species),
+                         'call PlayCry' in pic, None, i == 0 and bool(species))
 
 
 def bench(eng, lab, facing):
     """Text of a bench guy: a far text, or two picked by `CheckEvent E` (set: the first `ld hl`)."""
     bg = 'BGEVENT_' + facing.removeprefix('SPRITE_FACING_')
     if fars := far(eng, lab):
-        return Text(bg, None, False, None, fars)
+        return Text(bg, fars)
     body = eng.get(lab, [])
     ev = next((l.split()[1] for l in body if l.startswith('CheckEvent ')), None)
     texts = [far(eng, l.split()[-1]) for l in body if l.startswith('ld hl, ')]
-    return ev and len(texts) == 2 and all(texts) and Text(bg, None, False, ev, texts[1] + texts[0])
+    return ev and len(texts) == 2 and all(texts) and Text(bg, texts[1] + texts[0], event=ev)
 
 
 def load(Y):
@@ -94,12 +102,18 @@ def bg_events(m, h, gym, used, text):
             return None
         for lab, body in zip(labs, bodies):
             script(lab, body)
-        pre = [*(['reanchormap', f'pokepic {t.pic}'] if t.pic else []), *([f'cry {t.pic}'] if t.cry else []),
-               *(['waitbutton', 'closepokepic'] if t.pic else []),
-               *([f'checkevent {t.event}', f'iftrue_jumptext {labs[1]}'] if t.event else [])]
-        if not pre and t.bg == 'BGEVENT_READ':
+        pic = []
+        if t.pic:
+            pic = ['reanchormap', f'pokepic {t.pic}', *([f'cry {t.pic}'] if t.cry else []), 'waitbutton', 'closepokepic']
+        if t.event:
+            body = [f'checkevent {t.event}', f'iftrue_jumptext {labs[1]}', f'jumptext {labs[0]}']
+        elif t.text_first:
+            body = [f'showtext {labs[0]}', *pic, 'end']
+        elif pic or t.bg != 'BGEVENT_READ':
+            body = [*pic, f'jumptext {labs[0]}']
+        else:
             return f'BGEVENT_JUMPTEXT, {labs[0]}'
-        return f'{t.bg}, ' + script(f'.{name}Script', [*pre, f'jumptext {labs[0]}'])
+        return f'{t.bg}, ' + script(f'.{name.removesuffix("Text")}Script', body)
 
     out, skipped = [], []
     for x, y, f, a in h.events.get(m, ()):

@@ -28,9 +28,10 @@ INCLUDE "data/maps/yellow_warps/Route15Gate2F.asm"
 	done
 
 .Route15GateLeftBinocularsScript:
+	showtext .Route15UpstairsBinocularsText
 	reanchormap
 	pokepic ARTICUNO
 	cry ARTICUNO
 	waitbutton
 	closepokepic
-	jumptext .Route15UpstairsBinocularsText
+	end

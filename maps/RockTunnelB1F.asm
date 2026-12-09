@@ -32,7 +32,7 @@ INCLUDE "data/maps/yellow_warps/RockTunnelB1F.asm"
 
 .CooltrainerF1Trainer:
 	generictrainer PICNICKER, 9, EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_0, .CooltrainerF1SeenText, .CooltrainerF1BeatenText
-	text "I want to go "
+	text "I want to go"
 	line "home!"
 	done
 

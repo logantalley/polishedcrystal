@@ -16,8 +16,8 @@ INCLUDE "data/maps/yellow_warps/Route2TradeHouse.asm"
 
 .ScientistText:
 	text "A fainted POKéMON"
-	line "can't fight. But, "
-	cont "it can still use "
+	line "can't fight. But,"
+	cont "it can still use"
 	cont "moves like CUT!"
 	done
 
