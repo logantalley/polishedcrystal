@@ -14,7 +14,7 @@ INCLUDE "data/maps/yellow_warps/Route12.asm"
 	bg_event  2, 63, BGEVENT_ITEM + HYPER_POTION, EVENT_ROUTE_12_HIDDEN_HYPER_POTION ; HiddenItems
 
 	def_object_events
-	object_event 10, 62, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_SNORLAX, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .SnorlaxText, EVENT_HIDE_ROUTE_12_SNORLAX ; TEXT_ROUTE12_SNORLAX
+	object_event 10, 62, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_SNORLAX, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SnorlaxScript, EVENT_HIDE_ROUTE_12_SNORLAX ; TEXT_ROUTE12_SNORLAX
 	object_event 14, 31, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Fisher1Trainer, -1 ; TEXT_ROUTE12_FISHER1, OPP_FISHER, 3
 	object_event 5, 39, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Fisher2Trainer, -1 ; TEXT_ROUTE12_FISHER2, OPP_FISHER, 4
 	object_event 11, 92, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .CooltrainerMTrainer, -1 ; TEXT_ROUTE12_COOLTRAINER_M, OPP_JR_TRAINER_M, 9
@@ -31,6 +31,22 @@ INCLUDE "data/maps/yellow_warps/Route12.asm"
 	text "A sleeping POKéMON"
 	line "blocks the way!"
 	done
+
+.SnorlaxWokeUpText:
+	text "SNORLAX woke up!"
+	para "It attacked in a"
+	line "grumpy rage!"
+	done
+
+.SnorlaxCalmedDownText:
+	text "SNORLAX calmed"
+	line "down! With a big"
+	cont "yawn, it returned"
+	cont "to the mountains!"
+	done
+
+.SnorlaxScript:
+	snorlax 30, EVENT_BEAT_ROUTE12_SNORLAX, .SnorlaxText, .SnorlaxWokeUpText, .SnorlaxCalmedDownText
 
 .Fisher1SeenText:
 	text "Yeah! I got a"

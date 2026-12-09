@@ -19,7 +19,7 @@ INCLUDE "data/maps/yellow_warps/Route16.asm"
 	object_event 9, 11, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Biker4Trainer, -1 ; TEXT_ROUTE16_BIKER4, OPP_BIKER, 6
 	object_event 6, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Biker5Trainer, -1 ; TEXT_ROUTE16_BIKER5, OPP_CUE_BALL, 3
 	object_event 3, 12, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Biker6Trainer, -1 ; TEXT_ROUTE16_BIKER6, OPP_BIKER, 7
-	object_event 26, 10, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_SNORLAX, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .SnorlaxText, EVENT_HIDE_ROUTE_16_SNORLAX ; TEXT_ROUTE16_SNORLAX
+	object_event 26, 10, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_SNORLAX, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SnorlaxScript, EVENT_HIDE_ROUTE_16_SNORLAX ; TEXT_ROUTE16_SNORLAX
 	cuttree_event 34, 9, -1
 
 .Biker1SeenText:
@@ -124,6 +124,21 @@ INCLUDE "data/maps/yellow_warps/Route16.asm"
 	text "A sleeping POKéMON"
 	line "blocks the way!"
 	done
+
+.SnorlaxWokeUpText:
+	text "SNORLAX woke up!"
+	para "It attacked in a"
+	line "grumpy rage!"
+	done
+
+.SnorlaxReturnedToMountainsText:
+	text "With a big yawn,"
+	line "SNORLAX returned"
+	cont "to the mountains!"
+	done
+
+.SnorlaxScript:
+	snorlax 30, EVENT_BEAT_ROUTE16_SNORLAX, .SnorlaxText, .SnorlaxWokeUpText, .SnorlaxReturnedToMountainsText
 
 .CyclingRoadSignText:
 	text "Enjoy the slope!"

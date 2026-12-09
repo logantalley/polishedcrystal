@@ -366,6 +366,19 @@ def gift(tid, text, used, name):
     return 'OBJECTTYPE_SCRIPT, 0', f'{name}Script'
 
 
+# Yellow's Snorlax by TEXT_ID: route, its after-battle text
+SNORLAX = {'TEXT_ROUTE12_SNORLAX': ('Route12', 'CalmedDown'), 'TEXT_ROUTE16_SNORLAX': ('Route16', 'ReturnedToMountains')}
+
+
+def snorlax(tid, wrap, used):
+    """(kind, label) of a Yellow Snorlax, woken by the Poké Flute."""
+    r, after = SNORLAX[tid]
+    labs = [f'.Snorlax{t}Text' for t in ('', 'WokeUp', after)]
+    used.update({lab: wrap[r + lab[1:]] for lab in labs})
+    used['.SnorlaxScript'] = [f'snorlax 30, EVENT_BEAT_{r.upper()}_SNORLAX, ' + ', '.join(labs)]
+    return 'OBJECTTYPE_SCRIPT, 0', '.SnorlaxScript'
+
+
 def static_mon(tr, wrap, cries, used, name):
     """(kind, label) of a Yellow static Pokémon, crying where Yellow does."""
     mon, level, ev, _, says, *_ = tr
@@ -400,6 +413,8 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden):
             tr = import_gyms.leader(gym, o, text, [t[2] for t in trs.values()], used)
         elif gym and o[5].endswith('_GYM_GUIDE'):
             tr = import_gyms.guide(gym, text, used)
+        elif o[5] in SNORLAX:
+            tr = snorlax(o[5], wrap, used)
         elif o[5] in GIFTS:
             tr = gift(o[5], text, used, '.' + T.camel(o[5].removeprefix(pre)))
         elif o[5] in trs and trs[o[5]][0] not in import_trainers.CLASSES:

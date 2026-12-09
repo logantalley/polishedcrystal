@@ -97,3 +97,34 @@ MACRO gift_mon
 	text_far _YellowBoxFullText
 	text_end
 ENDM
+
+; Yellow's sleeping Snorlax: blocks the way until the Poké Flute wakes it for a
+; wild battle; then gone (with \5 unless caught) unless the player lost.
+MACRO snorlax
+;\1 level, \2 beaten event, \3 asleep text, \4 woke up text, \5 calmed down text
+	checkkeyitem POKE_FLUTE
+	iffalse_jumptext \3
+	opentext
+	writetext .flute\@
+	playsound SFX_POKEFLUTE
+	waitsfx
+	writetext \4
+	waitbutton
+	closetext
+	loadwildmon SNORLAX, \1
+	startbattle
+	readvar VAR_BATTLERESULT
+	ifequalfwd LOSE, .lost\@
+	disappear LAST_TALKED
+	setevent \2
+.lost\@
+	reloadmapafterbattle
+	readmem wBattleResult
+	ifless 1 << BATTLERESULT_CAUGHT_POKEMON_F, .calmed\@
+	end
+.calmed\@
+	jumptext \5
+.flute\@
+	text_far _YellowPlayedFluteText
+	text_end
+ENDM

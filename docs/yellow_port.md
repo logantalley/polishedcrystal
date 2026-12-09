@@ -182,12 +182,16 @@ CI, so runtime checks are manual.
    PC's legendary music), then its beaten flag and gone unless the player lost.
    Legendaries show their own icon; pets cry and show as their own species. Item
    ball sprites use PC's item ball palette.
-   Snorlax (Poké Flute) and Cerulean's Electrode are later in M4.
+   Cerulean's Electrode is later in M4.
    M4j gifts: `import_maps.GIFTS` balls run `gift_mon`: the Dojo's Hitmonlee or
    Hitmonchan (picture, cry, yes/no; one only) and Celadon's Eevee. A full Box
    leaves the ball; viewing one marks it seen. Unlike Yellow, the picture is not
    a Pokédex entry (M7). FightingDojo is hand-edited: the Karate Master stops
    you at (4,3) until beaten (scene var), then offers the gifts.
+   M4k Snorlax: PC's unused SquirtBottle is the Poké Flute (icon: M7). Bag use
+   plays Yellow's "catchy tune"; Snorlax (`snorlax` macro) needs it in the bag
+   and is woken by talking to it, not by using the flute beside it. In battle the
+   flute is unusable (M6: wake sleeping Pokémon).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
