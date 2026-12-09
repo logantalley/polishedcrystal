@@ -68,7 +68,16 @@ CI, so runtime checks are manual.
    Tower/Factory, Unown/Ruins, Johto tilesets and their gfx, overcast,
    Pokégear Johto/Orange maps, Johto/Orange wild tables, Johto key items
    (Squirtbottle, Basement Key; Card Key returns in M4 for Silph Co), unused
-   flags/events/scene vars.
+   flags/events/scene vars, `KantoPostGymEventsScript` (Johto badge counts),
+   trainer card/badge icons (Johto-first), Johto-only HMs (Waterfall,
+   Whirlpool: Earth Badge for now).
+   NNL fixes: Gen 1 HM badges and obedience caps, whiteout to Yellow Centers
+   (+ Indigo lobby), fly map always has Pallet; Route 4/10 are whiteout
+   spawns, not fly points. Until M6 there are no wild encounters at all
+   (grass, surf, fishing, Rock Smash; PC's post-game Kanto levels would hit
+   Route 1), so the Safari Zone is empty. Left for M4: blackout set on
+   entering a Center rather than at the nurse (Celadon Hotel counts), Flash
+   needs no badge, fly cursor starts at Pallet in PC's town order.
 4. **Story scripts**: Yellow events, text and trainers on PC's script engine
    (Pikachu starter, Oak's lab, rival, gyms, Team Rocket, Elite Four).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
