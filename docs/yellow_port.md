@@ -12,8 +12,8 @@ tools/yellow/import_maps.py ../pokeyellow .      # maps + tilesets (with variant
 tools/yellow/import_tilesets.py ../pokeyellow .  # tilesets only, same output
 ```
 
-The Yellow maps build only with `make yellow` (`YELLOW_MAPS`; rebuild objects
-when switching) until M3 frees Johto's ROM; it links with ~2 KB to spare.
+`make` builds the Yellow maps (~400 KB free since M3). No emulator runs in
+CI, so runtime checks are manual.
 
 ## Milestones
 
@@ -32,13 +32,13 @@ when switching) until M3 frees Johto's ROM; it links with ~2 KB to spare.
    doors (Overworld, Plateau, Forest) `DOOR`; shore tiles use the new
    `COLL_SHORE_WATER` (surfable, no encounters); Cut works on overworld
    grass via generated `CutGrassBlockPointers` rows.
-2. **Maps** (done, `make yellow`). `import_maps.py` turns Yellow's 223 maps
-   (one unused copy skipped) into `YELLOW_*` maps: one PC map group per
+2. **Maps** (done). `import_maps.py` turns Yellow's 223 maps
+   (one unused copy skipped) into PC maps: one PC map group per
    Yellow indoor group (towns join theirs, lone routes share `ROUTES`),
-   blocks (`maps/Yellow*.ablk`, identical maps shared), connections, border,
+   blocks (`maps/*.ablk`, identical maps shared), connections, border,
    music, landmarks, signs and objects (placeholder "TODO" text; the Yellow
    text/trainer/item ids are kept as comments). Warps are regenerated into
-   `data/maps/yellow_warps/` every run; `maps/Yellow*.asm` (other events, M4
+   `data/maps/yellow_warps/` every run; `maps/<Map>.asm` (other events, M4
    scripts) is only written when missing (`--force` overwrites). `LAST_MAP`
    exits resolve statically to the outdoor map leading in; scripted (elevator)
    or unresolved exits use PC's `-1` back-warp. Per-map collision becomes block
@@ -54,10 +54,21 @@ when switching) until M3 frees Johto's ROM; it links with ~2 KB to spare.
      dungeons (buildings are `INDOOR`, forests `ROUTE`), Snorlax placement.
    - M7: roofs (neutral grey), music and sprite choices.
    - Unreachable Gen 1 warps (paired gate cells, "inaccessible") only warn.
-3. **Cut Johto**: new game starts in Pallet Town; remove Johto maps, scripts,
-   tilesets, wild data, trainers, phone contacts, flags and events; free ROM;
-   drop the `YELLOW_MAPS` guard (and the `Yellow`/`YELLOW_` prefix via
-   `PREFIX` in `import_maps.py`).
+3. **Cut Johto** (M3a done). PC's maps are gone; Yellow's are the only maps,
+   unprefixed (tilesets stay `TILESET_YELLOW_*`), so PC's Kanto references
+   resolve to them. New game: `SPAWN_HOME` = Red's house 2F. Spawn/fly
+   tables are Kanto-only (PC's Route 4/10 fly points kept); entering a spawn
+   point's map marks it visited (Gen 1), replacing PC's per-map
+   `setflag ENGINE_FLYPOINT_*`. Map-keyed engine cases for Johto/Orange are
+   gone; ghost battles key off the Pokémon Tower group. Wild/scene/fish/tree/
+   radio tables are pruned to surviving maps (M6 replaces wild data). SRAM
+   padding pins the checksum offsets; old PC saves are not compatible.
+   Stubbed, removed in M3b: Bug Contest, Hidden Grottoes, roamers (Kanto
+   placeholder ring), phone (Mom/Bill/Elm/Lyra/Buena remain), radio, Battle
+   Tower/Factory, Unown/Ruins, Johto tilesets and their gfx, overcast,
+   Pokégear Johto/Orange maps, Johto/Orange wild tables, Johto key items
+   (Squirtbottle, Basement Key; Card Key returns in M4 for Silph Co), unused
+   flags/events/scene vars.
 4. **Story scripts**: Yellow events, text and trainers on PC's script engine
    (Pikachu starter, Oak's lab, rival, gyms, Team Rocket, Elite Four).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
