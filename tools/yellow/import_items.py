@@ -1,12 +1,13 @@
-"""Yellow items in PC form, shared by item balls, hidden items, gyms and marts.
+"""Yellow items in PC form: item balls, hidden item renames, gym TMs (M6: marts, gifts).
 
-PC lacks 28 of Yellow's TM moves; each becomes a distinct PC TM no Yellow
-source gives (gym leaders' first), roughly matching its type or role.
+PC lacks 30 of Yellow's TM moves (two more are renamed); each becomes a distinct
+PC TM no Yellow source gives (gym leaders' first), roughly matching its type or role.
+PC's leftover marts still list some of these: M6 must not reuse them.
 """
 
 RENAMES = {'ELIXER': 'ELIXIR', 'MAX_ELIXER': 'MAX_ELIXIR', 'X_SPECIAL': 'X_SP_ATK'}
-KEY_ITEMS = {'SILPH_SCOPE', 'SECRET_KEY', 'GOLD_TEETH', 'LIFT_KEY', 'CARD_KEY', 'OAKS_PARCEL', 'BICYCLE',
-             'COIN_CASE', 'ITEMFINDER', 'OLD_ROD', 'GOOD_ROD', 'SUPER_ROD', 'S_S_TICKET'}
+KEY_ITEMS = {'SILPH_SCOPE', 'SECRET_KEY', 'GOLD_TEETH', 'LIFT_KEY', 'CARD_KEY'}  # in balls; M6 adds gifts
+HMS = {'FLASH': 'TM_FLASH'}  # PC's Flash is a TM
 TMS = {  # Yellow TM move -> PC TM move
     'BIDE': 'SANDSTORM', 'BUBBLEBEAM': 'WATER_PULSE', 'MEGA_DRAIN': 'GIGA_DRAIN', 'PSYWAVE': 'CALM_MIND',
     'FISSURE': 'STONE_EDGE', 'SOLARBEAM': 'SOLAR_BEAM', 'PSYCHIC_M': 'PSYCHIC',
@@ -28,8 +29,10 @@ def tm(move):
 
 def pc_item(item):
     """(kind, PC constant): kind is 'item', 'tmhm' or 'keyitem'."""
-    if item.startswith(('TM_', 'HM_')):
-        return 'tmhm', item[:3] + TMS.get(item[3:], item[3:])
+    if item.startswith('HM_'):
+        return 'tmhm', HMS.get(item[3:], item)
+    if item.startswith('TM_'):
+        return 'tmhm', tm(item[3:])
     return ('keyitem' if item in KEY_ITEMS else 'item'), RENAMES.get(item, item)
 
 

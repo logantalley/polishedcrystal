@@ -654,8 +654,8 @@ DEF NUM_CANDIES EQU const_value - 1
 	const GO_GOGGLES   ; 11
 	const RED_SCALE    ; 12
 	const CARD_KEY     ; 13
-	const SECRET_KEY ; 14
-	const GOLD_TEETH    ; 15
+	const SECRET_KEY   ; 14
+	const GOLD_TEETH   ; 15
 	const MACHINE_PART ; 16
 	const RAINBOW_WING ; 17
 	const SILVER_WING  ; 18

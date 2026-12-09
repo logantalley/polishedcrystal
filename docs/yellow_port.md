@@ -171,10 +171,11 @@ CI, so runtime checks are manual.
    coins.
    M4h items: `import_items.py` is the one Yellow→PC item table (renames, key
    items, TMs) for item balls, hidden items and gym TMs. Its 108 item balls use
-   PC's item/TM/key-item ball objects with Yellow's hide flags. PC lacks 28 of
+   PC's item/TM/key-item ball objects with Yellow's hide flags. PC lacks 30 of
    Yellow's TM moves; each becomes a distinct PC TM no Yellow source gives
    (`TMS`; TM texts naming Yellow numbers stay). Silph Scope, Secret Key and
-   Gold Teeth replace PC's SilphScope2, Basement Key and Lost Item. Still
+   Gold Teeth replace PC's SilphScope2, Basement Key and Lost Item (icons: M7).
+   PC's unused marts still list substitute TMs: M6 replaces them. Still
    placeholders: gift Pokémon balls (Eevee, Dojo) and static Pokémon (Power
    Plant Voltorbs and Electrodes, Snorlax, legendaries): later in M4.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
