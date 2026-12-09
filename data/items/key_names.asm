@@ -13,7 +13,7 @@ KeyItemNames::
 	li "Type Chart"
 	li "GBC Sounds"
 	li "Blue Card"
-	li "SquirtBottle"
+	li "Poké Flute"
 	li "Silph Scope"
 	li "Oak's Parcel"
 	li "SecretPotion"

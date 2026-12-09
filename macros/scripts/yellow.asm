@@ -70,6 +70,8 @@ ENDM
 MACRO gift_mon
 ;\1 species, \2 level, \3 yes/no question or 0[, \4+ events]
 	IF STRCMP("\3", "0")
+		setmonval \1
+		special SpecialSeenMon
 		reanchormap
 		pokepic \1
 		cry \1

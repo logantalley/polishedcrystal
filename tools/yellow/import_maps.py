@@ -11,6 +11,7 @@ holds the other events and Yellow's plain texts; it is regenerated while it
 starts with the EDITABLE line, which a hand-written map drops (or with --force).
 """
 
+from collections import namedtuple
 import argparse
 import re
 import sys
@@ -341,25 +342,27 @@ def trainer(tid, tr, wrap, used, name):
     return f'OBJECTTYPE_GENERICTRAINER, {sight}', f'{name}Trainer'
 
 
-# Yellow's gift balls: TEXT_ID -> (species, level, yes/no question, events blocking it, events set)
+Gift = namedtuple('Gift', 'mon level ask blocked sets refused', defaults=(None, (), (), None))
+# Yellow's gift balls by TEXT_ID; once any `blocked` event is set, `refused` is shown instead.
 DOJO = ('EVENT_GOT_HITMONLEE', 'EVENT_GOT_HITMONCHAN')
 GIFTS = {
-    'TEXT_CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL': ('EEVEE', 25, None, (), ()),
-    **{f'TEXT_FIGHTINGDOJO_{m}_POKE_BALL': (m, 30, f'_FightingDojo{m.title()}PokeBallText', DOJO,
-                                           (f'EVENT_GOT_{m}', 'EVENT_DEFEATED_FIGHTING_DOJO'))
+    'TEXT_CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL': Gift('EEVEE', 25),
+    **{f'TEXT_FIGHTINGDOJO_{m}_POKE_BALL': Gift(m, 30, f'_FightingDojo{m.title()}PokeBallText', DOJO,
+                                               (f'EVENT_GOT_{m}', 'EVENT_DEFEATED_FIGHTING_DOJO'),
+                                               '_FightingDojoBetterNotGetGreedyText')
        for m in ('HITMONLEE', 'HITMONCHAN')},
 }
 
 
 def gift(tid, text, used, name):
     """(kind, label) of a Yellow gift Pokémon ball."""
-    mon, level, ask, blocked, sets = GIFTS[tid]
-    body = [l for e in blocked for l in (f'checkevent {e}', 'iftrue_jumptext .GreedyText')]
-    if blocked:
-        used['.GreedyText'] = text('_FightingDojoBetterNotGetGreedyText')
-    used[f'{name}Script'] = body + [f'gift_mon {mon}, {level}, ' + ', '.join([f'{name}Text' if ask else '0', *sets])]
-    if ask:
-        used[f'{name}Text'] = text(ask)
+    g = GIFTS[tid]
+    body = [l for e in g.blocked for l in (f'checkevent {e}', 'iftrue_jumptext .RefusedText')]
+    if g.refused:
+        used['.RefusedText'] = text(g.refused)
+    used[f'{name}Script'] = body + [f'gift_mon {g.mon}, {g.level}, ' + ', '.join([f'{name}Text' if g.ask else '0', *g.sets])]
+    if g.ask:
+        used[f'{name}Text'] = text(g.ask)
     return 'OBJECTTYPE_SCRIPT, 0', f'{name}Script'
 
 

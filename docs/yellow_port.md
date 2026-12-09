@@ -175,9 +175,7 @@ CI, so runtime checks are manual.
    Yellow's TM moves; each becomes a distinct PC TM no Yellow source gives
    (`TMS`; TM texts naming Yellow numbers stay). Silph Scope, Secret Key and
    Gold Teeth replace PC's SilphScope2, Basement Key and Lost Item (icons: M7).
-   PC's unused marts still list substitute TMs: M6 replaces them. Still
-   placeholders: gift Pokémon balls (Eevee, Dojo) and static Pokémon (Power
-   Plant Voltorbs and Electrodes, Snorlax, legendaries): later in M4.
+   PC's unused marts still list substitute TMs: M6 replaces them.
    M4i static Pokémon: objects with a species and level (Power Plant Voltorbs
    and Electrodes, Zapdos, Articuno, Moltres, Mewtwo) get a `static_mon` script:
    Yellow's battle text (legendaries cry in it), a wild battle (escape allowed;
@@ -187,7 +185,9 @@ CI, so runtime checks are manual.
    Snorlax (Poké Flute) and Cerulean's Electrode are later in M4.
    M4j gifts: `import_maps.GIFTS` balls run `gift_mon`: the Dojo's Hitmonlee or
    Hitmonchan (picture, cry, yes/no; one only) and Celadon's Eevee. A full Box
-   leaves the ball. Unlike Yellow, the picture is not a Pokédex entry (M7).
+   leaves the ball; viewing one marks it seen. Unlike Yellow, the picture is not
+   a Pokédex entry (M7). FightingDojo is hand-edited: the Karate Master stops
+   you at (4,3) until beaten (scene var), then offers the gifts.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

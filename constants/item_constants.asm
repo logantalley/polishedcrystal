@@ -647,7 +647,7 @@ DEF NUM_CANDIES EQU const_value - 1
 	const TYPE_CHART   ; 0a
 	const GBC_SOUNDS   ; 0b
 	const BLUE_CARD    ; 0c
-	const SQUIRTBOTTLE ; 0d
+	const POKE_FLUTE ; 0d
 	const SILPH_SCOPE  ; 0e
 	const OAKS_PARCEL  ; 0f
 	const SECRETPOTION ; 10
@@ -704,6 +704,7 @@ DEF NUM_KEY_ITEMS EQU const_value - 1
 	const NAM_ORANGETICKET
 	const NAM_OVAL_CHARM
 	const NAM_PASS
+	const NAM_POKE_FLUTE
 	const NAM_POTENT_LURE
 	const NAM_RAINBOW_WING
 	const NAM_RED_SCALE
@@ -713,7 +714,6 @@ DEF NUM_KEY_ITEMS EQU const_value - 1
 	const NAM_SHINY_CHARM
 	const NAM_SILPH_SCOPE
 	const NAM_SILVER_WING
-	const NAM_SQUIRTBOTTLE
 	const NAM_SUPER_ROD
 	const NAM_TYPE_CHART
 	const NAM_WING_CASE

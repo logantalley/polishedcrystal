@@ -4465,10 +4465,21 @@ _YellowBoxFullText::
 	text "There's no more"
 	line "room for #mon!"
 
-	para "The #mon Box"
-	line "is full and can't"
-	cont "accept any more!"
+	para "Your party and"
+	line "all Boxes are full."
+	done
 
-	para "Change the Box at"
-	line "a #mon Center!"
+SECTION "_YellowCatchyTuneText", ROMX
+_YellowCatchyTuneText::
+	text "Played the"
+	line "Poké Flute."
+
+	para "Now, that's a"
+	line "catchy tune!"
+	done
+
+SECTION "_YellowPlayedFluteText", ROMX
+_YellowPlayedFluteText::
+	text "<PLAYER> played the"
+	line "Poké Flute."
 	done

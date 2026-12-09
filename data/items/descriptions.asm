@@ -270,7 +270,7 @@ KeyItemDescriptions:
 	dw TypeChartDesc
 	dw GBCSoundsDesc
 	dw BlueCardDesc
-	dw SquirtBottleDesc
+	dw PokeFluteDesc
 	dw SilphScopeDesc
 	dw OaksParcelDesc
 	dw SecretPotionDesc
@@ -1556,9 +1556,9 @@ OaksParcelDesc:
 	next "delivered to Oak."
 	done
 
-SquirtBottleDesc:
-	text "A bottle used for"
-	next "watering plants."
+PokeFluteDesc:
+	text "Awakens sleeping"
+	next "#mon."
 	done
 
 GoGogglesDesc:

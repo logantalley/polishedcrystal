@@ -74,7 +74,7 @@ DoKeyItemEffect::
 	dw TypeChart          ; KEYITEMEFFECT_TYPE_CHART
 	dw GBCSounds          ; KEYITEMEFFECT_GBC_SOUNDS
 	dw BlueCard           ; KEYITEMEFFECT_BLUE_CARD
-	dw IsntTheTimeMessage ; KEYITEMEFFECT_SQUIRTBOTTLE
+	dw PokeFlute         ; KEYITEMEFFECT_POKE_FLUTE
 	dw IsntTheTimeMessage ; KEYITEMEFFECT_CARD_KEY (TODO(M4): Silph Co doors)
 	dw IsntTheTimeMessage ; KEYITEMEFFECT_SECRET_KEY
 	assert_table_length NUM_KEY_ITEM_EFFECTS
@@ -2283,6 +2283,13 @@ CalcCandies:
 	db 10000 / 100
 	db 30000 / 10000
 	assert_table_length NUM_CANDIES - 1 ; first candy doesn't divide
+
+PokeFlute:
+	ld hl, .text
+	jmp MenuTextboxWaitButton
+
+.text
+	text_farend _YellowCatchyTuneText
 
 CoinCase:
 	ld hl, .coincasetext
