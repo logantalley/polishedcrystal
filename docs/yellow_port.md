@@ -63,14 +63,16 @@ CI, so runtime checks are manual.
    gone; ghost battles key off the Pokémon Tower group. Wild/scene/fish/tree/
    radio tables are pruned to surviving maps (M6 replaces wild data). SRAM
    padding pins the checksum offsets; old PC saves are not compatible.
-   Stubbed, removed in M3b: Bug Contest, Hidden Grottoes, roamers (Kanto
-   placeholder ring), phone (Mom/Bill/Elm/Lyra/Buena remain), radio, Battle
-   Tower/Factory, Unown/Ruins, Johto tilesets and their gfx, overcast,
-   Pokégear Johto/Orange maps, Johto/Orange wild tables, Johto key items
-   (Squirtbottle, Basement Key; Card Key returns in M4 for Silph Co), unused
-   flags/events/scene vars, `KantoPostGymEventsScript` (Johto badge counts),
-   trainer card/badge icons (Johto-first), Johto-only HMs (Waterfall,
-   Whirlpool: Earth Badge for now).
+   M3b removed PC tilesets (only `TILESET_YELLOW_*` remain), map-group
+   roofs, Johto/Orange/swarm wild tables (one shared empty table for the dex
+   region tabs), Battle Tower/Factory, Hidden Grotto, roamer, Unown, Magnet
+   Train, phone-rematch and other Johto specials/std scripts, plus the code
+   and text only they reached (~625 KB free). Still in, inert: the
+   flag-gated Bug Contest engine (start-menu contest mode), the phone (Mom,
+   Bill, Elm, Lyra, Buena), radio, Pokégear Johto/Orange maps and dex region
+   tabs (M7: Yellow's Town Map), overcast stubs, roamer RAM, Johto landmarks,
+   flags/events/scene vars (M4 redefines events), `KantoPostGymEventsScript`
+   removed with the phone.
    NNL fixes: Gen 1 HM badges and obedience caps, whiteout to Yellow Centers
    (+ Indigo lobby), fly map always has Pallet; Route 4/10 are whiteout
    spawns, not fly points. Until M6 there are no wild encounters at all

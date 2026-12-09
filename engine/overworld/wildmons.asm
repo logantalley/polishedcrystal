@@ -938,11 +938,14 @@ AdjustLevelForBadges:
 	ld a, 2
 	ret
 
+; Johto, the Orange Islands and swarms have no encounters.
 JohtoGrassWildMons:
-INCLUDE "data/wild/johto_grass.asm"
-
 JohtoWaterWildMons:
-INCLUDE "data/wild/johto_water.asm"
+OrangeGrassWildMons:
+OrangeWaterWildMons:
+SwarmGrassWildMons:
+SwarmWaterWildMons:
+	db -1
 
 KantoGrassWildMons:
 INCLUDE "data/wild/kanto_grass.asm"
@@ -950,14 +953,3 @@ INCLUDE "data/wild/kanto_grass.asm"
 KantoWaterWildMons:
 INCLUDE "data/wild/kanto_water.asm"
 
-OrangeGrassWildMons:
-INCLUDE "data/wild/orange_grass.asm"
-
-OrangeWaterWildMons:
-INCLUDE "data/wild/orange_water.asm"
-
-SwarmGrassWildMons:
-INCLUDE "data/wild/swarm_grass.asm"
-
-SwarmWaterWildMons:
-INCLUDE "data/wild/swarm_water.asm"
