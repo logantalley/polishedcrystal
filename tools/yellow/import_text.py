@@ -1,7 +1,8 @@
 """Yellow map text in PC form.
 
 texts(Y, chars)[TEXT_ID] is ('text', body) for a plain `text_far` NPC/sign
-text that no script shows, ('nurse', None) for a Pokémon Center nurse, else
+text that no script shows, ('nurse', None) for a Pokémon Center nurse,
+('std', script) for a sign PC has a standard script for, else
 absent (scripted: M4 by hand). body is PC text macro lines ending in `done`;
 chars is the set of valid PC charmap tokens.
 """
@@ -12,6 +13,7 @@ from import_tilesets import lines
 
 CMDS = {'text', 'line', 'cont', 'para', 'done', 'prompt', 'text_start', 'text_end'}
 TOKENS = {'#': 'POKé', '<PKMN>': '<PK><MN>', '<COLON>': ':', '<DOT>': '.', ';': ':'}  # PC has no ';'
+STD = {'MartSignText': 'martsign', 'PokeCenterSignText': 'pokecentersign'}  # shared signs
 LABEL = re.compile(r'^(\w+)::?$')
 
 
@@ -86,7 +88,9 @@ def texts(Y, chars):
             impl = scripts.get(m[1], [])
             if m[2] in shown:
                 continue
-            if impl == ['script_pokecenter_nurse']:
+            if m[1] in STD:
+                out[m[2]] = ('std', STD[m[1]])
+            elif impl == ['script_pokecenter_nurse']:
                 out[m[2]] = ('nurse', None)
             elif (pc := convert(far.get(far_label(impl, scripts), []), chars)):
                 out[m[2]] = ('text', pc)

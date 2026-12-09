@@ -10,8 +10,8 @@ INCLUDE "data/maps/yellow_warps/CinnabarIsland.asm"
 
 	def_bg_events
 	bg_event  9,  5, BGEVENT_JUMPTEXT, .SignText ; TEXT_CINNABARISLAND_SIGN
-	bg_event 16, 11, BGEVENT_JUMPTEXT, .Todo ; TEXT_CINNABARISLAND_MART_SIGN
-	bg_event 12, 11, BGEVENT_JUMPTEXT, .Todo ; TEXT_CINNABARISLAND_POKECENTER_SIGN
+	bg_event 16, 11, BGEVENT_JUMPSTD, martsign ; TEXT_CINNABARISLAND_MART_SIGN
+	bg_event 12, 11, BGEVENT_JUMPSTD, pokecentersign ; TEXT_CINNABARISLAND_POKECENTER_SIGN
 	bg_event  9, 11, BGEVENT_JUMPTEXT, .PokemonlabSignText ; TEXT_CINNABARISLAND_POKEMONLAB_SIGN
 	bg_event 13,  3, BGEVENT_JUMPTEXT, .GymSignText ; TEXT_CINNABARISLAND_GYM_SIGN
 
@@ -37,10 +37,6 @@ INCLUDE "data/maps/yellow_warps/CinnabarIsland.asm"
 	text "CINNABAR ISLAND"
 	line "The Fiery Town of"
 	cont "Burning Desire"
-	done
-
-.Todo:
-	text "TODO"
 	done
 
 .PokemonlabSignText:

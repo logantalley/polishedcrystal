@@ -333,7 +333,9 @@ def events(m, pcs, txt, flags):
     objs = [f'pc_nurse_event {o[0]}, {o[1]} ; {o[5]}' if nurse(o) else obj_event(o, pcs, lab(o[5]), f)
             for o, f in zip(m.objs, flags, strict=True)]
     objs += [f'cuttree_event {x}, {y}, -1' for x, y in m.trees]
-    bgs = [f'bg_event {x:2}, {y:2}, BGEVENT_JUMPTEXT, {lab(s)} ; {s}' for x, y, s in m.bgs]
+    bg = lambda s: (f'BGEVENT_JUMPSTD, {txt[s][1]}' if txt.get(s, ('',))[0] == 'std'
+                    else f'BGEVENT_JUMPTEXT, {lab(s)}')
+    bgs = [f'bg_event {x:2}, {y:2}, {bg(s)} ; {s}' for x, y, s in m.bgs]
     out = (f'{EDITABLE}{m.name}_MapScriptHeader:\n\tdef_scene_scripts\n\n\tdef_callbacks\n\n'
            f'INCLUDE "{WARPS}/{m.name}.asm"\n'
            '\n\tdef_coord_events\n\n\tdef_bg_events\n' + t(bgs)

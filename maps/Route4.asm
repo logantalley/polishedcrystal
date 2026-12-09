@@ -9,7 +9,7 @@ INCLUDE "data/maps/yellow_warps/Route4.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event 12,  5, BGEVENT_JUMPTEXT, .Todo ; TEXT_ROUTE4_POKECENTER_SIGN
+	bg_event 12,  5, BGEVENT_JUMPSTD, pokecentersign ; TEXT_ROUTE4_POKECENTER_SIGN
 	bg_event 17,  7, BGEVENT_JUMPTEXT, .MtMoonSignText ; TEXT_ROUTE4_MT_MOON_SIGN
 	bg_event 27,  7, BGEVENT_JUMPTEXT, .SignText ; TEXT_ROUTE4_SIGN
 

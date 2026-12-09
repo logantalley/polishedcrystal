@@ -12,8 +12,8 @@ INCLUDE "data/maps/yellow_warps/FuchsiaCity.asm"
 	bg_event 15, 23, BGEVENT_JUMPTEXT, .Sign1Text ; TEXT_FUCHSIACITY_SIGN1
 	bg_event 25, 15, BGEVENT_JUMPTEXT, .Sign2Text ; TEXT_FUCHSIACITY_SIGN2
 	bg_event 17,  5, BGEVENT_JUMPTEXT, .SafariGameSignText ; TEXT_FUCHSIACITY_SAFARI_GAME_SIGN
-	bg_event  6, 13, BGEVENT_JUMPTEXT, .Todo ; TEXT_FUCHSIACITY_MART_SIGN
-	bg_event 20, 27, BGEVENT_JUMPTEXT, .Todo ; TEXT_FUCHSIACITY_POKECENTER_SIGN
+	bg_event  6, 13, BGEVENT_JUMPSTD, martsign ; TEXT_FUCHSIACITY_MART_SIGN
+	bg_event 20, 27, BGEVENT_JUMPSTD, pokecentersign ; TEXT_FUCHSIACITY_POKECENTER_SIGN
 	bg_event 27, 29, BGEVENT_JUMPTEXT, .WardensHomeSignText ; TEXT_FUCHSIACITY_WARDENS_HOME_SIGN
 	bg_event 21, 15, BGEVENT_JUMPTEXT, .SafariZoneSignText ; TEXT_FUCHSIACITY_SAFARI_ZONE_SIGN
 	bg_event  5, 29, BGEVENT_JUMPTEXT, .GymSignText ; TEXT_FUCHSIACITY_GYM_SIGN
@@ -109,10 +109,6 @@ INCLUDE "data/maps/yellow_warps/FuchsiaCity.asm"
 	line "POKéMON-U-CATCH!"
 	done
 
-.Todo:
-	text "TODO"
-	done
-
 .WardensHomeSignText:
 	text "SAFARI ZONE"
 	line "WARDEN's HOME"
@@ -129,4 +125,8 @@ INCLUDE "data/maps/yellow_warps/FuchsiaCity.asm"
 	cont "LEADER: KOGA"
 	para "The Poisonous"
 	line "Ninja Master!"
+	done
+
+.Todo:
+	text "TODO"
 	done

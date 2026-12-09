@@ -10,7 +10,7 @@ INCLUDE "data/maps/yellow_warps/Route10.asm"
 
 	def_bg_events
 	bg_event  7, 19, BGEVENT_JUMPTEXT, .RocktunnelNorthSignText ; TEXT_ROUTE10_ROCKTUNNEL_NORTH_SIGN
-	bg_event 12, 19, BGEVENT_JUMPTEXT, .Todo ; TEXT_ROUTE10_POKECENTER_SIGN
+	bg_event 12, 19, BGEVENT_JUMPSTD, pokecentersign ; TEXT_ROUTE10_POKECENTER_SIGN
 	bg_event  9, 55, BGEVENT_JUMPTEXT, .RocktunnelSouthSignText ; TEXT_ROUTE10_ROCKTUNNEL_SOUTH_SIGN
 	bg_event  5, 41, BGEVENT_JUMPTEXT, .PowerplantSignText ; TEXT_ROUTE10_POWERPLANT_SIGN
 
