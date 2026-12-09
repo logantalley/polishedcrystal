@@ -1215,6 +1215,7 @@ wRoute22SceneID:: db
 wFightingDojoSceneID:: db
 wPokemonTower6FSceneID:: db
 wPokemonTower7FSceneID:: db
+wMtMoonB2FSceneID:: db
 	ds 90 - (@ - wMapSceneVars)
 
 ; fight counts

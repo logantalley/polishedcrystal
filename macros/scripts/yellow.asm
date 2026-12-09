@@ -166,27 +166,28 @@ MACRO gift_item
 ENDM
 
 ; Yellow's Jessie & James, from coord events until beaten (then scene \<10>):
-; they appear, walk to the player, face them, battle, then leave.
+; they appear, walk (\5: down, left, …) to the player, face them, battle, then leave.
 MACRO jessie_james
-;\1 Jessie, \2 James, \3 beaten event, \4 GRUNTM party, \5 Jessie steps down, \6 James steps down,
-;\7 Jessie facing, \8 James facing, \9 texts prefix (\9Text1-4: hail, taunt, beaten, leave), \<10> done scene
+;\1 Jessie, \2 James, \3 beaten event, \4 GRUNTM party, \5 walk direction, \6 Jessie steps,
+;\7 James steps, \8 Jessie facing, \9 James facing,
+;\<10> texts prefix (\<10>Text1-4: hail, taunt, beaten, leave), \<11> done scene
 	playmusic MUSIC_JESSIE_JAMES_ENCOUNTER
 	appear \1
 	appear \2
-	showtext \9Text1
+	showtext \<10>Text1
 	turnobject PLAYER, UP
 	showemote EMOTE_SHOCK, PLAYER, 15
 	applymovement \1, .jessie\@
-	turnobject \1, \7
+	turnobject \1, \8
 	applymovement \2, .james\@
-	turnobject \2, \8
-	showtext \9Text2
-	winlosstext \9Text3, 0
+	turnobject \2, \9
+	showtext \<10>Text2
+	winlosstext \<10>Text3, 0
 	loadtrainer GRUNTM, \4
 	startbattle
 	reloadmapafterbattle
 	playmusic MUSIC_JESSIE_JAMES_ENCOUNTER
-	showtext \9Text4
+	showtext \<10>Text4
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
 	disappear \1
@@ -195,16 +196,16 @@ MACRO jessie_james
 	special Special_FadeInQuickly
 	playmapmusic
 	setevent \3
-	setscene \<10>
+	setscene \<11>
 	end
 .jessie\@
-	REPT \5
-		big_step_down
+	REPT \6
+		big_step_\5
 	ENDR
 	step_end
 .james\@
-	REPT \6
-		big_step_down
+	REPT \7
+		big_step_\5
 	ENDR
 	step_end
 ENDM

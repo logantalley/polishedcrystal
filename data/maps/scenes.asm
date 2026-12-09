@@ -30,4 +30,5 @@ MapScenes::
 	scene_var FIGHTING_DOJO,                     wFightingDojoSceneID
 	scene_var POKEMON_TOWER_6F,                  wPokemonTower6FSceneID
 	scene_var POKEMON_TOWER_7F,                  wPokemonTower7FSceneID
+	scene_var MT_MOON_B2F,                       wMtMoonB2FSceneID
 	db -1

@@ -209,6 +209,10 @@ CI, so runtime checks are manual.
    the reusable `jessie_james` macro (coord events until its done scene, GRUNTM 44,
    PC's Jessie & James music) battles you, then Mr. Fuji thanks you, sets the
    rescue events and warps you home, where he gives the Poké Flute.
+   M4n Mt. Moon B2F (hand-edited): the Super Nerd stops you at (13,8) and
+   battles; each fossil is a yes/no gift, after which he walks to and takes the
+   other. Jessie & James stop you at (3,5) (`jessie_james` walks left; GRUNTM
+   42). Not ported: Yellow's no-wild-battles zone around the fossils (M6).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
