@@ -20,8 +20,8 @@ INCLUDE "data/maps/yellow_warps/FightingDojo.asm"
 	object_event 3, 6, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Blackbelt2Trainer, -1 ; TEXT_FIGHTINGDOJO_BLACKBELT2, OPP_BLACKBELT, 3
 	object_event 5, 5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Blackbelt3Trainer, -1 ; TEXT_FIGHTINGDOJO_BLACKBELT3, OPP_BLACKBELT, 4
 	object_event 5, 7, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Blackbelt4Trainer, -1 ; TEXT_FIGHTINGDOJO_BLACKBELT4, OPP_BLACKBELT, 5
-	object_event 4, 1, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_FIGHTING_DOJO_GIFT_1 ; TEXT_FIGHTINGDOJO_HITMONLEE_POKE_BALL
-	object_event 5, 1, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_FIGHTING_DOJO_GIFT_2 ; TEXT_FIGHTINGDOJO_HITMONCHAN_POKE_BALL
+	object_event 4, 1, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_SCRIPT, 0, .HitmonleePokeBallScript, EVENT_HIDE_FIGHTING_DOJO_GIFT_1 ; TEXT_FIGHTINGDOJO_HITMONLEE_POKE_BALL
+	object_event 5, 1, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_SCRIPT, 0, .HitmonchanPokeBallScript, EVENT_HIDE_FIGHTING_DOJO_GIFT_2 ; TEXT_FIGHTINGDOJO_HITMONCHAN_POKE_BALL
 
 .Todo:
 	text "TODO"
@@ -97,6 +97,37 @@ INCLUDE "data/maps/yellow_warps/FightingDojo.asm"
 	text "The prime fighters"
 	line "across the land"
 	cont "train here."
+	done
+
+.GreedyText:
+	text "Better not get"
+	line "greedy..."
+	done
+
+.HitmonleePokeBallScript:
+	checkevent EVENT_GOT_HITMONLEE
+	iftrue_jumptext .GreedyText
+	checkevent EVENT_GOT_HITMONCHAN
+	iftrue_jumptext .GreedyText
+	gift_mon HITMONLEE, 30, .HitmonleePokeBallText, EVENT_GOT_HITMONLEE, EVENT_DEFEATED_FIGHTING_DOJO
+
+.HitmonleePokeBallText:
+	text "You want the"
+	line "hard-kicking"
+	cont "HITMONLEE?"
+	done
+
+.HitmonchanPokeBallScript:
+	checkevent EVENT_GOT_HITMONLEE
+	iftrue_jumptext .GreedyText
+	checkevent EVENT_GOT_HITMONCHAN
+	iftrue_jumptext .GreedyText
+	gift_mon HITMONCHAN, 30, .HitmonchanPokeBallText, EVENT_GOT_HITMONCHAN, EVENT_DEFEATED_FIGHTING_DOJO
+
+.HitmonchanPokeBallText:
+	text "You want the"
+	line "piston-punching"
+	cont "HITMONCHAN?"
 	done
 
 .FightingDojoText:

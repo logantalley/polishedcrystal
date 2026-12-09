@@ -64,3 +64,34 @@ MACRO static_mon
 	reloadmapafterbattle
 	end
 ENDM
+
+; Yellow's gift Pokémon ball: shown and asked about (unless \3 is 0), given,
+; then gone; \4+ are set once given.
+MACRO gift_mon
+;\1 species, \2 level, \3 yes/no question or 0[, \4+ events]
+	IF STRCMP("\3", "0")
+		reanchormap
+		pokepic \1
+		cry \1
+		waitbutton
+		closepokepic
+		opentext
+		writetext \3
+		yesorno
+		iffalse_endtext
+	ELSE
+		opentext
+	ENDC
+	givepoke \1, \2
+	iffalse_jumpopenedtext .full\@
+	REPT _NARG - 3
+		setevent \4
+		SHIFT
+	ENDR
+	closetext
+	disappear LAST_TALKED
+	end
+.full\@
+	text_far _YellowBoxFullText
+	text_end
+ENDM

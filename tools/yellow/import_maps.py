@@ -341,6 +341,28 @@ def trainer(tid, tr, wrap, used, name):
     return f'OBJECTTYPE_GENERICTRAINER, {sight}', f'{name}Trainer'
 
 
+# Yellow's gift balls: TEXT_ID -> (species, level, yes/no question, events blocking it, events set)
+DOJO = ('EVENT_GOT_HITMONLEE', 'EVENT_GOT_HITMONCHAN')
+GIFTS = {
+    'TEXT_CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL': ('EEVEE', 25, None, (), ()),
+    **{f'TEXT_FIGHTINGDOJO_{m}_POKE_BALL': (m, 30, f'_FightingDojo{m.title()}PokeBallText', DOJO,
+                                           (f'EVENT_GOT_{m}', 'EVENT_DEFEATED_FIGHTING_DOJO'))
+       for m in ('HITMONLEE', 'HITMONCHAN')},
+}
+
+
+def gift(tid, text, used, name):
+    """(kind, label) of a Yellow gift Pokémon ball."""
+    mon, level, ask, blocked, sets = GIFTS[tid]
+    body = [l for e in blocked for l in (f'checkevent {e}', 'iftrue_jumptext .GreedyText')]
+    if blocked:
+        used['.GreedyText'] = text('_FightingDojoBetterNotGetGreedyText')
+    used[f'{name}Script'] = body + [f'gift_mon {mon}, {level}, ' + ', '.join([f'{name}Text' if ask else '0', *sets])]
+    if ask:
+        used[f'{name}Text'] = text(ask)
+    return 'OBJECTTYPE_SCRIPT, 0', f'{name}Script'
+
+
 def static_mon(tr, wrap, cries, used, name):
     """(kind, label) of a Yellow static Pokémon, crying where Yellow does."""
     mon, level, ev, _, says, *_ = tr
@@ -375,6 +397,8 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden):
             tr = import_gyms.leader(gym, o, text, [t[2] for t in trs.values()], used)
         elif gym and o[5].endswith('_GYM_GUIDE'):
             tr = import_gyms.guide(gym, text, used)
+        elif o[5] in GIFTS:
+            tr = gift(o[5], text, used, '.' + T.camel(o[5].removeprefix(pre)))
         elif o[5] in trs and trs[o[5]][0] not in import_trainers.CLASSES:
             tr = static_mon(trs[o[5]], wrap, cries, used, '.' + T.camel(o[5].removeprefix(pre)))
         else:

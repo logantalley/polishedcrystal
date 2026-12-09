@@ -4459,3 +4459,16 @@ MoveReminderNoMovesText::
 	para "make that #mon"
 	line "remember."
 	prompt
+
+SECTION "_YellowBoxFullText", ROMX
+_YellowBoxFullText::
+	text "There's no more"
+	line "room for #mon!"
+
+	para "The #mon Box"
+	line "is full and can't"
+	cont "accept any more!"
+
+	para "Change the Box at"
+	line "a #mon Center!"
+	done
