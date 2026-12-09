@@ -146,13 +146,102 @@ OaksLabRivalScript:
 	iffalse_jumptextfaceplayer OaksLabRivalIllGetABetterPokemonText
 	jumptextfaceplayer OaksLabRivalMyPokemonLooksStrongerText
 
-; M4b part 2: Oak's Parcel, Pokédex and Poké Balls.
+; Gen 1 also rates the dex once two Pokémon are owned.
 OaksLabOakScript:
+	faceplayer
+	checkevent EVENT_PALLET_AFTER_GETTING_POKEBALLS
+	iftruefwd .Rate
+	checkitem POKE_BALL
+	iftrue_jumptext OaksLabOakComeSeeMeSometimesText
+	checkevent EVENT_BEAT_ROUTE22_RIVAL_1ST_BATTLE
+	iftruefwd .PokeBalls
+	checkevent EVENT_GOT_POKEDEX
+	iftrue_jumptext OaksLabOakPokemonAroundTheWorldText
 	checkevent EVENT_BATTLED_RIVAL_IN_OAKS_LAB
-	iftrue_jumptextfaceplayer OaksLabOakYouShouldTalkToItText
+	iftruefwd .Parcel
 	checkevent EVENT_GOT_STARTER
-	iftrue_jumptextfaceplayer OaksLabOakYourPokemonCanFightText
-	jumptextfaceplayer OaksLabOakGoAheadItsYoursText
+	iftrue_jumptext OaksLabOakYourPokemonCanFightText
+	jumptext OaksLabOakGoAheadItsYoursText
+
+.Rate:
+	opentext
+	writetext OaksLabOakHowIsYourPokedexComingText
+	waitbutton
+	special ProfOaksPCBoot
+	endtext
+
+.PokeBalls:
+	checkevent EVENT_GOT_POKEBALLS_FROM_OAK
+	iftrue_jumptext OaksLabOakComeSeeMeSometimesText
+	giveitems POKE_BALL, 5, iffalse_jumptext OaksLabBagFullText
+	setevent EVENT_GOT_POKEBALLS_FROM_OAK
+	opentext
+	writetext OaksLabOakReceivedPokeBallsText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	promptbutton
+	writetext OaksLabOakPokeBallsExplanationText
+	waitendtext
+
+.Parcel:
+	checkkeyitem OAKS_PARCEL
+	iffalse_jumptext OaksLabOakYouShouldTalkToItText
+	opentext
+	writetext OaksLabOakDeliverParcelText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	promptbutton
+	takekeyitem OAKS_PARCEL
+	writetext OaksLabOakParcelThanksText
+	waitbutton
+	closetext
+	playmusic MUSIC_RIVAL_ENCOUNTER
+	showtext OaksLabRivalGrampsText
+	moveobject OAKSLAB_RIVAL, 4, 7
+	appear OAKSLAB_RIVAL
+	applymovement OAKSLAB_RIVAL, OaksLabRivalArrivesMovement
+	playmapmusic
+	turnobject OAKSLAB_OAK1, DOWN
+	showtext OaksLabRivalMyPokemonHasGrownStrongerText
+	showtext OaksLabOakIHaveARequestText
+	showtext OaksLabOakMyInventionPokedexText
+	opentext
+	writetext OaksLabOakGotPokedexText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	waitbutton
+	closetext
+	setflag ENGINE_POKEDEX
+	disappear OAKSLAB_POKEDEX1
+	disappear OAKSLAB_POKEDEX2
+	showtext OaksLabOakThatWasMyDreamText
+	turnobject OAKSLAB_RIVAL, RIGHT
+	showtext OaksLabRivalLeaveItAllToMeText
+	setevent EVENT_GOT_POKEDEX
+	setevent EVENT_OAK_GOT_PARCEL
+	setevent EVENT_HIDE_LYING_OLD_MAN
+	clearevent EVENT_HIDE_OLD_MAN_2
+	playmusic MUSIC_RIVAL_AFTER
+	applymovement OAKSLAB_RIVAL, OaksLabRivalLeavesMovement
+	disappear OAKSLAB_RIVAL
+	special RestartMapMusic
+	setevent EVENT_1ST_ROUTE22_RIVAL_BATTLE
+	clearevent EVENT_2ND_ROUTE22_RIVAL_BATTLE
+	setevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE
+	clearevent EVENT_HIDE_ROUTE_22_RIVAL_1
+	end
+
+OaksLabRivalArrivesMovement: ; to his old spot (4, 3) beside the player
+rept 4
+	step_up
+endr
+	step_end
+
+OaksLabRivalLeavesMovement:
+rept 4
+	step_down
+endr
+	step_end
 
 OaksLabOakEntersMovement:
 	step_up
@@ -248,6 +337,153 @@ OaksLabOakYourPokemonCanFightText:
 	cont "fight against it!"
 	para "Afterward, go on"
 	line "to the next town."
+	done
+
+OaksLabOakDeliverParcelText:
+	text "OAK: Oh, <PLAYER>!"
+	para "How is my old"
+	line "POKéMON?"
+	para "Well, it seems to"
+	line "like you a lot."
+	para "You must be"
+	line "talented as a"
+	cont "POKéMON trainer!"
+	para "What? You have"
+	line "something for me?"
+	para "<PLAYER> delivered"
+	line "OAK's PARCEL."
+	done
+
+OaksLabOakParcelThanksText:
+	text "Ah! This is the"
+	line "custom POKé BALL"
+	cont "I ordered!"
+	cont "Thanks, <PLAYER>!"
+	para "By the way, I must"
+	line "ask you to do"
+	cont "something for me."
+	done
+
+OaksLabOakPokemonAroundTheWorldText:
+	text "POKéMON around the"
+	line "world wait for"
+	cont "you, <PLAYER>!"
+	done
+
+OaksLabOakReceivedPokeBallsText:
+	text "OAK: You can't get"
+	line "detailed data on"
+	cont "POKéMON by just"
+	cont "seeing them."
+	para "You must catch"
+	line "them! Use these"
+	cont "to capture wild"
+	cont "POKéMON."
+	para "<PLAYER> got 5"
+	line "POKé BALLs!"
+	done
+
+OaksLabOakPokeBallsExplanationText:
+	text "When a wild"
+	line "POKéMON appears,"
+	cont "it's fair game."
+	para "Just like I showed"
+	line "you, throw a POKé"
+	cont "BALL at it and try"
+	cont "to catch it!"
+	para "This won't always"
+	line "work, though."
+	para "A healthy POKéMON"
+	line "could escape. You"
+	cont "have to be lucky!"
+	done
+
+OaksLabOakComeSeeMeSometimesText:
+	text "OAK: Come see me"
+	line "sometimes."
+	para "I want to know how"
+	line "your POKéDEX is"
+	cont "coming along."
+	done
+
+OaksLabOakHowIsYourPokedexComingText:
+	text "OAK: Good to see "
+	line "you! How is your "
+	cont "POKéDEX coming? "
+	cont "Here, let me take"
+	cont "a look!"
+	done
+
+OaksLabRivalGrampsText:
+	text "<RIVAL>: Gramps!"
+	done
+
+OaksLabRivalMyPokemonHasGrownStrongerText:
+	text "<RIVAL>: Gramps,"
+	line "my POKéMON has"
+	cont "grown stronger!"
+	cont "Check it out!"
+	done
+
+OaksLabOakIHaveARequestText:
+	text "OAK: Ah, <RIVAL>,"
+	line "good timing!"
+	para "I needed to ask"
+	line "both of you to do"
+	cont "something for me."
+	done
+
+OaksLabOakMyInventionPokedexText:
+	text "On the desk there"
+	line "is my invention,"
+	cont "POKéDEX!"
+	para "It automatically"
+	line "records data on"
+	cont "POKéMON you've"
+	cont "seen or caught!"
+	para "It's a hi-tech"
+	line "encyclopedia!"
+	done
+
+OaksLabOakGotPokedexText:
+	text "OAK: <PLAYER> and"
+	line "<RIVAL>! Take"
+	cont "these with you!"
+	para "<PLAYER> got"
+	line "POKéDEX from OAK!"
+	done
+
+OaksLabOakThatWasMyDreamText:
+	text "To make a complete"
+	line "guide on all the"
+	cont "POKéMON in the"
+	cont "world..."
+	para "That was my dream!"
+	para "But, I'm too old!"
+	line "I can't do it!"
+	para "So, I want you two"
+	line "to fulfill my"
+	cont "dream for me!"
+	para "Get moving, you"
+	line "two!"
+	para "This is a great"
+	line "undertaking in"
+	cont "POKéMON history!"
+	done
+
+OaksLabRivalLeaveItAllToMeText:
+	text "<RIVAL>: Alright"
+	line "Gramps! Leave it"
+	cont "all to me!"
+	para "<PLAYER>, I hate to"
+	line "say it, but I"
+	cont "don't need you!"
+	para "I know! I'll"
+	line "borrow a TOWN MAP"
+	cont "from my sis!"
+	para "I'll tell her not"
+	line "to lend you one,"
+	cont "<PLAYER>! Hahaha!"
 	done
 
 OaksLabOakYouShouldTalkToItText:
@@ -412,4 +648,9 @@ OaksLabPikachuDislikesPokeBallsText2:
 	para "You can talk to it"
 	line "and see how it"
 	cont "feels about you."
+	done
+
+OaksLabBagFullText:
+	text "You have no room"
+	line "for it."
 	done

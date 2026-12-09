@@ -272,7 +272,7 @@ KeyItemDescriptions:
 	dw BlueCardDesc
 	dw SquirtBottleDesc
 	dw SilphScope2Desc
-	dw MysteryEggDesc
+	dw OaksParcelDesc
 	dw SecretPotionDesc
 	dw GoGogglesDesc
 	dw RedScaleDesc
@@ -1551,9 +1551,9 @@ ItemfinderDesc:
 	next "items in the area."
 	done
 
-MysteryEggDesc:
-	text "An Egg obtained"
-	next "from Mr.#mon."
+OaksParcelDesc:
+	text "A parcel to be"
+	next "delivered to Oak."
 	done
 
 SquirtBottleDesc:

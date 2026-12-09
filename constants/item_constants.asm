@@ -649,7 +649,7 @@ DEF NUM_CANDIES EQU const_value - 1
 	const BLUE_CARD    ; 0c
 	const SQUIRTBOTTLE ; 0d
 	const SILPHSCOPE2  ; 0e
-	const MYSTERY_EGG  ; 0f
+	const OAKS_PARCEL  ; 0f
 	const SECRETPOTION ; 10
 	const GO_GOGGLES   ; 11
 	const RED_SCALE    ; 12
@@ -698,8 +698,8 @@ DEF NUM_KEY_ITEMS EQU const_value - 1
 	const NAM_LOST_ITEM
 	const NAM_MACHINE_PART
 	const NAM_MALIGN_LURE
-	const NAM_MYSTERY_EGG
 	const NAM_MYSTICTICKET
+	const NAM_OAKS_PARCEL
 	const NAM_OLD_ROD
 	const NAM_OLD_SEA_MAP
 	const NAM_ORANGETICKET

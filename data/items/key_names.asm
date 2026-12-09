@@ -15,7 +15,7 @@ KeyItemNames::
 	li "Blue Card"
 	li "SquirtBottle"
 	li "SilphScope2"
-	li "Mystery Egg"
+	li "Oak's Parcel"
 	li "SecretPotion"
 	li "Go-Goggles"
 	li "Red Scale"

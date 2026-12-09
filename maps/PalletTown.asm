@@ -4,6 +4,7 @@ PalletTown_MapScriptHeader:
 	scene_script DoNothingScript, SCENE_PALLETTOWN_NOOP
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, PalletTownBallsCallback
 
 INCLUDE "data/maps/yellow_warps/PalletTown.asm"
 
@@ -24,6 +25,13 @@ INCLUDE "data/maps/yellow_warps/PalletTown.asm"
 
 	object_const_def
 	const PALLETTOWN_OAK
+
+PalletTownBallsCallback:
+	checkevent EVENT_GOT_POKEBALLS_FROM_OAK
+	iffalsefwd .done
+	setevent EVENT_PALLET_AFTER_GETTING_POKEBALLS
+.done
+	endcallback
 
 ; Gen 1 Oak fights a wild Pikachu here; for now he catches it in a pokepic vignette.
 PalletTownOakStopsYouScript:

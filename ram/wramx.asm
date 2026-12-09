@@ -1209,6 +1209,7 @@ wVictoryRoad2FSceneID:: db
 ; Yellow
 wPalletTownSceneID:: db
 wOaksLabSceneID:: db
+wViridianMartSceneID:: db
 	ds 90 - (@ - wMapSceneVars)
 
 ; fight counts

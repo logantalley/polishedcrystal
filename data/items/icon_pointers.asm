@@ -274,7 +274,7 @@ KeyItemIconPointers:
 	dba BlueCardIcon
 	dba SquirtBottleIcon
 	dba SilphScope2Icon
-	dba MysteryEggIcon
+	dba OaksParcelIcon
 	dba SecretPotionIcon
 	dba GoGogglesIcon
 	dba RedScaleIcon
