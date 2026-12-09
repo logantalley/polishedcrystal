@@ -1,7 +1,7 @@
 SpecialItemNames::
 	list_start
 	li "#dex"
-	li "Map Card"
+	li "Town Map" ; Map Card
 	li "Radio Card"
 	li "Expn.Card"
 	li "#gear"

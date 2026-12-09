@@ -4,7 +4,7 @@ PalletTown_MapScriptHeader:
 	scene_script DoNothingScript, SCENE_PALLETTOWN_NOOP
 
 	def_callbacks
-	callback MAPCALLBACK_NEWMAP, PalletTownBallsCallback
+	callback MAPCALLBACK_NEWMAP, PalletTownProgressCallback
 
 INCLUDE "data/maps/yellow_warps/PalletTown.asm"
 
@@ -26,10 +26,15 @@ INCLUDE "data/maps/yellow_warps/PalletTown.asm"
 	object_const_def
 	const PALLETTOWN_OAK
 
-PalletTownBallsCallback:
+PalletTownProgressCallback:
 	checkevent EVENT_GOT_POKEBALLS_FROM_OAK
-	iffalsefwd .done
+	iffalsefwd .daisy
 	setevent EVENT_PALLET_AFTER_GETTING_POKEBALLS
+.daisy
+	checkevent EVENT_GOT_TOWN_MAP
+	iffalsefwd .done
+	setevent EVENT_HIDE_DAISY_SITTING
+	clearevent EVENT_HIDE_DAISY_WALKING
 .done
 	endcallback
 
