@@ -1001,15 +1001,7 @@ _LoadTilesetGFX0:
 	inc a
 	ldh [rWBK], a
 
-	; Check roof tiles
-	ld a, [wMapTileset]
-	cp NO_ROOF_TILESETS
-	ld c, $7f
-	jr nc, .skip_roof
-	farcall LoadMapGroupRoof
-	ld c, $ff
-
-.skip_roof
+	ld c, $7f ; no roof tiles: Yellow tilesets skip them
 	ld hl, wTilesetGFX0Address
 	ld a, [wTilesetGFX0Bank]
 	ld de, vTiles2

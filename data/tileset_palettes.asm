@@ -17,59 +17,38 @@ INCLUDE "gfx/tilesets/roofs_overcast.pal"
 
 ; The palettes below are used by `paletteswap` callbacks.
 
-SnowPalettes::
 INCLUDE "gfx/tilesets/palette-swap/snow.pal"
 
-GameCornerExteriorPalettes::
 INCLUDE "gfx/tilesets/palette-swap/game-corner.pal"
 
-Route39BarnRoofRoofPalettes::
 INCLUDE "gfx/tilesets/palette-swap/barn-roof.pal"
 
-PewterCityMuseumRoofPalettes::
 INCLUDE "gfx/tilesets/palette-swap/pewter-museum.pal"
 
-GoldenrodMuseumRoofPalettes::
 INCLUDE "gfx/tilesets/palette-swap/goldenrod-museum.pal"
 
-GoldenrodBikeShopRoofPalettes::
 INCLUDE "gfx/tilesets/palette-swap/goldenrod-bike-shop.pal"
 
-GoldenrodHarborPlantVendorAwningPalettes::
 INCLUDE "gfx/tilesets/palette-swap/plant-vendor.pal"
 
-GoldenrodHarborDollVendorAwningPalettes::
 INCLUDE "gfx/tilesets/palette-swap/doll-vendor.pal"
 
-PokemonFanClubRoofPalettes::
 INCLUDE "gfx/tilesets/palette-swap/pokemon-fan-club-roof.pal"
 
-SilphCoRoofPalettes::
 INCLUDE "gfx/tilesets/palette-swap/silph-co.pal"
 
-CeladonHotelRoofPalettes::
 INCLUDE "gfx/tilesets/palette-swap/celadon-hotel.pal"
 
-PowerPlantRoofPalettes:
 INCLUDE "gfx/tilesets/palette-swap/power-plant.pal"
 
-DayOfWeekSiblingsHouseRoofPalettes::
-LavenderRadioTowerRoofPalettes::
 INCLUDE "gfx/tilesets/palette-swap/lavender-radio-tower-roof.pal"
 
-MrPokemonsHouseRoofPalettes::
 INCLUDE "gfx/tilesets/palette-swap/mr-pokemon-roof.pal"
 
-MrPsychicsHouseRoofPalettes::
 INCLUDE "gfx/tilesets/palette-swap/mr-psychic-roof.pal"
 
-SteelWingHouseRoofPalettes::
 INCLUDE "gfx/tilesets/palette-swap/steel-wing-roof.pal"
 
-NuggetBridgePalettes::
-RuggedRoadSouthFlowerPalettes::
 INCLUDE "gfx/tilesets/palette-swap/nugget-bridge.pal"
 
-OlivineCityFlagPalettes::
-SeagallopFerryRoofPalettes::
 INCLUDE "gfx/tilesets/palette-swap/seagallop-ferry-roof.pal"

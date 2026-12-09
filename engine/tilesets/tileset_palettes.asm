@@ -251,15 +251,6 @@ LoadMapPals::
 	ld a, [wEnvironment]
 	cp FIRST_INDOOR_ENV
 	jr nc, .finish
-	; some exceptions to the usual rules which do not load roof palettes
-	ld a, [wMapTileset]
-	cp TILESET_SNOWTOP_MOUNTAIN ; covers map_id SNOWTOP_MOUNTAIN_OUTSIDE
-	jr z, .finish
-	cp TILESET_FOREST ; covers map_id YELLOW_FOREST
-	jr z, .finish
-	cp TILESET_FARAWAY_ISLAND ; covers map_id FARAWAY_ISLAND_SOUTH
-	jr z, .finish
-
 	; load a roof palette based on map group and overcast weather
 	farcall GetOvercastIndex
 	and a

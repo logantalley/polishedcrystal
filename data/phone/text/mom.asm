@@ -5,20 +5,6 @@ MomPhoneGreetingText:
 	line "Working hard?"
 	done
 
-MomPhoneLandmarkText:
-	text "Oh, so you're in"
-	line ""
-	text_ram wStringBuffer3
-	text "…"
-
-	para "Isn't that where"
-	line ""
-	text_ram wStringBuffer4
-
-	para "is? Did you go"
-	line "take a look?"
-	done
-
 MomPhoneGenericAreaText:
 	text "Really, you're in"
 	line ""
@@ -28,26 +14,6 @@ MomPhoneGenericAreaText:
 	para "I've never gone"
 	line "there. That's kind"
 	cont "of neat, <PLAYER>."
-	done
-
-MomPhoneNewBarkText:
-	text "What? You're in"
-	line ""
-	text_ram wStringBuffer3
-	text "?"
-
-	para "Come see your Mom"
-	line "sometime!"
-	done
-
-MomPhoneCherrygroveText:
-	text "You're visiting"
-	line ""
-	text_ram wStringBuffer3
-	text "?"
-
-	para "How about coming"
-	line "home for a bit?"
 	done
 
 MomOtherAreaText:

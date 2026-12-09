@@ -5,20 +5,6 @@ IrwinHangUpText:
 	para "Call you later!"
 	done
 
-IrwinRocketTakeoverRumorText:
-	text "<PLAYER>, have you"
-	line "heard?"
-
-	para "Goldenrod's Radio"
-	line "Tower has been"
-
-	para "taken over by Team"
-	line "Rocket!"
-
-	para "…Um… What's Team"
-	line "Rocket?"
-	done
-
 IrwinPlainBadgeGossipText:
 	text "<PLAYER>, I heard!"
 

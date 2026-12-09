@@ -3,16 +3,6 @@ KenjiHangUpText:
 	line "again!"
 	done
 
-KenjiRemainDedicatedText:
-	text "Are you still on"
-	line "your journey?"
-
-	para "I remain dedicated"
-	line "to my training."
-
-	para "Oooooaaarrrgh!"
-	done
-
 KenjiCallMeBackAnotherTimeText:
 	text "I'm in training"
 	line "now. I apologize,"

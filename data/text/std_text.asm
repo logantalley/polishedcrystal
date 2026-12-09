@@ -253,63 +253,6 @@ MartSignText:
 	para "#mon Mart"
 	done
 
-ContestResults_ReadyToJudgeText:
-	text "We will now judge"
-	line "the #mon you've"
-	cont "caught."
-
-	para "……"
-	line "……"
-
-	para "We have chosen the"
-	line "winners!"
-
-	para "Are you ready for"
-	line "this?"
-	done
-
-ContestResults_PlayerWonAPrizeText:
-	text "<PLAYER>, the No."
-	text_ram wStringBuffer3
-	line "finisher, wins"
-	cont ""
-	text_ram wStringBuffer4
-	text "!"
-	done
-
-ContestResults_JoinUsNextTimeText:
-	text "Please join us for"
-	line "the next Contest!"
-	done
-
-ContestResults_ConsolationPrizeText:
-	text "Everyone else gets"
-	line "a "
-	text_ram wStringBuffer4
-	text " as a"
-	cont "consolation prize!"
-	done
-
-ContestResults_DidNotWinText:
-	text "We hope you do"
-	line "better next time."
-	done
-
-ContestResults_ReturnPartyText:
-	text "We'll return the"
-	line "#mon we kept"
-
-	para "for you."
-	line "Here you go!"
-	done
-
-ContestResults_PartyFullText:
-	text "Your party's full,"
-	line "so the #mon was"
-
-	cont "sent to Bill's PC."
-	done
-
 GymStatue_CityGymText:
 	text_ram wStringBuffer3
 	line "#mon Gym"
@@ -384,17 +327,6 @@ CoinVendor_CancelText:
 	line "Come again!"
 	done
 
-BugContestPrizeNoRoomText:
-	text "Oh? Your Bag is"
-	line "full."
-
-	para "We'll keep this"
-	line "for you today, so"
-
-	para "come back when you"
-	line "make room for it."
-	done
-
 HappinessText3:
 	text "Wow! You and your"
 	line "#mon are really"
@@ -459,12 +391,4 @@ VendingMachineNoMoneyText:
 VendingMachineNoSpaceText:
 	text "There's no more"
 	line "room for stuff…"
-	done
-
-HiddenGrottoText:
-	text "Look! You've found"
-	line "a narrow path!"
-
-	para "Will you follow"
-	line "it?"
 	done

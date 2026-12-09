@@ -39,31 +39,6 @@ JoeyPhoneFullText:
 	line "phone's full."
 	done
 
-JoeyTopPercentageText: ; TODO: use this text from HGSS
-	text "Hey, do you remem-"
-	line "ber my super cool"
-	cont ""
-	text_ram wStringBuffer4
-	text "?"
-
-	para "My "
-	text_ram wStringBuffer4
-	text " is"
-	line "different from"
-	cont "regular "
-	text_ram wStringBuffer4
-	text "."
-
-	para "It's in the top"
-	line "percentage of"
-	cont ""
-	text_ram wStringBuffer4
-	text "."
-
-	para "Do you know what"
-	line "I'm saying?"
-	done
-
 JoeyRematchText:
 	text "I've been waiting!"
 	line "Let's battle now!"

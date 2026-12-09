@@ -1,19 +1,3 @@
-HueyBattleRematchText:
-	text "Hey, I challenge"
-	line "you to a battle!"
-
-	para "It won't be like"
-	line "last time!"
-
-	para ""
-	text_ram wStringBuffer5
-	text "'s"
-	line "where I'm waiting"
-
-	para "for you. Hustle"
-	line "over here pronto!"
-	done
-
 HueyHangUpText:
 	text "See ya!"
 	done
