@@ -75,7 +75,7 @@ DoKeyItemEffect::
 	dw GBCSounds          ; KEYITEMEFFECT_GBC_SOUNDS
 	dw BlueCard           ; KEYITEMEFFECT_BLUE_CARD
 	dw PokeFlute         ; KEYITEMEFFECT_POKE_FLUTE
-	dw IsntTheTimeMessage ; KEYITEMEFFECT_CARD_KEY (TODO(M4): Silph Co doors)
+	dw IsntTheTimeMessage ; KEYITEMEFFECT_CARD_KEY (doors use bg events, as in Yellow)
 	dw IsntTheTimeMessage ; KEYITEMEFFECT_SECRET_KEY
 	assert_table_length NUM_KEY_ITEM_EFFECTS
 

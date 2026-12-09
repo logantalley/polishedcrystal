@@ -4483,3 +4483,18 @@ _YellowPlayedFluteText::
 	text "<PLAYER> played the"
 	line "Poké Flute."
 	done
+
+SECTION "_YellowCardKeyText", ROMX
+_YellowCardKeyText::
+	text "Bingo!"
+	text_sound SFX_ITEM
+	text_start
+	line "The CARD KEY"
+	cont "opened the door!"
+	done
+
+SECTION "_YellowCardKeyFailText", ROMX
+_YellowCardKeyFailText::
+	text "Darn! It needs a"
+	line "CARD KEY!"
+	done

@@ -3,6 +3,7 @@ SilphCo5F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, .CardKeyDoors
 
 INCLUDE "data/maps/yellow_warps/SilphCo5F.asm"
 
@@ -10,6 +11,12 @@ INCLUDE "data/maps/yellow_warps/SilphCo5F.asm"
 
 	def_bg_events
 	bg_event 12,  3, BGEVENT_ITEM + ELIXIR, EVENT_SILPH_CO_5F_HIDDEN_ELIXIR ; HiddenItems
+	bg_event  7,  4, BGEVENT_IFNOTSET, .CardKeyDoor1
+	bg_event  7,  5, BGEVENT_IFNOTSET, .CardKeyDoor1
+	bg_event  7, 12, BGEVENT_IFNOTSET, .CardKeyDoor2
+	bg_event  7, 13, BGEVENT_IFNOTSET, .CardKeyDoor2
+	bg_event 15, 10, BGEVENT_IFNOTSET, .CardKeyDoor3
+	bg_event 15, 11, BGEVENT_IFNOTSET, .CardKeyDoor3
 
 	def_object_events
 	object_event 13, 9, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO5F_SILPH_WORKER_M
@@ -23,6 +30,21 @@ INCLUDE "data/maps/yellow_warps/SilphCo5F.asm"
 	object_event 22, 12, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .PokemonReport1Text, -1 ; TEXT_SILPHCO5F_POKEMON_REPORT1
 	object_event 25, 10, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .PokemonReport2Text, -1 ; TEXT_SILPHCO5F_POKEMON_REPORT2
 	object_event 24, 6, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .PokemonReport3Text, -1 ; TEXT_SILPHCO5F_POKEMON_REPORT3
+
+.CardKeyDoor1:
+	card_key_door EVENT_SILPH_CO_5_UNLOCKED_DOOR1, 6, 4, $0e
+
+.CardKeyDoor2:
+	card_key_door EVENT_SILPH_CO_5_UNLOCKED_DOOR2, 6, 12, $0e
+
+.CardKeyDoor3:
+	card_key_door EVENT_SILPH_CO_5_UNLOCKED_DOOR3, 14, 10, $0e
+
+.CardKeyDoors:
+	card_key_lock EVENT_SILPH_CO_5_UNLOCKED_DOOR1, 6, 4, $5f
+	card_key_lock EVENT_SILPH_CO_5_UNLOCKED_DOOR2, 6, 12, $5f
+	card_key_lock EVENT_SILPH_CO_5_UNLOCKED_DOOR3, 14, 10, $5f
+	endcallback
 
 .Todo:
 	text "TODO"

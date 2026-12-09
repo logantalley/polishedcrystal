@@ -3,12 +3,17 @@ SilphCo4F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, .CardKeyDoors
 
 INCLUDE "data/maps/yellow_warps/SilphCo4F.asm"
 
 	def_coord_events
 
 	def_bg_events
+	bg_event  4, 12, BGEVENT_IFNOTSET, .CardKeyDoor1
+	bg_event  5, 12, BGEVENT_IFNOTSET, .CardKeyDoor1
+	bg_event 12,  8, BGEVENT_IFNOTSET, .CardKeyDoor2
+	bg_event 13,  8, BGEVENT_IFNOTSET, .CardKeyDoor2
 
 	def_object_events
 	object_event 6, 2, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO4F_SILPH_WORKER_M
@@ -18,6 +23,17 @@ INCLUDE "data/maps/yellow_warps/SilphCo4F.asm"
 	itemball_event 3, 9, FULL_HEAL, 1, EVENT_HIDE_SILPH_CO_4F_ITEM_1 ; TEXT_SILPHCO4F_FULL_HEAL
 	itemball_event 4, 7, MAX_REVIVE, 1, EVENT_HIDE_SILPH_CO_4F_ITEM_2 ; TEXT_SILPHCO4F_MAX_REVIVE
 	itemball_event 5, 8, ESCAPE_ROPE, 1, EVENT_HIDE_SILPH_CO_4F_ITEM_3 ; TEXT_SILPHCO4F_ESCAPE_ROPE
+
+.CardKeyDoor1:
+	card_key_door EVENT_SILPH_CO_4_UNLOCKED_DOOR1, 4, 12, $0e
+
+.CardKeyDoor2:
+	card_key_door EVENT_SILPH_CO_4_UNLOCKED_DOOR2, 12, 8, $0e
+
+.CardKeyDoors:
+	card_key_lock EVENT_SILPH_CO_4_UNLOCKED_DOOR1, 4, 12, $54
+	card_key_lock EVENT_SILPH_CO_4_UNLOCKED_DOOR2, 12, 8, $54
+	endcallback
 
 .Todo:
 	text "TODO"

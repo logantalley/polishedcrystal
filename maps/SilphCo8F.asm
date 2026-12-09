@@ -3,18 +3,28 @@ SilphCo8F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, .CardKeyDoors
 
 INCLUDE "data/maps/yellow_warps/SilphCo8F.asm"
 
 	def_coord_events
 
 	def_bg_events
+	bg_event  7,  8, BGEVENT_IFNOTSET, .CardKeyDoor1
+	bg_event  7,  9, BGEVENT_IFNOTSET, .CardKeyDoor1
 
 	def_object_events
 	object_event 4, 2, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO8F_SILPH_WORKER_M
 	object_event 19, 2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket1Trainer, EVENT_HIDE_SILPH_CO_8F_1 ; TEXT_SILPHCO8F_ROCKET1, OPP_ROCKET, 35
 	object_event 10, 2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .ScientistTrainer, EVENT_HIDE_SILPH_CO_8F_2 ; TEXT_SILPHCO8F_SCIENTIST, OPP_SCIENTIST, 9
 	object_event 12, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket2Trainer, EVENT_HIDE_SILPH_CO_8F_3 ; TEXT_SILPHCO8F_ROCKET2, OPP_ROCKET, 36
+
+.CardKeyDoor1:
+	card_key_door EVENT_SILPH_CO_8_UNLOCKED_DOOR, 6, 8, $0e
+
+.CardKeyDoors:
+	card_key_lock EVENT_SILPH_CO_8_UNLOCKED_DOOR, 6, 8, $5f
+	endcallback
 
 .Todo:
 	text "TODO"

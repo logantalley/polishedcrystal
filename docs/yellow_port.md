@@ -219,6 +219,10 @@ CI, so runtime checks are manual.
    M4o Rocket Hideout B4F (hand-edited): Jessie & James stop you at (24/25,14)
    (GRUNTM 43, re-hidden after a loss); the Rocket drops the Lift Key when
    beaten; Giovanni battles, leaves, and reveals the Silph Scope.
+   M4p Silph Co Card Key doors (generated, `tools/yellow/import_doors.py`): each
+   floor's gate callback becomes a MAPCALLBACK_TILES `card_key_lock` per door and
+   BGEVENT_IFNOTSET `card_key_door` bg events on the door steps (found from the
+   locked block's tiles, as Gen 1 reads the tile in front of the player).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

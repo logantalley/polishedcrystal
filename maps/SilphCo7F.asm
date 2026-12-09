@@ -3,12 +3,19 @@ SilphCo7F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, .CardKeyDoors
 
 INCLUDE "data/maps/yellow_warps/SilphCo7F.asm"
 
 	def_coord_events
 
 	def_bg_events
+	bg_event 10,  6, BGEVENT_IFNOTSET, .CardKeyDoor1
+	bg_event 11,  6, BGEVENT_IFNOTSET, .CardKeyDoor1
+	bg_event 20,  4, BGEVENT_IFNOTSET, .CardKeyDoor2
+	bg_event 21,  4, BGEVENT_IFNOTSET, .CardKeyDoor2
+	bg_event 20, 12, BGEVENT_IFNOTSET, .CardKeyDoor3
+	bg_event 21, 12, BGEVENT_IFNOTSET, .CardKeyDoor3
 
 	def_object_events
 	object_event 1, 5, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO7F_SILPH_WORKER_M1
@@ -22,6 +29,21 @@ INCLUDE "data/maps/yellow_warps/SilphCo7F.asm"
 	object_event 3, 7, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_7F_RIVAL ; TEXT_SILPHCO7F_RIVAL
 	itemball_event 1, 9, CALCIUM, 1, EVENT_HIDE_SILPH_CO_7F_ITEM_1 ; TEXT_SILPHCO7F_CALCIUM
 	tmhmball_event 24, 11, TM_SWORDS_DANCE, EVENT_HIDE_SILPH_CO_7F_ITEM_2 ; TEXT_SILPHCO7F_TM_SWORDS_DANCE
+
+.CardKeyDoor1:
+	card_key_door EVENT_SILPH_CO_7_UNLOCKED_DOOR1, 10, 6, $0e
+
+.CardKeyDoor2:
+	card_key_door EVENT_SILPH_CO_7_UNLOCKED_DOOR2, 20, 4, $0e
+
+.CardKeyDoor3:
+	card_key_door EVENT_SILPH_CO_7_UNLOCKED_DOOR3, 20, 12, $0e
+
+.CardKeyDoors:
+	card_key_lock EVENT_SILPH_CO_7_UNLOCKED_DOOR1, 10, 6, $54
+	card_key_lock EVENT_SILPH_CO_7_UNLOCKED_DOOR2, 20, 4, $54
+	card_key_lock EVENT_SILPH_CO_7_UNLOCKED_DOOR3, 20, 12, $54
+	endcallback
 
 .Todo:
 	text "TODO"

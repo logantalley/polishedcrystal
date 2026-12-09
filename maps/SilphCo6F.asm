@@ -3,12 +3,15 @@ SilphCo6F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, .CardKeyDoors
 
 INCLUDE "data/maps/yellow_warps/SilphCo6F.asm"
 
 	def_coord_events
 
 	def_bg_events
+	bg_event  5, 12, BGEVENT_IFNOTSET, .CardKeyDoor1
+	bg_event  5, 13, BGEVENT_IFNOTSET, .CardKeyDoor1
 
 	def_object_events
 	object_event 10, 6, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO6F_SILPH_WORKER_M1
@@ -21,6 +24,13 @@ INCLUDE "data/maps/yellow_warps/SilphCo6F.asm"
 	object_event 14, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocket2Trainer, EVENT_HIDE_SILPH_CO_6F_3 ; TEXT_SILPHCO6F_ROCKET2, OPP_ROCKET, 31
 	itemball_event 3, 12, HP_UP, 1, EVENT_HIDE_SILPH_CO_6F_ITEM_1 ; TEXT_SILPHCO6F_HP_UP
 	itemball_event 2, 15, X_ACCURACY, 1, EVENT_HIDE_SILPH_CO_6F_ITEM_2 ; TEXT_SILPHCO6F_X_ACCURACY
+
+.CardKeyDoor1:
+	card_key_door EVENT_SILPH_CO_6_UNLOCKED_DOOR, 4, 12, $0e
+
+.CardKeyDoors:
+	card_key_lock EVENT_SILPH_CO_6_UNLOCKED_DOOR, 4, 12, $5f
+	endcallback
 
 .Todo:
 	text "TODO"

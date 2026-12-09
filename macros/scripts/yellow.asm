@@ -216,3 +216,29 @@ MACRO jessie_james
 	ENDR
 	step_end
 ENDM
+
+; Silph Co's Card Key doors (\1 unlocked event, \2 x, \3 y, \4 block), paired by the importer:
+; card_key_lock in a MAPCALLBACK_TILES shuts a locked door; card_key_door (BGEVENT_IFNOTSET) opens it.
+MACRO card_key_lock
+	checkevent \1
+	iftruefwd .open\@
+	changeblock \2, \3, \4
+.open\@
+ENDM
+
+MACRO card_key_door
+	dw \1
+	checkkeyitem CARD_KEY
+	iftruefwd .open\@
+	farjumptext _YellowCardKeyFailText
+.open\@
+	opentext
+	farwritetext _YellowCardKeyText
+	waitbutton
+	closetext
+	changeblock \2, \3, \4
+	refreshmap
+	playsound SFX_ENTER_DOOR
+	setevent \1
+	end
+ENDM

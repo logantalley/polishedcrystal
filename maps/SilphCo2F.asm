@@ -3,12 +3,17 @@ SilphCo2F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, .CardKeyDoors
 
 INCLUDE "data/maps/yellow_warps/SilphCo2F.asm"
 
 	def_coord_events
 
 	def_bg_events
+	bg_event  4,  4, BGEVENT_IFNOTSET, .CardKeyDoor1
+	bg_event  5,  4, BGEVENT_IFNOTSET, .CardKeyDoor1
+	bg_event  4, 10, BGEVENT_IFNOTSET, .CardKeyDoor2
+	bg_event  5, 10, BGEVENT_IFNOTSET, .CardKeyDoor2
 
 	def_object_events
 	object_event 10, 1, SPRITE_LADY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphWorkerFScript, EVENT_HIDE_SILPH_CO_2F_1 ; TEXT_SILPHCO2F_SILPH_WORKER_F
@@ -16,6 +21,17 @@ INCLUDE "data/maps/yellow_warps/SilphCo2F.asm"
 	object_event 24, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Scientist2Trainer, EVENT_HIDE_SILPH_CO_2F_3 ; TEXT_SILPHCO2F_SCIENTIST2, OPP_SCIENTIST, 3
 	object_event 16, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Rocket1Trainer, EVENT_HIDE_SILPH_CO_2F_4 ; TEXT_SILPHCO2F_ROCKET1, OPP_ROCKET, 23
 	object_event 24, 7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Rocket2Trainer, EVENT_HIDE_SILPH_CO_2F_5 ; TEXT_SILPHCO2F_ROCKET2, OPP_ROCKET, 24
+
+.CardKeyDoor1:
+	card_key_door EVENT_SILPH_CO_2_UNLOCKED_DOOR1, 4, 4, $0e
+
+.CardKeyDoor2:
+	card_key_door EVENT_SILPH_CO_2_UNLOCKED_DOOR2, 4, 10, $0e
+
+.CardKeyDoors:
+	card_key_lock EVENT_SILPH_CO_2_UNLOCKED_DOOR1, 4, 4, $54
+	card_key_lock EVENT_SILPH_CO_2_UNLOCKED_DOOR2, 4, 10, $54
+	endcallback
 
 .SilphWorkerFOfferText:
 	text "Eeek!"

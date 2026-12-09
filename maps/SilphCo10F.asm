@@ -3,12 +3,15 @@ SilphCo10F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, .CardKeyDoors
 
 INCLUDE "data/maps/yellow_warps/SilphCo10F.asm"
 
 	def_coord_events
 
 	def_bg_events
+	bg_event 10,  8, BGEVENT_IFNOTSET, .CardKeyDoor1
+	bg_event 11,  8, BGEVENT_IFNOTSET, .CardKeyDoor1
 
 	def_object_events
 	object_event 1, 9, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .RocketTrainer, EVENT_HIDE_SILPH_CO_10F_1 ; TEXT_SILPHCO10F_ROCKET, OPP_ROCKET, 39
@@ -17,6 +20,13 @@ INCLUDE "data/maps/yellow_warps/SilphCo10F.asm"
 	tmhmball_event 2, 12, TM_EARTHQUAKE, EVENT_HIDE_SILPH_CO_10F_ITEM_1 ; TEXT_SILPHCO10F_TM_EARTHQUAKE
 	itemball_event 4, 14, RARE_CANDY, 1, EVENT_HIDE_SILPH_CO_10F_ITEM_2 ; TEXT_SILPHCO10F_RARE_CANDY
 	itemball_event 5, 11, CARBOS, 1, EVENT_HIDE_SILPH_CO_10F_ITEM_3 ; TEXT_SILPHCO10F_CARBOS
+
+.CardKeyDoor1:
+	card_key_door EVENT_SILPH_CO_10_UNLOCKED_DOOR, 10, 8, $0e
+
+.CardKeyDoors:
+	card_key_lock EVENT_SILPH_CO_10_UNLOCKED_DOOR, 10, 8, $54
+	endcallback
 
 .RocketSeenText:
 	text "Welcome to the"

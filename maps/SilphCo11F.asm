@@ -3,6 +3,7 @@ SilphCo11F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, .CardKeyDoors
 
 INCLUDE "data/maps/yellow_warps/SilphCo11F.asm"
 
@@ -10,6 +11,8 @@ INCLUDE "data/maps/yellow_warps/SilphCo11F.asm"
 
 	def_bg_events
 	bg_event 10, 12, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
+	bg_event  6, 13, BGEVENT_IFNOTSET, .CardKeyDoor1
+	bg_event  7, 13, BGEVENT_IFNOTSET, .CardKeyDoor1
 
 	def_object_events
 	object_event 7, 5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphPresidentScript, -1 ; TEXT_SILPHCO11F_SILPH_PRESIDENT
@@ -18,6 +21,13 @@ INCLUDE "data/maps/yellow_warps/SilphCo11F.asm"
 	object_event 2, 8, SPRITE_JAMES, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_11F_JAMES ; TEXT_SILPHCO11F_JAMES
 	object_event 15, 9, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .RocketTrainer, EVENT_HIDE_SILPH_CO_11F_2 ; TEXT_SILPHCO11F_ROCKET, OPP_ROCKET, 40
 	object_event 3, 8, SPRITE_JESSIE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_11F_JESSIE ; TEXT_SILPHCO11F_JESSIE
+
+.CardKeyDoor1:
+	card_key_door EVENT_SILPH_CO_11_UNLOCKED_DOOR, 6, 12, $03
+
+.CardKeyDoors:
+	card_key_lock EVENT_SILPH_CO_11_UNLOCKED_DOOR, 6, 12, $20
+	endcallback
 
 .SilphPresidentOfferText:
 	text "PRESIDENT: Thank"
