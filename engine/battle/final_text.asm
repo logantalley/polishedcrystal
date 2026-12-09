@@ -1,14 +1,14 @@
 GetFinalPkmnTextPointer::
-	; Silver and Lyra have a phrase for each set of three IDs
+	; Lyra has a phrase for each set of three IDs
 	ld a, [wOtherTrainerClass]
 	ld hl, FinalTextList_TriplePhrases
 	call .findinarray
 	jr c, .rival_or_lyra
-	; Proton to Giovanni have a phrase for each ID
+	; Proton to Ariana have a phrase for each ID (Yellow's Giovanni has none)
 	ld a, [wOtherTrainerClass]
 	cp PROTON
 	jr c, .not_rocket
-	cp GIOVANNI + 1
+	cp GIOVANNI
 	jr c, .rocket
 .not_rocket
 	; Leaf and below, and Prof. Oak and above, have one unique phrase

@@ -1794,50 +1794,6 @@ LeafFinalPkmnText:
 	text "………………"
 	prompt
 
-Rival1_1FinalPkmnText:
-	text "…Humph!"
-	line "You're doing OK"
-	cont "for someone weak."
-	prompt
-
-Rival1_2FinalPkmnText:
-	text "Say, you've got a"
-	line "lot of nerve,"
-	cont "coming here…"
-	prompt
-
-Rival1_3FinalPkmnText:
-	text "Out of despera-"
-	line "tion, weak people"
-
-	para "sometimes do OK"
-	line "at fighting back."
-	prompt
-
-Rival1_4FinalPkmnText:
-	text "Hey, hey!"
-	line "Why so serious?"
-	prompt
-
-Rival1_5FinalPkmnText:
-	text "I see. Seems like"
-	line "it wasn't just luck"
-
-	para "that's gotten you"
-	line "this far."
-	prompt
-
-Rival2_1FinalPkmnText:
-	text "I see. You weren't"
-	line "coming to Kanto"
-	cont "just to show off…"
-	prompt
-
-Rival2_2FinalPkmnText:
-	text "Why?! I've still"
-	line "got one left!"
-	prompt
-
 Lyra1_1FinalPkmnText:
 	text "You've never had a"
 	line "#mon battle"
@@ -1918,11 +1874,6 @@ Ariana2FinalPkmnText:
 	text "Hey, what do you"
 	line "think you're"
 	cont "doing?!"
-	prompt
-
-Giovanni1FinalPkmnText:
-	text "My #mon is"
-	line "invincible!"
 	prompt
 
 Giovanni2FinalPkmnText:

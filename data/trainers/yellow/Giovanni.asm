@@ -14,7 +14,7 @@
 
 	def_trainer 3, "Giovanni"
 	tr_mon 50, DUGTRIO
-	tr_moves DIG, MUD_SLAP, EARTHQUAKE
+	tr_moves DIG, MUD_SLAP, MAGNITUDE, EARTHQUAKE
 	tr_mon 53, PERSIAN
 	tr_moves SCREECH, DOUBLE_TEAM, SCRATCH, SLASH
 	tr_mon 53, NIDOQUEEN

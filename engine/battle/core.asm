@@ -8924,8 +8924,6 @@ AutomaticBattleWeather:
 
 CustomTrainerActions:
 	ld a, [wOtherTrainerClass]
-	cp GIOVANNI
-	jr z, .maybe_giovanni_armored_mewtwo
 	cp FIREBREATHER
 	ret nz
 	ld a, [wOtherTrainerID]
@@ -8936,27 +8934,6 @@ CustomTrainerActions:
 	ld [wTrainerClass], a
 	ret
 
-.maybe_giovanni_armored_mewtwo
-	ld a, [wOtherTrainerID]
-	cp GIOVANNI1
-	ret nz
-	call SetEnemyTurn
-	ld de, ANIM_SHARPEN
-	call PlayBattleAnimDE
-	ld b, ATTACK
-	call .forceraisestat
-	ld b, DEFENSE
-	call .forceraisestat
-	ld b, SPEED
-	call .forceraisestat
-	ld b, SP_ATTACK
-	call .forceraisestat
-	ld b, SP_DEFENSE
-	call .forceraisestat
-	farjp CheckMirrorHerb
-
-.forceraisestat
-	farjp ForceRaiseStat
 
 LoadWeatherIconSprite:
 	ld a, [wBattleWeather]

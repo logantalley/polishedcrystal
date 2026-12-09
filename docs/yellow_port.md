@@ -137,8 +137,13 @@ CI, so runtime checks are manual.
    objects with Yellow's sight, flag and texts; leaders, E4, rival and
    Giovanni stay scripted by hand. Unnamed trainers print as their class only.
    Parties with Yellow special moves list Gen 1 level-up moves, PC-removed
-   moves mapped by `MOVES`. RIVAL0-2 use Blue's pic and Gen 1 DVs. M6: other
-   classes' DVs/EVs and AI are still PC's.
+   moves mapped by `MOVES`. RIVAL0-2 use Blue's pic and Gen 1 DVs, no final-mon
+   lines; RIVAL2 (Yellow's champion) plays champion music. PC's Armored Mewtwo
+   (GIOVANNI 1) is gone. Koga is a Leader; Lance (PC's CHAMPION class),
+   Lorelei and Agatha are Elite Four with E4 music. M6: other classes'
+   DVs/EVs and AI are still PC's; Jessie & James are GRUNTM 42-45 (PC's
+   JESSIE_JAMES class unused); `import_maps.py` regenerates
+   `data/trainers/yellow/` every run, so tune parties via the importer.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

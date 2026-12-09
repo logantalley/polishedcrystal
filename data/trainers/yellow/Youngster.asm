@@ -67,5 +67,5 @@
 
 	def_trainer 14, ""
 	tr_mon 24, SANDSHREW
-	tr_moves SCRATCH, MUD_SLAP, SLASH, EARTHQUAKE
+	tr_moves SCRATCH, MUD_SLAP, SLASH, MAGNITUDE
 	end_trainer

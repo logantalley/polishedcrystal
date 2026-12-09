@@ -13,10 +13,10 @@ TrainerClassNames::
 	li "Leader"           ; PRYCE
 	li "Leader"           ; CLAIR
 	li "Elite Four"       ; WILL
-	li "Elite Four"       ; KOGA
+	li "Leader"           ; KOGA (Yellow)
 	li "Elite Four"       ; BRUNO
 	li "Elite Four"       ; KAREN
-	li "Champion"         ; CHAMPION
+	li "Elite Four"       ; CHAMPION (Yellow: Lance)
 	li "Leader"           ; BROCK
 	li "Leader"           ; MISTY
 	li "Leader"           ; LT_SURGE
@@ -118,8 +118,8 @@ TrainerClassNames::
 	li "TowerTycoon"      ; TOWERTYCOON
 	li "FactryHead"       ; FACTORYHEAD
 	li "Jessie"           ; JESSIE_JAMES
-	li "Ex-Elite"         ; LORELEI
-	li "Ex-Elite"         ; AGATHA
+	li "Elite Four"       ; LORELEI (Yellow)
+	li "Elite Four"       ; AGATHA (Yellow)
 	li "Rock Hound"       ; STEVEN
 	li "Researcher"       ; CYNTHIA
 	li "Psychic"          ; INVER

@@ -32,9 +32,9 @@ SPECIES = {'MR_MIME': 'MR__MIME', 'FARFETCHD': 'FARFETCH_D'}  # Yellow -> PC spe
 MOVES = {  # Gen 1 moves PC renamed or removed -> PC's nearest
     'BUBBLEBEAM': 'BUBBLE_BEAM', 'DOUBLESLAP': 'DOUBLE_SLAP', 'SOLARBEAM': 'SOLAR_BEAM',
     'SONICBOOM': 'SONIC_BOOM', 'BARRAGE': 'SEED_BOMB', 'BIDE': 'COUNTER', 'BIND': 'WRAP',
-    'CLAMP': 'WHIRLPOOL', 'CONSTRICT': 'WRAP', 'FISSURE': 'EARTHQUAKE', 'FURY_ATTACK': 'HORN_ATTACK',
+    'CLAMP': 'WHIRLPOOL', 'CONSTRICT': 'WRAP', 'FISSURE': 'MAGNITUDE', 'FURY_ATTACK': 'HORN_ATTACK',
     'FURY_SWIPES': 'SCRATCH', 'HARDEN': 'DEFENSE_CURL', 'HORN_DRILL': 'HORN_ATTACK', 'KINESIS': 'FLASH',
-    'LOVELY_KISS': 'SING', 'MEGA_KICK': 'HI_JUMP_KICK', 'MEGA_PUNCH': 'DIZZY_PUNCH', 'MIST': 'HAZE',
+    'LOVELY_KISS': 'SING', 'MEGA_KICK': 'BODY_SLAM', 'MEGA_PUNCH': 'DIZZY_PUNCH', 'MIST': 'HAZE',
     'PSYWAVE': 'NIGHT_SHADE', 'SAND_ATTACK': 'MUD_SLAP', 'SLAM': 'BODY_SLAM', 'SPIKE_CANNON': 'PIN_MISSILE',
     'SUBMISSION': 'SEISMIC_TOSS', 'TAIL_WHIP': 'LEER', 'WITHDRAW': 'DEFENSE_CURL',
 }
@@ -90,7 +90,9 @@ def default_moves(sets, species, level):
     known, learn = sets[species]
     known = list(known)
     for lv, mv in learn:
-        if lv <= level and mv not in known:
+        if lv > level:  # Gen 1 stops at the first later entry, even if out of order
+            break
+        if mv not in known:
             known = (known + [mv])[-4:]
     return known + ['NO_MOVE'] * (4 - len(known))
 

@@ -85,25 +85,9 @@ PlayBattleMusic:
 
 .trainermusic
 	ld a, [wOtherTrainerClass]
-	cp RIVAL2
-	jr nz, .not_rival2_4
-	ld a, [wOtherTrainerID]
-	cp 4 ; Rival in Indigo Plateau
-	jr c, .not_rival2_4
+	cp RIVAL2 ; Yellow's champion
 	ld e, MUSIC_CHAMPION_BATTLE
-	jr .done
-
-.not_rival2_4
-	ld a, [wOtherTrainerClass]
-	cp GIOVANNI
-	jr nz, .othertrainer
-	ld a, [wOtherTrainerID]
-	dec a ; Armored Mewtwo = GIOVANNI 1
-	ld e, MUSIC_MOTHER_BEAST_BATTLE_SM
 	jr z, .done
-
-.othertrainer
-	ld a, [wOtherTrainerClass]
 	ld hl, BattleMusic_Trainers
 	call .loadfromarray
 	jr c, .done

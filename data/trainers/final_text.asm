@@ -1,19 +1,7 @@
 FinalTextList_TriplePhrases:
-	dbw RIVAL1, .FinalText_Rival1
-	dbw RIVAL2, .FinalText_Rival2
 	dbw LYRA1,  .FinalText_Lyra1
 	dbw LYRA2,  .FinalText_Lyra2
 	db -1
-
-.FinalText_Rival1:
-	dw Rival1_2FinalPkmnText
-	dw Rival1_3FinalPkmnText
-	dw Rival1_4FinalPkmnText
-	dw Rival1_5FinalPkmnText
-
-.FinalText_Rival2:
-	dw Rival2_1FinalPkmnText
-	dw Rival2_2FinalPkmnText
 
 .FinalText_Lyra1:
 	dw Lyra1_1FinalPkmnText
@@ -36,8 +24,6 @@ FinalText_TeamRocket:
 	assert ARCHER + 1 == ARIANA
 	dw Ariana1FinalPkmnText
 	dw Ariana2FinalPkmnText
-	assert ARIANA + 1 == GIOVANNI
-	dw Giovanni1FinalPkmnText
 	dw Giovanni2FinalPkmnText
 
 FinalText_SinglePhrases:
