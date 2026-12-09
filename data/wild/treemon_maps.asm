@@ -7,6 +7,4 @@ TreeMonMaps:
 	db -1
 
 RockMonMaps:
-	treemon_map ROUTE_19, TREEMON_SET_ROCK
-	treemon_map VERMILION_CITY, TREEMON_SET_ROCK
 	db -1

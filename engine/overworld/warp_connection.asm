@@ -335,7 +335,14 @@ EnterMapWarp:
 	call GetAnyMapTileset
 	ld a, c
 	cp TILESET_YELLOW_POKECENTER
+	jr z, .pokecenter
+	ld a, [wNextMapGroup] ; Indigo's lobby heals but uses the Mart tileset
+	cp GROUP_INDIGO_PLATEAU_LOBBY
 	ret nz
+	ld a, [wNextMapNumber]
+	cp MAP_INDIGO_PLATEAU_LOBBY
+	ret nz
+.pokecenter
 	ld a, [wPrevMapGroup]
 	ld [wLastSpawnMapGroup], a
 	ld a, [wPrevMapNumber]

@@ -47,7 +47,7 @@ CheckEngineFlag:
 	ret
 
 CheckBadge:
-; Check engine flag a (ENGINE_ZEPHYRBADGE thru ENGINE_EARTHBADGE)
+; Check badge engine flag de
 ; Display "Badge required" text and return carry if the badge is not owned
 	call CheckEngineFlag
 	ret nc
@@ -194,13 +194,13 @@ CutFunction:
 .CheckAble:
 	ld de, ENGINE_CASCADEBADGE
 	call CheckBadge
-	jr c, .nohivebadge
+	jr c, .nobadge
 	call CheckMapForSomethingToCut
 	jr c, .nothingtocut
 	ld a, $1
 	ret
 
-.nohivebadge
+.nobadge
 	ld a, $80
 	ret
 
@@ -475,7 +475,7 @@ SurfFunction:
 .TrySurf:
 	ld de, ENGINE_SOULBADGE
 	call CheckBadge
-	jr c, .nofogbadge
+	jr c, .nobadge
 	ld hl, wOWState
 	bit OWSTATE_BIKING_FORCED, [hl]
 	jr nz, .cannotsurf
@@ -494,7 +494,7 @@ SurfFunction:
 	jr c, .cannotsurf
 	ld a, $1
 	ret
-.nofogbadge
+.nobadge
 	ld a, $80
 	ret
 .alreadyfail
@@ -706,7 +706,7 @@ FlyFunction:
 ; Fly
 	ld de, ENGINE_THUNDERBADGE
 	call CheckBadge
-	jr c, .nostormbadge
+	jr c, .nobadge
 	call CheckFlyAllowedOnMap
 	jr nz, .indoors
 
@@ -726,7 +726,7 @@ FlyFunction:
 	ld a, $1
 	ret
 
-.nostormbadge
+.nobadge
 	ld a, $82
 	ret
 
@@ -1218,7 +1218,7 @@ Jumptable_cdae:
 .TryWhirlpool:
 	ld de, ENGINE_EARTHBADGE
 	call CheckBadge
-	jr c, .noglacierbadge
+	jr c, .nobadge
 	call TryWhirlpoolMenu
 	jr c, .failed
 	ld a, $1
@@ -1228,7 +1228,7 @@ Jumptable_cdae:
 	ld a, $2
 	ret
 
-.noglacierbadge
+.nobadge
 	ld a, $80
 	ret
 
