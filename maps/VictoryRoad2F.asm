@@ -116,7 +116,7 @@ INCLUDE "data/maps/yellow_warps/VictoryRoad2F.asm"
 	done
 
 .MoltresScript:
-	static_mon MOLTRES, 50, EVENT_BEAT_MOLTRES, .MoltresText
+	static_mon MOLTRES, 50, EVENT_BEAT_MOLTRES, .MoltresText, 1
 
 .MoltresText:
 	text "Gyaoo!"

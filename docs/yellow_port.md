@@ -48,7 +48,7 @@ CI, so runtime checks are manual.
    (`SPIN_*`/`STOP_SPIN`), cross-block elevation walls; cut trees become
    `cuttree_event`s. Left for later:
    - M4: toggleable (hidden) objects, hidden events, trainers, items, static
-     Pokémon species (placeholders: Pidgey/Nidorino; M4i: legendaries), elevator floors,
+     Pokémon species (Pidgey/Nidorino stand-ins until M4i), elevator floors,
      Lorelei's door carpet once opened, Seafoam B3F/B4F current warps (on
      water: no PC warp collision), Escape Rope/Dig/Fly rules for Gen 1
      dungeons (buildings are `INDOOR`, forests `ROUTE`), Snorlax placement.
@@ -180,9 +180,10 @@ CI, so runtime checks are manual.
    Plant Voltorbs and Electrodes, Snorlax, legendaries): later in M4.
    M4i static Pokémon: objects with a species and level (Power Plant Voltorbs
    and Electrodes, Zapdos, Articuno, Moltres, Mewtwo) get a `static_mon` script:
-   Yellow's battle text, cry, wild battle, then its beaten flag and gone (as in
-   Yellow, unless the player lost; flagless ones hide by that flag). Legendaries
-   show their own icon. Pets with a cry text use PC's cry-text Pokémon objects.
+   Yellow's battle text (legendaries cry in it), a wild battle (escape allowed;
+   PC's legendary music), then its beaten flag and gone unless the player lost.
+   Legendaries show their own icon; pets cry and show as their own species. Item
+   ball sprites use PC's item ball palette.
    Snorlax (Poké Flute), the gifts and Cerulean's Electrode are later in M4.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.

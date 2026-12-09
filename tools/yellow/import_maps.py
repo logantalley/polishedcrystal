@@ -296,8 +296,8 @@ def env(m):
     return ('INDOOR', 'SIGN_BUILDING'), 0, 'PALETTE_DAY'
 
 
-def obj_event(o, pcs, lab, flag, kind='OBJECTTYPE_COMMAND, jumptextfaceplayer'):
-    """PC object event line for a Yellow object_event."""
+def obj_event(o, pcs, lab, flag, kind='OBJECTTYPE_COMMAND, jumptextfaceplayer', cry=None):
+    """PC object event line for a Yellow object_event; cry: the species a Pokémon object cries as."""
     x, yy, spr, move, face, text, *extra = o
     spr = spr.removeprefix('SPRITE_')
     note = ', '.join([text] + extra)
@@ -307,6 +307,7 @@ def obj_event(o, pcs, lab, flag, kind='OBJECTTYPE_COMMAND, jumptextfaceplayer'):
         mon, pal = MONS[spr]
         if extra[:1] and extra[0] in STATIC_PALS:
             mon, pal = extra[0], STATIC_PALS[extra[0]]
+        mon = import_trainers.SPECIES.get(cry, cry) or mon
         if kind.startswith('OBJECTTYPE_SCRIPT'):  # pokemon_event shows a cry text; a script runs its own
             return (f'object_event {x}, {yy}, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, {mon}, -1, '
                     f'PAL_MON_{pal}, OBJECTTYPE_SCRIPT, NO_FORM, {lab}, {flag} ; {note}')
@@ -318,7 +319,8 @@ def obj_event(o, pcs, lab, flag, kind='OBJECTTYPE_COMMAND, jumptextfaceplayer'):
     mv, ry, rx = WALKS.get(face, ('WANDER', 2, 2)) if move == 'WALK' else (MOVES[face], 0, 0)
     if spr == 'SNORLAX':
         mv = 'SNORLAX'
-    return (f'object_event {x}, {yy}, SPRITE_{pc}, SPRITEMOVEDATA_{mv}, {ry}, {rx}, -1, 0, '
+    pal = 'PAL_NPC_ENV_RED' if pc == 'BALL_CUT_TREE' else 0  # as PC's item balls
+    return (f'object_event {x}, {yy}, SPRITE_{pc}, SPRITEMOVEDATA_{mv}, {ry}, {rx}, -1, {pal}, '
             f'{kind}, {lab}, {flag} ; {note}')
 
 
@@ -339,26 +341,27 @@ def trainer(tid, tr, wrap, used, name):
     return f'OBJECTTYPE_GENERICTRAINER, {sight}', f'{name}Trainer'
 
 
-def static_mon(tr, wrap, used, name, flag):
-    """((kind, label), object flag) of a Yellow static Pokémon; it stays gone via its beaten event."""
+def static_mon(tr, wrap, cries, used, name):
+    """(kind, label) of a Yellow static Pokémon, crying where Yellow does."""
     mon, level, ev, _, says, *_ = tr
     if not (text := wrap.get(says)):
-        return None, flag
-    used[f'{name}Script'] = [f'static_mon {import_trainers.SPECIES.get(mon, mon)}, {level}, {ev}, {name}Text']
+        return None
+    cry = ', 1' if says in cries else ''
+    used[f'{name}Script'] = [f'static_mon {import_trainers.SPECIES.get(mon, mon)}, {level}, {ev}, {name}Text{cry}']
     used[f'{name}Text'] = text
-    return ('OBJECTTYPE_SCRIPT, 0', f'{name}Script'), ev if flag == -1 else flag
+    return 'OBJECTTYPE_SCRIPT, 0', f'{name}Script'
 
 
-def events(m, pcs, txt, flags, trs, wrap, text, hidden):
+def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden):
     """maps/<Map>.asm: event header plus Yellow's plain texts (TODO if scripted).
 
-    txt: Yellow's text ids, text: its far text labels, hidden: import_hidden.load."""
+    txt: Yellow's text ids, cries: cry texts' species, text: its far text labels, hidden: import_hidden.load."""
     t = lambda xs: ''.join(f'\t{s}\n' for s in xs)
     pre = f'TEXT_{m.const.replace("_", "")}_'
     used, gym = {}, import_gyms.GYMS.get(m.name)
 
     def lab(tid):
-        kind, body = txt.get(tid, ('todo', None))
+        kind, body = txt.get(tid, ('todo', None))[:2]
         name = '.Todo' if kind == 'todo' else '.' + T.camel(tid.removeprefix(pre)) + 'Text'
         used[name] = body
         return name
@@ -373,10 +376,11 @@ def events(m, pcs, txt, flags, trs, wrap, text, hidden):
         elif gym and o[5].endswith('_GYM_GUIDE'):
             tr = import_gyms.guide(gym, text, used)
         elif o[5] in trs and trs[o[5]][0] not in import_trainers.CLASSES:
-            tr, f = static_mon(trs[o[5]], wrap, used, '.' + T.camel(o[5].removeprefix(pre)), f)
+            tr = static_mon(trs[o[5]], wrap, cries, used, '.' + T.camel(o[5].removeprefix(pre)))
         else:
             tr = o[5] in trs and trainer(o[5], trs[o[5]], wrap, used, '.' + T.camel(o[5].removeprefix(pre)))
-        return obj_event(o, pcs, tr[1], f, tr[0]) if tr else obj_event(o, pcs, lab(o[5]), f)
+        cry = txt.get(o[5], ())[2:3]
+        return obj_event(o, pcs, tr[1], f, tr[0]) if tr else obj_event(o, pcs, lab(o[5]), f, cry=cry and cry[0])
 
     objs = [obj(o, f) for o, f in zip(m.objs, flags, strict=True)]
     objs += [f'cuttree_event {x}, {y}, -1' for x, y in m.trees]
@@ -422,7 +426,7 @@ def write(Y, pc, maps, force):
     pcs = pc_consts(pc / 'constants/sprite_constants.asm', 'SPRITE_')
     chars = set(re.findall(r'^\s*charmap "(.*)",', (pc / 'constants/charmap.asm').read_text(), re.M))
     txt = import_text.texts(Y, chars)
-    wrap = import_text.wrapped(Y, chars)
+    wrap, cries = import_text.wrapped(Y, chars), import_text.cries(Y)
     text = import_text.far_text(Y, chars)
     import_trainers.write(Y, pc, HEADER.replace('import_maps', 'import_trainers'))
     hide = {k: e for k, (e, _) in import_events.toggles(Y).items()}
@@ -462,7 +466,7 @@ def write(Y, pc, maps, force):
             if force or not path.exists() or path.read_text().startswith(EDITABLE):
                 objs = import_events.object_consts(Y, m.name)[:len(m.objs)]  # extras: text-only ids
                 path.write_text(events(m, pcs, txt, [hide.get((m.const, c), -1) for c in objs],
-                                       import_trainers.headers(Y, m.name), wrap, text, hidden))
+                                       import_trainers.headers(Y, m.name), wrap, cries, text, hidden))
             elif missing := [(x, y) for x, y, *_ in hidden.events.get(m.const, ())
                              if not re.search(rf'bg_event +{x}, +{y},', path.read_text())]:
                 warn(f'{m.name}: hand-edited; add hidden events at {missing} by hand')

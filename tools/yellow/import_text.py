@@ -66,16 +66,26 @@ def convert(body, chars):
 CRY = ['call PlayCry', 'call WaitForSoundToFinish', 'jp TextScriptEnd']
 
 
+def cry_of(impl):
+    """Species whose cry follows impl's `text_far`, else None."""
+    ok = impl[1:2] == ['text_asm'] and impl[2:3] and impl[2].startswith('ld a, ') and impl[3:] == CRY
+    return impl[2][6:] if ok else None
+
+
+def cries(Y):
+    """Script label -> species, for `text_far X` texts ending in a Pokémon cry."""
+    return {lab: c for lab, impl in labels(sorted((Y / 'scripts').glob('*.asm'))).items() if (c := cry_of(impl))}
+
+
 def far_label(impl, scripts):
     """The text_far label impl prints, through at most one trivial farcall; a trailing
-    Pokémon cry is dropped (static_mon plays it)."""
+    Pokémon cry is left to the caller (cry_of)."""
     if len(impl) == 3 and impl[0] == 'text_asm' and impl[1].startswith('farcall ') and impl[2] == 'jp TextScriptEnd':
         impl = scripts.get(impl[1].split()[1], [])
         if impl[:4] != ['ld hl, .text', 'call PrintText', 'ret', '.text']:
             return None
         impl = impl[4:]
-    cry = impl[1:3] == ['text_asm', impl[2:3] and impl[2]] and impl[2].startswith('ld a, ') and impl[3:] == CRY
-    if impl[:1] and impl[0].startswith('text_far ') and (impl[1:] == ['text_end'] or cry):
+    if impl[:1] and impl[0].startswith('text_far ') and (impl[1:] == ['text_end'] or cry_of(impl)):
         return impl[0].split()[1]
     return None
 
@@ -94,7 +104,7 @@ def wrapped(Y, chars):
 
 
 def texts(Y, chars):
-    """TEXT_ID -> (kind, body) for every map's text pointers."""
+    """TEXT_ID -> (kind, body[, cry species]) for every map's text pointers."""
     scripts = labels(sorted((Y / 'scripts').glob('*.asm')))
     far = labels(sorted((Y / 'text').glob('*.asm')))
     shown = {t for p in [*(Y / 'scripts').glob('*.asm'), *(Y / 'engine').rglob('*.asm')]
@@ -113,5 +123,5 @@ def texts(Y, chars):
             elif impl == ['script_pokecenter_nurse']:
                 out[m[2]] = ('nurse', None)
             elif (pc := convert(far.get(far_label(impl, scripts), []), chars)):
-                out[m[2]] = ('text', pc)
+                out[m[2]] = ('text', pc, *filter(None, [cry_of(impl)]))
     return out

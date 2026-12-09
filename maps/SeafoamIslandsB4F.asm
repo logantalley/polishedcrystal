@@ -23,7 +23,7 @@ INCLUDE "data/maps/yellow_warps/SeafoamIslandsB4F.asm"
 	done
 
 .ArticunoScript:
-	static_mon ARTICUNO, 50, EVENT_BEAT_ARTICUNO, .ArticunoText
+	static_mon ARTICUNO, 50, EVENT_BEAT_ARTICUNO, .ArticunoText, 1
 
 .ArticunoText:
 	text "Gyaoo!"

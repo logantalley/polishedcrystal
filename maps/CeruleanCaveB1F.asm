@@ -19,7 +19,7 @@ INCLUDE "data/maps/yellow_warps/CeruleanCaveB1F.asm"
 	itemball_event 15, 3, MAX_ELIXIR, 1, EVENT_HIDE_CERULEAN_CAVE_B1F_ITEM_4 ; TEXT_CERULEANCAVEB1F_MAX_ELIXER
 
 .MewtwoScript:
-	static_mon MEWTWO, 70, EVENT_BEAT_MEWTWO, .MewtwoText
+	static_mon MEWTWO, 70, EVENT_BEAT_MEWTWO, .MewtwoText, 1
 
 .MewtwoText:
 	text "Mew!"
