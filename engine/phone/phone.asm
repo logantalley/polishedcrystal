@@ -494,27 +494,6 @@ GetCallerTrainerClass:
 	pop hl
 	ret
 
-GetCallerLocation:
-	ld a, [wCurCaller]
-	call GetCallerTrainerClass
-	ld d, c
-	ld e, b
-	push de
-	ld a, [wCurCaller]
-	ld hl, PhoneContacts + PHONE_CONTACT_MAP_GROUP
-	ld bc, PHONE_CONTACT_SIZE
-	rst AddNTimes
-	ld a, [hli]
-	ld c, [hl]
-	ld b, a
-	push bc
-	call GetWorldMapLocation
-	ld e, a
-	farcall GetLandmarkName
-	pop bc
-	pop de
-	ret
-
 INCLUDE "data/phone/non_trainer_names.asm"
 
 INCLUDE "data/phone/phone_contacts.asm"

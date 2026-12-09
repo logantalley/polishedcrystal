@@ -206,28 +206,6 @@ Special_SampleKenjiBreakCountdown:
 	ld [wKenjiBreakTimer], a
 	ret
 
-StartBugContestTimer:
-	ld a, [wInitialOptions2]
-	and 1 << RTC_OPT
-	ld a, BUG_CONTEST_MINUTES
-	jr nz, .using_rtc
-	ld a, BUG_CONTEST_MINUTES * NO_RTC_SPEEDUP
-.using_rtc
-	ld [wBugContestMinsRemaining], a
-	xor a ; BUG_CONTEST_SECONDS
-	ld [wBugContestSecsRemaining], a
-	call UpdateTime
-	ld hl, wBugContestStartTime
-	ld a, [wCurDay]
-	ld [hli], a
-	ldh a, [hHours]
-	ld [hli], a
-	ldh a, [hMinutes]
-	ld [hli], a
-	ldh a, [hSeconds]
-	ld [hli], a
-	ret
-
 CheckBugContestTimer::
 	ld hl, wBugContestStartTime
 	call CalcSecsMinsHoursDaysSince

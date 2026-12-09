@@ -117,48 +117,10 @@ Special_PlayersHousePC:
 	ldh [hScriptVar], a
 	ret
 
-BugContestJudging:
-	farcall _BugContestJudging
-	ld a, b
-	ldh [hScriptVar], a
-	dec a
-	jr z, .firstplace
-	dec a
-	jr z, .secondplace
-	dec a
-	jr z, .thirdplace
-	ld a, SHED_SHELL
-	jr .finish
-.firstplace
-	ld hl, .FirstPlacePrizes
-	call GetValueByTimeOfDay
-	jr .finish
-.secondplace
-	ld a, EVERSTONE
-	jr .finish
-.thirdplace
-	ld a, SITRUS_BERRY
-.finish
-	ld [wBugContestOfficerPrize], a
-	ret
-
-.FirstPlacePrizes:
-	db SHINY_STONE ; morn
-	db SUN_STONE   ; day
-	db DUSK_STONE  ; eve
-	db MOON_STONE  ; nite
-
 MapRadio:
 	ldh a, [hScriptVar]
 	ld e, a
 	farjp PlayRadio
-
-Special_UnownPuzzle:
-	call FadeToMenu_BackupSprites
-	farcall UnownPuzzle
-	ld a, [wSolvedUnownPuzzle]
-	ldh [hScriptVar], a
-	jmp ExitAllMenus
 
 Special_SlotMachine:
 	call Special_CheckCoins
@@ -231,11 +193,6 @@ SpecialCheckPokerus:
 	ldh [hScriptVar], a
 	ret
 
-Special_ActivateFishingSwarm:
-	ldh a, [hScriptVar]
-	ld [wFishingSwarmFlag], a
-	ret
-
 StoreSwarmMapIndices::
 	ld a, c
 	and a
@@ -297,11 +254,6 @@ PrintDiploma:
 	call FadeToMenu_BackupSprites
 	farcall _PrintDiploma
 	jmp ExitAllMenus
-
-Special_GetOvercastIndex::
-	call GetOvercastIndex
-	ldh [hScriptVar], a
-	ret
 
 CheckIfTrendyPhraseIsLucky:
 	xor a

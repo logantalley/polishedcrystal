@@ -337,17 +337,3 @@ CalcMagikarpLength:
 	ret
 
 INCLUDE "data/events/magikarp_lengths.asm"
-
-Special_MagikarpHouseSign:
-	ld hl, wBestMagikarpLengthMmHi
-	ld a, [hli]
-	ld [wMagikarpLengthMmHi], a
-	ld a, [hl]
-	ld [wMagikarpLengthMmLo], a
-	call PrintMagikarpLength
-	ld hl, .CurrentRecordtext
-	jmp PrintText
-
-.CurrentRecordtext:
-	; "CURRENT RECORD"
-	text_farend _KarpGuruRecordText

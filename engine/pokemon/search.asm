@@ -22,18 +22,6 @@ SpecialBirdsCheck::
 	ldh [hScriptVar], a
 	ret
 
-SpecialDuoCheck:
-; Check if the player has caught Lugia and Ho-Oh.
-; Return the result in hScriptVar.
-
-	ld a, [wPlayerCaught]
-	or ~CAUGHT_DUO_MASK
-	inc a
-	jr nz, SpecialMonCheckFailed
-	ld a, 1
-	ldh [hScriptVar], a
-	ret
-
 SpecialMonCheckFailed:
 	xor a
 	ldh [hScriptVar], a
