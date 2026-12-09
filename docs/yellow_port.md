@@ -157,9 +157,9 @@ CI, so runtime checks are manual.
    and trainers, Surge's trash cans, Viridian's spinners and item.
    M4f hidden events: `import_hidden.py` turns Yellow's hidden events into bg
    events: items (generated `EVENT_<MAP>_HIDDEN_<ITEM>` flags), gym statues
-   (`gym_statue` macro), Pokémon Center and Red's PCs (face up), magazines,
+   (`gym_statue` macro), Pokémon Center PCs (face up), Red's PC, magazines,
    trash and bookcases (PC std scripts, PC's wording; other shelves use bookshelf
-   collision). Red's PC is item storage only.
+   collision). Red's PC menu is Yellow's: items, log off.
    Hand-edited maps got theirs by hand (Oak's posters/e-mail, Blue's shelves,
    Viridian's Potion). Skipped with a warning, later in M4: bench guys, bike
    shop, fossils, fan club pictures, Dojo/Indigo texts, binoculars, Bill's PC,

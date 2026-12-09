@@ -165,19 +165,10 @@ _PlayersHousePC:
 	call PC_DisplayText
 	ld b, $1
 	call _PlayersPC
-	and a
-	jr nz, .changed_deco_tiles
 	call LoadMapPart
 	call ApplyTilemap
 	call UpdateSprites
-	call PC_PlayShutdownSound
-	ld c, $0
-	ret
-
-.changed_deco_tiles
-	call ClearBGPalettes
-	ld c, $1
-	ret
+	jr PC_PlayShutdownSound
 
 PlayersPCTurnOnText:
 	; turned on the PC.
@@ -257,13 +248,11 @@ DEF LOG_OFF       EQU 6
 	db MAIL_BOX
 	db TURN_OFF
 	db -1
-;.PlayersPCMenuList2:
-	db 6
+;.PlayersPCMenuList2: Red's PC, as in Yellow
+	db 4
 	db WITHDRAW_ITEM
 	db DEPOSIT_ITEM
 	db TOSS_ITEM
-	db MAIL_BOX
-	db DECORATION
 	db LOG_OFF
 	db -1
 

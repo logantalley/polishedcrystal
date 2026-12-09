@@ -14,8 +14,7 @@ ITEMS = {'ELIXER': 'ELIXIR', 'MAX_ELIXER': 'MAX_ELIXIR', 'X_SPECIAL': 'X_SP_ATK'
 STD = {'PrintMagazinesText': 'magazinebookshelf', 'PrintTrashText': 'trashcan', 'PrintBookcaseText': 'picturebookshelf'}
 SCRIPTS = {  # function: (bg type, label, script)
     'OpenPokemonCenterPC': ('BGEVENT_UP', '.PCScript', ['jumpstd pcscript']),
-    'OpenRedsPC': ('BGEVENT_READ', '.RedsPCScript',  # item storage only, as in Yellow
-                   ['opentext', 'special Special_PlayersHousePC', 'iffalse_endtext', 'warp NONE, 0, 0', 'end']),
+    'OpenRedsPC': ('BGEVENT_READ', '.RedsPCScript', ['opentext', 'special Special_PlayersHousePC', 'endtext']),
 }
 
 
@@ -24,7 +23,7 @@ def load(Y):
     path = Y / 'data/events/hidden_events.asm'
     hidden = {m: [(num(x), num(y), f, a) for x, y, f, a in es]
               for m, es in blocks(path, 'hidden_events_for', 'hidden_event') if not m.startswith('UNUSED_')}
-    for m, es in blocks(path, 'hidden_events_for', 'hidden_text_predef'):  # Yellow text predefs: unhandled
+    for m, es in blocks(path, 'hidden_events_for', 'hidden_text_predef'):  # unhandled: their text id as function
         hidden.setdefault(m, []).extend((num(x), num(y), a, f) for x, y, f, a in es)
     seen, flags = Counter(), {}
     for m, es in hidden.items():

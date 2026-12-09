@@ -16,6 +16,4 @@ INCLUDE "data/maps/yellow_warps/RedsHouse2F.asm"
 .RedsPCScript:
 	opentext
 	special Special_PlayersHousePC
-	iffalse_endtext
-	warp NONE, 0, 0
-	end
+	endtext

@@ -110,12 +110,7 @@ Special_DisplayLinkRecord:
 	jmp ExitAllMenus
 
 Special_PlayersHousePC:
-	xor a
-	ldh [hScriptVar], a
-	farcall _PlayersHousePC
-	ld a, c
-	ldh [hScriptVar], a
-	ret
+	farjp _PlayersHousePC
 
 MapRadio:
 	ldh a, [hScriptVar]
