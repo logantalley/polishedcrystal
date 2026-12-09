@@ -203,7 +203,12 @@ CI, so runtime checks are manual.
    (Bill, S.S. Anne captain, Warden, Copycat, fossils, …) are later in M4. Got
    events are set only once given, so a full Bag can retry (Yellow's Route 1
    Potion is lost).
-   The Poké Flute is unobtainable until Mr. Fuji's Pokémon Tower rescue (M4m).
+   M4m Pokémon Tower (hand-edited 6F/7F): on 6F, Cubone's mother blocks (10,16)
+   as an unidentified ghost (PC's BATTLETYPE_GHOST) until the Silph Scope lets you
+   beat her; fleeing steps you back. Unlike Yellow she can be caught. On 7F the
+   reusable `jessie_james` macro (SCENE_ALWAYS coord events, GRUNTM party 44,
+   PC's Jessie & James music) battles you, then Mr. Fuji thanks you, sets the
+   rescue events and warps you home, where he gives the Poké Flute.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
