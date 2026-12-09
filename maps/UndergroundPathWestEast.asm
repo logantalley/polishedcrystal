@@ -9,5 +9,7 @@ INCLUDE "data/maps/yellow_warps/UndergroundPathWestEast.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 12,  2, BGEVENT_ITEM + NUGGET, EVENT_UNDERGROUND_PATH_WEST_EAST_HIDDEN_NUGGET ; HiddenItems
+	bg_event 21,  5, BGEVENT_ITEM + ELIXIR, EVENT_UNDERGROUND_PATH_WEST_EAST_HIDDEN_ELIXIR ; HiddenItems
 
 	def_object_events

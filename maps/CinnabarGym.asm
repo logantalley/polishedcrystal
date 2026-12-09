@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/CinnabarGym.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 17, 13, BGEVENT_UP, .StatueScript ; GymStatues
 
 	def_object_events
 	object_event 3, 3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .BlaineScript, -1 ; TEXT_CINNABARGYM_BLAINE, OPP_BLAINE, 1
@@ -106,3 +107,6 @@ INCLUDE "data/maps/yellow_warps/CinnabarGym.asm"
 	text "<PLAYER>! You beat"
 	line "that fire brand!"
 	done
+
+.StatueScript:
+	gym_statue BLAINE, 1, EVENT_BEAT_BLAINE

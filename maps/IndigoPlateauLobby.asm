@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/IndigoPlateauLobby.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 15,  7, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
 	pc_nurse_event 7, 5 ; TEXT_INDIGOPLATEAULOBBY_NURSE
@@ -44,3 +45,6 @@ INCLUDE "data/maps/yellow_warps/IndigoPlateauLobby.asm"
 .Todo:
 	text "TODO"
 	done
+
+.PCScript:
+	jumpstd pcscript

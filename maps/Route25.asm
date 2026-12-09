@@ -10,6 +10,8 @@ INCLUDE "data/maps/yellow_warps/Route25.asm"
 
 	def_bg_events
 	bg_event 43,  3, BGEVENT_JUMPTEXT, .BillSignText ; TEXT_ROUTE25_BILL_SIGN
+	bg_event 38,  3, BGEVENT_ITEM + ETHER, EVENT_ROUTE_25_HIDDEN_ETHER ; HiddenItems
+	bg_event 10,  1, BGEVENT_ITEM + ELIXIR, EVENT_ROUTE_25_HIDDEN_ELIXIR ; HiddenItems
 
 	def_object_events
 	object_event 14, 2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Youngster1Trainer, -1 ; TEXT_ROUTE25_YOUNGSTER1, OPP_YOUNGSTER, 5

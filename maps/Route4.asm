@@ -12,6 +12,7 @@ INCLUDE "data/maps/yellow_warps/Route4.asm"
 	bg_event 12,  5, BGEVENT_JUMPSTD, pokecentersign ; TEXT_ROUTE4_POKECENTER_SIGN
 	bg_event 17,  7, BGEVENT_JUMPTEXT, .MtMoonSignText ; TEXT_ROUTE4_MT_MOON_SIGN
 	bg_event 27,  7, BGEVENT_JUMPTEXT, .SignText ; TEXT_ROUTE4_SIGN
+	bg_event 40,  3, BGEVENT_ITEM + GREAT_BALL, EVENT_ROUTE_4_HIDDEN_GREAT_BALL ; HiddenItems
 
 	def_object_events
 	object_event 9, 8, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .CooltrainerF1Text, -1 ; TEXT_ROUTE4_COOLTRAINER_F1

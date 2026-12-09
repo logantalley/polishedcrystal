@@ -46,13 +46,14 @@ def events(Y):
             if op == 'const' and a.startswith('EVENT_')]
 
 
-def write(Y, pc, header):
-    """constants/yellow_event_flags.asm and the flags new games start with."""
+def write(Y, pc, header, extra=()):
+    """constants/yellow_event_flags.asm (plus extra flags) and the flags new games start with."""
     hide = toggles(Y).values()
-    flags = events(Y) + [e for e, _ in hide]
+    flags = events(Y) + [e for e, _ in hide] + list(extra)
     (pc / 'constants/yellow_event_flags.asm').write_text(
         header + '\n; Yellow story events\n' + ''.join(f'\tconst {e}\n' for e in events(Y))
-        + '\n; Yellow toggleable objects: set while hidden\n' + ''.join(f'\tconst {e}\n' for e, _ in hide))
+        + '\n; Yellow toggleable objects: set while hidden\n' + ''.join(f'\tconst {e}\n' for e, _ in hide)
+        + '\n; Yellow hidden items\n' + ''.join(f'\tconst {e}\n' for e in extra))
     (pc / 'data/events/yellow_initial_events.asm').write_text(
         header + ''.join(f'\tdw {e}\n' for e, off in hide if off))
     return flags

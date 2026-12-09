@@ -9,6 +9,9 @@ INCLUDE "data/maps/yellow_warps/MrFujisHouse.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  1, BGEVENT_JUMPSTD, magazinebookshelf ; PrintMagazinesText
+	bg_event  1,  1, BGEVENT_JUMPSTD, magazinebookshelf ; PrintMagazinesText
+	bg_event  7,  1, BGEVENT_JUMPSTD, magazinebookshelf ; PrintMagazinesText
 
 	def_object_events
 	object_event 3, 5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MRFUJISHOUSE_SUPER_NERD

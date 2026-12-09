@@ -20,6 +20,7 @@ INCLUDE "data/maps/yellow_warps/ViridianCity.asm"
 	bg_event 30, 19, BGEVENT_JUMPSTD, martsign
 	bg_event 24, 25, BGEVENT_JUMPSTD, pokecentersign
 	bg_event 27,  7, BGEVENT_JUMPTEXT, ViridianCityGymSignText
+	bg_event 14,  4, BGEVENT_ITEM + POTION, EVENT_VIRIDIAN_CITY_HIDDEN_POTION
 
 	def_object_events
 	object_event 13, 20, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityYoungster1Text, -1

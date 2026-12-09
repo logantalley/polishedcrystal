@@ -6,8 +6,8 @@ wording, and a substitute TM Yellow never explained gets no explanation.
 
 from collections import namedtuple
 
-Gym = namedtuple('Gym', 'leader beaten badge tm pre win info post tm_text guide guide_ask won after rename',
-                 defaults=(None, None, (), (), None, ()))
+Gym = namedtuple('Gym', 'leader beaten badge tm pre win info post tm_text guide guide_ask won after rename party',
+                 defaults=(None, None, (), (), None, (), 1))
 
 
 def gym(m, leader, badge, tm, y=None, beaten=None, pre='PreBattle', post='PostBattleAdvice', info=None, **kw):
@@ -38,7 +38,7 @@ GYMS = dict((
     gym('CinnabarGym', 'BLAINE', 'VOLCANOBADGE', 'TM_FIRE_BLAST', tm_text='_CinnabarGymBlaineTM38ExplanationText',
         guide=('_CinnabarGymGymGuideChampInMakingText', '_CinnabarGymGymGuideBeatBlaineText'),
         won=tuple(f'setevent EVENT_BEAT_CINNABAR_GYM_TRAINER_{i}' for i in range(7))),
-    gym('ViridianGym', 'GIOVANNI', 'EARTHBADGE', 'TM_STONE_EDGE', beaten='EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI',
+    gym('ViridianGym', 'GIOVANNI', 'EARTHBADGE', 'TM_STONE_EDGE', beaten='EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI', party=3,
         guide=('_ViridianGymGuidePreBattleText', '_ViridianGymGuidePostBattleText'),
         won=('setevent EVENT_2ND_ROUTE22_RIVAL_BATTLE', 'setevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE',
              'clearevent EVENT_HIDE_ROUTE_22_RIVAL_2'),

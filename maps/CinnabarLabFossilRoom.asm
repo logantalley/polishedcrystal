@@ -9,6 +9,8 @@ INCLUDE "data/maps/yellow_warps/CinnabarLabFossilRoom.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  4, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
+	bg_event  2,  4, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
 	object_event 5, 2, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CINNABARLABFOSSILROOM_SCIENTIST1
@@ -17,3 +19,6 @@ INCLUDE "data/maps/yellow_warps/CinnabarLabFossilRoom.asm"
 .Todo:
 	text "TODO"
 	done
+
+.PCScript:
+	jumpstd pcscript

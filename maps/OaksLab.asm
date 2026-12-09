@@ -16,6 +16,10 @@ for x, 4, 6 ; the exit gap in row 6
 endr
 
 	def_bg_events
+	bg_event  4,  0, BGEVENT_UP, OaksLabLeftPosterScript
+	bg_event  5,  0, BGEVENT_UP, OaksLabRightPosterScript
+	bg_event  0,  1, BGEVENT_UP, OaksLabEmailScript
+	bg_event  1,  1, BGEVENT_UP, OaksLabEmailScript
 
 	def_object_events
 	object_event 4, 3, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, OaksLabRivalScript, EVENT_HIDE_OAKS_LAB_RIVAL
@@ -657,4 +661,52 @@ OaksLabPikachuDislikesPokeBallsText2:
 OaksLabBagFullText:
 	text "You have no room"
 	line "for it."
+	done
+
+OaksLabLeftPosterScript:
+	jumpthistext
+
+	text "Push START to"
+	line "open the MENU!"
+	done
+
+OaksLabRightPosterScript:
+	setval16 2
+	special CountCaught
+	iftrue_jumptext .StrengthsText
+	jumpthistext
+
+	text "The SAVE option is"
+	line "on the MENU"
+	cont "screen."
+	done
+
+.StrengthsText:
+	text "All POKéMON types"
+	line "have strong and"
+	cont "weak points"
+	cont "against others."
+	done
+
+OaksLabEmailScript:
+	jumpthistext
+
+	text "There's an e-mail"
+	line "message here!"
+	para "..."
+	para "Calling all"
+	line "POKéMON trainers!"
+	para "The elite trainers"
+	line "of POKéMON LEAGUE"
+	cont "are ready to take"
+	cont "on all comers!"
+	para "Bring your best"
+	line "POKéMON and see"
+	cont "how you rate as a"
+	cont "trainer!"
+	para "POKéMON LEAGUE HQ"
+	line "INDIGO PLATEAU"
+	para "PS: PROF.OAK,"
+	line "please visit us!"
+	cont "..."
 	done

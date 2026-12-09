@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/CeruleanCave2F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 16, 13, BGEVENT_ITEM + PP_UP, EVENT_CERULEAN_CAVE_2F_HIDDEN_PP_UP ; HiddenItems
 
 	def_object_events
 	object_event 0, 11, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_CERULEAN_CAVE_2F_ITEM_1 ; TEXT_CERULEANCAVE2F_RARE_CANDY, RARE_CANDY

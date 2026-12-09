@@ -10,6 +10,7 @@ INCLUDE "data/maps/yellow_warps/Route11.asm"
 
 	def_bg_events
 	bg_event  1,  5, BGEVENT_JUMPTEXT, .DiglettscaveSignText ; TEXT_ROUTE11_DIGLETTSCAVE_SIGN
+	bg_event 48,  5, BGEVENT_ITEM + ESCAPE_ROPE, EVENT_ROUTE_11_HIDDEN_ESCAPE_ROPE ; HiddenItems
 
 	def_object_events
 	object_event 10, 14, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Gambler1Trainer, -1 ; TEXT_ROUTE11_GAMBLER1, OPP_GAMBLER, 1

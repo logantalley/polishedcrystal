@@ -9,6 +9,8 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 15, 15, BGEVENT_UP, .StatueScript ; GymStatues
+	bg_event 18, 15, BGEVENT_UP, .StatueScript ; GymStatues
 
 	def_object_events
 	object_event 2, 1, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GiovanniScript, EVENT_HIDE_VIRIDIAN_GYM_GIOVANNI ; TEXT_VIRIDIANGYM_GIOVANNI, OPP_GIOVANNI, 3
@@ -272,3 +274,6 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 .Todo:
 	text "TODO"
 	done
+
+.StatueScript:
+	gym_statue GIOVANNI, 3, EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI

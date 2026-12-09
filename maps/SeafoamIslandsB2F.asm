@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/SeafoamIslandsB2F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 15, 15, BGEVENT_ITEM + NUGGET, EVENT_SEAFOAM_ISLANDS_B2F_HIDDEN_NUGGET ; HiddenItems
 
 	def_object_events
 	strengthboulder_event 18, 6, EVENT_HIDE_SEAFOAM_ISLANDS_B2F_BOULDER_1 ; TEXT_SEAFOAMISLANDSB2F_BOULDER1

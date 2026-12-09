@@ -9,6 +9,8 @@ INCLUDE "data/maps/yellow_warps/PowerPlant.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 17, 16, BGEVENT_ITEM + MAX_ELIXIR, EVENT_POWER_PLANT_HIDDEN_MAX_ELIXIR ; HiddenItems
+	bg_event 12,  1, BGEVENT_ITEM + PP_UP, EVENT_POWER_PLANT_HIDDEN_PP_UP ; HiddenItems
 
 	def_object_events
 	object_event 9, 20, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_VOLTORB_1 ; TEXT_POWERPLANT_VOLTORB1, VOLTORB, 40

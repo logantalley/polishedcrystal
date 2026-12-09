@@ -18,6 +18,7 @@ INCLUDE "data/maps/yellow_warps/CeladonCity.asm"
 	bg_event 39, 21, BGEVENT_JUMPTEXT, .TrainerTips2Text ; TEXT_CELADONCITY_TRAINER_TIPS2
 	bg_event 33, 21, BGEVENT_JUMPTEXT, .PrizeexchangeSignText ; TEXT_CELADONCITY_PRIZEEXCHANGE_SIGN
 	bg_event 27, 21, BGEVENT_JUMPTEXT, .GamecornerSignText ; TEXT_CELADONCITY_GAMECORNER_SIGN
+	bg_event 48, 15, BGEVENT_ITEM + PP_UP, EVENT_CELADON_CITY_HIDDEN_PP_UP ; HiddenItems
 
 	def_object_events
 	object_event 8, 17, SPRITE_TWIN, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .LittleGirlText, -1 ; TEXT_CELADONCITY_LITTLE_GIRL

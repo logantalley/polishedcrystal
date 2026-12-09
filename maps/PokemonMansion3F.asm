@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/PokemonMansion3F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  1,  9, BGEVENT_ITEM + MAX_REVIVE, EVENT_POKEMON_MANSION_3F_HIDDEN_MAX_REVIVE ; HiddenItems
 
 	def_object_events
 	object_event 5, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, .SuperNerdTrainer, -1 ; TEXT_POKEMONMANSION3F_SUPER_NERD, OPP_BURGLAR, 8

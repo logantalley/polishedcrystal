@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/SaffronGym.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  9, 15, BGEVENT_UP, .StatueScript ; GymStatues
 
 	def_object_events
 	object_event 9, 8, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SabrinaScript, -1 ; TEXT_SAFFRONGYM_SABRINA, OPP_SABRINA, 1
@@ -248,3 +249,6 @@ INCLUDE "data/maps/yellow_warps/SaffronGym.asm"
 	line "I'd make a bundle"
 	cont "at the slots!"
 	done
+
+.StatueScript:
+	gym_statue SABRINA, 1, EVENT_BEAT_SABRINA

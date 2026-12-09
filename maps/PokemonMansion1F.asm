@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/PokemonMansion1F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  8, 16, BGEVENT_ITEM + MOON_STONE, EVENT_POKEMON_MANSION_1F_HIDDEN_MOON_STONE ; HiddenItems
 
 	def_object_events
 	object_event 17, 17, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .ScientistTrainer, -1 ; TEXT_POKEMONMANSION1F_SCIENTIST, OPP_SCIENTIST, 4

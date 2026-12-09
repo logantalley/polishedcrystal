@@ -9,6 +9,8 @@ INCLUDE "data/maps/yellow_warps/CeladonGym.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  3, 15, BGEVENT_UP, .StatueScript ; GymStatues
+	bg_event  6, 15, BGEVENT_UP, .StatueScript ; GymStatues
 
 	def_object_events
 	object_event 4, 3, SPRITE_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .ErikaScript, -1 ; TEXT_CELADONGYM_ERIKA, OPP_ERIKA, 1
@@ -223,3 +225,6 @@ INCLUDE "data/maps/yellow_warps/CeladonGym.asm"
 	para "Wait 'til next"
 	line "time!"
 	done
+
+.StatueScript:
+	gym_statue ERIKA, 1, EVENT_BEAT_ERIKA

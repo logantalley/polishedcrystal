@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo11F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 10, 12, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
 	object_event 7, 5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO11F_SILPH_PRESIDENT
@@ -47,3 +48,6 @@ INCLUDE "data/maps/yellow_warps/SilphCo11F.asm"
 	line "my BOSS likes his"
 	cont "POKéMON tough!"
 	done
+
+.PCScript:
+	jumpstd pcscript

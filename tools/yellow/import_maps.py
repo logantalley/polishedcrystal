@@ -19,6 +19,7 @@ from pathlib import Path
 import import_tilesets as T
 import import_events
 import import_gyms
+import import_hidden
 import import_text
 import import_trainers
 from import_tilesets import fail, num, lines, macro_args
@@ -331,11 +332,13 @@ def trainer(tid, tr, wrap, used, name):
     return f'OBJECTTYPE_GENERICTRAINER, {sight}', f'{name}Trainer'
 
 
-def events(m, pcs, txt, flags, trs, wrap, text):
-    """maps/<Map>.asm: event header plus Yellow's plain texts (TODO if scripted)."""
+def events(m, pcs, txt, flags, trs, wrap, text, hidden):
+    """maps/<Map>.asm: event header plus Yellow's plain texts (TODO if scripted).
+
+    txt: Yellow's text ids, text: its far text labels, hidden: import_hidden.load."""
     t = lambda xs: ''.join(f'\t{s}\n' for s in xs)
     pre = f'TEXT_{m.const.replace("_", "")}_'
-    used = {}
+    used, gym = {}, import_gyms.GYMS.get(m.name)
 
     def lab(tid):
         kind, body = txt.get(tid, ('todo', None))
@@ -346,7 +349,6 @@ def events(m, pcs, txt, flags, trs, wrap, text):
     def obj(o, f):
         if txt.get(o[5], ('',))[0] == 'nurse':
             return f'pc_nurse_event {o[0]}, {o[1]} ; {o[5]}'
-        gym = import_gyms.GYMS.get(m.name)
         if gym and o[6:7] == ['OPP_' + gym.leader]:
             tr = import_gyms.leader(gym, o, text, [t[2] for t in trs.values()], used)
         elif gym and o[5].endswith('_GYM_GUIDE'):
@@ -360,9 +362,12 @@ def events(m, pcs, txt, flags, trs, wrap, text):
     bg = lambda s: (f'BGEVENT_JUMPSTD, {txt[s][1]}' if txt.get(s, ('',))[0] == 'std'
                     else f'BGEVENT_JUMPTEXT, {lab(s)}')
     bgs = [f'bg_event {x:2}, {y:2}, {bg(s)} ; {s}' for x, y, s in m.bgs]
+    more, skipped = import_hidden.bg_events(m.const, *hidden, gym, used)
+    if skipped:
+        warn(f'{m.name}: hidden events skipped: {", ".join(sorted(set(skipped)))}')
     out = (f'{EDITABLE}{m.name}_MapScriptHeader:\n\tdef_scene_scripts\n\n\tdef_callbacks\n\n'
            f'INCLUDE "{WARPS}/{m.name}.asm"\n'
-           '\n\tdef_coord_events\n\n\tdef_bg_events\n' + t(bgs)
+           '\n\tdef_coord_events\n\n\tdef_bg_events\n' + t(bgs + more)
            + '\n\tdef_object_events\n' + t(objs))
     for name, body in used.items():
         out += f'\n{name}:\n' + t(body or ['text "TODO"', 'done'])
@@ -400,7 +405,8 @@ def write(Y, pc, maps, force):
     text = import_text.far_text(Y, chars)
     import_trainers.write(Y, pc, HEADER.replace('import_maps', 'import_trainers'))
     hide = {k: e for k, (e, _) in import_events.toggles(Y).items()}
-    import_events.write(Y, pc, HEADER)
+    hidden = import_hidden.load(Y)
+    import_events.write(Y, pc, HEADER, hidden[1].values())
     marks = pc_consts(pc / 'constants/landmark_constants.asm', '')
     music = pc_consts(pc / 'constants/music_constants.asm', 'MUSIC_')
     groups = list(dict.fromkeys(m.group for m in maps))
@@ -435,7 +441,9 @@ def write(Y, pc, maps, force):
             if force or not path.exists() or path.read_text().startswith(EDITABLE):
                 objs = import_events.object_consts(Y, m.name)[:len(m.objs)]  # extras: text-only ids
                 path.write_text(events(m, pcs, txt, [hide.get((m.const, c), -1) for c in objs],
-                                       import_trainers.headers(Y, m.name), wrap, text))
+                                       import_trainers.headers(Y, m.name), wrap, text, hidden))
+            elif m.const in hidden[0]:
+                warn(f'{m.name}: hand-edited; add its hidden events by hand')
     for data, labs in ablk.items():  # identical maps share one copy
         (pc / f'maps/{labs[0]}.ablk').write_bytes(data)
         blocks.append(f'\nSECTION "{labs[0]}_BlockData", ROMX\n')

@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/ViridianPokecenter.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 13,  3, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
 	pc_nurse_event 3, 1 ; TEXT_VIRIDIANPOKECENTER_NURSE
@@ -35,3 +36,6 @@ INCLUDE "data/maps/yellow_warps/ViridianPokecenter.asm"
 .Todo:
 	text "TODO"
 	done
+
+.PCScript:
+	jumpstd pcscript

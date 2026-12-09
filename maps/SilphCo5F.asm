@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo5F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 12,  3, BGEVENT_ITEM + ELIXIR, EVENT_SILPH_CO_5F_HIDDEN_ELIXIR ; HiddenItems
 
 	def_object_events
 	object_event 13, 9, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO5F_SILPH_WORKER_M

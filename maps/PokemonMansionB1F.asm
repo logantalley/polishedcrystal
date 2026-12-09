@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/PokemonMansionB1F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  1,  9, BGEVENT_ITEM + RARE_CANDY, EVENT_POKEMON_MANSION_B1F_HIDDEN_RARE_CANDY ; HiddenItems
 
 	def_object_events
 	object_event 16, 23, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, .BurglarTrainer, -1 ; TEXT_POKEMONMANSIONB1F_BURGLAR, OPP_BURGLAR, 9

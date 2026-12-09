@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo9F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  2, 15, BGEVENT_ITEM + MAX_POTION, EVENT_SILPH_CO_9F_HIDDEN_MAX_POTION ; HiddenItems
 
 	def_object_events
 	object_event 3, 14, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO9F_NURSE

@@ -11,6 +11,7 @@ INCLUDE "data/maps/yellow_warps/Route12.asm"
 	def_bg_events
 	bg_event 13, 13, BGEVENT_JUMPTEXT, .SignText ; TEXT_ROUTE12_SIGN
 	bg_event 11, 63, BGEVENT_JUMPTEXT, .SportFishingSignText ; TEXT_ROUTE12_SPORT_FISHING_SIGN
+	bg_event  2, 63, BGEVENT_ITEM + HYPER_POTION, EVENT_ROUTE_12_HIDDEN_HYPER_POTION ; HiddenItems
 
 	def_object_events
 	object_event 10, 62, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_SNORLAX, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .SnorlaxText, EVENT_HIDE_ROUTE_12_SNORLAX ; TEXT_ROUTE12_SNORLAX

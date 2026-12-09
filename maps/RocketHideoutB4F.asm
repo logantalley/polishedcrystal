@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/RocketHideoutB4F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 25,  1, BGEVENT_ITEM + SUPER_POTION, EVENT_ROCKET_HIDEOUT_B4F_HIDDEN_SUPER_POTION ; HiddenItems
 
 	def_object_events
 	object_event 25, 3, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_ROCKET_HIDEOUT_B4F_GIOVANNI ; TEXT_ROCKETHIDEOUTB4F_GIOVANNI, OPP_GIOVANNI, 1

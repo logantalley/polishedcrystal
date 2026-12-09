@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/SeafoamIslandsB3F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  9, 16, BGEVENT_ITEM + MAX_ELIXIR, EVENT_SEAFOAM_ISLANDS_B3F_HIDDEN_MAX_ELIXIR ; HiddenItems
 
 	def_object_events
 	strengthboulder_event 5, 14, -1 ; TEXT_SEAFOAMISLANDSB3F_BOULDER1

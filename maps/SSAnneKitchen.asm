@@ -9,6 +9,9 @@ INCLUDE "data/maps/yellow_warps/SSAnneKitchen.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 13,  5, BGEVENT_JUMPSTD, trashcan ; PrintTrashText
+	bg_event 13,  7, BGEVENT_JUMPSTD, trashcan ; PrintTrashText
+	bg_event 13,  9, BGEVENT_ITEM + GREAT_BALL, EVENT_SS_ANNE_KITCHEN_HIDDEN_GREAT_BALL ; HiddenItems
 
 	def_object_events
 	object_event 1, 8, SPRITE_BAKER, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Cook1Text, -1 ; TEXT_SSANNEKITCHEN_COOK1

@@ -9,6 +9,8 @@ INCLUDE "data/maps/yellow_warps/MtMoonB2F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 18, 12, BGEVENT_ITEM + MOON_STONE, EVENT_MT_MOON_B2F_HIDDEN_MOON_STONE ; HiddenItems
+	bg_event 33,  9, BGEVENT_ITEM + ETHER, EVENT_MT_MOON_B2F_HIDDEN_ETHER ; HiddenItems
 
 	def_object_events
 	object_event 12, 8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOONB2F_SUPER_NERD, OPP_SUPER_NERD, 2

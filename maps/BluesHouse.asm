@@ -8,6 +8,9 @@ INCLUDE "data/maps/yellow_warps/BluesHouse.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 0, 1, BGEVENT_JUMPSTD, picturebookshelf
+	bg_event 1, 1, BGEVENT_JUMPSTD, picturebookshelf
+	bg_event 7, 1, BGEVENT_JUMPSTD, picturebookshelf
 
 	def_object_events
 	object_event 2, 3, SPRITE_DAISY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BluesHouseDaisyScript, EVENT_HIDE_DAISY_SITTING

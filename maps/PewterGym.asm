@@ -9,6 +9,8 @@ INCLUDE "data/maps/yellow_warps/PewterGym.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  3, 10, BGEVENT_UP, .StatueScript ; GymStatues
+	bg_event  6, 10, BGEVENT_UP, .StatueScript ; GymStatues
 
 	def_object_events
 	object_event 4, 1, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .BrockScript, -1 ; TEXT_PEWTERGYM_BROCK, OPP_BROCK, 1
@@ -161,3 +163,6 @@ INCLUDE "data/maps/yellow_warps/PewterGym.asm"
 	line "service! Let's"
 	cont "get happening!"
 	done
+
+.StatueScript:
+	gym_statue BROCK, 1, EVENT_BEAT_BROCK

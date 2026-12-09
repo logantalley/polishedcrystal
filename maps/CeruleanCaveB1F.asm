@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/CeruleanCaveB1F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  8, 14, BGEVENT_ITEM + PP_UP, EVENT_CERULEAN_CAVE_B1F_HIDDEN_PP_UP ; HiddenItems
 
 	def_object_events
 	pokemon_event 27, 13, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .Todo, EVENT_HIDE_MEWTWO ; TEXT_CERULEANCAVEB1F_MEWTWO, MEWTWO, 70

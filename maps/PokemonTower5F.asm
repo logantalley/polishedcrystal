@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/PokemonTower5F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  4, 12, BGEVENT_ITEM + ELIXIR, EVENT_POKEMON_TOWER_5F_HIDDEN_ELIXIR ; HiddenItems
 
 	def_object_events
 	object_event 12, 8, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Channeler1Text, -1 ; TEXT_POKEMONTOWER5F_CHANNELER1

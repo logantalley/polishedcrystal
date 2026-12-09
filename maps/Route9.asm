@@ -10,6 +10,7 @@ INCLUDE "data/maps/yellow_warps/Route9.asm"
 
 	def_bg_events
 	bg_event 25,  7, BGEVENT_JUMPTEXT, .SignText ; TEXT_ROUTE9_SIGN
+	bg_event 14,  7, BGEVENT_ITEM + ETHER, EVENT_ROUTE_9_HIDDEN_ETHER ; HiddenItems
 
 	def_object_events
 	object_event 13, 10, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .CooltrainerF1Trainer, -1 ; TEXT_ROUTE9_COOLTRAINER_F1, OPP_JR_TRAINER_F, 5

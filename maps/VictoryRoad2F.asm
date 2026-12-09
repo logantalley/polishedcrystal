@@ -9,6 +9,8 @@ INCLUDE "data/maps/yellow_warps/VictoryRoad2F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  5,  2, BGEVENT_ITEM + ULTRA_BALL, EVENT_VICTORY_ROAD_2F_HIDDEN_ULTRA_BALL ; HiddenItems
+	bg_event 26,  7, BGEVENT_ITEM + FULL_RESTORE, EVENT_VICTORY_ROAD_2F_HIDDEN_FULL_RESTORE ; HiddenItems
 
 	def_object_events
 	object_event 12, 9, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .HikerTrainer, -1 ; TEXT_VICTORYROAD2F_HIKER, OPP_BLACKBELT, 9

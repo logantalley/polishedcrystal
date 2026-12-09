@@ -10,6 +10,9 @@ INCLUDE "data/maps/yellow_warps/Route23.asm"
 
 	def_bg_events
 	bg_event  3, 33, BGEVENT_JUMPTEXT, .VictoryRoadGateSignText ; TEXT_ROUTE23_VICTORY_ROAD_GATE_SIGN
+	bg_event  9, 44, BGEVENT_ITEM + FULL_RESTORE, EVENT_ROUTE_23_HIDDEN_FULL_RESTORE ; HiddenItems
+	bg_event 19, 70, BGEVENT_ITEM + ULTRA_BALL, EVENT_ROUTE_23_HIDDEN_ULTRA_BALL ; HiddenItems
+	bg_event  8, 90, BGEVENT_ITEM + MAX_ETHER, EVENT_ROUTE_23_HIDDEN_MAX_ETHER ; HiddenItems
 
 	def_object_events
 	object_event 4, 35, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE23_GUARD1

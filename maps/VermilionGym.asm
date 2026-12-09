@@ -9,6 +9,9 @@ INCLUDE "data/maps/yellow_warps/VermilionGym.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  3, 14, BGEVENT_UP, .StatueScript ; GymStatues
+	bg_event  6, 14, BGEVENT_UP, .StatueScript ; GymStatues
+	bg_event  6,  1, BGEVENT_JUMPSTD, trashcan ; PrintTrashText
 
 	def_object_events
 	object_event 5, 1, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .LtSurgeScript, -1 ; TEXT_VERMILIONGYM_LT_SURGE, OPP_LT_SURGE, 1
@@ -168,3 +171,6 @@ INCLUDE "data/maps/yellow_warps/VermilionGym.asm"
 	text "Whew! That match"
 	line "was electric!"
 	done
+
+.StatueScript:
+	gym_statue LT_SURGE, 1, EVENT_BEAT_LT_SURGE

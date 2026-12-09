@@ -10,6 +10,7 @@ INCLUDE "data/maps/yellow_warps/CeladonMansion2F.asm"
 
 	def_bg_events
 	bg_event  4,  9, BGEVENT_JUMPTEXT, .MeetingRoomSignText ; TEXT_CELADONMANSION2F_MEETING_ROOM_SIGN
+	bg_event  0,  5, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
 
 	def_object_events
 
@@ -17,3 +18,6 @@ INCLUDE "data/maps/yellow_warps/CeladonMansion2F.asm"
 	text "GAME FREAK"
 	line "Meeting Room"
 	done
+
+.PCScript:
+	jumpstd pcscript

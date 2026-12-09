@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/RocketHideoutB3F.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event 27, 17, BGEVENT_ITEM + NUGGET, EVENT_ROCKET_HIDEOUT_B3F_HIDDEN_NUGGET ; HiddenItems
 
 	def_object_events
 	object_event 10, 22, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocket1Trainer, -1 ; TEXT_ROCKETHIDEOUTB3F_ROCKET1, OPP_ROCKET, 14

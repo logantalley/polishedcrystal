@@ -9,6 +9,7 @@ INCLUDE "data/maps/yellow_warps/SSAnneB1FRooms.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  3,  1, BGEVENT_ITEM + HYPER_POTION, EVENT_SS_ANNE_B1F_ROOMS_HIDDEN_HYPER_POTION ; HiddenItems
 
 	def_object_events
 	object_event 0, 13, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Sailor1Trainer, -1 ; TEXT_SSANNEB1FROOMS_SAILOR1, OPP_SAILOR, 3

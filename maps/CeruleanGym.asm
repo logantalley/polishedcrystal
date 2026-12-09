@@ -9,6 +9,8 @@ INCLUDE "data/maps/yellow_warps/CeruleanGym.asm"
 	def_coord_events
 
 	def_bg_events
+	bg_event  3, 11, BGEVENT_UP, .StatueScript ; GymStatues
+	bg_event  6, 11, BGEVENT_UP, .StatueScript ; GymStatues
 
 	def_object_events
 	object_event 4, 2, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .MistyScript, -1 ; TEXT_CERULEANGYM_MISTY, OPP_MISTY, 1
@@ -137,3 +139,6 @@ INCLUDE "data/maps/yellow_warps/CeruleanGym.asm"
 	line "we make a pretty"
 	cont "darn good team!"
 	done
+
+.StatueScript:
+	gym_statue MISTY, 1, EVENT_BEAT_MISTY
