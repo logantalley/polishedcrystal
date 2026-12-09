@@ -14,6 +14,7 @@ HallOfFame::
 	; Enable the Pokégear map to cycle through all of Kanto
 	ld hl, wStatusFlags
 	set STATUSFLAGS_HALL_OF_FAME_F, [hl]
+	eventflagset EVENT_BEAT_ELITE_FOUR ; Yellow resets its own League flags here
 
 	farcall HallOfFame_InitSaveIfNeeded
 

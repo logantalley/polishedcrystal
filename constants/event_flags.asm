@@ -13,6 +13,7 @@
 	const EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
 
 	const EVENT_INITIALIZED_EVENTS
+	const EVENT_BEAT_ELITE_FOUR ; set entering the Hall of Fame
 
 ; Johto story events
 	const EVENT_GOT_A_POKEMON_FROM_ELM
@@ -262,7 +263,6 @@
 	const EVENT_GOT_WISE_GLASSES_FROM_CYNTHIA
 
 INCLUDE "constants/yellow_event_flags.asm"
-DEF EVENT_BEAT_ELITE_FOUR EQU EVENT_BEAT_CHAMPION_RIVAL
 
 	const_next $8ff
 DEF NUM_EVENTS EQU const_value ; 2303

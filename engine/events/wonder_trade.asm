@@ -365,6 +365,7 @@ endr
 	rawchar "Egg@@@@@@@@"
 
 GetGSBallPichu:
+	eventflagset EVENT_GOT_GS_BALL_FROM_POKECOM_CENTER ; only once
 	ld a, 2
 	ldh [hScriptVar], a
 

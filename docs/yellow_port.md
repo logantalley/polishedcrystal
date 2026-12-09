@@ -99,7 +99,8 @@ CI, so runtime checks are manual.
    toggleable object (set = hidden; Yellow ShowObject/HideObject become
    `clearevent`/`setevent` or `appear`/`disappear`). NUM_EVENTS is unchanged.
    New games set only Yellow's initially-OFF toggles. `EVENT_BEAT_ELITE_FOUR`
-   aliases `EVENT_BEAT_CHAMPION_RIVAL`. For hand ports: Yellow bit math breaks
+   is set entering the Hall of Fame (Yellow's own League flags are reset
+   there); the Wonder Trade GS Ball Pichu is given once. For hand ports: Yellow bit math breaks
    (`EVENT_PASSED_EARTHBADGE_CHECK + 1`, trainer-header bit asserts,
    `INDIGO_PLATEAU_EVENTS_START/END` and other `SetEventRange`s must be
    rewritten by name); legendaries respawn via PC's flags, not
