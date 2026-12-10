@@ -166,14 +166,7 @@ DoNPCTrade:
 	farcall RemoveMonFromParty
 	farcall TryAddMonToParty
 
-	ld e, NPCTRADE_DIALOG
-	call GetTradeAttribute
-	ld a, [hl]
-	cp 3
-	ld b, MALE
-	jr c, .male2
-	ld b, FEMALE
-.male2
+	ld b, MALE ; Yellow's traders have no OT gender
 	ld e, NPCTRADE_BALL
 	call GetTradeAttribute
 	ld a, [hl]
@@ -371,7 +364,7 @@ PrintTradeText:
 	push af
 	call GetTradeMonNames
 	pop af
-	ld bc, 2 * 4
+	ld bc, 2 * NUM_TRADE_DIALOGSETS
 	ld hl, TradeTexts
 	rst AddNTimes
 	ld a, [wTradeDialog]

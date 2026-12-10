@@ -337,6 +337,8 @@ CI, so runtime checks are manual.
    M4at Fuchsia dex signs: import_text's 'dex' kind becomes dex_sign, which
    marks the species seen and shows its entry (SpecialShowDexEntry, split from
    the Game Corner prize special). The fossil sign is by hand.
+   M4au Magikarp salesman (¥500, once) and the Name Rater, which uses PC's
+   SpecialNameRater and its texts.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
