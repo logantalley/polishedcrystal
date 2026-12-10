@@ -43,7 +43,7 @@ GYMS = dict((
     gym('ViridianGym', 'GIOVANNI', 'EARTHBADGE', 'FISSURE', beaten='EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI', party=3,
         guide=('_ViridianGymGuidePreBattleText', '_ViridianGymGuidePostBattleText'),
         won=('setevent EVENT_2ND_ROUTE22_RIVAL_BATTLE', 'setevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE',
-             'clearevent EVENT_HIDE_ROUTE_22_RIVAL_2'),
+             'clearevent EVENT_HIDE_ROUTE_22_RIVAL_2', 'setmapscene ROUTE_22, SCENE_ROUTE22_RIVAL2'),
         after=('special Special_FadeBlackQuickly', 'special Special_ReloadSpritesNoPalettes', 'disappear LAST_TALKED',
                'pause 15', 'special Special_FadeInQuickly', 'end')),
 ))

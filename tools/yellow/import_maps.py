@@ -19,7 +19,6 @@ from pathlib import Path
 
 import import_tilesets as T
 import import_doors
-import import_spinners
 import import_switches
 import import_events
 import import_gyms
@@ -412,16 +411,14 @@ def merge(*evs):
     return tuple(sum((list(e[i]) for e in evs), []) for i in (0, 1)) + ({k: v for e in evs for k, v in e[2].items()},)
 
 
-def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors, spinners):
+def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors):
     """maps/<Map>.asm: event header plus Yellow's plain texts (TODO if scripted).
 
     txt: Yellow's text ids, cries: cry texts' species, text: its far text labels, hidden: import_hidden.load,
-    doors: import_doors.events, spinners: import_spinners.events."""
+    doors: import_doors.events."""
     t = lambda xs: ''.join(f'\t{s}\n' for s in xs)
     pre = f'TEXT_{m.const.replace("_", "")}_'
     calls, door_bgs, used = doors
-    coords, spins = spinners
-    used |= spins
     gym = import_gyms.GYMS.get(m.name)
 
     def lab(tid):
@@ -460,12 +457,12 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors, spinners):
                     else f'BGEVENT_JUMPTEXT, {lab(s)}')
     bgs = [f'bg_event {x:2}, {y:2}, {bg(s)} ; {s}' for x, y, s in m.bgs]
     more, skipped = import_hidden.bg_events(m.const, hidden, gym, used, text)
-    skipped = [f for f in skipped if not (door_bgs and import_switches.SWITCH.fullmatch(f))]
+    skipped = [f for f in skipped if not (calls and import_switches.SWITCH.fullmatch(f))]
     if skipped:
         warn(f'{m.name}: hidden events skipped: {", ".join(sorted(set(skipped)))}')
     out = (f'{EDITABLE}{m.name}_MapScriptHeader:\n\tdef_scene_scripts\n\n\tdef_callbacks\n' + t(calls) + '\n'
            f'INCLUDE "{WARPS}/{m.name}.asm"\n'
-           '\n\tdef_coord_events\n' + t(coords) + '\n\tdef_bg_events\n' + t(bgs + more + door_bgs)
+           '\n\tdef_coord_events\n\n\tdef_bg_events\n' + t(bgs + more + door_bgs)
            + '\n\tdef_object_events\n' + t(objs))
     for name, body in used.items():
         out += f'\n{name}:\n' + t(body or ['text "TODO"', 'done'])
@@ -542,8 +539,7 @@ def write(Y, pc, maps, force, tsdata):
                                        import_trainers.headers(Y, m.name), wrap, cries, text, hidden,
                                        merge(import_doors.events(import_doors.load(Y, m.name), m, tsdata[m.ts][0]),
                                              import_switches.events(import_switches.load(Y, m.name),
-                                                                    hidden.events.get(m.const, ()))),
-                                       import_spinners.events(import_spinners.load(Y, m.name))))
+                                                                    hidden.events.get(m.const, ())))))
             elif missing := [(x, y) for x, y, *_ in hidden.events.get(m.const, ())
                              if not re.search(rf'bg_event +{x}, +{y},', path.read_text())]:
                 warn(f'{m.name}: hand-edited; add hidden events at {missing} by hand')

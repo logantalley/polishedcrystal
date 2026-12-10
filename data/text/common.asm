@@ -4493,7 +4493,7 @@ _YellowCardKeyText::
 	cont "opened the door!"
 	done
 
-SECTION "_YellowCardKeyFailText", ROMX
+SECTION "_YellowMansionSwitchText", ROMX
 _YellowMansionSwitchText::
 	text "A secret switch!"
 
@@ -4508,6 +4508,7 @@ _YellowMansionSwitchNotPressedText::
 	text "Not quite yet!"
 	done
 
+SECTION "_YellowCardKeyFailText", ROMX
 _YellowCardKeyFailText::
 	text "Darn! It needs a"
 	line "CARD KEY!"

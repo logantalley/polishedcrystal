@@ -265,10 +265,6 @@ CI, so runtime checks are manual.
    him opens it too. As in Yellow, the trainers have no sight and only chat
    until their gate is open. The macros use CinnabarGym's own labels (.Gates,
    .Quiz*Text). Pikachu stepping aside for the walking trainer: M5.
-   M4z: spinner tiles (tools/yellow/import_spinners.py): Yellow's arrow tables
-   in Viridian Gym and Rocket Hideout B2F/B3F become coord events sliding the
-   player; a slide ending on another spinner chains. M7: spin animation, Yellow's
-   arrow sound (SFX_KINESIS stands in).
    M4aa: Pokémon Mansion switches (tools/yellow/import_switches.py): Yellow's
    switch door blocks become a TILES callback; macro mansion_switch toggles
    EVENT_MANSION_SWITCH_ON and redraws.
@@ -281,6 +277,9 @@ CI, so runtime checks are manual.
    M4ad Pokémon Tower 2F: the rival stops the player at (15,5) or (14,6), or
    battles when talked to (load_rival RIVAL1, 2), then walks off. Yellow's
    coord list lacks its $ff terminator; the port takes just its two tiles.
+   M4ae Route 22's second rival battle, set up by Giovanni's win: the same
+   approach as the first, load_rival RIVAL1, 8, then he walks back left.
+   Spinner tiles stay M2's native COLL_SPIN_*/STOP_SPIN collision.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

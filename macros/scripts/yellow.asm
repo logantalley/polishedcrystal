@@ -371,8 +371,8 @@ MACRO cinnabar_nerd_battle
 		waitsfx
 		scall .Gates
 		refreshmap
-	endc
 .done\@
+	endc
 	end
 ENDM
 
@@ -383,8 +383,9 @@ MACRO mansion_switch
 	yesorno
 	iffalsefwd .no\@
 	farwritetext _YellowMansionSwitchPressedText
-	playsound SFX_ENTER_DOOR
 	waitbutton
+	playsound SFX_ENTER_DOOR
+	waitsfx
 	closetext
 	checkevent EVENT_MANSION_SWITCH_ON
 	iftruefwd .off\@

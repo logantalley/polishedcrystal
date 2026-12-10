@@ -7,18 +7,6 @@ ViridianGym_MapScriptHeader:
 INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 
 	def_coord_events
-	coord_event 19,  1, SCENE_ALWAYS, .Spinner1
-	coord_event 11,  2, SCENE_ALWAYS, .Spinner2
-	coord_event 18,  2, SCENE_ALWAYS, .Spinner3
-	coord_event  4,  6, SCENE_ALWAYS, .Spinner4
-	coord_event 16, 10, SCENE_ALWAYS, .Spinner5
-	coord_event 19, 11, SCENE_ALWAYS, .Spinner6
-	coord_event  5, 13, SCENE_ALWAYS, .Spinner7
-	coord_event  4, 14, SCENE_ALWAYS, .Spinner8
-	coord_event  0, 15, SCENE_ALWAYS, .Spinner9
-	coord_event  1, 15, SCENE_ALWAYS, .Spinner10
-	coord_event 13, 16, SCENE_ALWAYS, .Spinner11
-	coord_event 13, 17, SCENE_ALWAYS, .Spinner12
 
 	def_bg_events
 	bg_event 15, 15, BGEVENT_UP, .StatueScript ; GymStatues
@@ -37,192 +25,6 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 	object_event 16, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GuideScript, -1 ; TEXT_VIRIDIANGYM_GYM_GUIDE
 	itemball_event 16, 9, REVIVE, 1, EVENT_HIDE_VIRIDIAN_GYM_ITEM ; TEXT_VIRIDIANGYM_REVIVE
 
-.Spinner1:
-	playsound SFX_KINESIS
-	applymovement PLAYER, .Spinner1Steps
-	end
-
-.Spinner1Steps:
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	step_end
-
-.Spinner2:
-	playsound SFX_KINESIS
-	applymovement PLAYER, .Spinner2Steps
-	end
-
-.Spinner2Steps:
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	step_end
-
-.Spinner3:
-	playsound SFX_KINESIS
-	applymovement PLAYER, .Spinner3Steps
-	end
-
-.Spinner3Steps:
-	slide_step_down
-	slide_step_down
-	slide_step_down
-	slide_step_down
-	slide_step_down
-	slide_step_down
-	slide_step_down
-	slide_step_down
-	slide_step_down
-	step_end
-
-.Spinner4:
-	playsound SFX_KINESIS
-	applymovement PLAYER, .Spinner4Steps
-	end
-
-.Spinner4Steps:
-	slide_step_down
-	slide_step_down
-	slide_step_down
-	slide_step_down
-	slide_step_down
-	slide_step_down
-	slide_step_down
-	step_end
-
-.Spinner5:
-	playsound SFX_KINESIS
-	applymovement PLAYER, .Spinner5Steps
-	end
-
-.Spinner5Steps:
-	slide_step_down
-	slide_step_down
-	step_end
-
-.Spinner6:
-	playsound SFX_KINESIS
-	applymovement PLAYER, .Spinner6Steps
-	end
-
-.Spinner6Steps:
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	step_end
-
-.Spinner7:
-	playsound SFX_KINESIS
-	applymovement PLAYER, .Spinner7Steps
-	end
-
-.Spinner7Steps:
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	step_end
-
-.Spinner8:
-	playsound SFX_KINESIS
-	applymovement PLAYER, .Spinner8Steps
-	end
-
-.Spinner8Steps:
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	slide_step_right
-	step_end
-
-.Spinner9:
-	playsound SFX_KINESIS
-	applymovement PLAYER, .Spinner9Steps
-	end
-
-.Spinner9Steps:
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	step_end
-
-.Spinner10:
-	playsound SFX_KINESIS
-	applymovement PLAYER, .Spinner10Steps
-	end
-
-.Spinner10Steps:
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	slide_step_up
-	step_end
-
-.Spinner11:
-	playsound SFX_KINESIS
-	applymovement PLAYER, .Spinner11Steps
-	end
-
-.Spinner11Steps:
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	step_end
-
-.Spinner12:
-	playsound SFX_KINESIS
-	applymovement PLAYER, .Spinner12Steps
-	end
-
-.Spinner12Steps:
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	slide_step_left
-	step_end
-
 .GiovanniScript:
 	gym_leader GIOVANNI, 3, EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI, EARTHBADGE, TM_STONE_EDGE, .Giovanni, 0, .GiovanniAfter
 
@@ -238,6 +40,7 @@ INCLUDE "data/maps/yellow_warps/ViridianGym.asm"
 	setevent EVENT_2ND_ROUTE22_RIVAL_BATTLE
 	setevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE
 	clearevent EVENT_HIDE_ROUTE_22_RIVAL_2
+	setmapscene ROUTE_22, SCENE_ROUTE22_RIVAL2
 	end
 
 .GiovanniAfter:
