@@ -2024,13 +2024,9 @@ ApplyMovementToFollower:
 	pop af
 	ret
 
-; carry for steps and jumps (followers skip turns, sleeps, emotes, effects)
+; carry for moves: steps, slides, spins, jumps (not turns, sleeps, emotes, effects)
 .IsStep:
 	cp movement_turn_step_right + 1
-	jr c, .no
-	cp movement_fast_slide_step_right + 1
-	ret c
-	cp movement_slow_jump_step_down
 	jr c, .no
 	cp movement_fast_jump_step_right + 1
 	ret c

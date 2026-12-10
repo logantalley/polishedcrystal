@@ -411,8 +411,8 @@ CI, so runtime checks are manual.
    icon sprite (M7: Yellow's walking sprite), a cry and "Pika!" (M5b:
    happiness emotions). Scripted `follow` (escorts) puts it away; `stopfollow`
    brings it back on the player's tile. Healing (nurse, Mom, Silph's nurse)
-   refreshes it. Followers copy only steps and jumps (no turns, sleeps,
-   emotes or effects such as Dig's return), and the 5-byte follow queue
+   refreshes it. Followers copy only moves (steps, slides, spins, jumps;
+   no turns, sleeps, emotes or effects such as Dig's return), and the 5-byte follow queue
    drops steps rather than spill into wPlayerStruct. Not yet: scripts hiding
    it (Yellow's cutscenes); other party changes (items, PC, trades,
    evolution, Oak's lab heal) take effect on the next map. Leaving the
