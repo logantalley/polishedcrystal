@@ -244,6 +244,13 @@ CI, so runtime checks are manual.
    captain gives HM01 after the back rub (PC's heal jingle); walking off the
    gangway with HM01 makes the ship leave (horn, then its blocks become dock
    and water; Yellow's smoke and scrolling are left for M7).
+   M4u Bill (hand-edited BillsHouse, Route25): Bill the Pokémon asks for help and
+   walks into the Teleporter; his PC runs the Cell Separator (PC sound effects
+   standing in for Yellow's), Bill steps out and gives the S.S. Ticket, which
+   swaps the Cerulean guards. Route 25's NEWMAP callback does Yellow's reset on
+   leaving (Pokémon again if left mid-way; Bill 2 and no Nugget Bridge guy once
+   helped). Not ported: Pikachu's reactions (M5), the Eevee family Pokédex menu
+   on his PC (M7, a text for now).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
