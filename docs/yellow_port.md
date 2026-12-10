@@ -254,6 +254,10 @@ CI, so runtime checks are manual.
    M4v importer: Pokémon Center Chanseys (Yellow's shared PokecenterChanseyText,
    as a pokemon_event with its cry), Viridian Forest's signs (their bankswitch
    stub), and data/text/ far texts.
+   M4w: the Safari Zone warden trades the Gold Teeth for HM04.
+   M4x: Lt. Surge's trash cans revive PC's sampler (engine/events/
+   vermilion_gym_trash.asm): a random 1st can, a neighbor for the 2nd; a wrong
+   can after the 1st lock resets both. The 2nd lock opens the door at (4,4).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

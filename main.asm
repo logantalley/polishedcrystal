@@ -278,6 +278,7 @@ INCLUDE "engine/events/poisonstep.asm"
 INCLUDE "engine/events/sacred_ash.asm"
 INCLUDE "engine/events/sweet_honey.asm"
 INCLUDE "engine/events/fossils.asm"
+INCLUDE "engine/events/vermilion_gym_trash.asm"
 
 
 SECTION "bank14", ROMX
