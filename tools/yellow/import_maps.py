@@ -525,6 +525,8 @@ def write(Y, pc, maps, force, tsdata):
     for m in maps:
         if m.elevator:
             txt.update(import_elevators.text(m.elevator, text))
+    txt.update({f'TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_{n}':  # engine/events/yellow_prizes.asm
+                ('read', {f'.PrizeVendor{n}Script': [f'farsjump YellowPrizeVendor{n}Script']}) for n in (1, 2, 3)})
     import_trainers.write(Y, pc, HEADER.replace('import_maps', 'import_trainers'))
     hide = {k: e for k, (e, _) in import_events.toggles(Y).items()}
     hidden = import_hidden.load(Y)

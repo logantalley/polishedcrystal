@@ -454,3 +454,77 @@ MACRO yellow_elevator
 	endr
 	db -1
 ENDM
+
+; Prize vendor: opens with the coin case check, then loops on prize_menu.
+MACRO prize_vendor
+	opentext
+	checkkeyitem COIN_CASE
+	iffalse_jumpopenedtext PrizeRequireCoinCaseText
+	writetext PrizeExchangeText
+.loop
+ENDM
+
+; Menu of three prizes (\1 name, \2 coins each); choices go to .p1-.p3.
+MACRO prize_menu
+	writetext PrizeWhichText
+	special Special_DisplayCoinCaseBalance
+	loadmenu .menu\@
+	verticalmenu
+	closewindow
+	ifequalfwd 1, .p1
+	ifequalfwd 2, .p2
+	ifequalfwd 3, .p3
+	jumpopenedtext PrizeOhFineThenText
+.menu\@
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 15, 11
+	dw .data\@
+	db 1 ; default option
+.data\@
+	db $80 ; flags
+	db 4 ; items
+	db STRFMT("%-10s%4d@", \1, \2)
+	db STRFMT("%-10s%4d@", \3, \4)
+	db STRFMT("%-10s%4d@", \5, \6)
+	db "Cancel@"
+ENDM
+
+; Prize confirmation: \1 name getter args; falls through on yes.
+MACRO prize_confirm
+	ifequal HAVE_LESS, .need_more\@
+	\1 \2, STRING_BUFFER_3
+	writetext PrizeSoYouWantText
+	yesorno
+	iffalse_jumpopenedtext PrizeOhFineThenText
+	sjumpfwd .yes\@
+.need_more\@
+	jumpopenedtext PrizeNeedMoreCoinsText
+.yes\@
+ENDM
+
+; Pokémon prize: \1 species at level \2 for \3 coins.
+MACRO prize_mon
+	checkcoins \3
+	prize_confirm getmonname, \1
+	givepoke \1, \2
+	iffalse_jumpopenedtext PrizeNoRoomText
+	setmonval \1
+	special Special_GameCornerPrizeMonCheckDex
+	takecoins \3
+	waitsfx
+	playsound SFX_TRANSACTION
+	sjump .loop
+ENDM
+
+; TM prize: \1 for \2 coins, once.
+MACRO prize_tm
+	checktmhm \1
+	iftrue_jumpopenedtext PrizeAlreadyHaveText
+	checkcoins \2
+	prize_confirm gettmhmname, \1
+	takecoins \2
+	waitsfx
+	playsound SFX_TRANSACTION
+	givetmhm \1
+	sjump .loop
+ENDM

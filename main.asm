@@ -608,3 +608,5 @@ INCLUDE "engine/text/weekday.asm"
 SECTION "Text decoder", ROMX
 
 INCLUDE "engine/text/compressed_text.asm"
+
+INCLUDE "engine/events/yellow_prizes.asm"

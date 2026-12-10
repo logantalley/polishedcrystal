@@ -299,6 +299,9 @@ CI, so runtime checks are manual.
    elevator needs the Lift Key, as in Yellow.
    M4ai Cable club receptionists (cable_club_event, std cableclubreceptionist)
    say Yellow's no-cable line; link trades and battles are not ported.
+   M4aj Prize vendors (engine/events/yellow_prizes.asm, prize_* macros):
+   Yellow's prizes, levels and texts; PC's TMs are reusable, so each TM prize
+   is sold once. Dragon Rage's TM is Dragon Pulse (import_items' table).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

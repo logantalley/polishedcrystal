@@ -9,9 +9,9 @@ INCLUDE "data/maps/yellow_warps/GameCornerPrizeRoom.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event  2,  2, BGEVENT_JUMPTEXT, .Todo ; TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_1
-	bg_event  4,  2, BGEVENT_JUMPTEXT, .Todo ; TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_2
-	bg_event  6,  2, BGEVENT_JUMPTEXT, .Todo ; TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_3
+	bg_event  2,  2, BGEVENT_READ, .PrizeVendor1Script ; TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_1
+	bg_event  4,  2, BGEVENT_READ, .PrizeVendor2Script ; TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_2
+	bg_event  6,  2, BGEVENT_READ, .PrizeVendor3Script ; TEXT_GAMECORNERPRIZEROOM_PRIZE_VENDOR_3
 
 	def_object_events
 	object_event 1, 4, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BaldingGuyText, -1 ; TEXT_GAMECORNERPRIZEROOM_BALDING_GUY
@@ -29,6 +29,11 @@ INCLUDE "data/maps/yellow_warps/GameCornerPrizeRoom.asm"
 	line "haul today!"
 	done
 
-.Todo:
-	text "TODO"
-	done
+.PrizeVendor1Script:
+	farsjump YellowPrizeVendor1Script
+
+.PrizeVendor2Script:
+	farsjump YellowPrizeVendor2Script
+
+.PrizeVendor3Script:
+	farsjump YellowPrizeVendor3Script
