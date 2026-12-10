@@ -313,6 +313,8 @@ CI, so runtime checks are manual.
    M4am Celadon roof: the vending machines are PC's (Yellow's drinks and
    prices, plus PC's bonus drink); the girl trades each drink for its TM once
    (roof_drink). Tri Attack's TM is Volt Switch; Rock Slide duplicates Brock's.
+   M4an Route 23 badge guards (badge_guard): Yellow checks the guard's whole
+   row; the port puts coord events on that row's passable cells.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

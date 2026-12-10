@@ -624,3 +624,54 @@ MACRO roof_drink
 	setevent \2
 	endtext
 ENDM
+
+; Route 23 guard \1: .Guard\1Script (talk) and .Guard\1Stops (coord events)
+; let the player by with badge \3 (named \4), once marked by event \2.
+MACRO badge_guard
+.Guard\1Script:
+	faceplayer
+	sjumpfwd .check\@
+.Guard\1Stops:
+	checkevent \2
+	iftrue DoNothingScript
+.check\@
+	opentext
+	writetext .only\@
+	checkflag \3
+	iftruefwd .pass\@
+	writetext .not_yet\@
+	playsound SFX_WRONG
+	waitsfx
+	waitbutton
+	closetext
+	applyonemovement PLAYER, step_down
+	end
+.pass\@
+	writetext .that_is\@
+	playsound SFX_ITEM
+	waitsfx
+	setevent \2
+	writetext .go_ahead\@
+	waitendtext
+.only\@
+	text "You can pass here"
+	line "only if you have"
+	cont "the \4!"
+	prompt
+.not_yet\@
+	text "You don't have the"
+	line "\4 yet!"
+
+	para "You have to have"
+	line "it to get to"
+	cont "#MON LEAGUE!"
+	done
+.that_is\@
+	text "Oh! That is the"
+	line "\4!"
+	done
+.go_ahead\@
+	text "OK then! Please,"
+	line "go right ahead!"
+	done
+ENDM
