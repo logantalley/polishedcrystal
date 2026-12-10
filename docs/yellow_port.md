@@ -300,8 +300,8 @@ CI, so runtime checks are manual.
    M4ai Cable club receptionists (cable_club_event, std cableclubreceptionist)
    say only Yellow's last no-cable line; link trades and battles are not ported.
    M4aj Prize vendors (engine/events/yellow_prizes.asm, prize_* macros):
-   Yellow's prizes, levels and texts; PC's TMs are reusable, so each TM prize
-   is sold once. Dragon Rage's TM is Dragon Pulse (import_items' table).
+   Yellow's prizes, levels and texts in PC's prize-room flow (coins checked
+   first, menu loops); PC's TMs are reusable, so each TM prize is sold once. Dragon Rage's TM is Dragon Pulse (import_items' table).
    M4ak Game Corner: the clerk (50 coins for ¥1000), the coin-gift NPCs
    (coin_gift), the Rocket guarding the poster, and the poster switch opening
    the hideout stairs (ALT_BLOCKS). Hidden coins (hidden_coins, generated flags;

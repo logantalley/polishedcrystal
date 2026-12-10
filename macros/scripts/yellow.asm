@@ -477,21 +477,21 @@ MACRO prize_menu
 	jumpopenedtext PrizeOhFineThenText
 .menu\@
 	db MENU_BACKUP_TILES
-	menu_coords 0, 2, 15, 11
+	menu_coords 0, 2, 17, 11
 	dw .data\@
 	db 1 ; default option
 .data\@
 	db $80 ; flags
 	db 4 ; items
-	db STRFMT("%-10s%4d@", \1, \2)
-	db STRFMT("%-10s%4d@", \3, \4)
-	db STRFMT("%-10s%4d@", \5, \6)
+	db STRFMT("%-10s %4d@", \1, \2)
+	db STRFMT("%-10s %4d@", \3, \4)
+	db STRFMT("%-10s %4d@", \5, \6)
 	db "Cancel@"
 ENDM
 
 ; Prize confirmation: \1 name getter args; falls through on yes.
 MACRO prize_confirm
-	ifequal HAVE_LESS, .need_more\@
+	ifequalfwd HAVE_LESS, .need_more\@
 	\1 \2, STRING_BUFFER_3
 	writetext PrizeSoYouWantText
 	yesorno
