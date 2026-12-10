@@ -342,6 +342,9 @@ CI, so runtime checks are manual.
    M4av Museum 1F: the ¥50 ticket (coord stop and the scientist, who tells the
    back-way sneak about amber) and the Old Amber gift. import_text now also
    unwraps `ld hl, .Text` farcalled printers (Museum's plain texts).
+   M4aw Cinnabar Lab fossils: PC's AskResurrectFossilScript (instant, no
+   "go for a walk") at Yellow's level 30, with Yellow's intro and no-fossil
+   lines; its other prompts keep PC's wording.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

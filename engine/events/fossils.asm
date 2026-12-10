@@ -7,8 +7,7 @@ AskResurrectFossilScript::
 	iftruefwd .ask_old_amber
 	jumpthisopenedtext
 
-	text "Hey! You don't"
-	line "have any fossils."
+	text "No! Is too bad!"
 	done
 
 .own_helix
@@ -132,19 +131,19 @@ HelixDomeAmberMenuDataHeader:
 ResurrectHelixFossil:
 	takeitem HELIX_FOSSIL
 	scall ResurrectAFossilScript
-	givepoke OMANYTE, 20
+	givepoke OMANYTE, 30
 	sjumpfwd FinishResurrect
 
 ResurrectDomeFossil:
 	takeitem DOME_FOSSIL
 	scall ResurrectAFossilScript
-	givepoke KABUTO, 20
+	givepoke KABUTO, 30
 	sjumpfwd FinishResurrect
 
 ResurrectOldAmber:
 	takeitem OLD_AMBER
 	scall ResurrectAFossilScript
-	givepoke AERODACTYL, 20
+	givepoke AERODACTYL, 30
 FinishResurrect:
 	iffalse_jumpopenedtext NoRoomForFossilPokemonText
 	jumpthisopenedtext
@@ -157,7 +156,6 @@ ResurrectAFossilScript:
 	writetext ResurrectingPokemonText
 	waitbutton
 	closetext
-	memcall wResurrectFossilScriptBank
 	pause 15
 	playsound SFX_BOOT_PC
 	waitsfx
