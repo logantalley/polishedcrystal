@@ -46,24 +46,10 @@ GetWildLocations:
 	ld l, a
 	pop af
 
-	; Set a to total mons per map (and per time for grass), e to start of
-	; surf/grass mon list itself, d to mons struct size.
-	jr nz, .grass_vars
-	ld a, NUM_WATERMON
-	lb de, WATER_WILDDATA_LENGTH, 4 ; 4 = first surf species (3=level)
-	jr .got_vars
-
-.grass_vars
-	ld a, 4 - NUM_GRASSMON * 3 ; 4 = first morning species (3=level)
-	inc e
-.loop
-	add NUM_GRASSMON * 3
-	dec e
-	jr nz, .loop
-	ld e, a
-	ld d, GRASS_WILDDATA_LENGTH
-	ld a, NUM_GRASSMON
-.got_vars
+	; Set a to total mons per map, e to the first species (3=level), d to
+	; the struct size: grass and water alike (Yellow's: no time of day).
+	ld a, NUM_WILDMONS
+	lb de, WILDDATA_LENGTH, 4
 	and a ; set nonzero flag
 .findmon_outer_loop
 	push af
@@ -248,21 +234,9 @@ _ChooseWildEncounter:
 	inc hl ; skip map group
 	inc hl ; skip map number
 	inc hl ; skip encounter chance
-	push bc
-	call CheckOnWater
-	pop bc
-	ld de, WaterMonProbTable
-	ld b, NUM_WATERMON
-	jr z, .got_table
-	call GetTimeOfDayNotEve
-	push bc
-	ld bc, NUM_GRASSMON * 3
-	rst AddNTimes
-	pop bc
-	ld de, GrassMonProbTable
-	ld b, NUM_GRASSMON
+	ld de, WildMonProbTable ; grass and water alike, as in Yellow
+	ld b, NUM_WILDMONS
 
-.got_table
 	; Check if we want to force a type
 	inc c
 	jr z, .get_random_mon
@@ -299,27 +273,18 @@ _ChooseWildEncounter:
 	dec c
 	push hl ; wild mon data pointer
 
-; Roll [0, 100) normally, or [LONG_GRASS_BIAS, 100) in long grass for more rare encounters.
-	ld a, [wPlayerTileCollision]
-	cp COLL_LONG_GRASS
-	ld a, 100 - LONG_GRASS_BIAS
-	ld b, LONG_GRASS_BIAS
-	jr z, .got_prob_params
-	add b ; a = 100
-	ld b, 0
-.got_prob_params
-	call RandomRange
-	add b
-
+	call Random
 	ld b, -1
 	ld h, d
 	ld l, e
-; This next loop chooses which mon to load up.
+; The first slot whose cumulative chance (out of 256, minus 1) is >= the roll.
 .prob_bracket_loop
 	inc b
 	cp [hl]
 	inc hl
+	jr z, .got_slot
 	jr nc, .prob_bracket_loop
+.got_slot
 
 	; At this point, b contains wildmon index to encounter.
 	; Since each entry is 3 bytes, add b*3 to hl.
@@ -334,31 +299,7 @@ _ChooseWildEncounter:
 	sub l
 	ld h, a
 
-	; Get level
-	ld a, [hli]
-	ld b, a
-
-	; Mons encountered while surfing sometimes get a minor level boost.
-	push bc
-	call CheckOnWater
-	pop bc
-	jr nz, .ok
-	call Random
-	cp 35 percent
-	jr c, .ok
-	inc b
-	cp 65 percent
-	jr c, .ok
-	inc b
-	cp 85 percent
-	jr c, .ok
-	inc b
-	cp 95 percent
-	jr c, .ok
-	inc b
-; Store the level
-.ok
-	ld a, b
+	ld a, [hli] ; level
 	call AdjustLevelForBadges
 	ld [wCurPartyLevel], a
 	ld a, [hli]
@@ -559,20 +500,20 @@ LoadWildMonDataPointer:
 
 _GrassWildmonLookup:
 	ld hl, SwarmGrassWildMons
-	ld bc, GRASS_WILDDATA_LENGTH
+	ld bc, WILDDATA_LENGTH
 	call _SwarmWildmonCheck
 	ret c
 	call _GetGrassWildmonPointer
-	ld bc, GRASS_WILDDATA_LENGTH
+	ld bc, WILDDATA_LENGTH
 	jr _NormalWildmonOK
 
 _WaterWildmonLookup:
 	ld hl, SwarmWaterWildMons
-	ld bc, WATER_WILDDATA_LENGTH
+	ld bc, WILDDATA_LENGTH
 	call _SwarmWildmonCheck
 	ret c
 	call _GetWaterWildmonPointer
-	ld bc, WATER_WILDDATA_LENGTH
+	ld bc, WILDDATA_LENGTH
 	jr _NormalWildmonOK
 
 _GetGrassWildmonPointer:
@@ -891,18 +832,6 @@ CheckOnWater:
 	dec a ; cp WATER_TILE
 	ret
 
-GetTimeOfDayNotEve:
-	ld a, [wTimeOfDay]
-	cp EVE
-	ret nz
-	; Evening uses day encounters 60% of the time
-	; and night encounters 40%.
-	call Random
-	cp 60 percent
-	ld a, DAY
-	ret c
-	inc a ; NITE
-	ret
 
 SetBadgeBaseLevel:
 	ld hl, wBadges

@@ -205,27 +205,17 @@ OaksPkmnTalk4:
 	jr z, .done
 .next
 	dec hl
-	ld de, GRASS_WILDDATA_LENGTH
+	ld de, WILDDATA_LENGTH
 	add hl, de
 	jr .loop
 
 .done
 	inc hl ; skip map number
 	inc hl ; skip encounter rate
-	; Generate a number, either 0, 1, or 2, to choose a time of day.
-	; (Disallows EVE.)
-.loop2
-	call Random
-	and 3 ; no-optimize a & X == X
-	cp 3
-	jr z, .loop2
-
-	ld bc, 3 * NUM_GRASSMON
-	rst AddNTimes
 .loop3
 	; Choose one of the middle three Pokemon.
 	call Random
-	maskbits NUM_GRASSMON
+	maskbits NUM_WILDMONS
 	cp 2
 	jr c, .loop3
 	cp 5

@@ -82,8 +82,8 @@ ENDM
 
 MACRO? end_grass_wildmons
 	def x = @ - {CURRENT_GRASS_WILDMONS_LABEL}
-	assert GRASS_WILDDATA_LENGTH == x, \
-		"def_grass_wildmons {CURRENT_GRASS_WILDMONS_MAP}: expected {d:GRASS_WILDDATA_LENGTH} bytes, got {d:x}"
+	assert WILDDATA_LENGTH == x, \
+		"def_grass_wildmons {CURRENT_GRASS_WILDMONS_MAP}: expected {d:WILDDATA_LENGTH} bytes, got {d:x}"
 ENDM
 
 MACRO? def_water_wildmons
@@ -96,8 +96,8 @@ ENDM
 
 MACRO? end_water_wildmons
 	def x = @ - {CURRENT_WATER_WILDMONS_LABEL}
-	assert WATER_WILDDATA_LENGTH == x, \
-		"def_water_wildmons {CURRENT_WATER_WILDMONS_MAP}: expected {d:WATER_WILDDATA_LENGTH} bytes, got {d:x}"
+	assert WILDDATA_LENGTH == x, \
+		"def_water_wildmons {CURRENT_WATER_WILDMONS_MAP}: expected {d:WILDDATA_LENGTH} bytes, got {d:x}"
 ENDM
 
 MACRO? wildmon

@@ -448,4 +448,13 @@ CI, so runtime checks are manual.
    doesn't rejoin; Day Care cries aren't played, and a withdrawn Pikachu
    appears on the player's tile.
 6. **Wild data, trainers, items, marts** from Yellow.
+   M6a (`tools/yellow/import_wild.py`): Yellow's grass/water tables (55/8
+   maps) with its odds out of 256 (51,51,39,25,25,25,13,13,11,3); PC's
+   time-of-day slots, long-grass bias and Surf level boost are gone, and grass
+   and water share one 10-slot layout. Fishing: the Old Rod always hooks a
+   Lv5 Magikarp; the Good Rod (half the time) Goldeen/Poliwag Lv10 anywhere;
+   the Super Rod bites half the time on Yellow's 31 maps (40/30/20/10% slots)
+   and finds nothing elsewhere. PC's fished items and swarms are gone. Sweet
+   Honey works indoors (Yellow's indoor encounters). Rock Smash, headbutt and
+   the radio still read PC's emptied tables.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

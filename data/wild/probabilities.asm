@@ -1,17 +1,22 @@
-GrassMonProbTable:
-	table_width 1
-	db 30  ; 30% chance
-	db 60  ; 30% chance
-	db 80  ; 20% chance
-	db 90  ; 10% chance
-	db 95  ;  5% chance
-	db 98  ;  3% chance
-	db 100 ;  2% chance
-	assert_table_length NUM_GRASSMON
+; Yellow's slot chances (out of 256), for grass and water alike:
+; each entry is the cumulative chance minus 1, the highest roll for its slot.
+DEF wild_chance_total = 0
+MACRO wild_chance
+	DEF wild_chance_total += \1
+	db wild_chance_total - 1
+ENDM
 
-WaterMonProbTable:
+WildMonProbTable:
 	table_width 1
-	db 60  ; 60% chance
-	db 90  ; 30% chance
-	db 100 ; 10% chance
-	assert_table_length NUM_WATERMON
+	wild_chance 51 ; 19.9%
+	wild_chance 51 ; 19.9%
+	wild_chance 39 ; 15.2%
+	wild_chance 25 ;  9.8%
+	wild_chance 25 ;  9.8%
+	wild_chance 25 ;  9.8%
+	wild_chance 13 ;  5.1%
+	wild_chance 13 ;  5.1%
+	wild_chance 11 ;  4.3%
+	wild_chance  3 ;  1.2%
+	assert_table_length NUM_WILDMONS
+	ASSERT wild_chance_total == 256, "WildMonProbTable sums to {d:wild_chance_total}, not 256"

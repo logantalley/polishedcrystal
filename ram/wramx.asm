@@ -1534,7 +1534,7 @@ wContestMon:: party_struct wContestMon
 
 wDunsparceMapGroup:: db
 wDunsparceMapNumber:: db
-wFishingSwarmFlag:: db
+	ds 1 ; was wFishingSwarmFlag
 
 wRoamMon1:: roam_struct wRoamMon1
 wRoamMon2:: roam_struct wRoamMon2
@@ -1694,16 +1694,6 @@ wDexAreaHighlight:: db
 wDexAreaHighlightY:: db
 wDexAreaHighlightX:: db
 
-wDexAreaValidGroups::
-UNION
-wDexAreaValidFishGroups:: ds NUM_FISHGROUPS
-NEXTU
-wDexAreaValidTreeGroups:: ds NUM_TREEMON_SETS
-ENDU
-wDexAreaValidGroupsEnd::
-
-	assert HIGH(wDexAreaValidGroupsEnd) == HIGH(wDexAreaValidGroups)
-
 ; The last location type the player cycled to explicitly.
 ; The game will try to prefer this when changing region/mon/form. Updates when:
 ; * the player presses A, cycling to a different location type
@@ -1717,7 +1707,7 @@ wDexAreaLastMode:: db
 
 	; Used to align wDexAreaMons. Feel free to add more data here, just don't
 	; let wDexAreaMons be misaligned (an assert will tell you if you do).
-	ds 3
+	ds 19
 
 ALIGN 8
 wDexAreaMons::
@@ -1741,7 +1731,17 @@ wDexAreaModeCopy:: db ; written to from hPokedexAreaMode on screen reload
 
 	; Used to align wDexAreaMons2. Feel free to add more data here, just don't
 	; let wDexAreaMons2 be misaligned (an assert will tell you if you do).
-	ds 43
+wDexAreaValidGroups::
+UNION
+wDexAreaValidFishGroups:: ds NUM_FISHGROUPS
+NEXTU
+wDexAreaValidTreeGroups:: ds NUM_TREEMON_SETS
+ENDU
+wDexAreaValidGroupsEnd::
+
+	assert HIGH(wDexAreaValidGroupsEnd) == HIGH(wDexAreaValidGroups)
+
+	ds 43 - (wDexAreaValidGroupsEnd - wDexAreaValidGroups)
 
 ALIGN 8
 wDexAreaMons2:: ds (wDexAreaMonsEnd - wDexAreaMons)

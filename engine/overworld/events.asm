@@ -1299,8 +1299,8 @@ CanUseSweetHoney::
 	and $f0
 	cp HI_NYBBLE_CURRENT
 	jr z, .no
-	ld a, [wEnvironment]
-	cp FIRST_DIGGABLE_ENV
+	ld a, [wEnvironment] ; Yellow: anywhere indoors; its forests are routes
+	cp FIRST_INDOOR_ENV
 	jr nc, .skip_grass_check
 	farcall CheckGrassCollision
 	jr nc, .no

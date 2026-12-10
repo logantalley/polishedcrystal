@@ -354,14 +354,10 @@ DEF NUM_EVOLVE_METHODS EQU const_value
 
 ; wild data
 
-DEF NUM_GRASSMON EQU 7 ; data/wild/*_grass.asm table size
-DEF NUM_WATERMON EQU 3 ; data/wild/*_water.asm table size
+DEF NUM_WILDMONS EQU 10 ; data/wild/*_grass.asm and *_water.asm table size (Yellow's)
 
-DEF GRASS_WILDDATA_LENGTH EQU 2 + 1 + NUM_GRASSMON * 3 * 3
-DEF WATER_WILDDATA_LENGTH EQU 2 + 1 + NUM_WATERMON * 3
+DEF WILDDATA_LENGTH EQU 2 + 1 + NUM_WILDMONS * 3 ; map, rate, (level, species, form) per slot
 DEF FISHGROUP_DATA_LENGTH EQU 2 + 2 * 3
-
-DEF LONG_GRASS_BIAS EQU 20 ; COLL_LONG_GRASS minimum roll for more rare encounters
 
 DEF NUM_ROAMMON_MAPS EQU 16 ; RoamMaps table size (see data/wild/roammon_maps.asm)
 

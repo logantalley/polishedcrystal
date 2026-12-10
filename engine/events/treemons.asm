@@ -204,15 +204,19 @@ GetTreeMonSet:
 INCLUDE "data/wild/treemon_maps.asm"
 
 GetFishingGroup:
-; Return carry and fishgroup in a
-; if the current map is in FishMonMaps.
+; Return carry and fishgroup in a: the map's from FishMonMaps, or else
+; FISHGROUP_NONE, but nothing for the Super Rod (Yellow's "nothing here").
 	push de
 	push hl
 	push bc
 
 	ld hl, FishMonMaps
 	call GetTreeMonSet
-
+	jr c, .done
+	ld a, [wFishingRodUsed]
+	cp 2 ; Super Rod (rods are 0-2)
+	ld a, FISHGROUP_NONE
+.done
 	jmp PopBCDEHL
 
 INCLUDE "data/wild/fishmon_maps.asm"

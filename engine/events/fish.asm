@@ -20,36 +20,21 @@ endr
 	ret
 
 .Fish:
-; Fish for monsters with rod b from encounter data in FishGroup at hl.
-; Return monster bc at level d; or item bc if d = 0; or nothing if bc = 0 and d = 0.
-
+; Fish with rod b (Yellow's: the Old Rod always bites, the Good and Super Rods
+; by the group's chances) from FishGroup at hl.
+; Return monster bc at level d, or nothing if bc = 0 and d = 0.
 	ld e, b
 	ld d, 0
+	ld a, b
+	and a
+	jr z, .bite
+	push hl
+	add hl, de
+	dec hl
 	call Random
 	cp [hl]
-	jr c, .bite
-	inc hl
-	cp [hl]
+	pop hl
 	jr nc, .no_bite
-
-	; Get item by rod
-	; 0: Old
-	; 1: Good
-	; 2: Super (10% of the time)
-	ld a, b
-	cp 2
-	jr c, .not_super
-	ld a, 10
-	call RandomRange
-	and a
-	jr nz, .no_bite
-
-.not_super
-	ld hl, FishItems
-	add hl, de
-	ld c, [hl]
-	ld b, d ; ld b, 0
-	ret
 
 .bite
 	; Get encounter data by rod:
@@ -212,37 +197,8 @@ GetFishLocations:
 
 GetFishGroupIndex:
 ; Return the index of fishgroup d in de.
-
-	push hl
-	ld hl, wDailyFlags
-	bit 2, [hl] ; ENGINE_FISH_SWARM
-	pop hl
-	jr z, .done
-
-	ld a, d
-	cp FISHGROUP_QWILFISH
-	jr z, .qwilfish
-	cp FISHGROUP_REMORAID
-	jr z, .remoraid
-
-.done
 	ld e, d
 	ld d, 0
 	ret
 
-.qwilfish
-	ld a, [wFishingSwarmFlag]
-	cp FISHSWARM_QWILFISH
-	jr nz, .done
-	ld d, FISHGROUP_QWILFISH_SWARM
-	jr .done
-
-.remoraid
-	ld a, [wFishingSwarmFlag]
-	cp FISHSWARM_REMORAID
-	jr nz, .done
-	ld d, FISHGROUP_REMORAID_SWARM
-	jr .done
-
 INCLUDE "data/wild/fish.asm"
-INCLUDE "data/items/fish_items.asm"
