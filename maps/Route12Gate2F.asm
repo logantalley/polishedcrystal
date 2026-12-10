@@ -37,18 +37,14 @@ INCLUDE "data/maps/yellow_warps/Route12Gate2F.asm"
 	gift_item EVENT_GOT_TM39, tmhm, TM_SWIFT, .BrunetteGirlOfferText, .BrunetteGirlAfterText, 0
 
 .LeftBinocularsScript:
-	jumptext .LeftBinocularsText
-
-.LeftBinocularsText:
+	jumpthistext
 	text "Looked into the"
 	line "binoculars."
 	para "A man fishing!"
 	done
 
 .RightBinocularsScript:
-	jumptext .RightBinocularsText
-
-.RightBinocularsText:
+	jumpthistext
 	text "Looked into the"
 	line "binoculars."
 	para "It's POKéMON TOWER!"

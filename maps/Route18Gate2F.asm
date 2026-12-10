@@ -16,9 +16,7 @@ INCLUDE "data/maps/yellow_warps/Route18Gate2F.asm"
 	object_event 4, 2, SPRITE_BAKER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, trade, NPC_TRADE_SPIKE, -1 ; TEXT_ROUTE18GATE2F_COOK
 
 .LeftBinocularsScript:
-	jumptext .LeftBinocularsText
-
-.LeftBinocularsText:
+	jumpthistext
 	text "Looked into the"
 	line "binoculars."
 	para "PALLET TOWN is in"
@@ -26,9 +24,7 @@ INCLUDE "data/maps/yellow_warps/Route18Gate2F.asm"
 	done
 
 .RightBinocularsScript:
-	jumptext .RightBinocularsText
-
-.RightBinocularsText:
+	jumpthistext
 	text "Looked into the"
 	line "binoculars."
 	para "There are people"

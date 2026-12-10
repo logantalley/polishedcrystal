@@ -21,9 +21,7 @@ INCLUDE "data/maps/yellow_warps/Route16Gate2F.asm"
 	done
 
 .LeftBinocularsScript:
-	jumptext .LeftBinocularsText
-
-.LeftBinocularsText:
+	jumpthistext
 	text "Looked into the"
 	line "binoculars."
 	para "It's CELADON DEPT."
@@ -31,9 +29,7 @@ INCLUDE "data/maps/yellow_warps/Route16Gate2F.asm"
 	done
 
 .RightBinocularsScript:
-	jumptext .RightBinocularsText
-
-.RightBinocularsText:
+	jumpthistext
 	text "Looked into the"
 	line "binoculars."
 	para "There's a long"

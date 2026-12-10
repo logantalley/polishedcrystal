@@ -70,11 +70,17 @@ INCLUDE "data/maps/yellow_warps/MtMoonPokecenter.asm"
 	checkmoney YOUR_MONEY, 500
 	ifequalfwd HAVE_LESS, .NoMoney
 	givepoke MAGIKARP, 5
-	iffalse_endtext
+	iffalsefwd .BoxFull
 	takemoney YOUR_MONEY, 500
 	special PlaceMoneyTopRight
 	setevent EVENT_BOUGHT_MAGIKARP
 	endtext
+
+.BoxFull:
+	jumpthisopenedtext
+
+	text_far _YellowBoxFullText
+	text_end
 
 .NoMoney:
 	jumpthisopenedtext

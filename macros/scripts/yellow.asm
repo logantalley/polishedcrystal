@@ -751,7 +751,26 @@ MACRO dex_sign
 	writetext \2
 	waitbutton
 	closetext
-	setval16 \1
+	setmonval \1
 	special SpecialShowDexEntry
 	end
+ENDM
+
+; An NPC offering species \2 at level \3 once (event \1): ask \4, then thanks \5,
+; refused \6, or \7 once given.
+MACRO offer_mon
+	faceplayer
+	checkevent \1
+	iftrue_jumptext \7
+	opentext
+	writetext \4
+	yesorno
+	iffalse_jumpopenedtext \6
+	givepoke \2, \3
+	iffalsefwd .full\@
+	setevent \1
+	jumpopenedtext \5
+.full\@
+	text_far _YellowBoxFullText
+	text_end
 ENDM

@@ -334,9 +334,9 @@ CI, so runtime checks are manual.
    Traded mons are OT "Trainer", Poké Ball, no item; levels follow the given mon.
    M4as Gate binoculars: import_text's 'up' kind (GateUpstairsScript_
    PrintIfFacingUp) becomes a BGEVENT_UP sign; Route 11's Snorlax view by hand.
-   M4at Fuchsia dex signs: import_text's 'dex' kind becomes dex_sign, which
-   marks the species seen and shows its entry (SpecialShowDexEntry, split from
-   the Game Corner prize special). The fossil sign is by hand.
+   M4at Fuchsia dex signs (dex_sign): mark the species seen and show its entry
+   (SpecialShowDexEntry, split from the Game Corner prize special). PC's entry
+   view shows full data even for unowned species, unlike Yellow's.
    M4au Magikarp salesman (¥500, once) and the Name Rater, which uses PC's
    SpecialNameRater and its texts.
    M4av Museum 1F: the ¥50 ticket (coord stop and the scientist, who tells the
@@ -345,6 +345,9 @@ CI, so runtime checks are manual.
    M4aw Cinnabar Lab fossils: PC's AskResurrectFossilScript (instant, no
    "go for a walk") at Yellow's level 30, with Yellow's intro and no-fossil
    lines; its other prompts keep PC's wording.
+   M4ax Route 24: the Nugget Bridge Rocket (coord stop at the bridge's end,
+   Nugget, then GRUNTM 6; a full bag walks the player back) and Damian's
+   Charmander (offer_mon, reusable for Yellow's other gift starters).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

@@ -502,15 +502,10 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors):
     objs += [f'cuttree_event {x}, {y}, -1' for x, y in m.trees]
     def bg(s):
         kind = txt.get(s, ('',))[0]
-        if kind == 'dex':
-            name = '.' + T.camel(s.removeprefix(pre))
-            mon = import_trainers.SPECIES.get(txt[s][2], txt[s][2])
-            used[name + 'Script'], used[name + 'Text'] = [f'dex_sign {mon}, {name}Text'], txt[s][1]
-            return f'BGEVENT_READ, {name}Script'
         if kind == 'up':
-            name = '.' + T.camel(s.removeprefix(pre))
-            used[name + 'Script'], used[name + 'Text'] = [f'jumptext {name}Text'], txt[s][1]
-            return f'BGEVENT_UP, {name}Script'
+            name = '.' + T.camel(s.removeprefix(pre)) + 'Script'
+            used[name] = ['jumpthistext', *txt[s][1]]
+            return f'BGEVENT_UP, {name}'
         return (f'BGEVENT_JUMPSTD, {txt[s][1]}' if kind == 'std' else
                 f'BGEVENT_READ, {lab(s)}' if kind == 'read' else f'BGEVENT_JUMPTEXT, {lab(s)}')
     bgs = [f'bg_event {x:2}, {y:2}, {bg(s)} ; {s}' for x, y, s in m.bgs]
