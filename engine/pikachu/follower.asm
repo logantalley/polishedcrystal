@@ -287,7 +287,8 @@ FollowingPikachuScript:
 	line "trembling!"
 	done
 
-; hScriptVar = the starter Pikachu's happiness, or 0 if it isn't in the party.
+; hScriptVar = the starter Pikachu's happiness (at least 1), or 0 if it
+; isn't in the party.
 GetPikachuHappiness::
 	call FindStarterPikachu
 	ld a, 0
@@ -295,6 +296,9 @@ GetPikachuHappiness::
 	ld de, MON_HAPPINESS
 	add hl, de
 	ld a, [hl]
+	and a
+	jr nz, .done
+	inc a
 .done
 	ldh [hScriptVar], a
 	ret

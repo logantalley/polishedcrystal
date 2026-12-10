@@ -423,8 +423,9 @@ CI, so runtime checks are manual.
    Tower, with its cry (none asleep); text stands in for Yellow's animated
    pics (M7). Yellow's mood and its event modifiers aren't ported.
    getpikahappy (0 without the starter): Melanie gives Bulbasaur at 147+, the
-   Museum 2F hiker and the Celadon Mansion granny (cry at 251+) react as in
-   Yellow. Summer Beach House shows Yellow's no-surfing-Pikachu texts (the
+   Museum 2F hiker and the Celadon Mansion granny (cry at 251+) react by
+   happiness. Unlike Yellow's global happiness, the starter must be in the
+   party and alive (Melanie waits; the granny skips the cry). Summer Beach House shows Yellow's no-surfing-Pikachu texts (the
    surfing minigame isn't ported).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

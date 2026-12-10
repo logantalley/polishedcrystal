@@ -839,7 +839,7 @@ MACRO seafoam_exit
 	end
 ENDM
 
-; hScriptVar = the starter Pikachu's happiness (0 if it isn't in the party).
+; hScriptVar = the starter Pikachu's happiness (1+; 0 if it isn't in the party, alive).
 MACRO getpikahappy
 	callasm GetPikachuHappiness
 ENDM

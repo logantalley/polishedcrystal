@@ -35,8 +35,11 @@ INCLUDE "data/maps/yellow_warps/CeruleanMelaniesHouse.asm"
 	givepoke BULBASAUR, 10
 	iffalsefwd .Full
 	setevent EVENT_GOT_BULBASAUR_IN_CERULEAN
+	writetext .MelanieThanksText
+	waitbutton
+	closetext
 	disappear CERULEANMELANIESHOUSE_BULBASAUR
-	jumpopenedtext .MelanieThanksText
+	end
 
 .Full:
 	jumpthisopenedtext
