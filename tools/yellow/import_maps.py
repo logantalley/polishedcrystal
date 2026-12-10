@@ -20,6 +20,7 @@ from pathlib import Path
 import import_tilesets as T
 import import_doors
 import import_switches
+import import_elevators
 import import_events
 import import_gyms
 import import_hidden
@@ -436,6 +437,9 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors):
 
     def lab(tid):
         kind, body = txt.get(tid, ('todo', None))[:2]
+        if kind == 'read':  # {label: body}, the script first
+            used.update(body)
+            return next(iter(body))
         name = '.Todo' if kind != 'text' else '.' + T.camel(tid.removeprefix(pre)) + 'Text'
         used[name] = body if kind == 'text' else None
         return name
@@ -466,8 +470,10 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors):
 
     objs = [obj(o, f) for o, f in zip(m.objs, flags, strict=True)]
     objs += [f'cuttree_event {x}, {y}, -1' for x, y in m.trees]
-    bg = lambda s: (f'BGEVENT_JUMPSTD, {txt[s][1]}' if txt.get(s, ('',))[0] == 'std'
-                    else f'BGEVENT_JUMPTEXT, {lab(s)}')
+    def bg(s):
+        kind = txt.get(s, ('',))[0]
+        return (f'BGEVENT_JUMPSTD, {txt[s][1]}' if kind == 'std' else
+                f'BGEVENT_READ, {lab(s)}' if kind == 'read' else f'BGEVENT_JUMPTEXT, {lab(s)}')
     bgs = [f'bg_event {x:2}, {y:2}, {bg(s)} ; {s}' for x, y, s in m.bgs]
     more, skipped = import_hidden.bg_events(m.const, hidden, gym, used, text)
     skipped = [f for f in skipped if not (calls and import_switches.SWITCH.fullmatch(f))]
@@ -499,6 +505,10 @@ def main():
     for m in maps:
         cut_trees(m, tsdata[m.ts][0], swaps)
     resolve_last_map(maps)
+    for m in maps:  # elevator exits go wherever the floor menu set
+        m.elevator = import_elevators.load(Y, m.name)
+        if m.elevator:
+            m.warps = [(x, yy, m.const, -1) for x, yy, *_ in m.warps]
     var = variants(maps, y, tsdata)
     T.run(y, pc, var)
     T.save_variants(pc, var, {ts: len(b) for ts, (b, _) in tsdata.items()})
@@ -511,6 +521,9 @@ def write(Y, pc, maps, force, tsdata):
     txt = import_text.texts(Y, chars)
     wrap, cries = import_text.wrapped(Y, chars), import_text.cries(Y)
     text = import_text.far_text(Y, chars)
+    for m in maps:
+        if m.elevator:
+            txt.update(import_elevators.text(m.elevator, text))
     import_trainers.write(Y, pc, HEADER.replace('import_maps', 'import_trainers'))
     hide = {k: e for k, (e, _) in import_events.toggles(Y).items()}
     hidden = import_hidden.load(Y)

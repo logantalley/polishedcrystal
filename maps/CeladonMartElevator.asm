@@ -9,10 +9,9 @@ INCLUDE "data/maps/yellow_warps/CeladonMartElevator.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event  3,  0, BGEVENT_JUMPTEXT, .Todo ; TEXT_CELADONMARTELEVATOR
+	bg_event  3,  0, BGEVENT_READ, .ElevatorScript ; TEXT_CELADONMARTELEVATOR
 
 	def_object_events
 
-.Todo:
-	text "TODO"
-	done
+.ElevatorScript:
+	yellow_elevator FLOOR_1F, 5, CELADON_MART_1F, FLOOR_2F, 2, CELADON_MART_2F, FLOOR_3F, 2, CELADON_MART_3F, FLOOR_4F, 2, CELADON_MART_4F, FLOOR_5F, 2, CELADON_MART_5F

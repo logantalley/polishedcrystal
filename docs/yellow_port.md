@@ -293,6 +293,10 @@ CI, so runtime checks are manual.
    greets the player before PC's halloffame sequence. Oak's "your PIKACHU"
    is fixed text (Yellow's starter is always Pikachu). Both rooms reset with
    the rest of the League in the lobby.
+   M4ah Elevators (tools/yellow/import_elevators.py, macro yellow_elevator):
+   Yellow's floor lists and warp maps become PC's elevator menu; the elevator
+   exits are -1 warps, so they lead where the menu set. The Rocket Hideout
+   elevator needs the Lift Key, as in Yellow.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

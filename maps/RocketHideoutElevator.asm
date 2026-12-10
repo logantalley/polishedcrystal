@@ -9,10 +9,16 @@ INCLUDE "data/maps/yellow_warps/RocketHideoutElevator.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  1, BGEVENT_JUMPTEXT, .Todo ; TEXT_ROCKETHIDEOUTELEVATOR
+	bg_event  1,  1, BGEVENT_READ, .ElevatorScript ; TEXT_ROCKETHIDEOUTELEVATOR
 
 	def_object_events
 
-.Todo:
-	text "TODO"
+.ElevatorScript:
+	checkkeyitem LIFT_KEY
+	iffalse_jumptext .NeedKeyText
+	yellow_elevator FLOOR_B1F, 4, ROCKET_HIDEOUT_B1F, FLOOR_B2F, 4, ROCKET_HIDEOUT_B2F, FLOOR_B4F, 2, ROCKET_HIDEOUT_B4F
+
+.NeedKeyText:
+	text "It appears to"
+	line "need a key."
 	done

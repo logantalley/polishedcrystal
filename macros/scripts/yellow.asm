@@ -434,3 +434,23 @@ MACRO elite4_walk_in
 	endr
 	step_end
 ENDM
+
+; Elevator floor menu: \1 floor, \2 warp, \3 map for each floor.
+MACRO yellow_elevator
+	opentext
+	elevator .floors\@
+	closetext
+	iffalse DoNothingScript
+	pause 5
+	playsound SFX_ELEVATOR
+	earthquake 60
+	waitsfx
+	end
+.floors\@
+	db _NARG / 3
+	rept _NARG / 3
+		elevfloor \1, \2, \3
+		shift 3
+	endr
+	db -1
+ENDM
