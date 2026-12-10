@@ -12,9 +12,26 @@ INCLUDE "data/maps/yellow_warps/PewterMart.asm"
 
 	def_object_events
 	object_event 0, 5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_PEWTERMART_CLERK
-	object_event 3, 3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_PEWTERMART_YOUNGSTER
-	object_event 5, 5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_PEWTERMART_SUPER_NERD
+	object_event 3, 3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .YoungsterText, -1 ; TEXT_PEWTERMART_YOUNGSTER
+	object_event 5, 5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .SuperNerdText, -1 ; TEXT_PEWTERMART_SUPER_NERD
 
 .Todo:
 	text "TODO"
+	done
+
+.YoungsterText:
+	text "A shady old man"
+	line "got me to buy"
+	cont "this really weird"
+	cont "fish POKéMON!"
+	para "It's totally weak"
+	line "and it cost ¥500!"
+	done
+
+.SuperNerdText:
+	text "Good things can"
+	line "happen if you"
+	cont "raise POKéMON"
+	cont "diligently, even"
+	cont "the weak ones!"
 	done

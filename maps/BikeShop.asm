@@ -18,11 +18,20 @@ INCLUDE "data/maps/yellow_warps/BikeShop.asm"
 
 	def_object_events
 	object_event 6, 2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_BIKESHOP_CLERK
-	object_event 5, 6, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_BIKESHOP_MIDDLE_AGED_WOMAN
+	object_event 5, 6, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .MiddleAgedWomanText, -1 ; TEXT_BIKESHOP_MIDDLE_AGED_WOMAN
 	object_event 1, 3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .YoungsterScript, -1 ; TEXT_BIKESHOP_YOUNGSTER
 
 .Todo:
 	text "TODO"
+	done
+
+.MiddleAgedWomanText:
+	text "A plain city BIKE"
+	line "is good enough"
+	cont "for me!"
+	para "You can't put a"
+	line "shopping basket"
+	cont "on an MTB!"
 	done
 
 .YoungsterBeforeText:

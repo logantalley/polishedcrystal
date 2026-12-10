@@ -358,6 +358,9 @@ CI, so runtime checks are manual.
    gardener and its two guides. The guides lead with `follow` after a step or
    two onto the tile behind their first move; the gym guy steps left first,
    since the tile behind his first step down is a ledge.
+   Importer: texts that print their own local .Text (Route 16 gate kids, Bike
+   Shop, Pewter Mart, S.S. Anne). Silph Co 9F nurse heals until Giovanni falls;
+   the Cerulean burglary victim checks for the Dig TM.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

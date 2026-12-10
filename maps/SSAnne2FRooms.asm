@@ -17,8 +17,8 @@ INCLUDE "data/maps/yellow_warps/SSAnne2FRooms.asm"
 	object_event 2, 11, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .CooltrainerFTrainer, -1 ; TEXT_SSANNE2FROOMS_COOLTRAINER_F, OPP_LASS, 12
 	object_event 1, 2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_GENTLEMAN3
 	itemball_event 12, 1, MAX_ETHER, 1, EVENT_HIDE_SS_ANNE_2F_ROOMS_ITEM_1 ; TEXT_SSANNE2FROOMS_MAX_ETHER
-	object_event 21, 2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_GENTLEMAN4
-	object_event 22, 1, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SSANNE2FROOMS_GRAMPS
+	object_event 21, 2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Gentleman4Text, -1 ; TEXT_SSANNE2FROOMS_GENTLEMAN4
+	object_event 22, 1, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GrampsText, -1 ; TEXT_SSANNE2FROOMS_GRAMPS
 	itemball_event 0, 12, RARE_CANDY, 1, EVENT_HIDE_SS_ANNE_2F_ROOMS_ITEM_2 ; TEXT_SSANNE2FROOMS_RARE_CANDY
 	object_event 12, 12, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Gentleman5Text, -1 ; TEXT_SSANNE2FROOMS_GENTLEMAN5
 	object_event 11, 14, SPRITE_CHILD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .LittleBoyText, -1 ; TEXT_SSANNE2FROOMS_LITTLE_BOY
@@ -96,6 +96,18 @@ INCLUDE "data/maps/yellow_warps/SSAnne2FRooms.asm"
 
 .Todo:
 	text "TODO"
+	done
+
+.Gentleman4Text:
+	text "Ah yes, I have"
+	line "seen some POKéMON"
+	cont "ferry people"
+	cont "across the water!"
+	done
+
+.GrampsText:
+	text "POKéMON can CUT"
+	line "down small bushes."
 	done
 
 .Gentleman5Text:

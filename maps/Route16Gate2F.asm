@@ -13,11 +13,18 @@ INCLUDE "data/maps/yellow_warps/Route16Gate2F.asm"
 	bg_event  6,  2, BGEVENT_UP, .RightBinocularsScript ; TEXT_ROUTE16GATE2F_RIGHT_BINOCULARS
 
 	def_object_events
-	object_event 4, 2, SPRITE_CHILD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE16GATE2F_LITTLE_BOY
-	object_event 2, 5, SPRITE_TWIN, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE16GATE2F_LITTLE_GIRL
+	object_event 4, 2, SPRITE_CHILD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .LittleBoyText, -1 ; TEXT_ROUTE16GATE2F_LITTLE_BOY
+	object_event 2, 5, SPRITE_TWIN, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .LittleGirlText, -1 ; TEXT_ROUTE16GATE2F_LITTLE_GIRL
 
-.Todo:
-	text "TODO"
+.LittleBoyText:
+	text "I'm going for a"
+	line "ride with my girl"
+	cont "friend!"
+	done
+
+.LittleGirlText:
+	text "We're going"
+	line "riding together!"
 	done
 
 .LeftBinocularsScript:

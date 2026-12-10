@@ -168,6 +168,8 @@ def far_label(impl, scripts):
     """The text_far label impl prints, through at most one trivial farcall; a trailing
     Pokémon cry is left to the caller (cry_split)."""
     impl = cry_split(impl)[0]
+    if impl[:5] == ['text_asm', 'ld hl, .Text', 'call PrintText', 'jp TextScriptEnd', '.Text:']:
+        impl = impl[5:]  # prints its own local text
     if (far := callee(impl, scripts)) is not impl:
         impl = far
         if impl[:4] != ['ld hl, .text', 'call PrintText', 'ret', '.text']:
