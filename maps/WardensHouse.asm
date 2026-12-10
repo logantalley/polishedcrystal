@@ -39,6 +39,7 @@ INCLUDE "data/maps/yellow_warps/WardensHouse.asm"
 	writetext .GaveTheGoldTeethText
 	playsound SFX_ITEM
 	waitsfx
+	promptbutton
 	writetext .PoppedInHisTeethText
 	promptbutton
 	setevent EVENT_GAVE_GOLD_TEETH

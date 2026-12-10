@@ -132,7 +132,7 @@ INCLUDE "data/maps/yellow_warps/CinnabarGym.asm"
 .Nerd1Script:
 	cinnabar_nerd EVENT_BEAT_CINNABAR_GYM_TRAINER_0, 0, .Nerd1
 .Nerd1Battle:
-	cinnabar_nerd_battle SUPER_NERD, 9, EVENT_BEAT_CINNABAR_GYM_TRAINER_0, EVENT_CINNABAR_GYM_GATE0_UNLOCKED, .Nerd1
+	cinnabar_nerd_battle SUPER_NERD, 9, EVENT_BEAT_CINNABAR_GYM_TRAINER_0, 0, .Nerd1
 
 .Nerd2Script:
 	cinnabar_nerd EVENT_BEAT_CINNABAR_GYM_TRAINER_1, EVENT_CINNABAR_GYM_GATE1_UNLOCKED, .Nerd2

@@ -296,6 +296,7 @@ ENDM
 
 ; Quiz \1 (intro \2, answer \3 YES/NO) opens gate \1; a wrong answer sends
 ; trainer \4 along \5 to battle at \7, the player turning \6.
+; Needs the map's .Gates, .Quiz\1Text, .QuizCorrectText and .QuizIncorrectText.
 MACRO cinnabar_quiz
 	opentext
 	writetext \2
@@ -309,15 +310,19 @@ MACRO cinnabar_quiz
 	endc
 	playsound SFX_ITEM
 	writetext .QuizCorrectText
+	waitsfx
 	waitbutton
-	closetext
 	checkevent EVENT_CINNABAR_GYM_GATE\1_UNLOCKED
 	iftruefwd .done\@
 	setevent EVENT_CINNABAR_GYM_GATE\1_UNLOCKED
 	playsound SFX_ENTER_DOOR
+	waitsfx
+	closetext
 	scall .Gates
 	refreshmap
+	end
 .done\@
+	closetext
 	end
 .wrong\@
 	playsound SFX_WRONG
@@ -345,7 +350,8 @@ MACRO cinnabar_nerd
 	endc
 ENDM
 
-; Battle \1 \2 (beaten event \3); winning opens gate \4.
+; Battle \1 \2 (beaten event \3, text prefix \5); winning opens gate \4 (0: none).
+; Like cinnabar_quiz, it needs the map's .Gates.
 MACRO cinnabar_nerd_battle
 	opentext
 	writetext \5SeenText
@@ -356,12 +362,16 @@ MACRO cinnabar_nerd_battle
 	startbattle
 	reloadmapafterbattle
 	setevent \3
-	checkevent \4
-	iftruefwd .done\@
-	setevent \4
-	playsound SFX_ENTER_DOOR
-	scall .Gates
-	refreshmap
+	if \4
+		checkevent \4
+		iftruefwd .done\@
+		setevent \4
+		pause 30
+		playsound SFX_ENTER_DOOR
+		waitsfx
+		scall .Gates
+		refreshmap
+	endc
 .done\@
 	end
 ENDM

@@ -258,11 +258,13 @@ CI, so runtime checks are manual.
    M4x: Lt. Surge's trash cans revive PC's sampler (engine/events/
    vermilion_gym_trash.asm): any of the 15 cans is 1st and one neighbor is 2nd
    (Yellow: an even can, then either of a neighbor pair); a wrong can after the
-   1st lock resets both. The (6,1) can is unreadable, as in Yellow. The 2nd lock opens the door at (4,4).
+   1st lock resets both. The (6,1) can is unreadable, as in Yellow. The 2nd
+   lock opens the door at (4,4).
    M4y: Blaine's quiz (macros cinnabar_gate/quiz/nerd/nerd_battle). Quiz g
    opens gate g; a wrong answer walks trainer g+1 over to battle, and beating
    him opens it too. As in Yellow, the trainers have no sight and only chat
-   until their gate is open.
+   until their gate is open. The macros use CinnabarGym's own labels (.Gates,
+   .Quiz*Text). Pikachu stepping aside for the walking trainer: M5.
    M4z: spinner tiles (tools/yellow/import_spinners.py): Yellow's arrow tables
    in Viridian Gym and Rocket Hideout B2F/B3F become coord events sliding the
    player; a slide ending on another spinner chains. M7: spin animation, Yellow's
