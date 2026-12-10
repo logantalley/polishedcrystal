@@ -263,3 +263,21 @@ MACRO event_range
 		\1 _EV
 	ENDR
 ENDM
+
+; loadtrainer \1, Yellow's party for his Eevee's evolution (wRivalStarter): \2 for Jolteon,
+; \2 + 1 Flareon, \2 + 2 Vaporeon. A lab win makes Flareon, then Jolteon after Route 22's
+; first win; a lab loss makes Vaporeon.
+MACRO load_rival
+	checkevent EVENT_LOST_TO_RIVAL_IN_OAKS_LAB
+	iftruefwd .vaporeon\@
+	checkevent EVENT_BEAT_ROUTE22_RIVAL_1ST_BATTLE
+	iftruefwd .jolteon\@
+	loadtrainer \1, \2 + 1
+	sjumpfwd .done\@
+.vaporeon\@
+	loadtrainer \1, \2 + 2
+	sjumpfwd .done\@
+.jolteon\@
+	loadtrainer \1, \2
+.done\@
+ENDM

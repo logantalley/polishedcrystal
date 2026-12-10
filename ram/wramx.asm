@@ -1217,6 +1217,7 @@ wPokemonTower6FSceneID:: db
 wPokemonTower7FSceneID:: db
 wMtMoonB2FSceneID:: db
 wSilphCo11FSceneID:: db
+wSilphCo7FSceneID:: db
 	ds 90 - (@ - wMapSceneVars)
 
 ; fight counts

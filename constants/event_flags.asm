@@ -15,6 +15,7 @@
 	const EVENT_INITIALIZED_EVENTS
 	const EVENT_BEAT_ELITE_FOUR ; set entering the Hall of Fame
 	const EVENT_LOST_TO_RIVAL_IN_OAKS_LAB ; Yellow keeps this in wRivalStarter
+	const EVENT_GOT_LAPRAS ; Yellow's BIT_GOT_LAPRAS
 
 ; Johto story events
 	const EVENT_GOT_A_POKEMON_FROM_ELM

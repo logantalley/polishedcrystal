@@ -227,9 +227,16 @@ CI, so runtime checks are manual.
    (1-3,3) along Yellow's three paths (`jessie_james` now also takes movement
    labels and a player facing; GRUNTM 45). Giovanni walks down to the door and
    battles (GIOVANNI 2); his coord events are SCENE_ALWAYS on a dead-end pair of
-   tiles. Facings follow the geometry (Yellow's swap the two cases). Winning
+   tiles. Winning
    runs Yellow's Team Rocket leaves list (`event_range` over consecutive hide
    flags in Saffron and Silph Co).
+   M4r event texts (generated): NPCs whose Yellow text_asm prints one text before
+   an event and another after (`import_text.event_text`) become
+   checkevent/iftrue_jumptextfaceplayer scripts.
+   M4s Silph Co 7F (hand-edited): the rival stops you at (3,2)/(3,3), battles
+   (`load_rival`: Yellow's wRivalStarter party, from the lab result and Route 22's
+   first battle), then leaves for the 3F warp; the Lapras worker gives LAPRAS 15
+   once (EVENT_GOT_LAPRAS for Yellow's BIT_GOT_LAPRAS).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

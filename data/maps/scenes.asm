@@ -32,4 +32,5 @@ MapScenes::
 	scene_var POKEMON_TOWER_7F,                  wPokemonTower7FSceneID
 	scene_var MT_MOON_B2F,                       wMtMoonB2FSceneID
 	scene_var SILPH_CO_11F,                      wSilphCo11FSceneID
+	scene_var SILPH_CO_7F,                       wSilphCo7FSceneID
 	db -1
