@@ -215,6 +215,8 @@ def texts(Y, chars):
                     and impl[1].startswith('callfar ') and impl[2:] == ['jp TextScriptEnd'] \
                     and (pc := convert(far.get(shared[0], []), chars)):
                 out[m[2]] = ('text', pc, shared[1])
+            elif impl[:1] == ['text_asm'] and (t := re.fullmatch(r'ld a, TRADE_FOR_(\w+)', impl[1] if impl[1:] else '')):
+                out[m[2]] = ('trade', t[1])  # PC's trade command, NPC_TRADE_<nickname>
             elif (g := item_gift(callee(impl, scripts))):
                 out[m[2]] = ('gift', g)
             elif (e := event_text(callee(impl, scripts), scripts)):

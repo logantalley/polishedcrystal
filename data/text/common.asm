@@ -1149,170 +1149,136 @@ _NPCTradeFanfareText::
 
 SECTION "_NPCTradeIntroText1", ROMX
 _NPCTradeIntroText1::
-	text "I collect #mon."
-	line "Do you have"
-	cont ""
+	text "I'm looking for"
+	line ""
 	text_ram wStringBuffer1
-	text "?"
+	text "! Wanna"
 
-	para "Want to trade it"
-	line "for my "
+	para "trade one for"
+	line ""
 	text_ram wStringBuffer2
 	text "?"
 	done
 
 SECTION "_NPCTradeCancelText1", ROMX
 _NPCTradeCancelText1::
-	text "You don't want to"
-	line "trade? Aww…"
+	text "Awww!"
+	line "Oh well..."
 	done
 
 SECTION "_NPCTradeWrongText1", ROMX
 _NPCTradeWrongText1::
-	text "Huh? That's not"
+	text "What? That's not"
 	line ""
 	text_ram wStringBuffer1
-	text "."
-	cont "What a letdown…"
+	text "!"
+
+	para "If you get one,"
+	line "come back here!"
 	done
 
 SECTION "_NPCTradeCompleteText1", ROMX
 _NPCTradeCompleteText1::
-	text "Yay! I got myself"
-	line ""
-	text_ram wStringBuffer1
-	text "!"
-	cont "Thanks!"
+	text "Hey thanks!"
 	done
 
 SECTION "_NPCTradeAfterText1", ROMX
 _NPCTradeAfterText1::
-	text "Hi, how's my old"
+	text "Isn't my old"
 	line ""
 	text_ram wStringBuffer2
-	text " doing?"
+	text " great?"
 	done
 
 SECTION "_NPCTradeIntroText2", ROMX
 _NPCTradeIntroText2::
-	text "Hi, I'm looking"
-	line "for this #mon."
+	text "Hello there! Do"
+	line "you want to trade"
 
-	para "If you have"
-	line ""
+	para "your "
 	text_ram wStringBuffer1
-	text ", would"
-
-	para "you trade it for"
-	line "my "
+	text_start
+	line "for "
 	text_ram wStringBuffer2
 	text "?"
 	done
 
 SECTION "_NPCTradeCancelText2", ROMX
 _NPCTradeCancelText2::
-	text "You don't have"
-	line "one either?"
-
-	para "Gee, that's really"
-	line "disappointing…"
+	text "Well, if you"
+	line "don't want to..."
 	done
 
 SECTION "_NPCTradeWrongText2", ROMX
 _NPCTradeWrongText2::
-	text "You don't have"
+	text "Hmmm? This isn't"
 	line ""
 	text_ram wStringBuffer1
-	text "? That's"
-	cont "too bad, then."
+	text "."
+
+	para "Think of me when"
+	line "you get one."
 	done
 
 SECTION "_NPCTradeCompleteText2", ROMX
 _NPCTradeCompleteText2::
-	text "Great! Thank you!"
-
-	para "I finally got"
-	line ""
-	text_ram wStringBuffer1
-	text "."
+	text "Thanks!"
 	done
 
 SECTION "_NPCTradeAfterText2", ROMX
 _NPCTradeAfterText2::
-	text "Hi! The "
-	text_ram wMonOrItemNameBuffer
-	line "you traded me is"
-	cont "doing great!"
+	text "Hello there! Your"
+	line "old "
+	text_ram wStringBuffer1
+	text " is"
+	cont "magnificent!"
 	done
 
 SECTION "_NPCTradeIntroText3", ROMX
 _NPCTradeIntroText3::
-	text_ram wMonOrItemNameBuffer
-	text "'s cute,"
-	line "but I don't have"
-
-	para "it. Do you have"
+	text "Hi! Do you have"
 	line ""
 	text_ram wStringBuffer1
 	text "?"
 
 	para "Want to trade it"
-	line "for my "
+	line "for "
 	text_ram wStringBuffer2
 	text "?"
 	done
 
 SECTION "_NPCTradeCancelText3", ROMX
 _NPCTradeCancelText3::
-	text "You don't want to"
-	line "trade? Oh, darn…"
+	text "That's too bad."
 	done
 
 SECTION "_NPCTradeWrongText3", ROMX
 _NPCTradeWrongText3::
-	text "That's not"
+	text "...This is no"
 	line ""
 	text_ram wStringBuffer1
 	text "."
 
-	para "Please trade with"
-	line "me if you get one."
+	para "If you get one,"
+	line "trade it with me!"
 	done
 
 SECTION "_NPCTradeCompleteText3", ROMX
 _NPCTradeCompleteText3::
-	text "Wow! Thank you!"
-	line "I always wanted"
-	cont ""
-	text_ram wMonOrItemNameBuffer
-	text "!"
+	text "Thanks, pal!"
 	done
 
 SECTION "_NPCTradeAfterText3", ROMX
 _NPCTradeAfterText3::
-	text "How is that"
+	text "How is my old"
 	line ""
 	text_ram wStringBuffer2
-	text " I"
-	cont "traded you doing?"
+	text "?"
 
-	para "Your "
-	text_ram wMonOrItemNameBuffer
-	text "'s"
-	line "so cute!"
-	done
-
-SECTION "_NPCTradeCompleteText4", ROMX
-_NPCTradeCompleteText4::
-	text "Uh? What happened?"
-	done
-
-SECTION "_NPCTradeAfterText4", ROMX
-_NPCTradeAfterText4::
-	text "Trading is so odd…"
-
-	para "I still have a lot"
-	line "to learn about it."
+	para "My "
+	text_ram wStringBuffer1
+	text " is"
+	line "doing great!"
 	done
 
 SECTION "_MomLeavingText1", ROMX
@@ -4571,7 +4537,7 @@ _OaksAideHiText::
 	para "If you caught "
 	text_ram wStringBuffer4
 	text_start
-	line "kinds of #MON,"
+	line "kinds of POKéMON,"
 	cont "I'm supposed to"
 	cont "give you an"
 	cont ""
@@ -4583,7 +4549,7 @@ _OaksAideHiText::
 	cont "least "
 	text_ram wStringBuffer4
 	text " kinds of"
-	cont "#MON?"
+	cont "POKéMON?"
 	done
 
 _OaksAideUhOhText::
@@ -4592,7 +4558,7 @@ _OaksAideUhOhText::
 	cont "caught only "
 	text_decimal wTempDexOwn, 2, 3
 	text_start
-	cont "kinds of #MON!"
+	cont "kinds of POKéMON!"
 
 	para "You need "
 	text_ram wStringBuffer4
@@ -4620,7 +4586,7 @@ _OaksAideHereYouGoText::
 	line "caught "
 	text_decimal wTempDexOwn, 2, 3
 	text " kinds "
-	cont "of #MON!"
+	cont "of POKéMON!"
 	cont "Congratulations!"
 
 	para "Here you go!"

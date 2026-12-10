@@ -20,8 +20,8 @@ INCLUDE "data/maps/yellow_warps/Route15Gate2F.asm"
 .AfterText:
 	text "EXP.SHARE gives"
 	line "EXP points to the"
-	cont "#MON holding it,"
-	cont "even if it"
+	cont "POKéMON holding"
+	cont "it, even if it"
 	cont "doesn't fight."
 	done
 

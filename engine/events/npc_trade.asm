@@ -388,31 +388,26 @@ TradeTexts:
 	dw TradeIntroText1
 	dw TradeIntroText2
 	dw TradeIntroText3
-	dw TradeIntroText4
 
 ; cancel
 	dw TradeCancelText1
 	dw TradeCancelText2
 	dw TradeCancelText3
-	dw TradeCancelText4
 
 ; wrong mon
 	dw TradeWrongText1
 	dw TradeWrongText2
 	dw TradeWrongText3
-	dw TradeWrongText4
 
 ; completed
 	dw TradeCompleteText1
 	dw TradeCompleteText2
 	dw TradeCompleteText3
-	dw TradeCompleteText4
 
 ; after
 	dw TradeAfterText1
 	dw TradeAfterText2
 	dw TradeAfterText3
-	dw TradeAfterText4
 
 ConnectLinkCableText:
 	; OK, connect the Game Link Cable.
@@ -432,56 +427,32 @@ TradedForText:
 	; text_pause
 	text_farend _NPCTradeFanfareText
 TradeIntroText1:
-	; I collect #MON. Do you have @ ? Want to trade it for my @ ?
 	text_farend _NPCTradeIntroText1
 TradeCancelText1:
-	; You don't want to trade? Aww…
 	text_farend _NPCTradeCancelText1
 TradeWrongText1:
-	; Huh? That's not @ .  What a letdown…
 	text_farend _NPCTradeWrongText1
 TradeCompleteText1:
-	; Yay! I got myself @ ! Thanks!
 	text_farend _NPCTradeCompleteText1
 TradeAfterText1:
-	; Hi, how's my old @  doing?
 	text_farend _NPCTradeAfterText1
 TradeIntroText2:
-TradeIntroText3:
-	; Hi, I'm looking for this #MON. If you have @ , would you trade it for my @ ?
 	text_farend _NPCTradeIntroText2
 TradeCancelText2:
-TradeCancelText3:
-	; You don't have one either? Gee, that's really disappointing…
 	text_farend _NPCTradeCancelText2
 TradeWrongText2:
-TradeWrongText3:
-	; You don't have @ ? That's too bad, then.
 	text_farend _NPCTradeWrongText2
 TradeCompleteText2:
-	; Great! Thank you! I finally got @ .
 	text_farend _NPCTradeCompleteText2
 TradeAfterText2:
-	; Hi! The @ you traded me is doing great!
 	text_farend _NPCTradeAfterText2
-TradeIntroText4:
-	; 's cute, but I don't have it. Do you have @ ? Want to trade it for my @ ?
+TradeIntroText3:
 	text_farend _NPCTradeIntroText3
-TradeCancelText4:
-	; You don't want to trade? Oh, darn…
+TradeCancelText3:
 	text_farend _NPCTradeCancelText3
-TradeWrongText4:
-	; That's not @ . Please trade with me if you get one.
+TradeWrongText3:
 	text_farend _NPCTradeWrongText3
-TradeCompleteText4:
-	; Wow! Thank you! I always wanted @ !
-	text_farend _NPCTradeCompleteText3
-TradeAfterText4:
-	; How is that @  I traded you doing? Your @ 's so cute!
-	text_farend _NPCTradeAfterText3
 TradeCompleteText3:
-	; Uh? What happened?
-	text_farend _NPCTradeCompleteText4
+	text_farend _NPCTradeCompleteText3
 TradeAfterText3:
-	; Trading is so odd… I still have a lot to learn about it.
-	text_farend _NPCTradeAfterText4
+	text_farend _NPCTradeAfterText3

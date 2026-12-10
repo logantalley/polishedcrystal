@@ -15,15 +15,13 @@ DEF NPCTRADE_STRUCT_LENGTH EQU _RS
 
 ; NPCTrades indexes (see data/events/npc_trades.asm)
 	const_def
-	const NPC_TRADE_MIKE    ; 0
-	const NPC_TRADE_KYLE    ; 1
-	const NPC_TRADE_TIM     ; 2
-	const NPC_TRADE_EMY     ; 3
-	const NPC_TRADE_CHRIS   ; 4
-	const NPC_TRADE_KIM     ; 5
-	const NPC_TRADE_JACQUES ; 6
-	const NPC_TRADE_HARI    ; 7
-	const NPC_TRADE_JEEVES  ; 8
+	const NPC_TRADE_GURIO
+	const NPC_TRADE_MILES
+	const NPC_TRADE_STICKY
+	const NPC_TRADE_SPIKE
+	const NPC_TRADE_BUFFY
+	const NPC_TRADE_CEZANNE
+	const NPC_TRADE_RICKY
 DEF NUM_NPC_TRADES EQU const_value
 
 ; trade gender limits
@@ -44,7 +42,6 @@ DEF NUM_NPC_TRADES EQU const_value
 
 ; trade dialog sets
 	const_def
-	const TRADE_DIALOGSET_COLLECTOR
+	const TRADE_DIALOGSET_CASUAL
+	const TRADE_DIALOGSET_EVOLUTION
 	const TRADE_DIALOGSET_HAPPY
-	const TRADE_DIALOGSET_NEWBIE
-	const TRADE_DIALOGSET_GIRL

@@ -483,6 +483,8 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors):
             tr = import_gyms.guide(gym, text, used)
         elif o[5] in SNORLAX:
             tr = snorlax(o[5], wrap, used)
+        elif txt.get(o[5], ('',))[0] == 'trade':
+            tr = 'OBJECTTYPE_COMMAND, trade', f'NPC_TRADE_{txt[o[5]][1]}'
         elif txt.get(o[5], ('',))[0] == 'gift':
             tr = item_gift(txt[o[5]][1], text, used, '.' + T.camel(o[5].removeprefix(pre)))
         elif txt.get(o[5], ('',))[0] == 'event':
