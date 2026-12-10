@@ -606,6 +606,7 @@ MACRO saffron_guard
 	farwritetext _SaffronGateGuardParchedText
 	playsound SFX_KEY_ITEM
 	waitsfx
+	promptbutton
 	farwritetext _SaffronGateGuardGoOnThroughText
 	waitendtext
 ENDM
@@ -650,6 +651,7 @@ MACRO badge_guard
 	writetext .that_is\@
 	playsound SFX_ITEM
 	waitsfx
+	promptbutton
 	setevent \2
 	writetext .go_ahead\@
 	waitendtext
@@ -664,7 +666,7 @@ MACRO badge_guard
 
 	para "You have to have"
 	line "it to get to"
-	cont "#MON LEAGUE!"
+	cont "POKéMON LEAGUE!"
 	done
 .that_is\@
 	text "Oh! That is the"

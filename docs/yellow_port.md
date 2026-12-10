@@ -301,7 +301,8 @@ CI, so runtime checks are manual.
    say only Yellow's last no-cable line; link trades and battles are not ported.
    M4aj Prize vendors (engine/events/yellow_prizes.asm, prize_* macros):
    Yellow's prizes, levels and texts in PC's prize-room flow (coins checked
-   first, menu loops); PC's TMs are reusable, so each TM prize is sold once. Dragon Rage's TM is Dragon Pulse (import_items' table).
+   first, menu loops); PC's TMs are reusable, so each TM prize is sold once.
+   Dragon Rage's TM is Dragon Pulse (import_items' table).
    M4ak Game Corner: the clerk (50 coins for ¥1000), the coin-gift NPCs
    (coin_gift), the Rocket guarding the poster, and the poster switch opening
    the hideout stairs (ALT_BLOCKS). Hidden coins (hidden_coins, generated flags;
@@ -312,7 +313,7 @@ CI, so runtime checks are manual.
    player back. New flag EVENT_GAVE_SAFFRON_GUARDS_DRINK (save version bumped).
    M4am Celadon roof: the vending machines are PC's (Yellow's drinks and
    prices, plus PC's bonus drink); the girl trades each drink for its TM once
-   (roof_drink). Tri Attack's TM is Volt Switch; Rock Slide duplicates Brock's.
+   (roof_drink). Tri Attack's TM is Volt Switch; no gym gives Rock Slide.
    M4an Route 23 badge guards (badge_guard): Yellow checks the guard's whole
    row; the port puts coord events on that row's passable cells.
    M4ao Victory Road boulder switches and holes: import_boulders reads Yellow's
