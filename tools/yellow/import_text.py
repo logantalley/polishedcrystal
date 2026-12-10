@@ -129,7 +129,7 @@ def item_gift(impl):
     return Gift(events.pop() if events else None, items[0][0].rstrip(','), far(offer), far(after), explain[0], far(refused))
 
 
-EVENT_TEXTS = [  # (event, jr cc, text shown on cc, other text, local texts)
+EVENT_TEXTS = [  # ev: event, cc: jr condition, yes/no: texts shown when cc holds/fails, rest: local texts
     re.compile(r'text_asm\nCheckEvent (?P<ev>EVENT_\w+)\njr (?P<cc>n?z), (?P<j>\.\w+)\nld hl, (?P<no>\.?\w+)\n'
                r'call PrintText\njr (?P<d>\.\w+)\n(?P=j):?\nld hl, (?P<yes>\.?\w+)\ncall PrintText\n(?P=d):?\n'
                r'jp TextScriptEnd\n?(?P<rest>.*)', re.S),
