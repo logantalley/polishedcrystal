@@ -14,16 +14,49 @@ INCLUDE "data/maps/yellow_warps/MrFujisHouse.asm"
 	bg_event  7,  1, BGEVENT_JUMPSTD, magazinebookshelf ; PrintMagazinesText
 
 	def_object_events
-	object_event 3, 5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MRFUJISHOUSE_SUPER_NERD
-	object_event 6, 3, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MRFUJISHOUSE_LITTLE_GIRL
+	object_event 3, 5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SuperNerdScript, -1 ; TEXT_MRFUJISHOUSE_SUPER_NERD
+	object_event 6, 3, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .LittleGirlScript, -1 ; TEXT_MRFUJISHOUSE_LITTLE_GIRL
 	pokemon_event 6, 4, PSYDUCK, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .PsyduckText, -1 ; TEXT_MRFUJISHOUSE_PSYDUCK
 	pokemon_event 1, 3, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .NidorinoText, -1 ; TEXT_MRFUJISHOUSE_NIDORINO
 	object_event 3, 1, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .MrFujiScript, EVENT_HIDE_MR_FUJIS_HOUSE_MR_FUJI ; TEXT_MRFUJISHOUSE_MR_FUJI
 	object_event 3, 3, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .PokedexText, -1 ; TEXT_MRFUJISHOUSE_POKEDEX
 
-.Todo:
-	text "TODO"
+.SuperNerdBeforeText:
+	text "That's odd, MR.FUJI"
+	line "isn't here."
+	cont "Where'd he go?"
 	done
+
+.SuperNerdAfterText:
+	text "MR.FUJI had been"
+	line "praying alone for"
+	cont "CUBONE's mother."
+	done
+
+.SuperNerdScript:
+	checkevent EVENT_RESCUED_MR_FUJI
+	iftrue_jumptextfaceplayer .SuperNerdAfterText
+	jumptextfaceplayer .SuperNerdBeforeText
+
+.LittleGirlBeforeText:
+	text "This is really"
+	line "MR.FUJI's house."
+	para "He's really kind!"
+	para "He looks after"
+	line "abandoned and"
+	cont "orphaned POKéMON!"
+	done
+
+.LittleGirlAfterText:
+	text "It's so warm!"
+	line "POKéMON are so"
+	cont "nice to hug!"
+	done
+
+.LittleGirlScript:
+	checkevent EVENT_RESCUED_MR_FUJI
+	iftrue_jumptextfaceplayer .LittleGirlAfterText
+	jumptextfaceplayer .LittleGirlBeforeText
 
 .PsyduckText:
 	text "PSYDUCK: Gwappa!"

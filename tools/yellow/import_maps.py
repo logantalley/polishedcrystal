@@ -361,6 +361,17 @@ def item_gift(g, text, used, name):
     return 'OBJECTTYPE_SCRIPT, 0', f'{name}Script'
 
 
+def event_text(e, text, used, name):
+    """(kind, label) of a Yellow NPC whose text changes with an event (an import_text.EventText), or None."""
+    before, after = text(e.before), text(e.after)
+    if not (before and after):
+        return None
+    used[f'{name}BeforeText'], used[f'{name}AfterText'] = before, after
+    used[f'{name}Script'] = [f'checkevent {e.event}', f'iftrue_jumptextfaceplayer {name}AfterText',
+                             f'jumptextfaceplayer {name}BeforeText']
+    return 'OBJECTTYPE_SCRIPT, 0', f'{name}Script'
+
+
 def gift(tid, text, used, name):
     """(kind, label) of a Yellow gift Pokémon ball."""
     g = GIFTS[tid]
@@ -406,7 +417,7 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors):
 
     def lab(tid):
         kind, body = txt.get(tid, ('todo', None))[:2]
-        name = '.Todo' if kind == 'todo' else '.' + T.camel(tid.removeprefix(pre)) + 'Text'
+        name = '.Todo' if kind != 'text' else '.' + T.camel(tid.removeprefix(pre)) + 'Text'
         used[name] = body
         return name
 
@@ -423,6 +434,8 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors):
             tr = snorlax(o[5], wrap, used)
         elif txt.get(o[5], ('',))[0] == 'gift':
             tr = item_gift(txt[o[5]][1], text, used, '.' + T.camel(o[5].removeprefix(pre)))
+        elif txt.get(o[5], ('',))[0] == 'event':
+            tr = event_text(txt[o[5]][1], text, used, '.' + T.camel(o[5].removeprefix(pre)))
         elif o[5] in GIFTS:
             tr = gift(o[5], text, used, '.' + T.camel(o[5].removeprefix(pre)))
         elif o[5] in trs and trs[o[5]][0] not in import_trainers.CLASSES:

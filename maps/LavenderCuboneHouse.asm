@@ -12,12 +12,32 @@ INCLUDE "data/maps/yellow_warps/LavenderCuboneHouse.asm"
 
 	def_object_events
 	pokemon_event 3, 5, CUBONE, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .CuboneText, -1 ; TEXT_LAVENDERCUBONEHOUSE_CUBONE
-	object_event 2, 4, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_LAVENDERCUBONEHOUSE_BRUNETTE_GIRL
+	object_event 2, 4, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .BrunetteGirlScript, -1 ; TEXT_LAVENDERCUBONEHOUSE_BRUNETTE_GIRL
 
 .CuboneText:
 	text "CUBONE: Kyarugoo!"
 	done
 
-.Todo:
-	text "TODO"
+.BrunetteGirlBeforeText:
+	text "I hate those"
+	line "horrible ROCKETs!"
+	para "That poor CUBONE's"
+	line "mother..."
+	para "It was killed"
+	line "trying to escape"
+	cont "from TEAM ROCKET!"
 	done
+
+.BrunetteGirlAfterText:
+	text "The GHOST of"
+	line "POKéMON TOWER is"
+	cont "gone!"
+	para "Someone must have"
+	line "soothed its"
+	cont "restless soul!"
+	done
+
+.BrunetteGirlScript:
+	checkevent EVENT_RESCUED_MR_FUJI
+	iftrue_jumptextfaceplayer .BrunetteGirlAfterText
+	jumptextfaceplayer .BrunetteGirlBeforeText

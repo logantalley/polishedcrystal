@@ -20,7 +20,7 @@ INCLUDE "data/maps/yellow_warps/VermilionCity.asm"
 
 	def_object_events
 	object_event 19, 7, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BeautyText, -1 ; TEXT_VERMILIONCITY_BEAUTY
-	object_event 14, 6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VERMILIONCITY_GAMBLER1
+	object_event 14, 6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .Gambler1Script, -1 ; TEXT_VERMILIONCITY_GAMBLER1
 	object_event 19, 30, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VERMILIONCITY_SAILOR1
 	object_event 30, 7, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Gambler2Text, -1 ; TEXT_VERMILIONCITY_GAMBLER2
 	pokemon_event 29, 9, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .Todo, -1 ; TEXT_VERMILIONCITY_MACHOP
@@ -35,6 +35,24 @@ INCLUDE "data/maps/yellow_warps/VermilionCity.asm"
 	line "multiplies in"
 	cont "toxic sludge!"
 	done
+
+.Gambler1BeforeText:
+	text "Did you see S.S."
+	line "ANNE moored in"
+	cont "the harbor?"
+	done
+
+.Gambler1AfterText:
+	text "So, S.S.ANNE has"
+	line "departed!"
+	para "She'll be back in"
+	line "about a year."
+	done
+
+.Gambler1Script:
+	checkevent EVENT_SS_ANNE_LEFT
+	iftrue_jumptextfaceplayer .Gambler1AfterText
+	jumptextfaceplayer .Gambler1BeforeText
 
 .Todo:
 	text "TODO"

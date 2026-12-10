@@ -2,7 +2,8 @@
 
 texts(Y, chars)[TEXT_ID] is ('text', body) for a plain `text_far` NPC/sign
 text that no script shows, ('nurse', None) for a Pokémon Center nurse,
-('std', script) for a sign PC has a standard script for, else
+('std', script) for a sign PC has a standard script for, ('gift', Gift) or
+('event', EventText) for those script shapes, else
 absent (scripted: M4 by hand). body is PC text macro lines ending in `done`;
 chars is the set of valid PC charmap tokens.
 """
@@ -128,6 +129,21 @@ def item_gift(impl):
     return Gift(events.pop() if events else None, items[0][0].rstrip(','), far(offer), far(after), explain[0], far(refused))
 
 
+EVENT_TEXT = re.compile(r'text_asm\nCheckEvent (EVENT_\w+)\njr (n?z), (\.\w+)\nld hl, (\.\w+)\ncall PrintText\n'
+                        r'jr (\.\w+)\n\3:?\nld hl, (\.\w+)\ncall PrintText\n\5:?\njp TextScriptEnd\n(.*)', re.S)
+EventText = namedtuple('EventText', 'event before after')
+
+
+def event_text(impl):
+    """Yellow's two-text NPC (one text before an event, one after) as an EventText of far labels, else None."""
+    m = EVENT_TEXT.fullmatch('\n'.join(impl))
+    locs = m and dict(re.findall(r'^(\.\w+):?\ntext_far (\S+)\ntext_end$', m[7], re.M))
+    if not locs or m[4] not in locs or m[6] not in locs:
+        return None
+    jumped, fell = locs[m[6]], locs[m[4]]
+    return EventText(m[1], *((fell, jumped) if m[2] == 'nz' else (jumped, fell)))
+
+
 def callee(impl, scripts):
     """The body impl just farcalls (Yellow's *_2.asm texts), else impl."""
     trivial = len(impl) == 3 and impl[0] == 'text_asm' and impl[1].split()[0] in ('farcall', 'callfar') and impl[2] == 'jp TextScriptEnd'
@@ -182,6 +198,8 @@ def texts(Y, chars):
                 out[m[2]] = ('nurse', None)
             elif (g := item_gift(callee(impl, scripts))):
                 out[m[2]] = ('gift', g)
+            elif (e := event_text(callee(impl, scripts))):
+                out[m[2]] = ('event', e)
             elif (pc := convert(far.get(far_label(impl, scripts), []), chars)):
                 out[m[2]] = ('text', pc, *filter(None, [cry_split(impl)[1]]))
     return out

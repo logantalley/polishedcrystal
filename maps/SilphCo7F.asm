@@ -19,9 +19,9 @@ INCLUDE "data/maps/yellow_warps/SilphCo7F.asm"
 
 	def_object_events
 	object_event 1, 5, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO7F_SILPH_WORKER_M1
-	object_event 13, 13, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO7F_SILPH_WORKER_M2
-	object_event 7, 10, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO7F_SILPH_WORKER_M3
-	object_event 10, 8, SPRITE_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO7F_SILPH_WORKER_M4
+	object_event 13, 13, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphWorkerM2Script, -1 ; TEXT_SILPHCO7F_SILPH_WORKER_M2
+	object_event 7, 10, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphWorkerM3Script, -1 ; TEXT_SILPHCO7F_SILPH_WORKER_M3
+	object_event 10, 8, SPRITE_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphWorkerM4Script, -1 ; TEXT_SILPHCO7F_SILPH_WORKER_M4
 	object_event 13, 1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocket1Trainer, EVENT_HIDE_SILPH_CO_7F_1 ; TEXT_SILPHCO7F_ROCKET1, OPP_ROCKET, 32
 	object_event 2, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .ScientistTrainer, EVENT_HIDE_SILPH_CO_7F_2 ; TEXT_SILPHCO7F_SCIENTIST, OPP_SCIENTIST, 8
 	object_event 20, 2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Rocket2Trainer, EVENT_HIDE_SILPH_CO_7F_3 ; TEXT_SILPHCO7F_ROCKET2, OPP_ROCKET, 33
@@ -48,6 +48,60 @@ INCLUDE "data/maps/yellow_warps/SilphCo7F.asm"
 .Todo:
 	text "TODO"
 	done
+
+.SilphWorkerM2BeforeText:
+	text "TEAM ROCKET was"
+	line "after the MASTER"
+	cont "BALL which will"
+	cont "catch any POKéMON!"
+	done
+
+.SilphWorkerM2AfterText:
+	text "We canceled the"
+	line "MASTER BALL"
+	cont "project because"
+	cont "of TEAM ROCKET."
+	done
+
+.SilphWorkerM2Script:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer .SilphWorkerM2AfterText
+	jumptextfaceplayer .SilphWorkerM2BeforeText
+
+.SilphWorkerM3BeforeText:
+	text "It would be bad"
+	line "if TEAM ROCKET"
+	cont "took over SILPH"
+	cont "or our POKéMON!"
+	done
+
+.SilphWorkerM3AfterText:
+	text "Wow! You chased"
+	line "off TEAM ROCKET"
+	cont "all by yourself?"
+	done
+
+.SilphWorkerM3Script:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer .SilphWorkerM3AfterText
+	jumptextfaceplayer .SilphWorkerM3BeforeText
+
+.SilphWorkerM4BeforeText:
+	text "You! It's really"
+	line "dangerous here!"
+	cont "You came to save"
+	cont "me? You can't!"
+	done
+
+.SilphWorkerM4AfterText:
+	text "Safe at last!"
+	line "Oh thank you!"
+	done
+
+.SilphWorkerM4Script:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer .SilphWorkerM4AfterText
+	jumptextfaceplayer .SilphWorkerM4BeforeText
 
 .Rocket1SeenText:
 	text "Aha! I smell a"
