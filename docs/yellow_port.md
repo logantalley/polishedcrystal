@@ -278,6 +278,9 @@ CI, so runtime checks are manual.
    Electrode trainer's random texts keep Yellow's odds in 64ths.
    M4ac S.S. Anne 2F: the rival leaves the captain's room for the player at
    (36,8) or (37,8) (RIVAL1 1, Yellow's OPP_RIVAL2), then walks off.
+   M4ad Pokémon Tower 2F: the rival stops the player at (15,5) or (14,6), or
+   battles when talked to (load_rival RIVAL1, 2), then walks off. Yellow's
+   coord list lacks its $ff terminator; the port takes just its two tiles.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
