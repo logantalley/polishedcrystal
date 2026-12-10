@@ -285,6 +285,9 @@ CI, so runtime checks are manual.
    run away!" at its entrance, and opens the exit after the win. Lance's stairs
    walk the player down the hallway; the entrance locks at (5/6,11). The lobby
    resets all of it (and Victory Road's boulder switch) on entry, as in Yellow.
+   The exits' open blocks come from import_maps.py ALT_BLOCKS, which gives a
+   script-swapped block its map-context collision (here the warp carpet) as
+   DEF <MAP>_<NAME>. Rival battles keep Yellow's victory (loss) texts.
    M4ag Champion: the player walks up to the rival (load_rival RIVAL2, 1);
    Oak then arrives, congratulates, and leads to the Hall of Fame, where he
    greets the player before PC's halloffame sequence. Oak's "your PIKACHU"

@@ -108,7 +108,7 @@ Route22Rival2NoticesScript:
 
 Route22Rival2BattleScript:
 	showtext Route22Rival2Text
-	winlosstext Route22Rival2DefeatedText, 0
+	winlosstext Route22Rival2DefeatedText, Route22Rival2VictoryText
 	load_rival RIVAL1, 8
 	startbattle
 	dontrestartmapmusic
@@ -243,4 +243,15 @@ Route22Rival2AfterBattleText:
 Route22PokemonLeagueSignText:
 	text "POKéMON LEAGUE"
 	line "Front Gate"
+	done
+
+Route22Rival2VictoryText:
+	text "<RIVAL>: Hahaha!"
+	line "<PLAYER>! That's"
+	cont "your best? You're"
+	cont "nowhere near as"
+	cont "good as me, pal!"
+
+	para "Go train some"
+	line "more! You loser!"
 	done

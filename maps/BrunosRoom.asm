@@ -28,7 +28,7 @@ INCLUDE "data/maps/yellow_warps/BrunosRoom.asm"
 	changeblock 4, 0, $24
 	endcallback
 .open
-	changeblock 4, 0, $05
+	changeblock 4, 0, BRUNOS_ROOM_EXIT_OPEN
 	endcallback
 
 .DontRunAwayScript:
@@ -41,7 +41,8 @@ INCLUDE "data/maps/yellow_warps/BrunosRoom.asm"
 	step_end
 
 .BrunoScript:
-	elite4_battle BRUNO, 1, EVENT_BEAT_BRUNOS_ROOM_TRAINER_0, .Bruno, 4, 0, $05
+	faceplayer
+	elite4_battle BRUNO, 1, EVENT_BEAT_BRUNOS_ROOM_TRAINER_0, .Bruno, 4, 0, BRUNOS_ROOM_EXIT_OPEN
 
 .BrunoSeenText:
 	text "I am BRUNO of"

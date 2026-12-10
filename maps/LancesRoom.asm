@@ -19,6 +19,9 @@ INCLUDE "data/maps/yellow_warps/LancesRoom.asm"
 	def_object_events
 	object_event 6, 1, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .LanceScript, -1
 
+	object_const_def
+	const LANCESROOM_LANCE
+
 ; From the stairs at (24,16), down the hallway to Lance (Yellow's joypad list, played last-first).
 .WalkInScene:
 	sdefer .WalkIn
@@ -66,12 +69,18 @@ endr
 .done
 	end
 
-.BesideLanceScript:
+.BesideLanceScript: ; a coord event: faceplayer needs a talked-to object
 	checkevent EVENT_BEAT_LANCE
-	iffalsefwd .LanceScript
+	iffalsefwd .BesideLance
 	end
 
+.BesideLance:
+	faceobject LANCESROOM_LANCE, PLAYER
+	sjumpfwd .LanceBattle
+
 .LanceScript:
+	faceplayer
+.LanceBattle:
 	elite4_battle CHAMPION, LANCE, EVENT_BEAT_LANCE, .Lance
 .LanceSeenText:
 	text "Ah! I heard about"

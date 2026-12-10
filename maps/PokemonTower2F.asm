@@ -38,7 +38,7 @@ INCLUDE "data/maps/yellow_warps/PokemonTower2F.asm"
 .RivalBattle:
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	showtext .RivalWhatBringsYouHereText
-	winlosstext .RivalDefeatedText, 0
+	winlosstext .RivalDefeatedText, .RivalVictoryText
 	load_rival RIVAL1, 2
 	startbattle
 	dontrestartmapmusic
@@ -126,4 +126,13 @@ INCLUDE "data/maps/yellow_warps/PokemonTower2F.asm"
 	para "A SILPH SCOPE"
 	line "might be able to"
 	cont "unmask them."
+	done
+
+.RivalVictoryText:
+	text "<RIVAL>: Well,"
+	line "look at all your"
+	cont "wimpy POKéMON!"
+
+	para "Toughen them up a"
+	line "bit more!"
 	done

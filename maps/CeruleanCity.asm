@@ -52,10 +52,11 @@ INCLUDE "data/maps/yellow_warps/CeruleanCity.asm"
 	moveobject CERULEANCITY_RIVAL, 21, 2
 .rival_left
 	appear CERULEANCITY_RIVAL
+	setevent EVENT_HIDE_CERULEAN_RIVAL ; hidden again after a loss, as in Yellow
 	applymovement CERULEANCITY_RIVAL, .RivalDown3
 	turnobject PLAYER, UP
 	showtext .RivalPreBattleText
-	winlosstext .RivalDefeatedText, 0
+	winlosstext .RivalDefeatedText, .RivalVictoryText
 	loadtrainer RIVAL0, 3
 	startbattle
 	dontrestartmapmusic
@@ -390,4 +391,10 @@ INCLUDE "data/maps/yellow_warps/CeruleanCity.asm"
 	cont "LEADER: MISTY"
 	para "The Tomboyish"
 	line "Mermaid!"
+	done
+
+.RivalVictoryText:
+	text "Heh!"
+	line "You're no match"
+	cont "for my genius!"
 	done

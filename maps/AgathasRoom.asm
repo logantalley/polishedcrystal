@@ -28,7 +28,7 @@ INCLUDE "data/maps/yellow_warps/AgathasRoom.asm"
 	changeblock 4, 0, $3b
 	endcallback
 .open
-	changeblock 4, 0, $0e
+	changeblock 4, 0, AGATHAS_ROOM_EXIT_OPEN
 	endcallback
 
 .DontRunAwayScript:
@@ -41,7 +41,8 @@ INCLUDE "data/maps/yellow_warps/AgathasRoom.asm"
 	step_end
 
 .AgathaScript:
-	elite4_battle AGATHA, 1, EVENT_BEAT_AGATHAS_ROOM_TRAINER_0, .Agatha, 4, 0, $0e
+	faceplayer
+	elite4_battle AGATHA, 1, EVENT_BEAT_AGATHAS_ROOM_TRAINER_0, .Agatha, 4, 0, AGATHAS_ROOM_EXIT_OPEN
 
 .AgathaSeenText:
 	text "I am AGATHA of"

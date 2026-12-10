@@ -17,15 +17,6 @@ INCLUDE "data/maps/yellow_warps/SSAnne2F.asm"
 	object_event 3, 7, SPRITE_WAITRESS, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .WaiterText, -1 ; TEXT_SSANNE2F_WAITER
 	object_event 36, 4, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .RivalCutMasterText, EVENT_HIDE_SS_ANNE_2F_RIVAL
 
-.WaiterText:
-	text "This ship, she is"
-	line "a luxury liner"
-	cont "for trainers!"
-	para "At every port, we"
-	line "hold parties with"
-	cont "invited trainers!"
-	done
-
 	object_const_def
 	const_skip
 	const SSANNE2F_RIVAL
@@ -60,7 +51,7 @@ INCLUDE "data/maps/yellow_warps/SSAnne2F.asm"
 
 .RivalBattle:
 	showtext .RivalText
-	winlosstext .RivalDefeatedText, 0
+	winlosstext .RivalDefeatedText, .RivalVictoryText
 	loadtrainer RIVAL1, 1
 	startbattle
 	dontrestartmapmusic
@@ -71,6 +62,7 @@ INCLUDE "data/maps/yellow_warps/SSAnne2F.asm"
 
 .AroundPlayer:
 	step_right
+	step_down
 .Down4:
 	step_down
 .Down3:
@@ -123,4 +115,21 @@ INCLUDE "data/maps/yellow_warps/SSAnne2F.asm"
 
 	para "You should go see"
 	line "him! Smell ya!"
+	done
+
+.RivalVictoryText:
+	text "<PLAYER>! What are"
+	line "you, seasick?"
+
+	para "You should shape"
+	line "up, pal!"
+	done
+
+.WaiterText:
+	text "This ship, she is"
+	line "a luxury liner"
+	cont "for trainers!"
+	para "At every port, we"
+	line "hold parties with"
+	cont "invited trainers!"
 	done

@@ -28,7 +28,7 @@ INCLUDE "data/maps/yellow_warps/ChampionsRoom.asm"
 .Champion:
 	applymovement PLAYER, .WalkToRival
 	showtext .RivalIntroText
-	winlosstext .RivalDefeatedText, 0
+	winlosstext .RivalDefeatedText, .RivalVictoryText
 	load_rival RIVAL2, 1
 	startbattle
 	reloadmapafterbattle
@@ -200,4 +200,20 @@ INCLUDE "data/maps/yellow_warps/ChampionsRoom.asm"
 
 	para "<PLAYER>!"
 	line "Come with me!"
+	done
+
+.RivalVictoryText:
+	text "Hahaha!"
+	line "I won, I won!"
+
+	para "I'm too good for"
+	line "you, <PLAYER>!"
+
+	para "You did well to"
+	line "even reach me,"
+	cont "<RIVAL>, the"
+	cont "POKéMON genius!"
+
+	para "Nice try, loser!"
+	line "Hahaha!"
 	done

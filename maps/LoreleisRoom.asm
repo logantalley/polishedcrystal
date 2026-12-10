@@ -28,7 +28,7 @@ INCLUDE "data/maps/yellow_warps/LoreleisRoom.asm"
 	changeblock 4, 0, $24
 	endcallback
 .open
-	changeblock 4, 0, $05
+	changeblock 4, 0, LORELEIS_ROOM_EXIT_OPEN
 	endcallback
 
 .DontRunAwayScript:
@@ -41,7 +41,8 @@ INCLUDE "data/maps/yellow_warps/LoreleisRoom.asm"
 	step_end
 
 .LoreleiScript:
-	elite4_battle LORELEI, 1, EVENT_BEAT_LORELEIS_ROOM_TRAINER_0, .Lorelei, 4, 0, $05
+	faceplayer
+	elite4_battle LORELEI, 1, EVENT_BEAT_LORELEIS_ROOM_TRAINER_0, .Lorelei, 4, 0, LORELEIS_ROOM_EXIT_OPEN
 
 .LoreleiSeenText:
 	text "Welcome to"

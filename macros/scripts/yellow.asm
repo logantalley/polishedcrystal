@@ -402,10 +402,9 @@ MACRO mansion_switch
 	waitendtext
 ENDM
 
-; Elite Four battle: \1 \2 (beaten event \3, text prefix \4); winning opens
-; the exit, changing block (\5, \6) to \7.
+; Elite Four battle, after the caller's faceplayer: \1 \2 (beaten event \3,
+; text prefix \4); winning opens the exit, changing block (\5, \6) to \7.
 MACRO elite4_battle
-	faceplayer
 	checkevent \3
 	iftrue_jumptext \4AfterText
 	showtext \4SeenText
@@ -415,7 +414,6 @@ MACRO elite4_battle
 	reloadmapafterbattle
 	setevent \3
 	if _NARG > 4
-		playsound SFX_ENTER_DOOR
 		changeblock \5, \6, \7
 		refreshmap
 	endc
