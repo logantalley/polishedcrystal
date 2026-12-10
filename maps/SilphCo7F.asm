@@ -89,6 +89,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo7F.asm"
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
+	turnobject PLAYER, DOWN ; the reload resets facings
 	setevent EVENT_BEAT_SILPH_CO_RIVAL
 	playmusic MUSIC_RIVAL_AFTER
 	showtext .RivalGoodLuckToYouText

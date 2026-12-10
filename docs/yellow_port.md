@@ -225,11 +225,10 @@ CI, so runtime checks are manual.
    locked block's tiles, as Gen 1 reads the tile in front of the player).
    M4q Silph Co 11F (hand-edited): Jessie & James come up to the player at
    (1-3,3) along Yellow's three paths (`jessie_james` now also takes movement
-   labels and a player facing; GRUNTM 45). Giovanni walks down to the door and
-   battles (GIOVANNI 2); his coord events are SCENE_ALWAYS on a dead-end pair of
-   tiles. Winning
+   labels and a player facing; GRUNTM 45). Then (scene chain, as the hall comes
+   first) Giovanni walks down to the boardroom door and battles (GIOVANNI 2). Winning
    runs Yellow's Team Rocket leaves list (`event_range` over consecutive hide
-   flags in Saffron and Silph Co).
+   flags in Saffron and Silph Co) and shows the 1F receptionist.
    M4r event texts (generated): NPCs whose Yellow text_asm prints one text before
    an event and another after (`import_text.event_text`) become
    checkevent/iftrue_jumptextfaceplayer scripts.

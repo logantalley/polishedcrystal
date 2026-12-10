@@ -205,6 +205,8 @@ MACRO jessie_james
 	loadtrainer GRUNTM, \4
 	startbattle
 	reloadmapafterbattle
+	turnobject \1, \8 ; the reload resets facings
+	turnobject \2, \9
 	playmusic MUSIC_JESSIE_JAMES_ENCOUNTER
 	showtext \<10>Text4
 	special Special_FadeBlackQuickly
@@ -262,6 +264,7 @@ MACRO event_range
 	FOR _EV, \2, \3 + 1
 		\1 _EV
 	ENDR
+	PURGE _EV
 ENDM
 
 ; loadtrainer \1, Yellow's party for his Eevee's evolution (wRivalStarter): \2 for Jolteon,

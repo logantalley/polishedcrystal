@@ -1,6 +1,7 @@
 SilphCo11F_MapScriptHeader:
 	def_scene_scripts
-	scene_script DoNothingScript, SCENE_SILPHCO11F_JESSIE_JAMES
+	scene_script DoNothingScript, SCENE_SILPHCO11F_JESSIE_JAMES ; the hall's row y=3 comes first
+	scene_script DoNothingScript, SCENE_SILPHCO11F_GIOVANNI
 	scene_script DoNothingScript, SCENE_SILPHCO11F_NOOP
 
 	def_callbacks
@@ -12,8 +13,8 @@ INCLUDE "data/maps/yellow_warps/SilphCo11F.asm"
 	coord_event 1, 3, SCENE_SILPHCO11F_JESSIE_JAMES, .JessieJamesLeftScript
 	coord_event 2, 3, SCENE_SILPHCO11F_JESSIE_JAMES, .JessieJamesMiddleScript
 	coord_event 3, 3, SCENE_SILPHCO11F_JESSIE_JAMES, .JessieJamesRightScript
-	coord_event 6, 13, SCENE_ALWAYS, .GiovanniAboveScript ; a dead end: no per-step cost worth a scene
-	coord_event 7, 12, SCENE_ALWAYS, .GiovanniLeftScript
+	coord_event 6, 13, SCENE_SILPHCO11F_GIOVANNI, .GiovanniScript
+	coord_event 7, 12, SCENE_SILPHCO11F_GIOVANNI, .GiovanniScript
 
 	def_bg_events
 	bg_event 10, 12, BGEVENT_UP, .PCScript ; OpenPokemonCenterPC
@@ -23,7 +24,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo11F.asm"
 	def_object_events
 	object_event 7, 5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphPresidentScript, -1 ; TEXT_SILPHCO11F_SILPH_PRESIDENT
 	object_event 10, 5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BeautyText, -1 ; TEXT_SILPHCO11F_BEAUTY
-	object_event 6, 9, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GiovanniTalkScript, EVENT_HIDE_SILPH_CO_11F_1 ; TEXT_SILPHCO11F_GIOVANNI, OPP_GIOVANNI, 2
+	object_event 6, 9, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GiovanniText, EVENT_HIDE_SILPH_CO_11F_1 ; TEXT_SILPHCO11F_GIOVANNI, OPP_GIOVANNI, 2
 	object_event 2, 8, SPRITE_JAMES, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, DoNothingScript, EVENT_HIDE_SILPH_CO_11F_JAMES ; TEXT_SILPHCO11F_JAMES
 	object_event 15, 9, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .RocketTrainer, EVENT_HIDE_SILPH_CO_11F_2 ; TEXT_SILPHCO11F_ROCKET, OPP_ROCKET, 40
 	object_event 3, 8, SPRITE_JESSIE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, DoNothingScript, EVENT_HIDE_SILPH_CO_11F_JESSIE ; TEXT_SILPHCO11F_JESSIE
@@ -38,7 +39,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo11F.asm"
 
 ; Jessie & James come up from the room below to the player at (1-3,3).
 MACRO silph_jessie_james
-	jessie_james SILPHCO11F_JESSIE, SILPHCO11F_JAMES, EVENT_BEAT_SILPH_CO_11F_JESSIE_JAMES, 45, 0, \1, \2, \3, \4, .JessieJames, SCENE_SILPHCO11F_NOOP, DOWN
+	jessie_james SILPHCO11F_JESSIE, SILPHCO11F_JAMES, EVENT_BEAT_SILPH_CO_11F_JESSIE_JAMES, 45, 0, \1, \2, \3, \4, .JessieJames, SCENE_SILPHCO11F_GIOVANNI, DOWN
 ENDM
 
 .JessieJamesLeftScript: ; James below, Jessie right
@@ -69,31 +70,15 @@ ENDM
 	big_step_up
 	step_end
 
-.GiovanniTalkScript: ; walled off by the coord events; kept for safety
-	faceplayer
-	showtext .GiovanniText
-	sjumpfwd .GiovanniBattle
-
-.GiovanniAboveScript: ; the player at (6,13)
-	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
-	iftruefwd .GiovanniDone
+.GiovanniScript: ; the player at (6,13) or (7,12)
 	showtext .GiovanniText
 	applymovement SILPHCO11F_GIOVANNI, .GiovanniDown
-	turnobject PLAYER, UP
-	sjumpfwd .GiovanniBattle
-
-.GiovanniLeftScript: ; the player at (7,12)
-	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
-	iftruefwd .GiovanniDone
-	showtext .GiovanniText
-	applymovement SILPHCO11F_GIOVANNI, .GiovanniDown
-	turnobject SILPHCO11F_GIOVANNI, RIGHT
-	turnobject PLAYER, LEFT
-.GiovanniBattle:
+	scall .GiovanniFacePlayer
 	winlosstext .GiovanniILostAgainText, 0
 	loadtrainer GIOVANNI, 2
 	startbattle
 	reloadmapafterbattle
+	scall .GiovanniFacePlayer ; the reload resets facings
 	showtext .GiovanniYouRuinedOurPlansText
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
@@ -110,6 +95,7 @@ ENDM
 	event_range setevent, EVENT_HIDE_SILPH_CO_8F_1, EVENT_HIDE_SILPH_CO_8F_3
 	event_range setevent, EVENT_HIDE_SILPH_CO_9F_1, EVENT_HIDE_SILPH_CO_9F_3
 	event_range setevent, EVENT_HIDE_SILPH_CO_10F_1, EVENT_HIDE_SILPH_CO_10F_2
+	clearevent EVENT_HIDE_SILPH_CO_1F_RECEPTIONIST
 	disappear SILPHCO11F_GIOVANNI
 	disappear SILPHCO11F_ROCKET
 	disappear SILPHCO11F_JAMES
@@ -117,7 +103,17 @@ ENDM
 	pause 15
 	special Special_FadeInQuickly
 	setevent EVENT_BEAT_SILPH_CO_GIOVANNI
-.GiovanniDone:
+	setscene SCENE_SILPHCO11F_NOOP
+	end
+
+.GiovanniFacePlayer:
+	readvar VAR_XCOORD
+	ifequalfwd 6, .above
+	turnobject SILPHCO11F_GIOVANNI, RIGHT
+	turnobject PLAYER, LEFT
+	end
+.above
+	turnobject PLAYER, UP
 	end
 
 .GiovanniDown:
