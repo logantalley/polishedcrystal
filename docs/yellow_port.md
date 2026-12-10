@@ -297,6 +297,8 @@ CI, so runtime checks are manual.
    Yellow's floor lists and warp maps become PC's elevator menu; the elevator
    exits are -1 warps, so they lead where the menu set. The Rocket Hideout
    elevator needs the Lift Key, as in Yellow.
+   M4ai Cable club receptionists (cable_club_event, std cableclubreceptionist)
+   say Yellow's no-cable line; link trades and battles are not ported.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

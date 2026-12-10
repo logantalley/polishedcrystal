@@ -16,7 +16,7 @@ INCLUDE "data/maps/yellow_warps/SaffronPokecenter.asm"
 	pc_nurse_event 3, 1 ; TEXT_SAFFRONPOKECENTER_NURSE
 	object_event 5, 5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BeautyText, -1 ; TEXT_SAFFRONPOKECENTER_BEAUTY
 	object_event 8, 3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GentlemanText, -1 ; TEXT_SAFFRONPOKECENTER_GENTLEMAN
-	object_event 11, 2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SAFFRONPOKECENTER_LINK_RECEPTIONIST
+	cable_club_event 11, 2 ; TEXT_SAFFRONPOKECENTER_LINK_RECEPTIONIST
 	pokemon_event 4, 1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, .ChanseyText, -1 ; TEXT_SAFFRONPOKECENTER_CHANSEY
 
 .BeautyText:
@@ -30,10 +30,6 @@ INCLUDE "data/maps/yellow_warps/SaffronPokecenter.asm"
 	line "famous. That's"
 	cont "why it attracted"
 	cont "TEAM ROCKET!"
-	done
-
-.Todo:
-	text "TODO"
 	done
 
 .ChanseyText:

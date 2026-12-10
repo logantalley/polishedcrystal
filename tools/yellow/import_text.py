@@ -1,7 +1,7 @@
 """Yellow map text in PC form.
 
 texts(Y, chars)[TEXT_ID] is ('text', body) for a plain `text_far` NPC/sign
-text that no script shows, ('nurse', None) for a Pokémon Center nurse,
+text that no script shows, ('nurse'|'cable', None) for a Pokémon Center nurse|receptionist,
 ('std', script) for a sign PC has a standard script for, ('gift', Gift) or
 ('event', EventText) for those script shapes, else
 absent (scripted: M4 by hand). body is PC text macro lines ending in `done`;
@@ -208,6 +208,8 @@ def texts(Y, chars):
                 out[m[2]] = ('std', STD[m[1]])
             elif impl == ['script_pokecenter_nurse']:
                 out[m[2]] = ('nurse', None)
+            elif impl == ['script_cable_club_receptionist']:
+                out[m[2]] = ('cable', None)
             elif impl[1:2] and (shared := SHARED_CRIES.get(impl[1].split()[-1])) and impl[0] == 'text_asm' \
                     and impl[1].startswith('callfar ') and impl[2:] == ['jp TextScriptEnd'] \
                     and (pc := convert(far.get(shared[0], []), chars)):

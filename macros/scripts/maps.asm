@@ -187,6 +187,10 @@ MACRO pc_nurse_event
 	object_event \1, \2, SPRITE_BOWING_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumpstd, pokecenternurse, -1
 ENDM
 
+MACRO cable_club_event
+	object_event \1, \2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumpstd, cableclubreceptionist, -1
+ENDM
+
 MACRO mart_clerk_event
 	object_event \1, \2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, pokemart, \3, \4, -1
 ENDM

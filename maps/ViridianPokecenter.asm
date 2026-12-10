@@ -16,7 +16,7 @@ INCLUDE "data/maps/yellow_warps/ViridianPokecenter.asm"
 	pc_nurse_event 3, 1 ; TEXT_VIRIDIANPOKECENTER_NURSE
 	object_event 10, 5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GentlemanText, -1 ; TEXT_VIRIDIANPOKECENTER_GENTLEMAN
 	object_event 4, 3, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .CooltrainerMText, -1 ; TEXT_VIRIDIANPOKECENTER_COOLTRAINER_M
-	object_event 11, 2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VIRIDIANPOKECENTER_LINK_RECEPTIONIST
+	cable_club_event 11, 2 ; TEXT_VIRIDIANPOKECENTER_LINK_RECEPTIONIST
 	pokemon_event 4, 1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, .ChanseyText, -1 ; TEXT_VIRIDIANPOKECENTER_CHANSEY
 
 .GentlemanText:
@@ -32,10 +32,6 @@ INCLUDE "data/maps/yellow_warps/ViridianPokecenter.asm"
 	cont "town ahead."
 	para "They don't charge"
 	line "any money either!"
-	done
-
-.Todo:
-	text "TODO"
 	done
 
 .ChanseyText:

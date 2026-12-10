@@ -34,7 +34,12 @@ StdScripts::
 	dw SinkScript
 	dw StoveScript
 	dw VendingMachineScript
+	dw CableClubReceptionistScript
 	assert_table_length NUM_STDSCRIPTS
+
+CableClubReceptionistScript: ; Yellow's line with no link cable
+	faceplayer
+	farjumptext _CableClubReservedText
 
 PokeCenterNurseScript:
 	opentext

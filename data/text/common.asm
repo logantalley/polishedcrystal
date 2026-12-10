@@ -4513,3 +4513,11 @@ _YellowCardKeyFailText::
 	text "Darn! It needs a"
 	line "CARD KEY!"
 	done
+
+SECTION "_CableClubReservedText", ROMX
+_CableClubReservedText::
+	text "This area is"
+	line "reserved for 2"
+	cont "friends who are"
+	cont "linked by cable."
+	done
