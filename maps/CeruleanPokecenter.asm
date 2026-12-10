@@ -17,7 +17,7 @@ INCLUDE "data/maps/yellow_warps/CeruleanPokecenter.asm"
 	object_event 10, 5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .SuperNerdText, -1 ; TEXT_CERULEANPOKECENTER_SUPER_NERD
 	object_event 4, 3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GentlemanText, -1 ; TEXT_CERULEANPOKECENTER_GENTLEMAN
 	object_event 11, 2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CERULEANPOKECENTER_LINK_RECEPTIONIST
-	pokemon_event 4, 1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, .Todo, -1 ; TEXT_CERULEANPOKECENTER_CHANSEY
+	pokemon_event 4, 1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, .ChanseyText, -1 ; TEXT_CERULEANPOKECENTER_CHANSEY
 
 .SuperNerdText:
 	text "That BILL!"
@@ -42,6 +42,11 @@ INCLUDE "data/maps/yellow_warps/CeruleanPokecenter.asm"
 
 .Todo:
 	text "TODO"
+	done
+
+.ChanseyText:
+	text "CHANSEY: Chaaan"
+	line "sey!"
 	done
 
 .CeruleanPokecenterGuyText:

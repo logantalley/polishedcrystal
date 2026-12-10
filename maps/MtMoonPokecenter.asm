@@ -19,7 +19,7 @@ INCLUDE "data/maps/yellow_warps/MtMoonPokecenter.asm"
 	object_event 10, 6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOONPOKECENTER_MAGIKARP_SALESMAN
 	object_event 7, 2, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOONPOKECENTER_CLIPBOARD
 	object_event 11, 2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_MTMOONPOKECENTER_LINK_RECEPTIONIST
-	pokemon_event 4, 1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, .Todo, -1 ; TEXT_MTMOONPOKECENTER_CHANSEY
+	pokemon_event 4, 1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, .ChanseyText, -1 ; TEXT_MTMOONPOKECENTER_CHANSEY
 
 .YoungsterText:
 	text "I've 6 POKé BALLs"
@@ -39,6 +39,11 @@ INCLUDE "data/maps/yellow_warps/MtMoonPokecenter.asm"
 
 .Todo:
 	text "TODO"
+	done
+
+.ChanseyText:
+	text "CHANSEY: Chaaan"
+	line "sey!"
 	done
 
 .MtMoonPokecenterBenchGuyText:

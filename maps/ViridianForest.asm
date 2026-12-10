@@ -9,11 +9,11 @@ INCLUDE "data/maps/yellow_warps/ViridianForest.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event 24, 40, BGEVENT_JUMPTEXT, .Todo ; TEXT_VIRIDIANFOREST_TRAINER_TIPS1
-	bg_event 16, 32, BGEVENT_JUMPTEXT, .Todo ; TEXT_VIRIDIANFOREST_USE_ANTIDOTE_SIGN
-	bg_event 26, 17, BGEVENT_JUMPTEXT, .Todo ; TEXT_VIRIDIANFOREST_TRAINER_TIPS2
-	bg_event  4, 24, BGEVENT_JUMPTEXT, .Todo ; TEXT_VIRIDIANFOREST_TRAINER_TIPS3
-	bg_event 18, 45, BGEVENT_JUMPTEXT, .Todo ; TEXT_VIRIDIANFOREST_TRAINER_TIPS4
+	bg_event 24, 40, BGEVENT_JUMPTEXT, .TrainerTips1Text ; TEXT_VIRIDIANFOREST_TRAINER_TIPS1
+	bg_event 16, 32, BGEVENT_JUMPTEXT, .UseAntidoteSignText ; TEXT_VIRIDIANFOREST_USE_ANTIDOTE_SIGN
+	bg_event 26, 17, BGEVENT_JUMPTEXT, .TrainerTips2Text ; TEXT_VIRIDIANFOREST_TRAINER_TIPS2
+	bg_event  4, 24, BGEVENT_JUMPTEXT, .TrainerTips3Text ; TEXT_VIRIDIANFOREST_TRAINER_TIPS3
+	bg_event 18, 45, BGEVENT_JUMPTEXT, .TrainerTips4Text ; TEXT_VIRIDIANFOREST_TRAINER_TIPS4
 	bg_event  2,  1, BGEVENT_JUMPTEXT, .Todo ; TEXT_VIRIDIANFOREST_LEAVING_SIGN
 	bg_event  1, 18, BGEVENT_ITEM + POTION, EVENT_VIRIDIAN_FOREST_HIDDEN_POTION ; HiddenItems
 	bg_event 16, 42, BGEVENT_ITEM + ANTIDOTE, EVENT_VIRIDIAN_FOREST_HIDDEN_ANTIDOTE ; HiddenItems
@@ -137,6 +137,46 @@ INCLUDE "data/maps/yellow_warps/ViridianForest.asm"
 	cont "POKéMON with!"
 	para "You should carry"
 	line "extras!"
+	done
+
+.TrainerTips1Text:
+	text "TRAINER TIPS"
+	para "If you want to"
+	line "avoid battles,"
+	cont "stay away from"
+	cont "grassy areas!"
+	done
+
+.UseAntidoteSignText:
+	text "For poison, use"
+	line "ANTIDOTE! Get it"
+	cont "at POKéMON MARTs!"
+	done
+
+.TrainerTips2Text:
+	text "TRAINER TIPS"
+	para "Contact PROF.OAK"
+	line "via PC to get"
+	cont "your POKéDEX"
+	cont "evaluated!"
+	done
+
+.TrainerTips3Text:
+	text "TRAINER TIPS"
+	para "No stealing of"
+	line "POKéMON from"
+	cont "other trainers!"
+	cont "Catch only wild"
+	cont "POKéMON!"
+	done
+
+.TrainerTips4Text:
+	text "TRAINER TIPS"
+	para "Weaken POKéMON"
+	line "before attempting"
+	cont "capture!"
+	para "When healthy,"
+	line "they may escape!"
 	done
 
 .Todo:

@@ -17,7 +17,7 @@ INCLUDE "data/maps/yellow_warps/CinnabarPokecenter.asm"
 	object_event 9, 4, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .CooltrainerFText, -1 ; TEXT_CINNABARPOKECENTER_COOLTRAINER_F
 	object_event 2, 6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GentlemanText, -1 ; TEXT_CINNABARPOKECENTER_GENTLEMAN
 	object_event 11, 2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CINNABARPOKECENTER_LINK_RECEPTIONIST
-	pokemon_event 4, 1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, .Todo, -1 ; TEXT_CINNABARPOKECENTER_CHANSEY
+	pokemon_event 4, 1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, .ChanseyText, -1 ; TEXT_CINNABARPOKECENTER_CHANSEY
 
 .CooltrainerFText:
 	text "You can cancel"
@@ -40,6 +40,11 @@ INCLUDE "data/maps/yellow_warps/CinnabarPokecenter.asm"
 
 .Todo:
 	text "TODO"
+	done
+
+.ChanseyText:
+	text "CHANSEY: Chaaan"
+	line "sey!"
 	done
 
 .CinnabarPokecenterGuyText:

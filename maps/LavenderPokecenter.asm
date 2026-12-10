@@ -17,7 +17,7 @@ INCLUDE "data/maps/yellow_warps/LavenderPokecenter.asm"
 	object_event 5, 3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GentlemanText, -1 ; TEXT_LAVENDERPOKECENTER_GENTLEMAN
 	object_event 10, 5, SPRITE_TWIN, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .LittleGirlText, -1 ; TEXT_LAVENDERPOKECENTER_LITTLE_GIRL
 	object_event 11, 2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_LAVENDERPOKECENTER_LINK_RECEPTIONIST
-	pokemon_event 4, 1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, .Todo, -1 ; TEXT_LAVENDERPOKECENTER_CHANSEY
+	pokemon_event 4, 1, CHANSEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PINK, .ChanseyText, -1 ; TEXT_LAVENDERPOKECENTER_CHANSEY
 
 .GentlemanText:
 	text "TEAM ROCKET will"
@@ -34,6 +34,11 @@ INCLUDE "data/maps/yellow_warps/LavenderPokecenter.asm"
 
 .Todo:
 	text "TODO"
+	done
+
+.ChanseyText:
+	text "CHANSEY: Chaaan"
+	line "sey!"
 	done
 
 .LavenderPokecenterGuyText:

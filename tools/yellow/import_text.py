@@ -16,6 +16,7 @@ from import_tilesets import lines
 CMDS = {'text', 'line', 'cont', 'para', 'done', 'prompt', 'text_start', 'text_end'}
 TOKENS = {'#': 'POKé', '<PKMN>': '<PK><MN>', '<COLON>': ':', '<DOT>': '.', ';': ':'}  # PC has no ';'
 STD = {'MartSignText': 'martsign', 'PokeCenterSignText': 'pokecentersign'}  # shared signs
+SHARED_CRIES = {'PokecenterChanseyText': ('_NurseChanseyText', 'CHANSEY')}  # engine texts: (far text, cry)
 LABEL = re.compile(r'^(\w+)::?$')
 
 
@@ -152,9 +153,12 @@ def event_text(impl, scripts):
 
 
 def callee(impl, scripts):
-    """The body impl just farcalls (Yellow's *_2.asm texts), else impl."""
-    trivial = len(impl) == 3 and impl[0] == 'text_asm' and impl[1].split()[0] in ('farcall', 'callfar') and impl[2] == 'jp TextScriptEnd'
-    return scripts.get(impl[1].split()[1], []) if trivial else impl
+    """The body impl just farcalls (Yellow's *_2.asm texts, or Viridian Forest's ld hl + bankswitch stub), else impl."""
+    if len(impl) == 3 and impl[0] == 'text_asm' and (
+            impl[1].split()[0] in ('farcall', 'callfar') and impl[2] == 'jp TextScriptEnd'
+            or impl[1].startswith('ld hl, ') and impl[2] == 'jp ViridianForestSign_Common'):
+        return scripts.get(impl[1].split()[-1], [])
+    return impl
 
 
 def far_label(impl, scripts):
@@ -187,7 +191,7 @@ def wrapped(Y, chars):
 def texts(Y, chars):
     """TEXT_ID -> (kind, body[, cry species]) for every map's text pointers."""
     scripts = labels(sorted((Y / 'scripts').glob('*.asm')))
-    far = labels(sorted((Y / 'text').glob('*.asm')))
+    far = labels(sorted([*(Y / 'text').glob('*.asm'), *(Y / 'data/text').glob('*.asm')]))
     shown = {t for p in [*(Y / 'scripts').glob('*.asm'), *(Y / 'engine').rglob('*.asm')]
              for l in lines(p) if not l.startswith('dw_const') for t in re.findall(r'\bTEXT_\w+', l)}
     out = {}
@@ -203,6 +207,10 @@ def texts(Y, chars):
                 out[m[2]] = ('std', STD[m[1]])
             elif impl == ['script_pokecenter_nurse']:
                 out[m[2]] = ('nurse', None)
+            elif impl[1:2] and (shared := SHARED_CRIES.get(impl[1].split()[-1])) and impl[0] == 'text_asm' \
+                    and impl[1].startswith('callfar ') and impl[2:] == ['jp TextScriptEnd'] \
+                    and (pc := convert(far.get(shared[0], []), chars)):
+                out[m[2]] = ('text', pc, shared[1])
             elif (g := item_gift(callee(impl, scripts))):
                 out[m[2]] = ('gift', g)
             elif (e := event_text(callee(impl, scripts), scripts)):
