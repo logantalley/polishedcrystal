@@ -69,13 +69,14 @@ def convert(body, chars):
 
 CRY = r'ld a, (?P<mon>\w+)\ncall PlayCry\n(call WaitForSoundToFinish\n)?jp TextScriptEnd'
 CRY_TEXTS = [re.compile(rf'(?P<far>text_far \S+)\ntext_asm\n{CRY}'),  # text, then cry
-             re.compile(rf'text_asm\nld hl, \.Text\ncall PrintText\n{CRY}\n\.Text\n(?P<far>text_far \S+)\ntext_end')]
+             re.compile(rf'text_asm\nld hl, \.Text\ncall PrintText\n{CRY}\n\.Text:?\n(?P<far>text_far \S+)\ntext_end'),
+             re.compile(r'(?P<far>text_far \S+)\nsound_cry_(?P<mon>\w+)\ntext_end')]  # text_far + cry macro
 
 
 def cry_split(impl):
     """(text part, species) of a text that ends in a Pokémon cry, else (impl, None)."""
     m = next(filter(None, (r.fullmatch('\n'.join(impl)) for r in CRY_TEXTS)), None)
-    return ([m['far'], 'text_end'], m['mon']) if m else (impl, None)
+    return ([m['far'], 'text_end'], m['mon'].upper()) if m else (impl, None)
 
 
 def cries(Y):

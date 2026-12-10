@@ -253,7 +253,8 @@ CI, so runtime checks are manual.
    on his PC (M7, a text for now).
    M4v importer: Pokémon Center Chanseys (Yellow's shared PokecenterChanseyText,
    as a pokemon_event with its cry), Viridian Forest's signs (their bankswitch
-   stub), and data/text/ far texts.
+   stub), and data/text/ far texts. Pets that cry after a local .Text or via a
+   sound_cry_* macro (Fearow, Speary, Pidgeot) match too.
    M4w: the Safari Zone warden trades the Gold Teeth for HM04.
    M4x: Lt. Surge's trash cans revive PC's sampler (engine/events/
    vermilion_gym_trash.asm): any of the 15 cans is 1st and one neighbor is 2nd
