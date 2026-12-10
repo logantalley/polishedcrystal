@@ -321,7 +321,10 @@ CI, so runtime checks are manual.
    each gets a `<MAP>_SWITCHn_PRESSED` block without the stone warp. The maps
    use switch_tiles/switch_pressed, and RefreshBoulderCollision stops a boulder
    resting on a pressed switch from re-triggering. Route 23 resets the floors.
-   Seafoam's boulder holes and currents are still open.
+   M4ap Seafoam boulder holes (boulder_hole): any hole-able boulder in either
+   hole hides itself and shows the floor below's matching boulder, as Yellow's
+   toggles do. B3F/B4F currents are still open: PC has no forced-surf currents,
+   and players dropping through B2F's holes land on water (Surf gets them out).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

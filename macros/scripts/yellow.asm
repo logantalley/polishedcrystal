@@ -700,3 +700,14 @@ MACRO switch_pressed
 	callasm RefreshBoulderCollision
 	end
 ENDM
+
+; A boulder falling down a hole: hide boulder \1, set down-hole event \2, show the floor below's \3.
+MACRO boulder_hole
+	disappear \1
+	setevent \2
+	clearevent \3
+	pause 30
+	playsound SFX_STRENGTH
+	earthquake 80
+	end
+ENDM
