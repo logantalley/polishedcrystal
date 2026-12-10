@@ -77,7 +77,3 @@ INCLUDE "data/maps/yellow_warps/VictoryRoad1F.asm"
 	text "I concede, you're"
 	line "better than me!"
 	done
-
-.Todo:
-	text "TODO"
-	done

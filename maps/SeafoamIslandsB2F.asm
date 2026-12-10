@@ -41,7 +41,3 @@ INCLUDE "data/maps/yellow_warps/SeafoamIslandsB2F.asm"
 
 .Hole2Boulder2:
 	boulder_hole SEAFOAMISLANDSB2F_BOULDER2, EVENT_SEAFOAM3_BOULDER2_DOWN_HOLE, EVENT_HIDE_SEAFOAM_ISLANDS_B3F_BOULDER_4
-
-.Todo:
-	text "TODO"
-	done

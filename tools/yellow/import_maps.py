@@ -473,6 +473,8 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors):
         return name
 
     def obj(o, f):
+        if o[2] == 'SPRITE_BOULDER':
+            return obj_event(o, pcs, None, f)
         if (kind := txt.get(o[5], ('',))[0]) in ('nurse', 'cable'):
             return f'{"pc_nurse" if kind == "nurse" else "cable_club"}_event {o[0]}, {o[1]} ; {o[5]}'
         if len(o) == 7 and o[2] == 'SPRITE_POKE_BALL' and f != -1:

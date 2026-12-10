@@ -158,7 +158,3 @@ INCLUDE "data/maps/yellow_warps/VictoryRoad2F.asm"
 .MoltresText:
 	text "Gyaoo!"
 	done
-
-.Todo:
-	text "TODO"
-	done

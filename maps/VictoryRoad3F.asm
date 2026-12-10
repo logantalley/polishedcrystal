@@ -132,7 +132,3 @@ INCLUDE "data/maps/yellow_warps/VictoryRoad3F.asm"
 	line "battles, you get"
 	cont "stronger!"
 	done
-
-.Todo:
-	text "TODO"
-	done
