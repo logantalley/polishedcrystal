@@ -137,7 +137,9 @@ EVENT_TEXTS = [  # ev: event, cc: jr condition, yes/no: texts shown when cc hold
                r'call PrintText\njr (?P<d>\.\w+)\n(?P=j):?\nld hl, (?P<yes>\.?\w+)\ncall PrintText\n(?P=d):?\n'
                r'jp TextScriptEnd\n?(?P<rest>.*)', re.S),
     re.compile(r'text_asm\nCheckEvent (?P<ev>EVENT_\w+)\nld hl, (?P<yes>\.?\w+)\njr (?P<cc>n?z), (?P<j>\.\w+)\n'
-               r'ld hl, (?P<no>\.?\w+)\n(?P=j):?\ncall PrintText\njp TextScriptEnd\n?(?P<rest>.*)', re.S)]
+               r'ld hl, (?P<no>\.?\w+)\n(?P=j):?\ncall PrintText\njp TextScriptEnd\n?(?P<rest>.*)', re.S),
+    re.compile(r'text_asm\nld hl, (?P<no>\.?\w+)\nld de, (?P<yes>\.?\w+)\n'  # Silph Co: de once Giovanni is beaten
+               r'call SilphCo6FBeatGiovanniPrintDEOrPrintHLScript\njp TextScriptEnd\n?(?P<rest>.*)', re.S)]
 EventText = namedtuple('EventText', 'event before after')
 
 
@@ -151,7 +153,8 @@ def event_text(impl, scripts):
     yes, no = far(m['yes']), far(m['no'])
     if not (yes and no):
         return None
-    return EventText(m['ev'], *((no, yes) if m['cc'] == 'nz' else (yes, no)))
+    g = m.groupdict()
+    return EventText(g.get('ev') or 'EVENT_BEAT_SILPH_CO_GIOVANNI', *((no, yes) if g.get('cc', 'nz') == 'nz' else (yes, no)))
 
 
 def callee(impl, scripts):

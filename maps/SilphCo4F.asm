@@ -16,7 +16,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo4F.asm"
 	bg_event 13,  8, BGEVENT_IFNOTSET, .CardKeyDoor2
 
 	def_object_events
-	object_event 6, 2, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO4F_SILPH_WORKER_M
+	object_event 6, 2, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphWorkerMScript, -1 ; TEXT_SILPHCO4F_SILPH_WORKER_M
 	object_event 9, 14, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket1Trainer, EVENT_HIDE_SILPH_CO_4F_1 ; TEXT_SILPHCO4F_ROCKET1, OPP_ROCKET, 26
 	object_event 14, 6, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .ScientistTrainer, EVENT_HIDE_SILPH_CO_4F_2 ; TEXT_SILPHCO4F_SCIENTIST, OPP_SCIENTIST, 5
 	object_event 26, 10, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .Rocket2Trainer, EVENT_HIDE_SILPH_CO_4F_3 ; TEXT_SILPHCO4F_ROCKET2, OPP_ROCKET, 27
@@ -35,9 +35,20 @@ INCLUDE "data/maps/yellow_warps/SilphCo4F.asm"
 	card_key_lock EVENT_SILPH_CO_4_UNLOCKED_DOOR2, 12, 8, $54
 	endcallback
 
-.Todo:
-	text "TODO"
+.SilphWorkerMBeforeText:
+	text "Sssh! Can't you"
+	line "see I'm hiding?"
 	done
+
+.SilphWorkerMAfterText:
+	text "Huh? TEAM ROCKET"
+	line "is gone?"
+	done
+
+.SilphWorkerMScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer .SilphWorkerMAfterText
+	jumptextfaceplayer .SilphWorkerMBeforeText
 
 .Rocket1SeenText:
 	text "TEAM ROCKET has"

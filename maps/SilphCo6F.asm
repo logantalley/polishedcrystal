@@ -14,11 +14,11 @@ INCLUDE "data/maps/yellow_warps/SilphCo6F.asm"
 	bg_event  5, 13, BGEVENT_IFNOTSET, .CardKeyDoor1
 
 	def_object_events
-	object_event 10, 6, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO6F_SILPH_WORKER_M1
-	object_event 20, 6, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO6F_SILPH_WORKER_M2
-	object_event 21, 6, SPRITE_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO6F_SILPH_WORKER_F1
-	object_event 11, 10, SPRITE_LADY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO6F_SILPH_WORKER_F2
-	object_event 18, 13, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO6F_SILPH_WORKER_M3
+	object_event 10, 6, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphWorkerM1Script, -1 ; TEXT_SILPHCO6F_SILPH_WORKER_M1
+	object_event 20, 6, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphWorkerM2Script, -1 ; TEXT_SILPHCO6F_SILPH_WORKER_M2
+	object_event 21, 6, SPRITE_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphWorkerF1Script, -1 ; TEXT_SILPHCO6F_SILPH_WORKER_F1
+	object_event 11, 10, SPRITE_LADY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphWorkerF2Script, -1 ; TEXT_SILPHCO6F_SILPH_WORKER_F2
+	object_event 18, 13, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphWorkerM3Script, -1 ; TEXT_SILPHCO6F_SILPH_WORKER_M3
 	object_event 17, 3, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocket1Trainer, EVENT_HIDE_SILPH_CO_6F_1 ; TEXT_SILPHCO6F_ROCKET1, OPP_ROCKET, 30
 	object_event 7, 8, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .ScientistTrainer, EVENT_HIDE_SILPH_CO_6F_2 ; TEXT_SILPHCO6F_SCIENTIST, OPP_SCIENTIST, 7
 	object_event 14, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocket2Trainer, EVENT_HIDE_SILPH_CO_6F_3 ; TEXT_SILPHCO6F_ROCKET2, OPP_ROCKET, 31
@@ -32,9 +32,87 @@ INCLUDE "data/maps/yellow_warps/SilphCo6F.asm"
 	card_key_lock EVENT_SILPH_CO_6_UNLOCKED_DOOR, 4, 12, $5f
 	endcallback
 
-.Todo:
-	text "TODO"
+.SilphWorkerM1BeforeText:
+	text "The ROCKETs came"
+	line "and took over the"
+	cont "building!"
 	done
+
+.SilphWorkerM1AfterText:
+	text "Well, better get"
+	line "back to work!"
+	done
+
+.SilphWorkerM1Script:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer .SilphWorkerM1AfterText
+	jumptextfaceplayer .SilphWorkerM1BeforeText
+
+.SilphWorkerM2BeforeText:
+	text "Oh dear, oh dear."
+	line "Help me please!"
+	done
+
+.SilphWorkerM2AfterText:
+	text "We got engaged!"
+	line "Heheh!"
+	done
+
+.SilphWorkerM2Script:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer .SilphWorkerM2AfterText
+	jumptextfaceplayer .SilphWorkerM2BeforeText
+
+.SilphWorkerF1BeforeText:
+	text "Look at him! He's"
+	line "such a coward!"
+	done
+
+.SilphWorkerF1AfterText:
+	text "I feel so sorry"
+	line "for him, I have"
+	cont "to marry him!"
+	done
+
+.SilphWorkerF1Script:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer .SilphWorkerF1AfterText
+	jumptextfaceplayer .SilphWorkerF1BeforeText
+
+.SilphWorkerF2BeforeText:
+	text "TEAM ROCKET is"
+	line "trying to conquer"
+	cont "the world with"
+	cont "POKéMON!"
+	done
+
+.SilphWorkerF2AfterText:
+	text "TEAM ROCKET ran"
+	line "because of you!"
+	done
+
+.SilphWorkerF2Script:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer .SilphWorkerF2AfterText
+	jumptextfaceplayer .SilphWorkerF2BeforeText
+
+.SilphWorkerM3BeforeText:
+	text "They must have"
+	line "targeted SILPH"
+	cont "for our POKéMON"
+	cont "products."
+	done
+
+.SilphWorkerM3AfterText:
+	text "Come work for"
+	line "SILPH when you"
+	cont "get older!"
+	done
+
+.SilphWorkerM3Script:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer .SilphWorkerM3AfterText
+	jumptextfaceplayer .SilphWorkerM3BeforeText
 
 .Rocket1SeenText:
 	text "I am one of the 4"

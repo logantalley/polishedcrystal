@@ -19,7 +19,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo5F.asm"
 	bg_event 15, 11, BGEVENT_IFNOTSET, .CardKeyDoor3
 
 	def_object_events
-	object_event 13, 9, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO5F_SILPH_WORKER_M
+	object_event 13, 9, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphWorkerMScript, -1 ; TEXT_SILPHCO5F_SILPH_WORKER_M
 	object_event 8, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, .Rocket1Trainer, EVENT_HIDE_SILPH_CO_5F_1 ; TEXT_SILPHCO5F_ROCKET1, OPP_ROCKET, 28
 	object_event 8, 3, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .ScientistTrainer, EVENT_HIDE_SILPH_CO_5F_2 ; TEXT_SILPHCO5F_SCIENTIST, OPP_SCIENTIST, 6
 	object_event 18, 10, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .RockerTrainer, EVENT_HIDE_SILPH_CO_5F_3 ; TEXT_SILPHCO5F_ROCKER, OPP_JUGGLER, 1
@@ -46,9 +46,23 @@ INCLUDE "data/maps/yellow_warps/SilphCo5F.asm"
 	card_key_lock EVENT_SILPH_CO_5_UNLOCKED_DOOR3, 14, 10, $5f
 	endcallback
 
-.Todo:
-	text "TODO"
+.SilphWorkerMBeforeText:
+	text "TEAM ROCKET is"
+	line "in an uproar over"
+	cont "some intruder."
+	cont "That's you right?"
 	done
+
+.SilphWorkerMAfterText:
+	text "TEAM ROCKET took"
+	line "off! You're our"
+	cont "hero! Thank you!"
+	done
+
+.SilphWorkerMScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer .SilphWorkerMAfterText
+	jumptextfaceplayer .SilphWorkerMBeforeText
 
 .Rocket1SeenText:
 	text "I heard a kid was"

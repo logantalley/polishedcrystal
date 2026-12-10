@@ -361,6 +361,8 @@ CI, so runtime checks are manual.
    Importer: texts that print their own local .Text (Route 16 gate kids, Bike
    Shop, Pewter Mart, S.S. Anne). Silph Co 9F nurse heals until Giovanni falls;
    the Cerulean burglary victim checks for the Dig TM.
+   Importer: Silph Co workers' SilphCo6FBeatGiovanniPrintDEOrPrintHLScript texts
+   become event texts. Hideout B1F: the last grunt's win opens the door.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
