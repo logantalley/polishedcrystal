@@ -16,7 +16,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo10F.asm"
 	def_object_events
 	object_event 1, 9, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .RocketTrainer, EVENT_HIDE_SILPH_CO_10F_1 ; TEXT_SILPHCO10F_ROCKET, OPP_ROCKET, 39
 	object_event 10, 2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, .ScientistTrainer, EVENT_HIDE_SILPH_CO_10F_2 ; TEXT_SILPHCO10F_SCIENTIST, OPP_SCIENTIST, 11
-	object_event 9, 15, SPRITE_LADY, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, EVENT_HIDE_SILPH_CO_10F_3 ; TEXT_SILPHCO10F_SILPH_WORKER_F
+	object_event 9, 15, SPRITE_LADY, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphWorkerFScript, EVENT_HIDE_SILPH_CO_10F_3 ; TEXT_SILPHCO10F_SILPH_WORKER_F
 	tmhmball_event 2, 12, TM_EARTHQUAKE, EVENT_HIDE_SILPH_CO_10F_ITEM_1 ; TEXT_SILPHCO10F_TM_EARTHQUAKE
 	itemball_event 4, 14, RARE_CANDY, 1, EVENT_HIDE_SILPH_CO_10F_ITEM_2 ; TEXT_SILPHCO10F_RARE_CANDY
 	itemball_event 5, 11, CARBOS, 1, EVENT_HIDE_SILPH_CO_10F_ITEM_3 ; TEXT_SILPHCO10F_CARBOS
@@ -63,6 +63,17 @@ INCLUDE "data/maps/yellow_warps/SilphCo10F.asm"
 	cont "Then go on home!"
 	done
 
-.Todo:
-	text "TODO"
+.SilphWorkerFBeforeText:
+	text "Waaaaa!"
+	line "I'm scared!"
 	done
+
+.SilphWorkerFAfterText:
+	text "Please keep quiet"
+	line "about my crying!"
+	done
+
+.SilphWorkerFScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer .SilphWorkerFAfterText
+	jumptextfaceplayer .SilphWorkerFBeforeText

@@ -18,7 +18,7 @@ INCLUDE "data/maps/yellow_warps/GameCorner.asm"
 	object_event 2, 13, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Beauty2Text, -1 ; TEXT_GAMECORNER_BEAUTY2
 	object_event 5, 11, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_GAMECORNER_FISHING_GURU1
 	object_event 8, 11, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .MiddleAgedWomanText, -1 ; TEXT_GAMECORNER_MIDDLE_AGED_WOMAN
-	object_event 8, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_GAMECORNER_GYM_GUIDE
+	object_event 8, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .GymGuideScript, -1 ; TEXT_GAMECORNER_GYM_GUIDE
 	object_event 11, 15, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GamblerText, -1 ; TEXT_GAMECORNER_GAMBLER
 	object_event 14, 11, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_GAMECORNER_MIDDLE_AGED_MAN2
 	object_event 17, 13, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_GAMECORNER_FISHING_GURU2
@@ -53,6 +53,34 @@ INCLUDE "data/maps/yellow_warps/GameCorner.asm"
 	text "I'm having a"
 	line "wonderful time!"
 	done
+
+.GymGuideBeforeText:
+	text "Hey!"
+	para "You have better"
+	line "things to do,"
+	cont "champ in making!"
+	para "CELADON GYM's"
+	line "LEADER is ERIKA!"
+	cont "She uses grass-"
+	cont "type POKéMON!"
+	para "She might appear"
+	line "docile, but don't"
+	cont "be fooled!"
+	done
+
+.GymGuideAfterText:
+	text "They offer rare"
+	line "POKéMON that can"
+	cont "be exchanged for"
+	cont "your coins."
+	para "But, I just can't"
+	line "seem to win!"
+	done
+
+.GymGuideScript:
+	checkevent EVENT_BEAT_ERIKA
+	iftrue_jumptextfaceplayer .GymGuideAfterText
+	jumptextfaceplayer .GymGuideBeforeText
 
 .GamblerText:
 	text "Games are scary!"

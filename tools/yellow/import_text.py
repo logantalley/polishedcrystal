@@ -129,19 +129,26 @@ def item_gift(impl):
     return Gift(events.pop() if events else None, items[0][0].rstrip(','), far(offer), far(after), explain[0], far(refused))
 
 
-EVENT_TEXT = re.compile(r'text_asm\nCheckEvent (EVENT_\w+)\njr (n?z), (\.\w+)\nld hl, (\.\w+)\ncall PrintText\n'
-                        r'jr (\.\w+)\n\3:?\nld hl, (\.\w+)\ncall PrintText\n\5:?\njp TextScriptEnd\n(.*)', re.S)
+EVENT_TEXTS = [  # (event, jr cc, text shown on cc, other text, local texts)
+    re.compile(r'text_asm\nCheckEvent (?P<ev>EVENT_\w+)\njr (?P<cc>n?z), (?P<j>\.\w+)\nld hl, (?P<no>\.?\w+)\n'
+               r'call PrintText\njr (?P<d>\.\w+)\n(?P=j):?\nld hl, (?P<yes>\.?\w+)\ncall PrintText\n(?P=d):?\n'
+               r'jp TextScriptEnd\n?(?P<rest>.*)', re.S),
+    re.compile(r'text_asm\nCheckEvent (?P<ev>EVENT_\w+)\nld hl, (?P<yes>\.?\w+)\njr (?P<cc>n?z), (?P<j>\.\w+)\n'
+               r'ld hl, (?P<no>\.?\w+)\n(?P=j):?\ncall PrintText\njp TextScriptEnd\n?(?P<rest>.*)', re.S)]
 EventText = namedtuple('EventText', 'event before after')
 
 
-def event_text(impl):
+def event_text(impl, scripts):
     """Yellow's two-text NPC (one text before an event, one after) as an EventText of far labels, else None."""
-    m = EVENT_TEXT.fullmatch('\n'.join(impl))
-    locs = m and dict(re.findall(r'^(\.\w+):?\ntext_far (\S+)\ntext_end$', m[7], re.M))
-    if not locs or m[4] not in locs or m[6] not in locs:
+    m = next(filter(None, (r.fullmatch('\n'.join(impl)) for r in EVENT_TEXTS)), None)
+    if not m:
         return None
-    jumped, fell = locs[m[6]], locs[m[4]]
-    return EventText(m[1], *((fell, jumped) if m[2] == 'nz' else (jumped, fell)))
+    locs = dict(re.findall(r'^(\.\w+):?\ntext_far (\S+)\ntext_end$', m['rest'], re.M))
+    far = lambda lab: locs.get(lab) or far_label(scripts.get(lab, []), scripts)
+    yes, no = far(m['yes']), far(m['no'])
+    if not (yes and no):
+        return None
+    return EventText(m['ev'], *((no, yes) if m['cc'] == 'nz' else (yes, no)))
 
 
 def callee(impl, scripts):
@@ -198,7 +205,7 @@ def texts(Y, chars):
                 out[m[2]] = ('nurse', None)
             elif (g := item_gift(callee(impl, scripts))):
                 out[m[2]] = ('gift', g)
-            elif (e := event_text(callee(impl, scripts))):
+            elif (e := event_text(callee(impl, scripts), scripts)):
                 out[m[2]] = ('event', e)
             elif (pc := convert(far.get(far_label(impl, scripts), []), chars)):
                 out[m[2]] = ('text', pc, *filter(None, [cry_split(impl)[1]]))

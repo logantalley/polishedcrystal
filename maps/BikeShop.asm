@@ -19,11 +19,27 @@ INCLUDE "data/maps/yellow_warps/BikeShop.asm"
 	def_object_events
 	object_event 6, 2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_BIKESHOP_CLERK
 	object_event 5, 6, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_BIKESHOP_MIDDLE_AGED_WOMAN
-	object_event 1, 3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_BIKESHOP_YOUNGSTER
+	object_event 1, 3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .YoungsterScript, -1 ; TEXT_BIKESHOP_YOUNGSTER
 
 .Todo:
 	text "TODO"
 	done
+
+.YoungsterBeforeText:
+	text "These BIKEs are"
+	line "cool, but they're"
+	cont "way expensive!"
+	done
+
+.YoungsterAfterText:
+	text "Wow. Your BIKE is"
+	line "really cool!"
+	done
+
+.YoungsterScript:
+	checkevent EVENT_GOT_BICYCLE
+	iftrue_jumptextfaceplayer .YoungsterAfterText
+	jumptextfaceplayer .YoungsterBeforeText
 
 .NewBicycleText:
 	text "A shiny new"

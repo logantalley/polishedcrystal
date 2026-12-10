@@ -16,7 +16,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo3F.asm"
 	bg_event 17,  9, BGEVENT_IFNOTSET, .CardKeyDoor2
 
 	def_object_events
-	object_event 24, 8, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_SILPHCO3F_SILPH_WORKER_M
+	object_event 24, 8, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .SilphWorkerMScript, -1 ; TEXT_SILPHCO3F_SILPH_WORKER_M
 	object_event 20, 7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .RocketTrainer, EVENT_HIDE_SILPH_CO_3F_1 ; TEXT_SILPHCO3F_ROCKET, OPP_ROCKET, 25
 	object_event 7, 9, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .ScientistTrainer, EVENT_HIDE_SILPH_CO_3F_2 ; TEXT_SILPHCO3F_SCIENTIST, OPP_SCIENTIST, 4
 	itemball_event 8, 5, HYPER_POTION, 1, EVENT_HIDE_SILPH_CO_3F_ITEM ; TEXT_SILPHCO3F_HYPER_POTION
@@ -32,9 +32,21 @@ INCLUDE "data/maps/yellow_warps/SilphCo3F.asm"
 	card_key_lock EVENT_SILPH_CO_3_UNLOCKED_DOOR2, 16, 8, $5f
 	endcallback
 
-.Todo:
-	text "TODO"
+.SilphWorkerMBeforeText:
+	text "I work for SILPH."
+	line "What should I do?"
 	done
+
+.SilphWorkerMAfterText:
+	text "<PLAYER>! You and"
+	line "your POKéMON"
+	cont "saved us!"
+	done
+
+.SilphWorkerMScript:
+	checkevent EVENT_BEAT_SILPH_CO_GIOVANNI
+	iftrue_jumptextfaceplayer .SilphWorkerMAfterText
+	jumptextfaceplayer .SilphWorkerMBeforeText
 
 .RocketSeenText:
 	text "Quit messing with"

@@ -229,8 +229,11 @@ CI, so runtime checks are manual.
    first) Giovanni walks down to the boardroom door and battles (GIOVANNI 2). Winning
    runs Yellow's Team Rocket leaves list (`event_range` over consecutive hide
    flags in Saffron and Silph Co) and shows the 1F receptionist.
+   Yellow's coord index swaps its two cases on Silph 7F and 11F (the 7F rival
+   would walk onto the player); the port picks walks and facings by geometry.
    M4r event texts (generated): NPCs whose Yellow text_asm prints one text before
-   an event and another after (`import_text.event_text`) become
+   an event and another after (`import_text.event_text`, both of Yellow's code
+   shapes) become
    checkevent/iftrue_jumptextfaceplayer scripts.
    M4s Silph Co 7F (hand-edited): the rival stops you at (3,2)/(3,3), battles
    (`load_rival`: Yellow's wRivalStarter party, from the lab result and Route 22's

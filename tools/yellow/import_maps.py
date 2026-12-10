@@ -418,7 +418,7 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors):
     def lab(tid):
         kind, body = txt.get(tid, ('todo', None))[:2]
         name = '.Todo' if kind != 'text' else '.' + T.camel(tid.removeprefix(pre)) + 'Text'
-        used[name] = body
+        used[name] = body if kind == 'text' else None
         return name
 
     def obj(o, f):
