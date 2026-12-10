@@ -384,6 +384,7 @@ CI, so runtime checks are manual.
    Indigo Plateau's link receptionist.
    Viridian school: the notebook's pages (yes/no per page) and the status
    blackboard (one 5-item list; B quits). Vermilion Gym's can behind Surge.
+   Celadon Mansion roof house: Yellow's link-cable tips menu.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
