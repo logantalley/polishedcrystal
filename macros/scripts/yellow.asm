@@ -805,3 +805,16 @@ rept \2
 	step_\1
 endr
 ENDM
+
+; Fan Club rivals: each fan's boast sets \2; one that finds \1 (the other's
+; boast) set clears it and outdoes it with \4 instead of \3.
+MACRO fan_boast
+	faceplayer
+	checkevent \1
+	iftruefwd .better\@
+	setevent \2
+	jumptext \3
+.better\@
+	clearevent \1
+	jumptext \4
+ENDM

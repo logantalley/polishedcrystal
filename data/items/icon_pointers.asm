@@ -288,7 +288,7 @@ KeyItemIconPointers:
 	dba GSBallIcon
 	dba SSTicketIcon
 	dba PassIcon
-	dba OrangeTicketIcon
+	dba BikeVoucherIcon
 	dba MysticTicketIcon
 	dba OldSeaMapIcon
 	dba LiftKeyIcon

@@ -286,7 +286,7 @@ KeyItemDescriptions:
 	dw GSBallDesc
 	dw SSTicketDesc
 	dw PassDesc
-	dw OrangeTicketDesc
+	dw BikeVoucherDesc
 	dw MysticTicketDesc
 	dw OldSeaMapDesc
 	dw LiftKeyDesc
@@ -1636,7 +1636,11 @@ BlueCardDesc:
 	next "points."
 	done
 
-OrangeTicketDesc:
+BikeVoucherDesc:
+	text "Trade it for a"
+	next "Bicycle."
+	done
+
 MysticTicketDesc:
 	text "A ticket for the"
 	next "Seagallop Ferry."

@@ -29,7 +29,7 @@ KeyItemNames::
 	li "GS Ball"
 	li "S.S.Ticket"
 	li "Pass"
-	li "OrangeTicket"
+	li "Bike Voucher"
 	li "MysticTicket"
 	li "Old Sea Map"
 	li "Lift Key"

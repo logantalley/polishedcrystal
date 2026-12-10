@@ -663,7 +663,7 @@ DEF NUM_CANDIES EQU const_value - 1
 	const GS_BALL      ; 1a
 	const S_S_TICKET   ; 1b
 	const PASS         ; 1c
-	const ORANGETICKET ; 1d
+	const BIKE_VOUCHER ; 1d
 	const MYSTICTICKET ; 1e
 	const OLD_SEA_MAP  ; 1f
 	const LIFT_KEY     ; 20
@@ -681,6 +681,7 @@ DEF NUM_KEY_ITEMS EQU const_value - 1
 	const_def 1
 	const NAM_APRICORN_BOX
 	const NAM_BICYCLE
+	const NAM_BIKE_VOUCHER
 	const NAM_BLUE_CARD
 	const NAM_CANDY_JAR
 	const NAM_CARD_KEY
@@ -701,7 +702,6 @@ DEF NUM_KEY_ITEMS EQU const_value - 1
 	const NAM_OAKS_PARCEL
 	const NAM_OLD_ROD
 	const NAM_OLD_SEA_MAP
-	const NAM_ORANGETICKET
 	const NAM_OVAL_CHARM
 	const NAM_PASS
 	const NAM_POKE_FLUTE

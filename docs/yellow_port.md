@@ -367,6 +367,10 @@ CI, so runtime checks are manual.
    (dex_sign).
    Cerulean badge house: Yellow's eight explanations, as two 5-item menu pages
    (PC's menus space items two rows apart, so nine don't fit).
+   Bike Voucher (PC's unused OrangeTicket key item, renamed): the Fan Club
+   chairman gives it after his story; the Bike Shop trades it for the Bicycle.
+   The fans' rival boasts alternate as in Yellow. Not ported: the chairman's
+   Game Boy Printer photos and the fans' lines about them.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
