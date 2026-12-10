@@ -186,6 +186,7 @@ INCLUDE "data/maps/yellow_warps/VermilionCity.asm"
 	writetext .MachopText
 	cry MACHOP
 	waitsfx
+	promptbutton
 	writetext .StompingText
 	waitendtext
 

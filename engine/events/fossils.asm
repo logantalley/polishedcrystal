@@ -49,7 +49,7 @@ AskResurrectFossilScript::
 	verticalmenu
 	closewindow
 	ifequalfwd $1, ResurrectHelixFossil
-	ifequalfwd $2, ResurrectOldAmber
+	ifequal $2, ResurrectOldAmber
 	sjumpfwd .maybe_later
 
 .ask_dome_amber

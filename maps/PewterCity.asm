@@ -39,8 +39,8 @@ INCLUDE "data/maps/yellow_warps/PewterCity.asm"
 	clearevent EVENT_BOUGHT_MUSEUM_TICKET
 	endcallback
 
-; The guide leads along \2; the player first steps from beside him (\3 to \6 =
-; from his left, right, above and below) onto the tile behind his first step.
+; A guide leads with follow; the player first steps to a side his first step
+; doesn't cross (museum: below, gym: right), lest they walk through each other.
 .MuseumGuyScript:
 	faceplayer
 	opentext
@@ -134,6 +134,7 @@ INCLUDE "data/maps/yellow_warps/PewterCity.asm"
 	steps up, 6
 	steps left, 13
 	steps up, 3
+	step_left
 	step_end
 
 .BehindFromLeft:
@@ -153,16 +154,12 @@ INCLUDE "data/maps/yellow_warps/PewterCity.asm"
 	step_end
 
 .MuseumGuyLeaves:
-	step_left
 	steps down, 4
 	step_end
 
-; Yellow's first step down would need the player on the ledge above him, so he
-; steps left first; behind is (36, 16).
 .ToGym: ; from (35, 16)
-	step_left
 	steps down, 2
-	steps left, 14
+	steps left, 15
 	steps up, 5
 	steps left, 11
 	steps down, 5

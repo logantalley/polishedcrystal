@@ -355,9 +355,9 @@ CI, so runtime checks are manual.
    M4az Gates and Pewter: the Cycling Road guards (bike_guard: no Bicycle walks
    the player back), the Route 22 gate's Boulder Badge check (a badge holder
    passes silently; Yellow greets once), Lavender's ghost girl, Pewter's repel
-   gardener and its two guides. The guides lead with `follow` after a step or
-   two onto the tile behind their first move; the gym guy steps left first,
-   since the tile behind his first step down is a ledge.
+   gardener and its two guides. The guides lead with `follow` after the player
+   steps to a side their first move doesn't cross (else the two swap tiles).
+   They play PC's MUSIC_SHOW_ME_AROUND for Yellow's museum guy tune.
    Importer: texts that print their own local .Text (Route 16 gate kids, Bike
    Shop, Pewter Mart, S.S. Anne). Silph Co 9F nurse heals until Giovanni falls;
    the Cerulean burglary victim checks for the Dig TM.
