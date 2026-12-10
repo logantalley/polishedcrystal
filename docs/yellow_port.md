@@ -376,6 +376,7 @@ CI, so runtime checks are manual.
    Diploma and the artist offers PC's diploma printing.
    ask: yes/no NPCs (Lavender ghost girl, Pewter gardener, Safari gate worker).
    Copycat: a Poké Doll for TM31 (PC's Attract); her diary PC reads facing up.
+   Day Care: PC's day-care man (its wording and prices; one Pokémon, no eggs).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
