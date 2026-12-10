@@ -711,3 +711,36 @@ MACRO boulder_hole
 	earthquake 80
 	end
 ENDM
+
+; Oak's aide: \3 (given by \2) once by event \5 for \1 kinds caught; \4 names it.
+; Needs the map's .AfterText, shown after the gift.
+MACRO oaks_aide
+	faceplayer
+	opentext
+	checkevent \5
+	iftruefwd .after\@
+	setval \1
+	getnum STRING_BUFFER_4
+	getstring .name\@, STRING_BUFFER_3
+	farwritetext _OaksAideHiText
+	yesorno
+	iffalsefwd .no\@
+	setval16 \1
+	special CountCaught
+	iffalsefwd .uhoh\@
+	farwritetext _OaksAideHereYouGoText
+	\2 \3
+	iffalse_endtext
+	setevent \5
+.after\@
+	writetext .AfterText
+	waitendtext
+.no\@
+	farwritetext _OaksAideComeBackText
+	waitendtext
+.uhoh\@
+	farwritetext _OaksAideUhOhText
+	waitendtext
+.name\@
+	db \4, "@"
+ENDM

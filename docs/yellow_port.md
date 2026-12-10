@@ -325,6 +325,9 @@ CI, so runtime checks are manual.
    hole hides itself and shows the floor below's matching boulder, as Yellow's
    toggles do. B3F/B4F currents are still open: PC has no forced-surf currents,
    and players dropping through B2F's holes land on water (Surf gets them out).
+   M4aq Oak's aides (oaks_aide, shared texts in common.asm): Route 2 gives
+   TM70 Flash (PC's Flash is a TM), Route 11 the Itemfinder, Route 15 PC's
+   Exp.Share in place of Exp.All, with its description rewritten to match.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
