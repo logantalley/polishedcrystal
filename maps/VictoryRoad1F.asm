@@ -35,9 +35,9 @@ INCLUDE "data/maps/yellow_warps/VictoryRoad1F.asm"
 	endcallback
 
 .StoneTable:
-	stonetable 5, VICTORYROAD1F_BOULDER1, .Switch
-	stonetable 5, VICTORYROAD1F_BOULDER2, .Switch
-	stonetable 5, VICTORYROAD1F_BOULDER3, .Switch
+	stonetable 4, VICTORYROAD1F_BOULDER1, .Switch
+	stonetable 4, VICTORYROAD1F_BOULDER2, .Switch
+	stonetable 4, VICTORYROAD1F_BOULDER3, .Switch
 	db -1
 
 .Switch:

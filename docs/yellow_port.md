@@ -321,10 +321,10 @@ CI, so runtime checks are manual.
    each gets a `<MAP>_SWITCHn_PRESSED` block without the stone warp. The maps
    use switch_tiles/switch_pressed, and RefreshBoulderCollision stops a boulder
    resting on a pressed switch from re-triggering. Route 23 resets the floors.
-   M4ap Seafoam boulder holes (boulder_hole): any hole-able boulder in either
+   M4ap Seafoam boulder holes (boulder_hole): any boulder in either
    hole hides itself and shows the floor below's matching boulder, as Yellow's
    toggles do. B3F/B4F currents are still open: PC has no forced-surf currents,
-   and players dropping through B2F's holes land on water (Surf gets them out).
+   and players dropping through B2F's holes land on water (PC starts surfing).
    M4aq Oak's aides (oaks_aide, shared texts in common.asm): Route 2 gives
    TM70 Flash (PC's Flash is a TM), Route 11 the Itemfinder, Route 15 PC's
    Exp.Share in place of Exp.All, with its description rewritten to match.
