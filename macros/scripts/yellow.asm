@@ -800,9 +800,14 @@ MACRO bike_guard
 ENDM
 
 ; \2 steps in direction \1 (a movement data run).
+; \2 steps \1; \3 (e.g. fast) picks the speed.
 MACRO steps
 rept \2
-	step_\1
+	IF _NARG > 2
+		\3_step_\1
+	ELSE
+		step_\1
+	ENDC
 endr
 ENDM
 
@@ -822,6 +827,17 @@ MACRO seafoam_scenes
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .ResetArrive
+ENDM
+
+; Leave by the water exit at the player's (20|21, 17) for \1's.
+MACRO seafoam_exit
+	readmem wXCoord
+	ifequalfwd 21, .x21\@
+	warp \1, 20, 17
+	end
+.x21\@
+	warp \1, 21, 17
+	end
 ENDM
 
 ; Fan Club rivals: each fan's boast sets \2; one that finds \1 (the other's

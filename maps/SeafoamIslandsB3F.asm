@@ -6,6 +6,8 @@ INCLUDE "data/maps/yellow_warps/SeafoamIslandsB3F.asm"
 
 	def_coord_events
 	coord_event 15,  8, SCENE_ALWAYS, .StepsCurrent
+	coord_event 20, 17, SCENE_ALWAYS, .Exit
+	coord_event 21, 17, SCENE_ALWAYS, .Exit
 
 	def_bg_events
 	bg_event  9, 16, BGEVENT_ITEM + MAX_ELIXIR, EVENT_SEAFOAM_ISLANDS_B3F_HIDDEN_MAX_ELIXIR ; HiddenItems
@@ -58,19 +60,23 @@ INCLUDE "data/maps/yellow_warps/SeafoamIslandsB3F.asm"
 	applymovement PLAYER, .Steps
 	sjump .ToB4F
 
+; Dammed, the water exit is open both ways.
+.Exit:
+	seafoam_exit SEAFOAM_ISLANDS_B4F
+
 ; Yellow's joypad lists, played last-first.
 .HoleRight:
-	step_left
+	fast_step_left
 .HoleLeft:
-	steps down, 4
-	steps right, 2
-	steps down, 6
+	steps down, 4, fast
+	steps right, 2, fast
+	steps down, 6, fast
 	step_end
 
 .Steps:
-	steps down, 3
-	steps right, 5
-	steps down, 6
+	steps down, 3, fast
+	steps right, 5, fast
+	steps down, 6, fast
 	step_end
 
 .Stones:

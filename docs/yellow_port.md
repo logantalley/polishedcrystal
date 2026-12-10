@@ -385,14 +385,18 @@ CI, so runtime checks are manual.
    blackboard (one 5-item list; B quits; the burn line names PC's ATTACK drop,
    not Gen 1's speed). Vermilion Gym's can behind Surge (any facing).
    Celadon Mansion roof house: Yellow's link-cable tips menu.
-   Seafoam currents (seafoam_scenes, checkdammed; one wSeafoamSceneID for
-   B3F/B4F): a NEWMAP-armed deferred arrival script. Until B2F's boulders dam
-   it, B3F's current sweeps the player from the steps (15,8) or B2F's hole
-   landings down to B4F (an explicit warp: the exit sits on water), and B4F
-   pushes them up off its exit. Until B3F's boulders dam B4F's current, its
-   hole landings carry the player ashore at (7,10). Paths are Yellow's joypad
-   lists played last-first; the left hole on B4F steps right first to share
-   the right path (same landing).
+   Seafoam currents (seafoam_scenes, checkdammed, seafoam_exit; one
+   wSeafoamSceneID for B3F/B4F): a NEWMAP-armed deferred arrival script plus
+   coord events. Until B2F's boulders dam it, B3F's current sweeps the player
+   from the steps (15,8) or B2F's hole landings down to B4F (an explicit warp:
+   the exit sits on water), and B4F pushes them up off its exit (Yellow's
+   (20|21,16|17) tiles). Dammed, the (20|21,17) exits link B3F and B4F both
+   ways. Until B3F's boulders dam B4F's current, its hole landings carry the
+   player ashore at (7,10), walking the last step. Currents move at surf
+   speed (fast steps); paths are Yellow's joypad lists played last-first (the
+   left B4F hole steps right first to share the right path). Surf's first step
+   now runs a coord event on the tile it enters (Yellow checks tiles every
+   frame), so surfing onto (15,8) is swept too.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

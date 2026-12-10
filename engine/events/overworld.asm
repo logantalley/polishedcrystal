@@ -546,7 +546,21 @@ AutoSurfScript:
 ; step into the water
 	special Special_SurfStartStep ; (slow_step_x, step_end)
 	applymovement PLAYER, wMovementBuffer ; PLAYER, MovementBuffer
+	callasm .CoordEvent
 	end
+
+.CoordEvent:
+; Yellow checks its tiles every frame: run a coord event surfed onto.
+	call CheckCurrentMapCoordEvents
+	ret nc
+	ld a, [wMapScriptsBank]
+	ldh [hScriptBank], a
+	ld hl, wCurCoordEventScriptAddr
+	ld a, [hli]
+	ldh [hScriptPos], a
+	ld a, [hl]
+	ldh [hScriptPos + 1], a
+	ret
 
 CantSurfText:
 	text_farend _CantSurfText

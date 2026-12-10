@@ -44,6 +44,7 @@ WARP_COLLS = {'DOOR', 'LADDER', 'WARP_CARPET_DOWN', 'WARP_PANEL', 'HOLE'}
 IN_FRONT_MAPS = {'ROCKET_HIDEOUT_B1F', 'ROCKET_HIDEOUT_B2F', 'ROCKET_HIDEOUT_B4F', 'ROCK_TUNNEL_1F'}
 IN_FRONT_TILESETS = {'OVERWORLD', 'SHIP', 'SHIP_PORT', 'PLATEAU'}
 EDGE_MAPS = {'SS_ANNE_3F'}
+SCRIPTED_WARP_MAPS = {'SEAFOAM_ISLANDS_B3F', 'SEAFOAM_ISLANDS_B4F'}  # water exits: coord events
 BOW_TILE = 0x15  # SS_ANNE_BOW warps facing this tile, any direction
 LAST_MAP_TILESETS = {'OVERWORLD', 'PLATEAU'}  # Gen 1 only records outdoor maps
 CUT_TREE_TILES = {'OVERWORLD': 0x3d, 'GYM': 0x50}
@@ -229,7 +230,7 @@ def collisions(m, y, tsb, tsc, facing, warn=warn, switches=True):
             dirs = sorted((d for d in DIRS if warps_facing(d)),
                           key=lambda d: cells.get((x + DIRS[d][0], yy + DIRS[d][1])) == 'FLOOR')
             if dirs and cells[x, yy] != 'FLOOR':
-                if m.const not in ALT_BLOCKS:  # scripted doors: closed on purpose
+                if m.const not in ALT_BLOCKS | SCRIPTED_WARP_MAPS:  # scripted: closed on purpose
                     warn(f'{m.name}: warp ({x}, {yy}) on {cells[x, yy]} left unwalkable')
             elif dirs:
                 cells[x, yy] = f'WARP_CARPET_{dirs[0]}'
