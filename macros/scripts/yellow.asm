@@ -839,6 +839,11 @@ MACRO seafoam_exit
 	end
 ENDM
 
+; hScriptVar = the starter Pikachu's happiness (0 if it isn't in the party).
+MACRO getpikahappy
+	callasm GetPikachuHappiness
+ENDM
+
 ; Fan Club rivals: each fan's boast sets \2; one that finds \1 (the other's
 ; boast) set clears it and outdoes it with \4 instead of \3. After the
 ; voucher has left the club, \5 instead.

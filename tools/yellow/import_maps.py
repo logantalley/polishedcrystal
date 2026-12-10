@@ -230,7 +230,7 @@ def collisions(m, y, tsb, tsc, facing, warn=warn, switches=True):
             dirs = sorted((d for d in DIRS if warps_facing(d)),
                           key=lambda d: cells.get((x + DIRS[d][0], yy + DIRS[d][1])) == 'FLOOR')
             if dirs and cells[x, yy] != 'FLOOR':
-                if m.const not in ALT_BLOCKS | SCRIPTED_WARP_MAPS:  # scripted: closed on purpose
+                if m.const not in ALT_BLOCKS.keys() | SCRIPTED_WARP_MAPS:  # scripted: closed on purpose
                     warn(f'{m.name}: warp ({x}, {yy}) on {cells[x, yy]} left unwalkable')
             elif dirs:
                 cells[x, yy] = f'WARP_CARPET_{dirs[0]}'

@@ -417,5 +417,14 @@ CI, so runtime checks are manual.
    it (Yellow's cutscenes); other party changes (items, PC, trades,
    evolution, Oak's lab heal) take effect on the next map. Leaving the
    water, it waits a step on the water tile.
+   M5b: talking to Pikachu shows Yellow's reaction by the starter's PC
+   happiness (Yellow's neutral-mood column: looks away / down / blinks /
+   happy / jumps / fond / loves), or asleep, unwell, or trembling in Pokémon
+   Tower, with its cry (none asleep); text stands in for Yellow's animated
+   pics (M7). Yellow's mood and its event modifiers aren't ported.
+   getpikahappy (0 without the starter): Melanie gives Bulbasaur at 147+, the
+   Museum 2F hiker and the Celadon Mansion granny (cry at 251+) react as in
+   Yellow. Summer Beach House shows Yellow's no-surfing-Pikachu texts (the
+   surfing minigame isn't ported).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

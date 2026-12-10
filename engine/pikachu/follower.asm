@@ -106,6 +106,10 @@ ShouldPikachuFollow:
 	ld a, [wPlayerState]
 	cp PLAYER_RUN + 1 ; walking or running
 	ret nc
+	; fallthrough
+
+; carry and hl = party mon if the player's own starter Pikachu, not fainted, is in the party.
+FindStarterPikachu:
 	ld a, [wPartyCount]
 	ld b, a
 	inc b
@@ -183,10 +187,153 @@ ShouldPikachuFollow:
 	and a
 	ret
 
-FollowingPikachuScript:
-	showcrytext .Text, PIKACHU
-	end
+; Yellow's reactions, by the starter's happiness (Yellow's neutral mood
+; column), status and place. Yellow's animated pics: M7.
+	const_def
+	const PIKAEMOTE_SIDE_BLINK ; happiness <= 50
+	const PIKAEMOTE_SAD        ; <= 100
+	const PIKAEMOTE_BLINK      ; <= 130
+	const PIKAEMOTE_HAPPY      ; <= 160
+	const PIKAEMOTE_JUMP       ; <= 200
+	const PIKAEMOTE_HEART      ; <= 250
+	const PIKAEMOTE_2HEARTS
+	const PIKAEMOTE_SLEEP
+	const PIKAEMOTE_SICK
+	const PIKAEMOTE_SCARED     ; Pokémon Tower
 
-.Text:
-	text "PIKACHU: Pika!"
+FollowingPikachuScript:
+	faceplayer
+	callasm GetPikachuEmotion
+	ifequalfwd PIKAEMOTE_SLEEP, .quiet
+	cry PIKACHU
+.quiet
+	opentext
+	callasm .Print
+	waitendtext
+
+.Print:
+	ldh a, [hScriptVar]
+	ld hl, .Texts
+	add a
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	jmp PrintText
+
+.Texts:
+	dw .SideBlinkText
+	dw .SadText
+	dw .BlinkText
+	dw .HappyText
+	dw .JumpText
+	dw .HeartText
+	dw .TwoHeartsText
+	dw .SleepText
+	dw .SickText
+	dw .ScaredText
+
+.SideBlinkText:
+	text "PIKACHU looked"
+	line "away…"
 	done
+
+.SadText:
+	text "PIKACHU seems a"
+	line "little down."
+	done
+
+.BlinkText:
+	text "PIKACHU blinked"
+	line "at you."
+	done
+
+.HappyText:
+	text "PIKACHU looks"
+	line "happy!"
+	done
+
+.JumpText:
+	text "PIKACHU jumped"
+	line "for joy!"
+	done
+
+.HeartText:
+	text "PIKACHU is very"
+	line "fond of you!"
+	done
+
+.TwoHeartsText:
+	text "PIKACHU loves"
+	line "you!"
+	done
+
+.SleepText:
+	text "PIKACHU is fast"
+	line "asleep…"
+	done
+
+.SickText:
+	text "PIKACHU looks"
+	line "unwell…"
+	done
+
+.ScaredText:
+	text "PIKACHU is"
+	line "trembling!"
+	done
+
+; hScriptVar = the starter Pikachu's happiness, or 0 if it isn't in the party.
+GetPikachuHappiness::
+	call FindStarterPikachu
+	ld a, 0
+	jr nc, .done
+	ld de, MON_HAPPINESS
+	add hl, de
+	ld a, [hl]
+.done
+	ldh [hScriptVar], a
+	ret
+
+GetPikachuEmotion:
+	call FindStarterPikachu
+	ld c, PIKAEMOTE_HAPPY
+	jr nc, .done
+	push hl
+	ld de, MON_STATUS
+	add hl, de
+	ld b, [hl]
+	pop hl
+	ld de, MON_HAPPINESS
+	add hl, de
+	ld e, [hl]
+	ld c, PIKAEMOTE_SLEEP
+	ld a, b
+	and SLP_MASK
+	jr nz, .done
+	inc c ; PIKAEMOTE_SICK
+	ld a, b
+	and a
+	jr nz, .done
+	inc c ; PIKAEMOTE_SCARED
+	ld a, [wMapGroup]
+	cp GROUP_POKEMON_TOWER_1F
+	jr z, .done
+	ld hl, .Thresholds
+	ld c, -1
+.band
+	inc c
+	ld a, [hli]
+	cp e
+	jr c, .band
+.done
+	ld a, c
+	ldh [hScriptVar], a
+	ret
+
+.Thresholds:
+	db 50, 100, 130, 160, 200, 250, 255
