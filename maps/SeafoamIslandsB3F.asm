@@ -1,12 +1,11 @@
 SeafoamIslandsB3F_MapScriptHeader:
-	def_scene_scripts
-
-	def_callbacks
+	seafoam_scenes SEAFOAMB3F
 	callback MAPCALLBACK_CMDQUEUE, .Stones
 
 INCLUDE "data/maps/yellow_warps/SeafoamIslandsB3F.asm"
 
 	def_coord_events
+	coord_event 15,  8, SCENE_ALWAYS, .StepsCurrent
 
 	def_bg_events
 	bg_event  9, 16, BGEVENT_ITEM + MAX_ELIXIR, EVENT_SEAFOAM_ISLANDS_B3F_HIDDEN_MAX_ELIXIR ; HiddenItems
@@ -24,6 +23,55 @@ INCLUDE "data/maps/yellow_warps/SeafoamIslandsB3F.asm"
 	const SEAFOAMISLANDSB3F_BOULDER2
 	const SEAFOAMISLANDSB3F_BOULDER3
 	const SEAFOAMISLANDSB3F_BOULDER4
+
+; Until B2F's boulders dam it, the current sweeps the player down to B4F:
+; from the steps, or on landing from B2F's holes at (18|19, 7).
+.ResetArrive:
+	setscene SCENE_SEAFOAMB3F_ARRIVE
+	endcallback
+
+.ArriveScene:
+	sdefer .Arrive
+	end
+
+.Arrive:
+	setscene SCENE_SEAFOAMB3F_NOOP
+	readmem wYCoord
+	ifnotequal 7, .End
+	checkdammed EVENT_SEAFOAM3_BOULDER1_DOWN_HOLE, EVENT_SEAFOAM3_BOULDER2_DOWN_HOLE
+	iftruefwd .End
+	readmem wXCoord
+	ifequalfwd 18, .FromLeft
+	applymovement PLAYER, .HoleRight
+	sjumpfwd .ToB4F
+
+.FromLeft:
+	applymovement PLAYER, .HoleLeft
+.ToB4F:
+	warp SEAFOAM_ISLANDS_B4F, 20, 17
+.End:
+	end
+
+.StepsCurrent:
+	checkdammed EVENT_SEAFOAM3_BOULDER1_DOWN_HOLE, EVENT_SEAFOAM3_BOULDER2_DOWN_HOLE
+	iftrue .End
+	applymovement PLAYER, .Steps
+	sjump .ToB4F
+
+; Yellow's joypad lists, played last-first.
+.HoleRight:
+	step_left
+.HoleLeft:
+	steps down, 4
+	steps right, 2
+	steps down, 6
+	step_end
+
+.Steps:
+	steps down, 3
+	steps right, 5
+	steps down, 6
+	step_end
 
 .Stones:
 	usestonetable .StoneTable

@@ -806,6 +806,24 @@ rept \2
 endr
 ENDM
 
+; Seafoam's fast current. hScriptVar = TRUE once boulders \1 and \2 dam it.
+MACRO checkdammed
+	checkevent \1
+	iffalsefwd .open\@
+	checkevent \2
+.open\@
+ENDM
+
+; Seafoam arrivals: each new map runs \1 once, deferred until the player is in place.
+MACRO seafoam_scenes
+	def_scene_scripts
+	scene_script .ArriveScene, SCENE_\1_ARRIVE
+	scene_const SCENE_\1_NOOP
+
+	def_callbacks
+	callback MAPCALLBACK_NEWMAP, .ResetArrive
+ENDM
+
 ; Fan Club rivals: each fan's boast sets \2; one that finds \1 (the other's
 ; boast) set clears it and outdoes it with \4 instead of \3. After the
 ; voucher has left the club, \5 instead.

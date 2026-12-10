@@ -324,8 +324,7 @@ CI, so runtime checks are manual.
    resting on a pressed switch from re-triggering. Route 23 resets the floors.
    M4ap Seafoam boulder holes (boulder_hole): any boulder in either
    hole hides itself and shows the floor below's matching boulder, as Yellow's
-   toggles do. B3F/B4F currents are still open: PC has no forced-surf currents,
-   and players dropping through B2F's holes land on water (PC starts surfing).
+   toggles do.
    M4aq Oak's aides (oaks_aide, shared texts in common.asm): Route 2 gives
    TM70 Flash (PC's Flash is a TM), Route 11 the Itemfinder, Route 15 PC's
    Exp.Share in place of Exp.All, with its description rewritten to match.
@@ -386,6 +385,14 @@ CI, so runtime checks are manual.
    blackboard (one 5-item list; B quits; the burn line names PC's ATTACK drop,
    not Gen 1's speed). Vermilion Gym's can behind Surge (any facing).
    Celadon Mansion roof house: Yellow's link-cable tips menu.
+   Seafoam currents (seafoam_scenes, checkdammed; one wSeafoamSceneID for
+   B3F/B4F): a NEWMAP-armed deferred arrival script. Until B2F's boulders dam
+   it, B3F's current sweeps the player from the steps (15,8) or B2F's hole
+   landings down to B4F (an explicit warp: the exit sits on water), and B4F
+   pushes them up off its exit. Until B3F's boulders dam B4F's current, its
+   hole landings carry the player ashore at (7,10). Paths are Yellow's joypad
+   lists played last-first; the left hole on B4F steps right first to share
+   the right path (same landing).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

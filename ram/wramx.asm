@@ -1223,6 +1223,7 @@ wSSAnne2FSceneID:: db
 wAgathasRoomSceneID:: db
 wChampionsRoomSceneID:: db
 wLoreleisRoomSceneID:: db
+wSeafoamSceneID:: db ; B3F and B4F
 	ds 90 - (@ - wMapSceneVars)
 
 ; fight counts

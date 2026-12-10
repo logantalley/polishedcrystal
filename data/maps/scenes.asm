@@ -38,4 +38,6 @@ MapScenes::
 	scene_var LORELEIS_ROOM,                      wLoreleisRoomSceneID
 	scene_var AGATHAS_ROOM,                       wAgathasRoomSceneID
 	scene_var CHAMPIONS_ROOM,                     wChampionsRoomSceneID
+	scene_var SEAFOAM_ISLANDS_B3F,                wSeafoamSceneID
+	scene_var SEAFOAM_ISLANDS_B4F,                wSeafoamSceneID
 	db -1
