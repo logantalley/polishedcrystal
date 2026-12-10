@@ -307,6 +307,9 @@ CI, so runtime checks are manual.
    the hideout stairs (ALT_BLOCKS). Hidden coins (hidden_coins, generated flags;
    Yellow's 40-coin spot gives 20) and slot machines come from import_hidden.
    No lucky machine: every slot plays PC's normal odds.
+   M4al Saffron gate guards (saffron_guard): each gate takes Yellow's first
+   drink (Fresh Water, Soda Pop, Lemonade) once for all four, else turns the
+   player back. New flag EVENT_GAVE_SAFFRON_GUARDS_DRINK (save version bumped).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

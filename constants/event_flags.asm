@@ -16,6 +16,7 @@
 	const EVENT_BEAT_ELITE_FOUR ; set entering the Hall of Fame
 	const EVENT_LOST_TO_RIVAL_IN_OAKS_LAB ; Yellow keeps this in wRivalStarter
 	const EVENT_GOT_LAPRAS ; Yellow's BIT_GOT_LAPRAS
+	const EVENT_GAVE_SAFFRON_GUARDS_DRINK ; Yellow's BIT_GAVE_SAFFRON_GUARDS_DRINK
 
 ; Johto story events
 	const EVENT_GOT_A_POKEMON_FROM_ELM

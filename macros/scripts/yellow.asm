@@ -573,3 +573,39 @@ MACRO coin_gift
 	line "\2 coins!"
 	done
 ENDM
+
+; Saffron gate guard: .GuardScript (talk) and .GuardStopsScript (coord events,
+; the player turning \1) take Yellow's first drink, else send the player \2.
+MACRO saffron_guard
+.GuardStopsScript:
+	checkevent EVENT_GAVE_SAFFRON_GUARDS_DRINK
+	iftrue DoNothingScript
+	turnobject PLAYER, \1
+	sjumpfwd .drink\@
+.GuardScript:
+	faceplayer
+	checkevent EVENT_GAVE_SAFFRON_GUARDS_DRINK
+	iffalsefwd .drink\@
+	farjumptext _SaffronGateGuardThanksText
+.drink\@
+	takeitem FRESH_WATER
+	iftruefwd .give\@
+	takeitem SODA_POP
+	iftruefwd .give\@
+	takeitem LEMONADE
+	iftruefwd .give\@
+	opentext
+	farwritetext _SaffronGateGuardThirstyText
+	waitbutton
+	closetext
+	applyonemovement PLAYER, \2
+	end
+.give\@
+	setevent EVENT_GAVE_SAFFRON_GUARDS_DRINK
+	opentext
+	farwritetext _SaffronGateGuardParchedText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	farwritetext _SaffronGateGuardGoOnThroughText
+	waitendtext
+ENDM
