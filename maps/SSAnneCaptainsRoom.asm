@@ -23,7 +23,6 @@ INCLUDE "data/maps/yellow_warps/SSAnneCaptainsRoom.asm"
 	pause 60
 	playmapmusic
 	setevent EVENT_RUBBED_CAPTAINS_BACK
-	faceplayer
 	writetext .CaptainIFeelMuchBetterText
 	promptbutton
 	verbosegivetmhm HM_CUT

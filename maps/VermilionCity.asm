@@ -77,6 +77,7 @@ INCLUDE "data/maps/yellow_warps/VermilionCity.asm"
 	writetext .Sailor1FlashedTicketText
 	waitbutton
 	closetext
+	turnobject VERMILIONCITY_SAILOR1, UP
 .pass
 	end
 

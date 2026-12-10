@@ -40,7 +40,7 @@ INCLUDE "data/maps/yellow_warps/VermilionDock.asm"
 .ship
 	endcallback
 
-.ShipGone: ; dock floor over the gangway, water over the hull
+.ShipGone: ; dock edge over the gangway, open water over the hull
 	changeblock 10, 2, $01
 	changeblock 12, 2, $01
 	changeblock 14, 2, $01
