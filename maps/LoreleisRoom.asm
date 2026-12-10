@@ -25,7 +25,7 @@ INCLUDE "data/maps/yellow_warps/LoreleisRoom.asm"
 .ExitCallback:
 	checkevent EVENT_BEAT_LORELEIS_ROOM_TRAINER_0
 	iftruefwd .open
-	changeblock 4, 0, $24
+	changeblock 4, 0, LORELEIS_ROOM_EXIT_CLOSED
 	endcallback
 .open
 	changeblock 4, 0, LORELEIS_ROOM_EXIT_OPEN

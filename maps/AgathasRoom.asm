@@ -25,7 +25,7 @@ INCLUDE "data/maps/yellow_warps/AgathasRoom.asm"
 .ExitCallback:
 	checkevent EVENT_BEAT_AGATHAS_ROOM_TRAINER_0
 	iftruefwd .open
-	changeblock 4, 0, $3b
+	changeblock 4, 0, AGATHAS_ROOM_EXIT_CLOSED
 	endcallback
 .open
 	changeblock 4, 0, AGATHAS_ROOM_EXIT_OPEN

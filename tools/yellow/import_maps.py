@@ -35,8 +35,8 @@ WARPS = 'data/maps/yellow_warps'
 DIRS = {'UP': (0, -1), 'DOWN': (0, 1), 'LEFT': (-1, 0), 'RIGHT': (1, 0)}
 # Blocks scripts swap in (changeblock x, y): {map: {name: (x, y, block)}}.
 # Each gets its map-context collision variant as DEF <MAP>_<NAME>.
-ALT_BLOCKS = {m: {'EXIT_OPEN': (4, 0, b)} for m, b in
-              (('LORELEIS_ROOM', 0x05), ('BRUNOS_ROOM', 0x05), ('AGATHAS_ROOM', 0x0e))}
+ALT_BLOCKS = {m: {'EXIT_OPEN': (4, 0, o), 'EXIT_CLOSED': (4, 0, c)} for m, o, c in
+              (('LORELEIS_ROOM', 0x05, 0x24), ('BRUNOS_ROOM', 0x05, 0x24), ('AGATHAS_ROOM', 0x0e, 0x3b))}
 WARP_COLLS = {'DOOR', 'LADDER', 'WARP_CARPET_DOWN', 'WARP_PANEL', 'HOLE'}
 # Gen 1 ExtraWarpCheck: these warp when facing a listed warp tile, others at map edges
 IN_FRONT_MAPS = {'ROCKET_HIDEOUT_B1F', 'ROCKET_HIDEOUT_B2F', 'ROCKET_HIDEOUT_B4F', 'ROCK_TUNNEL_1F'}
@@ -225,7 +225,8 @@ def collisions(m, y, tsb, tsc, facing):
             dirs = sorted((d for d in DIRS if warps_facing(d)),
                           key=lambda d: cells.get((x + DIRS[d][0], yy + DIRS[d][1])) == 'FLOOR')
             if dirs and cells[x, yy] != 'FLOOR':
-                warn(f'{m.name}: warp ({x}, {yy}) on {cells[x, yy]} left unwalkable')
+                if m.const not in ALT_BLOCKS:  # scripted doors: closed on purpose
+                    warn(f'{m.name}: warp ({x}, {yy}) on {cells[x, yy]} left unwalkable')
             elif dirs:
                 cells[x, yy] = f'WARP_CARPET_{dirs[0]}'
             else:
@@ -445,8 +446,8 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors):
         return name
 
     def obj(o, f):
-        if txt.get(o[5], ('',))[0] == 'nurse':
-            return f'pc_nurse_event {o[0]}, {o[1]} ; {o[5]}'
+        if (kind := txt.get(o[5], ('',))[0]) in ('nurse', 'cable'):
+            return f'{"pc_nurse" if kind == "nurse" else "cable_club"}_event {o[0]}, {o[1]} ; {o[5]}'
         if len(o) == 7 and o[2] == 'SPRITE_POKE_BALL' and f != -1:
             return import_items.ball_event(o[0], o[1], o[6], f) + f' ; {o[5]}'
         if gym and o[6:7] == ['OPP_' + gym.leader]:

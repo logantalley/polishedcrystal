@@ -25,7 +25,7 @@ INCLUDE "data/maps/yellow_warps/BrunosRoom.asm"
 .ExitCallback:
 	checkevent EVENT_BEAT_BRUNOS_ROOM_TRAINER_0
 	iftruefwd .open
-	changeblock 4, 0, $24
+	changeblock 4, 0, BRUNOS_ROOM_EXIT_CLOSED
 	endcallback
 .open
 	changeblock 4, 0, BRUNOS_ROOM_EXIT_OPEN
