@@ -200,7 +200,7 @@ CI, so runtime checks are manual.
    "received" and "Bag is full" texts. Viridian's TM42 fisher is hand-written the
    same way. Substitute TMs' texts still describe Yellow's move (Softboiled,
    Metronome, Selfdestruct, Dream Eater, Counter, …): M6. Gifts with extra logic
-   (Bill, S.S. Anne captain, Warden, Copycat, fossils, …) are later in M4. Got
+   (Copycat, fossils, …) are later in M4. Got
    events are set only once given, so a full Bag can retry (Yellow's Route 1
    Potion is lost).
    M4m Pokémon Tower (hand-edited 6F/7F): on 6F, Cubone's mother blocks (10,16)
@@ -256,8 +256,9 @@ CI, so runtime checks are manual.
    stub), and data/text/ far texts.
    M4w: the Safari Zone warden trades the Gold Teeth for HM04.
    M4x: Lt. Surge's trash cans revive PC's sampler (engine/events/
-   vermilion_gym_trash.asm): a random 1st can, a neighbor for the 2nd; a wrong
-   can after the 1st lock resets both. The 2nd lock opens the door at (4,4).
+   vermilion_gym_trash.asm): any of the 15 cans is 1st and one neighbor is 2nd
+   (Yellow: an even can, then either of a neighbor pair); a wrong can after the
+   1st lock resets both. The (6,1) can is unreadable, as in Yellow. The 2nd lock opens the door at (4,4).
    M4y: Blaine's quiz (macros cinnabar_gate/quiz/nerd/nerd_battle). Quiz g
    opens gate g; a wrong answer walks trainer g+1 over to battle, and beating
    him opens it too. As in Yellow, the trainers have no sight and only chat

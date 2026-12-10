@@ -39,13 +39,15 @@ INCLUDE "data/maps/yellow_warps/WardensHouse.asm"
 	writetext .GaveTheGoldTeethText
 	playsound SFX_ITEM
 	waitsfx
+	writetext .PoppedInHisTeethText
+	promptbutton
 	setevent EVENT_GAVE_GOLD_TEETH
 .thanks
 	writetext .ThanksText
 	promptbutton
 	verbosegivetmhm HM_STRENGTH
 	setevent EVENT_GOT_HM04
-	jumpopenedtext .HM04ExplanationText
+	endtext
 
 .Gibberish1Text:
 	text "WARDEN: Hif fuff"
@@ -65,6 +67,11 @@ INCLUDE "data/maps/yellow_warps/WardensHouse.asm"
 	text "<PLAYER> gave the"
 	line "GOLD TEETH to the"
 	cont "WARDEN!"
+	done
+
+.PoppedInHisTeethText:
+	text "The WARDEN popped"
+	line "in his teeth!"
 	done
 
 .ThanksText:
