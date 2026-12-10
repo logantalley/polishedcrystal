@@ -396,7 +396,8 @@ CI, so runtime checks are manual.
    speed (fast steps); paths are Yellow's joypad lists played last-first (the
    left B4F hole steps right first to share the right path). Surf's first step
    now runs a coord event on the tile it enters (Yellow checks tiles every
-   frame), so surfing onto (15,8) is swept too.
+   frame), so surfing onto (15,8) is swept too. Unlike Yellow's edge warps,
+   the exits fire on stepping onto (20|21,17), not on pressing down there.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

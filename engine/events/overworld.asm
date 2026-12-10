@@ -551,6 +551,9 @@ AutoSurfScript:
 
 .CoordEvent:
 ; Yellow checks its tiles every frame: run a coord event surfed onto.
+	ld hl, wEnabledPlayerEvents
+	bit 1, [hl] ; coord events
+	ret z
 	call CheckCurrentMapCoordEvents
 	ret nc
 	ld a, [wMapScriptsBank]

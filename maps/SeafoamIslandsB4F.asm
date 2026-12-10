@@ -65,11 +65,9 @@ INCLUDE "data/maps/yellow_warps/SeafoamIslandsB4F.asm"
 	ifnotequal 17, .End
 	seafoam_exit SEAFOAM_ISLANDS_B3F
 
-.PushUp: ; 2 tiles, but 1 from (21, 16)
+.PushUp: ; to y 15
 	readmem wYCoord
 	ifequalfwd 17, .PushUp2
-	readmem wXCoord
-	ifequalfwd 20, .PushUp2
 	applymovement PLAYER, .Up1
 	end
 

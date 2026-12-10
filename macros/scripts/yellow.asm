@@ -799,7 +799,6 @@ MACRO bike_guard
 	end
 ENDM
 
-; \2 steps in direction \1 (a movement data run).
 ; \2 steps \1; \3 (e.g. fast) picks the speed.
 MACRO steps
 rept \2
