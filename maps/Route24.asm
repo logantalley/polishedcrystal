@@ -139,7 +139,7 @@ INCLUDE "data/maps/yellow_warps/Route24.asm"
 	opentext
 	writetext .ContestText
 	promptbutton
-	verbosegiveitem NUGGET, iffalse_jumpopenedtext .NoRoomText
+	verbosegiveitem NUGGET, iffalse_endtext
 	setevent EVENT_GOT_NUGGET
 	writetext .JoinTeamRocketText
 	waitbutton
@@ -161,11 +161,6 @@ INCLUDE "data/maps/yellow_warps/Route24.asm"
 
 	para "You just earned a"
 	line "fabulous prize!"
-	done
-
-.NoRoomText:
-	text "You don't have"
-	line "any room!"
 	done
 
 .JoinTeamRocketText:

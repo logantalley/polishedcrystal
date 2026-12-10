@@ -170,7 +170,7 @@ def far_label(impl, scripts):
     impl = cry_split(impl)[0]
     if (far := callee(impl, scripts)) is not impl:
         impl = far
-        if [l.lower().rstrip(':') for l in impl[:4]] != ['ld hl, .text', 'call printtext', 'ret', '.text']:
+        if impl[:4] != ['ld hl, .text', 'call PrintText', 'ret', '.text']:
             return None
         impl = impl[4:]
     if impl[:1] and impl[0].startswith('text_far ') and impl[1:] == ['text_end']:

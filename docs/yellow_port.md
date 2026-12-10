@@ -341,16 +341,23 @@ CI, so runtime checks are manual.
    M4au Magikarp salesman (¥500, once) and the Name Rater, which uses PC's
    SpecialNameRater and its texts.
    M4av Museum 1F: the ¥50 ticket (coord stop and the scientist, who tells the
-   back-way sneak about amber) and the Old Amber gift. import_text now also
-   unwraps `ld hl, .Text` farcalled printers (Museum's plain texts).
+   back-way sneak about amber) and the Old Amber gift. Entering Pewter resets
+   the ticket, as Yellow charges every visit.
    M4aw Cinnabar Lab fossils: PC's AskResurrectFossilScript (instant, no
    "go for a walk") at Yellow's level 30, with Yellow's intro and no-fossil
-   lines; its other prompts keep PC's wording.
+   lines; its other prompts keep PC's wording. The fossil is taken only once
+   the Pokémon fits (PC took it first, losing it to full storage).
    M4ax Route 24: the Nugget Bridge Rocket (coord stop at the bridge's end,
    Nugget, then GRUNTM 6; a full bag walks the player back) and Damian's
-   Charmander (offer_mon, reusable for Yellow's other gift starters).
+   Charmander (offer_mon: an unconditional yes/no gift Pokémon).
    M4ay Vermilion: Officer Jenny's Squirtle after the Thunder Badge (offer_mon)
    and the stomping Machop.
+   M4az Gates and Pewter: the Cycling Road guards (bike_guard: no Bicycle walks
+   the player back), the Route 22 gate's Boulder Badge check (a badge holder
+   passes silently; Yellow greets once), Lavender's ghost girl, Pewter's repel
+   gardener and its two guides. The guides lead with `follow` after a step or
+   two onto the tile behind their first move; the gym guy steps left first,
+   since the tile behind his first step down is a ledge.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

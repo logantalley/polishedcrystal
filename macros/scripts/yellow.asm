@@ -771,6 +771,37 @@ MACRO offer_mon
 	setevent \1
 	jumpopenedtext \5
 .full\@
+	jumpthisopenedtext
 	text_far _YellowBoxFullText
 	text_end
+ENDM
+
+; Cycling Road guard: .GuardScript (talk) and .GuardStops (coord events) walk a
+; player without a Bicycle up to row \1, then one step right.
+; Needs .NoBikeText, .BikeText and .WaitText.
+MACRO bike_guard
+.GuardScript:
+	checkkeyitem BICYCLE
+	iftrue_jumptextfaceplayer .BikeText
+	jumptextfaceplayer .NoBikeText
+.GuardStops:
+	checkkeyitem BICYCLE
+	iftrue DoNothingScript
+	showtext .WaitText
+.up\@
+	readvar VAR_YCOORD
+	ifequalfwd \1, .stop\@
+	applyonemovement PLAYER, step_up
+	sjump .up\@
+.stop\@
+	showtext .NoBikeText
+	applyonemovement PLAYER, step_right
+	end
+ENDM
+
+; \2 steps in direction \1 (a movement data run).
+MACRO steps
+rept \2
+	step_\1
+endr
 ENDM
