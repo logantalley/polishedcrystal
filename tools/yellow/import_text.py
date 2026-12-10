@@ -217,6 +217,9 @@ def texts(Y, chars):
                 out[m[2]] = ('text', pc, shared[1])
             elif impl[:1] == ['text_asm'] and (t := re.fullmatch(r'ld a, TRADE_FOR_(\w+)', impl[1] if impl[1:] else '')):
                 out[m[2]] = ('trade', t[1])  # PC's trade command, NPC_TRADE_<nickname>
+            elif impl[:3] == ['text_asm', 'ld hl, .Text', 'jp GateUpstairsScript_PrintIfFacingUp'] \
+                    and (pc := convert(far.get(impl[4].split()[1] if impl[3:4] == ['.Text:'] else '', []), chars)):
+                out[m[2]] = ('up', pc)  # binoculars: shown only facing up
             elif (g := item_gift(callee(impl, scripts))):
                 out[m[2]] = ('gift', g)
             elif (e := event_text(callee(impl, scripts), scripts)):

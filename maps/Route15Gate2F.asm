@@ -8,7 +8,7 @@ INCLUDE "data/maps/yellow_warps/Route15Gate2F.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event  6,  2, BGEVENT_JUMPTEXT, .Todo ; TEXT_ROUTE15GATE2F_BINOCULARS
+	bg_event  6,  2, BGEVENT_UP, .BinocularsScript ; TEXT_ROUTE15GATE2F_BINOCULARS
 	bg_event  1,  2, BGEVENT_UP, .Route15GateLeftBinocularsScript ; Route15GateLeftBinoculars
 
 	def_object_events
@@ -23,10 +23,6 @@ INCLUDE "data/maps/yellow_warps/Route15Gate2F.asm"
 	cont "POKéMON holding"
 	cont "it, even if it"
 	cont "doesn't fight."
-	done
-
-.Todo:
-	text "TODO"
 	done
 
 .Route15UpstairsBinocularsText:
@@ -45,3 +41,13 @@ INCLUDE "data/maps/yellow_warps/Route15Gate2F.asm"
 	waitbutton
 	closepokepic
 	end
+
+.BinocularsScript:
+	jumpthistext
+
+	text "Looked into the"
+	line "binoculars."
+
+	para "It looks like a"
+	line "small island!"
+	done

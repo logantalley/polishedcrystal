@@ -9,8 +9,8 @@ INCLUDE "data/maps/yellow_warps/Route16Gate2F.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  2, BGEVENT_JUMPTEXT, .Todo ; TEXT_ROUTE16GATE2F_LEFT_BINOCULARS
-	bg_event  6,  2, BGEVENT_JUMPTEXT, .Todo ; TEXT_ROUTE16GATE2F_RIGHT_BINOCULARS
+	bg_event  1,  2, BGEVENT_UP, .LeftBinocularsScript ; TEXT_ROUTE16GATE2F_LEFT_BINOCULARS
+	bg_event  6,  2, BGEVENT_UP, .RightBinocularsScript ; TEXT_ROUTE16GATE2F_RIGHT_BINOCULARS
 
 	def_object_events
 	object_event 4, 2, SPRITE_CHILD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_ROUTE16GATE2F_LITTLE_BOY
@@ -18,4 +18,24 @@ INCLUDE "data/maps/yellow_warps/Route16Gate2F.asm"
 
 .Todo:
 	text "TODO"
+	done
+
+.LeftBinocularsScript:
+	jumptext .LeftBinocularsText
+
+.LeftBinocularsText:
+	text "Looked into the"
+	line "binoculars."
+	para "It's CELADON DEPT."
+	line "STORE!"
+	done
+
+.RightBinocularsScript:
+	jumptext .RightBinocularsText
+
+.RightBinocularsText:
+	text "Looked into the"
+	line "binoculars."
+	para "There's a long"
+	line "path over water!"
 	done

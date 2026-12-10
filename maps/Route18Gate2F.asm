@@ -9,12 +9,28 @@ INCLUDE "data/maps/yellow_warps/Route18Gate2F.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  2, BGEVENT_JUMPTEXT, .Todo ; TEXT_ROUTE18GATE2F_LEFT_BINOCULARS
-	bg_event  6,  2, BGEVENT_JUMPTEXT, .Todo ; TEXT_ROUTE18GATE2F_RIGHT_BINOCULARS
+	bg_event  1,  2, BGEVENT_UP, .LeftBinocularsScript ; TEXT_ROUTE18GATE2F_LEFT_BINOCULARS
+	bg_event  6,  2, BGEVENT_UP, .RightBinocularsScript ; TEXT_ROUTE18GATE2F_RIGHT_BINOCULARS
 
 	def_object_events
 	object_event 4, 2, SPRITE_BAKER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, trade, NPC_TRADE_SPIKE, -1 ; TEXT_ROUTE18GATE2F_COOK
 
-.Todo:
-	text "TODO"
+.LeftBinocularsScript:
+	jumptext .LeftBinocularsText
+
+.LeftBinocularsText:
+	text "Looked into the"
+	line "binoculars."
+	para "PALLET TOWN is in"
+	line "the west!"
+	done
+
+.RightBinocularsScript:
+	jumptext .RightBinocularsText
+
+.RightBinocularsText:
+	text "Looked into the"
+	line "binoculars."
+	para "There are people"
+	line "swimming!"
 	done

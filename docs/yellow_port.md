@@ -332,6 +332,8 @@ CI, so runtime checks are manual.
    trades and 3 dialog sets (casual, evolution, happy), with Yellow's texts.
    import_text finds `ld a, TRADE_FOR_X` texts; objects use `trade NPC_TRADE_X`.
    Traded mons are OT "Trainer", Poké Ball, no item; levels follow the given mon.
+   M4as Gate binoculars: import_text's 'up' kind (GateUpstairsScript_
+   PrintIfFacingUp) becomes a BGEVENT_UP sign; Route 11's Snorlax view by hand.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

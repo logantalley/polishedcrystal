@@ -9,8 +9,8 @@ INCLUDE "data/maps/yellow_warps/Route12Gate2F.asm"
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  2, BGEVENT_JUMPTEXT, .Todo ; TEXT_ROUTE12GATE2F_LEFT_BINOCULARS
-	bg_event  6,  2, BGEVENT_JUMPTEXT, .Todo ; TEXT_ROUTE12GATE2F_RIGHT_BINOCULARS
+	bg_event  1,  2, BGEVENT_UP, .LeftBinocularsScript ; TEXT_ROUTE12GATE2F_LEFT_BINOCULARS
+	bg_event  6,  2, BGEVENT_UP, .RightBinocularsScript ; TEXT_ROUTE12GATE2F_RIGHT_BINOCULARS
 
 	def_object_events
 	object_event 3, 4, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .BrunetteGirlScript, -1 ; TEXT_ROUTE12GATE2F_BRUNETTE_GIRL
@@ -36,6 +36,20 @@ INCLUDE "data/maps/yellow_warps/Route12Gate2F.asm"
 .BrunetteGirlScript:
 	gift_item EVENT_GOT_TM39, tmhm, TM_SWIFT, .BrunetteGirlOfferText, .BrunetteGirlAfterText, 0
 
-.Todo:
-	text "TODO"
+.LeftBinocularsScript:
+	jumptext .LeftBinocularsText
+
+.LeftBinocularsText:
+	text "Looked into the"
+	line "binoculars."
+	para "A man fishing!"
+	done
+
+.RightBinocularsScript:
+	jumptext .RightBinocularsText
+
+.RightBinocularsText:
+	text "Looked into the"
+	line "binoculars."
+	para "It's POKéMON TOWER!"
 	done
