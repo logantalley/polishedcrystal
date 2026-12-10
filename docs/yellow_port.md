@@ -272,6 +272,10 @@ CI, so runtime checks are manual.
    M4aa: Pokémon Mansion switches (tools/yellow/import_switches.py): Yellow's
    switch door blocks become a TILES callback; macro mansion_switch toggles
    EVENT_MANSION_SWITCH_ON and redraws.
+   M4ab Cerulean City (hand-edited): the rival comes down the bridge above
+   the player (RIVAL0 3, a loss blacks out); the Rocket thief stops the player
+   beside him, then returns TM28 (Dig), leaves and swaps the guards. The
+   Electrode trainer's random texts keep Yellow's odds in 64ths.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
