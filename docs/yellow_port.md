@@ -374,6 +374,7 @@ CI, so runtime checks are manual.
    Celadon Mansion 3F: the staff react to a complete dex (checkdexdone: 150
    owned, counted over PC's whole dex until M6); the designer shows PC's
    Diploma and the artist offers PC's diploma printing.
+   ask: yes/no NPCs (Lavender ghost girl, Pewter gardener, Safari gate worker).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

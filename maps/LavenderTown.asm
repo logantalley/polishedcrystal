@@ -21,13 +21,9 @@ INCLUDE "data/maps/yellow_warps/LavenderTown.asm"
 	object_event 8, 7, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .SuperNerdText, -1 ; TEXT_LAVENDERTOWN_SUPER_NERD
 
 .LittleGirlScript:
-	faceplayer
-	opentext
-	writetext .GhostsText
-	yesorno
-	iffalse_jumpopenedtext .GuessNotText
-	jumpthisopenedtext
+	ask .GhostsText, .BelieversText, .GuessNotText
 
+.BelieversText:
 	text "Really? So there"
 	line "are believers..."
 	done

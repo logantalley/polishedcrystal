@@ -118,13 +118,9 @@ INCLUDE "data/maps/yellow_warps/PewterCity.asm"
 	end
 
 .RepelGuyScript:
-	faceplayer
-	opentext
-	writetext .WhatImDoingText
-	yesorno
-	iftrue_jumpopenedtext .HardWorkText
-	jumpthisopenedtext
+	ask .WhatImDoingText, .HardWorkText, .RepelText
 
+.RepelText:
 	text "I'm spraying REPEL"
 	line "to keep POKéMON"
 	cont "out of my garden!"

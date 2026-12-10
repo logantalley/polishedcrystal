@@ -824,3 +824,13 @@ MACRO checkdexdone
 	setval16 150
 	special CountCaught
 ENDM
+
+; Yes/no NPC: question \1, then \2 for yes or \3 for no.
+MACRO ask
+	faceplayer
+	opentext
+	writetext \1
+	yesorno
+	iftrue_jumpopenedtext \2
+	jumpopenedtext \3
+ENDM
