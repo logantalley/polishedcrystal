@@ -34,4 +34,5 @@ MapScenes::
 	scene_var SILPH_CO_11F,                      wSilphCo11FSceneID
 	scene_var SILPH_CO_7F,                       wSilphCo7FSceneID
 	scene_var VERMILION_DOCK,                    wVermilionDockSceneID
+	scene_var SS_ANNE_2F,                        wSSAnne2FSceneID
 	db -1

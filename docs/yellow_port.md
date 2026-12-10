@@ -276,6 +276,8 @@ CI, so runtime checks are manual.
    the player (RIVAL0 3, a loss blacks out); the Rocket thief stops the player
    beside him, then returns TM28 (Dig), leaves and swaps the guards. The
    Electrode trainer's random texts keep Yellow's odds in 64ths.
+   M4ac S.S. Anne 2F: the rival leaves the captain's room for the player at
+   (36,8) or (37,8) (RIVAL1 1, Yellow's OPP_RIVAL2), then walks off.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

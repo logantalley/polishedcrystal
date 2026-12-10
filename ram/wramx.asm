@@ -1219,6 +1219,7 @@ wMtMoonB2FSceneID:: db
 wSilphCo11FSceneID:: db
 wSilphCo7FSceneID:: db
 wVermilionDockSceneID:: db
+wSSAnne2FSceneID:: db
 	ds 90 - (@ - wMapSceneVars)
 
 ; fight counts
