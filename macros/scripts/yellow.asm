@@ -528,3 +528,48 @@ MACRO prize_tm
 	givetmhm \1
 	sjump .loop
 ENDM
+
+; Hidden coins (a BGEVENT_IFNOTSET script): \2 coins once, by flag \1, with a Coin Case.
+MACRO hidden_coins
+	dw \1
+	checkkeyitem COIN_CASE
+	iffalse DoNothingScript
+	givecoins \2
+	setevent \1
+	opentext
+	writetext .found\@
+	playsound SFX_ITEM
+	waitsfx
+	waitendtext
+.found\@
+	text "<PLAYER> found"
+	line "\2 coins!"
+	done
+ENDM
+
+; Coins given once (event \1, \2 coins) with a Coin Case: texts \3 offer,
+; \4 coin case full, \5 afterwards; needs the map's .OopsForgotCoinCaseText.
+MACRO coin_gift
+	faceplayer
+	opentext
+	checkevent \1
+	iftrue_jumpopenedtext \5
+	writetext \3
+	promptbutton
+	checkkeyitem COIN_CASE
+	iffalse_jumpopenedtext .OopsForgotCoinCaseText
+	checkcoins MAX_COINS - \2
+	ifequalfwd HAVE_MORE, .full\@
+	givecoins \2
+	setevent \1
+	writetext .received\@
+	playsound SFX_ITEM
+	waitsfx
+	waitendtext
+.full\@
+	jumpopenedtext \4
+.received\@
+	text "<PLAYER> received"
+	line "\2 coins!"
+	done
+ENDM

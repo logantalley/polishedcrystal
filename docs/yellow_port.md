@@ -302,6 +302,11 @@ CI, so runtime checks are manual.
    M4aj Prize vendors (engine/events/yellow_prizes.asm, prize_* macros):
    Yellow's prizes, levels and texts; PC's TMs are reusable, so each TM prize
    is sold once. Dragon Rage's TM is Dragon Pulse (import_items' table).
+   M4ak Game Corner: the clerk (50 coins for ¥1000), the coin-gift NPCs
+   (coin_gift), the Rocket guarding the poster, and the poster switch opening
+   the hideout stairs (ALT_BLOCKS). Hidden coins (hidden_coins, generated flags;
+   Yellow's 40-coin spot gives 20) and slot machines come from import_hidden.
+   No lucky machine: every slot plays PC's normal odds.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

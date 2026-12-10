@@ -37,6 +37,7 @@ DIRS = {'UP': (0, -1), 'DOWN': (0, 1), 'LEFT': (-1, 0), 'RIGHT': (1, 0)}
 # Each gets its map-context collision variant as DEF <MAP>_<NAME>.
 ALT_BLOCKS = {m: {'EXIT_OPEN': (4, 0, o), 'EXIT_CLOSED': (4, 0, c)} for m, o, c in
               (('LORELEIS_ROOM', 0x05, 0x24), ('BRUNOS_ROOM', 0x05, 0x24), ('AGATHAS_ROOM', 0x0e, 0x3b))}
+ALT_BLOCKS['GAME_CORNER'] = {'STAIRS_OPEN': (16, 4, 0x43), 'STAIRS_CLOSED': (16, 4, 0x2a)}
 WARP_COLLS = {'DOOR', 'LADDER', 'WARP_CARPET_DOWN', 'WARP_PANEL', 'HOLE'}
 # Gen 1 ExtraWarpCheck: these warp when facing a listed warp tile, others at map edges
 IN_FRONT_MAPS = {'ROCKET_HIDEOUT_B1F', 'ROCKET_HIDEOUT_B2F', 'ROCKET_HIDEOUT_B4F', 'ROCK_TUNNEL_1F'}
@@ -198,7 +199,7 @@ def cut_trees(m, tsb, swaps):
             warn(f'{m.name}: cut tree block ${b:02x} has no swap')
 
 
-def collisions(m, y, tsb, tsc, facing):
+def collisions(m, y, tsb, tsc, facing, warn=warn):
     """Cell collisions with map-context overrides; {(x, y): coll}."""
     w, h = m.w * 2, m.h * 2
     cells = {(x, yy): tsc[m.blocks[yy // 2 * m.w + x // 2]][yy % 2 * 2 + x % 2]
@@ -266,7 +267,7 @@ def variants(maps, y, tsdata):
             i, orig = yy // 2 * m.w + x // 2, m.blocks
             m.blocks = bytearray(orig)
             m.blocks[i] = b
-            m.alts[name] = block(m, collisions(m, y, tsb, tsc, facing), i, b)
+            m.alts[name] = block(m, collisions(m, y, tsb, tsc, facing, lambda _: None), i, b)
             m.blocks = orig
         cells = collisions(m, y, tsb, tsc, facing)
         m.blocks = bytearray(block(m, cells, i, b) for i, b in enumerate(m.blocks))

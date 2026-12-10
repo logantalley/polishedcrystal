@@ -19,6 +19,7 @@ SCRIPTS = {  # function: (bg type, label, script)
     'OpenPokemonCenterPC': ('BGEVENT_UP', '.PCScript', ['jumpstd pcscript']),
     'OpenRedsPC': ('BGEVENT_READ', '.RedsPCScript', ['opentext', 'special Special_PlayersHousePC', 'endtext']),
 }
+SLOTS = ['reanchormap', 'setval 0', 'special Special_SlotMachine', 'endtext']  # no lucky machine
 FACE_UP = ['ld a, [wSpritePlayerStateData1FacingDirection]', 'cp SPRITE_FACING_UP', 'ret nz']
 PIC = ['ld [wCurPartySpecies], a', 'call PlayCry', 'call DisplayMonFrontSpriteInBox',
        'xor a', 'ldh [hAutoBGTransferEnabled], a']
@@ -78,8 +79,8 @@ def load(Y):
     seen, flags = Counter(), {}
     for m, es in hidden.items():
         for x, y, f, a in es:
-            if f == 'HiddenItems':
-                e = f'EVENT_{m}_HIDDEN_{ITEMS.get(a, a)}'
+            if f in ('HiddenItems', 'HiddenCoins'):
+                e = f'EVENT_{m}_HIDDEN_{ITEMS.get(a, a) if f == "HiddenItems" else "COINS"}'
                 seen[e] += 1
                 flags[m, x, y] = e + (f'_{seen[e]}' if seen[e] > 1 else '')
     eng = labels(sorted((Y / 'engine/events/hidden_events').glob('*.asm')))
@@ -120,6 +121,15 @@ def bg_events(m, h, gym, used, text):
     for x, y, f, a in h.events.get(m, ()):
         if f == 'HiddenItems':
             ev = f'BGEVENT_ITEM + {ITEMS.get(a, a)}, {h.flags[m, x, y]}'
+        elif f == 'HiddenCoins':  # Yellow's COIN+40 gives 20 (a BCD typo)
+            n = {10: 10, 20: 20, 40: 20}.get(int(a.removeprefix('COIN+')), 100)
+            ev = 'BGEVENT_IFNOTSET, ' + script(f'.HiddenCoins{x}_{y}', [f'hidden_coins {h.flags[m, x, y]}, {n}'])
+        elif f == 'StartSlotMachine' and a != 'ANY_FACING':
+            lab = '.' + {'SLOTS_OUTOFORDER': 'OutOfOrder', 'SLOTS_OUTTOLUNCH': 'OutToLunch',
+                         'SLOTS_SOMEONESKEYS': 'SomeonesKeys'}[a] + 'Text'
+            ev = f'BGEVENT_JUMPTEXT, {script(lab, text("_GameCorner" + lab[1:]))}'
+        elif f == 'StartSlotMachine':
+            ev = 'BGEVENT_READ, ' + script('.SlotMachineScript', SLOTS)
         elif f in STD:
             ev = f'BGEVENT_JUMPSTD, {STD[f]}'
         elif f in SCRIPTS:
