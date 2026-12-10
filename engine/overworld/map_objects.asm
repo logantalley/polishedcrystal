@@ -1997,24 +1997,17 @@ ApplyMovementToFollower:
 	ld a, e
 	cp movement_paired_step_right
 	jr z, .step_left
-	cp movement_step_sleep_1
-	ret z
-	cp movement_step_end
-	ret z
-	cp movement_step_bump
-	ret z
-	cp movement_skyfall ; skyfall, step_dig, fishing: the player's alone
-	jr c, .not_special
-	cp movement_fish_cast_rod + 1
-	ret c
-.not_special
-	cp movement_turn_step_right + 1
-	ret c
+	call .IsStep
+	ret nc
 .queue_movement
 	push af
 	ld hl, wFollowerMovementQueueLength
-	inc [hl]
-	ld e, [hl]
+	ld a, [hl]
+	inc a ; -1 (same tile) counts as empty
+	cp 5 ; wFollowMovementQueue size: never spill into wPlayerStruct
+	jr nc, .full
+	ld [hl], a
+	ld e, a
 	ld d, 0
 	ld hl, wFollowMovementQueue
 	add hl, de
@@ -2025,6 +2018,32 @@ ApplyMovementToFollower:
 .no_sync
 	pop af
 	ld [hl], a
+	ret
+
+.full
+	pop af
+	ret
+
+; carry for steps and jumps (followers skip turns, sleeps, emotes, effects)
+.IsStep:
+	cp movement_turn_step_right + 1
+	jr c, .no
+	cp movement_fast_slide_step_right + 1
+	ret c
+	cp movement_slow_jump_step_down
+	jr c, .no
+	cp movement_fast_jump_step_right + 1
+	ret c
+	cp movement_run_step_down
+	jr c, .no
+	cp movement_stairs_step_right + 1
+	ret c
+	cp movement_half_step_down
+	jr c, .no
+	cp movement_half_step_right + 1
+	ret
+.no
+	and a
 	ret
 
 ; Jessie is "followed" by James on Route 48 when they
