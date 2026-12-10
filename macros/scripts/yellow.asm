@@ -897,15 +897,27 @@ MACRO pikamove
 	applymovement FOLLOWER_PIKACHU, \1
 ENDM
 
-; A Pikachu on the player's side \1 steps around to the next side (RIGHT and
-; DOWN swap, as do UP and LEFT), out of an NPC's way as in Yellow, and follows on.
+; A following Pikachu on the player's side \1 gets out of an NPC's way, as in
+; Yellow, and follows on: by moves \2, ending next to the player, or else
+; around to the next side (RIGHT and DOWN swap, as do UP and LEFT).
 MACRO pikadodge
 	getpikaside
 	ifnotequal \1, .done\@
-	pikamove .moves\@
+	if _NARG > 1
+		pikamove \2
+	else
+		pikamove .moves\@
+	endc
 	pikarefollow
-	sjumpfwd .done\@
+	if _NARG == 1
+		sjumpfwd .done\@
 .moves\@
+		pikadodge_moves \1
+	endc
+.done\@
+ENDM
+
+MACRO pikadodge_moves
 	if !STRCMP("\1", "RIGHT")
 		step_down
 		step_left
@@ -917,19 +929,23 @@ MACRO pikadodge
 	elif !STRCMP("\1", "UP")
 		step_left
 		step_down
-		turn_head_up
+		turn_head_right ; at Bill, as in Yellow
 	else
 		step_up
 		step_right
 		turn_head_left
 	endc
 	step_end
-.done\@
 ENDM
 
 ; hScriptVar = TRUE if Pikachu is out and has no status.
 MACRO checkpikawell
 	callasm CheckPikachuWell
+ENDM
+
+; hScriptVar = TRUE if Pikachu is out but stays put (pikastay).
+MACRO checkpikastaying
+	callasm CheckPikachuStaying
 ENDM
 
 ; Pikachu follows again from the player's tile or one next to it.
@@ -944,9 +960,4 @@ ENDM
 
 MACRO pikastay
 	callasm PikachuStay
-ENDM
-
-; Pikachu reappears on the player's tile and follows again.
-MACRO pikarejoin
-	callasm RejoinFollowingPikachu
 ENDM

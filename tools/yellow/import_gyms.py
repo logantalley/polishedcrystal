@@ -22,7 +22,8 @@ def gym(m, leader, badge, move, y=None, beaten=None, pre='PreBattle', post='Post
 GYMS = dict((
     gym('PewterGym', 'BROCK', 'BOULDERBADGE', 'BIDE',
         guide=('_PewterGymGuideAdviceText', '_PewterGymGuidePostBattleText'),
-        guide_ask=('_PewterGymGuidePreAdviceText', '_PewterGymGuideBeginAdviceText', '_PewterGymGuideFreeServiceText'),
+        guide_ask=('_PewterGymGuidePreAdviceText', '_PewterGymGuideBeginAdviceText', '_PewterGymGuideFreeServiceText',
+                   '_PewterGymGuyPikachuText'),
         won=('setevent EVENT_HIDE_GYM_GUY', 'setevent EVENT_HIDE_ROUTE_22_RIVAL_1',
              'clearevent EVENT_1ST_ROUTE22_RIVAL_BATTLE', 'clearevent EVENT_ROUTE22_RIVAL_WANTS_BATTLE',
              'setmapscene ROUTE_22, SCENE_ROUTE22_NOOP')),
@@ -78,11 +79,14 @@ def leader(g, o, text, trainer_events, used):
 
 
 def guide(g, text, used):
-    """(kind, label) of the gym guide: Yellow's advice (after a yes/no if guide_ask), then praise."""
-    texts = {k: text(v) for k, v in zip(('Pre', 'Post', 'Ask', 'Yes', 'No'), (*(g.guide or ()), *g.guide_ask))}
+    """(kind, label) of the gym guide: Yellow's advice (after a yes/no if guide_ask, which may end
+    with a yes for a player with the starter Pikachu), then praise."""
+    texts = {k: text(v) for k, v in zip(('Pre', 'Post', 'Ask', 'Yes', 'No', 'Pikachu'),
+                                         (*(g.guide or ()), *g.guide_ask))}
     if not (g.guide and all(texts.values())):
         return None
-    ask = ['writetext .GuideAskText', 'yesorno', 'iffalsefwd .GuideNo', 'writetext .GuideYesText',
+    pika = ['getpikahappy', 'iftrue_jumpopenedtext .GuidePikachuText'] if 'Pikachu' in texts else []
+    ask = ['writetext .GuideAskText', 'yesorno', 'iffalsefwd .GuideNo', *pika, 'writetext .GuideYesText',
            'sjumpfwd .GuideAdvice'] if g.guide_ask else []
     used['.GuideScript'] = [f'checkevent {g.beaten}', 'iftrue_jumptextfaceplayer .GuidePostText',
                             *(['faceplayer', 'opentext', *ask] if ask else ['jumptextfaceplayer .GuidePreText'])]

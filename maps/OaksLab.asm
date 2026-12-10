@@ -189,6 +189,18 @@ OaksLabOakScript:
 	writetext OaksLabOakPokeBallsExplanationText
 	waitendtext
 
+.PikachuFromBelow:
+	step_left
+	step_up
+	turn_head_right
+	step_end
+
+.PikachuFromLeft:
+	step_down
+	step_right
+	turn_head_up
+	step_end
+
 .Parcel:
 	checkkeyitem OAKS_PARCEL
 	iffalse_jumptext OaksLabOakYouShouldTalkToItText
@@ -203,6 +215,13 @@ OaksLabOakScript:
 	closetext
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	showtext OaksLabRivalGrampsText
+	readvar VAR_YCOORD ; Pikachu clears the rival's way, as in Yellow
+	ifequalfwd 3, .pika_left
+	pikadodge DOWN, .PikachuFromBelow
+	sjumpfwd .rival
+.pika_left
+	pikadodge LEFT, .PikachuFromLeft
+.rival
 	moveobject OAKSLAB_RIVAL, 4, 7
 	appear OAKSLAB_RIVAL
 	applymovement OAKSLAB_RIVAL, OaksLabRivalArrivesMovement

@@ -56,12 +56,20 @@ INCLUDE "data/maps/yellow_warps/BillsHouse.asm"
 	sjumpfwd .in
 .around
 	pikadodge UP
-	pikadodge RIGHT
+	pikadodge RIGHT, .PikachuAroundRight ; Yellow's way, clear of Bill
 	applymovement BILLSHOUSE_BILL_POKEMON, .BillAroundPlayer
 .in
 	disappear BILLSHOUSE_BILL_POKEMON
 	setevent EVENT_BILL_SAID_USE_CELL_SEPARATOR
 	end
+
+.PikachuAroundRight:
+	step_up
+	step_left
+	step_left
+	step_down
+	turn_head_right
+	step_end
 
 .BillAroundPlayer:
 	step_right
@@ -108,7 +116,7 @@ INCLUDE "data/maps/yellow_warps/BillsHouse.asm"
 	setevent EVENT_USED_CELL_SEPARATOR_ON_BILL
 	moveobject BILLSHOUSE_BILL1, 1, 2 ; out of the Teleporter
 	appear BILLSHOUSE_BILL1
-	checkpikawell
+	checkpikastaying ; the puzzled one
 	iffalsefwd .bill_out
 	turnobject FOLLOWER_PIKACHU, LEFT
 	showemote EMOTE_SHOCK, FOLLOWER_PIKACHU, 30

@@ -66,7 +66,7 @@ GetFollowingPikachu:
 ; d, e: x, y offset from the player.
 _SpawnPikachu:
 	call ShouldPikachuFollow
-	ret nc
+	jr nc, ClearPikachuSlot
 	push de
 	ld hl, PikachuTemplate
 	ld a, FOLLOWER_PIKACHU
@@ -88,16 +88,24 @@ _SpawnPikachu:
 	ld [hl], a
 	ld a, FOLLOWER_PIKACHU
 	call _CopyObjectStruct
-	jr c, PikachuNoRoom
+	jr c, ClearPikachuSlot
 	; fallthrough
 
 PikachuFollowPlayer:
 	lb bc, PLAYER, FOLLOWER_PIKACHU
 	farjp StartFollow
 
-PikachuNoRoom: ; all object structs in use: try again next map
-	call GetFollowingPikachu
+; Not out on this map (or no object struct free: try again next map); the
+; slot mustn't keep the last map's struct ID, now another object's.
+ClearPikachuSlot:
+	ld a, FOLLOWER_PIKACHU
+	call GetMapObject
+	ld hl, MAPOBJECT_SPRITE
+	add hl, bc
 	ld [hl], 0
+	ld hl, MAPOBJECT_OBJECT_STRUCT_ID
+	add hl, bc
+	ld [hl], -1
 	ret
 
 PikachuTemplate:
@@ -345,11 +353,14 @@ GetPikachuEmotion:
 .Thresholds:
 	db 50, 100, 130, 160, 200, 250, 255
 
-; hScriptVar = the side of the player Pikachu stands on (DOWN/UP/LEFT/RIGHT),
-; or -1 if it's elsewhere or not out.
+; hScriptVar = the side of the player a following Pikachu stands on
+; (DOWN/UP/LEFT/RIGHT), or -1 if it's elsewhere, staying or not out.
 GetPikachuSide::
 	ld a, -1
 	ldh [hScriptVar], a
+	ld a, [wObjectFollow_Leader]
+	inc a
+	ret z ; nobody follows: it stays, or it isn't out
 	ld a, FOLLOWER_PIKACHU
 	call CheckObjectVisibility
 	ret c
@@ -400,6 +411,19 @@ CheckPikachuWell::
 	ld a, [hl]
 	and a
 	ret nz
+	ld a, TRUE
+	ldh [hScriptVar], a
+	ret
+
+; hScriptVar = TRUE if Pikachu is out but stays put (PikachuStay).
+CheckPikachuStaying::
+	xor a ; FALSE
+	ldh [hScriptVar], a
+	call GetFollowingPikachu
+	ret z
+	ld a, [wObjectFollow_Leader]
+	inc a
+	ret nz ; following
 	ld a, TRUE
 	ldh [hScriptVar], a
 	ret

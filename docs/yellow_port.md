@@ -410,14 +410,13 @@ CI, so runtime checks are manual.
    script from its own bank. Stand-ins until later steps: PC's Pikachu menu
    icon sprite (M7: Yellow's walking sprite), a cry and "Pika!" (M5b:
    happiness emotions). Scripted `follow` (escorts) puts it away; `stopfollow`
-   brings it back on the player's tile. Healing (nurse, Mom, Silph's nurse)
-   refreshes it. Followers copy only moves (steps, slides, spins, jumps;
-   no turns, sleeps, emotes or effects such as Dig's return), and the 5-byte follow queue
-   drops steps rather than spill into wPlayerStruct. Not yet: scripts hiding
-   it (Yellow's cutscenes); other party changes (items, trades, evolution,
-   Oak's lab heal) take effect on the next map; the PC and the Day Care
-   refresh it. Leaving the
-   water, it waits a step on the water tile.
+   brings it back on the player's tile. Healing (nurse, Mom, Silph's nurse),
+   the PC and the Day Care refresh it; other party changes (items, trades,
+   evolution, Oak's lab heal) take effect on the next map. Followers copy
+   only moves (steps, slides, spins, jumps; no turns, sleeps, emotes or
+   effects such as Dig's return), and the 5-byte follow queue drops steps
+   rather than spill into wPlayerStruct. Leaving the water, it waits a step
+   on the water tile. A map it isn't out on clears its slot.
    M5b: talking to Pikachu shows Yellow's reaction by the starter's PC
    happiness (Yellow's neutral-mood column: looks away / down / blinks /
    happy / jumps / fond / loves), or asleep, unwell, or trembling in Pokémon
@@ -430,19 +429,23 @@ CI, so runtime checks are manual.
    House shows Yellow's no-surfing-Pikachu texts (the surfing minigame isn't
    ported).
    M5c cutscenes (macros/scripts/yellow.asm; no-ops without Pikachu out):
-   `pikamove` (scripted moves), `getpikaside` (its side of the player),
-   `pikadodge SIDE` (steps around to the next side and follows on: PC's
-   follow restarts from any tile next to the player), `pikastay` (stands
-   until the next map), `checkpikawell`. Dodges as in Yellow: the Viridian
-   old man, the Pokémon Tower 2F rival, the Game Corner Rocket, Cinnabar's
-   quiz trainers, Bill walking around the player; at Mt. Moon it slips under
-   the player into the taken fossil's place. Bill's house (until Bill is
-   himself) and the Fan Club (first visit, then 1 in 10) use `arrive_scenes`:
-   Pikachu wanders off puzzled, or runs to CLEFAIRY, and stays. Its "!" when
-   Bill leaves the Cell Separator. The Pewter Gym guide warns a player with
-   the starter. Differences: Yellow picks dodges by Pikachu's facing, the
-   port by where it stands; the puzzled Pikachu doesn't follow Bill into the
-   Cell Separator; it stays put rather than rejoining when talked to; the
-   Day Care's Pikachu cries aren't played.
+   `pikamove` (scripted moves), `getpikaside` (a following Pikachu's side of
+   the player), `pikadodge SIDE[, MOVES]` (out of the way, then
+   `pikarefollow`: PC's follow restarts from any tile next to the player),
+   `pikastay` (stands until the next map), `checkpikawell`,
+   `checkpikastaying`. Dodges, by Yellow's sides and moves: Oak's lab (the
+   rival with the Pokédex), the Viridian old man, the Pokémon Tower 2F rival,
+   the Game Corner Rocket, Cinnabar's quiz trainers, Bill walking around the
+   player; at Mt. Moon it slips under the player into the taken fossil's
+   place. Bill's house (until Bill is himself) and the Fan Club (first visit,
+   then 1 in 10) use `arrive_scenes`: Pikachu wanders off puzzled, or runs to
+   CLEFAIRY, and stays; the puzzled one turns with a "!" when Bill leaves the
+   Cell Separator. The Pewter Gym guide (generated) warns a player with the
+   starter. Differences: a diagonal Pikachu never dodges (Yellow sorts it by
+   row); moves are steps, not Yellow's delays and diagonal hops; the puzzled
+   Pikachu doesn't follow Bill into the Cell Separator; talking to a staying
+   Pikachu gives its usual reaction, not Yellow's place-specific one, and it
+   doesn't rejoin; Day Care cries aren't played, and a withdrawn Pikachu
+   appears on the player's tile.
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

@@ -113,6 +113,8 @@ INCLUDE "data/maps/yellow_warps/PewterGym.asm"
 	writetext .GuideAskText
 	yesorno
 	iffalsefwd .GuideNo
+	getpikahappy
+	iftrue_jumpopenedtext .GuidePikachuText
 	writetext .GuideYesText
 	sjumpfwd .GuideAdvice
 
@@ -162,6 +164,18 @@ INCLUDE "data/maps/yellow_warps/PewterGym.asm"
 	text "It's a free"
 	line "service! Let's"
 	cont "get happening!"
+	done
+
+.GuidePikachuText:
+	text "All right! Let's"
+	line "get happening!"
+	para "It will be tough"
+	line "for your PIKACHU"
+	cont "at this GYM!"
+	para "Electric attacks"
+	line "are harmless to"
+	cont "BROCK's ground-"
+	cont "type POKéMON."
 	done
 
 .StatueScript:
