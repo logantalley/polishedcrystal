@@ -239,6 +239,11 @@ CI, so runtime checks are manual.
    (`load_rival`: Yellow's wRivalStarter party, from the lab result and Route 22's
    first battle), then leaves for the 3F warp; the Lapras worker gives LAPRAS 15
    once (EVENT_GOT_LAPRAS for Yellow's BIT_GOT_LAPRAS).
+   M4t S.S. Anne (hand-edited): the Vermilion sailor checks the S.S. Ticket at the
+   dock gate (18,30) and turns you back once the ship has sailed; the seasick
+   captain gives HM01 after the back rub (PC's heal jingle); walking off the
+   gangway with HM01 makes the ship leave (horn, then its blocks become dock
+   and water; Yellow's smoke and scrolling are left for M7).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
