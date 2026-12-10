@@ -19,6 +19,7 @@ from pathlib import Path
 
 import import_tilesets as T
 import import_doors
+import import_spinners
 import import_events
 import import_gyms
 import import_hidden
@@ -405,14 +406,16 @@ def static_mon(tr, wrap, cries, used, name):
     return 'OBJECTTYPE_SCRIPT, 0', f'{name}Script'
 
 
-def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors):
+def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors, spinners):
     """maps/<Map>.asm: event header plus Yellow's plain texts (TODO if scripted).
 
     txt: Yellow's text ids, cries: cry texts' species, text: its far text labels, hidden: import_hidden.load,
-    doors: import_doors.events."""
+    doors: import_doors.events, spinners: import_spinners.events."""
     t = lambda xs: ''.join(f'\t{s}\n' for s in xs)
     pre = f'TEXT_{m.const.replace("_", "")}_'
     calls, door_bgs, used = doors
+    coords, spins = spinners
+    used |= spins
     gym = import_gyms.GYMS.get(m.name)
 
     def lab(tid):
@@ -455,7 +458,7 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors):
         warn(f'{m.name}: hidden events skipped: {", ".join(sorted(set(skipped)))}')
     out = (f'{EDITABLE}{m.name}_MapScriptHeader:\n\tdef_scene_scripts\n\n\tdef_callbacks\n' + t(calls) + '\n'
            f'INCLUDE "{WARPS}/{m.name}.asm"\n'
-           '\n\tdef_coord_events\n\n\tdef_bg_events\n' + t(bgs + more + door_bgs)
+           '\n\tdef_coord_events\n' + t(coords) + '\n\tdef_bg_events\n' + t(bgs + more + door_bgs)
            + '\n\tdef_object_events\n' + t(objs))
     for name, body in used.items():
         out += f'\n{name}:\n' + t(body or ['text "TODO"', 'done'])
@@ -530,7 +533,8 @@ def write(Y, pc, maps, force, tsdata):
                 objs = import_events.object_consts(Y, m.name)[:len(m.objs)]  # extras: text-only ids
                 path.write_text(events(m, pcs, txt, [hide.get((m.const, c), -1) for c in objs],
                                        import_trainers.headers(Y, m.name), wrap, cries, text, hidden,
-                                       import_doors.events(import_doors.load(Y, m.name), m, tsdata[m.ts][0])))
+                                       import_doors.events(import_doors.load(Y, m.name), m, tsdata[m.ts][0]),
+                                       import_spinners.events(import_spinners.load(Y, m.name))))
             elif missing := [(x, y) for x, y, *_ in hidden.events.get(m.const, ())
                              if not re.search(rf'bg_event +{x}, +{y},', path.read_text())]:
                 warn(f'{m.name}: hand-edited; add hidden events at {missing} by hand')

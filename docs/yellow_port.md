@@ -263,6 +263,10 @@ CI, so runtime checks are manual.
    opens gate g; a wrong answer walks trainer g+1 over to battle, and beating
    him opens it too. As in Yellow, the trainers have no sight and only chat
    until their gate is open.
+   M4z: spinner tiles (tools/yellow/import_spinners.py): Yellow's arrow tables
+   in Viridian Gym and Rocket Hideout B2F/B3F become coord events sliding the
+   player; a slide ending on another spinner chains. M7: spin animation, Yellow's
+   arrow sound (SFX_KINESIS stands in).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
