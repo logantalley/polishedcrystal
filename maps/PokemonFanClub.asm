@@ -20,10 +20,10 @@ INCLUDE "data/maps/yellow_warps/PokemonFanClub.asm"
 	object_event 5, 1, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .ReceptionistText, -1 ; TEXT_POKEMONFANCLUB_RECEPTIONIST
 
 .ClefairyFanScript:
-	fan_boast EVENT_PIKACHU_FAN_BOAST, EVENT_SEEL_FAN_BOAST, .ClefairyFanText, .ClefairyFanBetterText
+	fan_boast EVENT_PIKACHU_FAN_BOAST, EVENT_SEEL_FAN_BOAST, .ClefairyFanText, .ClefairyFanBetterText, .ClefairyFanPrintText
 
 .SeelFanScript:
-	fan_boast EVENT_SEEL_FAN_BOAST, EVENT_PIKACHU_FAN_BOAST, .SeelFanText, .SeelFanBetterText
+	fan_boast EVENT_SEEL_FAN_BOAST, EVENT_PIKACHU_FAN_BOAST, .SeelFanText, .SeelFanBetterText, .SeelFanPrintText
 
 .ChairmanScript:
 	faceplayer
@@ -136,6 +136,23 @@ INCLUDE "data/maps/yellow_warps/PokemonFanClub.asm"
 
 	para "It squeals when I"
 	line "hug it!"
+	done
+
+.ClefairyFanPrintText:
+	text "Our CHAIRMAN's new"
+	line "hobby is taking"
+	cont "POKéMON photos."
+
+	para "He gave me a nice"
+	line "PRINT of my cute"
+	cont "CLEFAIRY."
+	done
+
+.SeelFanPrintText:
+	text "I'm going to hook"
+	line "up the cable to"
+	cont "get a photo PRINT"
+	cont "of my SEEL!"
 	done
 
 .SeelFanBetterText:

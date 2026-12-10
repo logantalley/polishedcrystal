@@ -2,6 +2,7 @@ VermilionCity_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, .LeftFanClub
 
 INCLUDE "data/maps/yellow_warps/VermilionCity.asm"
 
@@ -27,6 +28,13 @@ INCLUDE "data/maps/yellow_warps/VermilionCity.asm"
 	object_event 25, 27, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Sailor2Text, -1 ; TEXT_VERMILIONCITY_SAILOR2
 	object_event 19, 15, SPRITE_OFFICER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .JennyScript, -1 ; TEXT_VERMILIONCITY_OFFICER_JENNY
 	cuttree_event 15, 18, -1
+
+.LeftFanClub: ; the fans move on once the voucher leaves the club
+	checkevent EVENT_GOT_BIKE_VOUCHER
+	iffalsefwd .NoVoucher
+	setevent EVENT_LEFT_FANCLUB_AFTER_BIKE_VOUCHER
+.NoVoucher:
+	endcallback
 
 .BeautyText:
 	text "We're careful"

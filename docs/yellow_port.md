@@ -362,15 +362,18 @@ CI, so runtime checks are manual.
    Shop, Pewter Mart, S.S. Anne). Silph Co 9F nurse heals until Giovanni falls;
    the Cerulean burglary victim checks for the Dig TM.
    Importer: Silph Co workers' SilphCo6FBeatGiovanniPrintDEOrPrintHLScript texts
-   become event texts. Hideout B1F: the last grunt's win opens the door.
+   become event texts. Hideout B1F: the last grunt's win opens the door (his
+   after-script, as the beaten flag is set only after the map reloads).
    S.S. Anne: the chef's random dish (Yellow's odds) and the Snorlax gentleman
    (dex_sign).
    Cerulean badge house: Yellow's eight explanations, as two 5-item menu pages
-   (PC's menus space items two rows apart, so nine don't fit).
+   (PC's menus space items two rows apart, so nine don't fit). Its stat-boost
+   lines are Yellow's; PC has no badge boosts (M6 decides).
    Bike Voucher (PC's unused OrangeTicket key item, renamed): the Fan Club
    chairman gives it after his story; the Bike Shop trades it for the Bicycle.
-   The fans' rival boasts alternate as in Yellow. Not ported: the chairman's
-   Game Boy Printer photos and the fans' lines about them.
+   The fans' rival boasts alternate as in Yellow; once the player leaves with
+   the voucher (Vermilion's NEWMAP) they switch to Yellow's photo lines. Not
+   ported: the chairman's Game Boy Printer photos.
    Celadon Mansion 3F: the staff react to a complete dex (checkdexdone: 150
    owned, counted over PC's whole dex until M6); the designer shows PC's
    Diploma and the artist offers PC's diploma printing.

@@ -16,7 +16,7 @@ INCLUDE "data/maps/yellow_warps/RocketHideoutB1F.asm"
 	object_event 12, 6, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocket2Trainer, -1 ; TEXT_ROCKETHIDEOUTB1F_ROCKET2, OPP_ROCKET, 9
 	object_event 18, 17, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, .Rocket3Trainer, -1 ; TEXT_ROCKETHIDEOUTB1F_ROCKET3, OPP_ROCKET, 10
 	object_event 15, 25, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Rocket4Trainer, -1 ; TEXT_ROCKETHIDEOUTB1F_ROCKET4, OPP_ROCKET, 11
-	object_event 28, 18, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .Rocket5Trainer, -1 ; TEXT_ROCKETHIDEOUTB1F_ROCKET5, OPP_ROCKET, 12
+	object_event 28, 18, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 3, .Rocket5Trainer, -1 ; TEXT_ROCKETHIDEOUTB1F_ROCKET5, OPP_ROCKET, 12
 	itemball_event 11, 14, ESCAPE_ROPE, 1, EVENT_HIDE_ROCKET_HIDEOUT_B1F_ITEM_1 ; TEXT_ROCKETHIDEOUTB1F_ESCAPE_ROPE
 	itemball_event 9, 17, HYPER_POTION, 1, EVENT_HIDE_ROCKET_HIDEOUT_B1F_ITEM_2 ; TEXT_ROCKETHIDEOUTB1F_HYPER_POTION
 
@@ -102,7 +102,17 @@ INCLUDE "data/maps/yellow_warps/RocketHideoutB1F.asm"
 	done
 
 .Rocket5Trainer:
-	generictrainer GRUNTM, 12, EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_4, .Rocket5SeenText, .Rocket5BeatenText
+	trainer GRUNTM, 12, EVENT_BEAT_ROCKET_HIDEOUT_1_TRAINER_4, .Rocket5SeenText, .Rocket5BeatenText, 0, .Rocket5AfterScript
+
+.Rocket5AfterScript: ; the flag is set after the post-battle reload, so open here
+	checkjustbattled
+	iffalsefwd .Rocket5After
+	changeblock 24, 16, $0e
+	refreshmap
+	end
+.Rocket5After:
+	jumpthistextfaceplayer
+
 	text "Uh-oh, that fight"
 	line "opened the door!"
 	done

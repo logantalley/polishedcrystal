@@ -61,7 +61,7 @@ INCLUDE "data/maps/yellow_warps/BikeShop.asm"
 	db 1 ; default option
 
 .BikeMenuData:
-	db 0 ; flags
+	db STATICMENU_CURSOR ; flags
 	db 2 ; items
 	db "BICYCLE ¥1000000@"
 	db "CANCEL@"

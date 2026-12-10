@@ -91,7 +91,7 @@ INCLUDE "data/maps/yellow_warps/CeruleanBadgeHouse.asm"
 	db 1 ; default option
 
 .Page1Data:
-	db 0 ; flags
+	db STATICMENU_CURSOR ; flags
 	db 5 ; items
 	db "BOULDERBADGE@"
 	db "CASCADEBADGE@"
@@ -106,7 +106,7 @@ INCLUDE "data/maps/yellow_warps/CeruleanBadgeHouse.asm"
 	db 1 ; default option
 
 .Page2MenuData:
-	db 0 ; flags
+	db STATICMENU_CURSOR ; flags
 	db 5 ; items
 	db "SOULBADGE@"
 	db "MARSHBADGE@"

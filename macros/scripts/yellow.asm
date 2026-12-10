@@ -807,9 +807,12 @@ endr
 ENDM
 
 ; Fan Club rivals: each fan's boast sets \2; one that finds \1 (the other's
-; boast) set clears it and outdoes it with \4 instead of \3.
+; boast) set clears it and outdoes it with \4 instead of \3. After the
+; voucher has left the club, \5 instead.
 MACRO fan_boast
 	faceplayer
+	checkevent EVENT_LEFT_FANCLUB_AFTER_BIKE_VOUCHER
+	iftrue_jumptext \5
 	checkevent \1
 	iftruefwd .better\@
 	setevent \2
