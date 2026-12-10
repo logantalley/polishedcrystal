@@ -859,6 +859,12 @@ MACRO getpikahappy
 	callasm GetPikachuHappiness
 ENDM
 
+; hScriptVar nonzero if the starter Pikachu is in the party, alive.
+MACRO checkpikastarter
+	getpikahappy
+ENDM
+
+
 ; Fan Club rivals: each fan's boast sets \2; one that finds \1 (the other's
 ; boast) set clears it and outdoes it with \4 instead of \3. After the
 ; voucher has left the club, \5 instead.
@@ -930,10 +936,12 @@ MACRO pikadodge_moves
 		step_left
 		step_down
 		turn_head_right ; at Bill, as in Yellow
-	else
+	elif !STRCMP("\1", "LEFT")
 		step_up
 		step_right
 		turn_head_left
+	else
+		fail "pikadodge: no side \1"
 	endc
 	step_end
 ENDM

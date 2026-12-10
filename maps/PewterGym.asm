@@ -113,7 +113,7 @@ INCLUDE "data/maps/yellow_warps/PewterGym.asm"
 	writetext .GuideAskText
 	yesorno
 	iffalsefwd .GuideNo
-	getpikahappy
+	checkpikastarter
 	iftrue_jumpopenedtext .GuidePikachuText
 	writetext .GuideYesText
 	sjumpfwd .GuideAdvice

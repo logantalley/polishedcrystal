@@ -85,7 +85,7 @@ def guide(g, text, used):
                                          (*(g.guide or ()), *g.guide_ask))}
     if not (g.guide and all(texts.values())):
         return None
-    pika = ['getpikahappy', 'iftrue_jumpopenedtext .GuidePikachuText'] if 'Pikachu' in texts else []
+    pika = ['checkpikastarter', 'iftrue_jumpopenedtext .GuidePikachuText'] if 'Pikachu' in texts else []
     ask = ['writetext .GuideAskText', 'yesorno', 'iffalsefwd .GuideNo', *pika, 'writetext .GuideYesText',
            'sjumpfwd .GuideAdvice'] if g.guide_ask else []
     used['.GuideScript'] = [f'checkevent {g.beaten}', 'iftrue_jumptextfaceplayer .GuidePostText',
