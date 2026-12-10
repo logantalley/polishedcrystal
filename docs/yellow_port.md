@@ -267,6 +267,9 @@ CI, so runtime checks are manual.
    in Viridian Gym and Rocket Hideout B2F/B3F become coord events sliding the
    player; a slide ending on another spinner chains. M7: spin animation, Yellow's
    arrow sound (SFX_KINESIS stands in).
+   M4aa: Pokémon Mansion switches (tools/yellow/import_switches.py): Yellow's
+   switch door blocks become a TILES callback; macro mansion_switch toggles
+   EVENT_MANSION_SWITCH_ON and redraws.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

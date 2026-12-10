@@ -20,6 +20,7 @@ from pathlib import Path
 import import_tilesets as T
 import import_doors
 import import_spinners
+import import_switches
 import import_events
 import import_gyms
 import import_hidden
@@ -406,6 +407,11 @@ def static_mon(tr, wrap, cries, used, name):
     return 'OBJECTTYPE_SCRIPT, 0', f'{name}Script'
 
 
+def merge(*evs):
+    """One (callbacks, bg_events, bodies) from several."""
+    return tuple(sum((list(e[i]) for e in evs), []) for i in (0, 1)) + ({k: v for e in evs for k, v in e[2].items()},)
+
+
 def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors, spinners):
     """maps/<Map>.asm: event header plus Yellow's plain texts (TODO if scripted).
 
@@ -454,6 +460,7 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors, spinners):
                     else f'BGEVENT_JUMPTEXT, {lab(s)}')
     bgs = [f'bg_event {x:2}, {y:2}, {bg(s)} ; {s}' for x, y, s in m.bgs]
     more, skipped = import_hidden.bg_events(m.const, hidden, gym, used, text)
+    skipped = [f for f in skipped if not (door_bgs and import_switches.SWITCH.fullmatch(f))]
     if skipped:
         warn(f'{m.name}: hidden events skipped: {", ".join(sorted(set(skipped)))}')
     out = (f'{EDITABLE}{m.name}_MapScriptHeader:\n\tdef_scene_scripts\n\n\tdef_callbacks\n' + t(calls) + '\n'
@@ -533,7 +540,9 @@ def write(Y, pc, maps, force, tsdata):
                 objs = import_events.object_consts(Y, m.name)[:len(m.objs)]  # extras: text-only ids
                 path.write_text(events(m, pcs, txt, [hide.get((m.const, c), -1) for c in objs],
                                        import_trainers.headers(Y, m.name), wrap, cries, text, hidden,
-                                       import_doors.events(import_doors.load(Y, m.name), m, tsdata[m.ts][0]),
+                                       merge(import_doors.events(import_doors.load(Y, m.name), m, tsdata[m.ts][0]),
+                                             import_switches.events(import_switches.load(Y, m.name),
+                                                                    hidden.events.get(m.const, ()))),
                                        import_spinners.events(import_spinners.load(Y, m.name))))
             elif missing := [(x, y) for x, y, *_ in hidden.events.get(m.const, ())
                              if not re.search(rf'bg_event +{x}, +{y},', path.read_text())]:

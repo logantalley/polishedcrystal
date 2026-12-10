@@ -365,3 +365,28 @@ MACRO cinnabar_nerd_battle
 .done\@
 	end
 ENDM
+
+; Pokémon Mansion's secret switch: toggles EVENT_MANSION_SWITCH_ON and redraws the map's .SwitchBlocks.
+MACRO mansion_switch
+	opentext
+	farwritetext _YellowMansionSwitchText
+	yesorno
+	iffalsefwd .no\@
+	farwritetext _YellowMansionSwitchPressedText
+	playsound SFX_ENTER_DOOR
+	waitbutton
+	closetext
+	checkevent EVENT_MANSION_SWITCH_ON
+	iftruefwd .off\@
+	setevent EVENT_MANSION_SWITCH_ON
+	sjumpfwd .redraw\@
+.off\@
+	clearevent EVENT_MANSION_SWITCH_ON
+.redraw\@
+	scall .SwitchBlocks
+	refreshmap
+	end
+.no\@
+	farwritetext _YellowMansionSwitchNotPressedText
+	waitendtext
+ENDM

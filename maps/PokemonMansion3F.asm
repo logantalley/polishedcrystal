@@ -3,6 +3,7 @@ PokemonMansion3F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, .SwitchBlocksCallback
 
 INCLUDE "data/maps/yellow_warps/PokemonMansion3F.asm"
 
@@ -10,6 +11,7 @@ INCLUDE "data/maps/yellow_warps/PokemonMansion3F.asm"
 
 	def_bg_events
 	bg_event  1,  9, BGEVENT_ITEM + MAX_REVIVE, EVENT_POKEMON_MANSION_3F_HIDDEN_MAX_REVIVE ; HiddenItems
+	bg_event 10,  5, BGEVENT_UP, .Switch
 
 	def_object_events
 	object_event 5, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, .SuperNerdTrainer, -1 ; TEXT_POKEMONMANSION3F_SUPER_NERD, OPP_BURGLAR, 8
@@ -17,6 +19,25 @@ INCLUDE "data/maps/yellow_warps/PokemonMansion3F.asm"
 	itemball_event 1, 16, MAX_POTION, 1, EVENT_HIDE_POKEMON_MANSION_3F_ITEM_1 ; TEXT_POKEMONMANSION3F_MAX_POTION
 	itemball_event 25, 5, IRON, 1, EVENT_HIDE_POKEMON_MANSION_3F_ITEM_2 ; TEXT_POKEMONMANSION3F_IRON
 	object_event 6, 12, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .DiaryText, -1 ; TEXT_POKEMONMANSION3F_DIARY
+
+.SwitchBlocksCallback:
+	scall .SwitchBlocks
+	endcallback
+
+.SwitchBlocks:
+	checkevent EVENT_MANSION_SWITCH_ON
+	iftruefwd .SwitchBlocksOn
+	changeblock 14, 4, $0e
+	changeblock 14, 10, $5f
+	end
+
+.SwitchBlocksOn:
+	changeblock 14, 4, $5f
+	changeblock 14, 10, $0e
+	end
+
+.Switch:
+	mansion_switch
 
 .SuperNerdSeenText:
 	text "This place is"

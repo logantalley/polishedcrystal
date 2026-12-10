@@ -3,18 +3,41 @@ PokemonMansion2F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, .SwitchBlocksCallback
 
 INCLUDE "data/maps/yellow_warps/PokemonMansion2F.asm"
 
 	def_coord_events
 
 	def_bg_events
+	bg_event  2, 11, BGEVENT_UP, .Switch
 
 	def_object_events
 	object_event 3, 17, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, .SuperNerdTrainer, -1 ; TEXT_POKEMONMANSION2F_SUPER_NERD, OPP_BURGLAR, 7
 	itemball_event 28, 7, CALCIUM, 1, EVENT_HIDE_POKEMON_MANSION_2F_ITEM ; TEXT_POKEMONMANSION2F_CALCIUM
 	object_event 18, 2, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Diary1Text, -1 ; TEXT_POKEMONMANSION2F_DIARY1
 	object_event 3, 22, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Diary2Text, -1 ; TEXT_POKEMONMANSION2F_DIARY2
+
+.SwitchBlocksCallback:
+	scall .SwitchBlocks
+	endcallback
+
+.SwitchBlocks:
+	checkevent EVENT_MANSION_SWITCH_ON
+	iftruefwd .SwitchBlocksOn
+	changeblock 8, 4, $0e
+	changeblock 18, 8, $54
+	changeblock 6, 22, $5f
+	end
+
+.SwitchBlocksOn:
+	changeblock 8, 4, $5f
+	changeblock 18, 8, $0e
+	changeblock 6, 22, $0e
+	end
+
+.Switch:
+	mansion_switch
 
 .SuperNerdSeenText:
 	text "I can't get out!"

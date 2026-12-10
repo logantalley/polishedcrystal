@@ -4494,6 +4494,20 @@ _YellowCardKeyText::
 	done
 
 SECTION "_YellowCardKeyFailText", ROMX
+_YellowMansionSwitchText::
+	text "A secret switch!"
+
+	para "Press it?"
+	done
+
+_YellowMansionSwitchPressedText::
+	text "Who wouldn't?"
+	done
+
+_YellowMansionSwitchNotPressedText::
+	text "Not quite yet!"
+	done
+
 _YellowCardKeyFailText::
 	text "Darn! It needs a"
 	line "CARD KEY!"

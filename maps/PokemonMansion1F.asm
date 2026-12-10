@@ -3,6 +3,7 @@ PokemonMansion1F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, .SwitchBlocksCallback
 
 INCLUDE "data/maps/yellow_warps/PokemonMansion1F.asm"
 
@@ -10,11 +11,35 @@ INCLUDE "data/maps/yellow_warps/PokemonMansion1F.asm"
 
 	def_bg_events
 	bg_event  8, 16, BGEVENT_ITEM + MOON_STONE, EVENT_POKEMON_MANSION_1F_HIDDEN_MOON_STONE ; HiddenItems
+	bg_event  2,  5, BGEVENT_UP, .Switch
 
 	def_object_events
 	object_event 17, 17, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, .ScientistTrainer, -1 ; TEXT_POKEMONMANSION1F_SCIENTIST, OPP_SCIENTIST, 4
 	itemball_event 14, 3, ESCAPE_ROPE, 1, EVENT_HIDE_POKEMON_MANSION_1F_ITEM_1 ; TEXT_POKEMONMANSION1F_ESCAPE_ROPE
 	itemball_event 18, 21, CARBOS, 1, EVENT_HIDE_POKEMON_MANSION_1F_ITEM_2 ; TEXT_POKEMONMANSION1F_CARBOS
+
+.SwitchBlocksCallback:
+	scall .SwitchBlocks
+	endcallback
+
+.SwitchBlocks:
+	checkevent EVENT_MANSION_SWITCH_ON
+	iftruefwd .SwitchBlocksOn
+	changeblock 24, 12, $0e
+	changeblock 16, 6, $2d
+	changeblock 20, 16, $2d
+	changeblock 26, 26, $2d
+	end
+
+.SwitchBlocksOn:
+	changeblock 24, 12, $2d
+	changeblock 16, 6, $0e
+	changeblock 20, 16, $0e
+	changeblock 26, 26, $0e
+	end
+
+.Switch:
+	mansion_switch
 
 .ScientistSeenText:
 	text "Who are you? There"

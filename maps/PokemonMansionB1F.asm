@@ -3,6 +3,7 @@ PokemonMansionB1F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, .SwitchBlocksCallback
 
 INCLUDE "data/maps/yellow_warps/PokemonMansionB1F.asm"
 
@@ -10,6 +11,8 @@ INCLUDE "data/maps/yellow_warps/PokemonMansionB1F.asm"
 
 	def_bg_events
 	bg_event  1,  9, BGEVENT_ITEM + RARE_CANDY, EVENT_POKEMON_MANSION_B1F_HIDDEN_RARE_CANDY ; HiddenItems
+	bg_event 20,  3, BGEVENT_UP, .Switch
+	bg_event 18, 25, BGEVENT_UP, .Switch
 
 	def_object_events
 	object_event 16, 23, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, .BurglarTrainer, -1 ; TEXT_POKEMONMANSIONB1F_BURGLAR, OPP_BURGLAR, 9
@@ -20,6 +23,29 @@ INCLUDE "data/maps/yellow_warps/PokemonMansionB1F.asm"
 	tmhmball_event 5, 4, TM_SOLAR_BEAM, EVENT_HIDE_POKEMON_MANSION_B1F_ITEM_4 ; TEXT_POKEMONMANSIONB1F_TM_SOLARBEAM
 	object_event 16, 20, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .DiaryText, -1 ; TEXT_POKEMONMANSIONB1F_DIARY
 	keyitemball_event 5, 13, SECRET_KEY, EVENT_HIDE_POKEMON_MANSION_B1F_ITEM_5 ; TEXT_POKEMONMANSIONB1F_SECRET_KEY
+
+.SwitchBlocksCallback:
+	scall .SwitchBlocks
+	endcallback
+
+.SwitchBlocks:
+	checkevent EVENT_MANSION_SWITCH_ON
+	iftruefwd .SwitchBlocksOn
+	changeblock 26, 16, $0e
+	changeblock 12, 22, $0e
+	changeblock 8, 6, $5f
+	changeblock 16, 16, $54
+	end
+
+.SwitchBlocksOn:
+	changeblock 26, 16, $2d
+	changeblock 12, 22, $5f
+	changeblock 8, 6, $0e
+	changeblock 16, 16, $0e
+	end
+
+.Switch:
+	mansion_switch
 
 .BurglarSeenText:
 	text "Uh-oh. Where am"
