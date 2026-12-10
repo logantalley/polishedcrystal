@@ -47,6 +47,7 @@ SpecialsPointers::
 	add_special UpdateSprites
 	add_special UpdatePlayerSprite
 	add_special Special_GameCornerPrizeMonCheckDex
+	add_special SpecialShowDexEntry
 	add_special SpecialSeenMon
 	add_special WaitSFX
 	add_special PlayMapMusic

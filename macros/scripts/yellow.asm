@@ -744,3 +744,14 @@ MACRO oaks_aide
 .name\@
 	db \4, "@"
 ENDM
+
+; A sign showing text \2, then species \1's Pokédex entry (Yellow's DisplayPokedex).
+MACRO dex_sign
+	opentext
+	writetext \2
+	waitbutton
+	closetext
+	setval16 \1
+	special SpecialShowDexEntry
+	end
+ENDM

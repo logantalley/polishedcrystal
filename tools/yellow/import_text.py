@@ -220,6 +220,10 @@ def texts(Y, chars):
             elif impl[:3] == ['text_asm', 'ld hl, .Text', 'jp GateUpstairsScript_PrintIfFacingUp'] \
                     and (pc := convert(far.get(impl[4].split()[1] if impl[3:4] == ['.Text:'] else '', []), chars)):
                 out[m[2]] = ('up', pc)  # binoculars: shown only facing up
+            elif len(impl) == 9 and impl[:3] == ['text_asm', 'ld hl, .Text', 'call PrintText'] \
+                    and impl[4:7] == ['call DisplayPokedex', 'jp TextScriptEnd', '.Text:'] \
+                    and (pc := convert(far.get(impl[7].split()[1], []), chars)):
+                out[m[2]] = ('dex', pc, impl[3].split()[-1])  # sign, then the species' dex entry
             elif (g := item_gift(callee(impl, scripts))):
                 out[m[2]] = ('gift', g)
             elif (e := event_text(callee(impl, scripts), scripts)):

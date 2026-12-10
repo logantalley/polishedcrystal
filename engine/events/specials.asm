@@ -24,6 +24,12 @@ Special_GameCornerPrizeMonCheckDex:
 	pop bc
 	ret nz
 	call SetSeenAndCaughtMon
+	jr ShowDexEntry
+
+; Yellow's DisplayPokedex: mark species hScriptVar seen and show its entry.
+SpecialShowDexEntry:
+	call SpecialSeenMon
+ShowDexEntry:
 	call FadeToMenu_BackupSprites
 	ld hl, wNamedObjectIndex
 	ldh a, [hScriptVar]
