@@ -310,6 +310,9 @@ CI, so runtime checks are manual.
    M4al Saffron gate guards (saffron_guard): each gate takes Yellow's first
    drink (Fresh Water, Soda Pop, Lemonade) once for all four, else turns the
    player back. New flag EVENT_GAVE_SAFFRON_GUARDS_DRINK (save version bumped).
+   M4am Celadon roof: the vending machines are PC's (Yellow's drinks and
+   prices, plus PC's bonus drink); the girl trades each drink for its TM once
+   (roof_drink). Tri Attack's TM is Volt Switch; Rock Slide duplicates Brock's.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

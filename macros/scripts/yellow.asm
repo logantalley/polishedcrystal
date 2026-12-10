@@ -609,3 +609,18 @@ MACRO saffron_guard
 	farwritetext _SaffronGateGuardGoOnThroughText
 	waitendtext
 ENDM
+
+; Celadon roof girl: drink \1 (if in the bag) for TM \3, once by event \2.
+; Needs the map's .ImThirstyText, .ImNotThirstyText and .YayText.
+MACRO roof_drink
+	checkitem \1
+	iffalse_jumpopenedtext .ImThirstyText
+	checkevent \2
+	iftrue_jumpopenedtext .ImNotThirstyText
+	takeitem \1
+	getitemname \1, STRING_BUFFER_3
+	writetext .YayText
+	verbosegivetmhm \3
+	setevent \2
+	endtext
+ENDM

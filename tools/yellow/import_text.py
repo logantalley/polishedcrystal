@@ -15,7 +15,8 @@ from import_tilesets import lines
 
 CMDS = {'text', 'line', 'cont', 'para', 'done', 'prompt', 'text_start', 'text_end'}
 TOKENS = {'#': 'POKé', '<PKMN>': '<PK><MN>', '<COLON>': ':', '<DOT>': '.', ';': ':'}  # PC has no ';'
-STD = {'MartSignText': 'martsign', 'PokeCenterSignText': 'pokecentersign'}  # shared signs
+STD = {'MartSignText': 'martsign', 'PokeCenterSignText': 'pokecentersign',  # shared signs
+       'CeladonMartRoofVendingMachineText': 'vendingmachine'}  # Yellow's drinks and prices
 SHARED_CRIES = {'PokecenterChanseyText': ('_NurseChanseyText', 'CHANSEY')}  # engine texts: (far text, cry)
 LABEL = re.compile(r'^(\w+)::?$')
 
