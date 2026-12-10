@@ -382,6 +382,8 @@ CI, so runtime checks are manual.
    Day Care: PC's day-care man (its wording and prices; one Pokémon, no eggs).
    Pewter's Jigglypuff sings PC's lullaby for 3 seconds (M7: Yellow's song);
    Indigo Plateau's link receptionist.
+   Viridian school: the notebook's pages (yes/no per page) and the status
+   blackboard (one 5-item list; B quits). Vermilion Gym's can behind Surge.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

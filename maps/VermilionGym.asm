@@ -27,6 +27,7 @@ INCLUDE "data/maps/yellow_warps/VermilionGym.asm"
 	bg_event 9, 11, BGEVENT_READ, .TrashCanScript
 	bg_event  3, 14, BGEVENT_UP, .StatueScript ; GymStatues
 	bg_event  6, 14, BGEVENT_UP, .StatueScript ; GymStatues
+	bg_event  6,  1, BGEVENT_DOWN, .SurgesTrashScript ; PrintTrashText
 
 	def_object_events
 	object_event 5, 1, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .LtSurgeScript, -1 ; TEXT_VERMILIONGYM_LT_SURGE, OPP_LT_SURGE, 1
@@ -85,6 +86,9 @@ INCLUDE "data/maps/yellow_warps/VermilionGym.asm"
 	changeblock 4, 4, $05
 	refreshmap
 	end
+
+.SurgesTrashScript: ; the can behind Surge, outside the switch puzzle
+	jumptext .TrashText
 
 .TrashText:
 	text "Nope, there's"
