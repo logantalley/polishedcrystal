@@ -348,6 +348,8 @@ CI, so runtime checks are manual.
    M4ax Route 24: the Nugget Bridge Rocket (coord stop at the bridge's end,
    Nugget, then GRUNTM 6; a full bag walks the player back) and Damian's
    Charmander (offer_mon, reusable for Yellow's other gift starters).
+   M4ay Vermilion: Officer Jenny's Squirtle after the Thunder Badge (offer_mon)
+   and the stomping Machop.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

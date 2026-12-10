@@ -23,9 +23,9 @@ INCLUDE "data/maps/yellow_warps/VermilionCity.asm"
 	object_event 14, 6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .Gambler1Script, -1 ; TEXT_VERMILIONCITY_GAMBLER1
 	object_event 19, 30, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .Sailor1Script, -1 ; TEXT_VERMILIONCITY_SAILOR1
 	object_event 30, 7, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Gambler2Text, -1 ; TEXT_VERMILIONCITY_GAMBLER2
-	pokemon_event 29, 9, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .Todo, -1 ; TEXT_VERMILIONCITY_MACHOP
+	object_event 29, 9, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, MACHOP, -1, PAL_MON_BROWN, OBJECTTYPE_SCRIPT, NO_FORM, .MachopScript, -1 ; TEXT_VERMILIONCITY_MACHOP
 	object_event 25, 27, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Sailor2Text, -1 ; TEXT_VERMILIONCITY_SAILOR2
-	object_event 19, 15, SPRITE_OFFICER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VERMILIONCITY_OFFICER_JENNY
+	object_event 19, 15, SPRITE_OFFICER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .JennyScript, -1 ; TEXT_VERMILIONCITY_OFFICER_JENNY
 	cuttree_event 15, 18, -1
 
 .BeautyText:
@@ -58,10 +58,6 @@ INCLUDE "data/maps/yellow_warps/VermilionCity.asm"
 	const VERMILIONCITY_BEAUTY
 	const VERMILIONCITY_GAMBLER1
 	const VERMILIONCITY_SAILOR1
-
-.Todo:
-	text "TODO"
-	done
 
 .TicketCheckScript: ; walking down to the dock
 	readvar VAR_FACING
@@ -183,4 +179,73 @@ INCLUDE "data/maps/yellow_warps/VermilionCity.asm"
 
 .HarborSignText:
 	text "VERMILION HARBOR"
+	done
+
+.MachopScript:
+	opentext
+	writetext .MachopText
+	cry MACHOP
+	waitsfx
+	writetext .StompingText
+	waitendtext
+
+.MachopText:
+	text "MACHOP: Guoh!"
+	line "Gogogoh!"
+	done
+
+.StompingText:
+	text "A MACHOP is"
+	line "stomping the land"
+	cont "flat."
+	done
+
+.JennyScript:
+	checkevent EVENT_GOT_SQUIRTLE_FROM_OFFICER_JENNY
+	iftruefwd .JennyOffer
+	checkflag ENGINE_THUNDERBADGE
+	iffalse_jumptextfaceplayer .JennySquirtleText
+.JennyOffer:
+	offer_mon EVENT_GOT_SQUIRTLE_FROM_OFFICER_JENNY, SQUIRTLE, 10, .JennyOfferText, .JennyThanksText, .JennyRefusedText, .JennyAfterText
+
+.JennySquirtleText:
+	text "I just caught a"
+	line "SQUIRTLE that was"
+	cont "always getting"
+	cont "into mischief."
+
+	para "I think it needs a"
+	line "good trainer to"
+	cont "set it straight."
+	done
+
+.JennyOfferText:
+	text "You have the"
+	line "THUNDERBADGE!?"
+
+	para "You must be a"
+	line "good trainer!"
+
+	para "I just caught a"
+	line "SQUIRTLE that was"
+	cont "always getting"
+	cont "into mischief."
+
+	para "Would you take"
+	line "good care of it?"
+	done
+
+.JennyThanksText:
+	text "OK! Please treat"
+	line "SQUIRTLE right!"
+	done
+
+.JennyRefusedText:
+	text "Oh... What am I"
+	line "to do now?"
+	done
+
+.JennyAfterText:
+	text "How is SQUIRTLE"
+	line "doing?"
 	done
