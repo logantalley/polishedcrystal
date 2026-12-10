@@ -51,6 +51,7 @@ INCLUDE "data/maps/yellow_warps/SilphCo9F.asm"
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
 	special HealParty
+	callasm RefreshFollowingPikachu
 	pause 60
 	special Special_FadeInQuickly
 	jumpthistext

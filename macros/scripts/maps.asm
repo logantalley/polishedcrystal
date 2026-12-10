@@ -93,8 +93,8 @@ ENDM
 
 MACRO def_object_events
 	REDEF _NUM_OBJECT_EVENTS EQUS "_NUM_OBJECT_EVENTS_\@"
-	assert {_NUM_OBJECT_EVENTS} <= NUM_OBJECTS, \
-		"Too many `object_event`s in this map (max {d:NUM_OBJECTS})"
+	assert {_NUM_OBJECT_EVENTS} <= FOLLOWER_PIKACHU - 1, \
+		"Too many `object_event`s in this map (max {d:FOLLOWER_PIKACHU - 1})"
 	if !_NARG
 		db {_NUM_OBJECT_EVENTS}
 	endc

@@ -1101,6 +1101,7 @@ Script_disappear:
 	farjp _UpdateSprites
 
 Script_follow:
+	farcall DespawnFollowingPikachu ; one follower at a time; stopfollow rejoins
 	call GetScriptWordBC
 	farjp StartFollow
 

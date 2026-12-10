@@ -135,6 +135,7 @@ PokeCenterNurseScript:
 	turnobject LAST_TALKED, LEFT
 	pause 10
 	special HealParty
+	callasm RefreshFollowingPikachu
 	special SaveMusic
 	playmusic MUSIC_NONE
 	setval 0 ; Machine is at a Pokemon Center

@@ -2003,6 +2003,11 @@ ApplyMovementToFollower:
 	ret z
 	cp movement_step_bump
 	ret z
+	cp movement_skyfall ; skyfall, step_dig, fishing: the player's alone
+	jr c, .not_special
+	cp movement_fish_cast_rod + 1
+	ret c
+.not_special
 	cp movement_turn_step_right + 1
 	ret c
 .queue_movement

@@ -21,6 +21,7 @@ RedsHouse1FMomScript:
 	special Special_ReloadSpritesNoPalettes
 	playmusic MUSIC_HEAL
 	special HealParty
+	callasm RefreshFollowingPikachu
 	pause 60
 	special Special_FadeInQuickly
 	special RestartMapMusic

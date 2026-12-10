@@ -46,7 +46,7 @@ RejoinFollowingPikachu:
 	call DespawnFollowingPikachu
 	jr SpawnFollowingPikachu
 
-DespawnFollowingPikachu:
+DespawnFollowingPikachu::
 	call GetFollowingPikachu
 	ret z
 	ld [hl], 0 ; no sprite: stays gone
@@ -104,8 +104,8 @@ _SpawnPikachu:
 ; carry if the player walks with their own starter Pikachu, not fainted.
 ShouldPikachuFollow:
 	ld a, [wPlayerState]
-	and a ; PLAYER_NORMAL
-	ret nz ; nc
+	cp PLAYER_RUN + 1 ; walking or running
+	ret nc
 	ld a, [wPartyCount]
 	ld b, a
 	inc b
