@@ -276,6 +276,7 @@ PCScript:
 	ifnotequal UP, WrongSideScript
 	opentext
 	special PokemonCenterPC
+	callasm RefreshFollowingPikachu ; deposited or withdrawn
 	endtext
 
 ElevatorButtonScript:

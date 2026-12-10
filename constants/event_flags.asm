@@ -267,5 +267,8 @@
 
 INCLUDE "constants/yellow_event_flags.asm"
 
+; Port-only flags: after the generated ones, so adding one moves nothing.
+	const EVENT_PIKACHU_MET_CLEFAIRY ; Yellow's Fan Club script 1
+
 	const_next $8ff
 DEF NUM_EVENTS EQU const_value ; 2303

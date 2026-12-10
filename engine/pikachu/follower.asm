@@ -42,7 +42,7 @@ RefreshFollowingPikachu::
 	jr SpawnFollowingPikachu
 
 ; After a scripted `follow` (an escort) took over the follow slot.
-RejoinFollowingPikachu:
+RejoinFollowingPikachu::
 	call DespawnFollowingPikachu
 	jr SpawnFollowingPikachu
 
@@ -68,7 +68,7 @@ _SpawnPikachu:
 	call ShouldPikachuFollow
 	ret nc
 	push de
-	ld hl, .Template
+	ld hl, PikachuTemplate
 	ld a, FOLLOWER_PIKACHU
 	call CopyPlayerObjectTemplate
 	ld a, FOLLOWER_PIKACHU
@@ -88,16 +88,19 @@ _SpawnPikachu:
 	ld [hl], a
 	ld a, FOLLOWER_PIKACHU
 	call _CopyObjectStruct
-	jr c, .no_room
+	jr c, PikachuNoRoom
+	; fallthrough
+
+PikachuFollowPlayer:
 	lb bc, PLAYER, FOLLOWER_PIKACHU
 	farjp StartFollow
 
-.no_room ; all object structs in use: try again next map
+PikachuNoRoom: ; all object structs in use: try again next map
 	call GetFollowingPikachu
 	ld [hl], 0
 	ret
 
-.Template:
+PikachuTemplate:
 	def_object_events (no db)
 	object_event 0, 0, SPRITE_MON_ICON, SPRITEMOVEDATA_FOLLOWING, 0, PIKACHU, -1, PAL_MON_YELLOW, OBJECTTYPE_SCRIPT, NO_FORM, FollowingPikachuScript, -1
 
@@ -341,3 +344,90 @@ GetPikachuEmotion:
 
 .Thresholds:
 	db 50, 100, 130, 160, 200, 250, 255
+
+; hScriptVar = the side of the player Pikachu stands on (DOWN/UP/LEFT/RIGHT),
+; or -1 if it's elsewhere or not out.
+GetPikachuSide::
+	ld a, -1
+	ldh [hScriptVar], a
+	ld a, FOLLOWER_PIKACHU
+	call CheckObjectVisibility
+	ret c
+	ld hl, OBJECT_MAP_X
+	add hl, bc
+	ld a, [wPlayerMapX]
+	sub [hl]
+	ld d, a
+	ld hl, OBJECT_MAP_Y
+	add hl, bc
+	ld a, [wPlayerMapY]
+	sub [hl]
+	ld e, a
+	ld hl, .Sides
+.loop
+	ld a, [hli]
+	cp d
+	ld a, [hli]
+	jr nz, .next
+	cp e
+	jr nz, .next
+	ld a, [hl]
+	ldh [hScriptVar], a
+	ret
+.next
+	inc hl
+	cp $80
+	jr nz, .loop
+	ret
+
+.Sides: ; player - Pikachu: x, y, side
+	db  0, -1, DOWN
+	db  0,  1, UP
+	db  1,  0, LEFT
+	db -1,  0, RIGHT
+	db $80, $80 ; end
+
+; hScriptVar = TRUE if Pikachu is out and has no status.
+CheckPikachuWell::
+	xor a ; FALSE
+	ldh [hScriptVar], a
+	call GetFollowingPikachu
+	ret z
+	call FindStarterPikachu
+	ret nc
+	ld de, MON_STATUS
+	add hl, de
+	ld a, [hl]
+	and a
+	ret nz
+	ld a, TRUE
+	ldh [hScriptVar], a
+	ret
+
+; After pikamove or PikachuStay: Pikachu follows again from where it stands,
+; which must be the player's tile or next to it.
+PikachuRefollow::
+	call GetFollowingPikachu
+	ret z
+	ld hl, MAPOBJECT_MOVEMENT
+	add hl, bc
+	ld [hl], SPRITEMOVEDATA_FOLLOWING
+	jmp PikachuFollowPlayer
+
+; Pikachu stops following and stands where it is, facing as it does, until
+; the next map or RejoinFollowingPikachu.
+PikachuStay::
+	ld a, FOLLOWER_PIKACHU
+	call CheckObjectVisibility
+	ret c
+	call GetSpriteDirection
+	rrca
+	rrca
+	add SPRITEMOVEDATA_STANDING_DOWN
+	push af
+	call GetFollowingPikachu
+	pop af
+	ld hl, MAPOBJECT_MOVEMENT
+	add hl, bc
+	ld [hl], a
+	farjp StopFollow

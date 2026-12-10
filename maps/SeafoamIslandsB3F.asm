@@ -1,5 +1,5 @@
 SeafoamIslandsB3F_MapScriptHeader:
-	seafoam_scenes SEAFOAMB3F
+	arrive_scenes SEAFOAMB3F
 	callback MAPCALLBACK_CMDQUEUE, .Stones
 
 INCLUDE "data/maps/yellow_warps/SeafoamIslandsB3F.asm"
@@ -28,16 +28,9 @@ INCLUDE "data/maps/yellow_warps/SeafoamIslandsB3F.asm"
 
 ; Until B2F's boulders dam it, the current sweeps the player down to B4F:
 ; from the steps, or on landing from B2F's holes at (18|19, 7).
-.ResetArrive:
-	setscene SCENE_SEAFOAMB3F_ARRIVE
-	endcallback
-
-.ArriveScene:
-	sdefer .Arrive
-	end
+	arrive_scripts SEAFOAMB3F
 
 .Arrive:
-	setscene SCENE_SEAFOAMB3F_NOOP
 	readmem wYCoord
 	ifnotequal 7, .End
 	checkdammed EVENT_SEAFOAM3_BOULDER1_DOWN_HOLE, EVENT_SEAFOAM3_BOULDER2_DOWN_HOLE

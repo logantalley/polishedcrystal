@@ -1,6 +1,9 @@
 ; Take \1 (yes/no); the Super Nerd then walks (\4) to the other fossil (\5).
+; A Pikachu on side \6 of a player below the fossils is in his way: it slips
+; under the player into the fossil's place (\7).
 MACRO fossil_choice
-;\1 fossil, \2 question, \3 got event, \4 Super Nerd movement, \5 other fossil
+;\1 fossil, \2 question, \3 got event, \4 Super Nerd movement, \5 other fossil,
+;\6 Pikachu's side, \7 its movement
 	opentext
 	writetext \2
 	yesorno
@@ -9,6 +12,13 @@ MACRO fossil_choice
 	closetext
 	disappear LAST_TALKED
 	setevent \3
+	readvar VAR_YCOORD
+	ifnotequal 7, .nerd\@
+	getpikaside
+	ifnotequal \6, .nerd\@
+	pikamove \7
+	pikarefollow
+.nerd\@
 	applymovement MTMOONB2F_SUPER_NERD, \4
 	showtext .SuperNerdThenThisIsMineText
 	disappear \5
@@ -74,15 +84,27 @@ INCLUDE "data/maps/yellow_warps/MtMoonB2F.asm"
 	jumptext .SuperNerdEachTakeOneText
 
 .DomeFossilScript:
-	fossil_choice DOME_FOSSIL, .DomeFossilText, EVENT_GOT_DOME_FOSSIL, .NerdTakesHelix, MTMOONB2F_HELIX_FOSSIL
+	fossil_choice DOME_FOSSIL, .DomeFossilText, EVENT_GOT_DOME_FOSSIL, .NerdTakesHelix, MTMOONB2F_HELIX_FOSSIL, RIGHT, .PikachuUnderLeft
 
 .HelixFossilScript:
-	fossil_choice HELIX_FOSSIL, .HelixFossilText, EVENT_GOT_HELIX_FOSSIL, .NerdTakesDome, MTMOONB2F_DOME_FOSSIL
+	fossil_choice HELIX_FOSSIL, .HelixFossilText, EVENT_GOT_HELIX_FOSSIL, .NerdTakesDome, MTMOONB2F_DOME_FOSSIL, LEFT, .PikachuUnderRight
 
 .NerdTakesHelix:
 	step_right
 .NerdTakesDome:
 	step_up
+	step_end
+
+.PikachuUnderLeft:
+	step_left
+	step_up
+	turn_head_down
+	step_end
+
+.PikachuUnderRight:
+	step_right
+	step_up
+	turn_head_down
 	step_end
 
 .JessieJamesText1:

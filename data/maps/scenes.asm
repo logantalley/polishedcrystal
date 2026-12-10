@@ -40,4 +40,6 @@ MapScenes::
 	scene_var CHAMPIONS_ROOM,                     wChampionsRoomSceneID
 	scene_var SEAFOAM_ISLANDS_B3F,                wSeafoamSceneID
 	scene_var SEAFOAM_ISLANDS_B4F,                wSeafoamSceneID
+	scene_var BILLS_HOUSE,                        wBillsHouseSceneID
+	scene_var POKEMON_FAN_CLUB,                   wPokemonFanClubSceneID
 	db -1

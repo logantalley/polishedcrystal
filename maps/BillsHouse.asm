@@ -1,7 +1,5 @@
 BillsHouse_MapScriptHeader:
-	def_scene_scripts
-
-	def_callbacks
+	arrive_scenes BILLSHOUSE
 
 INCLUDE "data/maps/yellow_warps/BillsHouse.asm"
 
@@ -20,6 +18,26 @@ INCLUDE "data/maps/yellow_warps/BillsHouse.asm"
 	const BILLSHOUSE_BILL1
 	const BILLSHOUSE_BILL2
 
+	arrive_scripts BILLSHOUSE
+
+.Arrive: ; until Bill is himself, a well Pikachu wanders off, puzzled
+	checkevent EVENT_MET_BILL_2
+	iftruefwd .End
+	checkpikawell
+	iffalsefwd .End
+	pikamove .PikachuPuzzled
+	showemote EMOTE_QUESTION, FOLLOWER_PIKACHU, 30
+	pikastay
+.End:
+	end
+
+.PikachuPuzzled:
+	step_right
+	step_right
+	step_right
+	step_up
+	step_end
+
 .BillPokemonScript: ; asks for help, then walks into the Teleporter
 	faceplayer
 	opentext
@@ -37,6 +55,8 @@ INCLUDE "data/maps/yellow_warps/BillsHouse.asm"
 	applymovement BILLSHOUSE_BILL_POKEMON, .BillToTeleporter
 	sjumpfwd .in
 .around
+	pikadodge UP
+	pikadodge RIGHT
 	applymovement BILLSHOUSE_BILL_POKEMON, .BillAroundPlayer
 .in
 	disappear BILLSHOUSE_BILL_POKEMON
@@ -88,6 +108,11 @@ INCLUDE "data/maps/yellow_warps/BillsHouse.asm"
 	setevent EVENT_USED_CELL_SEPARATOR_ON_BILL
 	moveobject BILLSHOUSE_BILL1, 1, 2 ; out of the Teleporter
 	appear BILLSHOUSE_BILL1
+	checkpikawell
+	iffalsefwd .bill_out
+	turnobject FOLLOWER_PIKACHU, LEFT
+	showemote EMOTE_SHOCK, FOLLOWER_PIKACHU, 30
+.bill_out
 	applymovement BILLSHOUSE_BILL1, .BillLeavesTeleporter
 	setevent EVENT_MET_BILL
 	setevent EVENT_MET_BILL_2

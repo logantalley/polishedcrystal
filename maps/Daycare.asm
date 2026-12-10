@@ -16,4 +16,5 @@ INCLUDE "data/maps/yellow_warps/Daycare.asm"
 	faceplayer
 	opentext
 	special Special_DayCareMan
+	callasm RefreshFollowingPikachu ; deposited or withdrawn
 	waitendtext

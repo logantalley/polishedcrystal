@@ -48,6 +48,7 @@ INCLUDE "data/maps/yellow_warps/PokemonTower2F.asm"
 	showtext .RivalHowsYourDexText
 	readvar VAR_XCOORD
 	ifequalfwd 15, .rival_left
+	pikadodge RIGHT ; from his path
 	applymovement POKEMONTOWER2F_RIVAL, .RightThenDown
 	sjumpfwd .gone
 .rival_left

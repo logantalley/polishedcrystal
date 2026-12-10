@@ -1,7 +1,5 @@
 PokemonFanClub_MapScriptHeader:
-	def_scene_scripts
-
-	def_callbacks
+	arrive_scenes FANCLUB
 
 INCLUDE "data/maps/yellow_warps/PokemonFanClub.asm"
 
@@ -18,6 +16,37 @@ INCLUDE "data/maps/yellow_warps/PokemonFanClub.asm"
 	pokemon_event 1, 4, SEEL, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_WHITE, .SeelText, -1 ; TEXT_POKEMONFANCLUB_SEEL
 	object_event 3, 1, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .ChairmanScript, -1 ; TEXT_POKEMONFANCLUB_CHAIRMAN
 	object_event 5, 1, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .ReceptionistText, -1 ; TEXT_POKEMONFANCLUB_RECEPTIONIST
+
+	object_const_def
+	const POKEMONFANCLUB_CLEFAIRY_FAN
+	const POKEMONFANCLUB_SEEL_FAN
+	const POKEMONFANCLUB_CLEFAIRY
+
+	arrive_scripts FANCLUB
+
+.Arrive: ; a well Pikachu runs to CLEFAIRY: the first time, then 1 in 10
+	checkpikawell
+	iffalsefwd .End
+	checkevent EVENT_PIKACHU_MET_CLEFAIRY
+	iffalsefwd .Run
+	random 10
+	iftruefwd .End
+.Run:
+	setevent EVENT_PIKACHU_MET_CLEFAIRY
+	showemote EMOTE_SHOCK, FOLLOWER_PIKACHU, 30
+	pikamove .PikachuToClefairy
+	turnobject POKEMONFANCLUB_CLEFAIRY, DOWN
+	pikastay
+.End:
+	end
+
+.PikachuToClefairy:
+	slide_step_up
+	step_right
+	step_right
+	step_right
+	step_up
+	step_end
 
 .ClefairyFanScript:
 	fan_boast EVENT_PIKACHU_FAN_BOAST, EVENT_SEEL_FAN_BOAST, .ClefairyFanText, .ClefairyFanBetterText, .ClefairyFanPrintText

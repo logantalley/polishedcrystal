@@ -108,6 +108,7 @@ INCLUDE "data/maps/yellow_warps/GameCorner.asm"
 	ifequalfwd 6, .direct
 	readvar VAR_XCOORD
 	ifequalfwd 8, .direct
+	pikadodge DOWN ; from his path
 	applymovement GAMECORNER_ROCKET, .RocketAroundPlayer
 	sjumpfwd .gone
 .direct

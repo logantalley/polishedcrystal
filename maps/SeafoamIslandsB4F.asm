@@ -1,5 +1,5 @@
 SeafoamIslandsB4F_MapScriptHeader:
-	seafoam_scenes SEAFOAMB4F
+	arrive_scenes SEAFOAMB4F
 
 INCLUDE "data/maps/yellow_warps/SeafoamIslandsB4F.asm"
 
@@ -23,16 +23,9 @@ INCLUDE "data/maps/yellow_warps/SeafoamIslandsB4F.asm"
 ; water exit at (20|21, 16|17); dammed, the exit leads back to B3F. Falling
 ; through B3F's holes to (4|5, 14), until B3F's boulders dam this current, it
 ; carries the player ashore at (7, 10).
-.ResetArrive:
-	setscene SCENE_SEAFOAMB4F_ARRIVE
-	endcallback
-
-.ArriveScene:
-	sdefer .Arrive
-	end
+	arrive_scripts SEAFOAMB4F
 
 .Arrive:
-	setscene SCENE_SEAFOAMB4F_NOOP
 	readmem wYCoord
 	ifequalfwd 17, .ExitCurrent
 	ifnotequal 14, .End

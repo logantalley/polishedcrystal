@@ -60,6 +60,7 @@ ViridianCityCatchDemo:
 	showtext ViridianCityLosingMyTouchText
 	readvar VAR_XCOORD
 	ifequalfwd 19, .leave
+	pikadodge RIGHT ; from his path
 	applyonemovement VIRIDIANCITY_OLD_MAN2, step_right ; out of the player's way
 .leave
 	applymovement VIRIDIANCITY_OLD_MAN2, ViridianCityOldManLeavesMovement

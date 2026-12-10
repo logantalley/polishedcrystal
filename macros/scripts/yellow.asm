@@ -295,8 +295,9 @@ MACRO cinnabar_gate
 ENDM
 
 ; Quiz \1 (intro \2, answer \3 YES/NO) opens gate \1; a wrong answer sends
-; trainer \4 along \5 to battle at \7, the player turning \6.
-; Needs the map's .Gates, .Quiz\1Text, .QuizCorrectText and .QuizIncorrectText.
+; trainer \4 along \5 to battle at \7, the player turning \6 (and Pikachu
+; dodging him). Needs the map's .Gates, .Quiz\1Text, .QuizCorrectText and
+; .QuizIncorrectText.
 MACRO cinnabar_quiz
 	opentext
 	writetext \2
@@ -333,6 +334,7 @@ MACRO cinnabar_quiz
 	iffalsefwd .send\@
 	end
 .send\@
+	pikadodge \6
 	applymovement \4, \5
 	turnobject PLAYER, \6
 	sjump \7
@@ -818,14 +820,27 @@ MACRO checkdammed
 .open\@
 ENDM
 
-; Seafoam arrivals: each new map runs \1 once, deferred until the player is in place.
-MACRO seafoam_scenes
+; Arrival scenes: each new map runs .Arrive once, deferred until the player is
+; in place. Needs a scene_var (data/maps/scenes.asm).
+MACRO arrive_scenes
 	def_scene_scripts
 	scene_script .ArriveScene, SCENE_\1_ARRIVE
 	scene_const SCENE_\1_NOOP
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .ResetArrive
+ENDM
+
+; arrive_scenes' scripts, among the map's scripts.
+MACRO arrive_scripts
+.ResetArrive:
+	setscene SCENE_\1_ARRIVE
+	endcallback
+
+.ArriveScene:
+	setscene SCENE_\1_NOOP
+	sdefer .Arrive
+	end
 ENDM
 
 ; Leave by the water exit at the player's (20|21, 17) for \1's.
@@ -874,4 +889,64 @@ MACRO ask
 	yesorno
 	iftrue_jumpopenedtext \2
 	jumpopenedtext \3
+ENDM
+
+; Pikachu's cutscene moves (no-ops when it isn't out). pikamove must be
+; followed by a move back, pikastay, pikarefollow or pikarejoin.
+MACRO pikamove
+	applymovement FOLLOWER_PIKACHU, \1
+ENDM
+
+; A Pikachu on the player's side \1 steps around to the next side (RIGHT and
+; DOWN swap, as do UP and LEFT), out of an NPC's way as in Yellow, and follows on.
+MACRO pikadodge
+	getpikaside
+	ifnotequal \1, .done\@
+	pikamove .moves\@
+	pikarefollow
+	sjumpfwd .done\@
+.moves\@
+	if !STRCMP("\1", "RIGHT")
+		step_down
+		step_left
+		turn_head_right
+	elif !STRCMP("\1", "DOWN")
+		step_right
+		step_up
+		turn_head_down
+	elif !STRCMP("\1", "UP")
+		step_left
+		step_down
+		turn_head_up
+	else
+		step_up
+		step_right
+		turn_head_left
+	endc
+	step_end
+.done\@
+ENDM
+
+; hScriptVar = TRUE if Pikachu is out and has no status.
+MACRO checkpikawell
+	callasm CheckPikachuWell
+ENDM
+
+; Pikachu follows again from the player's tile or one next to it.
+MACRO pikarefollow
+	callasm PikachuRefollow
+ENDM
+
+; hScriptVar = the player's side Pikachu stands on (DOWN/UP/LEFT/RIGHT) or -1.
+MACRO getpikaside
+	callasm GetPikachuSide
+ENDM
+
+MACRO pikastay
+	callasm PikachuStay
+ENDM
+
+; Pikachu reappears on the player's tile and follows again.
+MACRO pikarejoin
+	callasm RejoinFollowingPikachu
 ENDM

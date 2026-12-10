@@ -385,7 +385,7 @@ CI, so runtime checks are manual.
    blackboard (one 5-item list; B quits; the burn line names PC's ATTACK drop,
    not Gen 1's speed). Vermilion Gym's can behind Surge (any facing).
    Celadon Mansion roof house: Yellow's link-cable tips menu.
-   Seafoam currents (seafoam_scenes, checkdammed, seafoam_exit; one
+   Seafoam currents (arrive_scenes, checkdammed, seafoam_exit; one
    wSeafoamSceneID for B3F/B4F): a NEWMAP-armed deferred arrival script plus
    coord events. Until B2F's boulders dam it, B3F's current sweeps the player
    from the steps (15,8) or B2F's hole landings down to B4F (an explicit warp:
@@ -414,8 +414,9 @@ CI, so runtime checks are manual.
    refreshes it. Followers copy only moves (steps, slides, spins, jumps;
    no turns, sleeps, emotes or effects such as Dig's return), and the 5-byte follow queue
    drops steps rather than spill into wPlayerStruct. Not yet: scripts hiding
-   it (Yellow's cutscenes); other party changes (items, PC, trades,
-   evolution, Oak's lab heal) take effect on the next map. Leaving the
+   it (Yellow's cutscenes); other party changes (items, trades, evolution,
+   Oak's lab heal) take effect on the next map; the PC and the Day Care
+   refresh it. Leaving the
    water, it waits a step on the water tile.
    M5b: talking to Pikachu shows Yellow's reaction by the starter's PC
    happiness (Yellow's neutral-mood column: looks away / down / blinks /
@@ -428,5 +429,20 @@ CI, so runtime checks are manual.
    party and alive (Melanie waits; the granny skips the cry). Summer Beach
    House shows Yellow's no-surfing-Pikachu texts (the surfing minigame isn't
    ported).
+   M5c cutscenes (macros/scripts/yellow.asm; no-ops without Pikachu out):
+   `pikamove` (scripted moves), `getpikaside` (its side of the player),
+   `pikadodge SIDE` (steps around to the next side and follows on: PC's
+   follow restarts from any tile next to the player), `pikastay` (stands
+   until the next map), `checkpikawell`. Dodges as in Yellow: the Viridian
+   old man, the Pokémon Tower 2F rival, the Game Corner Rocket, Cinnabar's
+   quiz trainers, Bill walking around the player; at Mt. Moon it slips under
+   the player into the taken fossil's place. Bill's house (until Bill is
+   himself) and the Fan Club (first visit, then 1 in 10) use `arrive_scenes`:
+   Pikachu wanders off puzzled, or runs to CLEFAIRY, and stays. Its "!" when
+   Bill leaves the Cell Separator. The Pewter Gym guide warns a player with
+   the starter. Differences: Yellow picks dodges by Pikachu's facing, the
+   port by where it stands; the puzzled Pikachu doesn't follow Bill into the
+   Cell Separator; it stays put rather than rejoining when talked to; the
+   Day Care's Pikachu cries aren't played.
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
