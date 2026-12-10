@@ -165,8 +165,6 @@ MACRO gift_item
 	ENDC
 ENDM
 
-; Yellow's Jessie & James, from coord events until beaten (then scene \<11>):
-; they appear, walk (\5: down, left, …) to the player, face them, battle, then leave.
 ; MAPCALLBACK_OBJECTS: re-hide Jessie & James (\1, \2) after a lost battle.
 MACRO hide_jessie_james
 	disappear \1
@@ -174,19 +172,33 @@ MACRO hide_jessie_james
 	endcallback
 ENDM
 
+; Yellow's Jessie & James, from coord events until beaten (then scene \<11>):
+; they appear, walk to the player, face them, battle, then leave.
 MACRO jessie_james
-;\1 Jessie, \2 James, \3 beaten event, \4 GRUNTM party, \5 walk direction, \6 Jessie steps,
-;\7 James steps, \8 Jessie facing, \9 James facing,
-;\<10> texts prefix (\<10>Text1-4: hail, taunt, beaten, leave), \<11> done scene
+;\1 Jessie, \2 James, \3 beaten event, \4 GRUNTM party, \5 walk direction (or 0: \6, \7 are
+;movements), \6 Jessie steps, \7 James steps, \8 Jessie facing, \9 James facing,
+;\<10> texts prefix (\<10>Text1-4: hail, taunt, beaten, leave), \<11> done scene[, \<12> player facing]
 	playmusic MUSIC_JESSIE_JAMES_ENCOUNTER
 	appear \1
 	appear \2
 	showtext \<10>Text1
-	turnobject PLAYER, UP
+	IF _NARG > 11
+		turnobject PLAYER, \<12>
+	ELSE
+		turnobject PLAYER, UP
+	ENDC
 	showemote EMOTE_SHOCK, PLAYER, 15
-	applymovement \1, .jessie\@
+	IF STRCMP("\5", "0")
+		applymovement \1, .jessie\@
+	ELSE
+		applymovement \1, \6
+	ENDC
 	turnobject \1, \8
-	applymovement \2, .james\@
+	IF STRCMP("\5", "0")
+		applymovement \2, .james\@
+	ELSE
+		applymovement \2, \7
+	ENDC
 	turnobject \2, \9
 	showtext \<10>Text2
 	winlosstext \<10>Text3, 0
@@ -205,16 +217,18 @@ MACRO jessie_james
 	setevent \3
 	setscene \<11>
 	end
+	IF STRCMP("\5", "0")
 .jessie\@
-	REPT \6
-		big_step_\5
-	ENDR
-	step_end
+		REPT \6
+			big_step_\5
+		ENDR
+		step_end
 .james\@
-	REPT \7
-		big_step_\5
-	ENDR
-	step_end
+		REPT \7
+			big_step_\5
+		ENDR
+		step_end
+	ENDC
 ENDM
 
 ; Silph Co's Card Key doors (\1 unlocked event, \2 x, \3 y, \4 block), paired by the importer:
@@ -241,4 +255,11 @@ MACRO card_key_door
 	playsound SFX_ENTER_DOOR
 	setevent \1
 	end
+ENDM
+
+; \1 (setevent or clearevent) on each consecutive flag from \2 to \3.
+MACRO event_range
+	FOR _EV, \2, \3 + 1
+		\1 _EV
+	ENDR
 ENDM

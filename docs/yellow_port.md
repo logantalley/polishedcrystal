@@ -223,6 +223,13 @@ CI, so runtime checks are manual.
    floor's gate callback becomes a MAPCALLBACK_TILES `card_key_lock` per door and
    BGEVENT_IFNOTSET `card_key_door` bg events on the door steps (found from the
    locked block's tiles, as Gen 1 reads the tile in front of the player).
+   M4q Silph Co 11F (hand-edited): Jessie & James come up to the player at
+   (1-3,3) along Yellow's three paths (`jessie_james` now also takes movement
+   labels and a player facing; GRUNTM 45). Giovanni walks down to the door and
+   battles (GIOVANNI 2); his coord events are SCENE_ALWAYS on a dead-end pair of
+   tiles. Facings follow the geometry (Yellow's swap the two cases). Winning
+   runs Yellow's Team Rocket leaves list (`event_range` over consecutive hide
+   flags in Saffron and Silph Co).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
