@@ -4,7 +4,9 @@ import re
 
 
 def load(Y, name):
-    """(text id, [(floor, warp, map)], key item, key text label) or None, from scripts/<name>.asm."""
+    """(text id, [(floor, PC warp, map)], key item, key text label) or None, from scripts/<name>.asm.
+
+    Yellow counts its WarpMaps warps from 0, PC from 1."""
     p = Y / f'scripts/{name}.asm'
     s = p.read_text() if p.is_file() else ''
     floors = re.search(r'ElevatorFloors:\n\tdb \d+ ; #\n((?:\tdb FLOOR_\w+\n)+)', s)
@@ -13,7 +15,7 @@ def load(Y, name):
         return None
     key = re.search(r'\tld b, (\w+)\n\tcall IsItemInBag', s)
     return (re.search(r'dw_const \w+, (TEXT_\w+)', s)[1],
-            [(f, int(n), m) for f, (n, m) in zip(re.findall(r'db (FLOOR_\w+)', floors[1]),
+            [(f, int(n) + 1, m) for f, (n, m) in zip(re.findall(r'db (FLOOR_\w+)', floors[1]),
                                                  re.findall(r'db (\d+), (\w+)', warps[1]), strict=True)],
             key and key[1], key and re.search(r'text_far (_\w+KeyText)', s)[1])
 

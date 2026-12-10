@@ -298,7 +298,7 @@ CI, so runtime checks are manual.
    exits are -1 warps, so they lead where the menu set. The Rocket Hideout
    elevator needs the Lift Key, as in Yellow.
    M4ai Cable club receptionists (cable_club_event, std cableclubreceptionist)
-   say Yellow's no-cable line; link trades and battles are not ported.
+   say only Yellow's last no-cable line; link trades and battles are not ported.
    M4aj Prize vendors (engine/events/yellow_prizes.asm, prize_* macros):
    Yellow's prizes, levels and texts; PC's TMs are reusable, so each TM prize
    is sold once. Dragon Rage's TM is Dragon Pulse (import_items' table).

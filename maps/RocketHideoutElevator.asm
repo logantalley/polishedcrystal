@@ -16,7 +16,7 @@ INCLUDE "data/maps/yellow_warps/RocketHideoutElevator.asm"
 .ElevatorScript:
 	checkkeyitem LIFT_KEY
 	iffalse_jumptext .NeedKeyText
-	yellow_elevator FLOOR_B1F, 4, ROCKET_HIDEOUT_B1F, FLOOR_B2F, 4, ROCKET_HIDEOUT_B2F, FLOOR_B4F, 2, ROCKET_HIDEOUT_B4F
+	yellow_elevator FLOOR_B1F, 5, ROCKET_HIDEOUT_B1F, FLOOR_B2F, 5, ROCKET_HIDEOUT_B2F, FLOOR_B4F, 3, ROCKET_HIDEOUT_B4F
 
 .NeedKeyText:
 	text "It appears to"
