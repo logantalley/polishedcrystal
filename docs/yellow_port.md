@@ -371,6 +371,9 @@ CI, so runtime checks are manual.
    chairman gives it after his story; the Bike Shop trades it for the Bicycle.
    The fans' rival boasts alternate as in Yellow. Not ported: the chairman's
    Game Boy Printer photos and the fans' lines about them.
+   Celadon Mansion 3F: the staff react to a complete dex (checkdexdone: 150
+   owned, counted over PC's whole dex until M6); the designer shows PC's
+   Diploma and the artist offers PC's diploma printing.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

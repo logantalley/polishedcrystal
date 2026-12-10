@@ -818,3 +818,9 @@ MACRO fan_boast
 	clearevent \1
 	jumptext \4
 ENDM
+
+; TRUE once 150 species are owned (Yellow's complete dex, Mew excepted).
+MACRO checkdexdone
+	setval16 150
+	special CountCaught
+ENDM
