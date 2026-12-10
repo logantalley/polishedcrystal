@@ -284,3 +284,84 @@ MACRO load_rival
 	loadtrainer \1, \2
 .done\@
 ENDM
+
+; Cinnabar Gym: gate \1 (event) at block (\2, \3) shows block \4 until unlocked.
+MACRO cinnabar_gate
+	changeblock \2 * 2, \3 * 2, \4
+	checkevent \1
+	iffalsefwd .locked\@
+	changeblock \2 * 2, \3 * 2, $0e
+.locked\@
+ENDM
+
+; Quiz \1 (intro \2, answer \3 YES/NO) opens gate \1; a wrong answer sends
+; trainer \4 along \5 to battle at \7, the player turning \6.
+MACRO cinnabar_quiz
+	opentext
+	writetext \2
+	promptbutton
+	writetext .Quiz\1Text
+	yesorno
+	if !STRCMP("\3", "YES")
+		iffalsefwd .wrong\@
+	else
+		iftruefwd .wrong\@
+	endc
+	playsound SFX_ITEM
+	writetext .QuizCorrectText
+	waitbutton
+	closetext
+	checkevent EVENT_CINNABAR_GYM_GATE\1_UNLOCKED
+	iftruefwd .done\@
+	setevent EVENT_CINNABAR_GYM_GATE\1_UNLOCKED
+	playsound SFX_ENTER_DOOR
+	scall .Gates
+	refreshmap
+.done\@
+	end
+.wrong\@
+	playsound SFX_WRONG
+	writetext .QuizIncorrectText
+	waitbutton
+	closetext
+	checkevent EVENT_BEAT_CINNABAR_GYM_TRAINER_\1
+	iffalsefwd .send\@
+	end
+.send\@
+	applymovement \4, \5
+	turnobject PLAYER, \6
+	sjump \7
+ENDM
+
+; Talk to a Cinnabar trainer (beaten event \1, gate \2 or 0, text prefix \3):
+; before its gate opens he only chats; falls into cinnabar_nerd_battle.
+MACRO cinnabar_nerd
+	faceplayer
+	checkevent \1
+	iftrue_jumptext \3AfterText
+	if \2
+		checkevent \2
+		iffalse_jumptext \3GateText
+	endc
+ENDM
+
+; Battle \1 \2 (beaten event \3); winning opens gate \4.
+MACRO cinnabar_nerd_battle
+	opentext
+	writetext \5SeenText
+	waitbutton
+	closetext
+	winlosstext \5BeatenText, 0
+	loadtrainer \1, \2
+	startbattle
+	reloadmapafterbattle
+	setevent \3
+	checkevent \4
+	iftruefwd .done\@
+	setevent \4
+	playsound SFX_ENTER_DOOR
+	scall .Gates
+	refreshmap
+.done\@
+	end
+ENDM

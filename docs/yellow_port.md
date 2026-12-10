@@ -258,6 +258,10 @@ CI, so runtime checks are manual.
    M4x: Lt. Surge's trash cans revive PC's sampler (engine/events/
    vermilion_gym_trash.asm): a random 1st can, a neighbor for the 2nd; a wrong
    can after the 1st lock resets both. The 2nd lock opens the door at (4,4).
+   M4y: Blaine's quiz (macros cinnabar_gate/quiz/nerd/nerd_battle). Quiz g
+   opens gate g; a wrong answer walks trainer g+1 over to battle, and beating
+   him opens it too. As in Yellow, the trainers have no sight and only chat
+   until their gate is open.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
