@@ -339,6 +339,9 @@ CI, so runtime checks are manual.
    the Game Corner prize special). The fossil sign is by hand.
    M4au Magikarp salesman (¥500, once) and the Name Rater, which uses PC's
    SpecialNameRater and its texts.
+   M4av Museum 1F: the ¥50 ticket (coord stop and the scientist, who tells the
+   back-way sneak about amber) and the Old Amber gift. import_text now also
+   unwraps `ld hl, .Text` farcalled printers (Museum's plain texts).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
