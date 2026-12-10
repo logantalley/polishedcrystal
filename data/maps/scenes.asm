@@ -37,4 +37,5 @@ MapScenes::
 	scene_var SS_ANNE_2F,                        wSSAnne2FSceneID
 	scene_var LORELEIS_ROOM,                      wLoreleisRoomSceneID
 	scene_var AGATHAS_ROOM,                       wAgathasRoomSceneID
+	scene_var CHAMPIONS_ROOM,                     wChampionsRoomSceneID
 	db -1

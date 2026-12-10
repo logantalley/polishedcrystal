@@ -285,6 +285,11 @@ CI, so runtime checks are manual.
    run away!" at its entrance, and opens the exit after the win. Lance's stairs
    walk the player down the hallway; the entrance locks at (5/6,11). The lobby
    resets all of it (and Victory Road's boulder switch) on entry, as in Yellow.
+   M4ag Champion: the player walks up to the rival (load_rival RIVAL2, 1);
+   Oak then arrives, congratulates, and leads to the Hall of Fame, where he
+   greets the player before PC's halloffame sequence. Oak's "your PIKACHU"
+   is fixed text (Yellow's starter is always Pikachu). Both rooms reset with
+   the rest of the League in the lobby.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

@@ -1221,6 +1221,7 @@ wSilphCo7FSceneID:: db
 wVermilionDockSceneID:: db
 wSSAnne2FSceneID:: db
 wAgathasRoomSceneID:: db
+wChampionsRoomSceneID:: db
 wLoreleisRoomSceneID:: db
 	ds 90 - (@ - wMapSceneVars)
 
