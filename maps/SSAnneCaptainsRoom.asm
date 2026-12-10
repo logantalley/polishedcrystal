@@ -14,7 +14,7 @@ INCLUDE "data/maps/yellow_warps/SSAnneCaptainsRoom.asm"
 	def_object_events
 	object_event 4, 2, SPRITE_CAPTAIN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .CaptainScript, -1 ; TEXT_SSANNECAPTAINSROOM_CAPTAIN
 
-.CaptainScript: ; seasick: he faces away until you rub his back
+.CaptainScript: ; seasick: he faces away until HM01, as in Yellow
 	checkevent EVENT_GOT_HM01
 	iftrue_jumptextfaceplayer .CaptainNotSickAnymoreText
 	opentext

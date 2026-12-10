@@ -153,10 +153,11 @@ def event_text(impl, scripts):
 
 
 def callee(impl, scripts):
-    """The body impl just farcalls (Yellow's *_2.asm texts, or Viridian Forest's ld hl + bankswitch stub), else impl."""
-    if len(impl) == 3 and impl[0] == 'text_asm' and (
-            impl[1].split()[0] in ('farcall', 'callfar') and impl[2] == 'jp TextScriptEnd'
-            or impl[1].startswith('ld hl, ') and impl[2] == 'jp ViridianForestSign_Common'):
+    """The body impl just farcalls (Yellow's *_2.asm texts, or Viridian Forest's ld hl + bankswitch stub,
+    which the leaving sign falls into), else impl."""
+    if impl[:1] == ['text_asm'] and (
+            len(impl) == 3 and impl[1].split()[0] in ('farcall', 'callfar') and impl[2] == 'jp TextScriptEnd'
+            or impl[1:2] and impl[1].startswith('ld hl, ViridianForestPrint') and impl[2:] in ([], ['jp ViridianForestSign_Common'])):
         return scripts.get(impl[1].split()[-1], [])
     return impl
 

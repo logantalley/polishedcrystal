@@ -11,7 +11,7 @@ INCLUDE "data/maps/yellow_warps/BillsHouse.asm"
 	bg_event  1,  4, BGEVENT_UP, .PCScript
 
 	def_object_events
-	pokemon_event 6, 5, NIDORINO, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_PURPLE, .BillPokemonScript, EVENT_HIDE_BILL_POKEMON ; TEXT_BILLSHOUSE_BILL_POKEMON
+	object_event 6, 5, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, NIDORINO, -1, PAL_MON_PURPLE, OBJECTTYPE_SCRIPT, NO_FORM, .BillPokemonScript, EVENT_HIDE_BILL_POKEMON ; M7: Yellow's SPRITE_MONSTER
 	object_event 4, 4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .BillSSTicketScript, EVENT_HIDE_BILL_1 ; TEXT_BILLSHOUSE_BILL_SS_TICKET
 	object_event 6, 5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .BillCheckOutMyRarePokemonText, EVENT_HIDE_BILL_2 ; TEXT_BILLSHOUSE_BILL_CHECK_OUT_MY_RARE_POKEMON
 
@@ -67,11 +67,11 @@ INCLUDE "data/maps/yellow_warps/BillsHouse.asm"
 	opentext
 	writetext .InitiatedText
 	promptbutton
-	closetext
-	special Special_FadeOutMusic
+	playmusic MUSIC_NONE
+	pause 16
 	playsound SFX_BOOT_PC
 	waitsfx
-	pause 60
+	pause 92
 	playsound SFX_GLASS_TING
 	waitsfx
 	pause 80
@@ -83,6 +83,7 @@ INCLUDE "data/maps/yellow_warps/BillsHouse.asm"
 	pause 32
 	playsound SFX_ITEM
 	waitsfx
+	closetext
 	playmapmusic
 	setevent EVENT_USED_CELL_SEPARATOR_ON_BILL
 	moveobject BILLSHOUSE_BILL1, 1, 2 ; out of the Teleporter

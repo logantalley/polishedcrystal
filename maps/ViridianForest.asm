@@ -14,7 +14,7 @@ INCLUDE "data/maps/yellow_warps/ViridianForest.asm"
 	bg_event 26, 17, BGEVENT_JUMPTEXT, .TrainerTips2Text ; TEXT_VIRIDIANFOREST_TRAINER_TIPS2
 	bg_event  4, 24, BGEVENT_JUMPTEXT, .TrainerTips3Text ; TEXT_VIRIDIANFOREST_TRAINER_TIPS3
 	bg_event 18, 45, BGEVENT_JUMPTEXT, .TrainerTips4Text ; TEXT_VIRIDIANFOREST_TRAINER_TIPS4
-	bg_event  2,  1, BGEVENT_JUMPTEXT, .Todo ; TEXT_VIRIDIANFOREST_LEAVING_SIGN
+	bg_event  2,  1, BGEVENT_JUMPTEXT, .LeavingSignText ; TEXT_VIRIDIANFOREST_LEAVING_SIGN
 	bg_event  1, 18, BGEVENT_ITEM + POTION, EVENT_VIRIDIAN_FOREST_HIDDEN_POTION ; HiddenItems
 	bg_event 16, 42, BGEVENT_ITEM + ANTIDOTE, EVENT_VIRIDIAN_FOREST_HIDDEN_ANTIDOTE ; HiddenItems
 
@@ -179,6 +179,10 @@ INCLUDE "data/maps/yellow_warps/ViridianForest.asm"
 	line "they may escape!"
 	done
 
-.Todo:
-	text "TODO"
+.LeavingSignText:
+	text "TRAINER TIPS"
+	para "If you want to"
+	line "avoid battles,"
+	cont "stay away from"
+	cont "grassy areas!"
 	done
