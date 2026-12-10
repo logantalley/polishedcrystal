@@ -375,6 +375,7 @@ CI, so runtime checks are manual.
    owned, counted over PC's whole dex until M6); the designer shows PC's
    Diploma and the artist offers PC's diploma printing.
    ask: yes/no NPCs (Lavender ghost girl, Pewter gardener, Safari gate worker).
+   Copycat: a Poké Doll for TM31 (PC's Attract); her diary PC reads facing up.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
