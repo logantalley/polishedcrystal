@@ -399,5 +399,17 @@ CI, so runtime checks are manual.
    frame), so surfing onto (15,8) is swept too. Unlike Yellow's edge warps,
    the exits fire on stepping onto (20|21,17), not on pressing down there.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
+   M5a follower core (`engine/pikachu/follower.asm`): the player's own starter
+   Pikachu (species, OT ID and name; not an egg, not fainted) follows while
+   walking, as map object `FOLLOWER_PIKACHU` (the last slot; maps use at most
+   14) led through PC's `follow` queue. Map setup spawns it on the player's
+   tile after warps (Yellow's), a step behind after connections, and refreshes
+   it after battles, link returns and Continue (fainted: gone). Bike and Surf
+   put it away, leaving the water or the bike brings it back. The player walks
+   through it (they swap places, as in Yellow); NPCs don't. Talking runs its
+   script from its own bank. Stand-ins until later steps: PC's Pikachu menu
+   icon sprite (M7: Yellow's walking sprite), a cry and "Pika!" (M5b:
+   happiness emotions). Not yet: scripts hiding it (Yellow's cutscenes), PC
+   deposits taking effect before the next map.
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

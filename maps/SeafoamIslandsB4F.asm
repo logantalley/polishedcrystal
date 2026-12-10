@@ -48,6 +48,7 @@ INCLUDE "data/maps/yellow_warps/SeafoamIslandsB4F.asm"
 .Ashore:
 	loadvar VAR_MOVEMENT, PLAYER_NORMAL
 	special UpdatePlayerSprite
+	callasm RefreshFollowingPikachu
 	playmapmusic
 	applymovement PLAYER, .WalkUp
 .End:

@@ -49,6 +49,7 @@ MapSetupScript_Warp:
 	mapsetup SpawnInFacingDown
 	mapsetup EnableDynPalUpdatesNoApply
 	mapsetup RefreshMapSprites
+	mapsetup SpawnFollowingPikachu
 	mapsetup PlayMapMusicBike
 	mapsetup FadeInToMusic
 	mapsetup FadeInPalettes
@@ -79,6 +80,7 @@ MapSetupScript_BadWarp:
 	mapsetup SpawnInFacingDown
 	mapsetup EnableDynPalUpdatesNoApply
 	mapsetup RefreshMapSprites
+	mapsetup SpawnFollowingPikachu
 	mapsetup FadeToMapMusic
 	mapsetup FadeInPalettes
 	mapsetup ActivateMapAnims
@@ -101,6 +103,7 @@ MapSetupScript_Connection:
 	mapsetup DecompressMetatiles
 	mapsetup DisableDynPalUpdates
 	mapsetup LoadMapObjects_Connection
+	mapsetup SpawnFollowingPikachuBehind
 	mapsetup FadeToMapMusic
 	mapsetup LoadMapPalettes
 	mapsetup ClearSavedObjPals
@@ -138,6 +141,7 @@ MapSetupScript_Train:
 	mapsetup LoadMapPalettes
 	mapsetup EnableDynPalUpdatesNoApply
 	mapsetup RefreshMapSprites
+	mapsetup SpawnFollowingPikachu
 	mapsetup FadeToMapMusic
 	mapsetup FadeInPalettes
 	mapsetup ActivateMapAnims
@@ -161,6 +165,7 @@ MapSetupScript_ReloadMap:
 	mapsetup LoadMapPalettes
 	mapsetup EnableDynPalUpdatesNoApply
 	mapsetup RefreshMapSprites
+	mapsetup RefreshFollowingPikachu
 	mapsetup ForceMapMusic
 	mapsetup FadeInPalettes
 	mapsetup ActivateMapAnims
@@ -182,6 +187,7 @@ MapSetupScript_LinkReturn:
 	mapsetup LoadMapPalettes
 	mapsetup EnableDynPalUpdatesNoApply
 	mapsetup RefreshMapSprites
+	mapsetup RefreshFollowingPikachu
 	mapsetup PlayMapMusicBike
 	mapsetup FadeInPalettes
 	mapsetup ActivateMapAnims
@@ -205,6 +211,7 @@ MapSetupScript_Continue:
 	mapsetup LoadMapPalettes
 	mapsetup EnableDynPalUpdatesNoApply
 	mapsetup RefreshMapSprites
+	mapsetup RefreshFollowingPikachu
 	mapsetup PlayMapMusicBike
 	mapsetup FadeInPalettes
 	mapsetup ClearWeather

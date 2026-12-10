@@ -540,6 +540,7 @@ UsedSurfScript:
 AutoSurfScript:
 	readmem wSurfingPlayerState
 	writevar VAR_MOVEMENT
+	callasm RefreshFollowingPikachu
 
 	special UpdatePlayerSprite
 	playmapmusic
@@ -1946,6 +1947,7 @@ Script_GetOnBike:
 	waitbutton
 FinishGettingOnBike:
 	closetext
+	callasm RefreshFollowingPikachu
 	special UpdatePlayerSprite
 	end
 
@@ -1961,6 +1963,7 @@ Script_GetOffBike:
 	waitbutton
 FinishGettingOffBike:
 	closetext
+	callasm RefreshFollowingPikachu
 	special UpdatePlayerSprite
 	playmapmusic
 	end

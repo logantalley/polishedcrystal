@@ -324,6 +324,7 @@ DoPlayerMovement::
 .ExitWater:
 	call .StartWalking
 	call PlayMapMusic
+	farcall RefreshFollowingPikachu
 	ld a, STEP_WALK
 	call .DoStep
 	ld a, 6
@@ -741,6 +742,17 @@ endc
 ; Find an object struct with coordinates equal to d,e
 	farcall IsNPCAtCoord ; returns carry if there is an NPC at the coord
 	ret nc
+; Walk through the player's own follower: they swap places
+	ld a, [wObjectFollow_Leader]
+	and a ; PLAYER
+	jr nz, .not_follower
+	ldh a, [hObjectStructIndexBuffer]
+	ld hl, wObjectFollow_Follower
+	cp [hl]
+	jr nz, .not_follower
+	and a
+	ret
+.not_follower
 ; There is an object in front, so return carry, but update if it's a Strength boulder
 	ld hl, wOWState
 	bit OWSTATE_STRENGTH, [hl]

@@ -63,3 +63,6 @@ MapSetupCommands:
 	add_mapsetup LoadMapAttributes_Connection ; 38
 	add_mapsetup SavePrevPalStates ; 39
 	add_mapsetup ClearSavedObjPals ; 3a
+	add_mapsetup SpawnFollowingPikachu ; 3b
+	add_mapsetup SpawnFollowingPikachuBehind ; 3c
+	add_mapsetup RefreshFollowingPikachu ; 3d

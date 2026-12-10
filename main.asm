@@ -13,6 +13,11 @@ INCLUDE "engine/events/hidden_power_guru.asm"
 INCLUDE "engine/events/haircut_etc.asm"
 
 
+SECTION "Pikachu Follower", ROMX
+
+INCLUDE "engine/pikachu/follower.asm"
+
+
 SECTION "Special Events", ROMX
 
 INCLUDE "engine/events/shiny_ditto.asm"

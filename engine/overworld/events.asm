@@ -600,6 +600,10 @@ TryObjectEvent:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
+	ldh a, [hLastTalked]
+	cp FOLLOWER_PIKACHU
+	ld a, BANK(FollowingPikachuScript)
+	jmp z, CallScript
 	ld a, [wMapScriptsBank]
 	jmp CallScript
 
