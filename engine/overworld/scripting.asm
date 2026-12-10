@@ -1105,7 +1105,8 @@ Script_follow:
 	farjp StartFollow
 
 Script_stopfollow:
-	farjp StopFollow
+	farcall StopFollow
+	farjp RejoinFollowingPikachu
 
 Script_moveobject:
 	call GetScriptByte

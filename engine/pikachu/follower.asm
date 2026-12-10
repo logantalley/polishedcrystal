@@ -41,6 +41,11 @@ RefreshFollowingPikachu::
 	ret nz ; already out
 	jr SpawnFollowingPikachu
 
+; After a scripted `follow` (an escort) took over the follow slot.
+RejoinFollowingPikachu:
+	call DespawnFollowingPikachu
+	jr SpawnFollowingPikachu
+
 DespawnFollowingPikachu:
 	call GetFollowingPikachu
 	ret z
@@ -83,8 +88,14 @@ _SpawnPikachu:
 	ld [hl], a
 	ld a, FOLLOWER_PIKACHU
 	call _CopyObjectStruct
+	jr c, .no_room
 	lb bc, PLAYER, FOLLOWER_PIKACHU
 	farjp StartFollow
+
+.no_room ; all object structs in use: try again next map
+	call GetFollowingPikachu
+	ld [hl], 0
+	ret
 
 .Template:
 	def_object_events (no db)
