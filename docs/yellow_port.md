@@ -280,6 +280,11 @@ CI, so runtime checks are manual.
    M4ae Route 22's second rival battle, set up by Giovanni's win: the same
    approach as the first, load_rival RIVAL1, 8, then he walks back left.
    Spinner tiles stay M2's native COLL_SPIN_*/STOP_SPIN collision.
+   M4af Elite Four (macros elite4_battle, elite4_walk_in): each room walks the
+   player in on entry (a scene, not Yellow's AUTOWALKED events), says "Don't
+   run away!" at its entrance, and opens the exit after the win. Lance's stairs
+   walk the player down the hallway; the entrance locks at (5/6,11). The lobby
+   resets all of it (and Victory Road's boulder switch) on entry, as in Yellow.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

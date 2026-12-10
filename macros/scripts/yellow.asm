@@ -401,3 +401,38 @@ MACRO mansion_switch
 	farwritetext _YellowMansionSwitchNotPressedText
 	waitendtext
 ENDM
+
+; Elite Four battle: \1 \2 (beaten event \3, text prefix \4); winning opens
+; the exit, changing block (\5, \6) to \7.
+MACRO elite4_battle
+	faceplayer
+	checkevent \3
+	iftrue_jumptext \4AfterText
+	showtext \4SeenText
+	winlosstext \4BeatenText, 0
+	loadtrainer \1, \2
+	startbattle
+	reloadmapafterbattle
+	setevent \3
+	if _NARG > 4
+		playsound SFX_ENTER_DOOR
+		changeblock \5, \6, \7
+		refreshmap
+	endc
+	jumptext \4AfterText
+ENDM
+
+; The player walks \2 steps \1 (on entering an Elite Four room), then the scene becomes \3.
+MACRO elite4_walk_in
+	sdefer .walk\@
+	end
+.walk\@
+	applymovement PLAYER, .steps\@
+	setscene \3
+	end
+.steps\@
+	rept \2
+		step_\1
+	endr
+	step_end
+ENDM

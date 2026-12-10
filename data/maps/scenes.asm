@@ -35,4 +35,6 @@ MapScenes::
 	scene_var SILPH_CO_7F,                       wSilphCo7FSceneID
 	scene_var VERMILION_DOCK,                    wVermilionDockSceneID
 	scene_var SS_ANNE_2F,                        wSSAnne2FSceneID
+	scene_var LORELEIS_ROOM,                      wLoreleisRoomSceneID
+	scene_var AGATHAS_ROOM,                       wAgathasRoomSceneID
 	db -1
