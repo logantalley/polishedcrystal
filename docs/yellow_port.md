@@ -365,6 +365,8 @@ CI, so runtime checks are manual.
    become event texts. Hideout B1F: the last grunt's win opens the door.
    S.S. Anne: the chef's random dish (Yellow's odds) and the Snorlax gentleman
    (dex_sign).
+   Cerulean badge house: Yellow's eight explanations, as two 5-item menu pages
+   (PC's menus space items two rows apart, so nine don't fit).
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
