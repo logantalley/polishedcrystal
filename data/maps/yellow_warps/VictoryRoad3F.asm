@@ -4,3 +4,5 @@
 	warp_event 26,  8, VICTORY_ROAD_2F, 6
 	warp_event 27, 15, VICTORY_ROAD_2F, 5
 	warp_event  2,  0, VICTORY_ROAD_2F, 7
+	warp_event 23, 15, VICTORY_ROAD_2F, 10
+	warp_event  3,  5, VICTORY_ROAD_3F, 1

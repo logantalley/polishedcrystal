@@ -21,6 +21,7 @@ import import_tilesets as T
 import import_doors
 import import_switches
 import import_elevators
+import import_boulders
 import import_events
 import import_gyms
 import import_hidden
@@ -199,7 +200,7 @@ def cut_trees(m, tsb, swaps):
             warn(f'{m.name}: cut tree block ${b:02x} has no swap')
 
 
-def collisions(m, y, tsb, tsc, facing, warn=warn):
+def collisions(m, y, tsb, tsc, facing, warn=warn, switches=True):
     """Cell collisions with map-context overrides; {(x, y): coll}."""
     w, h = m.w * 2, m.h * 2
     cells = {(x, yy): tsc[m.blocks[yy // 2 * m.w + x // 2]][yy % 2 * 2 + x % 2]
@@ -209,6 +210,8 @@ def collisions(m, y, tsb, tsc, facing, warn=warn):
     for xy, c in cells.items():  # Gen 1 warp tiles are inert without a warp
         if c in WARP_COLLS and xy not in warps:
             cells[xy] = 'FLOOR' if m.tile(tsb, *xy) in passable else 'WALL'
+    cells.update({xy: 'HOLE' for xy in m.holes})
+    cells.update({xy: 'STONE_WARP' for xy in m.switches if switches})
     in_front = (m.const in IN_FRONT_MAPS or m.ts in IN_FRONT_TILESETS) and m.const not in EDGE_MAPS
     for x, yy in warps:
         if not (0 <= x < w and 0 <= yy < h):
@@ -263,6 +266,10 @@ def variants(maps, y, tsdata):
     for m in maps:
         tsb, tsc = tsdata[m.ts]
         m.alts = {}
+        for n, (x, yy) in enumerate(m.switches, 1):  # the switch cell once pressed
+            i = yy // 2 * m.w + x // 2
+            m.alts[f'SWITCH{n}_PRESSED'] = block(m, collisions(m, y, tsb, tsc, facing, lambda _: None, False),
+                                                 i, m.blocks[i])
         for name, (x, yy, b) in ALT_BLOCKS.get(m.const, {}).items():
             i, orig = yy // 2 * m.w + x // 2, m.blocks
             m.blocks = bytearray(orig)
@@ -272,6 +279,25 @@ def variants(maps, y, tsdata):
         cells = collisions(m, y, tsb, tsc, facing)
         m.blocks = bytearray(block(m, cells, i, b) for i, b in enumerate(m.blocks))
     return out
+
+
+def boulders(Y, maps):
+    """Holes (real warps) and the inert warps for switches and hole landings (m.dummies)."""
+    holes, switches = import_boulders.load(Y)
+    by = {m.const: m for m in maps}
+    for m in maps:
+        m.switches = switches.get(m.name, [])
+        m.holes = [(x, yy) for x, yy, *_ in holes.get(m.name, ())]
+        m.dummies = [(x, yy, m.const, 1) for x, yy in m.switches]
+    for m in maps:
+        for x, yy, dest, (lx, ly) in holes.get(m.name, ()):
+            d = by[dest]
+            if (lx, ly, dest, 1) not in d.dummies:
+                d.dummies.append((lx, ly, dest, 1))
+            m.warps.append((x, yy, dest, d.dummies.index((lx, ly, dest, 1))))  # + real warps below
+    for m in maps:  # all real warps are in now
+        m.warps = [(x, yy, d, len(by[d].warps) + i + 1) if (x, yy) in m.holes else (x, yy, d, i)
+                   for x, yy, d, i in m.warps]
 
 
 def resolve_last_map(maps):
@@ -345,7 +371,7 @@ def obj_event(o, pcs, lab, flag, kind='OBJECTTYPE_COMMAND, jumptextfaceplayer', 
 
 def warp_events(m):
     return HEADER + '\tdef_warp_events\n' + ''.join(
-        f'\twarp_event {x:2}, {y:2}, {d}, {i}\n' for x, y, d, i in m.warps)
+        f'\twarp_event {x:2}, {y:2}, {d}, {i}\n' for x, y, d, i in m.warps + m.dummies)
 
 
 def trainer(tid, tr, wrap, used, name):
@@ -507,6 +533,7 @@ def main():
     for m in maps:
         cut_trees(m, tsdata[m.ts][0], swaps)
     resolve_last_map(maps)
+    boulders(Y, maps)
     for m in maps:  # elevator exits go wherever the floor menu set
         m.elevator = import_elevators.load(Y, m.name)
         if m.elevator:

@@ -7,3 +7,6 @@
 	warp_event 25, 14, VICTORY_ROAD_3F, 3
 	warp_event 27,  7, VICTORY_ROAD_3F, 2
 	warp_event  1,  1, VICTORY_ROAD_3F, 4
+	warp_event  1, 16, VICTORY_ROAD_2F, 1
+	warp_event  9, 16, VICTORY_ROAD_2F, 1
+	warp_event 22, 16, VICTORY_ROAD_2F, 1

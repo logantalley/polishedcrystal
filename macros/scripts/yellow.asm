@@ -675,3 +675,26 @@ MACRO badge_guard
 	line "go right ahead!"
 	done
 ENDM
+
+; Victory Road boulder switch \1 (event): press block \2,\3 to \4, open block \5,\6 to \7.
+MACRO switch_blocks
+	changeblock \2, \3, \4
+	changeblock \5, \6, \7
+ENDM
+
+; The map's TILES callback body for switch \1 (switch_blocks args).
+MACRO switch_tiles
+	checkevent \1
+	iffalsefwd .off\@
+	switch_blocks \#
+.off\@
+ENDM
+
+; The stonetable script for switch \1 (switch_blocks args).
+MACRO switch_pressed
+	setevent \1
+	switch_blocks \#
+	refreshmap
+	callasm RefreshBoulderCollision
+	end
+ENDM

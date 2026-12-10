@@ -315,6 +315,12 @@ CI, so runtime checks are manual.
    (roof_drink). Tri Attack's TM is Volt Switch; Rock Slide duplicates Brock's.
    M4an Route 23 badge guards (badge_guard): Yellow checks the guard's whole
    row; the port puts coord events on that row's passable cells.
+   M4ao Victory Road boulder switches and holes: import_boulders reads Yellow's
+   switch coords and dungeon holes; switches become inert stone-warp cells, and
+   each gets a `<MAP>_SWITCHn_PRESSED` block without the stone warp. The maps
+   use switch_tiles/switch_pressed, and RefreshBoulderCollision stops a boulder
+   resting on a pressed switch from re-triggering. Route 23 resets the floors.
+   Seafoam's boulder holes and currents are still open.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

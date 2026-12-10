@@ -56,3 +56,36 @@ HandleStoneTable::
 .fall_down_hole
 	pop af
 	ret
+
+; Re-read each boulder's tile collision after a changeblock, so a pressed switch stops triggering.
+RefreshBoulderCollision::
+	ld bc, wPlayerStruct
+	ld a, NUM_OBJECT_STRUCTS
+.loop
+	push af
+	ld hl, OBJECT_MOVEMENT_TYPE
+	add hl, bc
+	ld a, [hl]
+	cp SPRITEMOVEDATA_STRENGTH_BOULDER
+	jr nz, .next
+	ld hl, OBJECT_MAP_X
+	add hl, bc
+	ld d, [hl]
+	ld hl, OBJECT_MAP_Y
+	add hl, bc
+	ld e, [hl]
+	push bc
+	call GetCoordTileCollision
+	pop bc
+	ld hl, OBJECT_TILE_COLLISION
+	add hl, bc
+	ld [hl], a
+.next
+	ld hl, OBJECT_LENGTH
+	add hl, bc
+	ld b, h
+	ld c, l
+	pop af
+	dec a
+	jr nz, .loop
+	ret

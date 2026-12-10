@@ -3,3 +3,4 @@
 	warp_event  8, 17, ROUTE_23, 3
 	warp_event  9, 17, ROUTE_23, 3
 	warp_event  1,  1, VICTORY_ROAD_2F, 1
+	warp_event 17, 13, VICTORY_ROAD_1F, 1

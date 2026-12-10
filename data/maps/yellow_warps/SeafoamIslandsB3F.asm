@@ -7,3 +7,7 @@
 	warp_event 25, 14, SEAFOAM_ISLANDS_B2F, 7
 	warp_event 20, 17, SEAFOAM_ISLANDS_B4F, 1
 	warp_event 21, 17, SEAFOAM_ISLANDS_B4F, 2
+	warp_event  3, 16, SEAFOAM_ISLANDS_B4F, 5
+	warp_event  6, 16, SEAFOAM_ISLANDS_B4F, 6
+	warp_event 18,  7, SEAFOAM_ISLANDS_B3F, 1
+	warp_event 19,  7, SEAFOAM_ISLANDS_B3F, 1

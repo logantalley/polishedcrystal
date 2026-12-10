@@ -2,6 +2,7 @@ Route23_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, .ResetVictoryRoad
 
 INCLUDE "data/maps/yellow_warps/Route23.asm"
 
@@ -78,6 +79,15 @@ INCLUDE "data/maps/yellow_warps/Route23.asm"
 	object_event 12, 105, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .Guard5Script, -1
 	object_event 8, 119, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .Guard6Script, -1
 	object_event 8, 136, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, .Guard7Script, -1
+
+.ResetVictoryRoad:
+	clearevent EVENT_VICTORY_ROAD_2_BOULDER_ON_SWITCH1
+	clearevent EVENT_VICTORY_ROAD_2_BOULDER_ON_SWITCH2
+	clearevent EVENT_VICTORY_ROAD_3_BOULDER_ON_SWITCH1
+	clearevent EVENT_VICTORY_ROAD_3_BOULDER_ON_SWITCH2
+	clearevent EVENT_HIDE_VICTORY_ROAD_3F_BOULDER
+	setevent EVENT_HIDE_VICTORY_ROAD_2F_BOULDER
+	endcallback
 
 ; Yellow checks the guard's whole row: these are its passable cells.
 	badge_guard 1, EVENT_PASSED_EARTHBADGE_CHECK, ENGINE_EARTHBADGE, EARTHBADGE
