@@ -80,26 +80,19 @@ INCLUDE "data/maps/yellow_warps/ViridianSchoolHouse.asm"
 
 .Sleep:
 	writetext .SleepText
-	waitbutton
-	sjump .Board
-
+	sjumpfwd .Read
 .Poison:
 	writetext .PoisonText
-	waitbutton
-	sjump .Board
-
+	sjumpfwd .Read
 .Prlz:
 	writetext .PrlzText
-	waitbutton
-	sjump .Board
-
+	sjumpfwd .Read
 .Burn:
 	writetext .BurnText
-	waitbutton
-	sjump .Board
-
+	sjumpfwd .Read
 .Frozen:
 	writetext .FrozenText
+.Read:
 	waitbutton
 	sjump .Board
 
@@ -234,7 +227,7 @@ INCLUDE "data/maps/yellow_warps/ViridianSchoolHouse.asm"
 
 .BurnText:
 	text "A burn reduces"
-	line "power and speed."
+	line "ATTACK power."
 	cont "It also causes"
 	cont "ongoing damage."
 

@@ -383,7 +383,8 @@ CI, so runtime checks are manual.
    Pewter's Jigglypuff sings PC's lullaby for 3 seconds (M7: Yellow's song);
    Indigo Plateau's link receptionist.
    Viridian school: the notebook's pages (yes/no per page) and the status
-   blackboard (one 5-item list; B quits). Vermilion Gym's can behind Surge.
+   blackboard (one 5-item list; B quits; the burn line names PC's ATTACK drop,
+   not Gen 1's speed). Vermilion Gym's can behind Surge (any facing).
    Celadon Mansion roof house: Yellow's link-cable tips menu.
 5. **Pikachu follower** and Yellow-specific features (happiness, beach).
 6. **Wild data, trainers, items, marts** from Yellow.
