@@ -501,8 +501,11 @@ CI, so runtime checks are manual.
    M7i (`tools/yellow/import_palettes.py`): Yellow's per-tileset palette sets.
    PC's indoor set is patched to Yellow's INDOOR_* (green and brown colour 0);
    cave (PALETTE_NITE) colours already match. `special_bg_pal tileset`
-   entries add the Pokémon Center's bench guy and the forest's rocks and tree
-   colour 0, the latter per time of day from PC's colours (Yellow's at day).
-   Not ported: `PC_POKEBALL_PAL` (slot 7 is PC's text palette, whose frame
-   would turn red) and outdoor water colour 0 (PC's pale green at every
-   time, not Yellow's day pale blue).
+   entries add `BENCH_GUY_PAL` (on screen: the Poké Ball on the Pokémon
+   Center PC, as in Yellow) and the forest's rocks and tree colour 0, the
+   latter per time of day from PC's colours (Yellow's at day). The tool runs
+   from `import_maps.py` and fails if a set's maps don't use the time of day
+   its colours assume. Not ported: `PC_POKEBALL_PAL` and `ALT_TEXTBOX_PAL`
+   (slot 7; no map shows the Mart tiles that use it, and the frame only uses
+   colours 0 and 3) and outdoor water colour 0 at day (PC's pale green, not
+   Yellow's pale blue).

@@ -29,12 +29,21 @@ def fmt(pal, note):
 def fail(msg):
     sys.exit(f'import_palettes: {msg}')
 
-def main(y, pc):
+def write(y, pc, ts_pals=None):
+    """ts_pals: {Yellow tileset: {map header palettes}}, to check the
+    environment colours each set is compared against (from import_maps)."""
     y, pc = Path(y), Path(pc)
     pals = {n: rgb(b) for n, b in re.findall(r'; 0x\w+: (\w+)\n((?:\s*RGB [\d, ]+\n){4})',
                                              (y / 'data/gbc/map_palettes.asm').read_text())}
     sets = {ts: re.findall(r'db (\w+)', b)[:7] for ts, b in re.findall(
-        r';\s*(\w+)\n((?:\s*db \w+\n){8})', (y / 'data/gbc/map_palette_sets.asm').read_text())}
+        r';\s*(\w+)\n((?:\s*db \w+.*\n){8})', (y / 'data/gbc/map_palette_sets.asm').read_text())}
+    tilesets = re.findall(r'const TILESET_YELLOW_(\w+)', (pc / 'constants/yellow_tileset_constants.asm').read_text())
+    if list(sets) != tilesets:
+        fail(f'palette sets {list(sets)} != tilesets {tilesets}')
+    want = {'INDOOR': 'PALETTE_DAY', 'CAVE': 'PALETTE_NITE', 'OUTDOOR': 'PALETTE_AUTO'}
+    for ts, used in (ts_pals or {}).items():
+        if used != {need := want[sets[ts][0].split('_')[0]]}:
+            fail(f'{ts}: maps use {used}, its colours assume {need}')
 
     # PC's indoor set becomes Yellow's (only Yellow's tilesets are left)
     bgp = pc / 'gfx/tilesets/bg_tiles.pal'
@@ -64,7 +73,8 @@ def main(y, pc):
         elif ts == 'FOREST':  # rocks: PC's brown on green; trees: colour 0 green
             day = {i: bg[DAY + i] for i in range(7)}
             rule = lambda t, i: [bg[t + GREEN][0]] + bg[t + (BROWN if i == RED else i)][1:]
-            if cols[RED] != rule(DAY, RED) or cols[ROOF][0] != bg[DAY + GREEN][0]:
+            if cols[RED] != rule(DAY, RED) or cols[ROOF][0] != bg[DAY + GREEN][0] or \
+                    any(cols[i][i == WATER:] != bg[DAY + i][i == WATER:] for i in range(GREEN, ROOF)):
                 fail("Yellow's forest no longer fits the rocks/trees rule")
             entries.append(f'\tspecial_bg_pal tileset, TILESET_YELLOW_{ts}, TIMEOFDAY, RED, 6, {label}')
             data.append(f'{label}: ; morn, day, nite, eve')
@@ -79,4 +89,4 @@ def main(y, pc):
     (pc / 'data/maps/yellow_tileset_palettes.asm').write_text('\n'.join(out) + '\n')
 
 if __name__ == '__main__':
-    main(*sys.argv[1:])
+    write(*sys.argv[1:])

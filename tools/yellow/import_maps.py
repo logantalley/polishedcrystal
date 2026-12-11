@@ -27,6 +27,7 @@ import import_gyms
 import import_hidden
 import import_items
 import import_marts
+import import_palettes
 import import_roofs
 import import_text
 import import_trainers
@@ -580,6 +581,10 @@ def write(Y, pc, maps, force, tsdata):
     groups = list(dict.fromkeys(m.group for m in maps))
     import_roofs.write(Y, pc, HEADER.replace('import_maps', 'import_roofs'),
                        [(g, [(m.const, m.ts) for m in maps if m.group == g]) for g in groups])
+    ts_pals = {}
+    for m in maps:
+        ts_pals.setdefault(m.ts, set()).add(env(m)[2])
+    import_palettes.write(Y, pc, ts_pals)
     consts, headers, attrs, blocks, scripts = ([HEADER] for _ in range(5))
     headers.append('\nMapGroupPointers::\n\ttable_width 2\n')
     headers += [f'\tdw MapGroup{n}\n' for n in range(1, len(groups) + 1)]
