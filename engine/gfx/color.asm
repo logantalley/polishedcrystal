@@ -589,13 +589,17 @@ GetEnemyFrontpicPalettePointer:
 
 GetPlayerOrMonPalettePointer:
 	and a
-	jr nz, GetMonNormalOrShinyPalettePointer
+	jmp nz, GetMonNormalOrShinyPalettePointer
 
-	ld hl, TrainerPalettes + (ELDER - 1) * 2 colors ; the old man
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
-	ret z
-
+	jr nz, .player
+	ld hl, TrainerPalettes + (ELDER - 1) * 2 colors ; the old man
+	check_oak_catch_demo
+	ret nz
+	ld hl, TrainerPalettes + (PROF_OAK - 1) * 2 colors
+	ret
+.player
 	; hl = TrainerPalettes + [wPlayerGender] * 2 colors
 	ld a, [wPlayerGender]
 	assert PLAYER_MALE == CHRIS - 1

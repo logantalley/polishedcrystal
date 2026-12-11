@@ -78,3 +78,13 @@ MACRO changebridgeblock
 	; hard-coding the above calculation for efficiency
 	ld [hl], \3
 ENDM
+
+; z if the catch tutorial is Oak's Pikachu catch (Pallet Town), else the old man's
+MACRO check_oak_catch_demo
+	ld a, [wMapGroup]
+	cp GROUP_PALLET_TOWN
+	jr nz, .not_oak\@
+	ld a, [wMapNumber]
+	cp MAP_PALLET_TOWN
+.not_oak\@
+ENDM

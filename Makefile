@@ -175,6 +175,7 @@ $(ROM_NAME)_vc.gbc: $(crystal_vc_obj) layout.link
 	$Qcd bsp; ../tools/bspcomp patch.txt ../$@; cd ..
 
 gfx/battle/old_man_back.2bpp: RGBGFXFLAGS += -Z
+gfx/battle/oak_back.2bpp: RGBGFXFLAGS += -Z
 gfx/battle/substitute-back.2bpp: RGBGFXFLAGS += -Z
 gfx/battle/substitute-front.2bpp: RGBGFXFLAGS += -Z
 gfx/battle/ghost.2bpp: RGBGFXFLAGS += -Z

@@ -55,14 +55,7 @@ PalletTownOakStopsYouScript:
 	turnobject PALLETTOWN_OAK, RIGHT
 .catch
 	showtext PalletTownOakThatWasCloseText
-	pokepic PIKACHU
-	cry PIKACHU
-	waitsfx
-	playsound SFX_THROW_BALL
-	waitsfx
-	closepokepic
-	playsound SFX_CAUGHT_MON
-	waitsfx
+	scall PalletTownCatchPikachuScript
 	showtext PalletTownOakWhewText
 	turnobject PALLETTOWN_OAK, UP
 	showtext PalletTownOakComeWithMeText
@@ -79,6 +72,11 @@ PalletTownOakStopsYouScript:
 	setscene SCENE_PALLETTOWN_NOOP
 	setmapscene OAKS_LAB, SCENE_OAKSLAB_OAK_ENTERS
 	warpfacing UP, OAKS_LAB, 5, 11
+	end
+
+PalletTownCatchPikachuScript: ; Oak's catch, as a tutorial battle
+	loadwildmon PIKACHU, 5
+	catchtutorial BATTLETYPE_TUTORIAL
 	end
 
 PalletTownOakToLeftExitMovement:

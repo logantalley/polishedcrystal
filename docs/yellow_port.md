@@ -107,8 +107,11 @@ CI, so runtime checks are manual.
    `EVENT_HIDE_<mon>`; `EVENT_BEAT_LEAF` (New Game+) is never set.
    M4b (opening, part 1): hand-written `maps/PalletTown.asm` and
    `maps/OaksLab.asm`. Oak stops the player at the north exit and catches
-   Pikachu in a pokepic vignette (Gen 1's auto-played Pikachu battle needs an
-   Oak backpic and auto-input: M7); the player follows Oak to the lab; the
+   Pikachu in PC's catch tutorial (M7e: `Oak`, Yellow's Oak backpic scaled to
+   6x6, Prof. Oak palette, picked by `check_oak_catch_demo` on Pallet Town;
+   the tutorial skips the party check, so an empty party works; the catch
+   can't fail as `EVENT_INITIAL_CATCH_TRAINING` is still clear); the player
+   follows Oak to the lab; the
    rival snatches the Eevee ball; Oak gives Pikachu (no Light Ball, PC's
    nickname prompt); rival battle `RIVAL0, 1` (Eevee L5, can lose; Blue's pic,
    Gen 1 trainer DVs; a loss sets `EVENT_LOST_TO_RIVAL_IN_OAKS_LAB` for M6's

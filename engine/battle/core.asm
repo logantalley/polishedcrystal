@@ -53,6 +53,9 @@ DoBattle:
 
 .player_2
 	call LoadTileMapToTempTileMap
+	ld a, [wBattleType]
+	cp BATTLETYPE_TUTORIAL ; may have no party (Oak's catch)
+	jr z, .tutorial
 	call CheckPlayerPartyForFitPkmn
 	ld a, d
 	and a
@@ -60,11 +63,12 @@ DoBattle:
 	ld a, LOSE
 	ld [wBattleResult], a
 	jmp LostBattle
+.tutorial
+	call SafeLoadTempTileMapToTileMap
+	jmp BattleMenu ; No real turns in a tutorial
 .found_mon
 	call SafeLoadTempTileMapToTileMap
 	ld a, [wBattleType]
-	cp BATTLETYPE_TUTORIAL
-	jmp z, BattleMenu ; No real turns in a tutorial
 	cp BATTLETYPE_SAFARI
 	jmp z, SafariBattleTurn ; do not send out a player mon in a Safari Battle
 	xor a
@@ -8744,8 +8748,12 @@ GetTrainerBackpic:
 	jr z, .OldMan
 	farjp GetPlayerBackpic
 
-.OldMan: ; Viridian's catching demo
+.OldMan: ; the catching demo's: Oak's or the old man's
 	ld hl, OldManBackpic
+	check_oak_catch_demo
+	jr nz, .got_dude
+	ld hl, OakBackpic
+.got_dude
 	ld de, vTiles2 tile $31
 	lb bc, BANK("Trainer Backpics"), 6 * 6
 	jmp DecompressRequest2bpp

@@ -6,6 +6,10 @@ CatchTutorial::
 	rst CopyBytes
 ; Copy Dude's name to your name
 	ld hl, .Dude
+	check_oak_catch_demo
+	jr nz, .got_dude
+	ld hl, .Oak
+.got_dude
 	ld de, wPlayerName
 	ld bc, NAME_LENGTH
 	rst CopyBytes
@@ -45,8 +49,10 @@ CatchTutorial::
 	jr nz, .CopyDudeData
 	ret
 
-.Dude: ; M7: Yellow's old man backpic (still Lyra's)
+.Dude:
 	db "Old Man@"
+.Oak:
+	db "Oak@"
 .DudeItems:
 	db 0, -1
 .DudeMedicine:
