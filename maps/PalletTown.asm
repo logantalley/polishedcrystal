@@ -38,7 +38,7 @@ PalletTownProgressCallback:
 .done
 	endcallback
 
-; Gen 1 Oak fights a wild Pikachu here; for now he catches it in a pokepic vignette.
+; Oak catches a wild Pikachu in PC's catch tutorial, as in Gen 1.
 PalletTownOakStopsYouScript:
 	playmusic MUSIC_PROF_OAK
 	showtext PalletTownOakHeyWaitText
@@ -56,6 +56,7 @@ PalletTownOakStopsYouScript:
 .catch
 	showtext PalletTownOakThatWasCloseText
 	scall PalletTownCatchPikachuScript
+	playmusic MUSIC_PROF_OAK ; the tutorial's reload silences the map
 	showtext PalletTownOakWhewText
 	turnobject PALLETTOWN_OAK, UP
 	showtext PalletTownOakComeWithMeText

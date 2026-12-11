@@ -152,6 +152,9 @@ StartTrainerBattle_DetermineWhichAnimation:
 	jr z, .wild
 	farcall SetTrainerBattleLevel
 .wild
+	ld a, [wPartyCount]
+	and a
+	jr z, .okay ; no party (Oak's catch): treat as weaker
 
 ; Get the first Pokemon in your party that isn't fainted.
 	ld hl, wPartyMon1HP

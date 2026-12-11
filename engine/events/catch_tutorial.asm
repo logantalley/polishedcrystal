@@ -52,7 +52,7 @@ CatchTutorial::
 .Dude:
 	db "Old Man@"
 .Oak:
-	db "Oak@"
+	db "Prof.Oak@"
 .DudeItems:
 	db 0, -1
 .DudeMedicine:
