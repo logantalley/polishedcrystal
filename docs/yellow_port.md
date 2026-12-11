@@ -116,7 +116,7 @@ CI, so runtime checks are manual.
    `wMapSceneVars` keeps PC's used ones, then Yellow's (`w<Map>SceneID`),
    padded to the old size.
    M4b part 2: Viridian Mart gives Oak's Parcel (PC's Mystery Egg key item,
-   renamed; M7 icon) and sells Yellow's stock; delivering it plays the
+   renamed; PC's mail icon) and sells Yellow's stock; delivering it plays the
    rival/Pokédex scene. Oak rates the dex (PC's `ProfOaksPCBoot`, PC
    thresholds) once 2 are owned or the balls were given. Route 22: first rival
    battle (`RIVAL0, 2`), then Oak gives 5 Poké Balls. Viridian City: the

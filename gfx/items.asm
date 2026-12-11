@@ -720,7 +720,7 @@ SECTION "ItemfinderIcon", ROMX
 ItemfinderIcon:: INCBIN "gfx/items/itemfinder.2bpp.lzp"
 
 SECTION "OaksParcelIcon", ROMX
-OaksParcelIcon:: INCBIN "gfx/items/mystery_egg.2bpp.lzp" ; M7: parcel icon
+OaksParcelIcon:: INCBIN "gfx/items/mail.2bpp.lzp"
 
 SECTION "SquirtBottleIcon", ROMX
 SquirtBottleIcon:: INCBIN "gfx/items/squirtbottle.2bpp.lzp"
@@ -768,7 +768,7 @@ SECTION "BlueCardIcon", ROMX
 BlueCardIcon:: INCBIN "gfx/items/blue_card.2bpp.lzp"
 
 SECTION "BikeVoucherIcon", ROMX
-BikeVoucherIcon:: INCBIN "gfx/items/orangeticket.2bpp.lzp" ; M7: voucher icon
+BikeVoucherIcon:: INCBIN "gfx/items/orangeticket.2bpp.lzp"
 
 SECTION "MysticTicketIcon", ROMX
 MysticTicketIcon:: INCBIN "gfx/items/mysticticket.2bpp.lzp"
