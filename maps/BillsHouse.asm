@@ -242,7 +242,6 @@ INCLUDE "data/maps/yellow_warps/BillsHouse.asm"
 .PokemonList: ; Yellow's: pick one to see its Pokédex entry
 	opentext
 	writetext .PokemonListText
-	promptbutton
 .ListLoop:
 	writetext .WhichPokemonText
 	loadmenu .ListMenu
