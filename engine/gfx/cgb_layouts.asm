@@ -804,7 +804,7 @@ INCLUDE "gfx/mart/battle_tower.pal"
 _CGB_PackPals:
 ; pack pals
 	ld a, [wBattleType]
-	ld hl, PackPals + PLAYER_FEMALE * 8 palettes
+	ld hl, PackPals + PLAYER_MALE * 8 palettes ; the old man
 	cp BATTLETYPE_TUTORIAL
 	jr z, .got_gender
 

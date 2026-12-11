@@ -591,7 +591,7 @@ GetPlayerOrMonPalettePointer:
 	and a
 	jr nz, GetMonNormalOrShinyPalettePointer
 
-	ld hl, TrainerPalettes + (LYRA1 - 1) * 2 colors
+	ld hl, TrainerPalettes + (ELDER - 1) * 2 colors ; the old man
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
 	ret z

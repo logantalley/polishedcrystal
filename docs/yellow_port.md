@@ -120,8 +120,8 @@ CI, so runtime checks are manual.
    rival/Pokédex scene. Oak rates the dex (PC's `ProfOaksPCBoot`, PC
    thresholds) once 2 are owned or the balls were given. Route 22: first rival
    battle (`RIVAL0, 2`), then Oak gives 5 Poké Balls. Viridian City: the
-   grumpy old man, the catch demo on PC's catch tutorial (`Old Man`, Lyra's
-   backpic until M7; the first demo's ball always fails, via catch rate 0 in
+   grumpy old man, the catch demo on PC's catch tutorial (`Old Man`; M7d:
+   Yellow's old man backpic scaled to 6x6, Elder palette, male bag; the first demo's ball always fails, via catch rate 0 in
    `GetPokeBallWobble`), the re-demo, the gym lock (7 badges). M6: the
    fisher's TM42, the 2nd Route 22 battle, the rival's evolved Eevee (lost
    lab → Vaporeon, else beat Route 22 #1 → Jolteon, else Flareon).

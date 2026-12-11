@@ -974,7 +974,7 @@ DrawPackGFX:
 	; place pack gfx
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
-	ld bc, PlayerPackGFX + PLAYER_FEMALE * NUM_POCKETS * 2
+	ld bc, PlayerPackGFX + PLAYER_MALE * NUM_POCKETS * 2 ; the old man
 	jr z, .got_pointers
 
 	assert NUM_POCKETS * 2 == 12

@@ -126,7 +126,7 @@ ChrisBackpic:: INCBIN "gfx/player/chris_back.2bpp.lzp"
 KrisBackpic::  INCBIN "gfx/player/kris_back.2bpp.lzp"
 CrysBackpic::  INCBIN "gfx/player/crys_back.2bpp.lzp"
 BetaBackpic::  INCBIN "gfx/player/beta_back.2bpp.lzp"
-LyraBackpic::  INCBIN "gfx/battle/lyra_back.2bpp.lzp"
+OldManBackpic:: INCBIN "gfx/battle/old_man_back.2bpp.lzp" ; Yellow's, scaled to 6x6
 
 
 SECTION "Emote Graphics", ROMX

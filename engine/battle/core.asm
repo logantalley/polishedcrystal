@@ -4298,11 +4298,11 @@ BattleMenu:
 	; Auto input: choose "ITEM"
 	ld a, [wInputType]
 	or a
-	jr z, .skip_lyra_pack_select
+	jr z, .skip_tutorial_pack_select
 	ld hl, .autoinput_down_a
 	ld a, BANK(.autoinput_down_a)
 	call StartAutoInput
-.skip_lyra_pack_select
+.skip_tutorial_pack_select
 
 	farcall LoadBattleMenu
 
@@ -8741,11 +8741,11 @@ GetTrainerBackpic:
 ; Load the player character's backpic (6x6) into VRAM starting from vTiles2 tile $31.
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
-	jr z, .Lyra
+	jr z, .OldMan
 	farjp GetPlayerBackpic
 
-.Lyra:
-	ld hl, LyraBackpic
+.OldMan: ; Viridian's catching demo
+	ld hl, OldManBackpic
 	ld de, vTiles2 tile $31
 	lb bc, BANK("Trainer Backpics"), 6 * 6
 	jmp DecompressRequest2bpp
