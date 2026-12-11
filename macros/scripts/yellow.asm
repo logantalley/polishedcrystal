@@ -969,3 +969,20 @@ ENDM
 MACRO pikastay
 	callasm PikachuStay
 ENDM
+
+; Vermilion Dock: the S.S. Anne's 4x2 blocks at block column \1, open water
+; and dock edge behind it, then a pause.
+MACRO ship_at
+	changeblock (\1) * 2 + 0, 2, $04
+	changeblock (\1) * 2 + 2, 2, $05
+	changeblock (\1) * 2 + 4, 2, $18
+	changeblock (\1) * 2 + 6, 2, $07
+	changeblock (\1) * 2 + 8, 2, $01
+	changeblock (\1) * 2 + 0, 4, $08
+	changeblock (\1) * 2 + 2, 4, $09
+	changeblock (\1) * 2 + 4, 4, $0a
+	changeblock (\1) * 2 + 6, 4, $0b
+	changeblock (\1) * 2 + 8, 4, $0d
+	refreshmap
+	pause 24
+ENDM
