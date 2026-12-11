@@ -22,9 +22,16 @@ MACRO special_bg_pal
 	dw \5 ; source
 ENDM
 
+if !DEF(MONOCHROME)
+INCLUDE "data/maps/yellow_tileset_palettes.asm"
+endc
+
 SpecialBGPalettes:
 	special_bg_pal darkness,                                   SINGLE,      GRAY,   7, DarknessBGPalette
 	special_bg_pal overcast,                                   TIMEOFDAY,   GRAY,   8, OvercastBGPalette
+if !DEF(MONOCHROME)
+	yellow_tileset_bg_pals
+endc
 	db 0 ; end
 
 BlindingFlashPalette:

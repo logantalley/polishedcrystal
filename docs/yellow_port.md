@@ -490,11 +490,19 @@ CI, so runtime checks are manual.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
    M7c (`tools/yellow/import_roofs.py`): roofs follow Yellow's per-map table
    (towns and routes 1-25 take a town's roof; forest-tileset maps get
-   `ROOF_FOREST`, Yellow's tree green in colours 1-2; colour 0 stays PC's
-   pale roof default until Yellow's palette sets), looked up via the generated `MapRoofs`
+   `ROOF_FOREST`, Yellow's tree green in colours 1-2; colour 0: M7i), looked
+   up via the generated `MapRoofs`
    (`ROOF_*` rows; `paletteswap` takes them in place of PC's `GROUP_*`). The
    colours are PC's for each town (Indigo: PC's Route 23), not Yellow's single
    shades, for their time-of-day variants. Not ported: Route 6's top rows in
    Saffron's roof. Kanto has no overcast: `OvercastRoofPals` = `RoofPals`.
    The Town Map (M7b) also stops on PC's 13 Kanto-only landmarks (Route 26-28,
    Dim Cave, ...), and Cinnabar Lab is outside its scroll range.
+   M7i (`tools/yellow/import_palettes.py`): Yellow's per-tileset palette sets.
+   PC's indoor set is patched to Yellow's INDOOR_* (green and brown colour 0);
+   cave (PALETTE_NITE) colours already match. `special_bg_pal tileset`
+   entries add the Pokémon Center's bench guy and the forest's rocks and tree
+   colour 0, the latter per time of day from PC's colours (Yellow's at day).
+   Not ported: `PC_POKEBALL_PAL` (slot 7 is PC's text palette, whose frame
+   would turn red) and outdoor water colour 0 (PC's pale green at every
+   time, not Yellow's day pale blue).
