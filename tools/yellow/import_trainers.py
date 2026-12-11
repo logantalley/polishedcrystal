@@ -191,8 +191,8 @@ def balance(Y, pc):
            if l.startswith('dbw ')]
     body, cur = {}, None
     for l in lines(Y / 'engine/battle/trainer_ai.asm'):
-        if re.fullmatch(r'\w+AI:', l):
-            cur = body.setdefault(l[:-1], [])
+        if re.fullmatch(r'\w+:', l):  # a routine ends at the next top-level label
+            cur = body.setdefault(l[:-1], []) if l.endswith('AI:') else None
         elif cur is not None:
             cur.append(l)
     assert len(ycls) == len(money) == len(choices) == len(ais)
@@ -213,7 +213,7 @@ def balance(Y, pc):
         use = ' + '.join([*(['CONTEXT_USE'] if item != '0' else []),
                           *(['SWITCH_SOMETIMES'] if any('AISwitchIfEnoughMons' in l for l in code) else [])]) or '0'
         ai_flags = ' + '.join(flags[c] for c in ch) or 'NO_AI'
-        a_new[i] = (f'\tdb {items} ; items\n\tdb {max(1, round(cash / 400))} ; base reward\n'
+        a_new[i] = (f'\tdb {items} ; items\n\tdb {max(1, int(cash / 400 + .5))} ; base reward\n'
                     f'\tdw {ai_flags}\n\tdw {use}\n')
         d_new[i] = f'\tdb   0, $89, $88, $88, {d_ent[i][1]}'
     for ents, new, path, src in ((a_ent, a_new, attrs, a_src), (d_ent, d_new, dvs, d_src)):

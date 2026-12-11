@@ -465,7 +465,11 @@ CI, so runtime checks are manual.
    Celadon 2F's TM counter sells the substitute TMs at Yellow's prices.
    M6c (`import_trainers.balance`): Yellow's trainer classes get Gen 1 stats in
    PC's attribute and DV tables: DVs 9/8/8/8 and no EVs; prize money base =
-   Yellow's / 400 (PC pays 4 x base x level); Yellow's AI item (twice if its AI
-   may use one twice), switching for Juggler, Cooltrainer F and Agatha; move
-   choices 1/2/3 become AI_BASIC/AI_SETUP/AI_TYPES (PC's richer AI otherwise off).
+   Yellow's / 400 rounded (PC pays 4 x base x level, so some classes pay up to
+   20% off Yellow's); switching only for Juggler, Cooltrainer F and Agatha;
+   move choices 1/2/3 become AI_BASIC/AI_SETUP/AI_TYPES (PC's richer AI off).
+   Items are approximate: Yellow's AI item fills PC's two slots (both if its
+   count allows two), but PC uses each slot once per battle, only on its
+   highest-level Pokémon, and by PC's context rules (e.g. Brock's Full Heal cures
+   only sleep, freeze or bad poison); Yellow allows its count per Pokémon.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

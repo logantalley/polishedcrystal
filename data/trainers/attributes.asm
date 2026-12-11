@@ -168,7 +168,7 @@ TrainerClassAttributes:
 	db 0, 0 ; items
 	db 9 ; base reward
 	dw AI_BASIC
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Rival1
 	db POTION, 0 ; items
@@ -198,25 +198,25 @@ TrainerClassAttributes:
 	db 0, 0 ; items
 	db 4 ; base reward
 	dw NO_AI
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Bug Catcher
 	db 0, 0 ; items
-	db 2 ; base reward
+	db 3 ; base reward
 	dw AI_BASIC
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Camper
 	db 0, 0 ; items
 	db 5 ; base reward
 	dw AI_BASIC
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Picnicker
 	db 0, 0 ; items
 	db 5 ; base reward
 	dw AI_BASIC
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Twins
 	db 0, 0 ; items
@@ -228,25 +228,25 @@ TrainerClassAttributes:
 	db 0, 0 ; items
 	db 9 ; base reward
 	dw AI_BASIC + AI_TYPES
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Bird Keeper
 	db 0, 0 ; items
 	db 6 ; base reward
 	dw AI_BASIC
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Hiker
 	db 0, 0 ; items
 	db 9 ; base reward
 	dw AI_BASIC
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Gruntm
 	db 0, 0 ; items
 	db 8 ; base reward
 	dw AI_BASIC
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Gruntf
 	db 0, 0 ; items
@@ -258,7 +258,7 @@ TrainerClassAttributes:
 	db 0, 0 ; items
 	db 18 ; base reward
 	dw AI_BASIC
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Pokefanf
 	db 0, 0 ; items
@@ -286,9 +286,9 @@ TrainerClassAttributes:
 
 ; Pokemaniac
 	db 0, 0 ; items
-	db 12 ; base reward
+	db 13 ; base reward
 	dw AI_BASIC + AI_SETUP + AI_TYPES
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Cosplayer
 	db FRESH_WATER, 0 ; items
@@ -300,19 +300,19 @@ TrainerClassAttributes:
 	db 0, 0 ; items
 	db 6 ; base reward
 	dw AI_BASIC + AI_SETUP
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Lass
 	db 0, 0 ; items
 	db 4 ; base reward
 	dw AI_BASIC
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Beauty
 	db 0, 0 ; items
 	db 18 ; base reward
 	dw AI_BASIC + AI_TYPES
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Bug Maniac
 	db 0, 0 ; items
@@ -352,9 +352,9 @@ TrainerClassAttributes:
 
 ; Psychic T
 	db 0, 0 ; items
-	db 2 ; base reward
+	db 3 ; base reward
 	dw AI_BASIC + AI_SETUP
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Hex Maniac
 	db 0, 0 ; items
@@ -372,7 +372,7 @@ TrainerClassAttributes:
 	db 0, 0 ; items
 	db 8 ; base reward
 	dw AI_BASIC
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Kimono Girl
 	db 0, 0 ; items
@@ -402,7 +402,7 @@ TrainerClassAttributes:
 	db 0, 0 ; items
 	db 18 ; base reward
 	dw AI_BASIC + AI_SETUP
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Rich Boy
 	db FULL_RESTORE, 0 ; items
@@ -438,13 +438,13 @@ TrainerClassAttributes:
 	db 0, 0 ; items
 	db 8 ; base reward
 	dw AI_BASIC + AI_TYPES
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Swimmerm
 	db 0, 0 ; items
 	db 1 ; base reward
 	dw AI_BASIC + AI_TYPES
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Swimmerf
 	db 0, 0 ; items
@@ -454,9 +454,9 @@ TrainerClassAttributes:
 
 ; Burglar
 	db 0, 0 ; items
-	db 22 ; base reward
+	db 23 ; base reward
 	dw AI_BASIC + AI_TYPES
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; PI
 	db 0, 0 ; items
@@ -466,9 +466,9 @@ TrainerClassAttributes:
 
 ; Scientist
 	db 0, 0 ; items
-	db 12 ; base reward
+	db 13 ; base reward
 	dw AI_BASIC + AI_SETUP
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Rocket Scientist
 	db X_SP_ATK, 0 ; items
@@ -508,9 +508,9 @@ TrainerClassAttributes:
 
 ; Engineer
 	db 0, 0 ; items
-	db 12 ; base reward
+	db 13 ; base reward
 	dw AI_BASIC
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Teacher_F
 	db 0, 0 ; items
@@ -528,7 +528,7 @@ TrainerClassAttributes:
 	db 0, 0 ; items
 	db 6 ; base reward
 	dw AI_BASIC
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Guitaristf
 	db 0, 0 ; items
@@ -540,19 +540,19 @@ TrainerClassAttributes:
 	db 0, 0 ; items
 	db 5 ; base reward
 	dw AI_BASIC
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Roughneck
 	db 0, 0 ; items
 	db 6 ; base reward
 	dw NO_AI
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Tamer
 	db 0, 0 ; items
 	db 10 ; base reward
 	dw AI_BASIC
-	dw SWITCH_SOMETIMES
+	dw 0
 
 ; Artist
 	db 0, 0 ; items

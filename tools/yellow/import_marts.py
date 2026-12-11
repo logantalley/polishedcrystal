@@ -11,7 +11,7 @@ from import_tilesets import lines, num
 
 def marts(Y):
     """{Yellow clerk text label: (MART_* constant, MARTTYPE_*, [Yellow items])}, Yellow's order."""
-    out = {}
+    out, lab = {}, ''
     for l in lines(Y / 'data/items/marts.asm'):
         if l.endswith('::'):
             lab = l.removesuffix('::')

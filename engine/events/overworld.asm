@@ -1635,25 +1635,16 @@ FishFunction:
 	ret
 
 .FishGotSomething:
-	ld a, $1
-	ld [wFishingResult], a
 	ld hl, Script_GotABite
-	call QueueScript
-	ld a, $81
-	ret
+	jr .queue
 
 .FishNoBite:
-	ld a, $2
-	ld [wFishingResult], a
 	ld hl, Script_NotEvenANibble
-	call QueueScript
-	ld a, $81
-	ret
+	jr .queue
 
 .FishNoFish:
-	xor a
-	ld [wFishingResult], a
 	ld hl, Script_NothingHere
+.queue
 	call QueueScript
 	ld a, $81
 	ret
