@@ -634,8 +634,7 @@ wSurfingPlayerState::
 wFishingRodUsed:: db
 wCutWhirlpoolOverworldBlockAddr:: dw
 wCutWhirlpoolReplacementBlock:: db
-wCutWhirlpoolAnimationType::
-wFishingResult:: db
+wCutWhirlpoolAnimationType:: db
 	ds 1
 wFieldMoveDataEnd::
 

@@ -466,7 +466,7 @@ CI, so runtime checks are manual.
    M6c (`import_trainers.balance`): Yellow's trainer classes get Gen 1 stats in
    PC's attribute and DV tables: DVs 9/8/8/8 and no EVs; prize money base =
    Yellow's / 400 rounded (PC pays 4 x base x level, so some classes pay up to
-   20% off Yellow's); switching only for Juggler, Cooltrainer F and Agatha;
+   20% more or less than Yellow); switching only for Juggler, Cooltrainer F and Agatha;
    move choices 1/2/3 become AI_BASIC/AI_SETUP/AI_TYPES (PC's richer AI off).
    Items are approximate: Yellow's AI item fills PC's two slots (both if its
    count allows two), but PC uses each slot once per battle, only on its

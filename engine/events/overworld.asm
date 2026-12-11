@@ -1148,13 +1148,6 @@ SetStrengthFlag:
 	ld hl, wOWState
 	set OWSTATE_STRENGTH, [hl]
 PrepareOverworldMove:
-	; ld a, [wCurPartyMon]
-	; ld e, a
-	; ld d, 0
-	; ld hl, wPartySpecies
-	; add hl, de
-	; ld a, [hl]
-	; ld [wFishingResult], a
 	jmp GetPartyNickname
 
 Script_StrengthFromMenu:
