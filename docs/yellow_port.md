@@ -498,6 +498,13 @@ CI, so runtime checks are manual.
    Saffron's roof. Kanto has no overcast: `OvercastRoofPals` = `RoofPals`.
    The Town Map (M7b) also stops on PC's 13 Kanto-only landmarks (Route 26-28,
    Dim Cave, ...), and Cinnabar Lab is outside its scroll range.
+   M7j music: map music was set in M2 (`MUSIC` in import_maps.py); all maps
+   are in PC's Kanto region, so battles, bike and Surf play PC's Kanto
+   tracks. `import_trainers.encounter_music` gives Yellow's classes Yellow's
+   three sighting themes (its EvilTrainerList and FemaleTrainerList, else
+   male) as PC's Rocket, Lass and Youngster encounters. Not ported: Yellow's
+   own recordings (PC's remixes stand in), the Jigglypuff song, Oak's and the
+   rival's meeting themes where PC scripts differ.
    M7i (`tools/yellow/import_palettes.py`): Yellow's per-tileset palette sets.
    PC's indoor set is patched to Yellow's INDOOR_* (green and brown colour 0);
    cave (PALETTE_NITE) colours already match. `special_bg_pal tileset`

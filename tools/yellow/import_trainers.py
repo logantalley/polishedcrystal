@@ -220,3 +220,23 @@ def balance(Y, pc):
         for i in sorted(new, reverse=True):
             src = src[:ents[i].start()] + new[i] + src[ents[i].end():]
         path.write_text(src)
+    encounter_music(Y, pc, pcls)
+
+
+def encounter_music(Y, pc, pcls):
+    """Yellow's three trainer-sighting themes (evil, female, else male) as PC's
+    closest: Rocket, Lass and Youngster encounters."""
+    kinds, cur = {}, None
+    for l in lines(Y / 'data/trainers/encounter_types.asm'):
+        if l.endswith('::'):
+            cur = {'FemaleTrainerList::': 'LASS', 'EvilTrainerList::': 'ROCKET'}[l]
+        elif l.startswith('db OPP_'):
+            kinds[l.split()[1].removeprefix('OPP_')] = cur
+    path = pc / 'data/trainers/encounter_music.asm'
+    src = path.read_text().split('\n')
+    rows = [i for i, l in enumerate(src) if l.startswith('\tdb MUSIC_')]
+    for yc in sorted(GENERIC):  # the table stops at ARIANA: past it, no sighting music
+        row = rows[pcls.index(CLASSES[yc]) + 1]
+        music = f'MUSIC_{kinds.get(yc, "YOUNGSTER")}_ENCOUNTER'
+        src[row] = re.sub(r'MUSIC_\w+', music, src[row], count=1)
+    path.write_text('\n'.join(src))
