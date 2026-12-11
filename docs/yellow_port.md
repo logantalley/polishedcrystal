@@ -52,7 +52,7 @@ CI, so runtime checks are manual.
      Lorelei's door carpet once opened, Seafoam B3F/B4F current warps (on
      water: no PC warp collision), Escape Rope/Dig/Fly rules for Gen 1
      dungeons (buildings are `INDOOR`, forests `ROUTE`), Snorlax placement.
-   - M7: roofs (neutral grey), music and sprite choices.
+   - M7: music and sprite choices (roofs: M7c).
    - Unreachable Gen 1 warps (paired gate cells, "inaccessible") only warn.
 3. **Cut Johto** (M3a done). PC's maps are gone; Yellow's are the only maps,
    unprefixed (tilesets stay `TILESET_YELLOW_*`), so PC's Kanto references
@@ -474,3 +474,7 @@ CI, so runtime checks are manual.
    highest-level Pokémon, and by PC's context rules (e.g. Brock's Full Heal cures
    only sleep, freeze or bad poison); Yellow allows its count per Pokémon.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
+   M7c (`tools/yellow/import_roofs.py`): each town's map group gets PC's own
+   roof colours for that town (Indigo: PC's Route 23; Route 5: Saffron's; Sea
+   Cottage: Cerulean Cape's); other groups stay neutral grey. Kanto has no
+   overcast, so `OvercastRoofPals` is the same table.
