@@ -457,4 +457,7 @@ CI, so runtime checks are manual.
    and finds nothing elsewhere. PC's fished items and swarms are gone. Sweet
    Honey works indoors (Yellow's indoor encounters). Rock Smash, headbutt and
    the radio still read PC's emptied tables.
+   M6b (`tools/yellow/import_marts.py`): Yellow's 14 marts replace PC's
+   (Indigo Plateau's clerk is hand-wired in its lobby). Items cost PC's prices;
+   Celadon 2F's TM counter sells the substitute TMs at Yellow's prices.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

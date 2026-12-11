@@ -11,13 +11,9 @@ INCLUDE "data/maps/yellow_warps/PewterMart.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 0, 5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_PEWTERMART_CLERK
+	object_event 0, 5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, pokemart, MARTTYPE_STANDARD, MART_PEWTER, -1 ; TEXT_PEWTERMART_CLERK
 	object_event 3, 3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .YoungsterText, -1 ; TEXT_PEWTERMART_YOUNGSTER
 	object_event 5, 5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .SuperNerdText, -1 ; TEXT_PEWTERMART_SUPER_NERD
-
-.Todo:
-	text "TODO"
-	done
 
 .YoungsterText:
 	text "A shady old man"

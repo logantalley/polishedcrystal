@@ -1,11 +1,10 @@
-"""Yellow items in PC form: item balls, hidden item renames, gym TMs (later: marts, gifts).
+"""Yellow items in PC form: item balls, hidden items, gym TMs, marts, gifts.
 
 PC lacks 30 of Yellow's TM moves (two more are renamed); each becomes a distinct
 PC TM no Yellow source gives (gym leaders' first), roughly matching its type or role.
-PC's leftover marts still list some of these: M6 must not reuse them.
 """
 
-RENAMES = {'ELIXER': 'ELIXIR', 'MAX_ELIXER': 'MAX_ELIXIR', 'X_SPECIAL': 'X_SP_ATK'}
+RENAMES = {'PARLYZ_HEAL': 'PARALYZEHEAL', 'THUNDER_STONE': 'THUNDERSTONE', 'ELIXER': 'ELIXIR', 'MAX_ELIXER': 'MAX_ELIXIR', 'X_SPECIAL': 'X_SP_ATK'}
 KEY_ITEMS = {'SILPH_SCOPE', 'SECRET_KEY', 'GOLD_TEETH', 'LIFT_KEY', 'CARD_KEY',  # in balls
              'POKE_FLUTE', 'OLD_ROD', 'GOOD_ROD', 'SUPER_ROD', 'COIN_CASE'}  # gifts
 HMS = {'FLASH': 'TM_FLASH'}  # PC's Flash is a TM

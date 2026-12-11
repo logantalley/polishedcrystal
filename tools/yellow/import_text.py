@@ -11,6 +11,7 @@ chars is the set of valid PC charmap tokens.
 import re
 from collections import namedtuple
 
+import import_marts
 from import_tilesets import lines
 
 CMDS = {'text', 'line', 'cont', 'para', 'done', 'prompt', 'text_start', 'text_end'}
@@ -200,6 +201,7 @@ def texts(Y, chars):
     """TEXT_ID -> (kind, body[, cry species]) for every map's text pointers."""
     scripts = labels(sorted((Y / 'scripts').glob('*.asm')))
     far = labels(sorted([*(Y / 'text').glob('*.asm'), *(Y / 'data/text').glob('*.asm')]))
+    marts = import_marts.marts(Y)
     shown = {t for p in [*(Y / 'scripts').glob('*.asm'), *(Y / 'engine').rglob('*.asm')]
              for l in lines(p) if not l.startswith('dw_const') for t in re.findall(r'\bTEXT_\w+', l)}
     out = {}
@@ -215,6 +217,8 @@ def texts(Y, chars):
                 out[m[2]] = ('std', STD[m[1]])
             elif impl == ['script_pokecenter_nurse']:
                 out[m[2]] = ('nurse', None)
+            elif m[1] in marts:
+                out[m[2]] = ('mart', *marts[m[1]][:2])
             elif impl == ['script_cable_club_receptionist']:
                 out[m[2]] = ('cable', None)
             elif impl[1:2] and (shared := SHARED_CRIES.get(impl[1].split()[-1])) and impl[0] == 'text_asm' \

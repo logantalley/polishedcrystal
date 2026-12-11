@@ -14,8 +14,8 @@ INCLUDE "data/maps/yellow_warps/CeladonMart5F.asm"
 	def_object_events
 	object_event 14, 5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .GentlemanText, -1 ; TEXT_CELADONMART5F_GENTLEMAN
 	object_event 2, 6, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .SailorText, -1 ; TEXT_CELADONMART5F_SAILOR
-	object_event 5, 3, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONMART5F_CLERK1
-	object_event 6, 3, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_CELADONMART5F_CLERK2
+	object_event 5, 3, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, pokemart, MARTTYPE_STANDARD, MART_CELADON_5F_1, -1 ; TEXT_CELADONMART5F_CLERK1
+	object_event 6, 3, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, pokemart, MARTTYPE_STANDARD, MART_CELADON_5F_2, -1 ; TEXT_CELADONMART5F_CLERK2
 
 .GentlemanText:
 	text "POKéMON ability"
@@ -36,10 +36,6 @@ INCLUDE "data/maps/yellow_warps/CeladonMart5F.asm"
 	line "ATTACK power."
 	para "IRON increases"
 	line "DEFENSE!"
-	done
-
-.Todo:
-	text "TODO"
 	done
 
 .CurrentFloorSignText:

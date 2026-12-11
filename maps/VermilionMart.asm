@@ -11,13 +11,9 @@ INCLUDE "data/maps/yellow_warps/VermilionMart.asm"
 	def_bg_events
 
 	def_object_events
-	object_event 0, 5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .Todo, -1 ; TEXT_VERMILIONMART_CLERK
+	object_event 0, 5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, pokemart, MARTTYPE_STANDARD, MART_VERMILION, -1 ; TEXT_VERMILIONMART_CLERK
 	object_event 5, 6, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .CooltrainerMText, -1 ; TEXT_VERMILIONMART_COOLTRAINER_M
 	object_event 3, 3, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, .CooltrainerFText, -1 ; TEXT_VERMILIONMART_COOLTRAINER_F
-
-.Todo:
-	text "TODO"
-	done
 
 .CooltrainerMText:
 	text "There are evil"

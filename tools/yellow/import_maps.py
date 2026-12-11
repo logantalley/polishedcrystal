@@ -26,6 +26,7 @@ import import_events
 import import_gyms
 import import_hidden
 import import_items
+import import_marts
 import import_text
 import import_trainers
 import import_wild
@@ -479,6 +480,8 @@ def events(m, pcs, txt, flags, trs, wrap, cries, text, hidden, doors):
             return obj_event(o, pcs, None, f)
         if (kind := txt.get(o[5], ('',))[0]) in ('nurse', 'cable'):
             return f'{"pc_nurse" if kind == "nurse" else "cable_club"}_event {o[0]}, {o[1]} ; {o[5]}'
+        if txt.get(o[5], ('',))[0] == 'mart':
+            return obj_event(o, pcs, txt[o[5]][1], f, f'OBJECTTYPE_COMMAND, pokemart, {txt[o[5]][2]}')
         if len(o) == 7 and o[2] == 'SPRITE_POKE_BALL' and f != -1:
             return import_items.ball_event(o[0], o[1], o[6], f) + f' ; {o[5]}'
         if gym and o[6:7] == ['OPP_' + gym.leader]:
@@ -567,6 +570,7 @@ def write(Y, pc, maps, force, tsdata):
                 ('read', {f'.PrizeVendor{n}Script': [f'farsjump YellowPrizeVendor{n}Script']}) for n in (1, 2, 3)})
     import_trainers.write(Y, pc, HEADER.replace('import_maps', 'import_trainers'))
     import_wild.write(Y, pc, HEADER.replace('import_maps', 'import_wild'))
+    import_marts.write(Y, pc, HEADER.replace('import_maps', 'import_marts'))
     hide = {k: e for k, (e, _) in import_events.toggles(Y).items()}
     hidden = import_hidden.load(Y)
     import_events.write(Y, pc, HEADER, hidden.flags.values())
