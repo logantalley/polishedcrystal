@@ -251,18 +251,27 @@ LoadMapPals::
 	ld a, [wEnvironment]
 	cp FIRST_INDOOR_ENV
 	jr nc, .finish
-	; load a roof palette based on map group and overcast weather
-	farcall GetOvercastIndex
-	and a
-	ld hl, RoofPals
-	jr z, .not_overcast
-	ld hl, OvercastRoofPals
-.not_overcast
+	; load the map's roof palette (MapRoofs), if Yellow gives it one
 	ld a, [wMapGroup]
-	add a
 	add a
 	ld e, a
 	ld d, 0
+	ld hl, MapRoofs - 2
+	add hl, de
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [wMapNumber]
+	ld e, a
+	add hl, de
+	dec hl
+	ld a, [hl]
+	and a
+	jr z, .finish
+	add a
+	add a
+	ld e, a
+	ld hl, RoofPals
 	add hl, de
 	add hl, de
 	add hl, de

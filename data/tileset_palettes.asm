@@ -9,4 +9,6 @@ RoofPals:
 OvercastRoofPals: ; Kanto has no overcast weather
 	table_width COLOR_SIZE * 2 * 3
 INCLUDE "gfx/tilesets/roofs.pal"
-	assert_table_length NUM_MAP_GROUPS + 1
+	assert_table_length NUM_ROOFS
+
+INCLUDE "data/maps/roofs.asm"

@@ -76,7 +76,7 @@ CI, so runtime checks are manual.
    battle engine, the whole Pokégear (phone, radio, maps; unreachable since
    M7b gives a Town Map item instead), dex region tabs, overcast
    stubs, roamer RAM, Johto landmarks, flags/events/scene vars (M4), fossil
-   revival scripts (M4: Cinnabar Lab), forest roof-palette rule (M7).
+   revival scripts (M4: Cinnabar Lab).
    NNL fixes: Gen 1 HM badges and obedience caps, whiteout to Yellow Centers
    (+ Indigo lobby), fly map always has Pallet; Route 4/10 are whiteout
    spawns, not fly points. Until M6 there are no wild encounters at all
@@ -476,7 +476,11 @@ CI, so runtime checks are manual.
    highest-level Pokémon, and by PC's context rules (e.g. Brock's Full Heal cures
    only sleep, freeze or bad poison); Yellow allows its count per Pokémon.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
-   M7c (`tools/yellow/import_roofs.py`): each town's map group gets PC's own
-   roof colours for that town (Indigo: PC's Route 23; Route 5: Saffron's; Sea
-   Cottage: Cerulean Cape's); other groups stay neutral grey. Kanto has no
-   overcast, so `OvercastRoofPals` is the same table.
+   M7c (`tools/yellow/import_roofs.py`): roofs follow Yellow's per-map table
+   (towns and routes 1-25 take a town's roof; other maps, forests included,
+   keep their tileset's colours), looked up via the generated `MapRoofs`. The
+   colours are PC's for each town (Indigo: PC's Route 23), not Yellow's single
+   shades, for their time-of-day variants. Not ported: Route 6's top rows in
+   Saffron's roof. Kanto has no overcast: `OvercastRoofPals` = `RoofPals`.
+   The Town Map (M7b) also stops on PC's 13 Kanto-only landmarks (Route 26-28,
+   Dim Cave, ...), and Cinnabar Lab is outside its scroll range.

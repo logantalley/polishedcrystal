@@ -578,7 +578,8 @@ def write(Y, pc, maps, force, tsdata):
     marks = pc_consts(pc / 'constants/landmark_constants.asm', '')
     music = pc_consts(pc / 'constants/music_constants.asm', 'MUSIC_')
     groups = list(dict.fromkeys(m.group for m in maps))
-    import_roofs.write(pc, HEADER.replace('import_maps', 'import_roofs'), groups)
+    import_roofs.write(Y, pc, HEADER.replace('import_maps', 'import_roofs'),
+                       [(g, [m.const for m in maps if m.group == g]) for g in groups])
     consts, headers, attrs, blocks, scripts = ([HEADER] for _ in range(5))
     headers.append('\nMapGroupPointers::\n\ttable_width 2\n')
     headers += [f'\tdw MapGroup{n}\n' for n in range(1, len(groups) + 1)]
