@@ -21,7 +21,6 @@ INCLUDE "data/maps/yellow_warps/BluesHouse.asm"
 	const_skip 2
 	const BLUESHOUSE_TOWN_MAP
 
-; M7: Yellow's Town Map; until then PC's Pokégear map card stands in.
 BluesHouseDaisyScript: ; sits facing the table
 	checkevent EVENT_GOT_TOWN_MAP
 	iftrue_jumptext BluesHouseDaisyUseMapText
@@ -30,9 +29,7 @@ BluesHouseDaisyScript: ; sits facing the table
 	opentext
 	writetext BluesHouseDaisyOfferMapText
 	promptbutton
-	givespecialitem MAP_CARD
-	setflag ENGINE_POKEGEAR
-	setflag ENGINE_MAP_CARD
+	verbosegivekeyitem TOWN_MAP
 	setevent EVENT_GOT_TOWN_MAP
 	disappear BLUESHOUSE_TOWN_MAP
 	endtext

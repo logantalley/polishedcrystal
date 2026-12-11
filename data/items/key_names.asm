@@ -31,7 +31,7 @@ KeyItemNames::
 	li "Pass"
 	li "Bike Voucher"
 	li "MysticTicket"
-	li "Old Sea Map"
+	li "Town Map"
 	li "Lift Key"
 	li "Harsh Lure"
 	li "Potent Lure"

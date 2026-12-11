@@ -288,7 +288,7 @@ KeyItemDescriptions:
 	dw PassDesc
 	dw BikeVoucherDesc
 	dw MysticTicketDesc
-	dw OldSeaMapDesc
+	dw TownMapDesc
 	dw LiftKeyDesc
 	dw HarshLureDesc
 	dw PotentLureDesc
@@ -1646,9 +1646,9 @@ MysticTicketDesc:
 	next "Seagallop Ferry."
 	done
 
-OldSeaMapDesc:
-	text "A faded sea chart"
-	next "of a small island."
+TownMapDesc:
+	text "A very convenient"
+	next "map of Kanto."
 	done
 
 HarshLureDesc:

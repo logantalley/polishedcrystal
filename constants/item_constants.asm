@@ -665,7 +665,7 @@ DEF NUM_CANDIES EQU const_value - 1
 	const PASS         ; 1c
 	const BIKE_VOUCHER ; 1d
 	const MYSTICTICKET ; 1e
-	const OLD_SEA_MAP  ; 1f
+	const TOWN_MAP     ; 1f
 	const LIFT_KEY     ; 20
 	const HARSH_LURE   ; 21
 	const POTENT_LURE  ; 22
@@ -701,7 +701,6 @@ DEF NUM_KEY_ITEMS EQU const_value - 1
 	const NAM_MYSTICTICKET
 	const NAM_OAKS_PARCEL
 	const NAM_OLD_ROD
-	const NAM_OLD_SEA_MAP
 	const NAM_OVAL_CHARM
 	const NAM_PASS
 	const NAM_POKE_FLUTE
@@ -715,6 +714,7 @@ DEF NUM_KEY_ITEMS EQU const_value - 1
 	const NAM_SILPH_SCOPE
 	const NAM_SILVER_WING
 	const NAM_SUPER_ROD
+	const NAM_TOWN_MAP
 	const NAM_TYPE_CHART
 	const NAM_WING_CASE
 	assert const_value - 1 == NUM_KEY_ITEMS

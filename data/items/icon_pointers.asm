@@ -290,7 +290,7 @@ KeyItemIconPointers:
 	dba PassIcon
 	dba BikeVoucherIcon
 	dba MysticTicketIcon
-	dba OldSeaMapIcon
+	dba TownMapIcon
 	dba LiftKeyIcon
 	dba HarshLureIcon
 	dba PotentLureIcon

@@ -104,6 +104,7 @@ DEF NUM_ITEM_EFFECTS EQU const_value
 	const KEYITEMEFFECT_POKE_FLUTE
 	const KEYITEMEFFECT_CARD_KEY
 	const KEYITEMEFFECT_SECRET_KEY
+	const KEYITEMEFFECT_TOWN_MAP
 DEF NUM_KEY_ITEM_EFFECTS EQU const_value
 
 ; held item effects (see data/items/attributes.asm)

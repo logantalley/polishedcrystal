@@ -77,6 +77,7 @@ DoKeyItemEffect::
 	dw PokeFlute         ; KEYITEMEFFECT_POKE_FLUTE
 	dw IsntTheTimeMessage ; KEYITEMEFFECT_CARD_KEY (doors use bg events, as in Yellow)
 	dw IsntTheTimeMessage ; KEYITEMEFFECT_SECRET_KEY
+	dw TownMap            ; KEYITEMEFFECT_TOWN_MAP
 	assert_table_length NUM_KEY_ITEM_EFFECTS
 
 PokeBallEffect:
@@ -2368,6 +2369,11 @@ GBCSounds:
 	call FadeToMenu
 	farcall MusicPlayer
 	call ReturnToMapFromSubmenu
+	jr _FinishFullscreenItem
+
+TownMap:
+	call FadeToMenu
+	farcall _TownMap
 	jr _FinishFullscreenItem
 
 TypeChart:

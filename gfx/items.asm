@@ -773,8 +773,8 @@ BikeVoucherIcon:: INCBIN "gfx/items/orangeticket.2bpp.lzp" ; M7: voucher icon
 SECTION "MysticTicketIcon", ROMX
 MysticTicketIcon:: INCBIN "gfx/items/mysticticket.2bpp.lzp"
 
-SECTION "OldSeaMapIcon", ROMX
-OldSeaMapIcon:: INCBIN "gfx/items/old_sea_map.2bpp.lzp"
+SECTION "TownMapIcon", ROMX
+TownMapIcon:: INCBIN "gfx/items/town_map.2bpp.lzp"
 
 SECTION "ShinyCharmIcon", ROMX
 ShinyCharmIcon:: INCBIN "gfx/items/shiny_charm.2bpp.lzp"
