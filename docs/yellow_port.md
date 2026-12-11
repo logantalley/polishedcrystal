@@ -478,7 +478,8 @@ CI, so runtime checks are manual.
 7. **Polish**: Yellow palettes/roofs, music, title, credits.
    M7c (`tools/yellow/import_roofs.py`): roofs follow Yellow's per-map table
    (towns and routes 1-25 take a town's roof; forest-tileset maps get
-   `ROOF_FOREST`, Yellow's tree green), looked up via the generated `MapRoofs`
+   `ROOF_FOREST`, Yellow's tree green in colours 1-2; colour 0 stays PC's
+   pale roof default until Yellow's palette sets), looked up via the generated `MapRoofs`
    (`ROOF_*` rows; `paletteswap` takes them in place of PC's `GROUP_*`). The
    colours are PC's for each town (Indigo: PC's Route 23), not Yellow's single
    shades, for their time-of-day variants. Not ported: Route 6's top rows in
