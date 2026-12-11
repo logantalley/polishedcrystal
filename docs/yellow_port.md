@@ -259,8 +259,8 @@ CI, so runtime checks are manual.
    standing in for Yellow's), Bill steps out and gives the S.S. Ticket, which
    swaps the Cerulean guards. Route 25's NEWMAP callback does Yellow's reset on
    leaving (Pokémon again if left mid-way; Bill 2 and no Nugget Bridge guy once
-   helped). Not ported: Pikachu's reactions (M5), the Eevee family Pokédex menu
-   on his PC (M7, a text for now).
+   helped). Not ported: Pikachu's reactions (M5). M7g: his PC's Eevee family
+   menu shows each one's Pokédex entry and marks it seen, as in Yellow.
    M4v importer: Pokémon Center Chanseys (Yellow's shared PokecenterChanseyText,
    as a pokemon_event with its cry), Viridian Forest's signs (their bankswitch
    stub), and data/text/ far texts. Pets that cry after a local .Text or via a

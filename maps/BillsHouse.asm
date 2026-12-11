@@ -87,7 +87,7 @@ INCLUDE "data/maps/yellow_warps/BillsHouse.asm"
 
 .PCScript:
 	checkevent EVENT_LEFT_BILLS_HOUSE_AFTER_HELPING
-	iftrue_jumptext .PokemonListText ; M7: Yellow's Eevee family Pokédex menu
+	iftrue .PokemonList
 	checkevent EVENT_USED_CELL_SEPARATOR_ON_BILL
 	iftrue_jumptext .MonitorText
 	checkevent EVENT_BILL_SAID_USE_CELL_SEPARATOR
@@ -239,12 +239,61 @@ INCLUDE "data/maps/yellow_warps/BillsHouse.asm"
 	cont "Separator!"
 	done
 
+.PokemonList: ; Yellow's: pick one to see its Pokédex entry
+	opentext
+	writetext .PokemonListText
+	promptbutton
+.ListLoop:
+	writetext .WhichPokemonText
+	loadmenu .ListMenu
+	verticalmenu
+	closewindow
+	ifequalfwd 1, .Eevee
+	ifequalfwd 2, .Flareon
+	ifequalfwd 3, .Jolteon
+	ifequalfwd 4, .Vaporeon
+	endtext
+
+.Eevee:
+	setmonval EEVEE
+	sjumpfwd .ShowEntry
+.Flareon:
+	setmonval FLAREON
+	sjumpfwd .ShowEntry
+.Jolteon:
+	setmonval JOLTEON
+	sjumpfwd .ShowEntry
+.Vaporeon:
+	setmonval VAPOREON
+.ShowEntry:
+	closetext
+	special SpecialShowDexEntry
+	opentext
+	sjump .ListLoop
+
+.ListMenu:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 0, 10, 11
+	dw .ListMenuData
+	db 1 ; default option
+
+.ListMenuData:
+	db STATICMENU_CURSOR ; flags
+	db 5 ; items
+	db "EEVEE@"
+	db "FLAREON@"
+	db "JOLTEON@"
+	db "VAPOREON@"
+	db "CANCEL@"
+
 .PokemonListText:
 	text "BILL's favorite"
 	line "POKéMON list!"
+	prompt
 
-	para "EEVEE, FLAREON,"
-	line "JOLTEON, VAPOREON"
+.WhichPokemonText:
+	text "Which POKéMON do"
+	line "you want to see?"
 	done
 
 .BillCheckOutMyRarePokemonText:
