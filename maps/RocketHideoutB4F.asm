@@ -51,7 +51,6 @@ INCLUDE "data/maps/yellow_warps/RocketHideoutB4F.asm"
 	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GIOVANNI
 	iftrue_jumptext .GiovanniHopeWeMeetAgainText
 	showtext .GiovanniImpressedText
-	playmusic MUSIC_ROCKET_ENCOUNTER ; Yellow's sighting theme
 	winlosstext .GiovanniCannotBeText, 0
 	loadtrainer GIOVANNI, 1
 	startbattle

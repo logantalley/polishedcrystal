@@ -41,7 +41,6 @@ INCLUDE "data/maps/yellow_warps/FightingDojo.asm"
 	iftrue_jumptext .GiveYouAPokemonText
 .MasterBattle:
 	showtext .KarateMasterText
-	playmusic MUSIC_YOUNGSTER_ENCOUNTER ; Yellow's sighting theme
 	winlosstext .KarateMasterBeatenText, 0
 	loadtrainer BLACKBELT_T, 1
 	startbattle

@@ -503,11 +503,13 @@ CI, so runtime checks are manual.
    Kanto tracks. `import_trainers.encounter_music` gives Yellow's classes
    Yellow's three sighting themes (its EvilTrainerList and FemaleTrainerList,
    else male) as PC's Rocket, Lass and Youngster encounters (the Channeler is
-   male in Yellow's lists); scripted Rocket, Giovanni and Karate Master
-   battles play them after their line, as Yellow's EngageMapTrainer does.
-   Not ported: Yellow's own recordings (PC's remixes stand in), the
-   Jigglypuff song, Oak's and the rival's meeting themes where PC scripts
-   differ, and PC's battle music beyond Yellow's two (night wild battles,
+   male in Yellow's lists). Yellow's scripted engages (gym leaders, the
+   Rockets, Giovanni, the Karate Master) start a theme the battle music cuts
+   off at once, so they play none here; the Mt. Moon Super Nerd, a PC trainer
+   object, plays his before his line. Not ported: Yellow's own recordings
+   (PC's remixes stand in), the Jigglypuff song, Oak's and the rival's
+   meeting themes where PC scripts differ, and PC's battle music beyond
+   Yellow's wild, trainer, gym leader and final tracks (night wild battles,
    Safari Zone, legendaries, Rocket battles).
    M7i (`tools/yellow/import_palettes.py`): Yellow's per-tileset palette sets.
    PC's indoor set is patched to Yellow's INDOOR_* (green and brown colour 0);

@@ -74,7 +74,6 @@ ENDM
 	showtext .GiovanniText
 	applymovement SILPHCO11F_GIOVANNI, .GiovanniDown
 	scall .GiovanniFacePlayer
-	playmusic MUSIC_ROCKET_ENCOUNTER ; Yellow's sighting theme
 	winlosstext .GiovanniILostAgainText, 0
 	loadtrainer GIOVANNI, 2
 	startbattle

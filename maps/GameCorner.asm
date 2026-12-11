@@ -99,7 +99,6 @@ INCLUDE "data/maps/yellow_warps/GameCorner.asm"
 .RocketScript:
 	faceplayer
 	showtext .RocketImGuardingThisPosterText
-	playmusic MUSIC_ROCKET_ENCOUNTER ; Yellow's sighting theme
 	winlosstext .RocketBattleEndText, 0
 	loadtrainer GRUNTM, 7
 	startbattle
