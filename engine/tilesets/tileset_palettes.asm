@@ -271,7 +271,7 @@ LoadMapPals::
 	add a
 	add a
 	ld e, a
-	ld hl, RoofPals
+	ld hl, RoofPals - COLOR_SIZE * 2 * 3
 	add hl, de
 	add hl, de
 	add hl, de
@@ -304,7 +304,7 @@ SwapColorPalette::
 	cp PALSWAP_BG_INDEX
 	jr z, .use_bg_index
 
-	; If `d` is PALSWAP_ROOF_INDEX, then `e` must be a `GROUP_*` index instead of
+	; If `d` is PALSWAP_ROOF_INDEX, then `e` must be a `ROOF_*` row instead of
 	; `de` being a pointer. Use the roof BG colors in that case.
 	cp PALSWAP_ROOF_INDEX
 	jr z, .use_roof_index
@@ -365,9 +365,9 @@ SwapColorPalette::
 	ld a, PALSTATE_OVERCAST_INDEX
 	farcall GetPalState
 	and a
-	ld hl, RoofPals
+	ld hl, RoofPals - COLOR_SIZE * 2 * 3
 	jr z, .not_overcast_roof
-	ld hl, OvercastRoofPals
+	ld hl, OvercastRoofPals - COLOR_SIZE * 2 * 3
 .not_overcast_roof
 	; hl += e * 2 colors * 3
 	ld a, e

@@ -17,7 +17,7 @@ ENDM
 ; map group ids
 ; `newgroup` indexes are for:
 ; - MapGroupPointers (see data/maps/maps.asm)
-; - RoofPals (see gfx/tilesets/roofs.pal)
+; - MapRoofs (see data/maps/roofs.asm)
 ; `map_const` indexes are for the sub-tables of MapGroupPointers (see data/maps/maps.asm)
 ; Each map also has associated data:
 ; - attributes (see data/maps/attributes.asm)
@@ -27,3 +27,5 @@ ENDM
 INCLUDE "constants/yellow_map_constants.asm"
 
 DEF NUM_MAP_GROUPS EQU const_value
+
+INCLUDE "constants/yellow_roof_constants.asm"

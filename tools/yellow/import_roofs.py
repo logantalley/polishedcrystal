@@ -1,8 +1,8 @@
 """Roof colours as Yellow picks them: per map (data/gbc/roof_palettes.asm), from its 11 town roofs.
 
-gfx/tilesets/roofs.pal: row 0 unused, then PC's own colours for each town (morn/day, nite, eve),
-kept over Yellow's single shade for their time-of-day variants. data/maps/roofs.asm: each map's
-row, by group, 0 for maps Yellow gives no roof colour (forests keep their tileset's).
+gfx/tilesets/roofs.pal: PC's own colours for each town (morn/day, nite, eve), kept over Yellow's
+single shade for their time-of-day variants, plus the forest trees. data/maps/roofs.asm: each
+map's ROOF_* row, by group; 0 keeps the tileset's colours (indoor and cave maps never load one).
 """
 
 from import_tilesets import lines
@@ -22,6 +22,10 @@ PC_ROOFS = {  # Yellow town -> PC's roof colours for it
 }
 
 
+# Yellow's FOREST_TREES green on the forest tileset's ROOF tiles (PC's New Bark row: same day colours)
+FOREST = '20,31,14, 11,23,05,  09,13,08, 06,09,04,  17,24,10, 09,18,03'
+
+
 def map_roofs(Y):
     """{Yellow map const: town const of its roof}."""
     maps = [l.split()[1].rstrip(',') for l in lines(Y / 'constants/map_constants.asm') if l.startswith('map_const ')]
@@ -33,17 +37,20 @@ def map_roofs(Y):
 
 
 def write(Y, pc, header, groups):
-    """groups: [(group name, [map consts])] in map group order."""
-    towns = list(PC_ROOFS)
+    """groups: [(group name, [(map const, Yellow tileset)])] in map group order."""
+    rows = [*PC_ROOFS, 'FOREST']
     roof = map_roofs(Y)
+    colours = {**PC_ROOFS, 'FOREST': FOREST}
+    (pc / 'constants/yellow_roof_constants.asm').write_text(header + '\n'.join(
+        ['; RoofPals rows (see gfx/tilesets/roofs.pal); 0: none', '\tconst_def 1',
+         *(f'\tconst ROOF_{r}' for r in rows), 'DEF NUM_ROOFS EQU const_value', '']))
     (pc / 'gfx/tilesets/roofs.pal').write_text(header + '\n'.join([
         'if !DEF(MONOCHROME)', ';            morn/day,            nite,                eve',
-        f'\tRGB  {PC_ROOFS["PALLET_TOWN"]}  ; unused',
-        *(f'\tRGB  {PC_ROOFS[t]}  ; {t}' for t in towns), 'else', f'rept {len(towns) + 1}',
-        '\tMONOCHROME_RGB_TWO', '\tMONOCHROME_RGB_TWO_NIGHT', '\tMONOCHROME_RGB_TWO_EVE', 'endr', 'endc',
-        f'DEF NUM_ROOFS EQU {len(towns) + 1}', '']))
-    body = [header.rstrip('\n'), 'MapRoofs: ; roofs.pal row per map, by group', '\ttable_width 2',
+        *(f'\tRGB  {colours[r]}  ; ROOF_{r}' for r in rows), 'else', 'rept NUM_ROOFS - 1',
+        '\tMONOCHROME_RGB_TWO', '\tMONOCHROME_RGB_TWO_NIGHT', '\tMONOCHROME_RGB_TWO_EVE', 'endr', 'endc', '']))
+    pick = lambda m, ts: f'ROOF_{roof[m]}' if m in roof else 'ROOF_FOREST' if ts == 'FOREST' else 0
+    body = [header.rstrip('\n'), 'MapRoofs: ; RoofPals row per map, by group', '\ttable_width 2',
             *(f'\tdw .{g}' for g, _ in groups), '\tassert_table_length NUM_MAP_GROUPS']
     for g, ms in groups:
-        body += [f'.{g}:', *(f'\tdb {towns.index(roof[m]) + 1 if m in roof else 0} ; {m}' for m in ms)]
+        body += [f'.{g}:', *(f'\tdb {pick(m, ts)} ; {m}' for m, ts in ms)]
     (pc / 'data/maps/roofs.asm').write_text('\n'.join(body + ['']))
