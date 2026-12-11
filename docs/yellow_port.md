@@ -463,4 +463,9 @@ CI, so runtime checks are manual.
    M6b (`tools/yellow/import_marts.py`): Yellow's 14 marts replace PC's
    (Indigo Plateau's clerk is hand-wired in its lobby). Items cost PC's prices;
    Celadon 2F's TM counter sells the substitute TMs at Yellow's prices.
+   M6c (`import_trainers.balance`): Yellow's trainer classes get Gen 1 stats in
+   PC's attribute and DV tables: DVs 9/8/8/8 and no EVs; prize money base =
+   Yellow's / 400 (PC pays 4 x base x level); Yellow's AI item (twice if its AI
+   may use one twice), switching for Juggler, Cooltrainer F and Agatha; move
+   choices 1/2/3 become AI_BASIC/AI_SETUP/AI_TYPES (PC's richer AI otherwise off).
 7. **Polish**: Yellow palettes/roofs, music, title, credits.

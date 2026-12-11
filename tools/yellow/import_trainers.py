@@ -151,6 +151,7 @@ def write(Y, pc, header):
         (pc / inc).write_text(header + group_body(Y, yc, sets, special, name))
         src = src[:start] + f'\tdef_trainer_class {pcc}\nINCLUDE "{inc}"\n\n' + src[end:]
     path.write_text(src)
+    balance(Y, pc)
 
 
 def headers(Y, name):
@@ -177,3 +178,45 @@ def headers(Y, name):
             ev, sight, b, e, a = heads[hl[0]]
             out[tid] = (yc, i, ev, num(sight), b, e, a)
     return out
+
+
+def balance(Y, pc):
+    """Gen 1 class stats in PC's attribute and DV tables: Yellow's prize money (PC pays 4x base x level),
+    AI items (once per Yellow use, up to 2), move choices as AI flags, its 9/8/8/8 DVs and no EVs."""
+    ycls = [a.split()[1] for a in lines(Y / 'constants/trainer_constants.asm') if a.startswith('trainer_const ')][1:]
+    money = [num(l.split(',')[1]) for l in lines(Y / 'data/trainers/pic_pointers_money.asm') if l.startswith('pic_money ')]
+    choices = [l.split(';')[0].replace(',', ' ').split()[1:] for l in lines(Y / 'data/trainers/move_choices.asm')
+               if l.startswith('move_choices')]
+    ais = [l.split(';')[0].removeprefix('dbw ').replace(' ', '').split(',') for l in lines(Y / 'data/trainers/ai_pointers.asm')
+           if l.startswith('dbw ')]
+    body, cur = {}, None
+    for l in lines(Y / 'engine/battle/trainer_ai.asm'):
+        if re.fullmatch(r'\w+AI:', l):
+            cur = body.setdefault(l[:-1], [])
+        elif cur is not None:
+            cur.append(l)
+    assert len(ycls) == len(money) == len(choices) == len(ais)
+    pcls = [l.split()[1] for l in lines(pc / 'constants/trainer_constants.asm') if l.startswith('trainerclass ')][1:]
+    flags = {'1': 'AI_BASIC', '2': 'AI_SETUP', '3': 'AI_TYPES'}
+    attrs, dvs = (pc / 'data/trainers/attributes.asm'), (pc / 'data/trainers/dvs.asm')
+    a_src, d_src = attrs.read_text(), dvs.read_text()
+    a_ent = list(re.finditer(r'\tdb [^\n]*; items\n\tdb [^\n]*; base reward\n\tdw [^\n]*\n\tdw [^\n]*\n', a_src))
+    d_ent = list(re.finditer(r'^\tdb +\d+, (?:PERFECT_DVS|\$\w\w, \$\w\w, \$\w\w), +(\w+)', d_src, re.M))
+    a_new, d_new = {}, {}
+    for yc, cash, ch, (uses, ai) in zip(ycls, money, choices, ais):
+        if yc not in CLASSES:
+            continue
+        i = pcls.index(CLASSES[yc])
+        code = body.get(ai, [])
+        item = next((snake(m[1]) for l in code if (m := re.fullmatch(r'jp (?:c, )?AIUse(\w+)', l))), '0')
+        items = f'{item}, {item if item != "0" and num(uses) > 1 else 0}'
+        use = ' + '.join([*(['CONTEXT_USE'] if item != '0' else []),
+                          *(['SWITCH_SOMETIMES'] if any('AISwitchIfEnoughMons' in l for l in code) else [])]) or '0'
+        ai_flags = ' + '.join(flags[c] for c in ch) or 'NO_AI'
+        a_new[i] = (f'\tdb {items} ; items\n\tdb {max(1, round(cash / 400))} ; base reward\n'
+                    f'\tdw {ai_flags}\n\tdw {use}\n')
+        d_new[i] = f'\tdb   0, $89, $88, $88, {d_ent[i][1]}'
+    for ents, new, path, src in ((a_ent, a_new, attrs, a_src), (d_ent, d_new, dvs, d_src)):
+        for i in sorted(new, reverse=True):
+            src = src[:ents[i].start()] + new[i] + src[ents[i].end():]
+        path.write_text(src)

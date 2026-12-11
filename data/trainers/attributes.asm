@@ -81,16 +81,16 @@ TrainerClassAttributes:
 	dw CONTEXT_USE + SWITCH_SOMETIMES
 
 ; Koga
-	db FULL_HEAL, FULL_RESTORE ; items
+	db X_ATTACK, X_ATTACK ; items
 	db 25 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	dw AI_BASIC + AI_TYPES
+	dw CONTEXT_USE
 
 ; Bruno
-	db MAX_POTION, 0 ; items
+	db X_DEFEND, X_DEFEND ; items
 	db 25 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	dw AI_BASIC
+	dw CONTEXT_USE
 
 ; Karen
 	db FULL_HEAL, MAX_POTION ; items
@@ -99,34 +99,34 @@ TrainerClassAttributes:
 	dw CONTEXT_USE + SWITCH_SOMETIMES
 
 ; Champion
-	db FULL_HEAL, FULL_RESTORE ; items
+	db HYPER_POTION, 0 ; items
 	db 25 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	dw AI_BASIC + AI_TYPES
+	dw CONTEXT_USE
 
 ; Brock
-	db MAX_POTION, 0 ; items
+	db FULL_HEAL, FULL_HEAL ; items
 	db 25 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	dw AI_BASIC
+	dw CONTEXT_USE
 
 ; Misty
-	db FULL_HEAL, 0 ; items
+	db X_DEFEND, 0 ; items
 	db 25 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	dw AI_BASIC + AI_TYPES
+	dw CONTEXT_USE
 
 ; Lt Surge
-	db MAX_POTION, 0 ; items
+	db X_SPEED, 0 ; items
 	db 25 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	dw AI_BASIC
+	dw CONTEXT_USE
 
 ; Erika
-	db MAX_POTION, 0 ; items
+	db SUPER_POTION, 0 ; items
 	db 25 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	dw AI_BASIC + AI_TYPES
+	dw CONTEXT_USE
 
 ; Janine
 	db FULL_HEAL, FULL_RESTORE ; items
@@ -135,16 +135,16 @@ TrainerClassAttributes:
 	dw CONTEXT_USE + SWITCH_SOMETIMES
 
 ; Sabrina
-	db MAX_POTION, 0 ; items
+	db X_DEFEND, 0 ; items
 	db 25 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	dw AI_BASIC
+	dw CONTEXT_USE
 
 ; Blaine
-	db MAX_POTION, FULL_HEAL ; items
+	db SUPER_POTION, SUPER_POTION ; items
 	db 25 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	dw AI_BASIC
+	dw CONTEXT_USE
 
 ; Blue
 	db FULL_RESTORE, FULL_RESTORE ; items
@@ -166,21 +166,21 @@ TrainerClassAttributes:
 
 ; Rival0
 	db 0, 0 ; items
-	db 15 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 9 ; base reward
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Rival1
-	db SUPER_POTION, 0 ; items
-	db 20 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db POTION, 0 ; items
+	db 16 ; base reward
+	dw AI_BASIC + AI_TYPES
+	dw CONTEXT_USE
 
 ; Rival2
-	db MAX_POTION, 0 ; items
+	db FULL_RESTORE, 0 ; items
 	db 25 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	dw AI_BASIC + AI_TYPES
+	dw CONTEXT_USE
 
 ; Lyra1
 	db 0, 0 ; items
@@ -197,26 +197,26 @@ TrainerClassAttributes:
 ; Youngster
 	db 0, 0 ; items
 	db 4 ; base reward
-	dw AI_BASIC + AI_STATUS
-	dw CONTEXT_USE + SWITCH_RARELY
+	dw NO_AI
+	dw SWITCH_SOMETIMES
 
 ; Bug Catcher
 	db 0, 0 ; items
-	db 4 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_STATUS
-	dw CONTEXT_USE + SWITCH_RARELY
+	db 2 ; base reward
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Camper
 	db 0, 0 ; items
 	db 5 ; base reward
-	dw AI_BASIC + AI_CAUTIOUS + AI_STATUS
-	dw CONTEXT_USE + SWITCH_RARELY
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Picnicker
 	db 0, 0 ; items
 	db 5 ; base reward
-	dw AI_BASIC + AI_CAUTIOUS + AI_STATUS
-	dw CONTEXT_USE + SWITCH_RARELY
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Twins
 	db 0, 0 ; items
@@ -226,27 +226,27 @@ TrainerClassAttributes:
 
 ; Fisher
 	db 0, 0 ; items
-	db 6 ; base reward
-	dw AI_BASIC + AI_TYPES + AI_OPPORTUNIST + AI_CAUTIOUS + AI_STATUS
-	dw CONTEXT_USE + SWITCH_RARELY
+	db 9 ; base reward
+	dw AI_BASIC + AI_TYPES
+	dw SWITCH_SOMETIMES
 
 ; Bird Keeper
 	db 0, 0 ; items
 	db 6 ; base reward
-	dw AI_BASIC + AI_TYPES + AI_OFFENSIVE + AI_OPPORTUNIST + AI_STATUS
-	dw CONTEXT_USE + SWITCH_RARELY
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Hiker
 	db 0, 0 ; items
-	db 8 ; base reward
-	dw AI_BASIC + AI_OFFENSIVE + AI_STATUS
-	dw CONTEXT_USE + SWITCH_RARELY
+	db 9 ; base reward
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Gruntm
 	db 0, 0 ; items
-	db 10 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_OPPORTUNIST + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_RARELY
+	db 8 ; base reward
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Gruntf
 	db 0, 0 ; items
@@ -256,9 +256,9 @@ TrainerClassAttributes:
 
 ; Pokefanm
 	db 0, 0 ; items
-	db 15 ; base reward
-	dw AI_BASIC + AI_TYPES + AI_SMART + AI_STATUS
-	dw CONTEXT_USE + SWITCH_RARELY
+	db 18 ; base reward
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Pokefanf
 	db 0, 0 ; items
@@ -285,10 +285,10 @@ TrainerClassAttributes:
 	dw CONTEXT_USE + SWITCH_SOMETIMES
 
 ; Pokemaniac
-	db X_SPEED, 0 ; items
-	db 13 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_OFFENSIVE + AI_AGGRESSIVE + AI_STATUS
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 0, 0 ; items
+	db 12 ; base reward
+	dw AI_BASIC + AI_SETUP + AI_TYPES
+	dw SWITCH_SOMETIMES
 
 ; Cosplayer
 	db FRESH_WATER, 0 ; items
@@ -297,22 +297,22 @@ TrainerClassAttributes:
 	dw CONTEXT_USE + SWITCH_SOMETIMES
 
 ; Super Nerd
-	db X_ATTACK, 0 ; items
-	db 13 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 0, 0 ; items
+	db 6 ; base reward
+	dw AI_BASIC + AI_SETUP
+	dw SWITCH_SOMETIMES
 
 ; Lass
 	db 0, 0 ; items
-	db 15 ; base reward
-	dw AI_BASIC + AI_TYPES + AI_OPPORTUNIST + AI_CAUTIOUS + AI_STATUS
-	dw CONTEXT_USE + SWITCH_RARELY
+	db 4 ; base reward
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Beauty
 	db 0, 0 ; items
-	db 20 ; base reward
-	dw AI_BASIC + AI_TYPES + AI_OPPORTUNIST + AI_CAUTIOUS + AI_STATUS
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 18 ; base reward
+	dw AI_BASIC + AI_TYPES
+	dw SWITCH_SOMETIMES
 
 ; Bug Maniac
 	db 0, 0 ; items
@@ -334,9 +334,9 @@ TrainerClassAttributes:
 
 ; Juggler
 	db 0, 0 ; items
-	db 15 ; base reward
-	dw AI_BASIC + AI_TYPES + AI_SMART + AI_STATUS
-	dw CONTEXT_USE + SWITCH_OFTEN
+	db 9 ; base reward
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Schoolboy
 	db SODA_POP, 0 ; items
@@ -352,9 +352,9 @@ TrainerClassAttributes:
 
 ; Psychic T
 	db 0, 0 ; items
-	db 10 ; base reward
-	dw AI_BASIC + AI_TYPES + AI_OPPORTUNIST + AI_CAUTIOUS + AI_STATUS
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 2 ; base reward
+	dw AI_BASIC + AI_SETUP
+	dw SWITCH_SOMETIMES
 
 ; Hex Maniac
 	db 0, 0 ; items
@@ -370,9 +370,9 @@ TrainerClassAttributes:
 
 ; Medium
 	db 0, 0 ; items
-	db 10 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 8 ; base reward
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Kimono Girl
 	db 0, 0 ; items
@@ -400,9 +400,9 @@ TrainerClassAttributes:
 
 ; Gentleman
 	db 0, 0 ; items
-	db 16 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_AGGRESSIVE + AI_STATUS
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 18 ; base reward
+	dw AI_BASIC + AI_SETUP
+	dw SWITCH_SOMETIMES
 
 ; Rich Boy
 	db FULL_RESTORE, 0 ; items
@@ -436,15 +436,15 @@ TrainerClassAttributes:
 
 ; Sailor
 	db 0, 0 ; items
-	db 16 ; base reward
-	dw AI_BASIC + AI_OFFENSIVE + AI_OPPORTUNIST + AI_STATUS
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 8 ; base reward
+	dw AI_BASIC + AI_TYPES
+	dw SWITCH_SOMETIMES
 
 ; Swimmerm
 	db 0, 0 ; items
-	db 5 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_OFFENSIVE + AI_STATUS
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 1 ; base reward
+	dw AI_BASIC + AI_TYPES
+	dw SWITCH_SOMETIMES
 
 ; Swimmerf
 	db 0, 0 ; items
@@ -454,9 +454,9 @@ TrainerClassAttributes:
 
 ; Burglar
 	db 0, 0 ; items
-	db 20 ; base reward
-	dw AI_BASIC + AI_OFFENSIVE + AI_CAUTIOUS + AI_STATUS
-	dw CONTEXT_USE + SWITCH_RARELY
+	db 22 ; base reward
+	dw AI_BASIC + AI_TYPES
+	dw SWITCH_SOMETIMES
 
 ; PI
 	db 0, 0 ; items
@@ -465,10 +465,10 @@ TrainerClassAttributes:
 	dw CONTEXT_USE + SWITCH_SOMETIMES
 
 ; Scientist
-	db X_SP_DEF, 0 ; items
-	db 25 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 0, 0 ; items
+	db 12 ; base reward
+	dw AI_BASIC + AI_SETUP
+	dw SWITCH_SOMETIMES
 
 ; Rocket Scientist
 	db X_SP_ATK, 0 ; items
@@ -489,10 +489,10 @@ TrainerClassAttributes:
 	dw CONTEXT_USE + SWITCH_SOMETIMES
 
 ; Blackbelt T
-	db FRESH_WATER, 0 ; items
+	db X_ATTACK, X_ATTACK ; items
 	db 6 ; base reward
-	dw AI_BASIC + AI_OFFENSIVE + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	dw AI_BASIC
+	dw CONTEXT_USE
 
 ; Battle Girl
 	db FRESH_WATER, 0 ; items
@@ -507,10 +507,10 @@ TrainerClassAttributes:
 	dw CONTEXT_USE + SWITCH_SOMETIMES
 
 ; Engineer
-	db DIRE_HIT, 0 ; items
-	db 18 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 0, 0 ; items
+	db 12 ; base reward
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Teacher_F
 	db 0, 0 ; items
@@ -526,9 +526,9 @@ TrainerClassAttributes:
 
 ; Guitaristm
 	db 0, 0 ; items
-	db 18 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_AGGRESSIVE + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 6 ; base reward
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Guitaristf
 	db 0, 0 ; items
@@ -538,21 +538,21 @@ TrainerClassAttributes:
 
 ; Biker
 	db 0, 0 ; items
-	db 18 ; base reward
-	dw AI_BASIC + AI_TYPES + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 5 ; base reward
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Roughneck
 	db 0, 0 ; items
-	db 18 ; base reward
-	dw AI_BASIC + AI_TYPES + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 6 ; base reward
+	dw NO_AI
+	dw SWITCH_SOMETIMES
 
 ; Tamer
 	db 0, 0 ; items
-	db 16 ; base reward
-	dw AI_BASIC + AI_OFFENSIVE + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_STATUS
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db 10 ; base reward
+	dw AI_BASIC
+	dw SWITCH_SOMETIMES
 
 ; Artist
 	db 0, 0 ; items
@@ -603,15 +603,15 @@ TrainerClassAttributes:
 	dw CONTEXT_USE + SWITCH_RARELY
 
 ; Cooltrainerm
-	db FULL_HEAL, MAX_POTION ; items
-	db 15 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	db X_ATTACK, X_ATTACK ; items
+	db 9 ; base reward
+	dw AI_BASIC + AI_TYPES
+	dw CONTEXT_USE
 
 ; Cooltrainerf
-	db FULL_HEAL, MAX_POTION ; items
-	db 15 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
+	db HYPER_POTION, 0 ; items
+	db 9 ; base reward
+	dw AI_BASIC + AI_TYPES
 	dw CONTEXT_USE + SWITCH_SOMETIMES
 
 ; Ace Duo
@@ -657,10 +657,10 @@ TrainerClassAttributes:
 	dw CONTEXT_USE + SWITCH_SOMETIMES
 
 ; Giovanni
-	db MAX_POTION, 0 ; items
+	db GUARD_SPEC, 0 ; items
 	db 25 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	dw AI_BASIC + AI_TYPES
+	dw CONTEXT_USE
 
 ; Prof Oak
 	db FULL_RESTORE, 0 ; items
@@ -711,15 +711,15 @@ TrainerClassAttributes:
 	dw CONTEXT_USE + SWITCH_SOMETIMES
 
 ; Lorelei
-	db MAX_POTION, 0 ; items
+	db SUPER_POTION, SUPER_POTION ; items
 	db 25 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
-	dw CONTEXT_USE + SWITCH_SOMETIMES
+	dw AI_BASIC + AI_SETUP + AI_TYPES
+	dw CONTEXT_USE
 
 ; Agatha
-	db MAX_POTION, 0 ; items
+	db SUPER_POTION, SUPER_POTION ; items
 	db 25 ; base reward
-	dw AI_BASIC + AI_SETUP + AI_TYPES + AI_SMART + AI_OPPORTUNIST + AI_AGGRESSIVE + AI_CAUTIOUS + AI_STATUS + AI_RISKY
+	dw AI_BASIC
 	dw CONTEXT_USE + SWITCH_SOMETIMES
 
 ; Steven
