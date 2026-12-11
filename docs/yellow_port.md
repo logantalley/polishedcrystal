@@ -73,8 +73,8 @@ CI, so runtime checks are manual.
    cuts a block that follows an unconditional code exit, since data may be
    indexed by offset. Kept, inert: the flag-gated Bug Contest engine (a stray
    timer aborts the contest), Battle Tower battle/RAM code reached from the
-   battle engine, phone (Mom, Bill, Elm, Lyra, Buena), radio, Pokégear
-   Johto/Orange maps and dex region tabs (M7: Yellow's Town Map), overcast
+   battle engine, the whole Pokégear (phone, radio, maps; unreachable since
+   M7b gives a Town Map item instead), dex region tabs, overcast
    stubs, roamer RAM, Johto landmarks, flags/events/scene vars (M4), fossil
    revival scripts (M4: Cinnabar Lab), forest roof-palette rule (M7).
    NNL fixes: Gen 1 HM badges and obedience caps, whiteout to Yellow Centers
@@ -126,7 +126,8 @@ CI, so runtime checks are manual.
    fisher's TM42, the 2nd Route 22 battle, the rival's evolved Eevee (lost
    lab → Vaporeon, else beat Route 22 #1 → Jolteon, else Flareon).
    M4b part 3: Mom heals; Daisy gives the Town Map (M7b: PC's unused Old
-   Sea Map key item, opening PC's town map screen; no Pokégear), then walks; Red's TV.
+   Sea Map key item, opening PC's town map screen, always all of Kanto; the
+   Pokégear is unreachable), then walks; Red's TV.
    The importer also reads text behind trivial `farcall` print routines and
    maps Mart/Pokémon Center signs to PC's `martsign`/`pokecentersign`.
    M4d trainers: `import_trainers.py` (run by `import_maps.py`) maps each
@@ -411,7 +412,8 @@ CI, so runtime checks are manual.
    `SPRITE_PIKACHU` reuses PC's unused Walker slot, with shades 1 and 2
    swapped so PAL_NPC_YELLOW makes the body yellow and the stripes tan; the
    Summer Beach House Pikachu stays a menu icon for its cry). Scripted
-   `follow` (escorts) puts it away; `stopfollow` brings it back on the player's tile. Healing (nurse, Mom, Silph's nurse),
+   `follow` (escorts) puts it away; `stopfollow` brings it back on the
+   player's tile. Healing (nurse, Mom, Silph's nurse),
    the PC and the Day Care refresh it; other party changes (items, trades,
    evolution, Oak's lab heal) take effect on the next map. Followers copy
    only moves (steps, slides, spins, jumps; no turns, sleeps, emotes or
