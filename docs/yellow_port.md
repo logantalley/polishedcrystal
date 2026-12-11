@@ -408,9 +408,10 @@ CI, so runtime checks are manual.
    put it away, leaving the water or the bike brings it back. The player walks
    through it (they swap places, as in Yellow); NPCs don't. Talking runs its
    script from its own bank. It walks as Yellow's Pikachu sprite (M7a:
-   `SPRITE_PIKACHU` reuses PC's unused Walker slot, yellow by object palette;
-   the Summer Beach House Pikachu stays a menu icon for its cry). Scripted `follow` (escorts) puts it away; `stopfollow`
-   brings it back on the player's tile. Healing (nurse, Mom, Silph's nurse),
+   `SPRITE_PIKACHU` reuses PC's unused Walker slot, with shades 1 and 2
+   swapped so PAL_NPC_YELLOW makes the body yellow and the stripes tan; the
+   Summer Beach House Pikachu stays a menu icon for its cry). Scripted
+   `follow` (escorts) puts it away; `stopfollow` brings it back on the player's tile. Healing (nurse, Mom, Silph's nurse),
    the PC and the Day Care refresh it; other party changes (items, trades,
    evolution, Oak's lab heal) take effect on the next map. Followers copy
    only moves (steps, slides, spins, jumps; no turns, sleeps, emotes or
