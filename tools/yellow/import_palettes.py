@@ -41,6 +41,9 @@ def write(y, pc, ts_pals=None):
     if list(sets) != tilesets:
         fail(f'palette sets {list(sets)} != tilesets {tilesets}')
     want = {'INDOOR': 'PALETTE_DAY', 'CAVE': 'PALETTE_NITE', 'OUTDOOR': 'PALETTE_AUTO'}
+    for ts, ids in sets.items():
+        if ids[0].split('_')[0] not in want:
+            fail(f'{ts}: unknown palette kind {ids[0]}')
     for ts, used in (ts_pals or {}).items():
         if used != {need := want[sets[ts][0].split('_')[0]]}:
             fail(f'{ts}: maps use {used}, its colours assume {need}')

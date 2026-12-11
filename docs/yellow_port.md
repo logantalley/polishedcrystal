@@ -506,6 +506,6 @@ CI, so runtime checks are manual.
    latter per time of day from PC's colours (Yellow's at day). The tool runs
    from `import_maps.py` and fails if a set's maps don't use the time of day
    its colours assume. Not ported: `PC_POKEBALL_PAL` and `ALT_TEXTBOX_PAL`
-   (slot 7; no map shows the Mart tiles that use it, and the frame only uses
+   (slot 7; no map shows the tiles that use it, and the frame only uses
    colours 0 and 3) and outdoor water colour 0 at day (PC's pale green, not
    Yellow's pale blue).
