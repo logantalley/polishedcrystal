@@ -101,15 +101,14 @@ CI, so runtime checks are manual.
    New games set only Yellow's initially-OFF toggles. `EVENT_BEAT_ELITE_FOUR`
    is set entering the Hall of Fame (Yellow's own League flags are reset
    there); the Wonder Trade GS Ball Pichu is given once. For hand ports:
-   Yellow bit math breaks
-   (`EVENT_PASSED_EARTHBADGE_CHECK + 1`, trainer-header bit asserts,
+   Yellow bit math breaks (`EVENT_PASSED_EARTHBADGE_CHECK + 1`, trainer-header bit asserts,
    `INDIGO_PLATEAU_EVENTS_START/END` and other `SetEventRange`s must be
    rewritten by name); legendaries respawn via PC's flags, not
    `EVENT_HIDE_<mon>`; `EVENT_BEAT_LEAF` (New Game+) is never set.
    M4b (opening, part 1): hand-written `maps/PalletTown.asm` and
    `maps/OaksLab.asm`. Oak stops the player at the north exit and catches
-   Pikachu in PC's catch tutorial (M7e: `Prof.Oak`, Yellow's Oak backpic scaled to
-   6x6, Prof. Oak palette, picked by `check_oak_catch_demo` on Pallet Town;
+   Pikachu in PC's catch tutorial (M7e: `Prof.Oak`, Yellow's Oak backpic
+   scaled to 6x6, Prof. Oak palette, picked by `check_oak_catch_demo` on Pallet Town;
    the tutorial skips the party check, so an empty party works; the catch
    can't fail as `EVENT_INITIAL_CATCH_TRAINING` is still clear; it may be
    shiny, and PC's music and normal cry stand in for Yellow's); the player
@@ -127,8 +126,8 @@ CI, so runtime checks are manual.
    battle (`RIVAL0, 2`), then Oak gives 5 Poké Balls. Viridian City: the
    grumpy old man, the catch demo on PC's catch tutorial (`Old Man`; M7d:
    Yellow's old man backpic scaled to 6x6, Elder palette, male bag; the first
-   demo's ball always fails, via catch rate 0 in `GetPokeBallWobble`), the re-demo, the gym lock (7 badges). M6: the
-   fisher's TM42, the 2nd Route 22 battle, the rival's evolved Eevee (lost
+   demo's ball always fails, via catch rate 0 in `GetPokeBallWobble`), the
+   re-demo, the gym lock (7 badges). M6: the fisher's TM42, the 2nd Route 22 battle, the rival's evolved Eevee (lost
    lab → Vaporeon, else beat Route 22 #1 → Jolteon, else Flareon).
    M4b part 3: Mom heals; Daisy gives the Town Map (M7b: PC's unused Old
    Sea Map key item, opening PC's town map screen, always all of Kanto; the

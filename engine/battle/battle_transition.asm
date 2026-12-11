@@ -154,7 +154,7 @@ StartTrainerBattle_DetermineWhichAnimation:
 .wild
 	ld a, [wPartyCount]
 	and a
-	jr z, .okay ; no party (Oak's catch): treat as weaker
+	jr z, .okay ; no party (Oak's catch): an even flash
 
 ; Get the first Pokemon in your party that isn't fainted.
 	ld hl, wPartyMon1HP
