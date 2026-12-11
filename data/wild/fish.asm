@@ -54,11 +54,11 @@ ENDM
 	fishentry 100 percent, MAGIKARP, 5
 	fishentry 100 percent, MAGIKARP, 5
 	fishentry 100 percent, MAGIKARP, 5
-.Good: ; 4 entries for the Pokédex
-	fishentry 25 percent - 1, GOLDEEN, 10
-	fishentry 50 percent - 1, POLIWAG, 10
-	fishentry 75 percent - 1, GOLDEEN, 10
-	fishentry 100 percent, POLIWAG, 10
+.Good: ; exactly half each; 4 entries for the Pokédex
+	fishentry 63, GOLDEEN, 10
+	fishentry 127, GOLDEEN, 10
+	fishentry 191, POLIWAG, 10
+	fishentry 255, POLIWAG, 10
 .PALLET_TOWN:
 	fishentry 40 percent - 1, STARYU, 10
 	fishentry 70 percent - 1, TENTACOOL, 10

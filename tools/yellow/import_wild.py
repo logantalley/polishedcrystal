@@ -87,8 +87,8 @@ def write_fish(Y, pc, header):
             '\tdb \\1', '\tdp \\2', '\tdb \\3', 'ENDM', '',
             '.Old: ; one Magikarp, thrice: the Pokédex reads 3 Old Rod entries',
             *(entry(100, 'MAGIKARP', 5) for _ in range(3)),
-            '.Good: ; 4 entries for the Pokédex',
-            *(entry(25 * (i + 1), *good[i % 2]) for i in range(4))]
+            '.Good: ; exactly half each; 4 entries for the Pokédex',
+            *(f'\tfishentry {64 * i + 63}, {sp}, {lv}' for i, (sp, lv) in enumerate([good[0]] * 2 + [good[1]] * 2))]
     for mp, mons in maps:
         body += [f'.{mp}:', *(entry(pct, sp, lv) for pct, (sp, lv) in zip((40, 70, 90, 100), mons))]
     (pc / 'data/wild/fish.asm').write_text('\n'.join(body + ['']))

@@ -454,9 +454,12 @@ CI, so runtime checks are manual.
    and water share one 10-slot layout. Fishing: the Old Rod always hooks a
    Lv5 Magikarp; the Good Rod (half the time) Goldeen/Poliwag Lv10 anywhere;
    the Super Rod bites half the time on Yellow's 31 maps (40/30/20/10% slots)
-   and finds nothing elsewhere. PC's fished items and swarms are gone. Sweet
-   Honey works indoors (Yellow's indoor encounters). Rock Smash, headbutt and
-   the radio still read PC's emptied tables.
+   and elsewhere says "Looks like there's nothing here." PC's fished items and
+   swarms are gone. Indoor maps (Pokémon Tower, Power Plant, Mansion) give
+   encounters on any tile, as in Yellow, and Sweet Honey works there. Deferred:
+   the Pokédex shows Old/Good Rod catches only on Super Rod maps, keeps PC's
+   (now identical) morning/day/night grass pages, and fishing while surfing is
+   still allowed. Rock Smash and headbutt still read PC's emptied tables.
    M6b (`tools/yellow/import_marts.py`): Yellow's 14 marts replace PC's
    (Indigo Plateau's clerk is hand-wired in its lobby). Items cost PC's prices;
    Celadon 2F's TM counter sells the substitute TMs at Yellow's prices.

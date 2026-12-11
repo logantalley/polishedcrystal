@@ -1597,7 +1597,6 @@ FishFunction:
 	dw .FishGotSomething
 	dw .FailFish
 	dw .FishNoFish
-	dw .FishGotItem
 
 .TryFish:
 	ld a, [wPlayerState]
@@ -1624,13 +1623,6 @@ FishFunction:
 	call TryFishEncounter
 	and a
 	jr z, .nonibble
-	dec a
-	jr z, .gotabite
-	; got item
-	ld a, $5
-	ret
-
-.gotabite
 	ld a, $2
 	ret
 
@@ -1661,18 +1653,16 @@ FishFunction:
 .FishNoFish:
 	xor a
 	ld [wFishingResult], a
-	ld hl, Script_NotEvenANibble
+	ld hl, Script_NothingHere
 	call QueueScript
 	ld a, $81
 	ret
 
-.FishGotItem:
-	ld a, $1
-	ld [wFishingResult], a
-	ld hl, Script_GotAnItem
-	call QueueScript
-	ld a, $81
-	ret
+Script_NothingHere: ; Yellow's Super Rod off its fishing maps
+	scall Script_FishCastRod
+	farwritetext _RodNothingHereText
+	waitbutton
+	sjumpfwd Script_NotEvenANibble.StopFishing
 
 Script_NotEvenANibble:
 	scall Script_FishCastRod
@@ -1680,36 +1670,12 @@ Script_NotEvenANibble:
 	yesorno
 	iffalsefwd .StopFishing
 	callasm RetryFishing
-	ifequalfwd 1, .GotABite
-	ifequalfwd 2, .GotAnItem
-	; no nibble: loop back
+	iftruefwd Script_GotABite
 	sjump Script_NotEvenANibble
-.GotABite:
-	sjumpfwd Script_GotABite
-.GotAnItem:
-	sjumpfwd Script_GotAnItem
 .StopFishing:
 	closetext
 	callasm PutTheRodAway
 	end
-
-Script_GotAnItem:
-	scall Script_FishCastRod
-	callasm Fishing_CheckFacingUp
-	iffalsefwd .NotFacingUp
-	applymovement PLAYER, Movement_HookedItemFacingUp
-	sjumpfwd .GetTheHookedItem
-.NotFacingUp:
-	applymovement PLAYER, Movement_HookedItemNotFacingUp
-.GetTheHookedItem:
-	pause 40
-	applymovement PLAYER, Movement_RestoreRod
-	callasm PutTheRodAway
-	callasm CurItemToScriptVar
-	opentext
-	; This random item is forfeited if the Bag is full.
-	verbosegiveitem_unsafe ITEM_FROM_MEM
-	endtext
 
 Script_GotABite:
 	scall Script_FishCastRod
@@ -1734,7 +1700,6 @@ Movement_BiteNotFacingUp:
 	fish_got_bite
 	fish_got_bite
 	fish_got_bite
-Movement_HookedItemNotFacingUp:
 	fish_got_bite
 	show_emote
 	step_end
@@ -1743,7 +1708,6 @@ Movement_BiteFacingUp:
 	fish_got_bite
 	fish_got_bite
 	fish_got_bite
-Movement_HookedItemFacingUp:
 	fish_got_bite
 	step_sleep_1
 	show_emote
@@ -1789,14 +1753,9 @@ PutTheRodAway:
 	call UpdateSprites
 	jmp UpdatePlayerSprite
 
-CurItemToScriptVar:
-	ld a, [wCurItem]
-	ldh [hScriptVar], a
-	ret
-
 RetryFishing:
 ; Retry fishing with the same rod. Sets hScriptVar to:
-; 0 = no nibble, 1 = got a bite, 2 = got an item
+; 0 = no nibble, 1 = got a bite
 	farcall GetFishingGroup
 	jr nc, .no_nibble
 	ld d, a
@@ -1811,8 +1770,8 @@ RetryFishing:
 TryFishEncounter:
 ; Try to get a fishing encounter.
 ; Input: d = fishing group
-; Output: a = 0 (no nibble), 1 (got a bite), 2 (got an item)
-; Side effects: sets up battle data for bites, wCurItem for items
+; Output: a = 0 (no nibble), 1 (got a bite)
+; Side effects: sets up battle data for bites
 	ld a, [wFishingRodUsed]
 	ld e, a
 	; Suction Cups and Sticky Hold boost bite rate. This is done
@@ -1837,14 +1796,7 @@ TryFishEncounter:
 	ld a, d
 	and a
 	jr nz, .got_bite
-	ld a, b
-	or c
-	jr z, .no_nibble
-	; got an item
-	ld a, c
-	ld [wCurItem], a
-	ld a, 2
-	ret
+	jr .no_nibble
 .got_bite_pop
 	pop bc ; discard saved bc
 .got_bite

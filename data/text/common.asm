@@ -2101,6 +2101,12 @@ _RodNothingText::
 	para "Keep fishing?"
 	done
 
+SECTION "_RodNothingHereText", ROMX
+_RodNothingHereText::
+	text "Looks like there's"
+	line "nothing here."
+	done
+
 SECTION "_CantGetOffBikeText", ROMX
 _CantGetOffBikeText::
 	text "You can't get off"
