@@ -407,9 +407,9 @@ CI, so runtime checks are manual.
    it after battles, link returns and Continue (fainted: gone). Bike and Surf
    put it away, leaving the water or the bike brings it back. The player walks
    through it (they swap places, as in Yellow); NPCs don't. Talking runs its
-   script from its own bank. Stand-ins until later steps: PC's Pikachu menu
-   icon sprite (M7: Yellow's walking sprite), a cry and "Pika!" (M5b:
-   happiness emotions). Scripted `follow` (escorts) puts it away; `stopfollow`
+   script from its own bank. It walks as Yellow's Pikachu sprite (M7a:
+   `SPRITE_PIKACHU` reuses PC's unused Walker slot, yellow by object palette;
+   the Summer Beach House Pikachu stays a menu icon for its cry). Scripted `follow` (escorts) puts it away; `stopfollow`
    brings it back on the player's tile. Healing (nurse, Mom, Silph's nurse),
    the PC and the Day Care refresh it; other party changes (items, trades,
    evolution, Oak's lab heal) take effect on the next map. Followers copy

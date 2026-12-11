@@ -110,7 +110,7 @@ ClearPikachuSlot:
 
 PikachuTemplate:
 	def_object_events (no db)
-	object_event 0, 0, SPRITE_MON_ICON, SPRITEMOVEDATA_FOLLOWING, 0, PIKACHU, -1, PAL_MON_YELLOW, OBJECTTYPE_SCRIPT, NO_FORM, FollowingPikachuScript, -1
+	object_event 0, 0, SPRITE_PIKACHU, SPRITEMOVEDATA_FOLLOWING, 0, 0, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, FollowingPikachuScript, -1
 
 ; carry if the player walks with their own starter Pikachu, not fainted.
 ShouldPikachuFollow:
