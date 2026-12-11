@@ -144,6 +144,7 @@ INCLUDE "data/maps/yellow_warps/Route24.asm"
 	writetext .JoinTeamRocketText
 	waitbutton
 	closetext
+	playmusic MUSIC_ROCKET_ENCOUNTER ; Yellow's sighting theme
 	winlosstext .DefeatedText, 0
 	loadtrainer GRUNTM, 6
 	startbattle

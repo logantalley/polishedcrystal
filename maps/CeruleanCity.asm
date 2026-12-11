@@ -124,6 +124,7 @@ INCLUDE "data/maps/yellow_warps/CeruleanCity.asm"
 	iftruefwd .RocketReturnsTM
 .RocketBattle:
 	showtext .RocketText
+	playmusic MUSIC_ROCKET_ENCOUNTER ; Yellow's sighting theme
 	winlosstext .RocketIGiveUpText, 0
 	loadtrainer GRUNTM, 5
 	startbattle

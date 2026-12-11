@@ -5,7 +5,7 @@ group's parties with Yellow's, numbered as in Yellow. headers() gives each
 map trainer's (class, id, event, sight, battle, end, after) text labels.
 """
 
-import re
+import re, sys
 
 from import_tilesets import fail, lines, num
 from import_text import labels
@@ -235,7 +235,9 @@ def encounter_music(Y, pc, pcls):
     path = pc / 'data/trainers/encounter_music.asm'
     src = path.read_text().split('\n')
     rows = [i for i, l in enumerate(src) if l.startswith('\tdb MUSIC_')]
-    for yc in sorted(GENERIC):  # the table stops at ARIANA: past it, no sighting music
+    if unknown := set(kinds) - set(CLASSES) - {'UNUSED_JUGGLER', 'CHIEF'}:
+        sys.exit(f'import_trainers: unknown encounter classes {unknown}')
+    for yc in sorted(GENERIC):  # all before ARIANA, the table's end (it has no bound check)
         row = rows[pcls.index(CLASSES[yc]) + 1]
         music = f'MUSIC_{kinds.get(yc, "YOUNGSTER")}_ENCOUNTER'
         src[row] = re.sub(r'MUSIC_\w+', music, src[row], count=1)
