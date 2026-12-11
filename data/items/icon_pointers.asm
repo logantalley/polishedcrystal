@@ -272,7 +272,7 @@ KeyItemIconPointers:
 	dba TypeChartIcon
 	dba GBCSoundsIcon
 	dba BlueCardIcon
-	dba SquirtBottleIcon
+	dba PokeFluteIcon
 	dba SilphScope2Icon
 	dba OaksParcelIcon
 	dba SecretPotionIcon
@@ -280,7 +280,7 @@ KeyItemIconPointers:
 	dba RedScaleIcon
 	dba CardKeyIcon
 	dba BasementKeyIcon
-	dba LostItemIcon
+	dba GoldTeethIcon
 	dba MachinePartIcon
 	dba RainbowWingIcon
 	dba SilverWingIcon

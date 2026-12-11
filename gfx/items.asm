@@ -722,8 +722,8 @@ ItemfinderIcon:: INCBIN "gfx/items/itemfinder.2bpp.lzp"
 SECTION "OaksParcelIcon", ROMX
 OaksParcelIcon:: INCBIN "gfx/items/mail.2bpp.lzp"
 
-SECTION "SquirtBottleIcon", ROMX
-SquirtBottleIcon:: INCBIN "gfx/items/squirtbottle.2bpp.lzp"
+SECTION "PokeFluteIcon", ROMX
+PokeFluteIcon:: INCBIN "gfx/items/poke_flute.2bpp.lzp"
 
 SECTION "SecretPotionIcon", ROMX
 SecretPotionIcon:: INCBIN "gfx/items/secretpotion.2bpp.lzp"
@@ -749,8 +749,8 @@ PassIcon:: INCBIN "gfx/items/pass.2bpp.lzp"
 SECTION "MachinePartIcon", ROMX
 MachinePartIcon:: INCBIN "gfx/items/machine_part.2bpp.lzp"
 
-SECTION "LostItemIcon", ROMX
-LostItemIcon:: INCBIN "gfx/items/lost_item.2bpp.lzp"
+SECTION "GoldTeethIcon", ROMX
+GoldTeethIcon:: INCBIN "gfx/items/gold_teeth.2bpp.lzp"
 
 SECTION "RainbowWingIcon", ROMX
 RainbowWingIcon:: INCBIN "gfx/items/rainbow_wing.2bpp.lzp"

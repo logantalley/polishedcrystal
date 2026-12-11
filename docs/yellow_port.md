@@ -182,7 +182,8 @@ CI, so runtime checks are manual.
    PC's item/TM/key-item ball objects with Yellow's hide flags. PC lacks 30 of
    Yellow's TM moves; each becomes a distinct PC TM no Yellow source gives
    (`TMS`; TM texts naming Yellow numbers stay). Silph Scope, Secret Key and
-   Gold Teeth replace PC's SilphScope2, Basement Key and Lost Item (icons: M7).
+   Gold Teeth replace PC's SilphScope2, Basement Key and Lost Item
+   (M7f: Silph Scope and Secret Key keep their icons; Gold Teeth drawn new).
    PC's unused marts still list substitute TMs: M6 replaces them.
    M4i static Pokémon: objects with a species and level (Power Plant Voltorbs
    and Electrodes, Zapdos, Articuno, Moltres, Mewtwo) get a `static_mon` script:
@@ -196,7 +197,8 @@ CI, so runtime checks are manual.
    leaves the ball; viewing one marks it seen. Unlike Yellow, the picture is not
    a Pokédex entry (M7). FightingDojo is hand-edited: the Karate Master stops
    you at (4,3) until beaten (scene var), then offers the gifts.
-   M4k Snorlax: PC's unused SquirtBottle is the Poké Flute (icon: M7). Bag use
+   M4k Snorlax: PC's unused SquirtBottle is the Poké Flute (M7f: a drawn flute
+   icon). Bag use
    plays Yellow's "catchy tune"; Snorlax (`snorlax` macro) needs it in the bag
    and is woken by talking to it, not by using the flute beside it. Losing keeps
    it in place (Yellow's is gone for good). In battle the flute is unusable (M6:
