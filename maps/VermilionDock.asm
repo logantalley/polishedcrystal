@@ -15,34 +15,23 @@ INCLUDE "data/maps/yellow_warps/VermilionDock.asm"
 
 	def_object_events
 
-; The S.S. Anne leaves once you walk off it with HM01: it sails left a
-; block at a time (Yellow scrolls it smoothly and puffs smoke).
+; The S.S. Anne leaves once you walk off it with HM01: it sails right a
+; block at a time (Yellow scrolls it smoothly and puffs smoke). Pikachu,
+; left on the gangway, is put away until the next map.
 .ShipLeavesScript:
 	checkevent EVENT_GOT_HM01
-	iffalsefwd .stay
+	iffalse .stay
 	readvar VAR_FACING
 	ifnotequal UP, .stay ; walking off the gangway
-	playmusic MUSIC_SURF_KANTO
+	callasm DespawnFollowingPikachu
+	playmusic MUSIC_SURF_KANTO ; till you leave, as in Yellow
 	pause 60
 	playsound SFX_BOAT
-	ship_at 4
-	ship_at 3
-	ship_at 2
-	ship_at 1
-	scall .ShipGone
-	changeblock 2, 2, $01
-	changeblock 4, 2, $01
-	changeblock 6, 2, $01
-	changeblock 8, 2, $01
-	changeblock 2, 4, $0d
-	changeblock 4, 4, $0d
-	changeblock 6, 4, $0d
-	changeblock 8, 4, $0d
-	refreshmap
+	FOR ship_col, 6, 14
+		ship_at ship_col
+	ENDR
 	playsound SFX_BOAT
 	waitsfx
-	pause 60
-	playmapmusic
 	setevent EVENT_SS_ANNE_LEFT
 	setscene SCENE_VERMILIONDOCK_NOOP
 .stay

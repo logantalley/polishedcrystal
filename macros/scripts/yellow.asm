@@ -970,19 +970,25 @@ MACRO pikastay
 	callasm PikachuStay
 ENDM
 
-; Vermilion Dock: the S.S. Anne's 4x2 blocks at block column \1, open water
-; and dock edge behind it, then a pause.
+; Vermilion Dock: the S.S. Anne's 4x2 blocks from block column \1 (columns
+; past 12 skipped), dock edge and open water behind it. Pauses only while
+; the change is in view (block columns 5-9).
 MACRO ship_at
-	changeblock (\1) * 2 + 0, 2, $04
-	changeblock (\1) * 2 + 2, 2, $05
-	changeblock (\1) * 2 + 4, 2, $18
-	changeblock (\1) * 2 + 6, 2, $07
-	changeblock (\1) * 2 + 8, 2, $01
-	changeblock (\1) * 2 + 0, 4, $08
-	changeblock (\1) * 2 + 2, 4, $09
-	changeblock (\1) * 2 + 4, 4, $0a
-	changeblock (\1) * 2 + 6, 4, $0b
-	changeblock (\1) * 2 + 8, 4, $0d
+	changeblock (\1) * 2 - 2, 2, $01
+	changeblock (\1) * 2 - 2, 4, $0d
+	ship_column \1, 0, $04, $08
+	ship_column \1, 1, $05, $09
+	ship_column \1, 2, $18, $0a
+	ship_column \1, 3, $07, $0b
 	refreshmap
-	pause 24
+	IF \1 <= 10
+		pause 24
+	ENDC
+ENDM
+
+MACRO ship_column ; ship at \1, column \2 of it: top block \3, bottom \4
+	IF \1 + \2 < 13
+		changeblock (\1 + \2) * 2, 2, \3
+		changeblock (\1 + \2) * 2, 4, \4
+	ENDC
 ENDM

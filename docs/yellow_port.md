@@ -252,9 +252,10 @@ CI, so runtime checks are manual.
    M4t S.S. Anne (hand-edited): the Vermilion sailor checks the S.S. Ticket at the
    dock gate (18,30) and turns you back once the ship has sailed; the seasick
    captain gives HM01 after the back rub (PC's heal jingle); walking off the
-   gangway with HM01 makes the ship leave (M7h: Kanto surf music, horn, the
-   ship's blocks step 4 blocks left via `ship_at`, then dock and water; no
-   smoke, and block steps in place of Yellow's smooth raster scroll).
+   gangway with HM01 makes the ship leave (M7h: Kanto surf music until you
+   leave, as in Yellow; horn; the ship's blocks step right off screen via
+   `ship_at`; Pikachu is put away till the next map; no smoke, and block
+   steps in place of Yellow's smooth raster scroll).
    M4u Bill (hand-edited BillsHouse, Route25): Bill the Pokémon asks for help and
    walks into the Teleporter; his PC runs the Cell Separator (PC sound effects
    standing in for Yellow's), Bill steps out and gives the S.S. Ticket, which
