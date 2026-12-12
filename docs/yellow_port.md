@@ -523,7 +523,8 @@ CI, so runtime checks are manual.
    colours 0 and 3) and outdoor water colour 0 at day (PC's pale green, not
    Yellow's pale blue).
    M7k title and credits: the logo's subtitle reads POLISHED YELLOW and the
-   version line credits `RANGI42 & PRET` (Makefile `AUTHOR`). Yellow's title
+   version line credits `RANGI42+PRET` (Makefile `AUTHOR`; `&` overflows
+   the faithful debug line's 20 tiles). Yellow's title
    Pikachu (its 12x9 box, tail column and eye sprites) replaces Suicune, the
    Unown and the crystal, composed by `tools/yellow/import_title.py` into
    `gfx/title/pikachu.png`, white-outlined for PC's black backdrop; the logo
