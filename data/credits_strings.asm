@@ -104,6 +104,10 @@ CreditsStringsPointers:
 	dw .UsCoordination
 	dw .TextTranslation
 	dw .PaadTesting
+	dw .PolishedEngine
+	dw .Rangi42
+	dw .YellowDisassembly
+	dw .Pret
 	assert_table_length NUM_CREDITS_STRINGS
 
 .SatoshiTajiri:       text "   Satoshi Tajiri@"
@@ -181,7 +185,7 @@ CreditsStringsPointers:
 .KazuyoshiOsawa:      text "  Kazuyoshi Osawa@"
 .KimikoNakamichi:     text "  Kimiko Nakamichi@"
 .Staff:               text "      #mon"
-                      next "  Crystal Version"
+                      next "  Polished Yellow"
                       next "       Staff@"
 .Director:            text "      Director@"
 .CoDirector:          text "    Co-Director@"
@@ -212,6 +216,12 @@ CreditsStringsPointers:
 .UsCoordination:      text "  US Coordination@"
 .TextTranslation:     text "  Text Translation@"
 .PaadTesting:         text "    PAAD Testing@"
+.PolishedEngine:      text "  Polished Crystal"
+                      next "       Engine@"
+.Rangi42:             text "      Rangi42"
+                      next "  & Contributors@"
+.YellowDisassembly:   text " Yellow Disassembly@"
+.Pret:                text "        pret@"
 
 .Copyright:
 INCLUDE "data/copyright.asm"

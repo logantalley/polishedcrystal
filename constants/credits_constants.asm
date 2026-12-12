@@ -103,6 +103,10 @@
 	const US_COORDINATION
 	const TEXT_TRANSLATION
 	const PAAD_TESTING
+	const POLISHED_ENGINE
+	const RANGI42
+	const YELLOW_DISASSEMBLY
+	const PRET
 DEF NUM_CREDITS_STRINGS EQU const_value
 
 ; CreditsScript indexes (see data/credits_script.asm)

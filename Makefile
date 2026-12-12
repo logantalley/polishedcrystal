@@ -1,7 +1,7 @@
 NAME := polishedcrystal
 MODIFIERS :=
 VERSION := 3.2.3
-AUTHOR := RANGI42
+AUTHOR := RANGI42 & PRET
 
 ROM_NAME = $(NAME)$(MODIFIERS)-$(VERSION)
 EXTENSION := gbc
@@ -261,14 +261,12 @@ gfx/splash/copyright.2bpp: gfx/splash/copyright.txt tools/fine_print.c
 gfx/stats/%.bin: gfx/stats/%.tilemap gfx/stats/%.attrmap ; $Qcat $^ > $@
 gfx/stats/judge.2bpp: tools/gfx += --trim-whitespace
 
-gfx/title/crystal.2bpp: tools/gfx += --interleave --png=$<
-
 gfx/title/version.2bpp: Makefile tools/fine_print.c
 	$Qtools/fine_print -e 20 '$(COPYRIGHT)' $@
 
-gfx/title/suicune_unowns.2bpp: RGBGFXFLAGS += --unique-tiles --nb-tiles 127,127 --base-tiles 0,128
-gfx/title/suicune_unowns.tilemap: RGBGFXFLAGS += --unique-tiles --nb-tiles 127,127 --base-tiles 0,128
-gfx/title/suicune_unowns.tilemap: gfx/title/suicune_unowns.png
+gfx/title/pikachu.2bpp: RGBGFXFLAGS += --unique-tiles --nb-tiles 128
+gfx/title/pikachu.tilemap: RGBGFXFLAGS += --unique-tiles --nb-tiles 128
+gfx/title/pikachu.tilemap: gfx/title/pikachu.png
 	$Q$(RGBGFX) -c dmg $(RGBGFXFLAGS) -t $@ $<
 
 gfx/town_map/town_map.2bpp: tools/gfx += --trim-whitespace

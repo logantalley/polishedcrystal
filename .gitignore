@@ -17,7 +17,7 @@ gfx/overworld/cable_car/*.bin
 gfx/overworld/cable_car/bg.tilemap
 gfx/pokedex/*.bin
 gfx/stats/*.bin
-gfx/title/suicune_unowns.tilemap
+gfx/title/pikachu.tilemap
 
 # compiled tilesets
 data/tilesets/*_collision.bin

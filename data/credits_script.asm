@@ -274,6 +274,16 @@ CreditsScript:
 
 	db CREDITS_WAIT, 12
 
+	db      POLISHED_ENGINE, 0
+	db              RANGI42, 2
+
+	db CREDITS_WAIT, 12
+
+	db   YELLOW_DISASSEMBLY, 1
+	db                 PRET, 2
+
+	db CREDITS_WAIT, 12
+
 	db            COPYRIGHT, 1
 
 	db CREDITS_WAIT, 9
