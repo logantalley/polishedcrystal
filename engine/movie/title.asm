@@ -176,10 +176,6 @@ _TitleScreen:
 	call ChannelsOff
 	call EnableLCD
 
-	ldh a, [rLCDC]
-	set B_LCDC_OBJ_SIZE, a
-	ldh [rLCDC], a
-
 	ld a, +112
 	ldh [hSCX], a
 	ld a, 8

@@ -29,6 +29,7 @@ import import_items
 import import_marts
 import import_palettes
 import import_roofs
+import import_title
 import import_text
 import import_trainers
 import import_wild
@@ -585,6 +586,7 @@ def write(Y, pc, maps, force, tsdata):
     for m in maps:
         ts_pals.setdefault(m.ts, set()).add(env(m)[2])
     import_palettes.write(Y, pc, ts_pals)
+    import_title.write(Y, pc)
     consts, headers, attrs, blocks, scripts = ([HEADER] for _ in range(5))
     headers.append('\nMapGroupPointers::\n\ttable_width 2\n')
     headers += [f'\tdw MapGroup{n}\n' for n in range(1, len(groups) + 1)]
