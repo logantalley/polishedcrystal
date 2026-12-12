@@ -434,9 +434,9 @@ OaksLabOakComeSeeMeSometimesText:
 	done
 
 OaksLabOakHowIsYourPokedexComingText:
-	text "OAK: Good to see "
-	line "you! How is your "
-	cont "POKéDEX coming? "
+	text "OAK: Good to see"
+	line "you! How is your"
+	cont "POKéDEX coming?"
 	cont "Here, let me take"
 	cont "a look!"
 	done

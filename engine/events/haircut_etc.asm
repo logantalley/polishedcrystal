@@ -1,6 +1,5 @@
 Special_DaisyMassage:
 	ld hl, Data_DaisyMassage
-	jr MassageOrHaircut
 
 MassageOrHaircut:
 	push hl

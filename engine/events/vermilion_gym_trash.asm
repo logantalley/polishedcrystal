@@ -72,7 +72,7 @@ CheckVermilionGymTrashCan:
 	add e
 	add d
 	cp [hl]
-	ld a, FALSE
+	ld a, FALSE ; no-optimize a = 0 (keeps z)
 	jr nz, .done
 	inc a ; TRUE
 .done

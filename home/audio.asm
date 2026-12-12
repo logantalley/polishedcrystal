@@ -413,7 +413,6 @@ GetCyclingRoadMusic:
 	ld a, [wPlayerState]
 	cp PLAYER_BIKE
 	ret z
-	jr GetPlayerStateMusic
 
 GetPlayerStateMusic:
 	ld a, [wPlayerState]

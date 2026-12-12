@@ -302,7 +302,7 @@ FollowingPikachuScript:
 ; isn't in the party.
 GetPikachuHappiness::
 	call FindStarterPikachu
-	ld a, 0
+	ld a, 0 ; no-optimize a = 0 (keeps carry)
 	jr nc, .done
 	ld de, MON_HAPPINESS
 	add hl, de

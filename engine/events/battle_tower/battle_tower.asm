@@ -75,7 +75,6 @@ BT_SetPlayerOT:
 ; checking and to fix the party order according to player choices.
 	; Number of party mons
 	ld a, [wBT_PartySelectCounter]
-	jr _BT_SetPlayerOT
 
 _BT_SetPlayerOT:
 	ld [wOTPartyCount], a

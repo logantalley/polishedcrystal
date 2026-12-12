@@ -1,0 +1,63 @@
+# Builds the Yellow port's test ROMs (regular and debug) as a downloadable artifact.
+name: "Test ROM"
+
+on:
+  push:
+    branches:
+      - 'claude/**'
+      - yellow-on-crystal
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RGBDS_VERSION: "v1.0.4"
+
+jobs:
+  build:
+    name: "Build test ROM"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Install build dependencies"
+        run: |
+          sudo apt-get update
+          sudo apt-get install bison gcc g++ git make libpng-dev -y
+
+      - name: "Checkout gbdev/rgbds"
+        uses: actions/checkout@v7
+        with:
+          path: rgbds
+          ref: ${{ env.RGBDS_VERSION }}
+          repository: gbdev/rgbds
+
+      - name: "Install gbdev/rgbds"
+        working-directory: rgbds
+        run: sudo make install
+
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          path: game
+          persist-credentials: false
+
+      - name: "Build ROMs"
+        working-directory: game
+        run: |
+          make -j$(nproc) -C tools
+          sha=$(git rev-parse --short=8 HEAD)
+          mkdir ../build
+          for v in "" debug; do
+            make -j$(nproc) $v
+            for f in polishedcrystal-*.gbc polishedcrystal-*.sym; do
+              mv "$f" "../build/polishedyellow${v:+-$v}-$sha.${f##*.}"
+            done
+            make tidy
+          done
+
+      - name: "Upload test ROMs"
+        uses: actions/upload-artifact@v7
+        with:
+          name: "polishedyellow-test-rom"
+          retention-days: 14
+          path: build/*

@@ -169,9 +169,9 @@ PalletTownSignText:
 	done
 
 PalletTownPlayershouseSignText:
-	text "<PLAYER>'s house "
+	text "<PLAYER>'s house"
 	done
 
 PalletTownRivalshouseSignText:
-	text "<RIVAL>'s house "
+	text "<RIVAL>'s house"
 	done

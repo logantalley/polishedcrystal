@@ -4591,7 +4591,7 @@ _OaksAideHereYouGoText::
 	text "Great! You have"
 	line "caught "
 	text_decimal wTempDexOwn, 2, 3
-	text " kinds "
+	text " kinds"
 	cont "of POKéMON!"
 	cont "Congratulations!"
 

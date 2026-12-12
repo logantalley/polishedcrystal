@@ -11,7 +11,7 @@ GetModifiedCaptureRate:
 	jr nz, .not_tutorial
 	; the old man's first demo fails (rate 0: see GetPokeBallWobble)
 	eventflagcheck EVENT_INITIAL_CATCH_TRAINING
-	ld a, 0
+	ld a, 0 ; no-optimize a = 0 (keeps z)
 	ret nz
 	dec a ; 255
 	ret

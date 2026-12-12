@@ -143,7 +143,7 @@ ViridianCityYoungster1Text:
 	done
 
 ViridianCitySignText:
-	text "VIRIDIAN CITY "
+	text "VIRIDIAN CITY"
 	line "The Eternally"
 	cont "Green Paradise"
 	done
