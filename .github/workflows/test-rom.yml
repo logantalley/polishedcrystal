@@ -1,5 +1,5 @@
 # Builds the Yellow port's test ROMs (regular and debug) as a downloadable artifact.
-name: "Test ROM"
+name: "Test ROM (testing)"
 
 on:
   push:
