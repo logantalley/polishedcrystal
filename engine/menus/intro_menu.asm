@@ -1125,8 +1125,6 @@ StartTitleScreen:
 	pop af
 	ldh [rWBK], a
 
-	ld hl, rLCDC
-	res B_LCDC_OBJ_SIZE, [hl]
 	call ClearScreen
 	call ApplyAttrAndTilemapInVBlank
 	ld hl, rIE
